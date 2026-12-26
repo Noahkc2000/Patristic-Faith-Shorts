@@ -143,7 +143,7 @@ Never hand-write the curve of something that HITS something. Pick the right tool
 | Event | Tool | File |
 |---|---|---|
 | a jar breaks, a table goes over, coins spill, a stone rolls | BAKE it once, play it back | `tools/bake_physics.ts`, `src/engine/physics/scenes.ts`, `bakeAt()` in `Bake.ts` |
-| water poured, a basin filling | a formula of time | `pourStream`, `BasinWater` in `Fluids.tsx` |
+| water poured, a basin filling | a formula of time | `pourStream`, `BasinWater` in `Fluids.tsx`; NEW videos: `pourAt`, `fillAt` (`WorldMotion.ts`) |
 | a net or rope from a moving boat | its own small solver | `netAt()` in `Net.ts`, touch `haulOverSide` |
 | a boat on the lake | a spring that answers the waves | `floatAt()` in `Float.ts` → `<GalileeBoat motion>` (same `wind` as the water) |
 | fire, smoke, dust, sand, rain | the existing effects | which one for what: guide section 6 |

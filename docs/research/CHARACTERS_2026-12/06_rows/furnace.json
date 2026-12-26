@@ -1,0 +1,819 @@
+{
+ "video": "furnace",
+ "mp4": "out/furnace/furnace_v4_final.mp4",
+ "era": "babylon",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 2.23,
+   "frame": "furnace_s01_f0033.jpg",
+   "shows": "Seen from inside a furnace: tied men tip forward one after another into the flames while two helmeted soldiers stand behind; the words WHAT DID THE FIRE BURN? are above.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "While a man is pushed (frame 16) the soldier's two hands stick out at the captive's chin and shoulders, palms toward us and fingers down, with no arms to be seen: they look like small extra hands growing from the captive's neck.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "Two pale see-through half discs stand still at the left and right edges at about y 1370-1510 for the whole shot; they are not flame, spark or stone and look like a leftover.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The men fall as stiff tilted boards and slide down past the lens; the robe below the belt turns see-through (the paving shows through the blue robe, frames 5-10), so they look like ghosts for a moment.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The big flame that bursts up at frames 14-19 and 39-43 does not sink back: it fades out as a see-through picture (frames 24 and 48-52). Loose sparks are blunt orange cones.",
+     "seen": "dense"
+    }
+   ],
+   "good": "Very strong first picture: dark arch, blue sky, bright fire, ropes easy to see, the king far off. The near flames change shape smoothly.",
+   "mark": "WEAK",
+   "worst": "The detached hands at the captive's neck and the stiff board fall.",
+   "sure": "medium"
+  },
+  {
+   "n": 2,
+   "t0": 2.23,
+   "t1": 3.53,
+   "frame": "furnace_s02_f0086.jpg",
+   "shows": "Two soldiers from behind at a brick furnace mouth; the flames rush out and fill the picture.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The last captive is only a white cap low in the mouth for about 8 frames, half behind the caption INTO A; a stranger hardly sees that a man goes in.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The outburst is partly a cross-fade: at the second strip frame the big flames lie see-through over the soldiers' legs. After that the flames are wide flat ribbons that only sway a little.",
+     "seen": "strip"
+    },
+    {
+     "kind": "physics",
+     "note": "The back row of flames ends in a cut zigzag edge a little above the paving (about y 1700), like paper cut-outs.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Hot, bright and instantly fire; the jump from orange to yellow sells the heat; soldiers throw up their hands.",
+   "mark": "FINE",
+   "worst": "The flames are flat ribbons that fade in instead of bursting out.",
+   "sure": "medium"
+  },
+  {
+   "n": 3,
+   "t0": 3.53,
+   "t1": 5.37,
+   "frame": "furnace_s03_f0133.jpg",
+   "shows": "Three men in green, blue and red robes stand in a burning archway, coming nearer through the fire.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The front fire is a neat row of eight leaf shapes, each standing on a sharp point on the paving, evenly spaced: it reads as a decorative border, not as fire.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The words say WALKED, but the three only grow larger with hanging arms and no step: they glide forward side by side. A white gap shows under the red robe at the right (about x 850, y 1310), so he hangs in the air.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flicker",
+     "note": "The paving in front jumps between warm brown and grey from one frame to the next (frames 123-128, and again 132, 135, 147-148).",
+     "seen": "dense"
+    }
+   ],
+   "good": "Faces and robe colours stand out well from the orange; calm, clear group.",
+   "mark": "WEAK",
+   "worst": "The row of identical leaf-shaped flames standing on their points.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 5.37,
+   "t1": 7.7,
+   "frame": "furnace_s04_f0196.jpg",
+   "shows": "Close on a calm young man in a tall red cap with flames in front of him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat",
+     "note": "The face is a bare egg shape: a dot nose, no brows, no hair; with the curled red cap it looks like a garden gnome or a child, not a man of about 30.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "The dark shading down the right side of the cap, cheek and sleeve has a torn, blotchy edge.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The nearest flames are dark brown-orange at the bottom of the frame, duller than the fire behind; near fire should be the brightest.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Large, simple, strong outline against the yellow fire; the calm reads.",
+   "mark": "FINE",
+   "worst": "The bare, gnome-like face.",
+   "sure": "medium"
+  },
+  {
+   "n": 5,
+   "t0": 7.7,
+   "t1": 10.3,
+   "frame": "furnace_s05_f0270.jpg",
+   "shows": "A fallen bronze helmet, a second helmet, a spear and a round shield lie on scorched paving in front of a fire.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The outer flames burn on the wall outside both door posts (about x 50 and x 1020, y 80-340) and end in a straight line with the opening.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The front helmet is about as large as the round shield beside it.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Best still life of the video: real weight, contact shadow, cracks, embers, and it tells the deaths without a body.",
+   "mark": "FINE",
+   "worst": "Flames drawn over the wall beside the opening.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 10.3,
+   "t1": 12.5,
+   "frame": "furnace_s06_f0342.jpg",
+   "shows": "The three men stand side by side on a dark platform under a bare blue sky while their names appear.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "Behind them only plain sky, a ruler-straight sand line and a bare brown-black floor: no crowd, palms, city or statue, although the next shot shows all of that in the same place.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "White dust specks all over the dark blue upper sky read as stars at midday.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Faint pale ovals lie under the feet of all three instead of a dark contact shadow; the floor swallows the shoes.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Three clearly different men; each name lands over the right head.",
+   "mark": "WEAK",
+   "worst": "The bare, empty place behind them.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 12.5,
+   "t1": 15.33,
+   "frame": "furnace_s07_f0417.jpg",
+   "shows": "Three men seen from behind stay standing before a huge gold statue while rows of people bow down.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The bowed people are plain rounded blocks with two brown stubs in front: they read as gravestones or bread loaves. Before that they are slabs with ball heads that sink into themselves instead of bending.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower fifth and more of the frame (from y 1480) is one smooth stretch of sand.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies over the three men's necks and backs, the point of the picture.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "Dust specks in the dark blue sky read as stars by day.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The statue is a real sight: tall, thin, golden, horned cap, clearly an idol and not a man; sizes tell the story.",
+   "mark": "WEAK",
+   "worst": "The bowing crowd looks like gravestones.",
+   "sure": "medium"
+  },
+  {
+   "n": 8,
+   "t0": 15.33,
+   "t1": 18.07,
+   "frame": "furnace_s08_f0501.jpg",
+   "shows": "Over the shoulder of a crowned king, the three men answer him; the one in blue raises a finger.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "Again only sky and flat sand behind; no crowd, no guard, no awning or palms.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flicker",
+     "note": "The strip of brick ground at the right (about x 960-1070, y 1180-1240) blinks between sand with lines and solid brown almost every frame through the shot.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The raised arm of the man in blue starts under his beard and bends beside the jaw; the forearm looks stuck on.",
+     "seen": "strip"
+    },
+    {
+     "kind": "period_place",
+     "note": "The king wears a ring crown with points and gems; the Babylon era card says a tall pointed cone, never a gold ring crown.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Clear depth: dark king in front, bright men behind; it is plain who faces whom.",
+   "mark": "FINE",
+   "worst": "Empty background with a blinking patch of ground.",
+   "sure": "high"
+  },
+  {
+   "n": 9,
+   "t0": 18.07,
+   "t1": 19.6,
+   "frame": "furnace_s09_f0565.jpg",
+   "shows": "The bearded man in blue speaks straight at us in front of open sand.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flicker",
+     "note": "The brick patch beside his arm (x 850-1080, y 1220-1380) jumps between pale sand with lines and solid orange-brown many times during the shot.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "Nothing but sand and sky behind him; the two friends who stood shoulder to shoulder with him a moment ago are gone.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "Specks in the dark blue sky read as stars; some lie on his face.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Very readable face, strong outline, mouth moves on his own words.",
+   "mark": "WEAK",
+   "worst": "The ground patch blinking right next to him in an empty desert.",
+   "sure": "medium"
+  },
+  {
+   "n": 10,
+   "t0": 19.6,
+   "t1": 21.23,
+   "frame": "furnace_s10_f0612.jpg",
+   "shows": "The bearded king in a gold crown and purple robe listens and clenches a fist.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "period_place",
+     "note": "Ring crown with ball points and gems, a storybook king; the era card asks for a tall pointed cone and never a ring crown.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The awning is one solid black wedge in the upper right corner with no cloth, edge or underside to see.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The raised forearm is short and bent back on itself, with the wide cuff turned like a loose box.",
+     "seen": "strip"
+    },
+    {
+     "kind": "other",
+     "note": "The caption BOW sits on the black beard and loses its outline there, though the yellow still reads.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Stands out strongly against the sky; the low view gives him power; palm shows the place.",
+   "mark": "FINE",
+   "worst": "The fairy-tale crown.",
+   "sure": "medium"
+  },
+  {
+   "n": 11,
+   "t0": 21.23,
+   "t1": 22.17,
+   "frame": "furnace_s11_f0651.jpg",
+   "shows": "The angry king stands on a platform and points to the left.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "A single palm branch, a post and flat sand: no throne, officials, guards or furnace; he points at nothing we can see.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The pointing arm comes out from behind the beard at chest height, not from a shoulder.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A pale grey oval lies under his feet and hem.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The same ring crown instead of the tall cone of the era card.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Anger and the pointing hand read in a blink.",
+   "mark": "FINE",
+   "worst": "He points into an empty plain.",
+   "sure": "medium"
+  },
+  {
+   "n": 12,
+   "t0": 22.17,
+   "t1": 23.37,
+   "frame": "furnace_s12_f0683.jpg",
+   "shows": "Two soldiers from behind feed a big brick furnace with a shovel and logs while a counter climbs.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flicker",
+     "note": "The whole paving jumps between grey stone and smooth warm brown, often for a single frame (for example 674-680, 687-690): the joints and light change at once over the bottom fifth of the picture.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The arms of the red soldier are drawn on his back when he throws: forearm and hand lie across the shoulder blades although he works in front of himself.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The log leaves without a throw: it appears in the air by his ear and floats toward the fire. The front flames stand on the paving outside the mouth and end in a cut edge.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "At the start the log sticks out of the soldier's back at belt height.",
+     "seen": "strip"
+    }
+   ],
+   "good": "Good brick wall with depth and shade; the fire turning from orange to yellow shows the heat rising.",
+   "mark": "WEAK",
+   "worst": "The paving flickering, and arms growing across the soldier's back.",
+   "sure": "high"
+  },
+  {
+   "n": 13,
+   "t0": 23.37,
+   "t1": 24.93,
+   "frame": "furnace_s13_f0724.jpg",
+   "shows": "The furnace now burns yellow-white under a dark sky, x7 above it; the two soldiers step back and shield their faces.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The shovel hangs in the air with no hand on it at frame 732 and is gone one frame later; it never falls.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flicker",
+     "note": "The paving jumps between brown and grey again (frames 712, 722, 728-737).",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The soldiers slide backward without a step (frames 730-737).",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "The sky goes from clear blue to near black at the cut with no smoke to be seen, so it reads as sudden night; the wall is still lit as by the sun.",
+     "seen": "strip"
+    },
+    {
+     "kind": "physics",
+     "note": "The hottest fire is pale mustard with smeared brown shapes; it looks duller than the orange fire before it.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The large x7 and the hands thrown up tell the heat.",
+   "mark": "WEAK",
+   "worst": "The shovel hangs loose in the air and vanishes.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 24.93,
+   "t1": 27.57,
+   "frame": "furnace_s14_f0787.jpg",
+   "shows": "The king sits on a big throne staring at us, then is suddenly on his feet.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat",
+     "note": "The throne is a few plain brown boxes round a near-black panel: no carving, gold, cushion or arm detail in a shot of 2.6 s.",
+     "seen": "frame"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "Black hair and beard lie on the almost black throne back; only a thin outline parts them.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "Bright blue sky here, between two shots with a near-black sky: the hour seems to jump back and forth.",
+     "seen": "strip"
+    },
+    {
+     "kind": "shadow",
+     "note": "After he stands, a pale oval lies under his feet on the dark footstool.",
+     "seen": "dense"
+    }
+   ],
+   "good": "Big face, crown bright; the leap up is quick and has a small overshoot, so it lands.",
+   "mark": "FINE",
+   "worst": "The bare box throne, dark on dark.",
+   "sure": "medium"
+  },
+  {
+   "n": 15,
+   "t0": 27.57,
+   "t1": 29.7,
+   "frame": "furnace_s15_f0859.jpg",
+   "shows": "The king asks two bearded officials a question on a dark platform at what looks like night.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "muddy",
+     "note": "The upper strip and the throne are solid black, the floor is almost black-brown and the sky is dark grey: more than half the frame has no detail.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "White specks on the dark sky read plainly as stars, so it looks like night, though it is day in the shot before and after.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Pale ovals under all three pairs of feet.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "A skin-coloured stripe lies loose across the grey hair above the red headband of the official at the right (about x 870, y 700).",
+     "seen": "frame"
+    }
+   ],
+   "good": "Three different faces and colours, gold crown catches the eye, his turn to the official is clear.",
+   "mark": "WEAK",
+   "worst": "Dark, black-edged stage under a false starry night.",
+   "sure": "high"
+  },
+  {
+   "n": 16,
+   "t0": 29.7,
+   "t1": 32.13,
+   "frame": "furnace_s16_f0927.jpg",
+   "shows": "Four figures stand in the fire, numbered 1 to 4; the fourth is a plain white shape without a face.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The fourth is a flat white oval on a white bell shape with an orange line: it reads as a game piece or a toilet-door sign, not as a being of light. No glow falls on the men beside it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Its only arm is a small square stub sticking out at neck height behind the man in red.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flicker",
+     "note": "The whole paving below the fire jumps between grey and brown, often for one frame (for example 903, 908, 911, 943).",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "The fire is olive-mustard with brown smears, dirty rather than white-hot.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The words say WALKING, but all four stand still behind a row of flames with a zigzag cut lower edge; soft cone-shaped sparks slide up over them.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The count 1, 2, 3 and a larger 4 is understood at once.",
+   "mark": "WEAK",
+   "worst": "The fourth looks like a blank white cut-out.",
+   "sure": "high"
+  },
+  {
+   "n": 17,
+   "t0": 32.13,
+   "t1": 33.8,
+   "frame": "furnace_s17_f0989.jpg",
+   "shows": "Three men and a blank white figure hang in a yellow-olive blur inside the arch.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "All four float: the shoes and the flat lower edge of the white figure end at about y 1320-1380, while the arch floor is at y 1585. Between them is only a blur, no ground, shadow or flame to stand in.",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "The fire has lost all flame shapes and dims to a dirty olive-brown with lilac spots (darkest about frames 990-1003), exactly when the fourth should shine.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The fourth goes grey-white while the picture dims and stays a flat cut-out with a hard lower edge and a square arm stub.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flicker",
+     "note": "The paving jumps between grey and brown (frames 977, 980, 994-998).",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "Blurry yellow patches pass over the green and blue robes like stains.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The men turn toward the fourth, hand on heart, hands raised: the awe is right.",
+   "mark": "BAD",
+   "worst": "The people float over a dirty blur instead of standing in a fire.",
+   "sure": "high"
+  },
+  {
+   "n": 18,
+   "t0": 33.8,
+   "t1": 34.6,
+   "frame": "furnace_s18_f1026.jpg",
+   "shows": "Rays of light spread behind the white figure as the three men look on.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The four still hang about 250 px above the floor of the arch, over a soft blur without ground.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The fourth is the same flat blank shape; the light does not fall on the faces or robes next to it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The rays are hard-edged pale planks; one stops short of the arch with a square end (about x 420, y 150). At the start a grey-white veil washes out the whole picture for about 8 frames instead of making the figure brighter.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flicker",
+     "note": "The paving changes between grey and brown within the shot (frames 1020-1027).",
+     "seen": "dense"
+    }
+   ],
+   "good": "The rays give the shot one clear centre; warm and brighter than the shot before.",
+   "mark": "WEAK",
+   "worst": "Everybody floats, and the holy figure is a blank cut-out.",
+   "sure": "high"
+  },
+  {
+   "n": 19,
+   "t0": 34.6,
+   "t1": 37.67,
+   "frame": "furnace_s19_f1084.jpg",
+   "shows": "The king's face above a cream card with the verse Daniel 3:28.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "muddy",
+     "note": "Behind the king the right half is solid black and the rest dark grey; nothing of the place can be made out.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "Five lines of verse stay for only about 3 seconds while the voice says a shorter sentence; few viewers finish it.",
+     "seen": "strip"
+    },
+    {
+     "kind": "light",
+     "note": "Specks on the dark sky read as stars.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Clean, large, high-contrast card; the key words light up one by one.",
+   "mark": "FINE",
+   "worst": "Black, empty surroundings around the king.",
+   "sure": "medium"
+  },
+  {
+   "n": 20,
+   "t0": 37.67,
+   "t1": 38.83,
+   "frame": "furnace_s20_f1147.jpg",
+   "shows": "The three men stand before the glowing furnace, seen over the heads of people crowding round.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "busy",
+     "note": "Three big blurred heads fill the lower half; the middle one is a striped cap on a black block and is hard to recognise as a head.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The words say CAME OUT, but the men stand still with straight arms and the arch right behind them; coming out is not seen.",
+     "seen": "strip"
+    }
+   ],
+   "good": "Strong depth, warm fire, three clear faces, a real sense of a crowd looking.",
+   "mark": "FINE",
+   "worst": "They came out, yet nobody moves.",
+   "sure": "medium"
+  },
+  {
+   "n": 21,
+   "t0": 38.83,
+   "t1": 40.23,
+   "frame": "furnace_s21_f1186.jpg",
+   "shows": "A hand lifts a lock of hair from the head of the man in blue; the list says HAIR: NO.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flicker",
+     "note": "All the ground at the lower right jumps between pale sand and orange-brown paving with a hard edge, many times (frames 1170-1202, for example 1191 and 1194 alone).",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The lock is a thick stiff bent bar standing out sideways, like a pan handle; hair would hang in a loose bow between the fingers.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The hand comes in from the edge with no person to be seen; the fingers are a fist beside the lock and the hair tips stick out above the thumb.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Flat sand and sky behind; the furnace, the crowd and the city are gone.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The idea reads at once, the hand is well above the caption and the list is clear.",
+   "mark": "WEAK",
+   "worst": "The ground blinking between two colours.",
+   "sure": "high"
+  },
+  {
+   "n": 22,
+   "t0": 40.23,
+   "t1": 41.9,
+   "frame": "furnace_s22_f1232.jpg",
+   "shows": "The view drops down the red robe to two hands that lift the hem; the list says CLOTHES: NO.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flicker",
+     "note": "The ground jumps between pale sand and orange-brown paving, at frames 1226-1236 on nearly every frame: large, fast and right beside the subject.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "The left hand closes on nothing: it ends in a straight cut just under the hem. The right thumb is a big hook lying on the cloth, not joined to the palm.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The two green sleeves are long flat planks from the lower edge, far too long for the blurred head at the lower left they should belong to.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The list DID IT BURN? / HAIR / CLOTHES lies across the edge of the robe, half on sky and half on cloth; the first line is dull gold on red.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Only sand and one pale block on the horizon.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Clear move from face to hem; the gold hem is clean and bright and answers the question.",
+   "mark": "BAD",
+   "worst": "The ground flickers strongly while the camera moves.",
+   "sure": "high"
+  },
+  {
+   "n": 23,
+   "t0": 41.9,
+   "t1": 43.5,
+   "frame": "furnace_s23_f1281.jpg",
+   "shows": "A grey-bearded official lifts his hand beside the man in the red cap; the list says SMELL: NO.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "Nobody sniffs: the official faces us and lifts a hand, so without the words the picture does not say smell.",
+     "seen": "strip"
+    },
+    {
+     "kind": "busy",
+     "note": "Three big heads overlap; the blurred cap and black hair cover the young man's chin and the whole lower right.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The line SMELL: NO touches the official's hair, and the list starts at y 190, near the top edge.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "A skin-coloured stripe lies loose across the grey hair above the headband (about x 390, y 640).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flicker",
+     "note": "A small piece of ground at the left edge changes colour for single frames (1267, 1272, 1279).",
+     "seen": "dense"
+    }
+   ],
+   "good": "Bright and clear faces, strong depth, the finished list pays off.",
+   "mark": "FINE",
+   "worst": "The smelling is not acted.",
+   "sure": "medium"
+  },
+  {
+   "n": 24,
+   "t0": 43.5,
+   "t1": 47.77,
+   "frame": "furnace_s24_f1369.jpg",
+   "shows": "Inside the furnace again: little flames burn on the ropes of the three men, the ropes disappear and their hands are free; THE ROPES.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The burning is a set of small identical flame drops, about five on each chest, beside the ropes and even on a beard; they look like stickers. The ropes go thin and dark and then fade away; nothing parts, drops or turns to ash that can be seen.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "The same two pale see-through half discs stand at the left and right edges (y 1370-1510) for the whole shot.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The three middle flames stand on sharp points on the bare floor at the men's feet, like leaves; a yellow cone hangs below one.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption covers the lower ropes and the hands just while the ropes burn.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Rich colour, deep dark brick frame, three clear men; the same view as the first shot closes the loop; lifted hands and THE ROPES are understood.",
+   "mark": "WEAK",
+   "worst": "The ropes do not really burn: sticker flames, then a fade.",
+   "sure": "medium"
+  }
+ ],
+ "videoNotes": [
+  "The ground blinks: paving or brick apron changes between two colours from frame to frame in shots 3, 8, 9, 12, 13, 16, 17, 18, 21, 22 and slightly in 23 (seen in dense frames, colour measured on the frames). It behaves like two ground layers at the same height; the cause was not checked in the code.",
+  "Fire: near flames change shape smoothly and do not flicker, but they sway more than they climb, stand in even rows of leaf shapes, end in points or a zigzag cut on the floor, and fade in and out as see-through pictures.",
+  "The hotter fire (shots 13, 16, 17) is mustard and olive with brown smears; it looks dirtier, not hotter, than the orange fire.",
+  "Almost no smoke is seen in the whole video, although the sky goes dark at x7; the dark sky reads as night.",
+  "White dust specks on the dark blue or grey sky read as stars by day (shots 6 to 11, 15, 19).",
+  "The king's court and the scenes after the fire stand in an empty plain: sky, a straight sand line, no crowd, palms or city (shots 6, 8, 9, 11, 21, 22).",
+  "Pale ovals under the feet instead of a dark contact shadow (shots 6, 11, 14, 15); pale half discs at both frame edges (shots 1, 24).",
+  "The king's ring crown with points and gems goes against the Babylon era card (tall pointed cone).",
+  "The fourth figure is a blank white cut-out in all three of its shots (16, 17, 18).",
+  "The three men are seen without ropes in shots 3, 16, 17 and 18, before the last shot shows the ropes burning.",
+  "Strength: the subject is large, outlined and readable at once in nearly every shot; the three men are easy to tell apart by hat and colour.",
+  "Strength: the views from inside the furnace (1, 24) and the fallen helmets (5) are the strongest pictures."
+ ],
+ "notSure": [
+  "How strongly the ground flicker shows at normal speed on a phone after YouTube's compression; the size of the change was only measured on single frames.",
+  "Whether the pale half discs in shots 1 and 24 are meant as glow or are a leftover.",
+  "Sound, lip movement and timing against the voice were not judged.",
+  "Frames only: smoothness between the frames pulled is a guess in the shots without dense frames (4, 10, 15, 20)."
+ ]
+}

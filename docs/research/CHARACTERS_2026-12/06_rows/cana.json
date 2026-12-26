@@ -1,0 +1,688 @@
+{
+ "video": "cana",
+ "mp4": "out/cana/cana_v5.mp4",
+ "era": "roman_judea",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 2.17,
+   "frame": "cana_s01_f0032.jpg",
+   "shows": "Jesus stands with folded hands in front of a tan house wall while a servant, seen from behind and half cut off at the left edge, tips a tiny jug over a big white stone jar; the water turns red.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The little clay jug (about x 245-330, y 1200-1270) hangs under the bent wrist, the fingers close on nothing above it; it is not in the grip.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The water is a stack of small rings, like a coiled spring, and it ends in a ring on the inside front wall of an empty grey jar; no water surface is ever seen, and the liquid never gathers.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The jug is smaller than the servant's fist, while the pour is the event of the opening; on a phone the change from water to wine is a thread about 20 px wide.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The wall behind is one plain tan sheet with a single line across it; nothing says wedding or feast.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The question sits at y 160-345 (the first line is above y 260) and starts at x 30, inside the strip tall phones cut; in the first frames the words pop so wide that the spaces close (HOWMUCHWINE).",
+     "seen": "strip"
+    },
+    {
+     "kind": "shadow",
+     "note": "Shadows on the servant's skirt hem and on Jesus' hair and robe have torn, stair-stepped edges.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Jesus stands out clearly from the light wall, the stone jar has the right shape and size, and the question is big.",
+   "mark": "WEAK",
+   "worst": "The jug hangs loose under the hand and the water looks like a little spring running into an empty jar.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 2.17,
+   "t1": 3.83,
+   "frame": "cana_s02_f0090.jpg",
+   "shows": "A close view of Jesus' face beside a huge white jar, with a servant's hand coming in from the left and red wine running from a small jug.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The jug (x 200-355, y 860-995) hangs below the wrist on a black loop; the closed fingers beside it hold nothing. At this size it is plain to see.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The wine is a stack of dark red rings like a screw or a spring, and it stops at a ring on the bare grey inside of the jar; no wine gathers there in the whole shot.",
+     "seen": "strip"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "The servant's pale sleeve is almost the colour of the wall, so the arm reads as a loose black zigzag line at the left edge (x 0-250, y 690-1010) with a hand on the end.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "The servant's fist lies right against Jesus' cheek and hair, so it reads for a moment as a hand at His face.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Pixel-stepped shadow edges on the fist and in the hair.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The face is large and calm; the jar is clearly stone.",
+   "mark": "WEAK",
+   "worst": "A loose fist against Jesus' cheek, with a jug that nobody holds and wine shaped like a spring.",
+   "sure": "high"
+  },
+  {
+   "n": 3,
+   "t0": 3.83,
+   "t1": 6.93,
+   "frame": "cana_s03_f0161.jpg",
+   "shows": "Three clay jugs appear on a small round wooden table in a pale grey room, then a big red cross strikes them out.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "A cold, bare grey wall and a bare grey floor; only a thin green garland and a window. It looks like an unfinished slide beside the warm courtyard before it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The window with a smooth grey frame, a sill and a flat pale-blue pane reads as a modern glass window, and the grey room as a modern one; a Galilean house has small high openings, rough or plastered walls and an earth floor (era card, sections 1 and 4).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "Flat even colour with no light and shade on the wall or floor; the light patch on the wall does not match the window beside it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "The table stands on a two-ring grey oval; the back leg stops about 25 px short of it, so the table seems to hover a little.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The jugs are clear at once, good pottery shapes, and the red cross says 'wrong guess' without words.",
+   "mark": "WEAK",
+   "worst": "The bare grey room with its modern window looks cheap and not of the time.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 6.93,
+   "t1": 10.9,
+   "frame": "cana_s04_f0267.jpg",
+   "shows": "Six tall white stone jars stand in a slanting row in a courtyard under a Bible card (John 2:6); numbers 1 to 6 light up on them.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "The lower third of the frame is plain brown ground, and the wall behind is bare.",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "Wall and ground are nearly the same dull grey-brown under a heavy dark edge, though the sky is bright blue.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The card starts at y 128, so its heading JOHN 2:6 is above y 260; the card's left edge is at x 55.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The tree at the top is a smooth dark green lump with stray slivers beside it; it does not read as an olive tree.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The six jars are countable, true to the stone jars of the time, well apart from the ground, and the numbers help.",
+   "mark": "FINE",
+   "worst": "The dull brown ground and wall around good jars.",
+   "sure": "high"
+  },
+  {
+   "n": 5,
+   "t0": 10.9,
+   "t1": 13.43,
+   "frame": "cana_s05_f0365.jpg",
+   "shows": "A bearded man stands beside a waist-high stone jar with a cut-open front that fills with blue water.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The caption lies over the jar's mouth and the man's wrist, so the one thing to look at, the top of the jar, is hidden; the words FOR WASHING at y 190 are pale grey on grey, above y 260.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The left half of the frame is one bare grey-brown wall with nothing on it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The man's hand hangs in front of the cut-open window, fingers down over the water, instead of resting on the rim.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The cut-open jar is half hidden behind the man; its dark window is almost as wide as the jar, and it reads for a moment as a glass of water in a frame.",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "Tunic, wall and ground are all the same grey-beige; only the head and the water stand out.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The man beside the jar gives its size honestly, and the rising water shows how much it holds.",
+   "mark": "WEAK",
+   "worst": "A bare grey corner, and the caption covers the top of the jar it talks about.",
+   "sure": "medium"
+  },
+  {
+   "n": 6,
+   "t0": 13.43,
+   "t1": 14.8,
+   "frame": "cana_s06_f0423.jpg",
+   "shows": "A man tips an almost empty wineskin and one red drop falls; behind him a grey staircase, below him a table with bowls and a lamp.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The man's feet and his oval shadow (y 1490-1560) lie on the upright side of the stone stairs, far above the floor; the real floor is at the bottom of the frame behind the table. He hangs in the air above the table.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "Both hands lie flat on the front of the wineskin with fingers pointing down; nothing grips it, and it seems stuck to his chest.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The drop falls past his feet, across his shadow, then in front of the table and its bowl and on below it; it lands nowhere.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "The wineskin reads as a brown loaf or a gourd; the one small dark drop is the only clue, and the caption covers it for part of the fall.",
+     "seen": "strip"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The upper arms are two thick sausages with ball tops standing off the body, and the forearms are missing between elbow and cuff.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The whole courtyard is dark grey like evening while the shots around it are in daylight; the man is lit brighter than the place.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The worried face reads well, and the table has bowls, bread and a lamp with its flame at the tip.",
+   "mark": "BAD",
+   "worst": "He stands on nothing: feet and shadow are pasted on the side of the stairs, above the table.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 14.8,
+   "t1": 17.33,
+   "frame": "cana_s07_f0482.jpg",
+   "shows": "A woman in a red veil turns to Jesus and speaks; they stand side by side in front of a house wall.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "The mother's raised hand comes out from behind her side at x 445-505 with no arm to be seen; it seems stuck on.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies over her hand and over His folded hands; JOHN 2:3 is at y 210, above y 260.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "A plain grey wall and plain ground; the only sign of a feast is a bit of green blocks above the door, cut by the edge.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "The foot of the threshold or a post pokes out like a peg under the hem of Jesus' robe at x 900-935, y 1630-1655.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Both figures are whole, clear against the wall and calm; who speaks to whom is plain.",
+   "mark": "FINE",
+   "worst": "Her hand with no arm behind it.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 17.33,
+   "t1": 20.53,
+   "frame": "cana_s08_f0568.jpg",
+   "shows": "Jesus speaks and opens His hand to the left, alone in front of a grey house wall.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "His feet and shadow (y 1690-1760) are on the wall: the line where the wall meets the ground runs below them at y 1840-1880. He stands about 100 px up the wall.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "Only a bare grey wall behind Him; no jar, no servant, nobody He is speaking to, while the words are 'fill those jars'.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The open hand points at an empty wall, so a viewer cannot see which jars are meant.",
+     "seen": "strip"
+    },
+    {
+     "kind": "light",
+     "note": "A cold grey wall under a bright blue afternoon sky, with a heavy dark edge; two shots later the same wall is golden.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The figure is large and clear, the open hand and the quiet face are dignified.",
+   "mark": "WEAK",
+   "worst": "He points to jars that are not there, alone before a bare grey wall, with His feet on the wall.",
+   "sure": "medium"
+  },
+  {
+   "n": 9,
+   "t0": 20.53,
+   "t1": 21.67,
+   "frame": "cana_s09_f0633.jpg",
+   "shows": "From above, water pours from a clay jug into a round stone vessel until it is full to the brim.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The stream is a stiff straight tube made of short pieces, like a bamboo stick; at the end it shrinks within a few frames to a dashed thread from jug to water.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The tall jar of the other shots becomes a low, wide bowl or basin here; the narrow foot and the height are gone.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The jug is cut by the top right corner (y 0-180), with no hand holding it, and it sits where the phone's own icons are.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "A large plain grey ground with a few pebbles and faint lines.",
+     "seen": "frame"
+    }
+   ],
+   "good": "'To the brim' is understood at once; the rising edge of the water and its shine are good.",
+   "mark": "FINE",
+   "worst": "The stream of water looks like a jointed stick.",
+   "sure": "high"
+  },
+  {
+   "n": 10,
+   "t0": 21.67,
+   "t1": 23.67,
+   "frame": "cana_s10_f0680.jpg",
+   "shows": "A servant lifts a tiny jug from a stone jar full of red wine while a second servant looks on.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The jug is held upright, its mouth on top and full, yet a stream of wine runs out of its closed bottom into the jar for more than a second. It looks like a leaking jug, and like pouring in, not drawing out.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The second servant's feet and shadow (y 1310-1360) lie on the side wall, well above the line where wall meets ground (y 1570-1680); he hovers.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The jug is pinched by the neck under a limp bent wrist, the fingers go over the mouth; it is about the size of the thumb and hard to see.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The lifted arm is one round lump from shoulder to elbow with a thin black forearm behind it; the arm does not belong to the body.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Torn, stair-stepped shadow edges on sleeves, skirts and faces.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "When the brows go up they vanish into the fringe and the eyelid line lies across the pupil, so both men look odd for the last third.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The dark red wine in the white jar is a strong, clear colour; warm light; a real corner of a house with sky.",
+   "mark": "BAD",
+   "worst": "Wine runs out of the bottom of an upright jug.",
+   "sure": "high"
+  },
+  {
+   "n": 11,
+   "t0": 23.67,
+   "t1": 25.47,
+   "frame": "cana_s11_f0737.jpg",
+   "shows": "An old man with a long grey beard, the man in charge of the feast, lifts a small cup to taste.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The cup stops upright beside his nose, on his cheek (x 530-610, y 805-875), and is never tipped to the mouth; he does not drink, he smells it at best.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The raised arm is a short bent lump that starts in the middle of the beard, with the hand growing from it; the shoulder it should hang from is empty.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "For the first half the cup is hidden behind the hand and sleeve, so nobody can see what he holds.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The awning over him reads as thick wooden boards with flat ends, not as striped cloth; the garland over the door is a row of green blocks.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A torn, stair-stepped shadow edge runs down the hair, beard, sleeve and skirt; the forehead lines are drawn on top of the hair.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The table things (lamp, cup, bread) are at y 1740-1900, cut by the bottom, where the title lies.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A distinct, dignified face; dark corner signs and tassels on the mantle fit the period; the place has a door, stairs and a table.",
+   "mark": "WEAK",
+   "worst": "He holds the cup against his cheek instead of drinking.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 25.47,
+   "t1": 28.6,
+   "frame": "cana_s12_f0811.jpg",
+   "shows": "The old man, delighted, holds out a cup and speaks to a younger bearded man, who turns to him surprised.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "The cup arm is a separate thick post in front of the beard and the hand comes out behind it, on the other man's chest; for a moment it is not clear whose hand it is.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The awning overhead reads as painted boards with thick ends and saw-toothed edges, not as cloth.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Stair-stepped shadow edges on the old man's hair, beard and hem; forehead lines lie on top of his hair and one brow melts into the fringe.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "JOHN 2:10 is at y 210, above y 260.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The two faces carry the shot: joy and surprise read at once, and the cup is really in the hand.",
+   "mark": "FINE",
+   "worst": "The hand with the cup seems to come out of the other man's chest.",
+   "sure": "high"
+  },
+  {
+   "n": 13,
+   "t0": 28.6,
+   "t1": 30.07,
+   "frame": "cana_s13_f0880.jpg",
+   "shows": "Six stone jars full to the brim with red wine in a line, seen from above as the camera draws back.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "From above the jars are low round bowls; the tall footed jars of the other shots are not recognised in them.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The caption covers the front rim of the nearest jar, and the farthest jar is up at y 85-220.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The strongest picture of the video: deep red on white, a clear count of six, real depth, and warm light with a shadow edge across the ground.",
+   "mark": "FINE",
+   "worst": "The jars look like bowls from above.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 30.07,
+   "t1": 33.47,
+   "frame": "cana_s14_f0953.jpg",
+   "shows": "Jesus stands beside the jars of wine and the camera moves slowly in to His face; the word SIGN appears.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "The beam shadows on the wall are long dark claws with glowing orange edges (y 140-380); they read as spikes or torn cloth over His head, not as shadows of beam ends.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "JOHN 2:11 lies across a beam and its dark shadow at the top left and is hard to read.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "His feet stand in a large almost black patch with torn edges, and a pale disc shows under the hem.",
+     "seen": "strip"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The hair is cut by the right frame edge in the first half; the jars are cut by the left edge.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The calm figure is large and clear, the jars full of wine beside Him tie the word SIGN to the wine, and the slow move in has a reason.",
+   "mark": "FINE",
+   "worst": "The dark claw-like shadows on the wall above His head.",
+   "sure": "high"
+  },
+  {
+   "n": 15,
+   "t0": 33.47,
+   "t1": 39.87,
+   "frame": "cana_s15_f1100.jpg",
+   "shows": "A Bible card (Amos 9:13) stands over green hills with a village; then dark red bands of wine run down the hills and across the field.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The wine is a set of stiff red bands with round ends, like pipes or ribbons; they break off at each terrace, start again beside it, rise in a hump over the field and lie on top of the ground. From about frame 1150 to the end the shapes stand still; only small glints change.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "Without the words the red bands could be blood, ribbons or a mark on a map; the great picture of the video does not read as flowing wine.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "On the card the single word 'the' is lit from the first second and stays lit alone for about 3 s, then 'the hills'; it looks like a mistake.",
+     "seen": "strip"
+    },
+    {
+     "kind": "flat",
+     "note": "The whole lower half is one flat dark grey-green sheet with tufts, bushes and stones set on it like stickers; it lies in deep shade under a light sky.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The card covers the sky and the top of the hills, so the hills, the subject, are a strip of about 300 px, with the caption just below.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The bushes and poppies in front are as big as the trees and houses behind, with no step between near and far.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The hillside itself is the richest background here: terraces, olive trees, a stone village, spring poppies that fit the season.",
+   "mark": "WEAK",
+   "worst": "The wine on the hills looks like red pipes laid over a flat field.",
+   "sure": "high"
+  },
+  {
+   "n": 16,
+   "t0": 39.87,
+   "t1": 42.6,
+   "frame": "cana_s16_f1237.jpg",
+   "shows": "Jesus stands in front with two disciples behind Him in the courtyard.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "All three stand face-on with the very same folded hands, like cut-outs in a row.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third is plain brown ground, and the feast is only a few jugs half hidden behind the right-hand man.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Dark slanting beam shadows with orange torn edges run along the wall; Jesus has hardly any shadow under Him, only a faint smudge with a pale scrap at the hem.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Clear order: Jesus largest and central, the others smaller behind; good separate colours; the set has depth.",
+   "mark": "FINE",
+   "worst": "Three people in one and the same pose.",
+   "sure": "high"
+  },
+  {
+   "n": 17,
+   "t0": 42.6,
+   "t1": 45.27,
+   "frame": "cana_s17_f1318.jpg",
+   "shows": "Three tiny clay jugs at the left edge marked GUESS; six big stone jars slide in from the right marked WHAT JOHN COUNTED.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "A bare grey wall and floor; for the first 0.8 s only three tiny jugs in the corner of an empty frame.",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The jugs and the word GUESS are at x 18-235; in the first second the left jug is cut by the frame, and tall phones cut about 50 px there.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The six heavy stone jars slide in over the floor as one block in about a third of a second, with no weight or settling.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The words say 'far too much wine', but the six jars show empty grey mouths; the wine itself is missing from the answer.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "White labels with a thin dark edge on pale grey are weak and small.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The comparison, small guess against big truth, is understood at once.",
+   "mark": "WEAK",
+   "worst": "An almost empty grey page, with the small jugs cut at the edge and no wine in the jars.",
+   "sure": "high"
+  },
+  {
+   "n": 18,
+   "t0": 45.27,
+   "t1": 48.73,
+   "frame": "cana_s18_f1410.jpg",
+   "shows": "A counting page: six stone jars on a shelf, and below them rows of small dark red bottles that grow to 600 to 900.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "Each bottle is about 11 px wide and 28 px high; on a phone the block reads as a red pattern before it reads as bottles.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "A plain grey page; everything below y 1360 is bare, and for the first second there is a large hole between the jars and the caption.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "The top line is at y 190, above y 260; 600-900 BOTTLES grows to x 45, inside the strip tall phones cut.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The jars show empty grey mouths while the page is about how much wine they held.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The sum is honest and clear: jars, times, bottles; dark ones for 600 and pale ones up to 900.",
+   "mark": "FINE",
+   "worst": "The bottles are so small that they look like a pattern.",
+   "sure": "high"
+  }
+ ],
+ "videoNotes": [
+  "Liquids look wrong each time they pour (shots 1, 2, 9, 10, 15): streams made of rings or short pieces, wine from the bottom of an upright jug, wine that never gathers in the jar, red bands on the hills.",
+  "Small held things are not in the grip (1, 2, 5, 6, 10, 11): the jug hangs under a limp wrist, the hands lie flat on the wineskin, the cup is hidden behind the hand and then held to the cheek.",
+  "Backgrounds are bare: one plain wall behind most people (1, 5, 7, 8), plain ground in the lower third (4, 16), and three grey pages (3, 17, 18); no table of guests is ever shown, so a wedding feast is never seen.",
+  "Feet are placed on a wall instead of the ground in three shots (6, 8, 10); the oval shadow under the feet makes it plainer.",
+  "Shadow edges are torn and stair-stepped on people, and the wall shadows have orange outlines and saw-tooth edges (1, 2, 10, 11, 12, 14, 16).",
+  "The light jumps: the same courtyard is golden in 1, 2 and 10 to 16 but cold grey in 4 to 8, always under the same blue sky.",
+  "The awning reads as thick painted boards, not cloth, and the garland as green blocks (6, 7, 11, 12).",
+  "The jar is a tall footed goblet from the side and a low bowl from above (9, 13).",
+  "Verse labels and top lines sit at y 160 to 250, above the safe line of y 260 (1, 5, 7, 12, 18).",
+  "Strength: the stone jars are the right kind for the time (white chalk, turned, on a foot; era card section 10), and Jesus is always large, clear and dignified."
+ ],
+ "notSure": [
+  "Whether the torn shadow edges crawl or flicker in motion: not checked frame by frame.",
+  "Shot 8: whether a viewer sees that the feet are on the wall; the wall and ground are nearly one grey, so some may take the wall for ground.",
+  "Whether the cold grey of shots 4 to 8 is meant as a mood before the miracle.",
+  "Sound was not heard, so the timing of pours and drops with their sounds is not judged."
+ ]
+}

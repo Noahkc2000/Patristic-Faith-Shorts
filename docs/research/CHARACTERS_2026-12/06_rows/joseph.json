@@ -1,0 +1,777 @@
+{
+ "video": "joseph",
+ "mp4": "out/joseph_v2.mp4",
+ "era": "roman_judea",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 2.17,
+   "frame": "joseph_s01_f0032.jpg",
+   "shows": "A bearded man's big face in a dim warm light; his eyes open and he looks out, with a pale lump in front of his chest.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "Everything behind the head is one brown blur with a warm patch on the right; the whole top third of the frame is bare.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The pale shape at the bottom (x 0 to 720, y 1660 to 1920) is his blanket over the knees, but cut like this it reads as a lump or a shield.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Two pale see-through ovals (x 0 to 190 and x 285 to 495, y about 1665 to 1750) lie on the blanket like stickers; the left one runs past its edge.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The forehead wrinkles are drawn on top of the hair (y 925 to 995), so two skin-coloured lines cross the fringe.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The face is large, the eyes open and catch the light, so there is an event in the first half second.",
+   "mark": "WEAK",
+   "worst": "The face hangs in front of a bare blurred glow: no room, no lamp, nothing that says where he is.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 2.17,
+   "t1": 3.57,
+   "frame": "joseph_s02_f0086.jpg",
+   "shows": "A bearded man stands at night in a yard in front of a loaded donkey, one fist held out.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The donkey's legs are flat boards joined by big round discs (x 190 to 270 and x 940 to 1015, y 1180 to 1250); the two front legs end in one hoof. It reads as a puppet, not an animal.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "The pack strap (x 760 to 840, y 960 to 1230) passes behind the wrist and hangs on below; the closed fist beside it (x 830 to 920, y 1090 to 1180) grips nothing.",
+     "seen": "dense"
+    },
+    {
+     "kind": "muddy",
+     "note": "Wall, stair, bench, yard floor and wall top are all nearly the same dark grey, so the place takes a moment to read; the donkey is half hidden behind him.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A soft dark smudge lies alone on the ground at x 200 to 430, y 1620 to 1760, well away from his feet; it reads as a stain or a hole.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The hair is cut off in a straight vertical line on the right (x 765, y 510 to 610) and the beard has a sharp step at the left (x 470, y 910).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The yard has things that belong: a stair to the roof, a bench with tools, beam ends, a pack on the donkey.",
+   "mark": "WEAK",
+   "worst": "The donkey has the legs of a jointed wooden puppet, with round discs for knees, and the man's fist holds nothing.",
+   "sure": "high"
+  },
+  {
+   "n": 3,
+   "t0": 3.57,
+   "t1": 5.87,
+   "frame": "joseph_s03_f0141.jpg",
+   "shows": "A paper list titled WHO SPEAKS? ticks off Mary, Zechariah, Elizabeth and the shepherds with verses, then Joseph gets a red stamp: 0 WORDS.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The words 0 WORDS do not fit in the stamp: the 0 crosses the left border and the S the right one.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "The green ticks sit on top of the card's thin inner border line, and the line under the title is thin italic about 40 px high.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A clear idea, read at once; the ticks arrive one by one and the stamp is a real payoff.",
+   "mark": "FINE",
+   "worst": "The stamp's words are wider than its frame: the 0 and the S run over the red border.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 5.87,
+   "t1": 8.17,
+   "frame": "joseph_s04_f0210.jpg",
+   "shows": "A young woman in a red veil and blue dress looks down with folded hands, seen past the dark blurred back of a man's head.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The man's head (x 600 to 1080, y 1100 to 1900) is a dark ball with a bare skin-coloured nape; it hides her hands and belly, so nothing in the picture says pregnant.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "His head sits at the height of her waist although he stands taller than her in other shots, so he reads as a child or as sunk in the floor.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Her brows sit about 180 px above the closed eyes, which leaves a large blank band of skin; the veil ends are separate flat strips that do not hang from the veil.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The edge of the shadow under the door beam (x 815 to 940, y 380 to 400) is a row of saw teeth.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The label MATTHEW 1:18 starts at x 57, inside the strip tall phones cut off.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Her face is light against the red veil and stands out well; the cracked plaster wall has some life.",
+   "mark": "WEAK",
+   "worst": "The big dark blurred head covers her hands and waist, the part the line (is pregnant) is about.",
+   "sure": "medium"
+  },
+  {
+   "n": 5,
+   "t0": 8.17,
+   "t1": 9.27,
+   "frame": "joseph_s05_f0261.jpg",
+   "shows": "Close on the bearded man in daylight, brows up, hurt, in front of a house with beam ends.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "The beard is cut across at y about 1475: the light strands jump sideways and a sharp black corner sticks out at x 830. It looks like two pieces glued wrong.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The hair ends in a straight vertical cut at the left (x 140, y 650 to 850), and a skin-coloured wrinkle line is drawn over the fringe (y 745 to 780).",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The shadow edge under the roof beam (y 440 to 570) is a row of saw teeth on both sides of the head.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies across nose and moustache (y 1200 to 1290), the middle of the face.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The feeling reads: raised inner brows, a small turned-down mouth; blue sky and a real wall behind him.",
+   "mark": "WEAK",
+   "worst": "At this size the beard shows a break: a straight cut across it where the lower half is shifted sideways.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 9.27,
+   "t1": 11.47,
+   "frame": "joseph_s06_f0311.jpg",
+   "shows": "A bearded man sits up under a pale blanket in a dark room; a small oil lamp burns in a wall niche.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "The wall above and beside him (y 0 to 650, and the whole right side but the niche) is plain grey-brown with a single line on it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The blanket is one stiff shape with a V cut at the top; it does not lie on legs or on a bed, and both arms end behind it with no hands to be seen.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Two pale see-through ovals (x 225 to 410 and x 500 to 680, y 1525 to 1610) lie on the knees like discs, not like light on cloth.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption covers the mouth and moustache through the whole shot.",
+     "seen": "strip"
+    }
+   ],
+   "good": "The lamp is right for the period: plain clay, the flame at the tip of the nozzle, a small warm pool of light round it.",
+   "mark": "WEAK",
+   "worst": "More than half the frame is a bare dark wall, and the blanket stands in front of him like a stiff sack.",
+   "sure": "medium"
+  },
+  {
+   "n": 7,
+   "t0": 11.47,
+   "t1": 14.6,
+   "frame": "joseph_s07_f0391.jpg",
+   "shows": "A smiling angel with pale wings stands beside a man who sleeps sitting up under a blanket, in a dark room.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The oil lamp with its flame and shadow (x 624 to 675, y 975 to 998) belongs in the wall niche behind, but it is drawn in front of the wing and beside the angel's hand for the whole shot.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The angel's left wing cuts over the sleeping man's brow and ear (x 400 to 470, y 830 to 1070), as if it lay on his face.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The angel looks out to the right and smiles past the frame, not at the man; the hair is a helmet with two separate square blocks at the sides (y 690 to 880).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The bottom third is black and the wall is one bare grey sheet with two lines.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The label starts at x 50, inside the strip tall phones cut off; the right wing is cut by the frame edge.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Light angel against a dark room, a soft light from above that grows, and who speaks to whom is clear.",
+   "mark": "BAD",
+   "worst": "The little oil lamp from the wall behind is drawn on top of the angel: it hangs in the air on the wing beside the hand.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 14.6,
+   "t1": 15.6,
+   "frame": "joseph_s08_f0453.jpg",
+   "shows": "The bearded man lifts his head and opens his eyes: he wakes up.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "The wall is one plain brown sheet; only a black square niche shows at the right edge.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "The pale oval at the right (x 865 to 1080, y 1730 to 1815) lies half on the arm and half on the air, not on the blanket.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies over the nose and the top of the moustache.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The wrinkle lines are drawn over the hair (y 770 to 850).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The waking is a clear, quick action, tilted head to upright, and the line and the picture match.",
+   "mark": "FINE",
+   "worst": "A bare brown wall behind him.",
+   "sure": "medium"
+  },
+  {
+   "n": 9,
+   "t0": 15.6,
+   "t1": 16.5,
+   "frame": "joseph_s09_f0481.jpg",
+   "shows": "A woman in a red veil and a man stand with their backs to us in front of the open door of a house at dusk.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "Below the hair of the man there is a large bare skin-coloured shape (x 550 to 840, y 970 to 1105) where neck and hair should be; it looks like a blank face under a cap.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "From behind, all four hands hang as the same mitten, and the square sleeve tops lie on his back like two boards.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The line is that he does it, takes her home; in the picture two people stand side by side and only bob a little, none of them enters the door.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "The legs of the bench (x 890 to 1035) end at y 1380 on the floor with no shadow under them, so it seems to hang.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The house is solid: door, lintel, beam ends with long shadows, a work bench, a purple evening sky.",
+   "mark": "WEAK",
+   "worst": "The back of the man's head reads as a face with no features: a dark cap over a wide bare band of skin.",
+   "sure": "medium"
+  },
+  {
+   "n": 10,
+   "t0": 16.5,
+   "t1": 18.07,
+   "frame": "joseph_s10_f0518.jpg",
+   "shows": "By night a line of soldiers with torches and spears walks up a path toward a small town on a hill under a crescent moon.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The first soldier (x 555 to 605, y 700 to 875) is off the path, on the face of the hill; the path ends below him.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "Two pairs of soldiers stand almost in each other (x 780 to 835 and x 845 to 945), so legs and spears cannot be told apart.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The moon climbs into the end of the label (2:13) in the last third of the shot.",
+     "seen": "strip"
+    },
+    {
+     "kind": "other",
+     "note": "The dark part of the moon is a disc that sticks out past the moon's own edge on the right (x 910 to 927).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Everything below the caption is plain dark blue ground.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The danger reads at once: dark figures with orange rims against blue hills, lit windows in the town.",
+   "mark": "FINE",
+   "worst": "The front soldier walks beside the road on the bare hillside, and the soldiers at the back overlap into one clump.",
+   "sure": "medium"
+  },
+  {
+   "n": 11,
+   "t0": 18.07,
+   "t1": 19.77,
+   "frame": "joseph_s11_f0567.jpg",
+   "shows": "An old-style map: a red dashed line runs from Bethlehem past Gaza to Egypt, with a small round picture of a man, a donkey and a rider at its tip.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The title ribbon and THE GREAT SEA are cut by the frame edge until the last third; even then the words fill the ribbon to its ends.",
+     "seen": "strip"
+    },
+    {
+     "kind": "busy",
+     "note": "Names lie on hills and water (GALILEE on a hill, JUDEA against the Dead Sea) and the caption covers the mountains of Sinai.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The travellers' picture is about 110 px wide; the donkey and rider are hard to see on a phone.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "A ship sits on the end of the title ribbon (x 340 to 405, y 620 to 690).",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The label MATTHEW 2:13 starts at x 55, inside the strip tall phones cut off.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The route is drawn as we watch, the coast, the Dead Sea and the Nile are in the right places, and the view opens out onto Egypt.",
+   "mark": "FINE",
+   "worst": "The title ribbon is cut by the left edge for most of the shot, so it reads INTO EGYPT, and then T INTO EGYPT.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 19.77,
+   "t1": 21.63,
+   "frame": "joseph_s12_f0621.jpg",
+   "shows": "By night a man leads a donkey on a rope and a woman walks with a baby in her arms through a yard.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The donkey's legs are boards joined by large round discs (for example x 40 to 95, y 1100 to 1160 and x 535 to 655, y 1085 to 1190); the mane is a jagged dark block.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "In the first second the small oil lamp and its flame are drawn on top of the donkey's hind leg (x 200 to 235, y 1015 to 1035 at frame 600), with nobody holding it and nothing under it.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The shoes swing out past the hem and lie flat on the ground beside the dress (woman x 180 to 245 and 450 to 515, man x 990 to 1060 at frame 600), with no leg to join them.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The clay jar in front (up to 270 px wide and 540 px high) is a plain cone with a thick black edge; it is the largest thing in the frame and blocks the way of the people.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The white cloth forms an even ring round the baby's head (x 195 to 270, y 990 to 1060); on this baby it can be taken for a halo.",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "Wall, stair, floor and donkey are close in grey, and only the red veil stands out.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The flight reads at once, the baby lies safely in both arms, and the lead rope really runs from the bridle to his hand.",
+   "mark": "WEAK",
+   "worst": "The donkey walks on flat boards with round discs for knees, like a wooden puppet.",
+   "sure": "high"
+  },
+  {
+   "n": 13,
+   "t0": 21.63,
+   "t1": 22.4,
+   "frame": "joseph_s13_f0660.jpg",
+   "shows": "A gold crown with three stones drops onto a dark tiled floor in a pool of light and tips over.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "After the landing the crown turns slowly to about 20 degrees and stays so; nothing holds up the high left end, and it has no thickness to rest on.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "The shadow stays as a small oval at the left (under the high end) while the low right corner, which should touch the floor, has none.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat",
+     "note": "The crown is a flat card with no inside and no back rim, and the floor is a bare grid of thin lines that stops in the air at y 690.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "A zigzag crown with coloured stones is a storybook crown; a king of Herod's time wore a diadem, a cloth band tied at the back. The era card has no line on it, so this is from general knowledge.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A simple sign for a dead king without showing a body; bright gold on dark, it reads at once.",
+   "mark": "WEAK",
+   "worst": "The crown ends tipped with its low corner under the floor line and its shadow left behind at the other end; it hangs, it does not lie.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 22.4,
+   "t1": 24.73,
+   "frame": "joseph_s14_f0707.jpg",
+   "shows": "In a dark room an angel speaks beside the sleeping man, then fades away; the man wakes and stands up. A full moon shows in the doorway.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "While the angel is there, the lamp of the niche behind is drawn on top of the upper arm (x 587 to 630, y 878 to 896 at frame 684).",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "When he gets up the blanket turns see-through and is gone, his robe showing through it; nobody pushes it off.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "In the middle of the shot the angel is gone but its light still stands as a pale egg over wall and door (x 380 to 1080, y 50 to 1500).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The angel points away from the man, to the right, and stands with its back half to him.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The table and the jar in front have black edges 20 to 30 px thick, much heavier than any other line in the picture, and the food in the bowl is three black blocks.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The view outside is a flat field with rows of dark scratches and a brown sheet hanging in the door; nothing says Egypt but the label.",
+     "seen": "dense"
+    }
+   ],
+   "good": "Asleep, visited, awake, up: the whole story of the line is seen. The doorway with moon and blue night gives depth.",
+   "mark": "BAD",
+   "worst": "The oil lamp from the wall niche is drawn on the angel's sleeve, with its flame, like a badge.",
+   "sure": "high"
+  },
+  {
+   "n": 15,
+   "t0": 24.73,
+   "t1": 28.93,
+   "frame": "joseph_s15_f0805.jpg",
+   "shows": "A paper card: MATTHEW, the same Greek word three times, and three times HE GOT UP with the verse and what he did.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The caption crosses the card's lower edge (y 1200 to 1290), and at the end it nearly touches the last row (and came back home).",
+     "seen": "strip"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The card grows from about x 30 to the full width, so its sides are cut on tall phones; the words themselves stay inside.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "The Greek word is about 45 px high in thin italic, hard to read on a phone.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The best idea card of the video: large words, one row at a time, then all three light up yellow together.",
+   "mark": "FINE",
+   "worst": "The caption sits half on and half off the lower edge of the card.",
+   "sure": "high"
+  },
+  {
+   "n": 16,
+   "t0": 28.93,
+   "t1": 32.9,
+   "frame": "joseph_s16_f0927.jpg",
+   "shows": "In the sunny Temple court Mary, with Joseph behind her, speaks to a long-haired boy among bearded men; a quote card shows her words.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "Six figures in front stand with both arms hanging and the same mitten hands; the man behind the boy is hidden, with one eye beside the boy's hair.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The name JOSEPH lies on his dark hair and MARY on the top edge of her veil, about 28 px high; the boy has no name.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "A pale smear of light hangs in the sky along the left side of the Temple (x 300 to 340, y 300 to 640) and washes out its outline.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower quarter is bare paving.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The label LUKE 2:48 starts at x 53, inside the strip tall phones cut off.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The richest place in the video: white and gold Temple with the vine over the door, columns, teachers with blue corner signs on the mantles. Names over the heads help.",
+   "mark": "FINE",
+   "worst": "The people stand in a row with the same hanging hands; only Mary's one arm moves.",
+   "sure": "medium"
+  },
+  {
+   "n": 17,
+   "t0": 32.9,
+   "t1": 34.7,
+   "frame": "joseph_s17_f1014.jpg",
+   "shows": "The bearded man pushes a wood plane along a beam on a work bench in a sunny yard.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The back fist covers the heel of the plane, and the front fist (x 740 to 905, y 940 to 1105) sits past the front end, over the beam; neither wraps the tool.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The right arm grows out of the middle of the chest (x 510 to 600, y 745 to 830) and both sleeve tops are square boards laid on the body.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The wood shavings on the bench (x 755 to 860, y 1160 to 1190) are four equal little rings, like the number 9 written four times.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The stair behind is made of blocks as high as his forearm and more, too steep to climb.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The hair ends in a straight vertical cut at the right (x 605, y 215 to 320).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The work reads at once: a real bench with splayed legs, a beam, curls of wood, a barred window and a stair behind.",
+   "mark": "FINE",
+   "worst": "The two fists hide most of the plane, and the front one sits beyond its nose, on nothing.",
+   "sure": "medium"
+  },
+  {
+   "n": 18,
+   "t0": 34.7,
+   "t1": 36.23,
+   "frame": "joseph_s18_f1064.jpg",
+   "shows": "The bearded man gets up from his bed in a dim room while his blanket turns to glass and vanishes.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The blanket does not slide or get thrown off, it turns see-through; at the middle of the shot both hands and the belt can be seen through the cloth (x 330 to 780, y 1490 to 1810).",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The blanket stays put in the air as he rises through it, and its two pale ovals hang loose, one of them past its edge (x 260 to 410, y 1485 to 1540).",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "A bare brown wall fills the picture; the only other things are a small barred window and the end of a bolster.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The beard is cut across at y about 1315, with the lower part shifted and a jagged step at the left (x 425 to 445).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption covers the mouth in the first half.",
+     "seen": "strip"
+    }
+   ],
+   "good": "Up from the bed on the words gets up: the timing is right.",
+   "mark": "BAD",
+   "worst": "The blanket fades like a ghost: hands, belt and robe show through it, and then it is gone.",
+   "sure": "high"
+  },
+  {
+   "n": 19,
+   "t0": 36.23,
+   "t1": 38.67,
+   "frame": "joseph_s19_f1123.jpg",
+   "shows": "In a cave, Mary and Joseph stand on either side of a stone manger with the wrapped baby; a donkey looks in from the right.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The manger ends at y 1350, but the floor starts at y 1540; between them the wall and the robes can be seen. It has no legs and rests on nothing.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "The manger's shadow is a dark oval (x 200 to 860, y 1325 to 1380) that lies across her dress, his robe and the wall.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "Mary and Joseph have no feet: the robes end at y 1500 to 1525, above the floor line, and there is no shadow under them.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The oil lamp in the niche (x 880 to 1005, y 670 to 720) is as long as the donkey's head is high; it is a plain orange slab.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The donkey is only a head that comes out of the dark wall, touching Joseph's ear; no neck or body can be seen.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "Mary looks like another person than before: dot nose, gold stars and a gold hem on the veil. The white ring of cloth round the baby's head can be taken for a halo.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The straw is one thin row of sticks across the dark floor (y 1625 to 1665).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The Nativity is known in a second; warm cave light, a stone manger and not a wooden crib, the baby in the middle.",
+   "mark": "BAD",
+   "worst": "The manger hangs in the air in front of the two people; its shadow falls on their clothes instead of on a floor.",
+   "sure": "high"
+  },
+  {
+   "n": 20,
+   "t0": 38.67,
+   "t1": 41.57,
+   "frame": "joseph_s20_f1203.jpg",
+   "shows": "Close on Joseph beside the manger as he gives the boy his name: Jesus. The donkey is behind him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The caption (y 1200 to 1290, JESUS larger still) lies right over the mouth and moustache for the whole shot, so the naming is not seen.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The lamp behind his head (x 740 to 975, y 560 to 685) is as wide as a third of his head: a flat orange slab with a flame on it, hard to know as a lamp.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The beard is cut across at y 1280 to 1310 with the strands shifted, and the hair ends in a straight cut at the left (x 205, y 655 to 800).",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "Of the baby only the wrapped feet end is in the picture; it reads as a sack or a loaf, though he is the one being named.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The line JESUS = THE LORD SAVES runs over the lamp niche and touches the flame and the top of his hair; it is on screen for about half a second.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The donkey is again a head without a body, cut by the frame edge and half hidden by his head.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Warm and quiet, the face is large and gentle, and the last word lands with its meaning written above.",
+   "mark": "WEAK",
+   "worst": "The caption covers his mouth at the one moment in the video when his lips say a word.",
+   "sure": "medium"
+  }
+ ],
+ "videoNotes": [
+  "Drawn things from the back of the set land on top of the people: the oil lamp of the niche is on the angel's wing (7), on the donkey's leg (12) and on the angel's sleeve (14).",
+  "The blanket is never cloth: a stiff shape with two pale ovals on it (1, 6, 8, 14, 18), and it fades away instead of being pushed off (14, 18).",
+  "Joseph's head breaks when it is turned: a straight cut in the hair, a sideways step across the beard, wrinkle lines drawn over the fringe (1, 2, 5, 8, 12, 17, 18, 20).",
+  "Rooms by night are nearly bare: one dark wall, one line, one niche (1, 6, 7, 8, 18).",
+  "The donkey is a jointed puppet in 2 and 12, and another animal, a head without a body, in 19 and 20.",
+  "In the close shots the caption lies over the mouth or nose (5, 6, 8, 18, 20).",
+  "The verse labels start at x 50 to 65, inside the strip tall phones cut (4, 7, 10, 11, 12, 14, 16).",
+  "The 3D sets show saw-tooth shadow edges in daylight and very thick black edges on jars and tables near the camera (4, 5, 12, 14, 17).",
+  "Good: the lamp in 6 and 14 is of the right kind (plain clay, flame at the nozzle), the Temple court (16) is full and bright, and the two cards (3, 15) carry the idea clearly."
+ ],
+ "notSure": [
+  "Whether the soldiers in 10, and the people and the donkey in 12, slide over the ground: the camera moves too, and I only had 8 or 9 frames of each.",
+  "How far the plane in 17 really travels in one stroke: the hands and the plane keep together in the frames I pulled, but the stroke looks short.",
+  "What the brown sheet in the doorway of 14 is meant to be (a palm trunk or a curtain).",
+  "Flicker: I pulled dense frames, never every frame in a row, so I cannot rule it out anywhere.",
+  "Period of the crown in 13 is from general knowledge, not from the era card.",
+  "No docs/joseph/cards.md exists, so the season and hour the shots were meant to have are not written down."
+ ]
+}

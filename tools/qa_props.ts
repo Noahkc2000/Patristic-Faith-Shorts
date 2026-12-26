@@ -7,7 +7,9 @@
      5. the scatter rule: the same every time, in the room, at the edges, grouped, few, nothing overlapping, never a neat row */
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {PROP_CARDS, PROP_BY_ID, propSize, cardText, PROP_GROUPS} from '../src/props/kit/PropCards';
+import {PROP_CARDS as BASE_CARDS, PROP_CARDS_WORLD, PROP_BY_ID, propSize, cardText, PROP_GROUPS} from '../src/props/kit/PropCards';
+/** every card: the kit's own list and the pieces stage 6 added beside it (2026-12-26) */
+const PROP_CARDS = [...BASE_CARDS, ...PROP_CARDS_WORLD];
 import {ART} from '../src/props/kit/PropArt';
 import {heldKit, scatterRoom, footprint, SCATTER_RECIPES, PlaceKit, Room} from '../src/props/kit/PropKit';
 import {rigArm, RIG} from '../src/engine/hands/TwoHands';

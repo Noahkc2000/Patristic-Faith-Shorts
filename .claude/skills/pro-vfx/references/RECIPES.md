@@ -3,7 +3,7 @@
 Each recipe = cause → layers in draw order. `t = frame / fps`. Values are starting points; check at full size.
 
 **Lamp-lit room / manger at night** — set → `LightPool` (warm, `o` 0.35–0.5, flicker) under the lamp → characters with
-CharacterRig `light={{color:'#FFB25A', angle}}` facing the lamp → small `Flame` (w 18–26, h 40–60) at the lamp NOZZLE →
+CharacterRig `light={{color:'#FFB25A', angle}}` facing the lamp → small `LampFlame` (new videos; older: `Flame` w 18–26, h 40–60) at the lamp NOZZLE →
 `GraceMotes` only if it is a holy moment (manger) → `BokehField` near edges → wrap the shot in `Halation threshold 0.7`.
 
 **Brazier / Peter's denial fire** — `HeatHaze` just above the bowl → `LightPool` → people with fire `light` from the

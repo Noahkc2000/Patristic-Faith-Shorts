@@ -277,7 +277,26 @@ export const PROP_CARDS: PropCard[] = [
     'by the door of every house ("the thong of whose sandal", John 1:27)', ['closed shoes with laces', 'Roman army boots on a villager']),
 ];
 
-export const PROP_BY_ID: Record<string, PropCard> = Object.fromEntries(PROP_CARDS.map((p) => [p.id, p]));
+/* ------------------------------------------------------------------ added by stage 6 (2026-12-26), opt-in
+   Pieces the pass over every shot found missing. They are found by id like any other (`KitProp`, `heldKit`, `propCard`), but they
+   are NOT in `PROP_CARDS`: the kit sheet's pages and every scatter recipe stay exactly as they were. Their sheet: comp
+   `Stage6Pieces` (src/sheets/stage6/PiecesSheet.tsx). Their object cards in words: .claude/skills/object-truth/references/OBJECT_CARDS.md (stage 6). */
+export const PROP_CARDS_WORLD: PropCard[] = [
+  c('roundShield', 'Round shield (about 1000 BC)', 'soldiers', 'stage 6: the Sea Peoples\' round shields on the Medinet Habu reliefs', {w: 60, h: 60, d: 8},
+    'no measured one was found; on the reliefs it covers the body from chin to hip: use 55-65 cm', 'C', 'hide stretched over wicker or wood, a bound rim, a few bronze studs',
+    ['a ROUND flat face', 'a bound rim', 'a ring of studs', 'ONE grip in the middle, behind'], {how: 'by the one grip in the middle, the arm bent, the shield in front of the left side of the body', shape: 'bowl', d: 40, plan: 'one', grip: [0, 0.5], at: [-156, -292]}, 'lean',
+    'Philistines and Israel\'s fighters in the time of Saul and David (1 Samuel 17)', ['the big oval or the curved rectangular Roman shield: 600 to 1,000 years too late', 'a shield strapped along the forearm', 'a coat of arms painted on it']),
+  c('bronzeCap', 'Bronze cap helmet (about 1000 BC)', 'soldiers', 'stage 6: 1 Samuel 17:5 and 17:38 name a bronze helmet and give no shape', {w: 24, h: 17, d: 26},
+    'fitted to the skull, 20-22 cm inside; the shape is our choice', 'C', 'beaten bronze, dull gold-brown',
+    ['a plain round bowl', 'a raised band round the brow', 'a small knob on top'], {how: 'in both hands, or under one arm; on the head it sits high, the forehead bare', shape: 'ball', d: 96, plan: 'two', at: [0, -250]}, 'stand',
+    'Goliath, Saul, a few rich fighters; a levy man has a bare head or a cloth band', ['cheek plates and a neck guard (Roman, about 1,000 years later)', 'a brush crest', 'horns']),
+  c('drinkingBowl', 'Drinking bowl (clay)', 'vessels', 'stage 6: no measured clay cup was found; the working size is 8-12 cm across, 5-8 high', {w: 12, h: 6, d: 12},
+    'the wide end of the working size, so that it shows in a hand: 12 x 6 cm', 'C', 'plain thin clay, red-brown, a paler rim',
+    ['a wide shallow bowl', 'a small flat foot', 'a thin rim', 'no handle, no stem'], {how: 'on the upturned fingers and palm, the thumb at the rim: the whole bowl shows above the hand', shape: 'bowl', d: 46, plan: 'palm', grip: [-0.5, 0], at: [178, -300]}, 'stand',
+    'at a meal: wine was drunk from a bowl like this or from a cup; held like this it can be seen in a medium shot', ['a metal chalice with a stem', 'a glass', 'a bowl as wide as the face (that is a serving bowl)'], true),
+];
+
+export const PROP_BY_ID: Record<string, PropCard> = Object.fromEntries([...PROP_CARDS, ...PROP_CARDS_WORLD].map((p) => [p.id, p]));
 export const propCard = (id: string): PropCard => { const p = PROP_BY_ID[id]; if (!p) throw new Error(`prop kit: no object called "${id}"`); return p; };
 /** rig units (400 = 1 m) */
 export const U = 4;

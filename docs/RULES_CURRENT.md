@@ -336,3 +336,49 @@ the table has a viewer number, and no video has been made with it yet. The fresh
 5th frame with no time limit and no sound. The check cannot see a tilted camera. `ShotPresets.ts` (`HOLY.crossFar`,
 `reverenceIssues`) still allows a high angle on a holy figure, which CLAUDE.md C forbids: it is used by finished videos
 and was not touched; the new tools refuse it.
+
+## Added 2026-12-25 (stage 6): backgrounds, objects and every shot
+
+Measured first (`docs/research/CHARACTERS_2026-12/06_WORLD_DIAGNOSIS.md`): every shot of the ten finished videos that
+have a final mp4 was looked at by eye, 224 shots: 3 GOOD, 102 FINE, 104 WEAK, 15 BAD. The faults that repeat: a bare
+background (97 shots), words on the thing the line is about (85), flat people (80, not this stage), wrong physics (76),
+a held thing that cannot be seen (49), a floor that flashes (13, eleven of them in one video). Research and limits:
+`06_WORLD_RESEARCH.md`. The list for the owner: `06_FINISHED_VIDEOS_LIST.md` (nothing on it was repaired). Proof
+pictures: `out/characters/stage6/sheets/`, clips: `out/characters/stage6/clips/`. Report: `06_WORLD_REPORT.md` (same
+folder as the diagnosis). Everything here is OPT-IN for NEW videos: new files, new options, new kit cards. Finished
+videos keep what they have, and no old piece draws anything new.
+
+| Topic | Before | **Now (wins)** |
+|---|---|---|
+| Two surfaces in one place | "two set pieces never share one height or plane", kept by the builder | The same rule with a number: **2 cm apart** (`APART` in `src/engine/sets/KitWorld.tsx`). A ground under a paving goes down by `APART`, a mat or a pool of light on a floor goes up by it. Proven on a copy of the Furnace plain: 14 flashes in two seconds as it is, none with 2 cm. (The Synagogue set also has two floors at one height, but of one colour: three test clips do not flash, so its option `floorApart` is not needed.) `tools/qa_world.py` reports a floor that flashes (through `tools/qa_flicker.py`) |
+| Water that pours | a strip between two points, there at once; the level never moves | `pourAt` + `fillAt` (`src/engine/physics/WorldMotion.ts`) drawn with `PourArt`, `SplashArt`, `LiquidTop` (`src/engine/world/WorldFx.tsx`): the stream leaves the lip, falls in a curve, lands in a ring, the level rises by litres over area. **The lip is measured on a full-size still**: a held thing is drawn at the place the hand was solved to, not at the planned point (the proof shot was 14 units off and a fresh viewer wrote "The water does not touch the jug: it starts in the air") |
+| Fire | shapes that sway in place | `fireTongues` + `RisingFire`: born at the foot, rises, thins, breaks off; `SmokeArt` with soft puffs. A lamp or candle: `lampFlameAt` + `LampFlame` (2D) or `FlamePoint` (3D): nearly still, pointed. No `Math.random()`. Where the fire's foot is seen, say `fuel="logs"` on `<RisingFire>` (charred logs and coals): without it a fresh viewer wrote "a flat cut-out, sliced off straight at the floor, with no fuel". The mouth behind it still needs depth |
+| A thing set down, a thing that hangs | one speed and a dead stop; a hung thing that never moves | `setDownAt` (slows at the end, the shadow closes, a round foot rocks once) and `swingAt` (the period comes from the cord's length) with `ContactShade` and `Hang` |
+| A lamp in a wall niche | Kit `LampNiche`: a flat card on the wall, not a recess | For NEW shots, LIT only: `nicheOpening(...)` in the wall's `openings` + `<DeepNiche glow={0.4} s={1.75} />` (a real recess, a dark lamp against its own light, a pointed flame). Both fresh viewers saw a lamp in a glowing wall niche; the second still wrote "The lamp is a vague brown lump" and "The niche could be mistaken for a window". **Unlit it failed** ("The window looks broken"): do not use it unlit |
+| Light from a window on a floor | a round white spot | `<LightPatch />` (KitWorld): the window's shape, soft at the rim, with the bar of the frame. The one fresh viewer who saw it wrote "a patch of window light" (the older round spot had been read as "a patch of moonlight" too: not proven better, only truer in shape) |
+| Period headwear and arms | `head: 'crown'` (a ring of points) on the kings of Babylon and Persia in the finished videos; Roman kit cards only | New `Look.head` values: `'babylonCap'` (Neo-Babylonian king), `'persianCrown'` (a band of stepped battlements), `'featherBand'` (the ribbed Philistine headdress). **Use now: `persianCrown`. The other two wait for the owner's look:** the cap still hints at a wizard's hat and the headdress was called "a broom head or a cupcake case" by a fresh viewer, also after both were drawn again from photos of the reliefs. New kit cards: `roundShield`, `bronzeCap`, `drinkingBowl` (`PROP_CARDS_WORLD` in `src/props/kit/PropCards.ts`; the 71 old cards and their sheet are unchanged). Grades: `06_verify.md`, section 4 (the three head shapes A, every size C). `python tools/qa_world.py era --src src/<video> --era <id>` knows thirteen traps by name |
+| A small thing in a hand | a cup beside the cheek, a jug the size of a thumb | True size, on a plan from the kit (`heldKit`), whole, against a plain ground, above the caption band. The bowl on an open palm was named by both fresh viewers ("a small clay bowl of dark red liquid", "a small clay cup of dark red drink"), and both wrote that it "looks ready to tip": a hand that closes round a bowl does not exist yet |
+| Blending into the ground, a busy ground behind a head | by eye | `src/engine/world/ClearGround.ts`: `standsOut`, `groundFor` (a value step of 0.18), `quietZone`, `keepQuiet`, `dressNear`. Numbers only (`npx tsx src/engine/world/qa_clearground.ts`); **no proof picture uses it** |
+| Checking a draft's backgrounds and objects | `qa_frames.py` (blur, contrast), `qa_flicker.py` | Also **checklist step E2W** for new videos: `python tools/qa_world.py check <draft.mp4> --video <video> --probe out/qa/life/<Comp>_probe.json --json out/qa/world/<video>_world.json`. Six checks: EMPTY, DARK, STANDOUT, ZONE, FLICKER, ERA. A finished video prints REPORT ONLY. Step D3W names the new pieces |
+
+What this stage did NOT solve, so nobody claims it. **No proof picture passed the fresh eyes: 0 of 6 in the first look and
+0 of 6 after one repair; three seen again after the checker's repairs: 0 of 3.** A fresh AI viewer who saw old and new side by side, unnamed, found the new shot
+clearer in 3 of 6 and the better picture in 3 of 6: the pieces do not make a shot better by themselves. Every viewer named the subject (in the second look all six also said what happens); every viewer also named 5 to 8 faults. About
+half of them are the flat people (an ear on the cheek, no neck, arms that look stuck on, post legs). The other half are
+this stage's own: the sealed stone of the den is a "stone lid" but also a "table, drum or cake"; the lamp in its
+niche is small; a shield hides the hand that holds it; the shade edge of the light kit is stepped also with `edge` on.
+The check is weak: against the 224 marked shots it catches 23 of 97 empty ones, 5 of 12 muddy, 2 of 7 where a person
+blends in, 4 of 21 in a forbidden zone, 9 of 13 that flicker, and it has a line on 39 of the 105 good shots too
+(`python tools/qa_world.py measure`). It cannot see a thing that floats (only `qa_truemotion.py` can, for a marked
+thing), a wrong shape with a right name, or a shadow that reads as a second person. A set piece that stands NEARER than
+a person still cannot hide him (`Front` is all or nothing). The fresh viewers were AI viewers who saw one still each.
+
+**DECIDED 2026-12-26 under the owner's go-ahead (the independent reviewer and the coordinator's own eye agree), for NEW
+videos only.** USE: water that pours (`pourAt`, `fillAt`), the big fire (`RisingFire`, with `fuel="logs"` where its foot
+is seen), a thing set down (`setDownAt`), a thing that hangs (`swingAt`), `head: 'persianCrown'` for a king of Persia,
+and 2 cm between two surfaces (`APART`). Trusted checks: FLICKER and ERA; the other four only remind. AVAILABLE, not
+proven as a picture: smoke, the lamp flame, `DeepNiche` (lit only), `LightPatch`, the three kit cards, `ClearGround.ts`.
+**OFF until the owner has seen them:** `'babylonCap'`, `'featherBand'` (sheet `out/characters/stage6/sheets/G_new_pieces.png`),
+and the soft shade edge (`edge` on `<Lit>`). Not needed: the Synagogue option `floorApart`. To take any of it back:
+do not call the piece; a video without `out/qa/world/<video>_world.json` shows steps D3W and E2W as "not used".
+Checked by: `docs/research/CHARACTERS_2026-12/06_verify.md` (golden PASS, 0 changed, after the last edit under `src/`).

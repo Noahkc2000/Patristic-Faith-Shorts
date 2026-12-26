@@ -26,6 +26,7 @@ STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no sc
 # required:        True | False (only if the video has that thing) | 'grep:...' (required only where that is found: a step that is newer than
 #                  the finished videos is asked of the new ones and stays "not used" on the old ones)
 PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
+NEW_ONLY = ('E2W',)                                    # steps that stay "not used" on a finished video even when a result file lies there
 MOUTH_TRACK = 'grep:src/{v}/**/*.tsx::\\bsays='          # the mouth on the sound (stage 3, 2026-12-25): asked where a person speaks with `says=`
 PICTURE_BANK = r'grep:docs/{v}/beats.md::(?m)^[\s*\-]*PIC:\s*\S'   # the picture bank (stage 4, 2026-12-25): asked where the beat sheet has `PIC:` lines
 CAMERA_PLAN = 'file:docs/{v}/camera_plan.json'            # the camera plan (stage 5, 2026-12-25): asked where the video has one
@@ -118,6 +119,10 @@ STEPS = [
      'dropAt / tossAt / heavyAt / bodyMoveAt / jetAt (src/engine/physics/TrueMotion.ts) + <PhysMark id kind at floorY /> on each thing',
      ['grep:src/{v}/**/*.tsx::PhysMark|dropAt\\(|tossAt\\(|heavyAt\\(|bodyMoveAt\\(|jetAt\\('], False,
      'the time of a fall comes from its height, never typed; a heavy thing strains first and never stops dead; a person leans before rising; a thing without a PhysMark is invisible to the motion check; DONE here means one of the names is in the scene code, not that every thing uses it'),
+    ('build', 'D3W', 'Fire, water, a thing that hangs or is set down: from WorldMotion; a niche lamp and window light from KitWorld', 'object-truth, scene-detail, animation-physics',
+     'pourAt / fillAt / setDownAt / swingAt / fireTongues / lampFlameAt / smokeAt (src/engine/physics/WorldMotion.ts), drawn with src/engine/world/WorldFx.tsx; DeepNiche, LightPatch, APART (src/engine/sets/KitWorld.tsx)',
+     ['grep:src/{v}/**/*.tsx::pourAt\\(|fillAt\\(|setDownAt\\(|swingAt\\(|fireTongues\\(|RisingFire|LampFlame|SmokeArt|DeepNiche|LightPatch'], False,
+     'stage 6 (2026-12-26), opt-in: a stream leaves the LIP of the thing that is tipped (measure the lip on a full-size still: a held thing is drawn at the place the hand was solved to), lands in a ring and raises the level; a fire is born at its foot and its pieces rise; a calm lamp flame hardly moves; a hung thing swings with the period of its length; a fire whose foot is seen gets fuel="logs"; two surfaces never lie at one height (APART = 2 cm); DONE here means one of the names is in the scene code, not that the picture is right: no fresh viewer passed any of the six proof pictures'),
     ('build', 'D4', 'Camera from the one standard', 'shot-design', 'src/engine/camera/CameraStd.ts', ['grep:src/{v}/**/*.ts*::CameraStd|frameExact|camSpring|springMove'], False, 'every move says why'),
     ('build', 'D5', 'Words on screen from the kit', 'creative-visuals', 'src/engine/words/WordsKit.tsx (VerseCard, KeyWord, LampCaptions)', ['grep:src/{v}/**/*.tsx::WordsKit|VerseCard|LampCaptions'], True, 'sizes are never chosen by eye; place words, faces and key props by .claude/skills/phone-screen/PHONE_CARD.md'),
     ('build', 'D6', 'Sound planned from the scene', 'sound-design, viral-polish, channel-growth', 'planSound + src/engine/sound/Foley.ts; python tools/make_score.py --prompt-file docs/{v}/score_prompt.txt',
@@ -145,6 +150,10 @@ STEPS = [
      'npx tsx tools/qa_camera_draft.ts --video {v} --comp {c} --probe out/qa/life/{c}_probe.json --out out/qa/camera/{v}_camera.json',
      ['file:out/qa/camera/{v}_camera.json'], CAMERA_PLAN,
      'DONE here means the check was run, not that it passed: read its RESULT line. It FAILS a moving shot with no reason in the plan (REASON), a holy shot that is fast, punched, whipped or shaken (HOLY-MOVE) or looked down on (HOLY-HIGH), the main person, who was whole, cut by the edge during a move or at its end (CUT), a planted foot that slides under a following camera (SLIDE); it WARNS when a person comes in over the edge for 0.4 s or more (ENTERS), when most shots stand still or one move carries the video. It cannot see a tilted camera, and it does not judge whether the move helps: look at the clip. Uses the every-frame probe of step E2L; a video without a camera plan prints "not used"'),
+    ('qa', 'E2W', 'World check: empty, dark, a person who blends in, zones, flicker, period', 'frame-critic (the world check), object-truth',
+     'python tools/qa_world.py check out/{v}_v1.mp4 --video {v} --probe out/qa/life/{c}_probe.json --json out/qa/world/{v}_world.json --sheet out/qa/world/{v}_world.jpg',
+     ['file:out/qa/world/{v}_world.json'], PEOPLE_2027,
+     'stage 6 (2026-12-26). DONE here means the check was run, not that it passed: read its RESULT line. Every line is a place to LOOK, not a verdict: against the 224 shots marked by eye it caught 23 of 97 empty shots, 5 of 12 muddy ones, 2 of 7 where a person blends in, 4 of 21 in a forbidden zone and 9 of 13 that flicker, and it also has a line on 39 of the 105 good shots (python tools/qa_world.py measure). It FAILS only a floor that flashes and a period trap it knows by name (the period needs an ERA line in the cards). It cannot see a thing that floats, a wrong shape with a right name, a shadow that reads as a person, or anything drawn by hand in the scene; a finished video prints REPORT ONLY'),
     ('qa', 'E3', 'All checks in one', 'frame-critic', 'python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx', ['any:out/qa/{v}*_*.txt'], True, 'fix every FAIL and every real WARN; re-render only the changed frames'),
     ('qa', 'E3C', 'The first cut keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py out/qa/{c}_probe.json --words src/data/{v}_words.json --plan docs/{v}/shots.json', ['look'], True,
      'FAIL = the cut leaves the frame-0 person: fix it. NOT MEASURED (a 2D opening, or no cut in the probe) is not a pass: judge the cut by eye. One person = one stage name in every shot'),
@@ -318,6 +327,8 @@ def main():
                 req = bool(check(req, a.video, a.comp)[0])
             if all(r[0] is None for r in res):
                 state = 'LOOK'; look += 1
+            elif n in NEW_ONLY and not req:      # a trial run of the check on a finished video is not a use of stage 6
+                state = 'not used'
             elif all(r[0] for r in res if r[0] is not None):
                 state = 'DONE'; done += 1
             else:

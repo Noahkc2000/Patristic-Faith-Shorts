@@ -173,3 +173,31 @@ large/medium/small plant kits) · Penumbra Zone & Fiveable on mountain silhouett
 - A landscape still can take about 40 s to draw. A long shot of one is slow to render.
 - The checks compare the code with research numbers. No tool can say whether a place looks right: look at the stills.
 - Decided 2026-12-24, the owner can overrule: Christ's tomb keeps its round rolling stone (most tombs of the time had a square plug); the Last Supper is on mats and cushions round a low table.
+
+## What the pass over 224 shots found, and the pieces for a new shot (stage 6, 2026-12-26)
+WHY: every shot of the ten finished videos with a final mp4 was marked by eye
+(`docs/research/CHARACTERS_2026-12/06_WORLD_DIAGNOSIS.md`). 97 of 224 have a bare background or an empty lower third, 49 a
+held thing that cannot be made out, 13 a floor that flashes. Then six shots were built again and shown to fresh viewers
+twice. What they taught:
+1. **Fewer things, each one whole.** A piece that was "almost" something was read as something wrong: an unlit niche ("The
+   window looks broken"), a reed mat ("a hard, raised slab"), a seal ("a small dish sitting on top"), scrub ("Dark green
+   scraps ... unidentifiable"). Taking a thing out helped more often than adding one. Put in what the viewer can NAME in
+   one second.
+2. **Nothing behind the hand that holds, nothing behind the head.** `src/engine/world/ClearGround.ts` gives the numbers:
+   `standsOut(robeTones, ground)` (a value step of 0.18), `groundFor`, `quietZone(cam, feet)`, `keepQuiet(things, zones,
+   cam)`, `dressNear(feet, room, n, seed)`. Check: `npx tsx src/engine/world/qa_clearground.ts`. Numbers only: no proof
+   picture was made with it.
+3. **Two surfaces never at one height: 2 cm apart** (`APART` in `src/engine/sets/KitWorld.tsx`). The floor of Furnace
+   flashes in 11 of 24 shots, and in its code the ground and the paving have their tops at one height and that is the
+   cause: on a copy with the ground 2 cm lower the flashing was gone. (The Synagogue set does not flash: no option needed.)
+4. **One pattern on one floor.** `<Paving tex="plaster">` draws the joints alone; the default draws cracks under them and
+   read as "two floors".
+5. **Light from a window is the window's shape:** `<LightPatch pos w d rotY color amt />` (KitWorld), soft at the rim, with
+   the bar of the frame. The one fresh viewer who saw it wrote "a patch of window light". Lift it by `APART`.
+6. **A set piece that stands NEARER than a person cannot hide him.** People are drawn over the 3D set. Put such a thing in as
+   a 2D kit prop (`propChar3`) so it sorts with the people, or keep it behind them.
+7. **A shaped shadow on a wall behind a side-on person reads as a second person.** Keep `shapeShadows` off there.
+8. **Plain is clear, but plain is not better.** A fresh AI viewer saw old and new side by side, unnamed. The new shot was clearer in
+   3 of 6 and the better picture in 3 of 6. The furnace and Goliath lost both times: "scale, dark sky and glow", "depth, a camp
+   behind". So keep the depth, the light and the second layer of a place; take out only what nobody can name.
+All six proof pictures failed the fresh eyes: about half the faults were the flat people. Nothing here is proven with viewers.

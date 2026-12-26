@@ -1,0 +1,202 @@
+THE WORLD (stage 6 of the character upgrade), 2026-12-26: skill text for backgrounds, objects, object physics and the world check.
+PREPARED, NOT INSTALLED. Not yet read by the independent reviewer. After the review:
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/06_skill_fixes/world.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/06_skill_fixes/world.fix.txt
+Six blocks, all `append` (nothing existing is replaced).
+KNOWN from stages 1 to 5: the tool's ALLOWED list refuses these paths. Add the files to ALLOWED in
+tools/apply_skill_fixes.py, or paste each block by hand at the end of its file.
+Every command below was run once on 2026-12-26 and every name was read from the code.
+
+
+### append | .claude/skills/object-truth/references/OBJECT_CARDS.md | WORLD-1 the cards of stage 6
+<<<<<<< TEXT
+
+---
+## I. Cards of stage 6 (2026-12-26): period headwear, arms, a cup, a lamp in its niche
+Nobody looked at a real picture for these cards: the research read texts only. Before a video leans on one, LOOK:
+`python tools/ref_board.py "<thing>" --era <id>`. Grades: A = a museum object or relief with its own page, B = a scholar's
+summary, C = likely, not sourced. All of them on one sheet: comp `Stage6Pieces` (`src/sheets/stage6/PiecesSheet.tsx`).
+
+### I1 The cap of a king of Babylon (Nebuchadnezzar, Daniel 1 to 4)
+- SHAPE: a plain pointed cone cap with a long ribbon hanging at the back. Not the flat-topped Assyrian fez. Not a ring of points.
+- SIZE: not found. Ours stands about one head high: our choice, grade C.
+- CODE: `head: 'babylonCap'` on the person's look (`src/characters/Person.tsx`). Opt-in: nothing wears it unless a cast asks.
+- TRAPS: `head: 'crown'` (a ring of points) is a crown of the Middle Ages; the finished Furnace video has it and stays as it is.
+- SOURCE: B, Reade, https://journal.fi/store/article/view/52465/16275 ; A, the Tower of Babel stele,
+  https://www.schoyencollection.com/history-collection-introduction/babylonian-history-collection/tower-babel-stele-ms-2063
+
+### I2 The crown of a king of Persia (Darius, Daniel 6; Esther)
+- SHAPE: a gold band with a row of stepped battlements on top. Others at court wore the kind too: the crown alone does not say
+  "king". Say it with the purple robe, the gold belt and where he stands.
+- SIZE: height and number of steps not found. Ours: grade C.
+- CODE: `head: 'persianCrown'`, `headColor` for the gold.
+- TRAPS: the far rim is hidden while the crown sits on the head; shown, a fresh viewer wrote "The crown's back rim pokes out as
+  loose bits at both sides".
+- SOURCE: B, Araujo, https://periodicos.pucpr.br/pistispraxis/article/download/33033/27798/84777 ; B (weak),
+  https://www.iranicaonline.org/articles/crown-i
+
+### I3 The Philistine band of upright blades
+- SHAPE: one even row of stiff upright strips rising from a decorated band round the forehead. Probably not real feathers.
+- SIZE: one real bronze base (Portes, Greece) is nearly 16 cm high. The full height is not known.
+- CODE: `head: 'featherBand'`.
+- TRAPS: it is known from reliefs more than a century OLDER than David: for Goliath himself the text says only "a bronze
+  helmet" (1 Samuel 17:5), so on him it is our choice and we say so. A fresh viewer still could not name ours ("feathers,
+  leaves or a paper crown"): keep it off the main person until it has been drawn again from a board.
+- SOURCE: A for the relief (Medinet Habu), https://ancmed.ulb.be/details.php?row=319 ; B, Emanuel,
+  https://ancientportsantiques.com/wp-content/uploads/Documents/AUTHORS/SeaPeoples/Emanuel2017-SeaPeoples.pdf
+
+### I4 A round shield, a bronze cap, a clay drinking bowl (three new kit cards)
+- `roundShield`: 60 cm, wood and hide with a bronze boss. The Philistines' shields on the Medinet Habu relief are round. A,
+  https://library.biblicalarchaeology.org/images/bsba080402400ljpg/ . The size is ours (C).
+- `bronzeCap`: 24 x 17 cm, a plain round cap. The text gives no shape (1 Samuel 17:5, 17:38): grade C.
+- `drinkingBowl`: 12 x 6 cm, clay, no handle, no stem. No measured clay cup was found (C). A stone cup of the time: 7.5 high,
+  8 across (A, https://ibiblio.org/expo/deadsea.scrolls.exhibit/Community/stone.html).
+- CODE: `PROP_CARDS_WORLD` in `src/props/kit/PropCards.ts`, drawn by `src/props/kit/ArtWorld.tsx`; use them like any card
+  (`heldKit('drinkingBowl', ...)`, `propChar3('roundShield', ...)`). Check: `npx tsx tools/qa_props.ts`.
+- TRAPS: before Rome never the cards `helmet`, `gladius`, `ovalShield` (600 to 1,000 years too late). A metal chalice with a
+  stem is not a first-century cup. A bowl on an OPEN palm reads as "ready to tip": no hand that closes round a bowl exists yet.
+  A shield held in front hides the hand: turn the person so the grip arm shows, or let the shield stand on the ground.
+
+### I5 A lamp in a wall niche
+- SHAPE: the Herodian lamp is a round flat clay body with a large filling hole and a short nozzle that spreads like a spatula;
+  no handle; the flame stands at the TIP of the nozzle. 9 cm long, 6 to 7 across, 3 high; the flame 2 to 3 cm (C).
+- CODE: `nicheOpening(at, y)` in the wall's `openings` + `<DeepNiche pos rotY t glow={0.4} s={1.75} />`
+  (`src/engine/sets/KitWorld.tsx`). A real recess, a dark lamp against its own light, a pointed flame (`FlamePoint`).
+- TRAPS: use it LIT only. Unlit, a fresh viewer wrote "The window looks broken". The old `LampNiche` of the kit is a flat
+  card on the wall, not a recess. Lit, both viewers saw a lamp in a glowing wall niche, and the second still wrote "The
+  lamp is a vague brown lump" and "The niche could be mistaken for a window": at true size a lamp is small, so do not let
+  the story depend on reading it. Never right behind a head (it reads as a halo).
+- SOURCE: B, https://www.levantineceramics.org/wares/936-wheel-made-knife-pared-herodian-lamps ; A,
+  https://cojs.org/herodian_oil_lamp/
+- BOARD, looked at on 2026-12-26: `python tools/ref_board.py "oil lamp" --era roman_judea`. Its clay lamps of the first
+  century are 9.5 to 10.2 cm long and 2.9 to 3.5 cm high, which fits our size. But they are Roman lamps with a picture on
+  the disc, and bronze and glass lamps: not the plain lamp of a house in Judea. One record is Chinese, and one shows an
+  indecent scene: look at a board yourself before you show it to anybody.
+
+### I6 The stone jars of Cana (John 2:6-7)
+- Six large stone jars, 60 to 90 cm high (one measured jar: 72 x 38.5 cm), 75 to 115 litres each. Full, nobody lifts one:
+  servants fill them with jugs and draw with a dipper. A, same page as the stone cup; the large jars that MAY be the kind
+  at Cana: https://library.biblicalarchaeology.org/?p=106989
+- TRAPS: a jar tipped by one hand; wine that comes out of a jar nobody filled; a jug the size of a thumb.
+>>>>>>> END
+
+
+### append | .claude/skills/object-truth/SKILL.md | WORLD-2 the period traps a tool knows
+<<<<<<< TEXT
+
+## Period traps a tool knows by name (stage 6, 2026-12-26)
+`python tools/qa_world.py era --src src/<video> --era <era card id>` reads the scene code and names ten traps: `head: 'crown'`
+in an ancient era (WARN), a Roman or nasal helmet and the kit cards `helmet`, `gladius`, `ovalShield` before Rome (FAIL),
+`armor: 'mail'` before Rome (WARN), the card `coins` before about 600 BC (FAIL), `ossuary` and `waxTablet` out of their time
+(WARN). It finds a kit card only where the kit is called with it. It cannot see anything drawn by hand in the scene, a wrong
+shape with a right name, or a wrong place. In the ten finished videos it finds four (they stay as they are). The new period
+pieces to use instead are in `references/OBJECT_CARDS.md`, section I.
+>>>>>>> END
+
+
+### append | .claude/skills/scene-detail/SKILL.md | WORLD-3 a plain background that still says where we are
+<<<<<<< TEXT
+
+## What the pass over 224 shots found, and the pieces for a new shot (stage 6, 2026-12-26)
+WHY: every shot of the ten finished videos with a final mp4 was marked by eye
+(`docs/research/CHARACTERS_2026-12/06_WORLD_DIAGNOSIS.md`). 97 of 224 have a bare background or an empty lower third, 49 a
+held thing that cannot be made out, 13 a floor that flashes. Then six shots were built again and shown to fresh viewers
+twice. What they taught:
+1. **Fewer things, each one whole.** A piece that was "almost" something was read as something wrong: an unlit niche ("The
+   window looks broken"), a reed mat ("a hard, raised slab"), a seal ("a small dish sitting on top"), scrub ("Dark green
+   scraps ... unidentifiable"). Taking a thing out helped more often than adding one. Put in what the viewer can NAME in
+   one second.
+2. **Nothing behind the hand that holds, nothing behind the head.** `src/engine/world/ClearGround.ts` gives the numbers:
+   `standsOut(robeTones, ground)` (a value step of 0.18), `groundFor`, `quietZone(cam, feet)`, `keepQuiet(things, zones,
+   cam)`, `dressNear(feet, room, n, seed)`. Check: `npx tsx src/engine/world/qa_clearground.ts`. Numbers only: no proof
+   picture was made with it.
+3. **Two surfaces never at one height: 2 cm apart** (`APART` in `src/engine/sets/KitWorld.tsx`). The floor of Furnace
+   flashes in 11 of 24 shots, and in its code the ground and the paving have their tops at one height (read in the code,
+   not proven by a render). A NEW shot in the Synagogue set passes `opts={{floorApart: 1}}` to `<HeroSetShot>`.
+4. **One pattern on one floor.** `<Paving tex="plaster">` draws the joints alone; the default draws cracks under them and
+   read as "two floors".
+5. **Light from a window is the window's shape:** `<LightPatch pos w d rotY color amt />` (KitWorld), soft at the rim, with
+   the bar of the frame. The one fresh viewer who saw it wrote "a patch of window light". Lift it by `APART`.
+6. **A set piece that stands NEARER than a person cannot hide him.** People are drawn over the 3D set. Put such a thing in as
+   a 2D kit prop (`propChar3`) so it sorts with the people, or keep it behind them.
+7. **A shaped shadow on a wall behind a side-on person reads as a second person.** Keep `shapeShadows` off there.
+All six proof pictures still failed the fresh eyes (0 of 6, twice): about half the faults were the flat people, the rest are
+named in `06_WORLD_REPORT.md`. Nothing here is proven with viewers.
+>>>>>>> END
+
+
+### append | .claude/skills/frame-critic/SKILL.md | WORLD-4 the world check
+<<<<<<< TEXT
+
+## The world check (stage 6, 2026-12-26): `tools/qa_world.py`, for every NEW draft
+`python tools/qa_world.py check <draft.mp4> --video <video> --probe out/qa/life/<Comp>_probe.json --json out/qa/world/<video>_world.json --sheet out/qa/world/<video>_world.jpg`
+(checklist step E2W). One picture a shot, six checks. EVERY line is a place to LOOK, never a verdict:
+
+| Check | Sees | Cannot see | Against 224 shots marked by eye |
+|---|---|---|---|
+| EMPTY | one flat area of 30 % or more, or 60 % flat in all | whether the calm area is wanted | 23 of 97 caught; 3 false alarms in 66 clean |
+| DARK | the middle brightness under 20 % | a night that reads well | 5 of 12; 9 in 100 |
+| STANDOUT | a robe within a colour distance of 10 of what is around it (needs the probe) | skin, hair, a small held thing | 2 of 7; 4 in 65 |
+| ZONE | a head below y 1490 or 50 px from a side, a holding hand under the buttons (probe) | words; a thing with no hand on it | 4 of 21; 7 in 55 |
+| FLICKER | a floor or wall that flashes between two colours (through `tools/qa_flicker.py`) | a slow shimmer | 9 of 13; 4 in 103 |
+| ERA | ten period traps by name in the scene code (`--era`, or the `ERA:` line of the cards) | anything drawn by hand | 4 of 10 videos have one |
+
+Of the 119 shots an eye marked WEAK or BAD the tool has a line on 44, and it has one on 39 of the 105 good ones too: the
+whole table again with `python tools/qa_world.py measure`. So it does not replace the 12-point rubric above. Only FLICKER
+and the named ERA traps FAIL. A finished video (its scene code does not say `people="2027"`) prints REPORT ONLY.
+Also: `python tools/qa_world.py frame <picture...>` (EMPTY and DARK on stills), `python tools/qa_world.py cut <mp4> --out
+<dir>` (one picture a shot, to look at), `python tools/qa_world.py --self-test`.
+NOT in it: a thing that floats or passes through another (only `tools/qa_truemotion.py` sees that, and only for a thing
+with a `<PhysMark>`), a shadow that reads as a person, a wrong date on a calendar, a held thing that is hidden by the hand.
+Those were 50, 49 and 49 of the 224 shots: the eye is still the check.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | WORLD-5 the world pieces for a new video
+<<<<<<< TEXT
+
+## Backgrounds, objects and object physics (stage 6, 2026-12-26): opt-in, for every NEW Christian video
+Finished videos use none of it. Full rows: `docs/RULES_CURRENT.md`, "Added 2026-12-25 (stage 6)".
+- **Water that pours:** `pourAt` + `fillAt` (`src/engine/physics/WorldMotion.ts`) with `PourArt`, `SplashArt`, `LiquidTop`
+  (`src/engine/world/WorldFx.tsx`). MEASURE the lip of the tipped thing on a full-size still first: the kit draws a held
+  thing at the place the hand was SOLVED to, not at the planned point.
+- **Fire:** `fireTongues` + `RisingFire`, smoke `smokeAt` + `SmokeArt`. A lamp: `lampFlameAt` + `LampFlame` (2D) or
+  `FlamePoint` (3D). Give a big fire a bed of fuel and depth in its mouth: alone it read as "a flat cut-out".
+- **A thing set down, a thing that hangs:** `setDownAt` + `ContactShade`, `swingAt` + `Hang`.
+  Check: `npx tsx src/engine/physics/qa_worldmotion.ts`. A fall, a throw, a heavy lift stay with `TrueMotion.ts` (stage 3).
+- **A lamp in a niche, window light on a floor, surfaces 2 cm apart:** `nicheOpening` + `DeepNiche` (lit only),
+  `LightPatch`, `APART` (`src/engine/sets/KitWorld.tsx`).
+- **Period pieces:** `head: 'babylonCap' | 'persianCrown' | 'featherBand'`; kit cards `roundShield`, `bronzeCap`,
+  `drinkingBowl`. Cards with sources and traps: object-truth, `references/OBJECT_CARDS.md`, section I.
+- **The check:** checklist step E2W, `python tools/qa_world.py check ...` (frame-critic, "The world check"). Step D3W names
+  the pieces.
+- Six worked shots to copy from: `src/sheets/stage6/WorldStage6.tsx` (places: `Stage6Place.tsx`); the was / now sheets:
+  `out/characters/stage6/sheets/`. HONEST: no fresh viewer passed any of the six.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | WORLD-6 lessons of stage 6
+<<<<<<< TEXT
+
+## Stage 6, backgrounds and objects (2026-12-26): what twelve fresh AI viewers said about six proof pictures (one still each)
+- **0 of 6 passed, twice.** Every viewer named the subject and what happens. Every viewer also named 5 to 8 faults. A
+  picture that is understood is not yet a picture nobody faults.
+- **About half the faults are the people** (an ear on the cheek, no neck, arms that look stuck on, post legs, feet under a
+  long robe). A better room does not hide them. 80 of 224 finished shots have the same note.
+- **Name test for every object.** "I can't tell what the pale block is: parcel, chest, closed book or stone" (the sealed
+  stone of the den). If a stranger cannot name a thing, the line that needs it is lost: show it being USED, or bigger, or
+  with the one part that only it has.
+- **Taking out beats adding.** After the first look the repair took out an unlit niche, a mat, a door leaf, the coins, a
+  bench, a brook and the jars at the back wall. In the second look nobody wrote that a room was empty ("The place is
+  nearly empty" came in the first look, once); one thing was missed: fuel under the fire. What stays must be whole and
+  nameable.
+- **A stream starts at the lip.** The first repair left the water starting 14 units under the jug's mouth and a viewer saw
+  it at once. Measure on the still; do not trust the planned hand point.
+- **Gaze is the head, not the pupils.** The pupils move about 8 px. For "he looks down at the jar" turn and pitch the head
+  (`turn`, `pitch`) and set `lookX` / `lookY` to the end.
+- **A bowl on an open palm "looks ready to tip"; a shield in front hides its hand.** Both were said twice.
+- **The soft edge of the light kit (`edge` on `<Lit>`) was ON in all six pictures** and the shade edge was still called
+  "jagged". It is the light kit's own and was not changed here.
+- **The marks of a strict helper run one step hard.** In a second look at 15 of the 224 rows every fact was true, 10 marks
+  were the same and 5 were one step kinder. Read "53 % weak or bad" as an upper figure.
+>>>>>>> END

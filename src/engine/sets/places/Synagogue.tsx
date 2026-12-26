@@ -50,13 +50,17 @@ const CarvedStone: React.FC<{pos: [number, number, number]}> = ({pos}) => {
   );
 };
 
-const Hall: React.FC<SetProps> = ({t: _t, hour}) => {
+const Hall: React.FC<SetProps> = ({t: _t, hour, opts}) => {
+  // stage 6 (2026-12-26, OPT-IN): `opts={{floorApart: 1}}` on <HeroSetShot> lowers the ground under the paving by 2 cm. The two floors lay at ONE
+  // height (the rule: two set pieces never share one height or plane), which can flash as the camera moves. Without the option nothing changes.
+  // Tested 2026-12-26 (06_verify.md): three moving clips (bench, door, reader) do NOT flash with or without it: both floors have one colour here.
+  const groundY = opts && opts.floorApart ? -0.02 : 0;
   const {x, z, h, colX, colZ, colH, door, stone} = SYN, S = stoneSet(), late = hour === 'golden';
   const wins = (n: number, L: number): Opening[] => Array.from({length: n}).map((_, i) => ({at: ((i + 0.5) * L) / n, w: 0.5, h: 0.85, y: 3.75}));
   const J = {course: 0.36, color: S.joint, opacity: 0.45};
   return (
     <group>
-      <Ground x0={-x - 0.4} x1={x + 0.4} z0={-z - 0.4} z1={z + 0.4} color={S.floor} tex="stone" noClouds />
+      <Ground x0={-x - 0.4} x1={x + 0.4} z0={-z - 0.4} z1={z + 0.4} y={groundY} color={S.floor} tex="stone" noClouds />
       <Paving x0={-4.5} x1={4.5} z0={-6} z1={6} y={0} th={0.03} size={[0.95, 0.7]} color={S.floor} tex="stone" seed={3} noClouds />
       {/* thick stone walls; small openings high up let the daylight in */}
       <Wall a={[-x - 0.4, -z - 0.4]} b={[x + 0.4, -z - 0.4]} h={h + 0.5} t={0.8} color={S.wall} joints={J} shadow={false} seed={2} openings={wins(3, x * 2 + 0.8)} />

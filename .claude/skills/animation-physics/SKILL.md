@@ -178,5 +178,5 @@ Rules that go with it:
 
 What TIMING does NOT give (drawing work, still open): the slower kneel has only a small lean and no hand to the
 ground, and the robe changes its drawing on the first frame; the body rises as one piece with no push from the hands;
-big flames sway and do not rise; a stream is one even line with no splash. Say these in the delivery when a shot shows
+(big flames that rise and a stream with a splash exist since stage 6: RisingFire, pourAt + SplashArt.) Say these in the delivery when a shot shows
 them, and stage the shot so they are not the subject.

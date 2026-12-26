@@ -1,0 +1,937 @@
+{
+ "video": "wisemen",
+ "mp4": "out/wisemen_final.mp4",
+ "era": "roman_judea",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 0.93,
+   "frame": "wisemen_s01_f0014.jpg",
+   "shows": "Crowned kings with gifts stand by a baby in a manger in a wooden stable, under the words THREE KINGS AT A STABLE?",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The words say three kings but only two are whole: the third is a slice at the left edge (x 0 to 45), and Mary is a slice at the right edge (x 995 to 1080).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The old king's sleeves are two separate red tubes with ball tops laid on the beard; they do not join the shoulders.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The back points of the crowns touch the bottom edge of the headline (y 530 to 560), so words and crowns run together.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The Christmas-card picture is known at once; big crowned head, warm wall behind, gifts easy to name.",
+   "mark": "FINE",
+   "worst": "Only two of the THREE kings can be seen.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 0.93,
+   "t1": 2.47,
+   "frame": "wisemen_s02_f0051.jpg",
+   "shows": "Closer on the old white-bearded king as his little chest opens and gold shines; another king and an ox behind him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The baby is cut in half by the right edge (x 925 to 1080, y 1475 to 1655), under the buttons and in the bottom band.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The king's forehead lines run across his white hair above the crown band (x 370 to 520, y 750 to 770), and the arms are loose tubes from ball shoulders.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The chest sits on two small hand shapes crossed under it; no finger holds its sides, so it looks set on a shelf.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A clear small event: the lid opens and the gold lights up. The crowns go round the heads.",
+   "mark": "FINE",
+   "worst": "The baby cut in half at the right edge.",
+   "sure": "high"
+  },
+  {
+   "n": 3,
+   "t0": 2.47,
+   "t1": 4.6,
+   "frame": "wisemen_s03_f0106.jpg",
+   "shows": "The whole stable: three crowned kings with numbers 1, 2, 3 over them, a baby in a manger and a smiling Mary; the numbers are struck out.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The caption word lies over half of the baby's face (x 640 to 715, y 1175 to 1255) and stays over the manger in most of the shot.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "MATTHEW 2:1-12 is gold on a gold straw roof (y 240 to 275): weak contrast, and it starts at x 50, at the cut-off edge.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The ox's breath is a solid white blob hanging in the air beside its nose (x 695 to 800, y 1060 to 1125), like a ball of wool.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "The bottom third is one plain brown floor with no straw, stones or tracks.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The strike through 1, 2, 3 with NO NUMBER is understood without sound; everybody is in one picture.",
+   "mark": "FINE",
+   "worst": "The caption covers the face of the baby.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 4.6,
+   "t1": 5.57,
+   "frame": "wisemen_s04_f0152.jpg",
+   "shows": "The three men stand with their gifts as their crowns turn to ghosts, lift off and disappear.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "Half way through, the lifting crowns are pale overlapping ghosts (y 350 to 600) that read as smudges on the wall for a few frames.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "With the crown gone the old man has two pairs of brows: thick grey bars high on the forehead (y 785 to 830) and brown arches over the eyes.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "OR KINGS covers the open gold chest, the brightest thing he holds.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A clever, clear way to say 'not kings': the crowns simply leave. All three men and gifts are in the frame.",
+   "mark": "FINE",
+   "worst": "The double eyebrows on the old man in front.",
+   "sure": "high"
+  },
+  {
+   "n": 5,
+   "t0": 5.57,
+   "t1": 6.47,
+   "frame": "wisemen_s05_f0180.jpg",
+   "shows": "The stable fades away and the men, Mary and the manger are left standing outdoors under stars, with a hill town behind.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "OR STABLE lies over the baby's face and the middle of the manger.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The star's light is a laser-thin line with a pale column (x 740 to 800) that ends on the baby's wrap; it looks like a pole, and nobody near it is lit by it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The trees are flat umbrella shapes (x 45 to 170 and x 805 to 1080, y 550 to 660) like African savannah trees; hills round Bethlehem have olives, cypress and low scrub.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The people keep the warm indoor light of the stable after it has gone; the ground and hills are blue night.",
+     "seen": "strip"
+    }
+   ],
+   "good": "The stable leaving the picture says the line; the stepped flat-roofed hill town with lit windows is a good, fitting background.",
+   "mark": "FINE",
+   "worst": "The star beam looks like a thin pole standing on the baby.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 6.47,
+   "t1": 8.37,
+   "frame": "wisemen_s06_f0222.jpg",
+   "shows": "A chest of gold, a bowl of pale lumps and a white jar on a striped cloth; the camera slides along to the jar.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "Behind the gifts is only a brown glow: no room, wall or table edge. The top 700 px of the frame are bare.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "In the middle of the shot the chest is cut by the left edge and the jar by the right edge, so only the bowl is whole.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The dark red grains that should be the myrrh (x 825 to 1045, y 1200 to 1230) are one even wavy row and read as a string of beads.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The chest is a humped 'treasure chest' with a square lock plate, a much later pirate-chest shape.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Big, clean, bright objects; the slide ends on the jar just as the voice says tomb.",
+   "mark": "FINE",
+   "worst": "The gifts stand nowhere: a bare brown glow behind them.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 8.37,
+   "t1": 9.0,
+   "frame": "wisemen_s07_f0260.jpg",
+   "shows": "A white jar as tall as a doorway stands in front of a cut rock wall with a round stone and a dark opening.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "The jar (y 710 to 1310) is taller than the tomb door beside it (y 910 to 1265) and stands almost on the same ground line, so it reads as a man-high jar, not as a hand jar near the lens.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "The round stone is a perfect coin pasted on the wall: no channel, no contact shadow, no slot beside the door (object card B2: rough, in a cut channel).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The rock is one smooth brown loaf with the same crack pattern repeated; the bottom 600 px are bare dark earth.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "A half-arch shape on the wall at the left (x 0 to 215, y 315 to 500) is not a window, a niche or a rock.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "IN A TOMB covers the foot of the jar, so where it stands cannot be seen.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Jar, stone and dark door put the idea 'this belongs in a tomb' in one picture.",
+   "mark": "WEAK",
+   "worst": "The jar looks as big as the tomb door.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 9.0,
+   "t1": 11.47,
+   "frame": "wisemen_s08_f0307.jpg",
+   "shows": "Men in tall curled caps stand in a row at the right on a dark plain under a starry sky.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The great star, the reason they are there, is cut in half by the left edge (x 0 to 110, y 235 to 410) and slides further out during the shot.",
+     "seen": "strip"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The third man is cut by the right edge; all three stand crowded to the right.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The left half and the whole bottom are bare: one brown plain with a few curved lines, no tent, camel, pack, tower or instrument for men who study the stars.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The caps are pulled over the tops of the eyes and end in a curled tip, so the men read as garden gnomes; same stance, same two hanging fists.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "Two broad pale bands fall across the sky (x 0 to 480) from nothing; they are neither the star's light nor a Milky Way.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Strong clear cap colours against the blue; the outline of each man is easy to see.",
+   "mark": "WEAK",
+   "worst": "Gnome-like men looking at us while the star is cut off at the edge.",
+   "sure": "high"
+  },
+  {
+   "n": 9,
+   "t0": 11.47,
+   "t1": 13.47,
+   "frame": "wisemen_s09_f0374.jpg",
+   "shows": "Four men in the same curled caps, red, blue, purple and gold, stand in a row under the stars with the word STAR-WATCHERS.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "Like a school photo of garden gnomes: same cap, same front view, same hanging fists, and the gold bands cut off the tops of the eyes (y 830 to 900).",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "They are called star-watchers but nobody looks up, points or holds anything; no star is in front of them.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The soft forward cap is the old picture sign for magi, but here it is a stiff cone with a curl, without side flaps; the long robes hide the trousers of eastern riding dress (persia card: belted knee tunic, trousers, round cap that follows the skull).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "STAR-WATCHERS sits right on the tips of the blue and purple caps (y 555 to 605).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "No tents, animals or baggage behind them, only a bare plain and low flat hills.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Four, not three, is a quiet and right correction; the colours are clear on a phone.",
+   "mark": "WEAK",
+   "worst": "The caps make the wise men look like garden gnomes.",
+   "sure": "high"
+  },
+  {
+   "n": 10,
+   "t0": 13.47,
+   "t1": 15.6,
+   "frame": "wisemen_s10_f0436.jpg",
+   "shows": "An ox beside a wooden manger full of straw in a dark stable; a red cross appears.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The ox has no legs: its body stops in a straight line at the back edge of the floor (y about 1360), so it seems sunk into the ground.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The breath is a thick white blob that slides away in one piece and stays (x 510 to 750, y 990 to 1135 in the middle frame).",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The ox itself: an egg-shaped head with a round pink pig's snout and an angry brow, and a flat body with a hard dark patch at the shoulder.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies on the straw, the very place where the empty manger should be seen.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "A plank wall and a wooden trough on crossed legs are the Christmas-card stable; a manger there was usually stone or built into the house. It is shown here as the wrong picture, so this is small.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The loose straw is one straight strip across the floor (y 1465 to 1515); the rest of the wall and floor is bare.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The empty manger with a red cross says 'not here' without sound.",
+   "mark": "WEAK",
+   "worst": "The ox without legs, with a pig's snout and a white ball of breath.",
+   "sure": "high"
+  },
+  {
+   "n": 11,
+   "t0": 15.6,
+   "t1": 17.83,
+   "frame": "wisemen_s11_f0501.jpg",
+   "shows": "Two men in curled caps with a jar and a small chest stand in a house before Mary and a small boy.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "figure_ground",
+     "note": "The child, the one they came to see, stands half behind his mother's sleeve and hand: one eye and half the face are hidden, and the caption covers his body.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The words say 'they walk into a house', but nobody walks: the men are already inside and stand still for the whole shot.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The clay lamp in the wall niche (x 860 to 910, y 370 to 393) is about half as long as Mary's hand; such lamps are 10 to 13 cm (roman_judea card).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The doorway shows only an orange glow: no street, sky, animal or servant outside.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Mary's arms are blue tubes with ball tops hung on the front of the dress; they do not grow out of the shoulders.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The rounded treasure chest with a lock plate is a much later shape, and here it is meant as the true picture.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A right and warm room: plaster over stone, a lamp in a niche, clay jars, a reed mat; a toddler and not a baby. Each gift rests on the hands.",
+   "mark": "WEAK",
+   "worst": "The child is half hidden by his mother's arm.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 17.83,
+   "t1": 18.47,
+   "frame": "wisemen_s12_f0544.jpg",
+   "shows": "Closer on Mary with the small boy at her side, a man with a small chest at the left.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "figure_ground",
+     "note": "The caption says THE CHILD, but his mother's sleeve and hand cover half of his face, and the caption covers his chest. Mary is the bright, whole figure, not he.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Mary's arm hangs like a plank from a ball shoulder across the boy's cheek; her hand lies on nothing.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The purple man is only a slice at the left edge (x 0 to 75).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "A HOUSE - MATTHEW 2:11 runs from the bright doorway over the dark door post and the wall and starts at x 50, at the cut-off edge.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The room is right for the place and the boy's height fits about two years.",
+   "mark": "WEAK",
+   "worst": "On the word CHILD, half of the child's face is behind a sleeve.",
+   "sure": "high"
+  },
+  {
+   "n": 13,
+   "t0": 18.47,
+   "t1": 21.17,
+   "frame": "wisemen_s13_f0594.jpg",
+   "shows": "A sheet headed BY ORDER OF THE KING; the words about every boy two years old and under light up in red.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The gold thing under the sheet (x 675 to 960, y 1245 to 1335) should be Herod's crown, but it is a flat curved strip with dots; it reads as a belt or a bracelet.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies on top of that gold strip, so it is even harder to make out.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The scroll has a rod only on the right; the left side is a straight cut card, and the lower half of the sheet is empty.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "No hand, table edge, lamp or guard: above and below the sheet everything is nearly black for 2.7 s.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The sheet runs from x 50 to x 1043; its rod is at the edge that tall phones cut off.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The order is large and easy to read, and the red marks come with the voice.",
+   "mark": "WEAK",
+   "worst": "The gold strip nobody can recognise as a crown, half under the caption.",
+   "sure": "medium"
+  },
+  {
+   "n": 14,
+   "t0": 21.17,
+   "t1": 22.8,
+   "frame": "wisemen_s14_f0659.jpg",
+   "shows": "A star and a yellow time line over desert hills, ending at some pale boxes: STAR SEEN, UP TO 2 YEARS, MAGI ARRIVE.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The houses stand on a black sliver over a dip in the hill (x 690 to 1080, y 1060 to 1067): a gap shows between town and ground.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "Bethlehem is three small cream boxes with a yellow square in each, one box set across the other two; it reads as parcels or toy blocks.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "MAGI ARRIVE is printed over the top of the houses (y 940 to 980) and reaches x 1025, into the button side.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The gold chest hangs in the sky above the line, with a shadow under it in the air.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "Bare hills and a bare sand slope fill the bottom 45 %; no road, caravan or camel for a journey of months.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The time line is easy to follow and the evening sky has pleasant colour.",
+   "mark": "WEAK",
+   "worst": "The town is three loose boxes over a black gap.",
+   "sure": "high"
+  },
+  {
+   "n": 15,
+   "t0": 22.8,
+   "t1": 24.97,
+   "frame": "wisemen_s15_f0716.jpg",
+   "shows": "Back at the stable: three crowned kings with a bowl, a chest and a jar, with a big 3? above.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The 3? sits on the old king's hair and crown (y 480 to 535).",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The baby is at the right edge (x 910 to 1080, y 1170 to 1300), cut and under the buttons.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The arms are loose tubes with ball tops, clearest on the red king in front.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The same picture as shots 1 to 4 with nothing new happening in it.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The clearest view of the three kings: all whole, each with a gift that can be named.",
+   "mark": "FINE",
+   "worst": "The number sits on the king's head.",
+   "sure": "high"
+  },
+  {
+   "n": 16,
+   "t0": 24.97,
+   "t1": 26.4,
+   "frame": "wisemen_s16_f0770.jpg",
+   "shows": "Three pale gifts, a chest, a bowl and a jar, in a row on a red cloth; 3 GIFTS appears and they brighten.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "For more than half of the shot the gifts are see-through: the gold stripes of the cloth run right across the chest, the bowl and the jar (y 1118 to 1150).",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "Washed out like this they look faded and dirty brown in brown, while the voice speaks of them.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "No place at all: the top half is dark brown with dust specks, and the bottom third is bare cloth.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption covers the row of red myrrh grains.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The three gifts are apart, even and easy to count.",
+   "mark": "WEAK",
+   "worst": "The cloth stripes shine through the gifts like ghosts.",
+   "sure": "high"
+  },
+  {
+   "n": 17,
+   "t0": 26.4,
+   "t1": 28.0,
+   "frame": "wisemen_s17_f0816.jpg",
+   "shows": "First the chest of gold opens and shines, then a bowl of pale lumps sends up smoke: GOLD, FRANKINCENSE.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The smoke is three thick soft tubes that cross and bend with a corner (y about 260) and only sway from side to side; it does not rise, spread or thin out.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The dimmed chest and jar beside the bowl are see-through; the cloth stripe runs through the chest.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The lumps smoke in an open bowl with one orange fleck between them; there is no coal or burner to burn them on.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Only a brown glow behind the bowl.",
+     "seen": "frame"
+    }
+   ],
+   "good": "One thing at a time, large and in the middle; the pale lumps look right for frankincense and the sparkle sells the gold.",
+   "mark": "FINE",
+   "worst": "The smoke looks like bent soft tubes.",
+   "sure": "high"
+  },
+  {
+   "n": 18,
+   "t0": 28.0,
+   "t1": 28.7,
+   "frame": "wisemen_s18_f0850.jpg",
+   "shows": "A white stone jar with a red stopper, alone in warm light: MYRRH.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The word MYRRH covers the red grains, the real myrrh (x 230 to 520, y 1255 to 1290); only one grain shows.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The see-through bowl at the left edge has the cloth stripe running through it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The rim of the jar is two small white wings under a red cap; it looks like a little hat rather than a lip and a wax seal.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The jar is read in an instant: bright on dark, whole, with a shine and veins like alabaster.",
+   "mark": "FINE",
+   "worst": "The caption hides the myrrh itself.",
+   "sure": "high"
+  },
+  {
+   "n": 19,
+   "t0": 28.7,
+   "t1": 30.8,
+   "frame": "wisemen_s19_f0892.jpg",
+   "shows": "Folded and rolled white cloths and the white jar on a stone ledge in a grey stone room: BURIAL SPICE.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The cloths look like folded towels or mattresses with brown spots; the red grains on them are a wavy row like a caterpillar.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "The jar has a shadow under it, but the pile of cloth has none and sits on the edge of the ledge like a sticker.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The jar stands at x 775 to 975, y 645 to 1010: its right half is under the buttons.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The same crack pattern is printed twice on the wall and again below the ledge.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Cool grey after all the brown changes the mood; two bright objects, nothing in the way, the caption clear of them.",
+   "mark": "FINE",
+   "worst": "The burial cloths look like folded towels.",
+   "sure": "medium"
+  },
+  {
+   "n": 20,
+   "t0": 30.8,
+   "t1": 33.5,
+   "frame": "wisemen_s20_f0964.jpg",
+   "shows": "A sad grey-bearded man in white holds a round clay jar beside a low tomb door: YEARS LATER.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "The dark ground shadow is drawn over the front of his white hem (y 1370 to 1400), so the robe looks dirty or sunk in a hole; no feet can be seen.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "Two square fists are crossed in front of the jar; neither is under it, so nothing carries its weight.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The step in front of the tomb stops with a square end (x 563, y 1380 to 1400) and the pale front is a flat card on a smooth brown rock.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "A second pink mouth line and chin line are drawn on top of the beard (y 890 to 920).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The bottom quarter is bare dark earth; nobody else is at the burial.",
+     "seen": "frame"
+    }
+   ],
+   "good": "He stands out well, white on brown; the wet eyes and raised brows show grief; the low door is right for such a tomb.",
+   "mark": "FINE",
+   "worst": "The black shadow across the front of his robe.",
+   "sure": "high"
+  },
+  {
+   "n": 21,
+   "t0": 33.5,
+   "t1": 35.47,
+   "frame": "wisemen_s21_f1034.jpg",
+   "shows": "Closer on the grey-bearded man in white with the clay jar, named as NICODEMUS.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "At this size the dark oval over the hem (x 300 to 770, y 1615 to 1665) is plain to see: the shadow lies on the cloth, not under it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The fists are piled in front of the jar and do not support it; the caption then covers both hands and the lower half of the jar.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The body is one straight slab from shoulder to floor without feet, the sleeves are tubes with ball tops, and pink lip marks sit on the beard (y 890 to 935).",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "At both hips a white string of beads with a blue thread sticks to the outside of the robe (y 1365 to 1590); meant as tassels, it reads as a zip or a bone.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "'Carried in myrrh': he does not carry it anywhere, he stands still for two seconds.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The face carries real sorrow and the name label is clear; the blue corner marks on the mantle fit the period.",
+   "mark": "WEAK",
+   "worst": "The shadow drawn over the robe, and hands that do not carry the jar.",
+   "sure": "medium"
+  },
+  {
+   "n": 22,
+   "t0": 35.47,
+   "t1": 37.67,
+   "frame": "wisemen_s22_f1097.jpg",
+   "shows": "A grey-bearded man in a white tunic sits at a desk and writes by a small lamp, with scroll shelves and a night window behind.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The scroll ends on the shelves are plain cream balls in threes; they read as eggs.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "c. AD 180 is gold on the gold and cream shelf and runs into the top row of balls (y 255 to 330).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption covers both writing hands and the pen.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The clay lamp on the desk (x 150 to 207) is about as long as two of his fingers; it is tiny.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Black bar eyebrows under grey hair, and sleeves like two posts standing in front of the beard.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A full, believable room: shelves, window, ink pot, sheet and a warm pool of lamp light; the man stands out well.",
+   "mark": "FINE",
+   "worst": "The scrolls look like eggs on a shelf.",
+   "sure": "high"
+  },
+  {
+   "n": 23,
+   "t0": 37.67,
+   "t1": 40.47,
+   "frame": "wisemen_s23_f1172.jpg",
+   "shows": "Closer on the same man, IRENAEUS, BISHOP OF LYON, looking up from his writing.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The pen lies across the back of his closed fist (x 635 to 820, y 1400 to 1500); no finger holds it and the tip ends on his own hand, not on the sheet.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "Lines of writing grow across the sheet by themselves while the hand and pen stay still, far above the new lines.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "IRENAEUS is printed over the cream balls on the shelf, and BISHOP OF LYON touches his hair (y 310 to 350).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The arms are two bent tubes with ball tops hung in front of the beard; they do not belong to the body.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The writing is plain ruled lines, not letters.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A large calm face with a clear look and warm light.",
+   "mark": "WEAK",
+   "worst": "The writing appears by itself while the pen rests on the back of his hand.",
+   "sure": "high"
+  },
+  {
+   "n": 24,
+   "t0": 40.47,
+   "t1": 44.03,
+   "frame": "wisemen_s24_f1267.jpg",
+   "shows": "Mary and the small boy stand behind the chest, the smoking bowl and the white jar in the house.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The camera pushes in on the gifts and cuts off the top of Mary's head: from about frame 1290 the frame edge runs through her brows and later through her eyes.",
+     "seen": "dense"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "The boy, for whom the gold, the incense and the myrrh are named, is still half hidden behind his mother's sleeve.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The smoke from the bowl is a pale streak drawn straight over the child's robe and face, like a scratch on the picture.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The gifts have grown since they were held: the chest is now wider than the boy's body and the jar reaches a third of his height.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The givers are gone, and the whole bottom 45 % is one bare brown floor.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The humped treasure chest with a lock plate is a much later shape.",
+     "seen": "frame"
+    }
+   ],
+   "good": "All three gifts and the child in one picture; each gift lights up as it is named.",
+   "mark": "WEAK",
+   "worst": "Mary's head is cut off by the top of the frame.",
+   "sure": "high"
+  },
+  {
+   "n": 25,
+   "t0": 44.03,
+   "t1": 44.8,
+   "frame": "wisemen_s25_f1332.jpg",
+   "shows": "A tomb front with a low dark door and a round stone, the white jar beside the door, then a fast swing back to the stable.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "HIS GRAVE covers the top of the jar and the lower part of the door, so the last picture's two key things are both under the words.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The round stone is cut by the left edge (x 0 to 165); without it the pale square reads as a house front or an oven.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The rock is a smooth loaf with one crack pattern printed several times; the pale front is a flat card, and the step ends in a square cut (x 863, y 1385 to 1405).",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The jar is about two thirds as high as the tomb door, far bigger than the jar the wise man held in two hands.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The tomb is on screen for about half a second, then the kings are back while HIS GRAVE still stands over them.",
+     "seen": "dense"
+    }
+   ],
+   "good": "Ending on the jar at the tomb door is the right picture for the answer, and the swing joins the first frame.",
+   "mark": "WEAK",
+   "worst": "The answer picture is half a second long and its jar is under the caption.",
+   "sure": "high"
+  }
+ ],
+ "videoNotes": [
+  "Captions often lie on the one thing the line is about: the baby (3, 5), the gold (4), the straw (10), the child (11, 12), the myrrh (16, 18), the jar at the tomb (25).",
+  "The child Jesus is half hidden behind Mary's sleeve in every house shot (11, 12, 24).",
+  "Bare grounds: the bottom third to half is one plain brown floor or plain in most shots, and the gift shots have no place at all.",
+  "Arms are tubes with ball tops hung in front of the body (kings, Mary, Nicodemus, Irenaeus).",
+  "The curled caps are too stiff and sit over the eyes; the wise men read as garden gnomes (8, 9, less so in 11).",
+  "The gifts change size from shot to shot: hand-sized when held, door-high at the tomb (7), larger again on the floor (24).",
+  "The chest is a humped treasure chest of a much later time in every shot; the crowns are wrong on purpose (the legend picture) and sit well round the heads.",
+  "Smoke and breath are solid pale shapes, not vapour (3, 10, 17, 24).",
+  "There is no camel, pack or caravan anywhere, and Herod himself is never seen, only his order.",
+  "Strong points: the crowns and the stable fading out, the numbers struck through, the house interior, the clear bright gifts, colours that keep the men apart."
+ ],
+ "notSure": [
+  "Flicker: looked at 6 to 12 frames in ten shots and saw none, but not every frame was looked at.",
+  "Whether a phone viewer takes the big jar in shot 7 as near the lens rather than as a giant jar.",
+  "The exact dress of the magi is not known; the caps follow the old picture tradition, and the persia card is for an earlier time (539 BC on), so the dress fault is a judgement.",
+  "Whether the frankincense bowl is meant as wood or clay.",
+  "The umbrella trees in shot 5 may be meant as stone pines; they are small and dark."
+ ]
+}

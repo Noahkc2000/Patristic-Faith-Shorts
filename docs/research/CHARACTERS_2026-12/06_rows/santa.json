@@ -1,0 +1,680 @@
+{
+ "video": "santa",
+ "mp4": "out/santa_v2_final.mp4",
+ "era": "constantine_fathers, c18_c19, today",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 2.43,
+   "frame": "santa_s01_f0036.jpg",
+   "shows": "Santa stands in a plain room and looks at us; a gold line sweeps over him and he becomes a bald old bishop.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "Santa's clothes look unfinished: the hat tip has no white ball (about x 790, y 510), the red coat has no fur or buttons, and two red blobs lie on the white hat band (x 319 and 770, y 845).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The room is only a striped wall, a dark floor and one window. No fireplace, tree or chair is in the frame, though the light on him is a warm hearth light.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The headline lies over the top of the hat and the window edge, so the hat shape is half hidden.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "After the sweep the gold cross on the wall is cut by the frame top to a pale stub (x 510, y 0 to 125); the bishop stands before a plain gold wall that does not say church.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The bishop has two pairs of eyebrows (grey bars and tan arcs) and a small black loop on top of the bald head (x 575, y 605).",
+     "seen": "dense"
+    }
+   ],
+   "good": "Red against dark brown reads at once; the sweep from Santa to bishop (f 44 to 53) is a clear, honest event.",
+   "mark": "WEAK",
+   "worst": "Santa stands stiff with empty hanging hands in a bare room, and his hat and coat look unfinished, more like a garden gnome.",
+   "sure": "medium"
+  },
+  {
+   "n": 2,
+   "t0": 2.43,
+   "t1": 4.97,
+   "frame": "santa_s02_f0111.jpg",
+   "shows": "A dim stone wall with two tall candles and a gold grille low in the frame; a caption lies over the carved name.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "Both candle stands end on flat bars at y 1600 while the floor starts at y 1725, and no shadow or step carries them. They hang in front of the altar.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The pale pillars of the arch stop in the middle of the wall at y 605, with no base under them.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies on the carved name S. NICOLAUS (y 1165 to 1290) in all five strip frames, so the one thing that says whose tomb it is cannot be read cleanly.",
+     "seen": "strip"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The grille, which is the tomb itself, runs from y 1320 to 1665, much of it in the bottom 22 %.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "From y 0 to 1150 there is only faint brown brick. The crypt has no vault, columns, hanging lamps or people.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "A stranger sees a barred box, a gate or a grate; nothing in the picture says grave.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Candle flames sit on their wicks with a soft glow; the place label is clear.",
+   "mark": "WEAK",
+   "worst": "The candle stands float in front of the tomb, and the top two thirds of the picture is a dark empty wall.",
+   "sure": "high"
+  },
+  {
+   "n": 3,
+   "t0": 4.97,
+   "t1": 8.07,
+   "frame": "santa_s03_f0195.jpg",
+   "shows": "A skull on a dark blue grid with measuring points and dashed lines; at the end a gold line turns it into the old man's face.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The face after the sweep does not follow the skull: the head is wider and longer, and the points and lines are gone. The broken nose named in the claim sheet is not shown.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The lower jaw is one block with the skull; no jaw joint or gap is drawn.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The clearest picture in the video: a pale skull on dark blue, few lines, and the sweep explains the sentence.",
+   "mark": "FINE",
+   "worst": "The rebuilt face is just the same cartoon head, so the reveal shows little that came from the skull.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 8.07,
+   "t1": 10.23,
+   "frame": "santa_s04_f0274.jpg",
+   "shows": "An old bishop with a book raises his hand on a harbour quay at sunset, with red-roofed houses and ships behind him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat",
+     "note": "The water under the middle boat has a straight, hard-edged dark blue band (x 805 to 1060, y 710 to 735) and the sun's light on the sea is a stiff cone, so the sea reads as stacked cards.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The three pointed jars balance on their tips on flat paving, with no stand or wall to lean on (x 60 to 290, y 1455).",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The white band with red crosses is his icon look, not proved for about AD 300 (card constantine_fathers, sections 1 and 15). The card allows it by the owner's choice.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The richest set in the video: terraced houses with lit windows, ships, jars, a net, rope and a mooring stone; the figure is clear and stands on the ground.",
+   "mark": "FINE",
+   "worst": "The sea is cut into hard blue blocks under the boats.",
+   "sure": "high"
+  },
+  {
+   "n": 5,
+   "t0": 10.23,
+   "t1": 13.37,
+   "frame": "santa_s05_f0354.jpg",
+   "shows": "The same bishop closer, with his name, his town and the date above him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The two-line caption (y 1200 to 1400) covers the book and the holding hand; the label BISHOP OF MYRA runs from x 78 to 1000, just past the x 90 to 990 limits.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The same hard blue water bands and the light cone behind the boat (x 780 to 1010) are larger here.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Face, name and harbour read together; the labels are strong on the sky.",
+   "mark": "FINE",
+   "worst": "The caption covers the book and the hand that holds it.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 13.37,
+   "t1": 17.43,
+   "frame": "santa_s06_f0462.jpg",
+   "shows": "Santa's sleigh in front of a full moon is crossed out; a brown sack drops in and coins pop out beside it.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The sack lands in the middle of the night sky at y 1380 with a dark ground shadow and coins beside it, though there is no ground.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "The caption JUST GOLD lies across the middle of the sack from the moment it lands to the end of the shot; the legend label lies over it while it falls.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The coins slide out sideways as one flat row from behind a sack that is still tied shut.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "Both reindeer and their antlers are nearly lost where they leave the moon (dark on dark, from x 835); the front one goes toward the frame edge.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The sleigh on the moon and the red cross are understood in a blink.",
+   "mark": "WEAK",
+   "worst": "The word GOLD covers the sack, and the sack sits on the empty sky with a shadow under it.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 17.43,
+   "t1": 19.5,
+   "frame": "santa_s07_f0554.jpg",
+   "shows": "In a dark room an old man hides his face in his hands beside three young women in white head cloths.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "Below y 1450 there is only dark floor, and the walls are bare brown brick; only a cut-off mat and chest show.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The window is a dull tan grid with no night sky in it, yet a pale light beam falls from it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The three daughters have the same pose, the same hanging hands and a small flat line for a mouth while their father weeps.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The father's sleeves end in round tube ends on top of his beard, joined to no upper arm (x 130 and 305, y 1040).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The father's grief reads at once from the hands; the lamp in the wall niche is right, with its flame at the spout.",
+   "mark": "FINE",
+   "worst": "The room is dark and bare, and the three daughters stand like one copied figure with no feeling.",
+   "sure": "medium"
+  },
+  {
+   "n": 8,
+   "t0": 19.5,
+   "t1": 21.03,
+   "frame": "santa_s08_f0608.jpg",
+   "shows": "The three daughters close up, staring with blank faces under the words NO DOWRY = NO WEDDING.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "All three look straight out with the same flat mouth and limp hands. Two faces are cut in half by the sister in front.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The smooth head cloths with two tied tails read as long white or blond hair, so the girls can look old.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Behind them there is only dark brick and the edge of a plain chest.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The legend label, NO DOWRY and = NO WEDDING are stacked with almost no gap (y 170 to 430) and the caption repeats the word below: four blocks of words at once.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The three clothes colours tell the girls apart, and the faces stand out from the wall.",
+   "mark": "WEAK",
+   "worst": "Three blank, near-equal faces in a dark bare room: no worry, no wedding, nothing happens for two seconds.",
+   "sure": "medium"
+  },
+  {
+   "n": 9,
+   "t0": 21.03,
+   "t1": 22.87,
+   "frame": "santa_s09_f0658.jpg",
+   "shows": "Close view of the father with both hands over his eyes and a small lamp burning behind him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "Both sleeves end in round closed ends on the beard (x 410 and 740, y 1430), with no elbow or upper arm going to the shoulder.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The cut-off half figure of a daughter fills the right edge and says nothing.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The upper left is one lamp on a plain brown wall.",
+     "seen": "frame"
+    }
+   ],
+   "good": "One clear feeling, a light figure on a dark wall, and a correct small oil lamp in its niche.",
+   "mark": "FINE",
+   "worst": "The forearms look like loose tubes laid on the beard.",
+   "sure": "high"
+  },
+  {
+   "n": 10,
+   "t0": 22.87,
+   "t1": 25.0,
+   "frame": "santa_s10_f0718.jpg",
+   "shows": "At night a hooded old man outside a house throws a small bag up into an open window.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "Before the throw the fist lies over the bag, so only a brown corner shows (x 755 to 850, y 1410 to 1510). In the throw (f 726) the bag lies in front of an open palm and no finger holds it.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "Eyes, head and body never turn to the window; only the arm moves (f 718 to 749). The bag then turns in the opening and fades to dark instead of falling in.",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "The lamp inside is a dot in a flat brown disc with a visible edge (x 492, y 737), and it lights nothing (object card C4: no glow disc with a visible edge).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The wall and the street are plain; the door is flat boards without frame, handle or step.",
+     "seen": "frame"
+    }
+   ],
+   "good": "House, window, moonlit street and thrower are all in one clear picture; the bag's path into the window can be followed.",
+   "mark": "WEAK",
+   "worst": "He throws the gold without looking at the window: he stares away to the right the whole time.",
+   "sure": "high"
+  },
+  {
+   "n": 11,
+   "t0": 25.0,
+   "t1": 25.9,
+   "frame": "santa_s11_f0763.jpg",
+   "shows": "A brown sack tumbles through a window into a beam of moonlight and lands on the floor; a few coins show.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "Outside the bag is about as big as his fist; here it is over half as wide as the window (240 px against about 365 px).",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The room is bright orange here and almost black-brown in shots 7, 8 and 12. The beam is laid over the window, so the night sky turns to grey haze.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The coins pop out sideways from behind a tied sack after it has come to rest.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The best use of light in the video: the beam and the bright floor put the eye on the gold at once.",
+   "mark": "FINE",
+   "worst": "The bag has grown from fist size outside to a big sack inside.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 25.9,
+   "t1": 28.0,
+   "frame": "santa_s12_f0808.jpg",
+   "shows": "The father and his daughters stand still while a huge sack falls in front of them and lands at their feet.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "The sack is about 260 px wide, against a daughter's body of about 250 px and a head of about 380 px; the bag thrown in shot 10 was fist size.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The sack comes from the window in the wall behind them, yet it passes in front of two faces (about f 802) and lands in front of their feet.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Hands hang and eyes stay fixed during the fall and the landing; only mouths open and the bodies dip once.",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The youngest daughter is cut by the right edge in the whole shot; moon and window are cut at the top.",
+     "seen": "strip"
+    }
+   ],
+   "good": "NIGHT 2 and the second sack make the pattern clear; the people are well lit on a dark wall.",
+   "mark": "WEAK",
+   "worst": "The sack is as wide as a person and falls right past their faces, and nobody looks at it or moves a hand.",
+   "sure": "high"
+  },
+  {
+   "n": 13,
+   "t0": 28.0,
+   "t1": 31.5,
+   "frame": "santa_s13_f0892.jpg",
+   "shows": "A dark ghost-like man stands inside a black box beside a house; then he slides next to the hooded man, whose bag has just gone in.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "The hiding shadow is a hard-edged box (x 0 to 387, y 520 to 1855) that also runs down over the paving. It reads as a panel or a hole, and it simply fades away at about f 918.",
+     "seen": "dense"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "The father is dark brown on near black, with only eye glints showing; on a phone he is almost lost, though he is the subject of the line.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "From about f 918 to 926 (a quarter of a second) he slides several hundred pixels to the right, with no step.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "On CAUGHT HIM (f 940) he stands half behind Nicholas with his own hands together at his chest. Nicholas looks calmly away.",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "Nicholas, the thrower, is cut in half by the right edge until about f 920.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The bag is again behind the fist, and lies in front of an open palm as it goes.",
+     "seen": "dense"
+    }
+   ],
+   "good": "NIGHT 3 and the window repeat the pattern; the wall is a calm ground for the two heads.",
+   "mark": "BAD",
+   "worst": "The father hides in a flat black rectangle, then slides across the street, and the promised catch is never seen: no hand touches Nicholas.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 31.5,
+   "t1": 35.27,
+   "frame": "santa_s14_f1001.jpg",
+   "shows": "The hood is gone and the old man stands with open hands beside the house, pleading.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The hood is on at f 951 and gone at f 953: no hand, no cloth moving, no cloth left on the shoulders.",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "The window glows strong orange here, but in shot 13, the same moment, it was almost black.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "His left hand runs to x 1078, the very edge, and is cut near the end of the shot.",
+     "seen": "strip"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The upper arms are two flat boards set on top of the beard (x 490 and 810, y 1090).",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The cypress is a plain dark spindle that stands behind the paving line with no soil or trunk (x 990).",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The father who caught him is not in the picture, so he pleads with nobody.",
+     "seen": "strip"
+    }
+   ],
+   "good": "Open palms, tilted head and raised brows make a readable plea; the face is large and clear.",
+   "mark": "FINE",
+   "worst": "The hood vanishes from one moment to the next instead of falling back.",
+   "sure": "high"
+  },
+  {
+   "n": 15,
+   "t0": 35.27,
+   "t1": 38.47,
+   "frame": "santa_s15_f1106.jpg",
+   "shows": "A Bible verse card above three sacks of gold on the floor of the dark room.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The coins lie in a flat row at one height (x 860 to 1080, y 1590), as if laid out by hand, from sacks that are tied shut.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The line 'Jesus - English Standard Version' is small, thin and pale brown on cream (y 402); it cannot be read on a phone.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The floor and wall are bare; the mat and the chest are plain shapes cut by the edges.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The verse is large and clear, 'in secret' lights up on the word, and three sacks sum up three nights.",
+   "mark": "FINE",
+   "worst": "The coins run out in one straight line to the frame edge, away from closed sacks.",
+   "sure": "high"
+  },
+  {
+   "n": 16,
+   "t0": 38.47,
+   "t1": 40.3,
+   "frame": "santa_s16_f1181.jpg",
+   "shows": "The bishop stands before a plain gold wall with a question mark beside him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "The wall is one flat gold colour with cloud-like noise. No columns, curve, screen, altar or people say church (the era card gives columns, a lattice screen and a round end).",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The cross is cut by the frame top to a pale plank with one blue dot (x 658, y 0 to 212); nobody can tell what it is.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The lamp is a thin ring with flames that stand on nothing: no cups, no oil. The rod ends at a flame and is not joined to the ring (x 47, y 610 to 740).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The question mark touches the lamp ring and the flame.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Stiff front pose with both hands hanging, a double pair of brows and a black loop on the bald head.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Red and white on gold makes the figure stand out strongly.",
+   "mark": "WEAK",
+   "worst": "A plain gold wall and a still man with hanging hands: it does not read as a church, and nothing happens.",
+   "sure": "medium"
+  },
+  {
+   "n": 17,
+   "t0": 40.3,
+   "t1": 44.8,
+   "frame": "santa_s17_f1276.jpg",
+   "shows": "The bishop under a gold cross turns into Santa in a red room while three names stack up above him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The faded SINT NIKOLAAS and SINTERKLAAS lie over the cross, then over the window with houses and a tree, and mix with them. The small lines under them cannot be read on a phone.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "SANTA CLAUS and NEW YORK 1773 sit on the top of the hat (y 520 to 650).",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The two ring lamps hold flames with no cups, and each rod ends at a flame, not at the ring (x 47 and 1027).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Flat gold wall, then a bare striped room with only a rug and a window.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "Santa has a long red gown, no white ball on the hat and no fur on the coat; he looks like a gnome.",
+     "seen": "dense"
+    },
+    {
+     "kind": "period_place",
+     "note": "The label says New York 1773, but the picture is a storybook Santa in a cosy room; a viewer may think he looked like this in 1773.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The same body and pose in both halves shows the idea well: bishop becomes Santa.",
+   "mark": "WEAK",
+   "worst": "The old names fade to half-clear ghosts over the cross and the snowy window, so the chain of names, which is the answer, is hard to read.",
+   "sure": "high"
+  },
+  {
+   "n": 18,
+   "t0": 44.8,
+   "t1": 47.1,
+   "frame": "santa_s18_f1378.jpg",
+   "shows": "The hooded man, seen from behind, stands under a lit window at night and drifts to the right.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "He moves sideways to the right while his back stays square to us, with small sways and no clear step; it reads as gliding along the wall.",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "A wide warm pool lies on the street from edge to edge, much bigger than the small window could give.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "From behind he is a smooth brown capsule with two hands sticking out under the cape.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The wall, door and street are plain, with no steps, no plants and no street behind.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A calm, well composed night picture: warm window, blue wall, whole house and moon; the back view suits the line.",
+   "mark": "FINE",
+   "worst": "He does not walk away: he faces the wall and drifts sideways past it.",
+   "sure": "medium"
+  },
+  {
+   "n": 19,
+   "t0": 47.1,
+   "t1": 49.6,
+   "frame": "santa_s19_f1450.jpg",
+   "shows": "A snowy town at night, row on row of houses with lit windows, seen from above; then a whip to Santa.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat",
+     "note": "Six or seven straight rows of front-facing houses stand on flat snow bands, with no streets, paths or people and little size change.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "The two-line caption lies in the middle of the houses and windows (y 1200 to 1400).",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The yellow light patches lie under the houses as even bars, also where there is only a wall, not in front of the windows.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Warm windows on blue snow are pretty and read at once; more windows light up as the line starts, and the end runs into the first frame.",
+   "mark": "FINE",
+   "worst": "The houses stand in straight rows like wrapping paper, so it is one toy village and not the whole world.",
+   "sure": "high"
+  }
+ ],
+ "videoNotes": [
+  "The gold bag, the through-line of the video, changes size: fist size when thrown (shots 10, 13), as wide as a body when it lands (shots 11, 12, 15).",
+  "The gold itself is hardly seen: one yellow dot in the neck of a tied bag, and coins that slide out sideways in one flat row (shots 6, 11, 12, 15).",
+  "The bag is never truly held: a fist lies over it, or it lies in front of an open palm (shots 10, 13).",
+  "Bare, plain rooms: the father's house, the gold church wall and Santa's room are mostly one flat colour with a cut-off mat, chest or window.",
+  "People stand front-on with hanging hands and hardly react (shots 1, 7, 8, 12, 16, 17).",
+  "Moves are slides or jumps, not actions: the father slides in, the hood vanishes, Nicholas drifts sideways (shots 13, 14, 18).",
+  "Captions and labels cover the main thing: the tomb's name, the sack, the book, Santa's hat (shots 2, 5, 6, 17).",
+  "Ring lamps in the church carry flames on nothing, and the rod is not joined to the ring (shots 16, 17).",
+  "The window lamp and the room light change between shots of the same nights (dark in 10 and 13, bright in 14; the room dark in 7 and 12, orange in 11).",
+  "The bishop has two pairs of eyebrows and a black loop on the bald head in every bareheaded shot.",
+  "The legend label starts at about y 170, above the y 260 line, in shots 6 to 14. It is still readable in the frames.",
+  "Strengths: the harbour of Myra (shots 4, 5), the skull (3), the moonbeam on the gold (11) and the night town (19). The time and place of each part are clear."
+ ],
+ "notSure": [
+  "Whether the slides in shots 13 and 18 feel wrong at full speed, or pass as a fast punch and a slow walk; judged from still frames only.",
+  "Whether viewers read the head cloths of the daughters as hair; a guess from how they look.",
+  "Flicker of candles and lamps was not checked frame by frame, apart from ten frames of shot 2, which looked calm.",
+  "How close the grille and altar in shot 2 are to the real tomb in Bari; I did not compare them with a photograph.",
+  "How close his long pointed beard is to his icons; I did not compare them with an icon."
+ ]
+}

@@ -139,7 +139,7 @@ export type Look = {
   beardColor?: string;
   /** opt-in 2026-12-23: 'full' = seen from BEHIND a bearded man shows a filled mass of beard at each side of the jaw (the default is two thin slivers, which read as two strands of hair) */
   beardRear?: 'full';
-  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian' | 'pilleus' | 'santaCap'; // santaCap (2026-12-22, opt-in): fur band wrapping the brow, soft crown flopped to one side, a hanging bobble that swings by `headSwing` degrees // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
+  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian' | 'pilleus' | 'santaCap' | 'babylonCap' | 'persianCrown' | 'featherBand'; // babylonCap / persianCrown / featherBand (2026-12-26, stage 6, opt-in): the Neo-Babylonian king's pointed cap with its long ribbon, the Persian king's band of stepped battlements, the Philistine band of stiff upright strips: each WRAPS the skull; object cards in object-truth // santaCap (2026-12-22, opt-in): fur band wrapping the brow, soft crown flopped to one side, a hanging bobble that swings by `headSwing` degrees // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
   helm?: 'nasal' | 'roman' | 'romanCrest' | 'bronze'; // bronze (2026-12-17, opt-in) = Iron Age domed bronze cap sitting HIGH on the skull: the forehead stays bare (1 Sam 17:5, 49) // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
   short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
@@ -2880,6 +2880,104 @@ export const Person: React.FC<PersonProps> = ({
             {[-0.9, -0.45, 0, 0.45, 0.9].map((th, i) => { const {x, c} = pt(th); return c > 0.15 ? <ellipse key={i} cx={x} cy={BC + RY * c} rx={9 * c} ry={8} fill={['#2E5AA8', '#B0202A', '#1F7A4A'][i % 3]} stroke={INK} strokeWidth={3} /> : null; })}
             {/* the band presses into the hair: a soft shadow just under it */}
             <path d={`M ${band(-Math.PI / 2 - phi, Math.PI / 2 - phi, BH + 6).join(' L ')}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.16} />
+          </g>
+        );
+      }
+      case 'babylonCap': {
+        // the NEO-BABYLONIAN KING'S CAP (stage 6, 2026-12-26, opt-in; redrawn by the checker): a tall cap about one head high, its
+        // sides slightly full and narrowing to a small upright tip, a plain narrow edge at the brow (the stele of Nabonidus, British Museum 90837:
+        // grade A for the shape). Its colour (undyed felt) and the narrow ribbon close to the back of the neck are our choice (C).
+        const cc = look.headColor ?? '#CDBB93', band = look.headBand ?? '#A98A4E';
+        const o = turn * 30, rimF = HY - 52, rimS = HY - 8, W = HR + 8, tipX = 2 + o * 0.6, tipY = HY - HR * 2.02, ty = HY - HR * 0.84, tx = HR * 0.86;            // (tx, ty) = a point on the full side, clear of the skull
+        const side = (sd: number) => `C ${sd * (W + 5) + o * 0.3} ${HY - 48} ${sd * (tx + 12) + o * 0.35} ${ty + 34} ${(sd * tx + o * 0.4).toFixed(1)} ${ty.toFixed(1)}`;
+        const body = `M ${-W + o * 0.3} ${rimS} ${side(-1)} C ${-tx + 18 + o * 0.45} ${ty - 44} ${tipX - 40} ${tipY + 44} ${tipX - 15} ${tipY + 17} Q ${tipX - 9} ${tipY + 9} ${tipX - 9} ${tipY - 6}`
+          + ` Q ${tipX} ${tipY - 18} ${tipX + 9} ${tipY - 6} Q ${tipX + 9} ${tipY + 9} ${tipX + 15} ${tipY + 17} C ${tipX + 40} ${tipY + 44} ${tx - 18 + o * 0.45} ${ty - 44} ${tx + o * 0.4} ${ty} C ${tx + 12 + o * 0.35} ${ty + 34} ${W + 5 + o * 0.3} ${HY - 48} ${W + o * 0.3} ${rimS}`
+          + ` Q ${o * 0.5} ${rimF - 20} ${-W + o * 0.3} ${rimS} Z`;
+        const sd = turn > 0.05 ? -1 : 1;                                 // the ribbon shows on the side the head is turned AWAY from
+        const rx = sd * (W - 2) + o * 0.3;
+        return (
+          <g>
+            <mask id={`${uid}bcm`}><rect x={-400} y={-1100} width={800} height={1100} fill="#fff" /><circle cx={0} cy={HY} r={HR + 2} fill="#000" /></mask>
+            <g mask={`url(#${uid}bcm)`}>
+              <path d={`M ${rx - sd * 14} ${rimS - 14} C ${rx + sd * 10} ${HY + 30} ${rx + sd * 2} ${HY + 70} ${rx - sd * 6} ${HY + 128} L ${rx + sd * 14} ${HY + 130} C ${rx + sd * 24} ${HY + 70} ${rx + sd * 28} ${HY + 20} ${rx + sd * 6} ${rimS - 18} Z`}
+                fill={band} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            </g>
+            <path d={body} fill={cc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d={`M ${tipX + 9} ${tipY + 26} L ${tx - 6 + o * 0.4} ${ty} Q ${W + o * 0.3} ${HY - 44} ${W - 6 + o * 0.3} ${rimS - 10} L ${W * 0.56 + o * 0.3} ${rimS - 30} Q ${W * 0.6 + o * 0.3} ${HY - 90} ${tipX + 2} ${tipY + 40} Z`} fill="#000" opacity={0.15} />
+            <path d={`M ${-tx * 0.72 + o * 0.4} ${ty - 8} L ${tipX - 12} ${tipY + 56}`} fill="none" stroke="#fff" strokeWidth={7} opacity={0.22} strokeLinecap="round" />
+            <path d={`M ${-W + o * 0.3} ${rimS} Q ${o * 0.5} ${rimF - 20} ${W + o * 0.3} ${rimS} L ${W - 1 + o * 0.3} ${rimS - 16} Q ${o * 0.5} ${rimF - 37} ${-W + 1 + o * 0.3} ${rimS - 16} Z`} fill={band} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+            <path d={`M ${-W + o * 0.3} ${rimS + 4} Q ${o * 0.5} ${rimF - 14} ${W + o * 0.3} ${rimS + 4}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.16} />
+          </g>
+        );
+      }
+      case 'persianCrown': {
+        // the PERSIAN KING'S CROWN (stage 6, 2026-12-26, opt-in): a gold band that wraps the skull, its upper edge cut into STEPPED
+        // BATTLEMENTS all the way round (Darius at Behistun; grade B). No tall points with balls, no coloured gems: small rosettes on the band.
+        const gold = look.headColor ?? '#D8A83A', goldD = '#A87A22', goldL = '#F6DC8A';
+        const RX = 129, RY = 15, BC = HY - 66, BH = 26, PH = 34, phi = turn * 0.55;
+        const pt = (th: number) => ({x: RX * Math.sin(th + phi), c: Math.cos(th + phi)});
+        const band = (from: number, to: number, off: number) => {
+          const n = 24, a: string[] = [];
+          for (let i = 0; i <= n; i++) { const th = from + (to - from) * i / n; const {x, c} = pt(th); a.push(`${x.toFixed(1)} ${(BC + RY * c + off).toFixed(1)}`); }
+          return a;
+        };
+        const front = [...band(-Math.PI / 2 - phi, Math.PI / 2 - phi, BH), ...band(Math.PI / 2 - phi, -Math.PI / 2 - phi, -BH)];
+        const steps = Array.from({length: 10}).map((_, i) => i * Math.PI / 5);
+        // only the near half of the ring gets its battlements drawn: the far ones stand behind the skull, and at the two ends they showed as thin spikes
+        const merlon = (th: number, key: string, far: boolean) => {
+          const {x, c} = pt(th); const w = 27 * Math.max(0.3, Math.abs(c)); const yb = BC + RY * c - BH + 3;
+          return <path key={key} d={`M ${x - w} ${yb} L ${x - w} ${yb - PH * 0.36} L ${x - w * 0.62} ${yb - PH * 0.36} L ${x - w * 0.62} ${yb - PH * 0.7} L ${x - w * 0.28} ${yb - PH * 0.7} L ${x - w * 0.28} ${yb - PH} L ${x + w * 0.28} ${yb - PH} L ${x + w * 0.28} ${yb - PH * 0.7} L ${x + w * 0.62} ${yb - PH * 0.7} L ${x + w * 0.62} ${yb - PH * 0.36} L ${x + w} ${yb - PH * 0.36} L ${x + w} ${yb} Z`}
+            fill={far ? goldD : gold} stroke={INK} strokeWidth={5} strokeLinejoin="round" />;
+        };
+        const k = look.headLift ?? 0;
+        return (
+          <g opacity={1 - k} transform={`translate(0 ${-130 * k * k})`}>
+            <mask id={`${uid}pcm`}><rect x={-400} y={-1000} width={800} height={900} fill="#fff" /><circle cx={0} cy={HY} r={HR + 16} fill="#000" /></mask>
+            <g mask={k > 0.05 ? undefined : `url(#${uid}pcm)`} display={k > 0.05 ? undefined : 'none'}>
+              <path d={`M ${band(Math.PI / 2 - phi, 3 * Math.PI / 2 - phi, -BH).join(' L ')}`} fill="none" stroke={goldD} strokeWidth={12} strokeLinecap="round" />
+            </g>
+            {steps.filter((th) => pt(th).c >= 0.32).map((th, i) => merlon(th, `f${i}`, false))}
+            <path d={`M ${front.join(' L ')} Z`} fill={gold} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <path d={`M ${band(-Math.PI / 2.6 - phi, Math.PI / 2.6 - phi, -BH + 7).join(' L ')}`} fill="none" stroke={goldL} strokeWidth={4} opacity={0.8} />
+            {[-1.0, -0.5, 0, 0.5, 1.0].map((th, i) => { const {x, c} = pt(th); return c > 0.15 ? <g key={i}><circle cx={x} cy={BC + RY * c + 3} r={8 * c + 1} fill={goldL} stroke={INK} strokeWidth={3} /><circle cx={x} cy={BC + RY * c + 3} r={2.6} fill={goldD} /></g> : null; })}
+            <path d={`M ${band(-Math.PI / 2 - phi, Math.PI / 2 - phi, BH + 6).join(' L ')}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.16} />
+          </g>
+        );
+      }
+      case 'featherBand': {
+        // the PHILISTINE HEADDRESS (stage 6, 2026-12-26, opt-in; redrawn by the checker): a broad patterned band round the brow and, standing
+        // on it, ONE closed brush of many thin stiff ribs that widens a little to an even, slightly rounded top; a flap behind the
+        // neck and a chin strap (the captives at Medinet Habu: grade A for the relief). What the ribs were is not known (reeds,
+        // leather, stiffened hair or feathers): so no loose blades, no pointed tips, nothing that waves. The brown is our choice (C).
+        const strip = look.headColor ?? '#8A6E4A', ribC = '#4E3922', bandC = look.headBand ?? '#6E4426';
+        const RX = 128, RY = 14, BC = HY - 66, BH = 19, phi = turn * 0.55;
+        const pt = (th: number) => ({x: RX * Math.sin(th + phi), c: Math.cos(th + phi)});
+        const band = (from: number, to: number, off: number) => {
+          const n = 24, a: string[] = [];
+          for (let i = 0; i <= n; i++) { const th = from + (to - from) * i / n; const {x, c} = pt(th); a.push(`${x.toFixed(1)} ${(BC + RY * c + off).toFixed(1)}`); }
+          return a;
+        };
+        const L = -Math.PI / 2 - phi, R = Math.PI / 2 - phi, N = 36;
+        const front = [...band(L, R, BH), ...band(R, L, -BH)];
+        const foot = (u: number) => { const {x, c} = pt(L + (R - L) * u); return [x, BC + RY * c - BH + 5]; };
+        // the ribs are spread evenly across the picture (not round the ring): at the two ends they would crowd into one black line
+        const rib = (i: number) => { const x = -1 + (2 * i) / N, c = Math.sqrt(Math.max(0, 1 - x * x)); return {x0: RX * x, y0: BC + RY * c - BH + 5, x1: RX * x * 1.15, y1: BC - BH - 60 - 24 * c}; };
+        const top = Array.from({length: N}).map((_, i) => { const a = rib(i), b = rib(i + 1); return `Q ${((a.x1 + b.x1) / 2).toFixed(1)} ${((a.y1 + b.y1) / 2 - 6).toFixed(1)} ${b.x1.toFixed(1)} ${b.y1.toFixed(1)}`; }).join(' ');
+        const sd = turn > 0.05 ? -1 : 1;
+        return (
+          <g>
+            <mask id={`${uid}fbm`}><rect x={-400} y={-1100} width={800} height={1100} fill="#fff" /><circle cx={0} cy={HY} r={HR + 2} fill="#000" /></mask>
+            <g mask={`url(#${uid}fbm)`}>
+              <path d={`M ${sd * (RX - 22)} ${BC} L ${sd * (RX + 2)} ${BC} Q ${sd * (RX + 20)} ${HY + 10} ${sd * (RX + 4)} ${HY + 66} L ${sd * (RX - 40)} ${HY + 72} Z`} fill={bandC} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            </g>
+            <path d={`M ${foot(0).map((v) => v.toFixed(1)).join(' ')} L ${rib(0).x1.toFixed(1)} ${rib(0).y1.toFixed(1)} ${top} L ${foot(1).map((v) => v.toFixed(1)).join(' ')} L ${band(R, L, -BH + 6).join(' L ')} Z`} fill={strip} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <path d={Array.from({length: N - 1}).map((_, i) => { const r = rib(i + 1); return `M ${r.x0.toFixed(1)} ${r.y0.toFixed(1)} L ${r.x1.toFixed(1)} ${(r.y1 + 4).toFixed(1)}`; }).join(' ')} fill="none" stroke={ribC} strokeWidth={2.6} strokeLinecap="round" />
+            <path d={`M ${front.join(' L ')} Z`} fill={bandC} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            {[-BH + 7, BH - 7].map((off) => <path key={off} d={`M ${band(L + 0.08, R - 0.08, off).join(' L ')}`} fill="none" stroke="#C2A066" strokeWidth={3} />)}
+            <path d={`M ${Array.from({length: 27}).map((_, i) => { const th = L + 0.16 + ((R - L - 0.32) * i) / 26, {x, c} = pt(th); return `${x.toFixed(1)} ${(BC + RY * c + (i % 2 ? 6 : -6)).toFixed(1)}`; }).join(' L ')}`} fill="none" stroke="#C2A066" strokeWidth={3.4} strokeLinejoin="round" />
+            {/* the chin strap, down both cheeks */}
+            {[-1, 1].map((q) => <path key={q} d={`M ${q * (HR - 4) + turn * 14} ${BC + 14} Q ${q * (HR + 2) + turn * 18} ${HY + 40} ${q * (HR * 0.62) + turn * 24} ${HY + HR * 0.86}`} fill="none" stroke={bandC} strokeWidth={6} strokeLinecap="round" />)}
+            <path d={`M ${band(L, R, BH + 5).join(' L ')}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.16} />
           </g>
         );
       }

@@ -194,3 +194,77 @@ marked (convention) follows the icon tradition rather than archaeology.
 ## H. How to add a card
 Copy a block, fill every line, cite 2 sources, and add the TRAPS you or the owner found. If the owner corrects an object, the
 correction goes into TRAPS AND the CLAUDE.md Corrections log.
+
+---
+## I. Cards of stage 6 (2026-12-26): period headwear, arms, a cup, a lamp in its niche
+For the three headdresses photos of the real reliefs were looked at. For the shield, the cap and the bowl: texts only. Before a
+video leans on one, LOOK: `python tools/ref_board.py "<thing>" --era <id>`. Grades: A = a museum object or relief with its own page, B = a scholar's
+summary, C = likely, not sourced. All of them on one sheet: comp `Stage6Pieces` (`src/sheets/stage6/PiecesSheet.tsx`).
+
+#### I1 The cap of a king of Babylon (Nebuchadnezzar, Daniel 1 to 4)
+- STATUS: **DOUBTFUL. Off until the owner has seen it.** Drawn again from the stele; a fresh viewer took it for a Mesopotamian king,
+  "fairly serious, but the cap hints at a wizard, gnome or garlic bulb".
+- SHAPE (A): a tall plain cap, its sides a little full, narrowing to a small upright tip. Not the flat-topped Assyrian cap. Not a
+  ring of points. The ribbon at the back is from a text, not seen on the stele (C).
+- SIZE: about one head high on the stele. The colour is ours (C). Give him a DARK, trimmed beard: a long grey one makes a gnome.
+- CODE: `head: 'babylonCap'` on the person's look (`src/characters/Person.tsx`). Opt-in: nothing wears it unless a cast asks.
+- TRAPS: `head: 'crown'` (a ring of points) is a crown of the Middle Ages; the finished Furnace video has it and stays as it is.
+- SOURCE: A, the stele of Nabonidus, British Museum 90837, https://commons.wikimedia.org/wiki/File:Nabonidus.jpg ; B, Reade, https://journal.fi/store/article/view/52465/16275 ; A, the Tower of Babel stele,
+  https://www.schoyencollection.com/history-collection-introduction/babylonian-history-collection/tower-babel-stele-ms-2063
+
+#### I2 The crown of a king of Persia (Darius, Daniel 6; Esther)
+- STATUS: **USE** for a king of Persia. A fresh viewer called it "serious; the clearest of the three".
+- SHAPE (A): a gold band with small rosettes and a row of low stepped battlements, the hair showing above it. Others at court wore the kind too: the crown alone does not say
+  "king". Say it with the purple robe, the gold belt and where he stands.
+- SIZE: height and number of steps not found. Ours: grade C.
+- CODE: `head: 'persianCrown'`, `headColor` for the gold.
+- TRAPS: the far rim is hidden while the crown sits on the head; shown, a fresh viewer wrote "The crown's back rim pokes out as
+  loose bits at both sides".
+- SOURCE: A, Darius at Behistun, https://commons.wikimedia.org/wiki/File:Behistun_Darius_the_Great.jpg ; B, Araujo, https://periodicos.pucpr.br/pistispraxis/article/download/33033/27798/84777 ; B (weak),
+  https://www.iranicaonline.org/articles/crown-i
+
+#### I3 The ribbed headdress of the Philistines
+- STATUS: **DOUBTFUL. Off until the owner has seen it.** Drawn again from the relief: a fresh viewer now guessed "Philistine", but
+  also "a broom head or a cupcake case".
+- SHAPE (A): ONE closed brush of many thin upright ribs, a little wider at the top, on a broad patterned band; a flap at the neck.
+  What the ribs were is not known (reeds, leather, stiff hair, feathers): never loose blades, never pointed tips. Clean-shaven men.
+- SIZE: one real bronze base (Portes, Greece) is nearly 16 cm high. The full height is not known.
+- CODE: `head: 'featherBand'`.
+- TRAPS: it is known from reliefs more than a century OLDER than David: for Goliath himself the text says only "a bronze
+  helmet" (1 Samuel 17:5), so on him it is our choice and we say so.
+- SOURCE: A for the relief, https://commons.wikimedia.org/wiki/File:Philistine_captives_at_Medinet_Habu.jpg , https://ancmed.ulb.be/details.php?row=319 ; B, Emanuel,
+  https://ancientportsantiques.com/wp-content/uploads/Documents/AUTHORS/SeaPeoples/Emanuel2017-SeaPeoples.pdf
+
+#### I4 A round shield, a bronze cap, a clay drinking bowl (three new kit cards)
+- `roundShield`: 60 cm, wood and hide with a bronze boss. The Philistines' shields on the Medinet Habu relief are round. A,
+  https://library.biblicalarchaeology.org/images/bsba080402400ljpg/ . The size is ours (C).
+- `bronzeCap`: 24 x 17 cm, a plain round cap. The text gives no shape (1 Samuel 17:5, 17:38): grade C.
+- `drinkingBowl`: 12 x 6 cm, clay, no handle, no stem. No measured clay cup was found (C). A stone cup of the time: 7.5 high,
+  8 across (A, https://ibiblio.org/expo/deadsea.scrolls.exhibit/Community/stone.html).
+- CODE: `PROP_CARDS_WORLD` in `src/props/kit/PropCards.ts`, drawn by `src/props/kit/ArtWorld.tsx`; use them like any card
+  (`heldKit('drinkingBowl', ...)`, `propChar3('roundShield', ...)`). Check: `npx tsx tools/qa_props.ts`.
+- TRAPS: before Rome never the cards `helmet`, `gladius`, `ovalShield` (600 to 1,000 years too late). A metal chalice with a
+  stem is not a first-century cup. A bowl on an OPEN palm reads as "ready to tip": no hand that closes round a bowl exists yet.
+  A shield held in front hides the hand: turn the person so the grip arm shows, or let the shield stand on the ground.
+
+#### I5 A lamp in a wall niche
+- SHAPE: the Herodian lamp is a round flat clay body with a large filling hole and a short nozzle that spreads like a spatula;
+  no handle; the flame stands at the TIP of the nozzle. 9 cm long, 6 to 7 across, 3 high; the flame 2 to 3 cm (C).
+- CODE: `nicheOpening(at, y)` in the wall's `openings` + `<DeepNiche pos rotY t glow={0.4} s={1.75} />`
+  (`src/engine/sets/KitWorld.tsx`). A real recess, a dark lamp against its own light, a pointed flame (`FlamePoint`).
+- TRAPS: use it LIT only. Unlit, a fresh viewer wrote "The window looks broken". The old `LampNiche` of the kit is a flat
+  card on the wall, not a recess. Lit, both viewers saw a lamp in a glowing wall niche, and the second still wrote "The
+  lamp is a vague brown lump" and "The niche could be mistaken for a window": at true size a lamp is small, so do not let
+  the story depend on reading it. Never right behind a head (it reads as a halo).
+- SOURCE: B, https://www.levantineceramics.org/wares/936-wheel-made-knife-pared-herodian-lamps ; A,
+  https://cojs.org/herodian_oil_lamp/
+- BOARD, looked at on 2026-12-26: `python tools/ref_board.py "oil lamp" --era roman_judea`. Its clay lamps of the first
+  century are 9.5 to 10.2 cm long and 2.9 to 3.5 cm high, which fits our size. But they are Roman lamps with a picture on
+  the disc, and bronze and glass lamps: not the plain lamp of a house in Judea. One record is Chinese, and one shows an
+  indecent scene: look at a board yourself before you show it to anybody.
+
+#### I6 The stone jars of Cana (John 2:6-7)
+- Six large stone jars, 60 to 90 cm high (one measured jar: 72 x 38.5 cm), 75 to 115 litres each. Full, nobody lifts one:
+  servants fill them with jugs and draw with a dipper. A, same page as the stone cup; the large jars that MAY be the kind
+  at Cana: https://library.biblicalarchaeology.org/?p=106989
+- TRAPS: a jar tipped by one hand; wine that comes out of a jar nobody filled; a jug the size of a thumb.

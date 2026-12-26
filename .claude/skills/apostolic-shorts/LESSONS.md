@@ -1926,7 +1926,7 @@ not flashing but by keeping the same floor i just want the flashing specifically
   square skirt. Rule: a rig that swaps one drawing for another morphs the first toward the second before the swap. The
   golden check passed (only videos with `kneelSoft` are touched).
 - **THE SAME FAULT ELSEWHERE (not fixed, named):** `src/engine/sets/places/Synagogue.tsx` lays a `Paving` at height 0 on a
-  `Ground` whose top is at 0. Lower its ground 2 cm before that set is used in a video, then run the golden check.
+  `Ground` whose top is at 0. Tested 2026-12-26: three moving clips do not flash (both floors have one colour). Nothing to do.
 
 ## Nicholas v5: behind the sill, and the same man from every side (2026-12-23)
 
@@ -2132,3 +2132,28 @@ are still alike. Outline needs a pose, a prop and a height, which the look alone
   inside a column's shade. NOT from the side: there the shadow on the wall behind him was "a lumpy blob ... a second figure".
 - The recipe's own check caught a lens under the floor (a low angle with the eyes placed high): read its lines.
 - The table is craft written down. Nothing here is proven to hold a viewer.
+
+## Stage 6, backgrounds and objects (2026-12-26): what fresh AI viewers said about six proof pictures (stills)
+- **0 of 6 passed, twice.** Every viewer named the subject and what happens. Every viewer also named 5 to 8 faults. A
+  picture that is understood is not yet a picture nobody faults.
+- **About half the faults are the people** (an ear on the cheek, no neck, arms that look stuck on, post legs, feet under a
+  long robe). A better room does not hide them. 80 of 224 finished shots have the same note.
+- **Name test for every object.** "I can't tell what the pale block is: parcel, chest, closed book or stone" (the first sealed
+  stone of the den; a pale box with a cord across it is a parcel). A rough grey slab with the clay seal across the joint was named "a stone lid". If a stranger cannot name a thing, the line that needs it is lost: show it being USED, or bigger, or
+  with the one part that only it has.
+- **Taking out a half-clear thing makes a shot clearer, not better.** (Side by side, the plainer new shot was the better
+  picture in only 3 of 6: keep depth, light and a second layer.) After the first look the repair took out an unlit niche, a mat, a door leaf, the coins, a
+  bench, a brook and the jars at the back wall. In the second look nobody wrote that a room was empty ("The place is
+  nearly empty" came in the first look, once); one thing was missed: fuel under the fire. What stays must be whole and
+  nameable.
+- **A stream starts at the lip.** The first repair left the water starting 14 units under the jug's mouth and a viewer saw
+  it at once. Measure on the still; do not trust the planned hand point.
+- **Gaze is the head, not the pupils.** The pupils move about 8 px. For "he looks down at the jar" turn and pitch the head
+  (`turn`, `pitch`) and set `lookX` / `lookY` to the end.
+- **A bowl on an open palm "looks ready to tip"; a shield in front hides its hand.** Both were said twice.
+- **The soft edge of the light kit (`edge` on `<Lit>`) was ON in all six pictures** and the shade edge was still called
+  "jagged". It is the light kit's own and was not changed here.
+- **A mark is one step off now and then, both ways.** A blind second look at 24 of the 224 rows: 13 the same, 4 kinder, 7 stricter.
+- **A seal, a sign, a letter: check what the mark LOOKS like.** The checker's first seal on Daniel's stone looked like a small cross,
+  five centuries too early. Look at every small sign at full size.
+- **Two pictures side by side, unnamed, tell more than one alone.** "Clearer" and "better" are two questions: ask both.

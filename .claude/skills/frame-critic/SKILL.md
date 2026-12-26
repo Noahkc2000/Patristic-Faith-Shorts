@@ -140,3 +140,26 @@ qa_frames: <PASS/FAIL> — flags: …
 Proportions: <prop/door/cross checks with numbers>
 Verdict: <ready / fix list first>
 ```
+
+## The world check (stage 6, 2026-12-26): `tools/qa_world.py`, for every NEW draft
+`python tools/qa_world.py check <draft.mp4> --video <video> --probe out/qa/life/<Comp>_probe.json --json out/qa/world/<video>_world.json --sheet out/qa/world/<video>_world.jpg`
+(checklist step E2W). One picture a shot, six checks. EVERY line is a place to LOOK, never a verdict:
+
+| Check | Sees | Cannot see | Against 224 shots marked by eye |
+|---|---|---|---|
+| EMPTY | one flat area of 30 % or more, or 60 % flat in all | whether the calm area is wanted | 23 of 97 caught; 3 false alarms in 66 clean |
+| DARK | the middle brightness under 20 % | a night that reads well | 5 of 12; 9 in 100 |
+| STANDOUT | a robe within a colour distance of 10 of what is around it (needs the probe) | skin, hair, a small held thing | 2 of 7; 4 in 65 |
+| ZONE | a head below y 1490 or 50 px from a side, a holding hand under the buttons (probe) | words; a thing with no hand on it | 4 of 21; 7 in 55 |
+| FLICKER | a floor or wall that flashes between two colours (through `tools/qa_flicker.py`) | a slow shimmer | 9 of 13; 4 in 103 |
+| ERA | thirteen period traps by name in the scene code (`--era`, or the `ERA:` line of the cards) | anything drawn by hand | 4 of 10 videos have one |
+
+Of the 119 shots an eye marked WEAK or BAD the tool has a line on 44, and it has one on 39 of the 105 good ones too: the
+whole table again with `python tools/qa_world.py measure`. So it does not replace the 12-point rubric above. Only FLICKER
+and the named ERA traps FAIL. What it is worth: trust FLICKER and ERA; EMPTY, DARK, STANDOUT and ZONE are a reminder to look.
+`RESULT: NOT RUN` (no such film, a wrong video name) is not a pass; a line `INPUT` says the probe or the era could not be read. A finished video (its scene code does not say `people="2027"`) prints REPORT ONLY.
+Also: `python tools/qa_world.py frame <picture...>` (EMPTY and DARK on stills), `python tools/qa_world.py cut <mp4> --out
+<dir>` (one picture a shot, to look at), `python tools/qa_world.py --self-test`.
+NOT in it: a thing that floats or passes through another (only `tools/qa_truemotion.py` sees that, and only for a thing
+with a `<PhysMark>`), a shadow that reads as a person, a wrong date on a calendar, a held thing that is hidden by the hand.
+Those were 50, 49 and 49 of the 224 shots: the eye is still the check.

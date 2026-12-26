@@ -592,3 +592,24 @@ the pick and YOUR reason in `docs/<video>/camera_plan.json`, and pass `python to
 On the draft run `npx tsx tools/qa_camera_draft.ts --video <video> --comp <Comp>` (checklist E2C) and look at the clip.
 A beat with only "he", "she" or "a man" counts as holy until the row says `"holy": "none"`: write who is there in every row. A finished video has no camera plan
 and both steps print "not used". Full text: skill shot-design, "The WHEN table and the recipes".
+
+## Backgrounds, objects and object physics (stage 6, 2026-12-26): opt-in, for every NEW Christian video
+Finished videos use none of it. Full rows: `docs/RULES_CURRENT.md`, "Added 2026-12-25 (stage 6)".
+- **Water that pours:** `pourAt` + `fillAt` (`src/engine/physics/WorldMotion.ts`) with `PourArt`, `SplashArt`, `LiquidTop`
+  (`src/engine/world/WorldFx.tsx`). MEASURE the lip of the tipped thing on a full-size still first: the kit draws a held
+  thing at the place the hand was SOLVED to, not at the planned point.
+- **Fire:** `fireTongues` + `RisingFire`, smoke `smokeAt` + `SmokeArt`. A lamp: `lampFlameAt` + `LampFlame` (2D) or
+  `FlamePoint` (3D). Where the fire's foot is seen, say `fuel="logs"` (logs and coals):
+  alone it read as "a flat cut-out". A man who shields himself from it must TURN AWAY and bend: a raised open hand read as "hello".
+- **A thing set down, a thing that hangs:** `setDownAt` + `ContactShade`, `swingAt` + `Hang`.
+  Check: `npx tsx src/engine/physics/qa_worldmotion.ts`. A fall, a throw, a heavy lift stay with `TrueMotion.ts` (stage 3).
+- **A lamp in a niche, window light on a floor, surfaces 2 cm apart:** `nicheOpening` + `DeepNiche` (lit only),
+  `LightPatch`, `APART` (`src/engine/sets/KitWorld.tsx`).
+- **Period pieces:** `head: 'persianCrown'` for a king of Persia. `'babylonCap'` and `'featherBand'` stay OFF until the owner has
+  seen them. Kit cards `roundShield`, `bronzeCap`,
+  `drinkingBowl`. Cards with sources and traps: object-truth, `references/OBJECT_CARDS.md`, section I.
+- **The check:** checklist step E2W, `python tools/qa_world.py check ...` (frame-critic, "The world check"). Step D3W names
+  the pieces.
+- Six worked shots to copy from: `src/sheets/stage6/WorldStage6.tsx` (places: `Stage6Place.tsx`); the was / now sheets:
+  `out/characters/stage6/sheets/`. HONEST: no fresh viewer passed any of the six,
+  and beside the old shots they were the better picture in only 3 of 6. Copy the pieces, not the bare rooms.

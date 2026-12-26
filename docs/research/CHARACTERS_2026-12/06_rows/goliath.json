@@ -1,0 +1,857 @@
+{
+ "video": "goliath",
+ "mp4": "out/goliath/goliath_hook8_final.mp4",
+ "era": "judges_early_kings",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 2.33,
+   "frame": "goliath_s01_f0035.jpg",
+   "shows": "A stone flies up past a big soldier in a bronze helmet and stops in the air beside his face; he stares with a small open mouth under the question HOW DID ONE STONE BEAT GOLIATH?",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The stone comes from the lower right, stops dead level with his eye and to the side of his head, and stays there turning slowly for about 2 s; the line of flight does not point at his forehead.",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The right part of the stone (it spans about x 750-955 at y 665-830) lies right of x 870 below y 640, under the buttons.",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "The far hill and the tents on it (right, y 380-830) are the same flat grey, so the camp cannot be made out; the hill looks like concrete against the blue sky and the yellow field.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "His eyebrows jump up under the helmet when the stone stops, so the face has none; the small round mouth and big child-like eyes make the giant look like a startled boy.",
+     "seen": "dense"
+    }
+   ],
+   "good": "One big figure, clear outline, something happens by 0.4 s; the coat is overlapping bronze scales and the helmet is plain, as the era card asks.",
+   "mark": "FINE",
+   "worst": "The stone just hangs beside his ear, not in front of the forehead it is meant to hit.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 2.33,
+   "t1": 4.2,
+   "frame": "goliath_s02_f0098.jpg",
+   "shows": "The soldier stands full length with a thick spear while the stone still hangs beside him; words say 5,000 SHEKELS, about 125 LB, BRONZE ARMOR.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "busy",
+     "note": "Three lines of words at y 930-1280 cover most of the bronze scale coat, which is the subject of the line.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The reference 1 SAMUEL 17:5 is small gold lettering on the gold-brown helmet (late in the shot), hard to read.",
+     "seen": "strip"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The soldiers behind (x 590-970, y 740-920) are of two kinds side by side: thin upright pegs with tiny heads, and wide men with big heads; they do not look like one army.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The stone has now hung still in the air for about 4 s in all while the camera moves; without a frozen world around it, it reads as a floating egg.",
+     "seen": "strip"
+    }
+   ],
+   "good": "Whole figure from spike to sandals, feet on the ground, spear point resting on the ground; leg guards, sword and slung javelin all follow the text.",
+   "mark": "FINE",
+   "worst": "The words lie on the very armour they talk about.",
+   "sure": "medium"
+  },
+  {
+   "n": 3,
+   "t0": 4.2,
+   "t1": 5.4,
+   "frame": "goliath_s03_f0144.jpg",
+   "shows": "Close on a grey stone hanging in the air next to half of the soldier's face.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "Only one eye and the edge of the face are in the picture (x 0-300), and the forehead, the spot the line speaks of, is at the frame edge.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The hill is one grey sheet, the field one yellow sheet, the bush (x 585-955, y 1530-1710) and the pale boulder are plain shapes with no contact shadow.",
+     "seen": "frame"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "In the last third the grey stone passes in front of a blue-green tree and grey tents of the same darkness; only its outline keeps it apart.",
+     "seen": "strip"
+    }
+   ],
+   "good": "The stone is the clear centre of the picture, with a thick outline against a quiet ground.",
+   "mark": "FINE",
+   "worst": "The face is cut in half by the frame edge, so it takes a moment to see where the stone is going.",
+   "sure": "medium"
+  },
+  {
+   "n": 4,
+   "t0": 5.4,
+   "t1": 6.67,
+   "frame": "goliath_s04_f0181.jpg",
+   "shows": "The soldier stands small on an empty plain; the stone hangs beside his head on a white line, then flies back the way it came.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "From y 1100 down there is only one smooth brown-green sheet, and the hill has no tent, tree or man, although this is the ground between two camps; the bottom quarter is blank.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "A flat-bottomed grey rock (x 13-82, y 1153-1185) hangs on the slope at the left edge with no shadow or ground under it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "With nothing beside him to measure by, the giant looks like a small toy soldier; the big head and short legs make it stronger.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The stone goes backwards out of the picture in about 8 frames at the end; without a sign that time is rewound it looks as if it misses him.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The spear is seen whole, with its iron head, and the figure is clean against the sky.",
+   "mark": "WEAK",
+   "worst": "A bare plain: no army, no camp, nobody, where the shots before and after show both.",
+   "sure": "high"
+  },
+  {
+   "n": 5,
+   "t0": 6.67,
+   "t1": 11.07,
+   "frame": "goliath_s05_f0266.jpg",
+   "shows": "The soldier with his spear and a boy with a round shield beside him; a black card lists GOLIATH'S GEAR: coat, helmet, spear tip.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The shield-bearer stands at x 970-1080 and is cut in half by the right edge through the whole shot.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The shield-bearer reaches only to the giant's chest and has a round child's face; he reads as a small boy, not the soldier who carries a giant's shield.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower quarter (y 1480-1920) is one bare brown sheet.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The card is easy to read, the thing being named gets a gold line round it, trees and camp are back in the ground behind.",
+   "mark": "FINE",
+   "worst": "The shield-bearer is cut by the frame edge and looks like a child.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 11.07,
+   "t1": 14.97,
+   "frame": "goliath_s06_f0390.jpg",
+   "shows": "Over the backs of men with spears we look across a dry stony stream bed at the giant and his shield-bearer in front of a camp; a counter runs DAY 1, DAY 2 up to DAY 37.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "While the day changes, the old and the new number lie over each other half see-through (DAY 6 over DAY 7 at y 300-460) and cannot be read; the small 1 SAMUEL 17:16 runs over a tree and the tents.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The spear of the man in front ends in the air: its point is at y 1545 while his feet stand at y 1600, and the ground there is nearer to us still.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The camp soldiers (y 600-710) are stiff pegs with pin heads in rows; the men seen from behind have black strands (the beard) hanging down both sides of the neck.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "Every Israelite holds a fine iron-headed spear; the era card (R40, and its NEVER DRAW list) says slings, clubs, farm tools and only a few spears.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "From the middle of the shot on, the front men stand below y 1490 and slip out of the bottom of the frame.",
+     "seen": "strip"
+    }
+   ],
+   "good": "The best explanation of the place: two sides, a valley between, tents and banners, the dry stream bed; one look tells the story.",
+   "mark": "FINE",
+   "worst": "The soldiers of the far camp are thin pegs, not people.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 14.97,
+   "t1": 16.13,
+   "frame": "goliath_s07_f0466.jpg",
+   "shows": "Two bearded men with big spears stand and stare, tired or worried; ISRAEL'S ARMY, NOBODY WENT.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The front man's forehead lines (x 280-485, y 355-420) are skin-coloured strokes drawn over his black fringe; it looks like a mistake in the drawing.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "Both spears end in the air: the second man's point is at y 1420 and his feet stand at y 1580; the front man's point hangs in front of his skirt at y 1810 with his shins still going down.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "Two big iron spears in an army that, by the era card (R40), had almost none.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "An army is named and two men are shown; behind them only two dark tent corners and plain slopes.",
+     "seen": "frame"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "The front man's black beard is one dark mass from cheek to belt, and the words lie across it and across both hands.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Good depth, one near and one behind; faces large and different from each other.",
+   "mark": "WEAK",
+   "worst": "Forehead wrinkles are drawn on top of the black hair.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 16.13,
+   "t1": 19.1,
+   "frame": "goliath_s08_f0528.jpg",
+   "shows": "A red-haired boy with a crook and a bundle walks through a camp of dark tents; two men watch him.",
+   "subjectAtOnce": "yes",
+   "faults": [],
+   "good": "The richest set of the video: dark goat-hair tents, grass, stones, trees, watchers behind; the boy is light against it, the crook and the bundle are really in his hands, and the feet step.",
+   "mark": "GOOD",
+   "worst": "",
+   "sure": "high"
+  },
+  {
+   "n": 9,
+   "t0": 19.1,
+   "t1": 22.47,
+   "frame": "goliath_s09_f0623.jpg",
+   "shows": "A bearded king with a gold band holds a bronze helmet in front of him; the boy beside him lifts a hand to say no.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "The king's sleeves (left one from about x 580-715, y 785-990, right one x 840-930) begin in front of the beard with a cut, outlined end and no shoulder; the arms do not belong to the body.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The king wears a solid purple robe with purple sleeves; the era card (R10) says purple of this age is a narrow band or tassel, not a whole robe.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The words say he gave David his armour and David would not wear it, but Saul still has the scale coat on and only the helmet is offered.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third (y 1400-1920) is bare ground with a few pale spots; the pale spots read as marks, not stones.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The two sizes tell king and boy at once; staff and bundle wait on the ground beside him; the refusal is clear.",
+   "mark": "WEAK",
+   "worst": "The king's arms are two loose purple tubes that do not join his shoulders.",
+   "sure": "high"
+  },
+  {
+   "n": 10,
+   "t0": 22.47,
+   "t1": 25.83,
+   "frame": "goliath_s10_f0724.jpg",
+   "shows": "Seen through David's eyes: two hands at a stream put stones into a leather bag while a counter goes from 1 to 5.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "A white ripple ring lies on top of the wrist (x 665-825, y 1005-1080) each time the hand leaves the water, as if the water were in front of the arm.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "The counter says 5, but in the bag there are three clear stones and at most two dark edges behind them; the viewer who counts gets three.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "This shot is drawn in another manner than the rest (flat outlined pebbles, paper-cut clouds, a dotted hill), so it looks like a piece of another video.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The stream is wide and full here, but in shots 6, 15 and 23 the same stream bed is dry; the far tents are tiny white pyramids, in the other shots they are ridge tents.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The leather bag stands stiff and round like a bucket, with a hard rim, and does not give when stones drop in.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Full of real detail: clear water, wet pebbles, reeds, a dragonfly; the stone is truly in the fingers when it reaches the bag; stones are the right size, they fill the hand.",
+   "mark": "WEAK",
+   "worst": "White water rings are drawn over the hand and arm, and at FIVE only three stones can be seen.",
+   "sure": "high"
+  },
+  {
+   "n": 11,
+   "t0": 25.83,
+   "t1": 27.3,
+   "frame": "goliath_s11_f0797.jpg",
+   "shows": "Over the boy's shoulder we see the giant and his shield-bearer waiting, with soldiers behind.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "At this size the giant looks sleepy, and nothing in his body scoffs; the shot is held almost still.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The boy's one visible hand is an empty fist, while the next line mocks him for coming with sticks; no staff is in the picture.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third is one plain yellow-brown sheet.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Clear over-the-shoulder picture: who faces whom, how much bigger he is, the shield carried before him as the text says; men behind are proper people here.",
+   "mark": "FINE",
+   "worst": "The word is SCOFFED, but the giant's face shows nothing.",
+   "sure": "medium"
+  },
+  {
+   "n": 12,
+   "t0": 27.3,
+   "t1": 30.33,
+   "frame": "goliath_s12_f0864.jpg",
+   "shows": "The giant, close, speaks: AM I A DOG, THAT YOU COME AT ME WITH STICKS?",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "busy",
+     "note": "The three-line quote (y 1150-1375) lies over his spear hand and scale coat; the hand on the spear cannot be made out behind it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The eyes stay nearly shut for most of the shot and the brows are pressed against the helmet; it reads as tired, not scornful.",
+     "seen": "strip"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The top of the helmet is cut by the frame, and in the last frames the picture sinks further.",
+     "seen": "strip"
+    }
+   ],
+   "good": "The mouth moves with the quote, the words are large, his gear is well drawn.",
+   "mark": "FINE",
+   "worst": "He insults David with half-closed, sleepy eyes.",
+   "sure": "medium"
+  },
+  {
+   "n": 13,
+   "t0": 30.33,
+   "t1": 31.4,
+   "frame": "goliath_s13_f0926.jpg",
+   "shows": "The boy whirls a leather sling beside him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "Both cords start from one point at the base of the hand (about x 845, y 640), below the closed fingers; nothing passes through the fist.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "Only the sling turns; the fist, elbow, shoulder and body stay still, the cords stay stiff as rods, and he looks at us with a calm face. There is no force in it.",
+     "seen": "strip"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The top of his head is cut off, the pouch leaves the top of the frame in the upper half of the turn, and in the lower half it touches the caption.",
+     "seen": "strip"
+    },
+    {
+     "kind": "other",
+     "note": "A thin pale oval stands all the time as the path of the sling and looks like a glass hoop.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The sling is of the right kind (two cords and a pouch, whirled), and its round path is easy to follow.",
+   "mark": "WEAK",
+   "worst": "The sling is fixed to his wrist, not held in his fist.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 31.4,
+   "t1": 32.4,
+   "frame": "goliath_s14_f0957.jpg",
+   "shows": "The boy, now seen whole, still whirls the sling; A WEAPON OF WAR.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The cords leave from the wrist (about x 795, y 805), not from the closed fingers.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The cords get much shorter at the sides than at the top and bottom, and the arm stays bent and still; it reads as a toy on a pin.",
+     "seen": "strip"
+    },
+    {
+     "kind": "period_place",
+     "note": "The dark tents on the hill are steep gabled shapes with a small square black hole (x 690-940, y 315-385); they read as wooden huts, not as low goat-hair tents.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Whole figure clear against the hill, camp and trees behind, good depth.",
+   "mark": "FINE",
+   "worst": "The arm and body do not move with the sling.",
+   "sure": "medium"
+  },
+  {
+   "n": 15,
+   "t0": 32.4,
+   "t1": 34.17,
+   "frame": "goliath_s15_f0998.jpg",
+   "shows": "A verse card over a long valley with a dry stony stream bed: every one could sling a stone at a hair and not miss.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "Several small stones have their shadow beside them with a gap (about x 645-710, y 1590-1660, and x 645-685, y 1840-1860), so they seem to float.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "For a line about Israel's slingers there is no slinger; only two or three pegs stand at the far left.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The card is large and calm, the gold underline leads the eye; the valley has real depth and looks like the place.",
+   "mark": "FINE",
+   "worst": "Some of the stones hover above their shadows.",
+   "sure": "medium"
+  },
+  {
+   "n": 16,
+   "t0": 34.17,
+   "t1": 36.03,
+   "frame": "goliath_s16_f1053.jpg",
+   "shows": "A thin dark stick hangs from a branch, a small stone flies through and cuts it; the lower piece sinks; 1 HAIR.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "The hair is a double-lined rod about 14 px thick and more than 550 px long, as thick as the leaf stalks; without the label nobody would say hair.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The cut half drops stiffly like a slow rod, straight and tilted, about 200 px in more than a second; a hair would curl and drift.",
+     "seen": "strip"
+    },
+    {
+     "kind": "flat",
+     "note": "Behind it is a soft yellow blur with a blurred tree right behind the branch, so for a moment the branch seems to belong to that tree.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The stone comes from nowhere: no slinger, no sling in the shot, and it is gone after about half a second.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The idea is good and the hit is real: the stone meets the line and the two halves part at that place.",
+   "mark": "WEAK",
+   "worst": "The hair looks like a twig or a piece of wire.",
+   "sure": "high"
+  },
+  {
+   "n": 17,
+   "t0": 36.03,
+   "t1": 37.3,
+   "frame": "goliath_s17_f1100.jpg",
+   "shows": "The giant stands full length, a thin gold line runs down his armour; ALL BRONZE.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The shield-bearer fills the left edge with half a face and a slice of the shield (x 0-270) and pulls the eye from the giant.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The gold line that should scan the armour is about 5 px thin and runs across the whole field too; it looks like a picture fault, not a scan.",
+     "seen": "strip"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The camp soldiers at the right are peg figures again.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Strong clear figure from spike to sandals with camp, banner and low sun behind; the armour matches the text.",
+   "mark": "FINE",
+   "worst": "The shield-bearer in front is cut in half by the left edge.",
+   "sure": "medium"
+  },
+  {
+   "n": 18,
+   "t0": 37.3,
+   "t1": 38.37,
+   "frame": "goliath_s18_f1135.jpg",
+   "shows": "The boy whirls the sling again, looking to the side; BRONZE LEFT ONE SPOT BARE.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "figure_ground",
+     "note": "The big dark tree stands exactly behind his head (x 250-655, y 0-255) and reads as growing out of his hair for the whole shot.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "Both cords hang from the side of the wrist (about x 765, y 925), clearly below and behind the closed fingers.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The arm is frozen in the same bent pose as in shots 13 and 14; only the sling turns.",
+     "seen": "dense"
+    },
+    {
+     "kind": "busy",
+     "note": "The caption lies across the cords, and the pouch swings through it.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The boy is large and clean against the hill; his look goes toward the giant.",
+   "mark": "WEAK",
+   "worst": "A tree grows out of the top of his head.",
+   "sure": "medium"
+  },
+  {
+   "n": 19,
+   "t0": 38.37,
+   "t1": 39.63,
+   "frame": "goliath_s19_f1170.jpg",
+   "shows": "The giant's face goes dark except for a lit patch at his brow with a red ring; EXCEPT HERE, HIS FOREHEAD.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The eyebrows sit right against the helmet band (y 285-350) and the lit patch (y 320-445) lies between brows and eyelids, so what is shown bare is not a forehead.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The lit patch is a hard-edged oval, smaller than the ring and not of the same shape; it looks like a plaster stuck on.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The darkening and the ring show at once where to look; the clearest teaching picture of the video.",
+   "mark": "FINE",
+   "worst": "The lit spot is under his eyebrows; the helmet covers the real forehead.",
+   "sure": "high"
+  },
+  {
+   "n": 20,
+   "t0": 39.63,
+   "t1": 40.47,
+   "frame": "goliath_s20_f1201.jpg",
+   "shows": "The boy swings the sling and lets the stone go to the right.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The release takes about 4 frames: feet stay flat and together, the trunk leans a few degrees, no step, no turn, no follow-through of the body.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The stone is let go beside his face, behind and above the pouch, which is already ahead of it; after the release the empty sling stands out straight like two rods and both cords stay in the hand (one must be let go).",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "In the last turn before the throw the cords go behind the sleeve and the head and the pouch is not seen for about 8 frames.",
+     "seen": "dense"
+    },
+    {
+     "kind": "period_place",
+     "note": "The dark tents with square holes on the ridge read as gabled wooden huts.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The cords come from the wrist, not from the fist (about x 700, y 1055 at frame 1210).",
+     "seen": "dense"
+    }
+   ],
+   "good": "The stone leaves in the right direction, and the arm does come forward.",
+   "mark": "WEAK",
+   "worst": "The most famous throw of all has no throw in it: he hardly moves and his face is blank.",
+   "sure": "high"
+  },
+  {
+   "n": 21,
+   "t0": 40.47,
+   "t1": 40.8,
+   "frame": "goliath_s21_f1219.jpg",
+   "shows": "The giant stands still; in the last frames a small grey stone comes from the left and reaches his brow.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The stone is in the picture for 4 frames (1220-1223), about 50 px wide, smaller than his eye; for the first half of the shot nothing happens.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "In shots 1 to 4 the same stone comes from the right; here it comes from the left, so the opening and the real hit do not look like the same event.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "He looks sleepy and does not see it coming; no eye or head movement.",
+     "seen": "strip"
+    }
+   ],
+   "good": "The stone does arrive at the right place, between brow and eye, and from the side David threw to.",
+   "mark": "WEAK",
+   "worst": "The hit is too small and too short to see.",
+   "sure": "medium"
+  },
+  {
+   "n": 22,
+   "t0": 40.8,
+   "t1": 41.63,
+   "frame": "goliath_s22_f1236.jpg",
+   "shows": "A white flash, then the giant stands with closed eyes, still holding his spear, and the picture sinks; SANK IN.",
+   "subjectAtOnce": "no",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "After the 2-frame flash the stone is gone, there is no mark, no stone falling, no jerk of the head; the words say SANK IN and the face says asleep.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "A hit that kills moves the body only a few degrees, and the hand keeps its hold on the upright spear to the end of the shot.",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The picture slides so that his feet leave the bottom of the frame while the empty sky and helmet fill the top.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Kept clean of any wound, as the channel wants.",
+   "mark": "WEAK",
+   "worst": "He seems to fall asleep standing up; nothing shows that a stone hit him.",
+   "sure": "high"
+  },
+  {
+   "n": 23,
+   "t0": 41.63,
+   "t1": 43.63,
+   "frame": "goliath_s23_f1279.jpg",
+   "shows": "The giant sinks, tips sideways and lies on the ground beside his spear; David stands small behind him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "Between frames 1274 and 1275 the head changes from a face to the back of a head in one step; there is no turn.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The spear was in his hand in shot 22 and lies on the ground from the first frames here, before he falls; it then lies on top of his arm and skirt although he fell after it.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The spear on the ground is another one: thin, without the bronze point at the butt, shorter than he is, while in shots 4 and 5 it was half as tall again as he is; between its head and its shaft there is a gap of bare ground (about x 335-342).",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The bronze leg guards are gone (bare skin on both legs) and the sword at his side is gone too, although the whole video is about this armour.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "When he sinks, the legs are two stumps with bronze balls under the skirt (no kneeling), and lying down he is a flat board seen from straight above on ground seen at a slant; head, trunk and legs lie in one plane.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "The body lies with almost no contact shadow under head and trunk, only thin ones under the legs, so it seems laid on top of the picture.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third is a plain sheet, while the top of the frame cuts off the watching men and tents.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "David looks out at us, not at the giant falling in front of him; the shield-bearer has vanished.",
+     "seen": "frame"
+    }
+   ],
+   "good": "It is clear that he is down and that David stands; the dust and the wide view help.",
+   "mark": "BAD",
+   "worst": "The fall is a stiff card tipping over, and his head flips from face to back of the head in one frame.",
+   "sure": "high"
+  },
+  {
+   "n": 24,
+   "t0": 43.63,
+   "t1": 45.8,
+   "frame": "goliath_s24_f1341.jpg",
+   "shows": "The boy stands with the sling hanging from his hand and lets it drop; THANKED THE SLING.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The sling hangs from y 1510 down, the pouch is cut by the bottom edge, and the drop (about frames 1346-1353) runs wholly in the bottom 22 %.",
+     "seen": "dense"
+    },
+    {
+     "kind": "period_place",
+     "note": "The dark tents on the ridge (x 130-310 and x 735-1025) have steep gabled sides and a square black hole like a window; they read as wooden cottages.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "His face does not change between holding and dropping; the meaning (he gives the sling no thanks) is only in the words.",
+     "seen": "strip"
+    }
+   ],
+   "good": "Large quiet face, good after the action; the sling hangs straight and falls straight.",
+   "mark": "WEAK",
+   "worst": "The thing the line is about, the sling falling, happens at the bottom edge and is out of the frame in under half a second.",
+   "sure": "high"
+  },
+  {
+   "n": 25,
+   "t0": 45.8,
+   "t1": 47.73,
+   "frame": "goliath_s25_f1403.jpg",
+   "shows": "The boy stands with the sling in one hand and opens the other hand, then raises it; HE'D ALREADY SHOUTED WHY.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The words say shouted, but the mouth is shut and the open raised palm reads as a greeting; the one he shouted at is nowhere in the picture.",
+     "seen": "strip"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The camera tilts down, so the men behind are cut off at the head or leave the top of the frame.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower quarter is plain ground.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Whole figure clear, men of Israel behind him are proper people, the sling is really held in the fist here.",
+   "mark": "FINE",
+   "worst": "The raised hand looks like waving hello.",
+   "sure": "medium"
+  },
+  {
+   "n": 26,
+   "t0": 47.73,
+   "t1": 50.1,
+   "frame": "goliath_s26_f1467.jpg",
+   "shows": "The boy points up and speaks: THE BATTLE IS THE LORD'S.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The pointing hand (x 845-955, y 680-880) lies mostly right of x 870 below y 640, under the buttons, and it carries the meaning.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The small gold 1 SAMUEL 17:47 lies half on his arm and half on the brown belt and is hard to read.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The giant, to whom he speaks these words, is not in the picture.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The strongest close picture of David: open face, moving mouth with his own words, a clear gesture upward, large readable line.",
+   "mark": "FINE",
+   "worst": "The pointing finger sits where the phone's buttons are.",
+   "sure": "high"
+  }
+ ],
+ "videoNotes": [
+  "The sling cords start at the wrist, not in the closed fist, in every whirl and in the throw (shots 13, 14, 18, 20); only when it hangs still (24, 25, 26) does it look held.",
+  "The whirl never moves the arm or body: the same frozen bent arm in shots 13, 14, 18 and 20.",
+  "The bottom quarter to third of the frame is bare, one-colour ground in shots 4, 5, 9, 11, 23 and 25.",
+  "The far soldiers are thin peg figures with pin heads in shots 2, 5, 6, 12, 14, 17, 18 and 23, next to properly drawn men in shots 8, 9, 11, 25 and 26.",
+  "Israel's dark tents read as goat-hair tents when near (shot 8) but as gabled huts with a square window when far (shots 14, 18, 20, 24, 26).",
+  "Goliath's face is blank or sleepy in the shots where he scoffs, is about to be hit and is hit (11, 12, 21, 22).",
+  "Side characters are cut in half by the frame edge (the shield-bearer in 5 and 17).",
+  "Goliath's gear matches the era card and the text (plain bronze helmet with a small spike, overlapping scales, leg guards, sword, slung javelin, iron-headed spear, a shield carried before him), until the fall, where leg guards and sword are missing.",
+  "The stone flies in from the right in shots 1 to 4 and from the left in shot 21.",
+  "The stream bed is dry in the wide shots and a full stream in shot 10.",
+  "Strength: figures nearly always stand out clearly from the ground behind them, and the captions are large and easy to read."
+ ],
+ "notSure": [
+  "Whether the hanging stone in shots 1 to 3 is understood as frozen time: the sound may explain it, the frames alone do not.",
+  "Whether David's staff in shot 8 slides over the ground: in the frames it moves along with the hand and is never planted, but the caption covers his feet for part of the shot.",
+  "Whether the small spike on Goliath's helmet is right: the era card asks for a plain bronze cap and rules out horns and crests; it says nothing of a spike.",
+  "The Philistines' upright brush headdress (era card) cannot be judged: the far soldiers are too small, only a pale band on the head is seen.",
+  "Whether four or five stones are in the bag at the end of shot 10: three are clear, one or two dark edges show behind them.",
+  "The object cards (OBJECT_CARDS.md) have no card for a sling, spear, helmet, shield, armour or tent, so these were checked against the era card only."
+ ]
+}

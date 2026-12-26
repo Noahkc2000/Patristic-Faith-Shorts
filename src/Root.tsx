@@ -133,6 +133,9 @@ import {MouthClip, MouthShapeSheet, mouthClipFrames, type MouthClipProps} from '
 import {PHYS_FRAMES, PhysicsClip, type PhysicsClipProps} from './sheets/stage3/PhysicsClip';
 import {PicturesStage4, STAGE4_IDS} from './sheets/stage4/PicturesStage4';
 import {CameraStage5, stage5Frames, type Stage5Clip} from './sheets/stage5/CameraStage5';
+import {WorldStage6, stage6Frames, type Stage6Shot} from './sheets/stage6/WorldStage6';
+import {PhysicsStage6, STAGE6_PHYS_FRAMES, type Stage6Phys} from './sheets/stage6/PhysicsClips';
+import {PiecesStage6} from './sheets/stage6/PiecesSheet';
 import {LifeEngineTest} from './engine/life/LifeEngineTest';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {ProcessionWalkTest, PROCESSION_WALK_FRAMES} from './sheets/toptier/people/ProcessionWalkTest';
@@ -383,6 +386,14 @@ export const RemotionRoot: React.FC = () => (
         ['Stage5WayBehind', 'way_behind'], ['Stage5WayLead', 'way_lead'], ['Stage5WayHold', 'way_hold'], ['Stage5WayBeside', 'way_beside']] as [string, Stage5Clip][]).map(([id, clip]) => (
         <Composition key={id} id={id} component={CameraStage5} durationInFrames={stage5Frames(clip)} fps={30} width={W} height={H} defaultProps={{clip, label: false}} />
       ))}
+      {/* stage 6 (backgrounds, objects and every shot): six worst shots rebuilt with the opt-in pieces, and three object-physics clips (old on top, new below). Used by no video */}
+      {([['Stage6CanaFill', 'cana_fill'], ['Stage6NightRoom', 'night_room'], ['Stage6KingDawn', 'king_dawn'], ['Stage6Furnace', 'furnace_fire'], ['Stage6Elah', 'elah_two'], ['Stage6Steward', 'steward_bowl']] as [string, Stage6Shot][]).map(([id, shot]) => (
+        <Composition key={id} id={id} component={WorldStage6} durationInFrames={stage6Frames(shot)} fps={30} width={W} height={H} defaultProps={{shot}} />
+      ))}
+      {([['Stage6PhysFire', 'fire'], ['Stage6PhysPour', 'pour'], ['Stage6PhysWeight', 'weight']] as [string, Stage6Phys][]).map(([id, clip]) => (
+        <Composition key={id} id={id} component={PhysicsStage6} durationInFrames={STAGE6_PHYS_FRAMES[clip]} fps={30} width={W} height={H} defaultProps={{clip}} />
+      ))}
+      <Composition id="Stage6Pieces" component={PiecesStage6} durationInFrames={30} fps={30} width={W} height={H} />
       <Composition id="LifeStage2Clip" component={LifeStage2Clip} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{shot: 1, side: 'both', label: true}} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="ProcessionWalkTest" component={ProcessionWalkTest} durationInFrames={PROCESSION_WALK_FRAMES} fps={FPS} width={W} height={H} />

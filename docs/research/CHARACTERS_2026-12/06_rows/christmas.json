@@ -1,0 +1,955 @@
+{
+ "video": "christmas",
+ "mp4": "out/christmas_v4_final.mp4",
+ "era": "early_church, constantine_fathers, roman_judea, today",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 0.83,
+   "frame": "christmas_s01_f0012.jpg",
+   "shows": "A bearded man in a grey hoodie points at a Christmas tree while a woman with a red mug looks at him; big words ask STOLEN FROM PAGANS?",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The headline word STOLEN sits right on the tree's gold star (x 80-190, y 290-420), yellow on yellow, so the star is lost and the top of the tree is a muddle.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The woman's red mug (x 850-900, y 1300-1370) is almost all hidden behind her own fist; it reads as a red patch, not a mug.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The upper arms are plates with square top corners laid on the chest (both people, y 1160-1240); they do not grow out of the shoulder.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The woman's hair and the window run off the right edge, and the cat is cut in half at the left edge.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Warm, full room; the question is large and reads at once; both faces are clear.",
+   "mark": "FINE",
+   "worst": "The star on the tree is swallowed by the headline.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 0.83,
+   "t1": 3.4,
+   "frame": "christmas_s02_f0063.jpg",
+   "shows": "The same man and woman a little closer; the tree lights come on behind the question STOLEN FROM PAGANS?",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "The push-in moves the tree and its star out at the left and cuts the woman's face at the right edge by the middle of the shot; the pointing finger also leaves the frame at the end.",
+     "seen": "strip"
+    },
+    {
+     "kind": "held",
+     "note": "The red mug is still hidden behind the woman's fist (x 860-925, y 1430-1510).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Square-cornered arm plates on the shoulders, larger here than in shot 1 (man x 370-435, y 1240-1310).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The tree lights give a soft glow in colour; the picture is rich.",
+   "mark": "FINE",
+   "worst": "He points at a tree that is mostly out of the picture.",
+   "sure": "high"
+  },
+  {
+   "n": 3,
+   "t0": 3.4,
+   "t1": 4.73,
+   "frame": "christmas_s03_f0122.jpg",
+   "shows": "Three men in tall egg-shaped caps stand in a row behind a very low table with fruit and cups; the word SATURNALIA is across them.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The three caps (y 650-890) read as helmets or eggs, not as soft felt caps: one smooth shell, a hard shine, the same shape three times.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A pale spike of the shade shape sticks out above every cap (about x 250, 570 and 840, y 630-660); it looks like a small horn.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "The caption SATURNALIA lies over all the hands and cups (y 1200-1290), so the one festive action, the raised cups, cannot be seen after the first third of a second.",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The table top is at the men's ankles (y 1575); the bread is a plain dome as wide as a man's chest and the fruit is three plain balls.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "Romans at a feast lay on couches round the table (the constantine_fathers card has the banquet eaten lying on couches); here three men stand in line behind a bench-like table.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Red panelled Roman wall and lamps give the place; the caps are the right idea for this feast.",
+   "mark": "WEAK",
+   "worst": "Three egg-shaped helmets with a little horn on each.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 4.73,
+   "t1": 5.87,
+   "frame": "christmas_s04_f0159.jpg",
+   "shows": "A bronze statue of a man with a crown of spikes, one hand raised and a ball in the other, on a stone block; the words say SOL, THE SUN GOD.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The statue looks cheap: the raised arm grows out of a pin on the chest, the hand is a glove with cut-square fingers, the neck is a box, the legs are thin tubes, the ears are two loose balls.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The ball (x 770-920, y 935-1100) is not held: one loose sausage-shaped finger lies on it with no hand or wrist joined to it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "Bronze figure on a bronze-brown ground of rays; only the black outline separates them.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "THE SUN GOD is said twice at the same time, in the top label and in the caption.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The name on the block, SOLI INVICTO, is at y 1830-1900, under the app's own text.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The ray crown, the raised hand and the ball are the right signs of Sol; the idea reads.",
+   "mark": "WEAK",
+   "worst": "A crude, toy-like statue with a ball that no hand holds.",
+   "sure": "high"
+  },
+  {
+   "n": 5,
+   "t0": 5.87,
+   "t1": 7.77,
+   "frame": "christmas_s05_f0204.jpg",
+   "shows": "A wall calendar of December; a red ring is drawn round the 25 and a question mark pops on it.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The red question mark (x 630-685, y 915-975) is small, tipped over and lies on the ring and the 18; it reads as a blot.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies across the bottom edge of the calendar (y 1200-1270).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower fifth is a plain dark chest front with three dots (y 1600-1920).",
+     "seen": "frame"
+    }
+   ],
+   "good": "Large, clean dates; the ring leads the eye to the 25; the candle light is pleasant.",
+   "mark": "FINE",
+   "worst": "The question mark is a small red blot.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 7.77,
+   "t1": 9.07,
+   "frame": "christmas_s06_f0252.jpg",
+   "shows": "The December calendar with 17 to 23 in pink; a red stamp lands on its red top.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The FACT CHECK stamp (x 260-820, y 350-560) is red on the red calendar head and on the red-brown wall: FACT is almost gone and the stamp crosses out the word DECEMBER, so neither can be read in 1.3 s.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The letters F and K stick out through the frame of the stamp on both sides.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower fifth is a plain dark chest front.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The pink week 17 to 23 is easy to see.",
+   "mark": "WEAK",
+   "worst": "A red FACT CHECK stamp on red that nobody can read.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 9.07,
+   "t1": 12.37,
+   "frame": "christmas_s07_f0321.jpg",
+   "shows": "Close on the December calendar: 17 to 23 are red and marked SATURNALIA, the 23 gets a ring and ENDS, the 25 a question mark.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The label SATURNALIA is laid over the dates 10, 11 and 12 (y 430-480) with bits of the numbers sticking out above it; ENDS covers the 16 in the same way.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The month name is at the very top (y 10-90) and is cut off by the frame at the end; the right column runs to x 1075 and is cut on a tall phone.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "The bottom 300 px are plain dark wood.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The argument can be seen: red days stop at 23, the 25 stands free.",
+   "mark": "FINE",
+   "worst": "SATURNALIA lies on top of other dates.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 12.37,
+   "t1": 14.33,
+   "frame": "christmas_s08_f0400.jpg",
+   "shows": "The bronze sun-god statue from closer, waist up; a question mark appears beside its head.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "At this size the weak drawing is plain: square-cut fingers, a loose thumb, two balls for ears, a box neck, shoulders like a crate, a white pin with a string hanging from it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The ball at the right edge has a loose piece of a finger on it and no hand; the frame edge cuts the ball.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The raised hand touches the left edge and the ball leaves at the right; a tall phone cuts both.",
+     "seen": "frame"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "Brown figure on a brown ground, darker than shot 4.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The face and crown are large and read at once.",
+   "mark": "WEAK",
+   "worst": "A close look at a crude statue with block fingers and ball ears.",
+   "sure": "high"
+  },
+  {
+   "n": 9,
+   "t0": 14.33,
+   "t1": 18.33,
+   "frame": "christmas_s09_f0490.jpg",
+   "shows": "An open old book: a sun picture at the left, a list of December days at the right with 25 marked in yellow: BIRTHDAY OF THE UNCONQUERED SUN.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The key line does not fit its page: UNCONQUERED runs over the page edge and its outline to x 1057, and the Latin line under it hits the edge too; a tall phone cuts the last letter.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "Five kinds of words at once (top label, AD 354, page heading, the entry with its Latin, the caption); the name of the book is given twice.",
+     "seen": "strip"
+    },
+    {
+     "kind": "size",
+     "note": "The oil lamp (x 915-970, y 1405-1430) is a tiny thing, smaller than a letter D, stuck on the edge of the book cover instead of standing on a table.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The book hangs in a plain brown nothing; no table edge, no room, one third of the frame empty below.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The yellow marker picks out the right line; the sun picture tells the subject.",
+   "mark": "WEAK",
+   "worst": "The most important line runs off the page.",
+   "sure": "high"
+  },
+  {
+   "n": 10,
+   "t0": 18.33,
+   "t1": 20.27,
+   "frame": "christmas_s10_f0579.jpg",
+   "shows": "The same book on another page: a star with BETHLEHEM, and the words DEC 25, CHRIST IS BORN, IN BETHLEHEM OF JUDEA.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The heading FEASTS OF THE MARTYRS is wider than the page: it starts on the spine and ends over the outer edge (x 540-1070, y 720-750).",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "At the start the right page is cut by the frame and the heading reads FEASTS OF THE MART.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "The caption covers the word BETHLEHEM under the star (y 1195-1270).",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The same tiny lamp is stuck to the edge of the book.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Plain brown above and below the book, about half of the frame.",
+     "seen": "frame"
+    }
+   ],
+   "good": "SAME BOOK is a clear, short label; the star against blue is handsome.",
+   "mark": "WEAK",
+   "worst": "A heading that does not fit on its page.",
+   "sure": "high"
+  },
+  {
+   "n": 11,
+   "t0": 20.27,
+   "t1": 21.97,
+   "frame": "christmas_s11_f0633.jpg",
+   "shows": "Close on the right page: DEC 25, CHRIST IS BORN, IN BETHLEHEM OF JUDEA, all marked in yellow.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The heading FEASTS OF THE MARTYRS still runs over both edges of the page (x 262-1045, y 435-480).",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The tiny lamp on the cover edge again (x 900-965, y 1420-1445).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The three marked lines are large, dark on yellow, and read in the time given.",
+   "mark": "FINE",
+   "worst": "The heading spills over the page edges.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 21.97,
+   "t1": 25.2,
+   "frame": "christmas_s12_f0707.jpg",
+   "shows": "A time line on parchment: a red dot runs back from AD 354 to AD 200, with a book at one end and a scroll at the other.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "forbidden_zone",
+     "note": "AD 354 ends at x 1043 and drifts to the frame edge by the end; a tall phone cuts the 4.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "A flat card in the middle of a plain brown field; more than half of the frame holds nothing.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The scroll and the book have no names; who wrote in AD 200 is not told yet.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Very simple; the dot running backwards shows EARLIER without words.",
+   "mark": "FINE",
+   "worst": "The date at the right is almost off the screen.",
+   "sure": "high"
+  },
+  {
+   "n": 13,
+   "t0": 25.2,
+   "t1": 26.5,
+   "frame": "christmas_s13_f0775.jpg",
+   "shows": "A man with a very long black beard sits at a table and writes on a sheet by lamp light; a shelf of scrolls behind him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The pen lies across the back of a closed fist with its point on the hand (x 635-760, y 920-990); it never touches the sheet, and the writing appears under the knuckles. The object card C1 has the pen between thumb and first two fingers.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Both sleeves are loose white tubes with cut-off square tops laid over the beard (x 350-460 and 610-775, y 700-930); there are no shoulders, the arms do not belong to the body.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The writing arm snaps from a straight to a bent elbow from one frame to the next (frames 769 to 770).",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The oil lamp (x 150-205, y 1070-1095) is as long as one finger and thinner; the pool of light round it is ten times its size.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower 35 % is a dark blank table front.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The place reads at once: stone wall, scroll shelf, ink pot, warm light.",
+   "mark": "WEAK",
+   "worst": "Loose tube arms and a pen that lies on the fist.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 26.5,
+   "t1": 27.43,
+   "frame": "christmas_s14_f0809.jpg",
+   "shows": "The same writer closer; labels say c. AD 200, EARLY CHRISTIAN WRITER, CARTHAGE, and the caption TERTULLIAN.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The pale label runs over the scroll ends, the man's hair and the window (y 245-340); over the pale scroll ends c. AD 200 is hard to read, and there is 0.9 s for all of it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The sleeve tubes with square tops, larger here (x 300-420 and 585-755, y 820-1100).",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The pen lies on the fist and points at the hand; the caption covers the sheet and the other hand.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The elbow snaps again in one frame (797 to 798).",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower quarter is blank dark wood.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The name is big and clear; the face is well set off from the wall.",
+   "mark": "WEAK",
+   "worst": "Labels thrown across his hair, the shelf and the window.",
+   "sure": "high"
+  },
+  {
+   "n": 15,
+   "t0": 27.43,
+   "t1": 29.5,
+   "frame": "christmas_s15_f0854.jpg",
+   "shows": "A sheet on a wooden table: CHRIST SUFFERED IN THE MONTH OF MARCH, AT THE PASSOVER, ON THE 8TH DAY BEFORE THE KALENDS OF APRIL.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The answer, = 25 MARCH in red, comes only in the last five frames or so (about 879 to 884) and the caption TWENTY-FIFTH is printed right across it; it is a red smear and then it is gone.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "The label TERTULLIAN c. AD 200 ends up lying on the edge of the sheet, pale on pale (y 245-285).",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "Five lines to read in 2 s while the voice says other words.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Big dark letters on a light sheet, the best legibility in the video; the yellow marker helps.",
+   "mark": "WEAK",
+   "worst": "The answer 25 MARCH is covered by the caption.",
+   "sure": "high"
+  },
+  {
+   "n": 16,
+   "t0": 29.5,
+   "t1": 30.6,
+   "frame": "christmas_s16_f0901.jpg",
+   "shows": "A bare wooden cross with a small board on a round dark hill at dusk; HIS DEATH, 25 MARCH.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The hill is covered with a brick wall pattern (y 1470-1920); Golgotha reads as a brick dome or a paved oven, not rock.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flicker",
+     "note": "In the first six frames the brick pattern goes on and off: plain hill at 885-886, bricks at 887, plain at 888-889, bricks from 890 on.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "25 MARCH lies over the top of the cross post and touches the board (y 455-550).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The land behind is two flat purple bands with an orange strip under them; no city wall, no slope, nothing of the place.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The outline of the cross against the evening sky reads in an instant.",
+   "mark": "WEAK",
+   "worst": "A hill made of bricks.",
+   "sure": "high"
+  },
+  {
+   "n": 17,
+   "t0": 30.6,
+   "t1": 34.5,
+   "frame": "christmas_s17_f0976.jpg",
+   "shows": "An old man in a head cloth with a staff stands on a height at sunset and looks over a valley with a green town; MOSES DIED ON HIS BIRTHDAY.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The dark hair outline shows as a ragged black edge all round the outside of the head cloth (x 155-495, y 690-1090).",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The caption covers the hand on the staff for much of the shot.",
+     "seen": "strip"
+    },
+    {
+     "kind": "other",
+     "note": "The stones are half-circles with a flat bottom, set on the ground like cut buns.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The words AN OLD JEWISH TRADITION start at x 45, near the cut of a tall phone.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The best view in the video: depth, low sun, the green town of palms below, and the words stay clear of his face.",
+   "mark": "FINE",
+   "worst": "A ragged black rim round the head cloth.",
+   "sure": "high"
+  },
+  {
+   "n": 18,
+   "t0": 34.5,
+   "t1": 37.7,
+   "frame": "christmas_s18_f1083.jpg",
+   "shows": "Mary with a hand on her heart in a house; a second picture with the cross slides in from the left, and labels say DIED 25 MARCH, CONCEIVED 25 MARCH, SAME DAY.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "CONCEIVED and 25 MARCH are printed on Mary's cheek and veil (x 620-1020, y 525-680), and SAME DAY on her forehead and veil at the end.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The sliding edge cuts Mary's face in half; at the end one eye, half a mouth and half a hand are left.",
+     "seen": "strip"
+    },
+    {
+     "kind": "busy",
+     "note": "Up to six groups of words at once: the source, SAME DAY, DIED and CONCEIVED with their dates, and the caption SAME DAY.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "DIED and 25 MARCH lie on the board and the beam of the cross.",
+     "seen": "strip"
+    },
+    {
+     "kind": "light",
+     "note": "The light on the floor is a hard-edged grey shape that is cut off straight (to x 775, y 1600) and does not meet the light on the wall.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The idea of two pictures side by side with one date is strong; the room (jar, mat, lamp niche) is right.",
+   "mark": "WEAK",
+   "worst": "Words on Mary's face and her face cut in half.",
+   "sure": "high"
+  },
+  {
+   "n": 19,
+   "t0": 37.7,
+   "t1": 38.3,
+   "frame": "christmas_s19_f1140.jpg",
+   "shows": "A tilted wall calendar of March with a red ring round the 25 and the word CONCEIVED.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "CONCEIVED is small, lies over the dates 17, 18 and 19, and the shot lasts 0.6 s.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The two-line caption covers the 30 and 31 and the edge of the calendar.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The bottom 300 px are blank dark wood.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The ring on the 25 reads at once.",
+   "mark": "FINE",
+   "worst": "The small label on top of other dates.",
+   "sure": "high"
+  },
+  {
+   "n": 20,
+   "t0": 38.3,
+   "t1": 38.93,
+   "frame": "christmas_s20_f1158.jpg",
+   "shows": "The calendar flips through April, May and June while a yellow badge counts 1, 2, 3 months.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "Wrong dates: the April page and the June page both have a 31. In a video that says CHECK THE CALENDAR a viewer can stop the picture and see it.",
+     "seen": "strip"
+    },
+    {
+     "kind": "physics",
+     "note": "The page does not turn: the whole calendar, rings and all, is squeezed flat in the air and springs back as the next month.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies over the lower edge of the calendar.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The badge with the count is big and does the telling.",
+   "mark": "WEAK",
+   "worst": "April and June with 31 days.",
+   "sure": "high"
+  },
+  {
+   "n": 21,
+   "t0": 38.93,
+   "t1": 39.37,
+   "frame": "christmas_s21_f1174.jpg",
+   "shows": "The calendar flips through July and August; the badge counts 4 and 5 months.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The whole calendar with its rings is squeezed flat and springs back instead of a page turning; the full-size frame catches it half squeezed, letters stretched wide.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The count is clear; both months have the right days.",
+   "mark": "FINE",
+   "worst": "The calendar squashes like rubber.",
+   "sure": "high"
+  },
+  {
+   "n": 22,
+   "t0": 39.37,
+   "t1": 39.8,
+   "frame": "christmas_s22_f1187.jpg",
+   "shows": "The calendar flips through September and October; the badge counts 6 and 7 months.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "Wrong date: the September page has a 31 (x 480-580, y 995-1040).",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The whole calendar is squeezed flat between months instead of a page turning.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The count is clear.",
+   "mark": "WEAK",
+   "worst": "September with 31 days.",
+   "sure": "high"
+  },
+  {
+   "n": 23,
+   "t0": 39.8,
+   "t1": 41.6,
+   "frame": "christmas_s23_f1221.jpg",
+   "shows": "November, then December with a yellow ring round the 25 and the word CHRISTMAS; the badge says 9 months; the camera moves in.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "As the camera moves in, the 9 badge and MONTHS stay where they are and land on the word DECEMBER and then on the dates 3, 4 and 5; the month name is broken up and leaves at the top.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "CHRISTMAS is small and yellow and covers the dates 17, 18 and 19; the ring is yellow on cream, weaker than the red ones before.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The November page has a 31 too (seen for a few frames at the start).",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "The wall jumps from dark purple to a lighter brown in one frame when December comes (1200 to 1201).",
+     "seen": "dense"
+    }
+   ],
+   "good": "The payoff, 9 months and the ring on the 25, is understood.",
+   "mark": "WEAK",
+   "worst": "The 9 badge slides over the word DECEMBER.",
+   "sure": "high"
+  },
+  {
+   "n": 24,
+   "t0": 41.6,
+   "t1": 45.17,
+   "frame": "christmas_s24_f1301.jpg",
+   "shows": "The sun-god statue on its block in a dark hall with rays; it turns grey and moves left; WHY 25 DECEMBER? THEIR OWN REASON:",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The same crude statue for 3.5 s: arm out of a pin, glove hand, tube legs, ball ears.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The ball has one loose finger on it and no hand.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "For the last second the right half of the frame is a blank dark brown, and the raised hand is cut by the left edge.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "A large pale disc lies on the floor behind the block (x 65-1000, y 1790-1920) and reads as a plate.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Bright bronze on dark: here the figure stands out well, and turning it grey is a clear NO.",
+   "mark": "WEAK",
+   "worst": "The toy-like statue, for the third time.",
+   "sure": "medium"
+  },
+  {
+   "n": 25,
+   "t0": 45.17,
+   "t1": 46.7,
+   "frame": "christmas_s25_f1378.jpg",
+   "shows": "The bare cross on a round hill at sunrise with rays behind it; the caption says THE CROSS.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flicker",
+     "note": "The picture jumps twice right at the start: bricks on the hill and a dark post at 1355-1356, a plain hill and a lighter post with a rope mark at 1357-1360, then bricks and the dark post again from 1361.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The hill is a dome of bricks (y 1680-1920).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The land behind is two flat bands with cut-off humps; nothing of Jerusalem.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies across the post, so the lower half of the cross is broken up.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The strongest single picture of the video: big, simple, light behind the cross.",
+   "mark": "BAD",
+   "worst": "The cross and the hill change colour and flash at the key moment.",
+   "sure": "high"
+  },
+  {
+   "n": 26,
+   "t0": 46.7,
+   "t1": 48.6,
+   "frame": "christmas_s26_f1429.jpg",
+   "shows": "The man and the woman stand by the tree with presents, a sleeping cat and a small nativity on a stand; a child between them is hidden behind the caption.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The caption covers the child's whole head (x 500-580, y 1230-1400); what is left is a small red jumper and legs with no head.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "Everyone and everything is packed into y 870-1800: tree, two adults, child, five presents, torn paper, cat, box, stand, nativity.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The small nativity, the thing the line turns on, stands at y 1330-1710, partly in the covered zone, with figures only 100 px tall.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The child's head comes up behind the woman's hand and arm; with the caption on it the two bodies grow into each other.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "The top 40 % of the frame is wallpaper and a window, while the story is squeezed below.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Many true details of a home at Christmas; the cat in the box is charming.",
+   "mark": "WEAK",
+   "worst": "A child with a caption for a head.",
+   "sure": "high"
+  },
+  {
+   "n": 27,
+   "t0": 48.6,
+   "t1": 51.67,
+   "frame": "christmas_s27_f1504.jpg",
+   "shows": "A boy stands by a small nativity; two huge hands from above set a gold present down in front of it so that it is gone.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The two hands (x 250-390 and 895-1030, y 120-345) are fingerless lumps with two creases, on long stiff sleeves like planks; they do not read as hands, and nobody can tell whose they are.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The present is on the same narrow stand as the nativity and takes its place: it sinks through the spot where the nativity stands, and two pale tips of the stable roof stay sticking out at its sides (x 400 and 880, y 840).",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The father is cut down the middle by the left edge and fills it with half a face.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The boy's two fists rest on a blue present that is behind his legs; it is not clear what he holds.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower 20 % is dark bare floor.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The idea is the best in the video: the present hides the Child.",
+   "mark": "WEAK",
+   "worst": "Two giant hands without fingers.",
+   "sure": "high"
+  },
+  {
+   "n": 28,
+   "t0": 51.67,
+   "t1": 54.53,
+   "frame": "christmas_s28_f1593.jpg",
+   "shows": "Mary, Joseph and two shepherds round the Child in a manger, an animal behind; LUKE 2:11; the caption says BORN THIS DAY, A SAVIOUR.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The ox is a brown lump with a pink round snout and one horn that seems to grow from the young shepherd's head (x 430-550, y 580-885); it reads as a pig.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The Child lies on top of the rim, not in the manger, with no hay; His shadow (to x 815, y 1070) hangs in the air past the end of the manger, over Mary's dress.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "Joseph is hidden behind Mary: one eye and one arm; the shepherd's body covers the end of the manger and touches the Child's head.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "LUKE 2:11 runs into Mary's veil and lies on it by the end.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third is a bare brown floor, and the back wall is plain planks in the dark; all people are pressed into the upper two thirds.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The kneeling shepherds end in a flat skirt slab with no knees or feet; the arms are plates with square tops.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Warm light, calm faces, the Child is the brightest thing and is seen at once.",
+   "mark": "WEAK",
+   "worst": "The ox looks like a pig growing out of the shepherd's head.",
+   "sure": "high"
+  }
+ ],
+ "videoNotes": [
+  "Words on top of things: labels and captions lie on faces, dates, page edges and each other in most shots (3, 6, 7, 9, 10, 14, 15, 18, 19, 23, 26).",
+  "Words that do not fit their page: UNCONQUERED (9) and FEASTS OF THE MARTYRS (10, 11) run over the paper edge.",
+  "Wrong calendar: April, June, September and November are drawn with 31 days (20, 22, 23).",
+  "Every calendar page change squeezes the whole calendar flat instead of turning a page (20 to 23).",
+  "The brick pattern on the hill under the cross is wrong, and it and the wood pattern flash on and off at the start of shots 16 and 25 (as if a texture is late to load).",
+  "The sun-god statue is the weakest drawing and is used three times (4, 8, 24).",
+  "Arms are plates or tubes with square tops that do not join a shoulder (1, 2, 3, 13, 14, 28); worst on the writer.",
+  "The lower quarter to third of the frame is blank dark wood or floor in many shots (5, 6, 7, 13, 14, 19, 27, 28).",
+  "The oil lamp is far too small and in 9, 10 and 11 it is stuck to the edge of the book.",
+  "Strength: calendar, book and time line make the argument visible, and the yellow marker always picks the right line.",
+  "Strength: warm rooms with real things in them, and a clear colour change from place to place."
+ ],
+ "notSure": [
+  "Whether a viewer at normal speed sees the flashes at the start of 16 and 25 (six frames each); 25 is bright, 16 is dark.",
+  "Whether April, June, September and November with 31 days are noticed at 0.2 s a page; they are plain when the video is stopped.",
+  "Flicker was looked for with a frame-difference pass and dense frames at the suspect places only, not in every frame of every shot.",
+  "Whether the white cloth round the Child's head in 28 reads as a ring of light or as cloth; I read it as cloth.",
+  "Whether the hall behind the statue in 24 is meant as a real room."
+ ]
+}

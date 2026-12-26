@@ -54,7 +54,7 @@ fire, a stone landing shakes the camera once. When the cause is on screen and th
 | Character in the set's light | `LightWrapG` | from (light direction°), width 6–10, strength 0.3–0.55, `holy` | backlit / rim-lit shots. Characters otherwise look pasted on |
 | Lamp / fire light on the floor | `LightPool` + `lampFlicker` | x, y, rx, ry, o | EVERY lamp, candle, brazier, fire in frame |
 | Hot highlights glow | `Halation` (wrap the shot) | threshold 0.6–0.8, halation 0.3–0.8, bloom 0.1–0.35 | night windows, fire, sunsets, Resurrection light. Not on every shot (one blur per frame) |
-| Fire | `Flame` | w, h, tongues, palette fire/holy, onTwos | braziers, lamps (small w), burning bush (holy). Drawn on 12 fps like hand-drawn FX |
+| Fire | `Flame` | w, h, tongues, palette fire/holy, onTwos | burning bush and holy fire (palette holy). Drawn on 12 fps like hand-drawn FX. NEW videos: a common fire is RisingFire, a lamp is LampFlame (WorldFx.tsx) |
 | Sparks | `EmberField` | x0, x1, y, height, count, wind | any fire bigger than a lamp; hell; burning cities. Never on holy figures |
 | Smoke / incense | `SmokeColumn` | height, spread, wind, lit, shade, lightFrom | censers, altars, Temple, fires, sacrifices, burning cities |
 | Snow | `SnowFall` | amount, wind, gust | winter / Christmas exteriors (3 depths, gusts, tumbling flakes) |

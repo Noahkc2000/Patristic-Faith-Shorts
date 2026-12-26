@@ -1,0 +1,606 @@
+{
+ "video": "daniel80",
+ "mp4": "out/daniel80/daniel80_v8.mp4",
+ "era": "persia",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 1.0,
+   "frame": "daniel80_s01_f0015.jpg",
+   "shows": "A page of a children's Bible: a rosy young Daniel stands with folded hands between three smiling cartoon lions, under the words THE WRONG DANIEL?",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "The dark shading on his robe (right side and hem) and on both sides of his jaw has a torn, ragged edge, like ripped paper; on the jaw it reads as stubble on a boy who should be clean-faced.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The first headline line starts at x 55 and sits at y 180-300: inside the strip that tall phones cut at the left, and partly above y 260.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Reads in a blink: bright, warm, clear outline, plainly a picture-book page; the question is large.",
+   "mark": "FINE",
+   "worst": "The torn dark patches on the jaw and robe.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 1.0,
+   "t1": 2.5,
+   "frame": "daniel80_s02_f0052.jpg",
+   "shows": "The same storybook page, now with a red pen loop drawn round the young man's head and a red question mark beside him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The red loop is a many-sided, lopsided line: it cuts through the hair on the left and stands well off the head on the right; it looks like a shaky polygon, not a pen stroke.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Same ragged shading on the jaw, the right side of the robe and the hem as in shot 1.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "THE starts at x 55 and the top line begins above y 260, as in shot 1.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The event is clear: this man is being marked as wrong. Strong contrast of red on gold.",
+   "mark": "FINE",
+   "worst": "The angular, off-centre red loop.",
+   "sure": "high"
+  },
+  {
+   "n": 3,
+   "t0": 2.5,
+   "t1": 6.0,
+   "frame": "daniel80_s03_f0127.jpg",
+   "shows": "A close view of the young man's smiling face with the red loop round it; red tally marks are counted out at the top left.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "At this size (head about 700 px wide) the jaw shading is two brown patches with saw-tooth edges at about x 250-360, y 870-1010 and x 670-850, y 700-1020; they read as dirt or stubble. The same torn edge runs down the right side of the robe.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The red loop is now very large and clearly made of straight pieces, with a doubled, messy joint at the top left; it is cut across the hair and floats free on the right.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The tally marks run into his hair: the third group touches the top of the head and the red loop, red on red, so the marks tangle just where they should be counted.",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The tally marks sit at y 160-265, above the y 260 line, although counting them is the job the viewer is given.",
+     "seen": "dense"
+    }
+   ],
+   "good": "A big, bright face and one clear task.",
+   "mark": "WEAK",
+   "worst": "Ragged brown patches on a huge face that is held for 3.5 seconds.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 6.0,
+   "t1": 8.84,
+   "frame": "daniel80_s04_f0222.jpg",
+   "shows": "A roped boy in a cream robe stands in front of a big helmeted soldier with a spear, beside a blue brick gate and a palm; another boy waits behind.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The gate animal behind the soldier is a flat cream cut-out with no eye, mouth, mane or brick lines, and only its rear or neck and legs are in frame; a second yellow one is a few loose scraps beside the spear. Nobody can tell they are animals. The Babylon card (section 4) has them in moulded brick with fine joints and clear bulls and dragons.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Behind the palm there is one plain pale-grey sheet with a straight top edge (x 620-1080, y 370-880): no bricks, battlements, houses or river. It looks like an unfinished wall.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "The shading on the boys and the soldier has the same torn edge; the boys' ground shadows are faint smears off to the right that do not touch the feet.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The place and date line sits at y 170-215, above y 260, and lies over the pale animal, the dark pillar and the palm.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The boy, the rope and the guard tell the story at once; the pull-back from the face is a good move; deep blue brick and a date palm fit Babylon.",
+   "mark": "WEAK",
+   "worst": "The blank cream cut-outs on the gate and the empty grey wall look unfinished.",
+   "sure": "high"
+  },
+  {
+   "n": 5,
+   "t0": 8.84,
+   "t1": 11.44,
+   "frame": "daniel80_s05_f0304.jpg",
+   "shows": "At night an old man, seen from behind, stands before a dark blue gate; three bearded men with torches stand in the opening.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "light",
+     "note": "The three torches light nothing: no glow on the faces, robes, walls or floor. The soldiers are evenly bright, as if by day, inside a dark blue night.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The space behind the soldiers is one flat purple-blue sheet with a straight top; no city, no fire, no crowd, on the night a city falls.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The gate animals are flat grey and brown cut-outs without a face; the lower one looks like a headless beast with a post on its back.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The fall of the city does not read without the caption: three men stand still side by side and hardly move in 2.6 s; nobody marches, flees or fights.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "From behind the old man has ball shoulders with a full ring line and hair like a smooth grey swimming cap that ends in a point above a bare neck; he does not read as an old man.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "A black wedge opens at the foot of the right wall (about x 870-918, y 905-915), a gap in the set; the blue hem band stops dead at the shade line.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The pale old man stands out well from the dark; watching past him into the gate is a good idea.",
+   "mark": "WEAK",
+   "worst": "Torches that light nothing, in front of an empty flat backdrop.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 11.44,
+   "t1": 14.94,
+   "frame": "daniel80_s06_f0395.jpg",
+   "shows": "Two men in tall caps in the foreground; through a doorway an old man, seen from behind, holds up his hands toward a square on the wall.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The window is only a black outline filled with the same tan as the wall round it (about x 350-620, y 645-955): no light, no sky, no shutters. It reads as an empty picture frame, so he seems to pray to a blank wall.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "His shadow is a dark smudge lying alone on the floor in front of the mat (about x 480, y 1360, later y 1430), well away from his feet; it reads as a stain or a hole.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "A thin dark rod with a blob at the end lies on the floor at the bottom right (x 650-1080, y 1650-1830). Nobody has dropped it and it cannot be named; it stays in view to the end of the shot.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The hall is bare tan plaster and a red band: no furniture, lamp, column or guard for a royal court.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The rival in green wears a pointed cap with a curled tip, which looks like a gnome's or a Phrygian cap. The Persia card asks for a straight fluted cap or a round felt cap that follows the skull.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "He stands with his shoes on the mat here, but kneels in the next scene of the same prayer; the room is tan here and purple-grey there, with a different window.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The rivals in front and the small praying man far behind is good staging in depth; the camera goes from the plot to its target.",
+   "mark": "WEAK",
+   "worst": "The window that is not a window: a blank square in the wall's own colour.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 14.94,
+   "t1": 18.34,
+   "frame": "daniel80_s07_f0499.jpg",
+   "shows": "A purple sleeve reaches down and presses a fist on a lump of clay at the foot of a decree that says NO PRAYER, 30 DAYS.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The hand is a mitten: a smooth block with four equal beads for fingers and a thumb stuck on the side; the ring band is on top of a finger and is never seen to touch the clay.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The clay seal, the thing the shot is about, lies half under the caption (y 1150-1240), so the press can hardly be seen.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The mark left in the clay is a plain cross in a circle; on a Persian king's seal that looks like a Christian sign.",
+     "seen": "strip"
+    },
+    {
+     "kind": "empty",
+     "note": "The table is a flat dark blue sheet with a few lines; everything below y 1340 is empty.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Very clear: big words on a pale sheet against a dark ground, one action, understood without sound.",
+   "mark": "FINE",
+   "worst": "The bead-fingered fist.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 18.34,
+   "t1": 22.54,
+   "frame": "daniel80_s08_f0613.jpg",
+   "shows": "Seen from behind, an old man walks to an open window at sunset, sinks to his knees on a mat and lifts his hands.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "He does not kneel, he changes shape: between frames 583 and 584 the standing robe with its blue hem and shoes is swapped for a wide bell with no hem, legs or feet, and the body then sinks straight down.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "After he is down, the bell slides forward from the bare floor in front of the mat onto the mat (its foot goes from about y 1880 at frame 591 to about y 1620 at frame 660) with no movement of the knees.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Kneeling, he is two pieces: a box-shaped upper body hovering over a cushion-shaped skirt, with a slit at the waist through which the room shows (y 1385-1400 at frame 660). From behind he has ball shoulders and a smooth grey cap of hair.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The view outside is two flat brown bars with sky colour above AND below them (right side, y 820-910), so the city floats in the air. Nothing shows a town, a wall or a palm.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "At the start a dark smudge lies on the floor far in front of him (about x 460, y 1700-1900) and does not join his feet.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The warm window against a dim room draws the eye straight to him; open hands, mat and shutters tell the verse.",
+   "mark": "WEAK",
+   "worst": "The kneel: the robe turns into a cushion in one frame and slides onto the mat.",
+   "sure": "high"
+  },
+  {
+   "n": 9,
+   "t0": 22.54,
+   "t1": 25.04,
+   "frame": "daniel80_s09_f0713.jpg",
+   "shows": "The old man's back and lifted hands at the window, with a large verse card of Daniel 6:10 above him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The brown block outside the window ends in sky colour below it (x 760-1010, y 1000-1200), so it hangs in the air.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The back view is very large here: ball shoulders with ring outlines, a smooth cap of hair with three lines, and a slit between the body and the skirt at y 1780-1800.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The card begins at y 128 and x 53; its heading is above y 260 and its left edge is in the strip tall phones cut, but the verse itself is large and readable. Six lines are a lot for 2.5 s.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The card is clean and the spoken words light up; the raised hands stand out and belong to the verse.",
+   "mark": "FINE",
+   "worst": "The huge bare back of the head under the card.",
+   "sure": "medium"
+  },
+  {
+   "n": 10,
+   "t0": 25.04,
+   "t1": 27.71,
+   "frame": "daniel80_s10_f0791.jpg",
+   "shows": "A bearded king in a jewelled gold crown stands in a dark blue hall; two men in tall caps stand behind his shoulder.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "The palace is a few black lines on dark blue: no throne, colour, lamp, carving or door. A viewer cannot tell it is a royal hall.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The open gold ring crown with balls on spikes and coloured stones is a fairy-tale European crown. The Persia card does allow a row of points round the top, so points are right; the balls, the gems and the open ring with hair showing are what look wrong.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The king stands among his men at about their size with empty hands; the Persia card's NEVER DRAW list has him seated high and alone, with his feet on a stool.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "Trapped by his own law is only in the words: no decree, no seal and no gesture; he stands with hanging arms and frowns.",
+     "seen": "strip"
+    },
+    {
+     "kind": "other",
+     "note": "On the left at the foot of the wall (x 0-130, y 660-715) a band of very fine stripes makes a ripple pattern.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The white line at the top crosses the green cap of the man on the right and sits above y 260.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The three heads step back in depth and the king's worried face is large and clear.",
+   "mark": "WEAK",
+   "worst": "An empty dark box for a palace, and a storybook crown.",
+   "sure": "medium"
+  },
+  {
+   "n": 11,
+   "t0": 27.71,
+   "t1": 29.31,
+   "frame": "daniel80_s11_f0855.jpg",
+   "shows": "From straight above, two men push a big stone slab over a round black pit in which two yellow eyes blink.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "From above the men are an oval, a circle and two straight tubes ending in egg-shaped hands; no legs or feet can be seen behind them, so nothing pushes. They look like board-game pieces.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The heavy slab glides quickly over the hole and stops dead with straight arms and no strain; the dust appears as soft beads drawn on TOP of the slab, not from under its edge.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat",
+     "note": "The floor is one even purple brick pattern drawn from straight above while the pit is a slanted oval and the slab shows its front edge; the parts do not share one view. The paving, slab and rim are nearly the same purple.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The lighter oval inside the pit spills over the stone rim on both sides (frame 838, about x 245-300 and 790-815, y 850-940).",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "The voice says he was thrown to the lions, but nobody is thrown and Daniel is not in the picture; after the first half second only a grey slab is left to look at.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The eyes in the dark hole are a clever, quick idea and the closing of the pit is easy to follow.",
+   "mark": "WEAK",
+   "worst": "The two men look like flat game pieces pushing a weightless slab.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 29.31,
+   "t1": 31.21,
+   "frame": "daniel80_s12_f0907.jpg",
+   "shows": "A king in a purple robe stands in front of a door at night while two spearmen flank a big stone tub with a slab on it.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The door is only an outline standing in what looks like open night sky, and its dark beam hangs above it with a gap (y 228-240); no wall can be seen round them.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The king has no shadow and for most of the shot no feet or only one shoe tip (frame 907, about y 1065); he hovers over the pale paving while the camera follows.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The voice says he ran. He rocks from side to side with hanging arms, robe stiff as a board, and comes only a little nearer in 1.9 s; it reads as standing or bobbing, not running.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "The pit has become a raised round tub, taller than the slab, standing on the floor; in the shot before it was a hole level with the paving. A stranger would call it a well, a table or a bath.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "Dawn is dark blue like the night scene; no warm light or bright horizon tells that morning has come.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The clay seal and the cord that say the pit was sealed are behind the caption for almost the whole shot.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The spearmen hold their spears properly, and the pit in front with the king behind is a good arrangement.",
+   "mark": "BAD",
+   "worst": "The king who should run hovers in front of a door that stands in the sky.",
+   "sure": "medium"
+  },
+  {
+   "n": 13,
+   "t0": 31.21,
+   "t1": 33.44,
+   "frame": "daniel80_s13_f0969.jpg",
+   "shows": "Looking up from the bottom of a round stone shaft: the cover slides away and a crowned king leans in against the bright sky and calls down.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The stone is a flat brown disc filling the hole that slides off with a straight edge in about half a second; it does not read as the grey slab seen before.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "He faces us upright, as if standing behind the hole, with both palms lifted beside his face; he seems to surrender or peep over a wall, not to lean on the rim and look down.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "The same fairy-tale crown with balls and coloured stones as in shot 10.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The best idea in the video: we are in the pit. The bright circle puts the face where the eye goes, the rings give real depth, and his mouth moves on his own words.",
+   "mark": "FINE",
+   "worst": "The palms-up pose beside the face.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 33.44,
+   "t1": 37.71,
+   "frame": "daniel80_s14_f1067.jpg",
+   "shows": "Past the back of the old man's huge head, two lions lie one behind the other in a shaft of light in a dark brick pit.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The far lion lies on the wall, not on the floor: its belly and paws end at y 1080 while the floor begins at y 1200 (frame 1067), and at y 980 against 1113 (frame 1110). It hangs in front of the bricks for the whole shot.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The two lions overlap so that the far head grows out of the near lion's forehead; for a moment it is one animal with two faces.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The lions have a sly human smile and half-closed eyes, and the mane is a flat brown hank behind the head like a wig, with no mane round the face; the near lion looks like a bear or a dog.",
+     "seen": "frame"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "The back of Daniel's head and arm fill the left third to half of the frame and cover the near lion's body; he is said to call back, but no face or gesture shows it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third is black floor with a few short dashes; no bones, straw in heaps, or rough ground.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The shaft of cool light on the brick wall and the drifting dust make a good, quiet pit.",
+   "mark": "BAD",
+   "worst": "A lion that lies in mid-air against the wall.",
+   "sure": "high"
+  },
+  {
+   "n": 15,
+   "t0": 37.71,
+   "t1": 41.84,
+   "frame": "daniel80_s15_f1193.jpg",
+   "shows": "A teenage boy stands next to a black outline of a person under a bar that says 66 YEARS, 605 BC to 539 BC.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "The ground is a plain fade from blue to sand with no horizon; it looks like a blank slide, though it is a comparison picture on purpose.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The black outline has a wavy head of hair and a broad mass to the chest; it reads as a long-haired woman or a post, not as an old man with a beard, so the riddle is weaker.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Torn edges on the shading at the boy's jaw, sleeve and hem again.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Simple and quick to understand: one boy, one unknown, one number.",
+   "mark": "FINE",
+   "worst": "The shapeless black outline on an empty ground.",
+   "sure": "medium"
+  },
+  {
+   "n": 16,
+   "t0": 41.84,
+   "t1": 45.78,
+   "frame": "daniel80_s16_f1314.jpg",
+   "shows": "In the pit an old man with a white beard stands between calm lions; a warm shaft of light grows on him and the words ABOUT 80 appear.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The brown forehead wrinkles are drawn over the grey fringe (about x 480-600, y 535-560), and when he looks up the eyebrows also lie on the hair; they look like stray lines.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "When ABOUT 80 pops in it is so wide that the A is cut by the left edge (frame 1338) before it shrinks to size.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "A short black dash sits on the right side of the beard in the first frames (about x 655, y 846 at frame 1255 and 1267), a leftover line.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The blue hem band covers only the left two thirds of the robe and stops dead at the shade line; the same on every view of him.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The third lion behind on the right ends about 30 px above the floor line (y 1330 against 1360 at frame 1338); it is mostly hidden.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The lions smirk like people and their manes sit behind the head like wigs.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The answer reads at once: white beard, light from above through the pit's mouth, no ring round the head, the same layout as the storybook page. The light change is gentle and well timed.",
+   "mark": "FINE",
+   "worst": "Wrinkles and eyebrows drawn on top of the hair.",
+   "sure": "medium"
+  }
+ ],
+ "videoNotes": [
+  "Two era cards were used: persia (king and court) and babylon (city and buildings).",
+  "Backgrounds are bare: plain sheets for walls, palace, city and sky in shots 4, 5, 6, 10 and 12; the view from the window is two floating brown bars (8, 9).",
+  "Things do not sit on the ground: a lion on the wall (14), a hovering king (12), shadows lying apart from the feet (4, 6, 8).",
+  "The shading on figures has a torn, saw-tooth edge in shots 1, 2, 3, 4 and 15; worst on the big face of shot 3.",
+  "Daniel is seen from behind in five shots (5, 6, 8, 9, 14): each time ball shoulders with ring outlines and a smooth cap of hair; the old face comes only in the last shot, which hides the answer on purpose.",
+  "The gate animals (4, 5) are blank cut-outs, although lions and brick are the best-known sight of Babylon.",
+  "The king's crown (10, 12, 13) is a European storybook crown, not a Persian one.",
+  "Continuity: he prays standing in a tan room (6) and kneeling in a purple-grey room (8); the pit is a hole level with the floor (11) and a raised tub (12).",
+  "Small labels at the top (y 170-260) sit above the y 260 line in most shots.",
+  "Strengths: nearly every shot has one clear subject in strong contrast; the light shafts in the pit (13, 14, 16), the view up the shaft (13), the decree (7) and the match between the first and last picture work well."
+ ],
+ "notSure": [
+  "Flicker of thin lines (window and door outlines in shots 6 and 12, the striped band in shot 10): not checked on every frame, so not written as flicker.",
+  "Whether the backdrop in shot 12 is meant as a wall or as sky; it reads as sky.",
+  "In shot 4 a grey edge behind the second boy's shoulder may be a third captive hidden behind him.",
+  "What the rod on the floor in shot 6 is (a spear, a staff or a lamp tool).",
+  "Lip movement in shot 13 was judged from a few frames without sound."
+ ]
+}

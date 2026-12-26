@@ -1,0 +1,515 @@
+{
+ "video": "baptism",
+ "mp4": "out/baptism/baptism_v1_final.mp4",
+ "era": "roman_judea",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 2.2,
+   "frame": "baptism_s01_f0033.jpg",
+   "shows": "A long-haired bearded man in a brown garment pours water from his hands over a man bent down in a river, while Jesus and a man in purple stand on the bank behind.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The poured water (about x 560 to 760, y 1120 to 1250) is a short, stiff, cream-coloured slab with hard straight edges, like strips of paper. It starts beside and below the fingers, reaches out past the fingertips, and keeps nearly the same shape from frame 0 to frame 30, then vanishes by frame 37.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The pouring man's two bare arms lie on top of his beard as separate pieces with round ball ends (x 105 to 450, y 1070 to 1220); they do not grow out of shoulders.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The act and the question read at once; big faces, clear dark-on-light shapes, reeds and a stony bank behind.",
+   "mark": "WEAK",
+   "worst": "The water looks like a stiff paper slab, not like water, in the very first second.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 2.2,
+   "t1": 4.2,
+   "frame": "baptism_s02_f0096.jpg",
+   "shows": "Jesus stands on a stony river bank facing a dark-haired man seen from behind, with two men waiting further back.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "At the start (frames 66 to 88) Jesus comes forward almost without a step: the robe bottom swings and only one small dark foot tip shows under it, so He seems to glide.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "No dark contact shadow under Jesus' robe; a faint pale oval lies under the feet instead (about y 1700).",
+     "seen": "frame"
+    }
+   ],
+   "good": "Good depth: a dark back in front, Jesus in the middle, two men, bushes and bare hills behind.",
+   "mark": "FINE",
+   "worst": "A small glide with hardly any feet in the first second.",
+   "sure": "medium"
+  },
+  {
+   "n": 3,
+   "t0": 4.2,
+   "t1": 6.97,
+   "frame": "baptism_s03_f0167.jpg",
+   "shows": "Jesus faces us on the river bank with open hands between two bowed men; the words 'To be forgiven?' are crossed out.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "Jesus' arms are foreshortened into short stubs with ball shoulders; the open hands sit right under the elbows.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower quarter of the frame (from y 1430) is one plain sheet of streaked blue water.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The red strike line runs along the top edge of the words 'To be forgiven?' and not through their middle, so it looks a little misplaced.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Jesus is the clear centre, larger and brighter than the bowed men; the idea is understood without sound.",
+   "mark": "FINE",
+   "worst": "Jesus' very short arms.",
+   "sure": "high"
+  },
+  {
+   "n": 4,
+   "t0": 6.97,
+   "t1": 10.87,
+   "frame": "baptism_s04_f0267.jpg",
+   "shows": "A long-haired man standing in the river, seen from behind, lifts his palm to stop Jesus on the bank; a verse card is above.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "From behind, the raised arm comes out from under the hair at the side of the body with no shoulder; the hair is one flat dark block with an ear on each side.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A pale oval lies under Jesus' feet, partly over the edge of the water (about y 1555).",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The water line at the man's waist is a hard dark stroke that runs on past his body (to about x 495, y 1600) and reads like a thin stick on the water.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The stopping hand stands out against the pale bank and tells the line at once; reeds, bushes and bank fit the lower Jordan.",
+   "mark": "FINE",
+   "worst": "The arm that grows out from under the hair.",
+   "sure": "high"
+  },
+  {
+   "n": 5,
+   "t0": 10.87,
+   "t1": 12.37,
+   "frame": "baptism_s05_f0348.jpg",
+   "shows": "Closer: Jesus looks down at the man in the water, whose open hand points toward Him, under the verse card.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "A pale oval instead of a dark contact shadow under Jesus' feet (about x 550 to 930, y 1775).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The clay bank behind them is a smooth, soft grey sheet with folds, a little like cloth.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Clear two-person picture; Jesus' face is large and stands out from the grey-green behind.",
+   "mark": "FINE",
+   "worst": "The smooth, cloth-like bank.",
+   "sure": "high"
+  },
+  {
+   "n": 6,
+   "t0": 12.37,
+   "t1": 15.0,
+   "frame": "baptism_s06_f0410.jpg",
+   "shows": "Over Jesus' back we see the long-haired man in the river; Jesus reaches out and takes his arm.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "From about frame 413 to 431 Jesus' hand, the other man's open palm and his forearm lie on top of each other, so for about half a second it is hard to tell whose hand is whose; only later is the grip on the arm clear.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "The pale oval under Jesus' feet lies over the water at the shore line (x 0 to 350, y 1680), so He seems to stand on the edge of the water.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "The verse card touches the top of Jesus' head, and the word 'says' covers the hands at the start of the gesture.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The hard dark water-line stroke runs well past the man on both sides (x 450 to 977, y 1475) like a stick on the water.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The far bank with trees and reeds gives real depth, and the touch on the arm is a warm, clear gesture once it settles.",
+   "mark": "FINE",
+   "worst": "The muddled hands in the middle of the gesture.",
+   "sure": "medium"
+  },
+  {
+   "n": 7,
+   "t0": 15.0,
+   "t1": 16.6,
+   "frame": "baptism_s07_f0474.jpg",
+   "shows": "The long-haired man in the river lowers his arms and eyes and gives way beside Jesus on the bank.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "Hard dark water-line stroke sticks out on both sides of the man in the river (x 65 to 625, y 1532).",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "Pale oval under Jesus' feet (y 1468) and no dark contact shadow.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The front man's bare arms have ball ends that sit on the hair and beard.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The bowed head and falling arms show that he gives in; both faces are easy to read.",
+   "mark": "FINE",
+   "worst": "The dark stroke lying on the water beside the man.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 16.6,
+   "t1": 17.5,
+   "frame": "baptism_s08_f0511.jpg",
+   "shows": "Jesus, now in the red tunic only, has laid His blue cloak by a leafy pole on the bank; His sandals stand on the ground.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The bank behind (x 550 to 1080, y 760 to 1500) is pale, shiny and full of long vertical folds: it reads as a waterfall or a hanging curtain, not as clay.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The cloak does not hang over anything that can be seen: no branch is visible under it, its top is a flat oval, and it stands out stiffly beside the pole, so it reads as an open blue box or tub.",
+     "seen": "dense"
+    },
+    {
+     "kind": "period_place",
+     "note": "The 'tamarisk' is a bare pole with a rounded foot resting on top of the ground and a few fern-like twigs; next to the real 3D tree behind it, it looks like a prop stuck there. The video's own card asks for a low branch that bends under the cloak.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The sandals and the red tunic make the change of dress clear; good large tree.",
+   "mark": "WEAK",
+   "worst": "The bank looks like a waterfall or a curtain, and the cloak like a blue box.",
+   "sure": "high"
+  },
+  {
+   "n": 9,
+   "t0": 17.5,
+   "t1": 20.93,
+   "frame": "baptism_s09_f0576.jpg",
+   "shows": "Jesus walks into the green river beside the long-haired man, who lays a hand on Him and lowers Him under the water.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "Jesus goes down upright and facing us, straight down like a lift, from about frame 607 to 624: no bent knees, no leaning body, no splash or pushed-up water, only thin rings.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "While He goes under, the other man's hand lies at the edge of His head and then flat on the water; it does not hold or guide Him.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "The words are about the people who confessed their sins, but only two men stand on a large bare bank; no crowd.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third of the frame is plain dark green water.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Clear order of events, red against green stands out, the green water feels like a real muddy river.",
+   "mark": "WEAK",
+   "worst": "Jesus sinks straight down like a lift in the main moment of the story.",
+   "sure": "medium"
+  },
+  {
+   "n": 10,
+   "t0": 20.93,
+   "t1": 22.2,
+   "frame": "baptism_s10_f0647.jpg",
+   "shows": "Under the water: Jesus with closed eyes and open hands in green light, bubbles rising.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "muddy",
+     "note": "Hair, beard, belt and outlines all turn the same dull olive, so they run into each other and into the dark water below.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The hair hangs down as straight and stiff as in air and the tunic does not spread; only the bubbles say that this is water.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "From about y 1400 down the frame is nearly black and the body simply fades out at the hips.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Quiet, different from every other shot; the pale face and the light from above read at once.",
+   "mark": "FINE",
+   "worst": "Stiff, dry-looking hair under water.",
+   "sure": "medium"
+  },
+  {
+   "n": 11,
+   "t0": 22.2,
+   "t1": 23.07,
+   "frame": "baptism_s11_f0679.jpg",
+   "shows": "Jesus rises out of the river beside the long-haired man under a grey sky; a yellow streak appears in the sky.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The opening in the sky is a blurred, flat yellow smear (x 0 to 1000, y 285 to 540) laid over the clouds. It reads as a comet, a smoke trail or a smudge, not as cloud tearing open; it has no torn or lit cloud edges.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The water on Him is short stiff white dashes on hair and tunic and a few icon-like drops with outlines; the head comes out of the water with no water running off it.",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "Both figures are darkened, the faces a dull brown, while the sky and bank behind stay lighter.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The rise with closed eyes is calm and clear, and the rings on the water help.",
+   "mark": "WEAK",
+   "worst": "The yellow smear in the sky that looks like a smudge or a comet.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 23.07,
+   "t1": 24.13,
+   "frame": "baptism_s12_f0708.jpg",
+   "shows": "The sky is bright and golden; Jesus and the long-haired man look up from the river.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The water lines are bright blue strokes that run past the bodies (y 1440 to 1455) and do not match the pale water.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The wet lights in Jesus' hair are thick cream-coloured bars that look like painted streaks more than water.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Strong change from grey to gold; soft broad light, dark figures against a bright ground, both looking up.",
+   "mark": "FINE",
+   "worst": "The thick pale bars in Jesus' hair.",
+   "sure": "high"
+  },
+  {
+   "n": 13,
+   "t0": 24.13,
+   "t1": 25.17,
+   "frame": "baptism_s13_f0739.jpg",
+   "shows": "Jesus in the river looks toward a white dove that comes down out of a bright sky.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The dove is a flat front view with an upright body, both wings spread to the sides; it slides down into place more than it flies to Him, although the wings do beat.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The dove's outline is jagged, like a cut-out picture that was enlarged, and does not match the smooth lines of the people.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "A blue water-line stroke runs out to x 705 past the body (y 1615).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The white dove stands out from the blue sky, and Jesus' look leads the eye to it.",
+   "mark": "FINE",
+   "worst": "The cut-out look of the dove.",
+   "sure": "high"
+  },
+  {
+   "n": 14,
+   "t0": 25.17,
+   "t1": 27.27,
+   "frame": "baptism_s14_f0786.jpg",
+   "shows": "From the bank, behind a woman and a child, we see Jesus and the long-haired man in the river with a dove above them and a verse card.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The dove hangs in one spot with its wings held in the same pose for the whole shot, from about frame 779.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The dove hovers between the two men, slightly nearer the long-haired man's side, so it does not clearly belong to Jesus.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat",
+     "note": "The bank on the right (x 800 to 1080, y 800 to 1700) is a smooth shape with folds, like a draped cloth.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The far bank and reeds are washed out in pale yellow and the reeds almost disappear.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Good depth: people in front, river, far bank; the witnesses frame the two men well.",
+   "mark": "FINE",
+   "worst": "The dove that hangs still in the air.",
+   "sure": "medium"
+  },
+  {
+   "n": 15,
+   "t0": 27.27,
+   "t1": 29.37,
+   "frame": "baptism_s15_f0849.jpg",
+   "shows": "Closer: Jesus and the long-haired man side by side in the river, a dove between their heads, the verse card above.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The dove does not beat its wings at all: the same pose from frame 818 to 880 (2 seconds), only drifting down a little, so it looks like a sticker hung in the air.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The dove sits in the gap between the two heads, its tail almost at the other man's hair, and does not come to Jesus, whom the verse is about.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "Card, dove and two large heads are stacked closely, with the card only about 170 px above the dove.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Large clear faces, the verse is easy to read, the hand on the chest shows awe.",
+   "mark": "WEAK",
+   "worst": "A frozen dove hanging between two heads.",
+   "sure": "medium"
+  },
+  {
+   "n": 16,
+   "t0": 29.37,
+   "t1": 31.8,
+   "frame": "baptism_s16_f0917.jpg",
+   "shows": "The camera passes a man with a short sword, a woman in a grey head cloth and a man in purple with a money bag on a dry plain.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The line is about how Christians have long read the event, but the picture shows only the same people standing in a row; without sound a stranger cannot tell what it is about.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Only three people on a wide bare plain; the river is not in view, so the place is lost.",
+     "seen": "strip"
+    },
+    {
+     "kind": "text",
+     "note": "The label 'An old reading' is small and sits at y 215 to 260, high in the top zone.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Warm light, clear faces, each person has something to do with the hands; the money bag is really held.",
+   "mark": "FINE",
+   "worst": "Three people in a row who do not show what the words say.",
+   "sure": "medium"
+  },
+  {
+   "n": 17,
+   "t0": 31.8,
+   "t1": 35.0,
+   "frame": "baptism_s17_f1002.jpg",
+   "shows": "Jesus stands in the river with the long-haired man; the man in purple leaves his money bag on the bank and comes into the water beside Him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "While the man in purple steps in (frames 1020 to 1027, about a quarter of a second) the bottom of his robe is a rounded bag and a flat grey patch shows under it (frames 1021 to 1026) with no legs: for that moment he hovers over the water like a cut-out.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "After that he sinks straight down like a lift with straight arms (frames 1027 to 1049): no steps, no wading, the robe does not float or darken.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The water is now flat brown and the sky sand-coloured, after blue, green and cream water in the shots before; it looks like another river.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The best idea of the video: the sinner comes to stand beside Jesus, the bag stays on the bank; it is understood without words.",
+   "mark": "WEAK",
+   "worst": "The man in purple hovers and then sinks like a lift in the last line.",
+   "sure": "high"
+  }
+ ],
+ "videoNotes": [
+  "Going into and out of the water is weak wherever it happens (9, 11, 17): bodies move straight up or down like a lift, with thin rings but no wading, no splash and no water running off.",
+  "Water on people is weak: a stiff slab when poured (1), thick pale dashes and icon-like drops with outlines when wet (11 to 15).",
+  "The clay banks are smooth sheets with long folds and read as cloth, a curtain or a waterfall (worst in 8; also 5, 14).",
+  "The water line at each waist is a hard stroke that runs past the body like a stick (4, 6, 7, 12, 13, 15, 17).",
+  "Jesus often stands on a pale oval with no dark contact shadow (2 to 7).",
+  "The bare arms of the long-haired man have round ball ends that sit on top of his beard and hair (most shots with him; worst in 1).",
+  "The people who came are only two men, plus one woman and one child: the bank looks bare for a story about crowds (the video's own cards.md planned 10 to 14 people in the line).",
+  "The river changes from blue-grey to green to blue to cream to brown between shots.",
+  "Strength: in nearly every shot the subject is made out at once; large faces, clear outlines, simple groups.",
+  "Strength: the plants fit the lower Jordan (reeds, grey-green tamarisk, bare pale hills), with no palms or cactus; the main clothes and props fit the period."
+ ],
+ "notSure": [
+  "Flicker: a few dense strips were pulled for shots 1, 2, 4, 6, 9 to 11 and 13 to 17 and none was seen, but not every frame was looked at.",
+  "Whether the quarter-second grey patch in shot 17 is noticed at normal speed; it is clear on single frames.",
+  "Whether the river's colour changes are felt as a mood on purpose or as a mistake.",
+  "The movement of the river surface itself and of the reeds was not judged.",
+  "Sound was not heard; how well the pictures fit the voice is judged only from the captions."
+ ]
+}

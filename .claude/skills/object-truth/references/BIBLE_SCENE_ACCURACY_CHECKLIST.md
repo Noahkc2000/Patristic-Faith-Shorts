@@ -30,7 +30,7 @@ Write the answers as a short block in the video's `docs/<video>/script.md` ("Acc
   head shawls · Persian pleated robes · 1st-c. tunic + tasselled mantle · Greco-Roman tunic/stola/palla).
 ☐ **Tassels** only from the Mosaic law on, on Jewish men's mantle corners; never on Greeks/Romans.
 ☐ Colour by class: purple and deep dyes = wealth/royalty only; crowds in undyed creams, browns, faded madder and indigo.
-☐ **Soldiers by era:** Egyptian kilt + rounded-top shield · Philistine feathered headdress + banded corslet · Iron-Age bronze helmet +
+☐ **Soldiers by era:** Egyptian kilt + rounded-top shield · Philistine ribbed headdress (reeds, leather or feathers: not known) + banded corslet · Iron-Age bronze helmet +
   scale · Assyrian conical helmet + long scale coat · Persian robe + wicker shield · Hellenistic phalanx · Roman AUXILIARY in Judea,
   legionary only in Acts-era Rome/war scenes.
 ☐ Priests in vestments ONLY on Temple duty; Caiaphas at the night trial in his own rich clothes.

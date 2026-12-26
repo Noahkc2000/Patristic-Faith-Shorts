@@ -478,3 +478,42 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - WHEN THE REVIEWER REPORTS: read `06_verify.md`, look at the repaired sheets, install with the scratch installer
   (dry run first), change the listed old skill lines, re-run the fast checks, commit stage 6 by exact path, push, send
   the sheets, then the FINAL SUMMARY of all six stages.
+
+## 2026-12-26, about 04:00: STAGE 6 (backgrounds, objects, every shot) REVIEWED, INSTALLED, COMMITTED. ALL SIX STAGES ARE DONE
+
+- The reviewer's verdict: INSTALL WITH THESE CHANGES (`docs/research/CHARACTERS_2026-12/06_verify.md`). Golden after its
+  last edit under `src/`: "RESULT: PASS — 103 identical (2 within rounding noise), 0 changed, 2 skipped, 12.0 min". I
+  confirmed that no file under `src/` is newer than the start of that run.
+- The owner's aim ("no shot looks crappy, unrealistic or unable to be understood") is NOT reached, and every page says so.
+  Fresh AI viewers: 0 of 6 rebuilt shots passed, twice; 0 of 3 again after the reviewer's repairs. Old and new side by
+  side, unnamed: the new shot clearer in 3 of 6, the better picture in 3 of 6 (the old furnace and Goliath shots won).
+- Reviewer repairs: `smokeAt` at an endless time filled memory; bad inputs gave non-numbers (83 self-tests now); the big
+  fire got `fuel="logs"`; the kink in the hanging cord was a fault of the test clip; the sealed stone, both headdresses
+  and the niche were drawn again; `qa_world.py` says NOT RUN for a missing film, skips comments, knows 13 traps (47
+  self-tests); checklist step E2W no longer shows DONE on a finished video; overclaims reworded ("the marks are strict"
+  is gone: a blind helper marked 24 rows, 13 the same, 4 kinder, 7 stricter).
+- Proven: the Furnace floor blinks because two tops lie at one height (on a copy: 14 flashes in 2 s, none with 2 cm).
+  The Synagogue set does not flash; its option `floorApart` is not needed.
+- TRUE and for the owner: in the uploaded Christmas video April, June, September and November show a 31
+  (`src/christmas/XmSets.tsx` line 372 draws 31 days for every month). Finished videos never change; a new cut only.
+- I installed the six approved skill blocks (object-truth SKILL and OBJECT_CARDS, scene-detail, frame-critic,
+  apostolic-shorts SKILL and LESSONS; I softened one heading: taking things out makes a shot clearer, not better) and
+  changed the 7 older skill lines by hand (animation-physics, apostolic-shorts LESSONS, object-truth SKILL and
+  BIBLE_SCENE_ACCURACY_CHECKLIST, motion-lab, pro-vfx SKILL and RECIPES).
+- DECIDED under the owner's go-ahead (reviewer and my eye agree), for NEW videos only, written at the end of
+  `docs/RULES_CURRENT.md`: USE pour, big fire (`fuel="logs"`), set-down, swing, `persianCrown`, `APART` 2 cm; trusted
+  checks FLICKER and ERA. OFF until the owner has seen them: `babylonCap`, `featherBand`, the soft shade edge (`edge`).
+- My own re-run after the install (scratchpad `checks6.txt`): tsc exit 0; qa_rig 80 of 80; qa_cast 110; qa_shotlife 50;
+  qa_face ALL PASS; qa_truemotion.ts 77; qa_life 26; qa_mouth 17; qa_truemotion.py PASS; mouth_track PASS; picture_pick
+  88; qa_story self-test 142; qa_recipes 76; camera_pick 78; qa_camera_draft 38; qa_stage5 10 clips; world motion 83;
+  clear ground 20; stage 6 shots 6; qa_props 30455; qa_world 47; story scores 88 / 96 / 100; checklist nicholas: B3W,
+  D3W, E2C, E2W "not used", "39 done, 9 missing, 10 to look at by eye."
+- LISTED FOR THE OWNER, nothing done: the two headdresses (sheet `G_new_pieces.png`), the soft shade edge, the list
+  `06_FINISHED_VIDEOS_LIST.md` (he decides re-cuts; Furnace, Cana, Daniel have the most to gain), the Christmas dates,
+  the folder `out/refs/oil-lamp-roman-judea/` (one indecent museum picture; nobody opened it; deleting is his word),
+  and from earlier stages: the blocked second `CLAUDE.md` edit, Baptism's blinks, the late mouths, listening to the
+  stage 3 clips and to the baptism video's sound.
+- THE BIGGEST THING LEFT, after all six stages: the people read as flat paper figures from the side and from behind
+  (80 of 224 finished shots; every test viewer in stages 5 and 6 said so). Turned views (`yaw`) are built and OFF. The
+  next step to OFFER, not to start: a sample sheet of side and back views for his yes.
+- NEXT: nothing runs. The final summary of all six stages goes to the owner in the chat.

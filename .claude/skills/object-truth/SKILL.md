@@ -114,7 +114,7 @@ Focal objects reach **L3**, inserts **L4**. Detail goes where the eye goes (fram
   perched on the forehead or pasted on top of the hair like a sticker. A crown's band follows an ellipse round the head at the
   top of the forehead, as wide as head + hair, so the sides of the head sit INSIDE it; front points full size, side points
   foreshortened, the far band/points only where they rise above the head; the band presses into the hair. A soft cap covers
-  the whole skull down to the tops of the ears. Build headwear INSIDE the rig (`Look.head`: 'crown', 'phrygian', 'turban',
+  the whole skull down to the tops of the ears. Build headwear INSIDE the rig (`Look.head`: 'crown' (never before the Middle Ages), 'persianCrown' for Persia, 'phrygian', 'turban',
   `helm` …) so it turns, tilts and bows with the head — never as a separate overlay placed by guessing the head's position.
   `headLift` 0→1 takes it off. QA sheet: WmHeadTest (3 turns × several heads).
 - **Hinged and held things obey their mechanism:** a lid opens on its hinge and stays attached (inner face standing behind the
@@ -179,3 +179,11 @@ travelling), and the look from src/lore/01 + loreCast.tsx. Protocol and the vagu
 - Sizes marked C on the shelf cards are estimates (43 of the 71). They are sensible, not measured.
 - One drawing per object: no open chest, no jar on its side. Big built things (ovens, boats, doors) are in the set kit.
 - In-hand versions are for figures that face the camera.
+
+## Period traps a tool knows by name (stage 6, 2026-12-26)
+`python tools/qa_world.py era --src src/<video> --era <era card id>` reads the scene code and names thirteen traps: `head: 'crown'`
+in an ancient era (WARN), a Roman or nasal helmet and the kit cards `helmet`, `gladius`, `ovalShield` before Rome (FAIL),
+`armor: 'mail'` before Rome (WARN), the card `coins` before about 600 BC (FAIL), `ossuary` and `waxTablet` out of their time
+(WARN), and by the NAME of the drawn part a book with pages, a glass window and a church cross before their time (WARN). It skips comments. It finds a kit card only where the kit is called with it. It cannot see anything drawn by hand in the scene, a wrong
+shape with a right name, or a wrong place. In the ten finished videos it finds four (they stay as they are). The new period
+pieces to use instead are in `references/OBJECT_CARDS.md`, section I.

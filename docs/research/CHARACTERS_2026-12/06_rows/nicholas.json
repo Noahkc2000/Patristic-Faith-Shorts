@@ -1,0 +1,1126 @@
+{
+ "video": "nicholas",
+ "mp4": "out/nicholas/nicholas_v5_final.mp4",
+ "era": "early_church",
+ "lookedBy": "helper",
+ "shots": [
+  {
+   "n": 1,
+   "t0": 0.0,
+   "t1": 2.07,
+   "frame": "nicholas_s01_f0031.jpg",
+   "shows": "Santa stands between a bed with a teddy bear and a Christmas tree, a blue gift in his hand, and looks at us; a question stands above him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The fist (about x 780, y 1185) is closed beside and above the top loop of the bow; no ribbon passes through the fingers, so the box looks stuck under the hand, also while it swings.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "Open starry sky with snow is seen above the ceiling beam (y 0 to 170), so the bedroom has no ceiling and looks like a stage set.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The first line sits at y 165 to 230, above the y 260 line, and starts at x 50, in the strip tall phones cut.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Two round ball ends of the sleeves lie on top of the beard; the arms look pinned on.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Strong colours, clear outline, Santa is known in a blink; the bed, bear and tree make a real near and far; he moves in from frame 0.",
+   "mark": "FINE",
+   "worst": "The gift hangs just under the fist; the hand does not hold its ribbon.",
+   "sure": "high"
+  },
+  {
+   "n": 2,
+   "t0": 2.07,
+   "t1": 4.67,
+   "frame": "nicholas_s02_f0101.jpg",
+   "shows": "Close view of Santa with a finger on his lips; small words above him change from a struck-out guess to three names.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "The hand at the mouth (x 545 to 640, y 1030 to 1170) is about a sixth of the face width and the finger is a stub, so it can read as a thumb.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The gift again hangs under the fist without a ribbon in the grip (x 830, y 1450).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "All the name words sit at y 165 to 230, above y 260; four different texts pass in 2.6 seconds.",
+     "seen": "strip"
+    },
+    {
+     "kind": "other",
+     "note": "Two pairs of eyebrows: grey bars under the hat rim and tan arcs over the eyes.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The hush gesture and the red against the blue night read at once.",
+   "mark": "FINE",
+   "worst": "The hush finger is a short stub on a tiny hand, close to a thumbs-up on the mouth.",
+   "sure": "high"
+  },
+  {
+   "n": 3,
+   "t0": 4.67,
+   "t1": 7.0,
+   "frame": "nicholas_s03_f0175.jpg",
+   "shows": "A young bearded man looks out of a warm lit window in a blue stone wall at night.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "shadow",
+     "note": "The shadows under the lintel and the sill (y 145 to 200 at both edges, y 1575 to 1700) end in a ragged, torn edge; small, at the borders.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The title sits at y 165 to 230, above y 260.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The best use of light in the video: one warm window in a cold wall, the face large and clear, a frame inside the frame.",
+   "mark": "GOOD",
+   "worst": "",
+   "sure": "medium"
+  },
+  {
+   "n": 4,
+   "t0": 7.0,
+   "t1": 8.6,
+   "frame": "nicholas_s04_f0234.jpg",
+   "shows": "Two houses side by side at night: a man in a lit window on the left, a sad old man in a small dark window on the right.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "The faces are only about 100 px wide; the father's tears and his mood cannot be read on a phone, and his head fills the whole window like a picture in a frame.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "From y 1290 down there is only one flat blue ground without a stone, plant or track; the poor house wall is a plain sheet.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "Flat roofs with a parapet and round beam ends sticking out of the wall are the Judean village house; the object card D2b for this very coast (Myra) says low-pitched tile roofs, NOT Judea, and the video's own cards.md says the same. Here on the right house (y 635 to 800).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The place line runs over the roof edge and the wall joints (y 250 to 370); half on stone, half on sky.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Next door is told in one picture; rich and poor side by side, tall and low, lit and dark.",
+   "mark": "FINE",
+   "worst": "The two faces are small and the lower third is bare blue ground.",
+   "sure": "medium"
+  },
+  {
+   "n": 5,
+   "t0": 8.6,
+   "t1": 9.5,
+   "frame": "nicholas_s05_f0271.jpg",
+   "shows": "An old man stands behind a table with his hands at his eyes, an open writing tablet and a small lamp in front of him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "The wall from y 180 to 1090 is one brown sheet with nothing on it: no peg, niche, crack or shadow. Poor is right, but it looks unfinished.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The lamp (x 845 to 920, y 1130 to 1180) is a pink disc with a little box in front of it and a flame on the box; it cannot be known as a clay lamp.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The forearms start as round stumps at the beard with no upper arm; the lower hem is a separate flared piece that looks like a lampshade.",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "Wall, floor, robe and beard are all grey-brown; the robe under the table nearly melts into the floor.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The grief reads; the wax tablet with a stylus is right for the period; warm light comes from the lamp side.",
+   "mark": "WEAK",
+   "worst": "A lone figure before one plain brown wall; the small hands sit on his cheeks more than over his eyes.",
+   "sure": "medium"
+  },
+  {
+   "n": 6,
+   "t0": 9.5,
+   "t1": 12.03,
+   "frame": "nicholas_s06_f0323.jpg",
+   "shows": "First the old man weeps at his table, then three girls sleep side by side on a mat under short blankets, a yellow dress and a wreath above them.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "Each blanket is about one and a half heads long (head about 270 px, body about 380 px); there is no place for legs or feet, so they read as babies or dolls.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "A bare hand lies on top of the brown blanket with no arm (x 240, y 745), and on the green one only four beads of knuckles show (x 725, y 895).",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The girls are standing front views turned on their side; the heads do not press into any pillow and the bodies lie on one another like cards.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "From y 1330 down there is only bare brown floor, and the back wall is a plain sheet.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "In the first half (to about frame 315) his flat hand hovers over the table beside the tablet (x 740 to 885, y 885 to 1010) and touches nothing.",
+     "seen": "dense"
+    }
+   ],
+   "good": "The fast swing from the father to the girls ties the two; the unused bridal veil and wreath tell the story; three pairs of sandals are a fine touch; blankets have stripes and fringes.",
+   "mark": "WEAK",
+   "worst": "The sleeping girls look like three dolls: giant heads on short stumps of blanket, no room for legs.",
+   "sure": "high"
+  },
+  {
+   "n": 7,
+   "t0": 12.03,
+   "t1": 14.07,
+   "frame": "nicholas_s07_f0391.jpg",
+   "shows": "A bearded man in a white tunic stands behind a chest full of money bags and lifts one of them.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "other",
+     "note": "The label NICHOLAS ABOUT 20 stands beside a face with a full, heavy beard that looks 35 to 45; the voice says young.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "While the bag comes up (frames 385 to 397) it hangs under a closed fist; after that it stands on the wrist and the hand is only seen beside it.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The front bags are cut off flat by the chest rim (y 1680 to 1700) and all have the same shape and the same tie; they look like stickers put in a box.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The upper wall of a rich house is bare; a painted panel or a lamp stand would belong.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Rich reads at once: the full chest, the red wall band, the clean tunic with stripes. Good contrast.",
+   "mark": "FINE",
+   "worst": "The label says about 20, the full heavy beard says 40.",
+   "sure": "high"
+  },
+  {
+   "n": 8,
+   "t0": 14.07,
+   "t1": 15.87,
+   "frame": "nicholas_s08_f0449.jpg",
+   "shows": "A hooded figure seen from behind stands in a lane at night; a bag flies high over a small window and drops into it.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The bag flies up to the beam ends (y 130, about 200 px above the window), hangs there, then falls almost straight down the wall and ends in the window. A throw into a window goes in on a slant, not down along the wall.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "In frames 464 to 467 the bag is drawn in front of the wooden lintel, and in frames 468 to 471 it is behind the frame and sinks below the sill: it passes through the lintel.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The throwing arm is hidden behind the cloak; the bag leaves at frames 435 to 436 beside the hip, and the hand ends flat against the side of the hood, as if he listened. The throw is not felt.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "A thick white-blue rim runs around the bag; it looks like a cut-out sticker and not like moonlight.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A soft dark smudge lies on the ground left of him (x 330 to 500, y 1310 to 1400), apart from his feet.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The source line sits right under the window (y 605 to 705), touching the frame where the bag goes in, and draws the eye away at that moment.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "Flat roofs with a parapet and round beam ends sticking out of the wall are the Judean village house; the object card D2b for this very coast (Myra) says low-pitched tile roofs, NOT Judea, and the video's own cards.md says the same.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The view from behind and above shows thrower, window and bag in one picture; the bag spins; the window is easy to find.",
+   "mark": "WEAK",
+   "worst": "The bag goes far above the window and then drops straight down through the lintel into the opening.",
+   "sure": "high"
+  },
+  {
+   "n": 9,
+   "t0": 15.87,
+   "t1": 16.7,
+   "frame": "nicholas_s09_f0488.jpg",
+   "shows": "In a dark blue room a bag lies on the floor and an old man who slept sitting up opens his eyes.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "Plain blue walls and floor; no bed, daughters, table or lamp, though the last shots showed them all in this room.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The room is strong blue, the man keeps his warm brown day colours; he looks pasted in.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The moonlight on the floor is a round white-blue spot (x 640, y 1170) and not a patch shaped by the window; it looks like a torch beam.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "A thick pale blue rim around the bag (x 420 to 530, y 985 to 1100), like a sticker.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Kneeling is a bell: the robe is one smooth bulb without knees or feet, and the belt sticks out past the skirt on the right (x 955, y 868).",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The straws on the floor are as thick as laths, some longer than his head (x 185 to 450, y 1750 to 1835).",
+     "seen": "frame"
+    }
+   ],
+   "good": "Bag and man are far apart and both clear; the bag lands with one small hop and tilts, as a heavy bag would.",
+   "mark": "WEAK",
+   "worst": "The room is an empty blue box and the bag has a glowing sticker rim.",
+   "sure": "medium"
+  },
+  {
+   "n": 10,
+   "t0": 16.7,
+   "t1": 17.77,
+   "frame": "nicholas_s10_f0517.jpg",
+   "shows": "The hooded man, seen from behind, stands or walks in an empty street at night.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The lamp by the door (x 750, y 410 to 545) has a pale yellow spike about 130 px high over a lamp of 30 px; it does not move or change from frame 501 to 532, gives no glow of its own and has a dark tip. It does not read as a flame.",
+     "seen": "dense"
+    },
+    {
+     "kind": "unclear",
+     "note": "The window on the right (x 920 to 985, y 490 to 850) has a lintel and a sill, but the opening is the same blue as the wall: a window drawn on a wall. The house fronts further on are blank slabs with thin slits.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "The paving stops in the middle of the street; from y 500 to 900 the ground is one flat blue sheet with nothing on it.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "A black shape with jagged comb edges at the left border (x 0 to 75, y 720 to 1130) belongs to nothing we can see.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "He rocks and lifts his feet a little, but the street hardly comes nearer in one second: he steps on the spot.",
+     "seen": "dense"
+    },
+    {
+     "kind": "period_place",
+     "note": "Flat roofs with a parapet and round beam ends sticking out of the wall are the Judean village house; the object card D2b for this very coast (Myra) says low-pitched tile roofs, NOT Judea, and the video's own cards.md says the same.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The dark cloak stands out well; the street has depth and an arch at its end.",
+   "mark": "WEAK",
+   "worst": "A bare blue street with blank windows, and a flame that is a pale spike on the wall.",
+   "sure": "high"
+  },
+  {
+   "n": 11,
+   "t0": 17.77,
+   "t1": 18.4,
+   "frame": "nicholas_s11_f0542.jpg",
+   "shows": "The old man sits or stands at a table and shakes gold coins out of a bag.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "float_sink_pass",
+     "note": "The front edge board of the table disappears from about x 240 to 520, y 1405 to 1465: the grey robe and its stripe are drawn on top of the wood and the board ends in a wedge. It stays in every frame of the shot and grows.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "The bag hangs upside down in front of the sleeve, the hand lies on its bottom with two fingers like a claw and no forearm leads to it (x 560 to 695, y 670 to 850).",
+     "seen": "dense"
+    },
+    {
+     "kind": "size",
+     "note": "The coins are about 30 px, thin as threads when they turn, and land at the far edge of the table (y 1000); the gold, which is the point of the shot, is the smallest thing in it.",
+     "seen": "dense"
+    },
+    {
+     "kind": "physics",
+     "note": "The neck of the bag is still tied shut with its thong while the coins come out.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "The forehead lines are drawn over the hair fringe (x 400 to 585, y 240 to 290).",
+     "seen": "frame"
+    }
+   ],
+   "good": "Coins fall one after another, turn, and stay lying on the table; the surprise is in the face.",
+   "mark": "BAD",
+   "worst": "The front board of the table is cut open: his robe shows through the wood at the lower left corner.",
+   "sure": "high"
+  },
+  {
+   "n": 12,
+   "t0": 18.4,
+   "t1": 19.9,
+   "frame": "nicholas_s12_f0574.jpg",
+   "shows": "The father stands with a girl in a yellow veil and a leaf wreath before a house door; two sisters watch from the doorway.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "unclear",
+     "note": "The veil falls in two flat yellow strands beside the face (x 385 to 440 and 570 to 620); a stranger sees a blond girl with braids.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "Her mouth is a straight bar and she stares ahead at the word SAFE; the relief is not seen in anybody but the father at the very end.",
+     "seen": "frame"
+    },
+    {
+     "kind": "busy",
+     "note": "Large plain blocks fill the bottom (y 1560 to 1920); they read as crates or boxes and not as a low wall.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "Flat roofs with a parapet and round beam ends sticking out of the wall are the Judean village house; the object card D2b for this very coast (Myra) says low-pitched tile roofs, NOT Judea, and the video's own cards.md says the same. The beam ends are at y 20 to 95.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Four people, each with an own colour, age and height; the count above is clear; the door is dark behind the pale veils.",
+   "mark": "FINE",
+   "worst": "The yellow bridal veil looks like long blond hair, and nobody looks glad.",
+   "sure": "medium"
+  },
+  {
+   "n": 13,
+   "t0": 19.9,
+   "t1": 21.1,
+   "frame": "nicholas_s13_f0615.jpg",
+   "shows": "The old man kneels awake in the blue room; a second bag drops from the window and lands beside him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "Flat blue walls and floor, no furniture, no sleeping daughters.",
+     "seen": "frame"
+    },
+    {
+     "kind": "light",
+     "note": "The man is lit warm brown in a deep blue room; the round white spot on the floor (x 0 to 230, y 1120) is cut by the frame edge and has no shape of a window.",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A dark smudge stands on the floor in front of him (x 700 to 850, y 1200 to 1500), not joined to his body.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The pale blue sticker rim around the bag.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "He does not follow the bag with his eyes until it has landed; the face stays blank.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The kneeling body is a bell without knees or feet.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The fall is right: faster and faster, a turn, one small hop, then it lies still.",
+   "mark": "WEAK",
+   "worst": "The same empty blue box; he looks at us while the bag falls beside him.",
+   "sure": "medium"
+  },
+  {
+   "n": 14,
+   "t0": 21.1,
+   "t1": 22.37,
+   "frame": "nicholas_s14_f0652.jpg",
+   "shows": "A second girl in a yellow veil and wreath stands before the door; the father has a hand on the youngest girl.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The hand on the youngest one's shoulder (x 575 to 640, y 1090 to 1170) is a fist with a bent wrist; it pokes her and does not rest on her.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The yellow veil reads as blond hair again.",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The father's hair and arm are cut by the right frame edge (x 1060 to 1080); his face reaches under the right strip.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The bride looks blank and stiff; nothing in the picture is glad.",
+     "seen": "strip"
+    }
+   ],
+   "good": "A clear second step of the count; big figures with near, middle and far; feet on the ground with a soft shadow.",
+   "mark": "FINE",
+   "worst": "The father's hand on the little girl is a closed fist.",
+   "sure": "high"
+  },
+  {
+   "n": 15,
+   "t0": 22.37,
+   "t1": 23.47,
+   "frame": "nicholas_s15_f0687.jpg",
+   "shows": "The old man leans out of a window and looks left and right.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "Two short sleeves with round ends come out of the beard (x 385 to 525 and 685 to 830, y 835 to 1020); there are no shoulders, and they lie on the wall like loose parts.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The hands hang from the cuffs over the sill (y 990 to 1075) and do not lean on it or grip it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Below the window there is only a grey wall with a round light spot from y 1130 down: almost half of the picture.",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "The head flips from one side to the other between two frames of the strip while the body and the hands stay still.",
+     "seen": "strip"
+    }
+   ],
+   "good": "The dark opening behind the pale head gives a clear outline; looking both ways tells that he searches.",
+   "mark": "WEAK",
+   "worst": "The arms are two sausages that start at the beard, with small limp hands on the sill.",
+   "sure": "high"
+  },
+  {
+   "n": 16,
+   "t0": 23.47,
+   "t1": 24.87,
+   "frame": "nicholas_s16_f0725.jpg",
+   "shows": "The old man kneels in a bare room, weeps and holds a money bag in both hands.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "The lower body is one bulb without knees or feet; the belt and the upper robe end in a hard corner past the skirt (x 305 and 815, y 1195).",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The raised left eyebrow lies on the hair fringe and the forehead lines run over the hair (x 355 to 585, y 305 to 380).",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Plain grey walls; only the mat edge and a few straws.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The bag really lies in the two cupped hands, big and clear in the middle; the change from tears to wondering reads.",
+   "mark": "FINE",
+   "worst": "The kneeling body is a smooth bell, and one eyebrow sinks into the hair.",
+   "sure": "high"
+  },
+  {
+   "n": 17,
+   "t0": 24.87,
+   "t1": 25.57,
+   "frame": "nicholas_s17_f0756.jpg",
+   "shows": "The old man kneels in moonlight under a window with stars; a label says NIGHT 1.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "light",
+     "note": "The moon patch is a round blue-white glow (x 250 to 550, y 1300 to 1410) in the middle of a pale rectangle; the beam falls straight down along the wall, as from a ceiling lamp.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "NIGHT 1 (x 755 to 1020, y 183 to 237) is grey on blue, above y 260 and in the top right corner that the phone icons cover.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Blue wall and floor with nothing but thick straws.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The bell-shaped kneeling body, the belt sticking out on both sides.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The window with stars, the beam and the dust in it make a real night mood; this is the best of the blue rooms.",
+   "mark": "FINE",
+   "worst": "The bright round spot on the floor looks like a lamp under the caption.",
+   "sure": "medium"
+  },
+  {
+   "n": 18,
+   "t0": 25.57,
+   "t1": 26.63,
+   "frame": "nicholas_s18_f0783.jpg",
+   "shows": "The tired old man rubs an eye with his fist; a label says NIGHT 2.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "No upper arm: the forearm ends in a round ball on the beard (x 690 to 820, y 900 to 1035).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "NIGHT 2 (x 740 to 1020, y 183 to 237) is dull grey and in the top right corner under the phone icons.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "Flat blue wall behind him; the window is cut to a corner.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Tiredness reads at once; large face, one simple action.",
+   "mark": "FINE",
+   "worst": "The rubbing arm is only a forearm that starts as a ball on the beard.",
+   "sure": "high"
+  },
+  {
+   "n": 19,
+   "t0": 26.63,
+   "t1": 29.6,
+   "frame": "nicholas_s19_f0843.jpg",
+   "shows": "The old man keeps watch in the blue room; a third bag flies in at the window, lands by his knee, and he stands up.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "Between frames 878 and 880 the bell of the kneeling robe is swapped for a square standing skirt with feet; he pops up without a push of legs or hands.",
+     "seen": "dense"
+    },
+    {
+     "kind": "text",
+     "note": "NIGHT 3 stands on the top of his head from the start and across his hair when he rises (x 735 to 1015, y 190 to 240, frames 878 to 882).",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "A round white glow flies above and behind the bag, apart from it (frames 855 to 861), and the bag gets pale and see-through in the beam.",
+     "seen": "dense"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "The bag comes to rest against the top of the caption word LANDS, so the landing and the coins, which are only specks, are half hidden.",
+     "seen": "dense"
+    },
+    {
+     "kind": "light",
+     "note": "The moon spot low on the left (x 160, y 1710) has a different place and shape than on NIGHT 1.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The same bare blue box.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The bag comes in on a believable slant, hits the floor hard, and a few coins roll out.",
+   "mark": "WEAK",
+   "worst": "He jumps from kneeling to standing in two frames, and the label NIGHT 3 lies across his hair.",
+   "sure": "high"
+  },
+  {
+   "n": 20,
+   "t0": 29.6,
+   "t1": 30.27,
+   "frame": "nicholas_s20_f0898.jpg",
+   "shows": "The father comes out of his dark doorway toward us and out at the right.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "The body stays upright, the skirt is a stiff board and the feet hardly show; he glides forward and only the fists swap. There is no lean, no lifted knee, no cloth that follows.",
+     "seen": "dense"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "In the first frame (888) he already stands in the doorway in front of the closed door, with the planks behind his back; one frame later it is open behind him.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The left arm is a short sausage with the hand coming out behind it (x 360 to 545, y 770 to 1035).",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A pale oval lies under the feet, lighter than the lane (x 385 to 845, y 1510 to 1565).",
+     "seen": "frame"
+    },
+    {
+     "kind": "forbidden_zone",
+     "note": "From about frame 902 his face is cut by the right frame edge.",
+     "seen": "dense"
+    }
+   ],
+   "good": "He grows fast toward the lens; the dim warm room behind the door against the blue lane is good.",
+   "mark": "WEAK",
+   "worst": "The word is RUNS, but he slides upright toward us with stiff arms and a calm face.",
+   "sure": "high"
+  },
+  {
+   "n": 21,
+   "t0": 30.27,
+   "t1": 30.97,
+   "frame": "nicholas_s21_f0918.jpg",
+   "shows": "Close view of a man's legs running over a paved street.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "busy",
+     "note": "Thick pale lines across the whole width (y 910 to 1320) read as track lanes and stairs, not as stone paving; the line at y 1300 runs behind the caption.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "In the crossing step the lifted shin comes out of the hem at the front and crosses the standing leg without a knee (x 300 to 660, y 440 to 640), as if broken.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The legs have a thin line and the closed shoes look like modern slippers; another drawing style than the thick-lined people around it.",
+     "seen": "frame"
+    },
+    {
+     "kind": "empty",
+     "note": "The lower third is an empty dark blue floor.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The one shot with real speed: legs drive and swing, the robe blows, dust and shadow follow the step, the background moves.",
+   "mark": "FINE",
+   "worst": "The paving looks like the lines of a running track.",
+   "sure": "high"
+  },
+  {
+   "n": 22,
+   "t0": 30.97,
+   "t1": 31.5,
+   "frame": "nicholas_s22_f0937.jpg",
+   "shows": "Two people seen from behind in the lane; the old man reaches for the hooded man.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "flat_people",
+     "note": "The father from behind is wrong: a smooth grey cap ends in a point, under it a bare skin crescent like a face without features, and his grey beard sticks out on both sides like two pigtails; the shoulders are two balls. (x 590 to 1040, y 390 to 890).",
+     "seen": "frame"
+    },
+    {
+     "kind": "physics",
+     "note": "After a full run he stands still and upright beside a man who also stands still; no speed is left from the shot before.",
+     "seen": "dense"
+    },
+    {
+     "kind": "shadow",
+     "note": "Pale ovals under both pairs of feet (y 1330 to 1385 and 1490 to 1540), lighter than the ground.",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "The window openings are filled with the wall colour; they look like frames hung on a wall.",
+     "seen": "frame"
+    },
+    {
+     "kind": "period_place",
+     "note": "With the hood up the plain brown robe reads as a medieval friar; the era card (constantine_fathers) lists the friar in a big brown hooded robe as a trap for monks. A hooded travel cloak is right for the time, but nothing here (a pinned or open front, the tunic under it) shows a cloak.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The lane, the window and the two sizes of the houses give depth; the reach of the hand starts the catch.",
+   "mark": "WEAK",
+   "worst": "The back of the father's head looks like a face without features, with two grey pigtails.",
+   "sure": "high"
+  },
+  {
+   "n": 23,
+   "t0": 31.5,
+   "t1": 32.1,
+   "frame": "nicholas_s23_f0954.jpg",
+   "shows": "Closer from behind: the old man stands against the hooded man with a raised fist.",
+   "subjectAtOnce": "no",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The hand that should grip the cloak closes at x 490 to 590, y 920 to 1010 in front of the father's own shoulder; no cloth is pulled or folded, the other man does not react.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The father from behind is wrong: a smooth grey cap ends in a point, under it a bare skin crescent like a face without features, and his grey beard sticks out on both sides like two pigtails; the shoulders are two balls. Here it is the largest thing in the picture (x 500 to 1010, y 450 to 1000).",
+     "seen": "frame"
+    },
+    {
+     "kind": "unclear",
+     "note": "Two backs, no face, and the two bodies overlap to one brown lump; without the words nobody could say what happens.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "At the high point of the story the picture stands still (measured motion 0.34, the lowest but one in the video).",
+     "seen": "strip"
+    }
+   ],
+   "good": "",
+   "mark": "BAD",
+   "worst": "HIM: the great catch is two backs, and the catching hand holds only air beside his own shoulder.",
+   "sure": "high"
+  },
+  {
+   "n": 24,
+   "t0": 32.1,
+   "t1": 34.8,
+   "frame": "nicholas_s24_f1003.jpg",
+   "shows": "The young man from the window, seen from the front, looks at the old man, who stands with his back to us.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "Between frames 968 and 971 the hood vanishes and the short hair is there; no hand takes hold of it and no cloth falls back. The arm that should do it is a stump behind his neck.",
+     "seen": "dense"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The father from behind is wrong: a smooth grey cap ends in a point, under it a bare skin crescent like a face without features, and his grey beard sticks out on both sides like two pigtails; the shoulders are two balls. (x 690 to 1080, y 360 to 1230).",
+     "seen": "frame"
+    },
+    {
+     "kind": "figure_ground",
+     "note": "The father's ear lies on the edge of Nicholas's hair (x 690 to 750, y 735 to 925); the two heads look glued together.",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The label runs from x 60 to 978 in one small line over shutters, stone joints and beam ends (y 260 to 310).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The reveal is clear: big face, eyes lit, the street behind with stars, a bush and shutters is the richest background here.",
+   "mark": "WEAK",
+   "worst": "The hood is gone from one frame to the next, and the father's odd back of the head fills the right side.",
+   "sure": "medium"
+  },
+  {
+   "n": 25,
+   "t0": 34.8,
+   "t1": 35.43,
+   "frame": "nicholas_s25_f1053.jpg",
+   "shows": "The father stands in the lane, begins to weep and sinks to his knees.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "From frame 1054 to 1060 the square skirt becomes a bulb and the feet vanish; the body is lowered like a lift.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "A loose short black line lies on the beard (x 380 to 417, y 687), and the beard outline stands off the cheek (x 345, y 570).",
+     "seen": "frame"
+    },
+    {
+     "kind": "shadow",
+     "note": "A pale oval under the feet (x 320 to 780, y 1385 to 1445).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The face change from blank to tears is strong; the street runs back well behind him.",
+   "mark": "FINE",
+   "worst": "The robe turns into a bell when he kneels; no knee ever bends.",
+   "sure": "medium"
+  },
+  {
+   "n": 26,
+   "t0": 35.43,
+   "t1": 37.4,
+   "frame": "nicholas_s26_f1092.jpg",
+   "shows": "The old man falls on his face at the feet of the young man in the dark cloak.",
+   "subjectAtOnce": "partly",
+   "faults": [
+    {
+     "kind": "size",
+     "note": "The head is about 440 px wide (x 375 to 810), larger than the whole back and legs behind it; it reads as a boulder or a snail shell.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "The eye, the ear and the fringe are on the side toward us while the forehead should be on the ground; the side view is another drawing than the front view one shot before (small nose bump, one big ear).",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "The top of the head touches and overlaps the hem of the cloak at x 375 for the rest of the shot; the feet he falls at are beside and behind it.",
+     "seen": "strip"
+    },
+    {
+     "kind": "other",
+     "note": "Nicholas stands with hanging arms until the last half second; the hand then only touches the hair with the fingertips.",
+     "seen": "dense"
+    },
+    {
+     "kind": "empty",
+     "note": "A plain blue wall and an empty paved floor from y 1330 down.",
+     "seen": "frame"
+    }
+   ],
+   "good": "A true big action, both people whole in the picture; the fall itself is quick and heavy; the shadow on the wall and the lit door help.",
+   "mark": "WEAK",
+   "worst": "The bowed man is a huge grey ball pushed against the skirt; it takes a moment to find the face.",
+   "sure": "medium"
+  },
+  {
+   "n": 27,
+   "t0": 37.4,
+   "t1": 40.77,
+   "frame": "nicholas_s27_f1172.jpg",
+   "shows": "The young man, half seen from behind, lifts the weeping old man to his feet and speaks with him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "physics",
+     "note": "Between frames 1152 and 1156 the kneeling bell is swapped for the standing robe; no weight goes into Nicholas's arm.",
+     "seen": "dense"
+    },
+    {
+     "kind": "held",
+     "note": "The lifting hand (x 385 to 495, y 985 to 1115) lies on the shoulder ball with spread, twisted fingers and does not close round the arm.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "Nicholas from behind: a smooth cap with a bare skin crescent under it (x 0 to 310, y 750 to 900).",
+     "seen": "frame"
+    },
+    {
+     "kind": "text",
+     "note": "The caption lies across the elbows and hides where the arm is held.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Two people, one clear contact, the faces in good light; the promise gesture with a hand on the chest reads.",
+   "mark": "FINE",
+   "worst": "He is lifted by one hand on a sleeve and pops up in about four frames.",
+   "sure": "medium"
+  },
+  {
+   "n": 28,
+   "t0": 40.77,
+   "t1": 41.07,
+   "frame": "nicholas_s28_f1227.jpg",
+   "shows": "The young man stands before a dark wall and puts a finger to his lips.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "empty",
+     "note": "A plain blue wall from y 280 to 700 waits for the verse card of the next shot; it is there for 9 frames only.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The finger is a stub on a very small hand (x 525 to 605, y 1085 to 1205), half lost against the dark moustache.",
+     "seen": "frame"
+    },
+    {
+     "kind": "muddy",
+     "note": "Dark brown cloak, dark beard and dark blue wall; below the head there is little light on him.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The same gesture as Santa: the link is seen in 0.3 seconds.",
+   "mark": "FINE",
+   "worst": "The upper third is an empty wall and the caption covers the hand's wrist and the beard.",
+   "sure": "medium"
+  },
+  {
+   "n": 29,
+   "t0": 41.07,
+   "t1": 42.47,
+   "frame": "nicholas_s29_f1253.jpg",
+   "shows": "The young man keeps a finger on his lips; a card with Matthew 6:4 stands above him.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "text",
+     "note": "The card head (MATTHEW 6:4, JESUS SAID) sits at y 165 to 245, above y 260, and the card starts at x 70.",
+     "seen": "frame"
+    },
+    {
+     "kind": "size",
+     "note": "The hush finger is still a small stub.",
+     "seen": "frame"
+    }
+   ],
+   "good": "The verse is large, dark on cream and easy to read; face, gesture, card and caption say one thing.",
+   "mark": "GOOD",
+   "worst": "",
+   "sure": "medium"
+  },
+  {
+   "n": 30,
+   "t0": 42.47,
+   "t1": 43.97,
+   "frame": "nicholas_s30_f1296.jpg",
+   "shows": "Santa puts a finger to his lips and lowers it; the verse card covers his hat.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "busy",
+     "note": "The verse card, the caption, the tree, the gift and Santa all want the eye; the card hides the cap from y 625 up.",
+     "seen": "frame"
+    },
+    {
+     "kind": "held",
+     "note": "The gift hangs under the fist without a ribbon in the grip; it covers the foot of the tree.",
+     "seen": "frame"
+    },
+    {
+     "kind": "flat_people",
+     "note": "While the hand goes down (frame 1296) the right arm is a stump with a cuff and no hand (x 320 to 415, y 1290 to 1470).",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "A blue tree light is cut by the edge of the tree and shows a streak through it (x 860, y 1000).",
+     "seen": "frame"
+    }
+   ],
+   "good": "The jump from Nicholas to Santa in the same pose and place is the best idea of the video.",
+   "mark": "FINE",
+   "worst": "The card cuts the top half of the red cap away.",
+   "sure": "high"
+  },
+  {
+   "n": 31,
+   "t0": 43.97,
+   "t1": 45.8,
+   "frame": "nicholas_s31_f1346.jpg",
+   "shows": "Santa stands by the tree and the window; the picture draws back over the bed and the teddy bear.",
+   "subjectAtOnce": "yes",
+   "faults": [
+    {
+     "kind": "held",
+     "note": "The caption lies on both hands and the bow (y 1175 to 1290), so the gift seems to hang from the words.",
+     "seen": "frame"
+    },
+    {
+     "kind": "float_sink_pass",
+     "note": "Some tree lights are flat discs that hang over the outline of the tree (x 843, y 1035) or are half sunk with a streak (x 868, y 917); they have no glow.",
+     "seen": "dense"
+    },
+    {
+     "kind": "other",
+     "note": "Open starry sky above the ceiling beam: a room without a ceiling.",
+     "seen": "frame"
+    },
+    {
+     "kind": "other",
+     "note": "The tree is four plain green cones with a cut-off top; no needles, no star.",
+     "seen": "frame"
+    }
+   ],
+   "good": "Bright and clear, a true return to the first frame; the camera drawing back over the bed gives depth.",
+   "mark": "FINE",
+   "worst": "The word line covers both hands and the bow of the gift.",
+   "sure": "high"
+  }
+ ],
+ "videoNotes": [
+  "Era: about AD 300 falls between two cards; early_church and constantine_fathers were both read.",
+  "Kneeling is always the same smooth bell without knees or feet, and going down or getting up is a swap of two drawings in 2 to 6 frames (shots 9, 13, 16 to 19, 25, 27).",
+  "People seen from behind are weak: a smooth cap of hair, a bare skin crescent under it, and the father's beard as two tufts at the sides (shots 22, 23, 24; milder in 27).",
+  "The poor man's room at night is an empty, very blue box; he keeps warm brown colours in it, and the moonlight is a round spot and not a window shape (shots 9, 13, 17, 18, 19).",
+  "Held things are often beside the hand and not in it: Santa's gift (1, 2, 30, 31), the catching hand (23), the upturned bag (11). The bag in shot 16 is the good example.",
+  "The houses have flat roofs and round beam ends like a Judean village; the object card D2b and the video's own cards.md ask for low-pitched tile roofs in Lycia (4, 8, 10, 12, 22, 24, 28).",
+  "The first two bags carry a thick pale rim like a sticker (8, 9, 13); the third has none but drags a loose glow (19).",
+  "Lamps: the table lamp is a disc with a box, the street lamp has a still, pale spike for a flame (5, 6, 10). No lamp in the video gives a living flame that can be read on a phone.",
+  "Arms often start as round balls on the beard, with no upper arm (5, 15, 18, 20, 30).",
+  "Small labels at the top sit above y 260 in most shots, and NIGHT 1, 2, 3 stand in the corner under the phone icons.",
+  "Strength: faces are large, with a clear dark outline, and stand out from the ground in almost every shot.",
+  "Strength: the Santa frame, the lit window (3) and the match of the hush gesture from Nicholas to Santa (28 to 30) are clear and strong.",
+  "The father's robe has a flared hem piece in shots 5, 6 and 11 and a straight hem in all the others."
+ ],
+ "notSure": [
+  "Whether the still flame of the street lamp in shot 10 is meant to be a flame at all, or a soot mark or light streak on the wall.",
+  "Shot 6 holds two pictures joined by a fast camera swing (about frames 313 to 322); the row covers both, the mark comes mostly from the sleeping girls.",
+  "Whether viewers see the hole in the table board in shot 11: it is there in every frame but only for 0.6 seconds and under the caption.",
+  "Whether the brown hooded cloak is wrong for AD 300: hooded cloaks existed; the fault is only that it reads as a friar.",
+  "How the walk in shot 10 feels at full speed; only ten frames of it were looked at.",
+  "Flicker was not judged: no fine frame-by-frame look at the set edges and the ragged shadows was made.",
+  "No sound was heard."
+ ]
+}
