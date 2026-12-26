@@ -235,7 +235,7 @@ something the other does not.
   soft thud of a real thing that is SEEN (a log dropped on the pile) is an action sound: say what makes it and that it
   is soft, or the tool asks.
 
-**Detail lives in:** shot-design (coverage, angles, VISUAL_STORYTELLING) · creative-visuals · face-acting · body-language
+**Detail lives in:** shot-design (coverage, angles, VISUAL_STORYTELLING) · creative-visuals (and its picture bank, `tools/picture_pick.py`) · face-acting · body-language
 · sound-design · `tools/voice_sheet.py` (how the narrator reads it).
 
 ### Pillar 5 · ACCORDION RHYTHM and MICRO-PAYOFFS
@@ -293,7 +293,7 @@ It reads `docs/<video>/beats.md`. When they exist it also reads, by itself, `voi
 recorded word times in `src/data/<video>_words.json` (word times that are only an estimate are named as such and are
 not used). The score starts at 100. Each FAIL takes 12 points and each WARN takes 4. A sheet passes with 85 or more and
 no FAIL. `--say` shows every row; `--vo` prints the narration; `--template <video>` writes an empty sheet;
-`--self-test` runs the tool's own 139 checks (a clean sheet, then one planted fault after another). It ends with THE
+`--self-test` runs the tool's own 142 checks (a clean sheet, then one planted fault after another). It ends with THE
 STORY IN ONE BLOCK: paste that block for the owner.
 
 | Pillar | FAIL | WARN |

@@ -381,3 +381,25 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   change the old skill lines it lists, re-run the fast checks, commit stage 4 by exact path, push, send the owner the
   three sheets it names, read usage, then START STAGE 5 (camera): its brief is ready in the scratchpad
   (stage5_brief.md); one lead helper, Fable, background.
+- about 20:40: STAGE 4 REVIEWED, INSTALLED, COMMITTED. The reviewer's verdict: INSTALL WITH THESE CHANGES (all made).
+  WHAT NEW VIDEOS GET (opt-in, at the plan): `python tools/picture_pick.py for "<the line>" --video <video>` offers
+  pictures from the bank in docs/ideas/picture_bank/ (831 entries, about 815 to 820 different pictures); the literal
+  picture is always first; the pick is written in the beat as `- PIC: <id>` (or `- PIC: literal`); then
+  `python tools/picture_pick.py check docs/<video>/beats.md` (checklist step B2P; old videos show "not used").
+  THE GUARD AFTER THE REVIEW: humour is shown only when BOTH `--tone light` and `--ordinary` are said (in a beat:
+  `TONE: light` and `- holy: none`); a bare "he" or "she" counts as holy until `--ordinary`; a holy name or a sad
+  word always wins. Before the repair humour was really offered for "the King of kings rode a donkey".
+  HONEST SIZE: a real help for PLANNING; nothing proven for the viewer (no video made with it). The test of 18 drawn
+  options, re-marked by the reviewer: 8 carried the line, 8 half, 2 nothing (the lead had said 13, 3, 2). Views: 11
+  of 12 read. A new VIEW of a plain action is the safe variety; a new SUBJECT is the risky kind.
+  REPAIRED IN THE BANK: 46 entries (a view looking down on Christ, David as a joke in a helmet, a boy led away sold,
+  hands drawn for the Maker, 14 verses). qa_story.py now warns on free words after `PIC:` (F2p).
+  STILL WRONG: the guards are word lists; the picker matches words, not meaning; about 12 twin pairs remain; the
+  verses were checked from memory only (read each in a Bible before use); six proof stills are faulty and are NOT
+  to be shown (L2C, L3A, L3C, L4B, L5C, L6C); the kit crown is a European shape and the kit helmet is Roman
+  (stage 6); tools/picture_board.py check on the finished baptism animatic prints FAIL 76/100 (an older tool and a
+  finished video, both unchanged by this stage: listed, not touched). Golden was not needed: no rig or engine file
+  changed. Sheets sent to the owner: line1_baptism.png, views_twelve.png, line6_daniel.png.
+- STAGE 5 (the camera) STARTS right after this commit: one lead helper, Fable, background. Its brief is in the
+  scratchpad (stage5_brief.md). WHEN IT REPORTS: the same path (my own look, an independent Opus-high reviewer,
+  install, commit, push, send clips, read usage), then START STAGE 6 (backgrounds, objects, every shot).

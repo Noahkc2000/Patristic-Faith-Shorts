@@ -4,7 +4,7 @@
 - [ ] Every line has: point in 5 words · rung + device · the picture · the change and the word it lands on · labels (≤ 4
       words) · layer tag if needed · fallback literal picture.
 - [ ] For each abstract word (sin, grace, eternal, first, later, kingdom, faith, death) a concrete picture or Scripture's
-      own metaphor is planned (METAPHOR_BANK).
+      own metaphor is planned (METAPHOR_BANK, or `python tools/picture_pick.py for "<the line>"`).
 - [ ] 3–6 creative beats, ≥ 3 different device families, 1–2 "wow" devices, ≤ 2 kinetic lines, ≤ 1 stamp (BUDGET §1).
 - [ ] Hook frame and payoff picture are the FAMILIAR images (device around them, not instead of them).
 - [ ] Every metaphor's link is SAID in the line or is Scripture's own picture with the verse on screen.

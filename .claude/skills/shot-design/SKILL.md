@@ -274,3 +274,9 @@ the thing offered or touched in clear space, heads at different heights. Worked 
 - Lens blur is one blur for the whole set. A far flat layer always faces the camera.
 - Turned bodies are not approved yet, so a walker is filmed only from in front or from behind.
 - None of this is proven to hold more viewers. It is craft.
+
+## Many ways to show one line (stage 4, 2026-12-25, opt-in)
+Before the coverage menu, ask what the picture could be: `python tools/picture_pick.py for "<the line>" --video <video>`
+(skill creative-visuals, "The picture bank and the picker"). Its 68 VIEW entries are STILL frames: the move, the lens and the
+reason come from this skill. The rig cannot be drawn from straight above or below: those views are new drawings, and
+never of a holy figure.

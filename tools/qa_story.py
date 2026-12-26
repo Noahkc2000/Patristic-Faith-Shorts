@@ -44,7 +44,8 @@ ADDS = ('WHO', 'WHEN', 'WHERE', 'NUMBER', 'WHY', 'THOUGHT', 'QUOTE', 'MEANING', 
 PACES = ('FAST', 'STEADY', 'HOLD')
 PLANTS = ('STAKE', 'WANT', 'CLUE')
 KNOWN_KEYS = {'link', 'plants', 'pays', 'opens', 'holds', 'turn', 'adds', 'read', 'frame0', 'shot', 'seen', 'acting',
-              'contrast', 'text', 'holy', 'place', 'pace', 'sound', 'silence', 'score', 'loop'}
+              'contrast', 'text', 'holy', 'place', 'pace', 'sound', 'silence', 'score', 'loop',
+              'pic', 'tone'}      # pic, tone: the picture bank's choice for the beat (tools/picture_pick.py, opt-in, 2026-12-25)
 SPINE_KEYS = {'video', 'title', 'length', 'message', 'question', 'gap_word', 'tension', 'answer', 'who', 'want', 'stake',
               'struggle', 'in_text', 'ours', 'holy', 'ledger', 'loop', 'words', 'script', 'type', 'date'}
 
@@ -488,6 +489,12 @@ def check(spine, beats, opts=None):
     if unk:
         R.add(4, 'WARN', 'F2u', 'a key the sheet does not know (a typo?): ' + '; '.join(f'{b["id"]}: "{k}"' for b, k in unk)
               + '. The keys: ' + ', '.join(sorted(KNOWN_KEYS)))
+    odd = [(b, k, v) for b in beats for k in ('pic', 'tone') for v in b['keys'].get(k, [])
+           if not (re.fullmatch(r'(literal|[a-z]+(\.[a-z0-9\-]+)+)([,;\s]+(literal|[a-z]+(\.[a-z0-9\-]+)+))*', v.split('#')[0].strip(' `*.').replace('`', ''), re.I) if k == 'pic'
+                   else re.fullmatch(r'light|solemn', v.split('#')[0].strip(' `*.'), re.I))]
+    if odd:                                                # free words here are read by no other check: say so
+        R.add(4, 'WARN', 'F2p', 'a PIC line holds `literal` or bank ids, a TONE line `light` or `solemn`, nothing else (words here are checked by nobody; write them in seen: or acting:): '
+              + '; '.join(f'{b["id"]}: {k}: "{v[:40]}"' for b, k, v in odd))
     twice = [(b, k) for b in beats for k in ('pace', 'adds', 'turn', 'frame0', 'silence') if len(b['keys'].get(k, [])) > 1]
     if twice:
         R.add(4, 'WARN', 'F2d', 'a key written twice in one beat (only the first is read): ' + '; '.join(f'{b["id"]}: {k}' for b, k in twice))
@@ -1443,6 +1450,9 @@ def self_test():
     ang2 = sub('- holy: Daniel\n- ledger', '- holy: Daniel, an angel\n- ledger')
     expect('a holy figure from the spine, in a beat that does not list it', sub('- acting: Daniel: calm, a hand raised toward the light; never grinning', '- acting: Daniel: calm; the angel: grinning, a hand raised', ang2), ['K7'], level='FAIL')
     expect('a verse reference is not a person', sub('- seen: the seal comes down on the law', '- seen: the seal comes down; DANIEL 6:7 lands; the scribes laugh'), absent=['K7'])
+    expect('a picture choice from the bank is no typo', sub('- adds: WHEN', '- PIC: act.gives.hands, literal\n- TONE: solemn\n- adds: WHEN'), absent=['F2u', 'F2p'])
+    expect('free words in a PIC line are warned', sub('- adds: WHEN', '- PIC: the king grins\n- adds: WHEN'), ['F2p'], level='WARN')
+    expect('free words in a TONE line are warned', sub('- adds: WHEN', '- TONE: goofy\n- adds: WHEN'), ['F2p'], level='WARN')
     expect('a typo in a key', sub('- adds: WHEN', '- add: WHEN'), ['F2u'], level='WARN')
     expect('no narration anywhere', re.sub(r'(\[VOICEOVER\]\n)[^\n]+\n', r'\1(no words)\n', GOOD), ['F0v'], level='FAIL')
     expect('a silent last beat', sub('"My God sent His angel and shut the lions\' mouths."', '(no words)'), ['E1v'], level='FAIL')

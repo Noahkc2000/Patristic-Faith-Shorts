@@ -1,0 +1,414 @@
+{
+ "_about": "Picture bank, kind \"humour\". One entry = one drawable picture. Read with python tools/picture_pick.py. Fields: id, kind, shows, device, rung, picture, frame (what must be in it), right (when it is right), wrong (the clarity risk), reverence (holy = fine with holy figures, ordinary = ordinary people only, light = never in a solemn beat), build (kit names or \"new drawing (size)\"), verse, safe.",
+ "subjects": [
+  {
+   "key": "hum.the-animal-sees-more",
+   "subject": "the animal sees more",
+   "words": [
+    "donkey",
+    "stubborn",
+    "blind",
+    "to",
+    "would",
+    "not",
+    "see",
+    "refused",
+    "to",
+    "go",
+    "beast"
+   ]
+  },
+  {
+   "key": "hum.the-lord-s-own-comic-pictures",
+   "subject": "homely pictures from the parables",
+   "words": [
+    "parable",
+    "imagine",
+    "picture",
+    "this",
+    "nobody",
+    "would",
+    "who",
+    "would"
+   ]
+  },
+  {
+   "key": "hum.dignity-gladly-dropped",
+   "subject": "dignity gladly dropped",
+   "words": [
+    "important",
+    "rich",
+    "official",
+    "great",
+    "man",
+    "proud",
+    "general",
+    "climbed",
+    "hurried"
+   ]
+  },
+  {
+   "key": "hum.the-small-thing-against-the-huge",
+   "subject": "the small thing against the huge",
+   "words": [
+    "so",
+    "many",
+    "so",
+    "few",
+    "not",
+    "enough",
+    "only",
+    "little",
+    "among",
+    "so",
+    "many"
+   ]
+  },
+  {
+   "key": "hum.our-own-habits",
+   "subject": "our own habits",
+   "words": [
+    "we",
+    "you",
+    "us",
+    "our",
+    "habit",
+    "excuse",
+    "later",
+    "tomorrow",
+    "too",
+    "busy"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "hum.the-animal-sees-more.animal",
+   "kind": "humour",
+   "shows": "the animal sees more",
+   "device": "animal",
+   "rung": "example",
+   "picture": "A donkey stands firm in a narrow path looking calmly at something bright ahead, while its rider tugs and fumes.",
+   "frame": "the donkey's calm face, the fuming rider, the light ahead",
+   "right": "pride that cannot see what a beast can",
+   "wrong": "must never laugh at the angel: it is light at the frame's edge",
+   "reverence": "light",
+   "build": [
+    "QuadAnimal",
+    "LampRig",
+    "lightPlan"
+   ],
+   "verse": "Numbers 22:23",
+   "safe": "The joke is in the text itself. The donkey is right and the proud man is wrong. The angel is not drawn as a figure."
+  },
+  {
+   "id": "hum.the-animal-sees-more.animal2",
+   "kind": "humour",
+   "shows": "the animal sees more",
+   "device": "animal",
+   "rung": "example",
+   "picture": "A shepherd calls at the gate; forty sheep lift their heads; one goes on eating with its back to him.",
+   "frame": "the shepherd, the flock looking up, the one turned away",
+   "right": "not listening",
+   "wrong": "not for Isaiah 53 or any solemn line about the lost",
+   "reverence": "light",
+   "build": [
+    "QuadAnimal",
+    "LampRig"
+   ],
+   "verse": "John 10:27",
+   "safe": "An animal, gently. It carries the line's point (hearing the voice) and laughs at nobody's faith."
+  },
+  {
+   "id": "hum.the-animal-sees-more.animal3",
+   "kind": "humour",
+   "shows": "the animal sees more",
+   "device": "animal",
+   "rung": "example",
+   "picture": "A goat on a wall calmly chews the end of the very rope its owner is hauling on.",
+   "frame": "the goat, the rope, the straining owner",
+   "right": "stubbornness that undoes our own effort",
+   "wrong": "an invented picture: only where the line says stubborn",
+   "reverence": "light",
+   "build": [
+    "QuadAnimal",
+    "LampRig"
+   ],
+   "verse": "Exodus 32:9",
+   "safe": "An animal and an ordinary owner. Nobody is hurt and nothing holy is near."
+  },
+  {
+   "id": "hum.the-lord-s-own-comic-pictures.prop",
+   "kind": "humour",
+   "shows": "homely pictures from the parables",
+   "device": "prop",
+   "rung": "example",
+   "picture": "A man lights a lamp, sets a grain basket over it and stands blinking in the dark.",
+   "frame": "the man, the basket glowing at its weave, the dark room",
+   "right": "hiding what was given to be seen",
+   "wrong": "keep it one beat: do not act it out at length",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "KitProp",
+    "lightPlan"
+   ],
+   "verse": "Matthew 5:15",
+   "safe": "The picture is from the Lord's own words. An ordinary man and a basket carry it; the smile is ours, the words are not mocked."
+  },
+  {
+   "id": "hum.the-lord-s-own-comic-pictures.ordinary",
+   "kind": "humour",
+   "shows": "homely pictures from the parables",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A man sews a bright new patch on an old cloak; at the first tug the hole is twice the size.",
+   "frame": "the cloak, the patch, the bigger hole",
+   "right": "the new will not fit the old",
+   "wrong": "the mishap is cloth only",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "TwoHands",
+    "heldKit"
+   ],
+   "verse": "Mark 2:21",
+   "safe": "The Lord's own everyday example. The butt of it is a piece of cloth."
+  },
+  {
+   "id": "hum.the-lord-s-own-comic-pictures.ordinary2",
+   "kind": "humour",
+   "shows": "homely pictures from the parables",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A sleepy householder passes three loaves out through a barely opened door with his eyes still shut.",
+   "frame": "the door ajar, the loaves, the shut eyes",
+   "right": "asking that does not give up",
+   "wrong": "never make God the sleepy man: the parable argues from less to greater",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "heldKit",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 11:8",
+   "safe": "From the Lord's own parable of two neighbours. Ordinary men, a light beat."
+  },
+  {
+   "id": "hum.the-lord-s-own-comic-pictures.ordinary3",
+   "kind": "humour",
+   "shows": "homely pictures from the parables",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A judge peeps round his own doorpost at a small widow who has set down her stool outside for the day.",
+   "frame": "the judge hiding, the widow seated, the stool",
+   "right": "persistence wears down the unjust",
+   "wrong": "the widow is the hero, never a pest",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 18:5",
+   "safe": "The Lord's own story. The joke is on the unjust judge; the widow keeps her dignity."
+  },
+  {
+   "id": "hum.dignity-gladly-dropped.ordinary",
+   "kind": "humour",
+   "shows": "dignity gladly dropped",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A well-dressed official sits in the fork of a tree like a boy, fine sandals dangling.",
+   "frame": "the official, the tree, the dangling sandals",
+   "right": "eagerness that forgets rank",
+   "wrong": "he is not mocked: the next picture honours him; Christ is not in this frame",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "PlantKit"
+   ],
+   "verse": "Luke 19:4",
+   "safe": "Luke's own detail. The smile is at rank set aside for something better, and the man is welcomed, not shamed."
+  },
+  {
+   "id": "hum.dignity-gladly-dropped.ordinary2",
+   "kind": "humour",
+   "shows": "dignity gladly dropped",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A great general in full armour stands ankle deep in a small brown river looking deeply offended.",
+   "frame": "the general, the armour, the muddy shallows",
+   "right": "pride that wants a grander cure",
+   "wrong": "his illness is never shown or laughed at",
+   "reverence": "light",
+   "build": [
+    "LampRig",
+    "PremiumWater"
+   ],
+   "verse": "2 Kings 5:11-12",
+   "safe": "The text itself makes his huff comic. He is a foreign officer, an ordinary man, and he ends healed."
+  },
+  {
+   "id": "hum.dignity-gladly-dropped.ordinary3",
+   "kind": "humour",
+   "shows": "dignity gladly dropped",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A proud court minister walks in the dust leading a horse, on which sits the man he meant to ruin, robed like a king.",
+   "frame": "the minister on foot, the horse, the robed rider",
+   "right": "the proud brought low by their own plan",
+   "wrong": "no gloating face on the rider",
+   "reverence": "light",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "planCrowd"
+   ],
+   "verse": "Esther 6:11",
+   "safe": "The reversal is the book's own irony. Ordinary people; nobody is harmed in the picture."
+  },
+  {
+   "id": "hum.the-small-thing-against-the-huge.ordinary",
+   "kind": "humour",
+   "shows": "the small thing against the huge",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A boy looks from the five small loaves in his cloth to a hillside of thousands and back again.",
+   "frame": "the boy, the loaves, the crowd beyond",
+   "right": "how little we bring",
+   "wrong": "Christ is not in this frame; the boy is not mocked",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "KitProp",
+    "planCrowd"
+   ],
+   "verse": "John 6:9",
+   "safe": "The smallness is the Gospel's own point. The boy is an ordinary child and his gift is honoured next."
+  },
+  {
+   "id": "hum.the-small-thing-against-the-huge.ordinary2",
+   "kind": "humour",
+   "shows": "the small thing against the huge",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A servant counts six huge water jars on his fingers, runs out of patience, and looks at the well and then at his one small pitcher.",
+   "frame": "the six jars, the servant, the pitcher",
+   "right": "the size of the task he was given",
+   "wrong": "Christ and His mother are not in this frame",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "KitProp"
+   ],
+   "verse": "John 2:6",
+   "safe": "An ordinary servant doing the sum the text gives (six jars of twenty or thirty gallons). It carries the point: the obedience was hard work."
+  },
+  {
+   "id": "hum.the-small-thing-against-the-huge.ordinary3",
+   "kind": "humour",
+   "shows": "the small thing against the huge",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "A steward tastes from a cup and his eyebrows climb, while the servants behind him look at the floor to hide their smiles.",
+   "frame": "the steward's face, the servants, the cup",
+   "right": "they knew and he did not",
+   "wrong": "Christ and His mother are not in this frame",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "conversation",
+    "heldKit"
+   ],
+   "verse": "John 2:9",
+   "safe": "The text says the servants knew. The viewer shares a secret with them; nobody holy is in the joke."
+  },
+  {
+   "id": "hum.our-own-habits.ordinary",
+   "kind": "humour",
+   "shows": "our own habits",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "In a present-day bedroom a hand comes out from under a blanket and silences a phone alarm labelled PRAY.",
+   "frame": "the hand, the phone, the label",
+   "right": "good intentions and the snooze button",
+   "wrong": "clearly modern; laughs with the viewer, never at prayer",
+   "reverence": "light",
+   "build": [
+    "new drawing (medium)",
+    "TwoHands"
+   ],
+   "safe": "It laughs at our own laziness, which every viewer knows. Prayer itself is not the joke."
+  },
+  {
+   "id": "hum.our-own-habits.prop",
+   "kind": "humour",
+   "shows": "our own habits",
+   "device": "prop",
+   "rung": "example",
+   "picture": "A miser pulls and pulls at the string of a purse too full to close.",
+   "frame": "the purse, the straining hands",
+   "right": "greed that cannot hold what it has",
+   "wrong": "only in a light beat about money",
+   "reverence": "light",
+   "build": [
+    "TwoHands",
+    "heldKit"
+   ],
+   "verse": "Luke 12:15",
+   "safe": "A prop and an ordinary man. The point (more than he can keep) is the line's own."
+  },
+  {
+   "id": "hum.our-own-habits.ordinary2",
+   "kind": "humour",
+   "shows": "our own habits",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "An ordinary fisherman at a market holds his hands a full arm-span apart; the real fish, small, hangs from his belt.",
+   "frame": "the spread hands, the small fish",
+   "right": "how we enlarge our own story",
+   "wrong": "never an apostle: a nameless man in a modern or period market",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "Creatures"
+   ],
+   "safe": "An everyday human habit on a nameless man. It mocks no belief and no holy person."
+  },
+  {
+   "id": "hum.our-own-habits.ordinary3",
+   "kind": "humour",
+   "shows": "our own habits",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "In a village procession a small boy copies his grandfather's slow, solemn walk exactly, two steps behind.",
+   "frame": "the grandfather, the boy, the matching step",
+   "right": "children learn by watching us",
+   "wrong": "warm, not a send-up of the procession",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "locoRig"
+   ],
+   "verse": "Deuteronomy 6:7",
+   "safe": "A child's imitation is tender. The procession is respected; the point is that we are watched."
+  },
+  {
+   "id": "hum.our-own-habits.ordinary4",
+   "kind": "humour",
+   "shows": "our own habits",
+   "device": "ordinary",
+   "rung": "example",
+   "picture": "What looks from the front like a king on a great throne is, from the side, a child standing on a stool in a blanket.",
+   "frame": "the stool, the blanket, the child's proud face",
+   "right": "playing at greatness",
+   "wrong": "invented: only for a line about pretending",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "KitProp"
+   ],
+   "safe": "A child at play. The smile is at pretending, which the line is about."
+  }
+ ]
+}

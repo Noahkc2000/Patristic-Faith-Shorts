@@ -1,0 +1,249 @@
+{
+ "_about": "The device words. One per bank entry. group = which question it answers; rung = its usual rung of the picture ladder (tools/picture_board.py).",
+ "rungs": [
+  "literal",
+  "evidence",
+  "example",
+  "comparison",
+  "time",
+  "metaphor",
+  "symbol"
+ ],
+ "devices": {
+  "whole": {
+   "group": "doing",
+   "says": "the whole figure doing it, plainly seen (the literal picture)",
+   "rung": "literal"
+  },
+  "hands": {
+   "group": "doing",
+   "says": "only the hands",
+   "rung": "literal"
+  },
+  "feet": {
+   "group": "doing",
+   "says": "only the feet or legs",
+   "rung": "literal"
+  },
+  "face": {
+   "group": "doing",
+   "says": "a close face or the eyes carry it",
+   "rung": "literal"
+  },
+  "shadow": {
+   "group": "doing",
+   "says": "a shadow or a dark outline against light",
+   "rung": "literal"
+  },
+  "reflection": {
+   "group": "doing",
+   "says": "seen in water, metal or a polished surface",
+   "rung": "literal"
+  },
+  "trace": {
+   "group": "doing",
+   "says": "the thing left behind",
+   "rung": "literal"
+  },
+  "watcher": {
+   "group": "doing",
+   "says": "the reaction of someone watching",
+   "rung": "literal"
+  },
+  "result": {
+   "group": "doing",
+   "says": "the outcome is shown, not the act",
+   "rung": "literal"
+  },
+  "before": {
+   "group": "doing",
+   "says": "the moment just before",
+   "rung": "literal"
+  },
+  "after": {
+   "group": "doing",
+   "says": "the moment just after",
+   "rung": "literal"
+  },
+  "toolpov": {
+   "group": "doing",
+   "says": "the tool's or the object's point of view",
+   "rung": "literal"
+  },
+  "object": {
+   "group": "doing",
+   "says": "one object alone stands for the act",
+   "rung": "literal"
+  },
+  "crowd": {
+   "group": "doing",
+   "says": "a group does it, wide",
+   "rung": "literal"
+  },
+  "scripture": {
+   "group": "meaning",
+   "says": "a picture the Bible itself uses for the idea",
+   "rung": "metaphor"
+  },
+  "metaphor": {
+   "group": "meaning",
+   "says": "an invented likeness",
+   "rung": "metaphor"
+  },
+  "example": {
+   "group": "meaning",
+   "says": "one concrete case for a general claim",
+   "rung": "example"
+  },
+  "evidence": {
+   "group": "meaning",
+   "says": "the verse, page, word or document on screen",
+   "rung": "evidence"
+  },
+  "light": {
+   "group": "meaning",
+   "says": "light or colour carries the meaning",
+   "rung": "symbol"
+  },
+  "motif": {
+   "group": "meaning",
+   "says": "a picture that returns",
+   "rung": "symbol"
+  },
+  "words": {
+   "group": "meaning",
+   "says": "a few large words ARE the picture",
+   "rung": "evidence"
+  },
+  "pov": {
+   "group": "view",
+   "says": "through a character's own eyes",
+   "rung": "literal"
+  },
+  "ots": {
+   "group": "view",
+   "says": "over a shoulder",
+   "rung": "literal"
+  },
+  "doorway": {
+   "group": "view",
+   "says": "through a doorway, window, arch or crack: a frame inside the frame",
+   "rung": "literal"
+  },
+  "inside": {
+   "group": "view",
+   "says": "from inside a thing, looking out",
+   "rung": "literal"
+  },
+  "low": {
+   "group": "view",
+   "says": "from the floor, looking up",
+   "rung": "literal"
+  },
+  "top": {
+   "group": "view",
+   "says": "from straight above, like a map",
+   "rung": "literal"
+  },
+  "macro": {
+   "group": "view",
+   "says": "an extreme close view of one thing",
+   "rung": "literal"
+  },
+  "tiny": {
+   "group": "view",
+   "says": "a small figure in a huge place",
+   "rung": "literal"
+  },
+  "cutaway": {
+   "group": "view",
+   "says": "a wall or a thing opened so the inside is seen",
+   "rung": "literal"
+  },
+  "back": {
+   "group": "view",
+   "says": "from behind the figure",
+   "rung": "literal"
+  },
+  "through": {
+   "group": "view",
+   "says": "through things in the foreground",
+   "rung": "literal"
+  },
+  "hidden": {
+   "group": "view",
+   "says": "the main thing small in a busy scene",
+   "rung": "literal"
+  },
+  "continuous": {
+   "group": "view",
+   "says": "several moments of one story in one picture",
+   "rung": "time"
+  },
+  "split": {
+   "group": "time",
+   "says": "two things side by side",
+   "rung": "comparison"
+  },
+  "beforeafter": {
+   "group": "time",
+   "says": "the same frame before and after",
+   "rung": "comparison"
+  },
+  "twoages": {
+   "group": "time",
+   "says": "the same place in two ages",
+   "rung": "time"
+  },
+  "count": {
+   "group": "time",
+   "says": "units that fill: a number made visible",
+   "rung": "comparison"
+  },
+  "yearline": {
+   "group": "time",
+   "says": "a line of years",
+   "rung": "time"
+  },
+  "map": {
+   "group": "time",
+   "says": "a map or a route",
+   "rung": "evidence"
+  },
+  "scale": {
+   "group": "time",
+   "says": "size against a known thing",
+   "rung": "comparison"
+  },
+  "clock": {
+   "group": "time",
+   "says": "sun, shadow, lamp oil, moon: time made visible",
+   "rung": "time"
+  },
+  "timelapse": {
+   "group": "time",
+   "says": "one frame through time",
+   "rung": "time"
+  },
+  "matchcut": {
+   "group": "time",
+   "says": "two moments matched in shape or place",
+   "rung": "comparison"
+  },
+  "animal": {
+   "group": "humour",
+   "says": "an animal's reaction",
+   "rung": "example"
+  },
+  "prop": {
+   "group": "humour",
+   "says": "a prop's small misbehaviour",
+   "rung": "example"
+  },
+  "ordinary": {
+   "group": "humour",
+   "says": "an ordinary person's very human moment",
+   "rung": "example"
+  }
+ }
+}

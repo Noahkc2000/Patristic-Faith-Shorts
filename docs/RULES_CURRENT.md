@@ -279,3 +279,28 @@ Finished videos keep what they have.
 What this stage did NOT solve, so nobody claims it: the slower kneel has two moves but only a small lean, no
 hand to the ground and a robe that changes its drawing on the first frame; a body rises as one piece; big flames sway and do not rise; a stream has no splash; robes do not swing in a run or a
 fall. Those are drawing work.
+
+## Added 2026-12-25 (stage 4): the picture bank, many ways to show one line
+
+Measured first (`docs/research/CHARACTERS_2026-12/04_PICTURES_DIAGNOSIS.md`): in 17 finished videos, 413 lines, the
+main picture is "the whole person doing it" 39 % of the time and five ways of showing carry 61.5 % of all lines. Research
+and limits: `04_PICTURES_RESEARCH.md`. Proof sheets: `out/characters/stage4/sheets/`. Report: `04_PICTURES_REPORT.md`
+(same folder as the diagnosis). Everything here is OPT-IN and is planning help: it draws nothing and changes no video.
+Finished videos keep what they have.
+
+| Topic | Before | **Now (wins)** |
+|---|---|---|
+| Choosing the picture for a line | from the head, with the picture ladder (`tools/picture_board.py`) as the check afterwards | **Ask the bank first:** `python tools/picture_pick.py for "<the line>" --video <video>`. It prints the literal picture first, then options of different kinds and devices. Bank: `docs/ideas/picture_bank/` (831 entries, about 815 to 820 different pictures: 419 actions, 288 meanings, 68 views, 38 time and comparison, 18 humour) |
+| Writing the choice down | nowhere | One line inside the beat's `[2D VISUAL & CHARACTER ACTING]` field: `PIC: <bank id>` or `PIC: literal`. A light beat also gets `TONE: light` and `- holy: none`. Then `python tools/picture_pick.py check docs/<video>/beats.md`: **checklist step B2P**, asked only where a beat sheet has PIC lines; an older video shows "not used" |
+| The literal picture | sometimes felt like the weak choice | **Still first and often right.** The creativity budget does not change (`creative-visuals/references/CREATIVITY_BUDGET.md`: 35 to 50 % literal). The bank widens the other half; it is not a reason to be clever on every line |
+| A meaning (sin, grace, faith) | an invented likeness | **Scripture's own picture first, with its verse** (all 288 meaning pictures carry a verse; 252 of them are taken from the passage itself). The verses were written and reviewed from memory: check the verse before it goes on screen (scholar-script) |
+| Humour | rare, by feel | Only bank entries of the class "light", only on ordinary people, animals and props. **Shown only when somebody has said BOTH that the beat is light and that nobody holy is in it** (`--tone light --ordinary`; in a beat `TONE: light` and `- holy: none`). A listed holy name or sad word wins over both. A bare "he" or "she" counts as holy until then. The guards are word lists, not understanding: the person who writes `holy: none` answers for it |
+| Holy figures in a bank picture | - | Only entries of the class "fine with holy figures" (479). The tool picks by words; the person who builds the shot is still answerable for section 11 |
+| A view (over a shoulder, through a doorway, from inside, cut open) | eye level in 84 % of lines | 68 still views in the bank. They are IDEAS for a still frame: camera moves belong to the camera rules. The rig cannot be drawn from straight above or below: those views are new drawings |
+| Is an indirect picture understood? | the one-second test, by the maker | **Still the one-second test, by a person who has not read the script** (creative-visuals section 4). The tool cannot see a picture. In the proof (AI viewers, no time limit) 8 of 18 drawn options carried the point of the line, 8 half of it, 2 none; the others say so in their risk line ("TESTED 2026-12-25") |
+| The same device video after video | nothing kept count | `python tools/picture_pick.py log <video>` after the plan is fixed writes the video's devices into `docs/ideas/picture_bank/channel_log.json`; `for --first` then does not offer the device the last video opened with |
+
+What this stage did NOT solve, so nobody claims it: the tool matches words and does not understand a line (on our own
+413 lines it finds a subject for 85 %, measured on the same lines it was tuned on); no video has been made with the bank
+yet, so nobody knows whether viewers stay longer; an indirect picture can cost clarity; many bank pictures need a new
+drawing or a pose the rig does not have (an arm across the chest, a hand above the head).

@@ -8,7 +8,7 @@ Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD
 ## WHAT TO DO (ten lines)
 1. Say the point of the line in five words: the meaning, not the noun (section 2).
 2. Write the literal picture. It is the fallback, and often the right answer.
-3. Invent three other pictures with the question list (section 3). Look in `references/METAPHOR_BANK.md` first: Scripture's own pictures win.
+3. Invent three other pictures with the question list (section 3). Ask the bank first (`python tools/picture_pick.py for "<the line>"`, last section) and look in `references/METAPHOR_BANK.md`: Scripture's own pictures win.
 4. Run the one-second test on each (section 4). Drop every one that fails.
 5. Pick by the budget in `references/CREATIVITY_BUDGET.md` and read the guard-rails (section 5).
 6. Check the board: `python tools/picture_board.py check docs/<video>/animatic.json`.
@@ -54,7 +54,7 @@ clever and nobody understood it; the risen Christ at the open tomb was right.)
 2. **Write the literal picture** (rung 1). It is the fallback and often the right answer (first time we meet a person,
    a quote said by its speaker, the payoff when it must be the familiar image).
 3. **Brainstorm three non-literal pictures** using the question list (§3) and the catalogue (references/TECHNIQUES.md).
-   For a Bible/Christian topic look in the METAPHOR BANK first: **Scripture's own pictures beat invented ones** (debt,
+   For a Bible/Christian topic look in the METAPHOR BANK and the picture bank (`tools/picture_pick.py`) first: **Scripture's own pictures beat invented ones** (debt,
    light/dark, seed, door, vine, shepherd, temple, ransom, adoption, washing) — they are true, familiar and the viewer's
    own Bible teaches them.
 4. **Run the ONE-SECOND TEST on each** (§4). Drop every one that fails.
@@ -150,3 +150,33 @@ In a NEW video every word drawn in the picture comes from `src/engine/words/Word
 - The size floors come from practice, not from a test with viewers.
 - The diagrams are flat graphics over the picture. They do not move with the camera.
 - `Ledger` rows fit about 24 letters. Longer rows collide and nothing warns.
+
+## The picture bank and the picker (stage 4, 2026-12-25): opt-in, for every NEW Christian video
+WHAT: `docs/ideas/picture_bank/` holds 831 entries (about 815 to 820 different pictures): 419 actions, 288 meanings with a
+verse, 68 views, 38 time and comparison, 18 humour. Each says what must be in the frame, its risk, its reverence class and what
+builds it. WHEN: step 3 of "WHAT TO DO", at the plan, before scene code. WHY: in 17 finished videos (413 lines) 39 % of the
+main pictures are the whole person doing it, and 84 % are seen from eye level.
+
+1. `python tools/picture_pick.py for "<the line>" --video <video>`. The LITERAL picture comes first (the fallback, often
+   right), then options of different devices. First line of the video: add `--first`.
+2. Say who is in the picture. `--holy` when a holy person is. A line that only says "he" or "she" is treated as holy until you
+   say `--ordinary` (nobody holy is in this picture). A listed holy name or sad word cannot be switched off.
+3. Humour is shown only with BOTH `--tone light` and `--ordinary`. In the beat: `- TONE: light` and `- holy: none`.
+4. Nothing fits? The tool matches words, not meaning. Say the point in five plain words, or name subjects:
+   `python tools/picture_pick.py for "<the line>" --as gives,grace` (list: `python tools/picture_pick.py subjects`).
+5. Run the one-second test (section 4) on your pick, with a person who has not read the script.
+6. Write `- PIC: <bank id>` or `- PIC: literal` in the beat's VISUAL field, then
+   `python tools/picture_pick.py check docs/<video>/beats.md` (checklist step B2P).
+7. When the plan is fixed: `python tools/picture_pick.py log <video>`, so the next video does not open the same way.
+The creativity budget, the guard-rails (section 5) and the reverence guard win over any bank entry.
+
+WHAT THE PROOF SHOWED (18 options drawn, each shown alone to an AI viewer with no time limit): 8 carried the point of the line,
+8 carried half of it, 2 none of it. Entries that fell short say so in their risk line ("TESTED 2026-12-25").
+- People who watch do not say WHAT happened. Show the cause in the same picture, or just before it.
+- "From inside a thing" reads as a round hole. Show the thing from outside first.
+- A thing on an open palm does not read as big or heavy. Put a second known thing beside it.
+- Two panels read as "one against the other". The voice must say what is compared.
+- A new VIEW of a plain action is the safe variety (11 of 12 were read). A new SUBJECT is the risky kind.
+
+LIMITS: the guards are word lists and miss what is not on them, so the person who writes `holy: none` answers for it. The verses were
+written and checked from memory: read each in a Bible before use. No video has been made with the bank yet.

@@ -1,0 +1,837 @@
+{
+ "_about": "Picture bank, kind \"time\". One entry = one drawable picture. Read with python tools/picture_pick.py. Fields: id, kind, shows, device, rung, picture, frame (what must be in it), right (when it is right), wrong (the clarity risk), reverence (holy = fine with holy figures, ordinary = ordinary people only, light = never in a solemn beat), build (kit names or \"new drawing (size)\"), verse, safe.",
+ "subjects": [
+  {
+   "key": "time.before-and-after",
+   "subject": "before and after",
+   "words": [
+    "before",
+    "after",
+    "became",
+    "changed",
+    "turned",
+    "into",
+    "once",
+    "now",
+    "no",
+    "longer"
+   ]
+  },
+  {
+   "key": "time.side-by-side",
+   "subject": "side by side",
+   "words": [
+    "compare",
+    "compared",
+    "versus",
+    "difference",
+    "different",
+    "same",
+    "alike",
+    "unlike",
+    "two",
+    "kinds",
+    "either",
+    "or"
+   ]
+  },
+  {
+   "key": "time.the-same-place-in-two-ages",
+   "subject": "the same place in two ages",
+   "words": [
+    "then",
+    "and",
+    "now",
+    "today",
+    "still",
+    "same",
+    "place",
+    "centuries",
+    "later",
+    "ruins",
+    "used",
+    "to"
+   ]
+  },
+  {
+   "key": "time.a-count-that-fills",
+   "subject": "a count that fills",
+   "words": [
+    "count",
+    "number",
+    "how",
+    "many",
+    "filled",
+    "each",
+    "every",
+    "one",
+    "by",
+    "one",
+    "total",
+    "dozen",
+    "hundred",
+    "thousand"
+   ],
+   "also": [
+    "act.obeys.result",
+    "act.eats.count",
+    "act.buys.count",
+    "act.loses.count"
+   ]
+  },
+  {
+   "key": "time.a-line-of-years",
+   "subject": "a line of years",
+   "words": [
+    "years",
+    "ago",
+    "year",
+    "date",
+    "century",
+    "when",
+    "before",
+    "christ",
+    "after",
+    "timeline",
+    "history",
+    "long",
+    "before"
+   ]
+  },
+  {
+   "key": "time.a-map-that-grows",
+   "subject": "a map that grows",
+   "words": [
+    "spread",
+    "grew",
+    "expanded",
+    "everywhere",
+    "reached",
+    "empire",
+    "across",
+    "the",
+    "world",
+    "from",
+    "to"
+   ]
+  },
+  {
+   "key": "time.the-sun-and-the-hours",
+   "subject": "the sun and the hours",
+   "words": [
+    "hour",
+    "hours",
+    "day",
+    "night",
+    "noon",
+    "evening",
+    "morning",
+    "dawn",
+    "sunset",
+    "midnight",
+    "third",
+    "sixth",
+    "ninth"
+   ]
+  },
+  {
+   "key": "time.one-frame-through-time",
+   "subject": "one frame through time",
+   "words": [
+    "grew",
+    "older",
+    "aged",
+    "over",
+    "time",
+    "slowly",
+    "gradually",
+    "little",
+    "by",
+    "little",
+    "as",
+    "years",
+    "went"
+   ]
+  },
+  {
+   "key": "time.how-big-how-heavy",
+   "subject": "how big, how heavy",
+   "words": [
+    "big",
+    "bigger",
+    "tall",
+    "taller",
+    "size",
+    "long",
+    "wide",
+    "cubits",
+    "heavy",
+    "weight",
+    "talents",
+    "how",
+    "large"
+   ]
+  },
+  {
+   "key": "time.steps-and-degrees",
+   "subject": "steps and degrees",
+   "words": [
+    "first",
+    "second",
+    "third",
+    "then",
+    "finally",
+    "step",
+    "by",
+    "step",
+    "more",
+    "and",
+    "more",
+    "worse",
+    "better",
+    "stages"
+   ]
+  },
+  {
+   "key": "time.two-moments-matched",
+   "subject": "two moments matched",
+   "words": [
+    "same",
+    "just",
+    "as",
+    "likewise",
+    "echo",
+    "again",
+    "later",
+    "the",
+    "same"
+   ]
+  },
+  {
+   "key": "time.time-without-end",
+   "subject": "time without end",
+   "words": [
+    "forever",
+    "eternity",
+    "never",
+    "ends",
+    "endless",
+    "always",
+    "everlasting"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "time.before-and-after.beforeafter",
+   "kind": "time",
+   "shows": "before and after",
+   "device": "beforeafter",
+   "rung": "comparison",
+   "picture": "The same village well twice: cracked dry mud round an empty rim; then brimming, with women filling jars.",
+   "frame": "the identical well, both states",
+   "right": "a change the story caused",
+   "wrong": "the camera must not move between the two",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "HeroSetShot",
+    "castRig2027"
+   ]
+  },
+  {
+   "id": "time.before-and-after.beforeafter2",
+   "kind": "time",
+   "shows": "before and after",
+   "device": "beforeafter",
+   "rung": "comparison",
+   "picture": "The same workshop wall: hung thick with tools; then bare, with pale shapes where each tool hung.",
+   "frame": "the identical wall, the pale shapes",
+   "right": "a trade or a life given up",
+   "wrong": "the pale shapes must match the tools",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "KitProp"
+   ]
+  },
+  {
+   "id": "time.before-and-after.beforeafter3",
+   "kind": "time",
+   "shows": "before and after",
+   "device": "beforeafter",
+   "rung": "comparison",
+   "picture": "The same face twice at the same size: eyes shut and bandaged; eyes open and looking at us.",
+   "frame": "the same face, same framing",
+   "right": "sight or understanding given",
+   "wrong": "never a wound close up",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "time.side-by-side.split",
+   "kind": "time",
+   "shows": "side by side",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "Two tables in the same framing: a long rich one with one man eating alone; a short poor one with twelve people.",
+   "frame": "both tables, the people at each",
+   "right": "riches against fellowship",
+   "wrong": "unequal panels read as bias",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "castRig2027",
+    "scatterRoom"
+   ]
+  },
+  {
+   "id": "time.side-by-side.split2",
+   "kind": "time",
+   "shows": "side by side",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "The popular picture and the verse's picture in matched panels: three crowned kings at a stable; travellers kneeling in a house.",
+   "frame": "both panels equal, one label under each",
+   "right": "a myth beside the text",
+   "wrong": "keep the popular picture warm, never mocked. TESTED 2026-12-25, HALF READ: two panels were read as \"one against the other\". The voice must say what the comparison is",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "LayerTag",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "time.side-by-side.split3",
+   "kind": "time",
+   "shows": "side by side",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "Two equal panels under one word DEBATED: the same verse read two ways, each with its own small scene.",
+   "frame": "both panels equal, the tag",
+   "right": "a real disagreement shown fairly",
+   "wrong": "unequal size or light takes a side",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "LayerTag"
+   ]
+  },
+  {
+   "id": "time.side-by-side.split4",
+   "kind": "time",
+   "shows": "side by side",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "One fire in the middle of the frame: faces on one side warm and glad, faces on the other side turned away into their own shadow.",
+   "frame": "the fire, both groups",
+   "right": "one light, two responses",
+   "wrong": "a witness's likeness: tag it",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "castRig2027",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "time.the-same-place-in-two-ages.twoages",
+   "kind": "time",
+   "shows": "the same place in two ages",
+   "device": "twoages",
+   "rung": "time",
+   "picture": "The same hillside rock: a first-century shepherd leaning on it at dusk; a present-day walker resting there with a phone light.",
+   "frame": "the identical rock and skyline, both people",
+   "right": "the place is real and still there",
+   "wrong": "the modern half must be plainly modern",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "LandscapeShot",
+    "castRig2027"
+   ]
+  },
+  {
+   "id": "time.the-same-place-in-two-ages.twoages2",
+   "kind": "time",
+   "shows": "the same place in two ages",
+   "device": "twoages",
+   "rung": "time",
+   "picture": "The same city gate: freshly plastered with guards and banners; a broken arch with goats grazing through it.",
+   "frame": "the identical gate, both states",
+   "right": "the fall of a power",
+   "wrong": "match the stones exactly",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "HeroSetShot",
+    "QuadAnimal"
+   ]
+  },
+  {
+   "id": "time.the-same-place-in-two-ages.twoages3",
+   "kind": "time",
+   "shows": "the same place in two ages",
+   "device": "twoages",
+   "rung": "time",
+   "picture": "A year number climbs in a corner while one room ages: plaster cracks, a beam sags, a window is bricked up.",
+   "frame": "the same room, the counter",
+   "right": "centuries passing over one place",
+   "wrong": "counter readable: change no faster than two a second",
+   "reverence": "holy",
+   "build": [
+    "TimelineRibbon",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "time.a-count-that-fills.count",
+   "kind": "time",
+   "shows": "a count that fills",
+   "device": "count",
+   "rung": "comparison",
+   "picture": "Forty marks scratched on a rock face in rows of ten, the last one still pale.",
+   "frame": "the four rows, the fresh mark",
+   "right": "forty days or forty years",
+   "wrong": "rows of ten make forty readable",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "time.a-count-that-fills.count2",
+   "kind": "time",
+   "shows": "a count that fills",
+   "device": "count",
+   "rung": "comparison",
+   "picture": "Twelve small standing figures in a row, eleven in one colour and one in another.",
+   "frame": "all twelve, the odd one",
+   "right": "one of twelve",
+   "wrong": "plain figures: never a holy person as a counter icon",
+   "reverence": "ordinary",
+   "build": [
+    "UnitGrid"
+   ]
+  },
+  {
+   "id": "time.a-count-that-fills.count3",
+   "kind": "time",
+   "shows": "a count that fills",
+   "device": "count",
+   "rung": "comparison",
+   "picture": "Coins stacked in tens along a table until the table ends and the stacks go on across the floor.",
+   "frame": "the stacks, the table's end",
+   "right": "a sum too large to picture",
+   "wrong": "say what one stack stands for",
+   "reverence": "holy",
+   "build": [
+    "UnitGrid",
+    "KitProp",
+    "Label"
+   ]
+  },
+  {
+   "id": "time.a-line-of-years.yearline",
+   "kind": "time",
+   "shows": "a line of years",
+   "device": "yearline",
+   "rung": "time",
+   "picture": "A line of years with two pins and the gap between them counted in large numerals.",
+   "frame": "both pins, the gap number",
+   "right": "how long between two events",
+   "wrong": "to scale, or it is dishonest",
+   "reverence": "holy",
+   "build": [
+    "TimelineRibbon",
+    "TimeLine"
+   ]
+  },
+  {
+   "id": "time.a-line-of-years.yearline2",
+   "kind": "time",
+   "shows": "a line of years",
+   "device": "yearline",
+   "rung": "time",
+   "picture": "A row of fathers and sons as small standing figures, a name under each, the line running off both edges.",
+   "frame": "six or seven figures, the names",
+   "right": "generations; a family line",
+   "wrong": "names readable; no faces needed",
+   "reverence": "holy",
+   "build": [
+    "FamilyTree"
+   ]
+  },
+  {
+   "id": "time.a-line-of-years.yearline3",
+   "kind": "time",
+   "shows": "a line of years",
+   "device": "yearline",
+   "rung": "time",
+   "picture": "A strip of clay with royal seals pressed in a row, one after another, the years of each reign beneath.",
+   "frame": "the seals, the years",
+   "right": "a run of kings or empires",
+   "wrong": "seals right for each realm",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TimeLine"
+   ]
+  },
+  {
+   "id": "time.a-map-that-grows.map",
+   "kind": "time",
+   "shows": "a map that grows",
+   "device": "map",
+   "rung": "evidence",
+   "picture": "A map where towns light up one by one along the roads leading out of one city.",
+   "frame": "the first city, the roads, the lit towns",
+   "right": "a message or a people spreading",
+   "wrong": "only places the sources name",
+   "reverence": "holy",
+   "build": [
+    "IllustratedMap",
+    "MapCallout"
+   ]
+  },
+  {
+   "id": "time.a-map-that-grows.map2",
+   "kind": "time",
+   "shows": "a map that grows",
+   "device": "map",
+   "rung": "evidence",
+   "picture": "A map whose shaded kingdom shrinks, border by border, to one hill town.",
+   "frame": "the shrinking shade, the last town",
+   "right": "decline; a remnant",
+   "wrong": "borders honest and labelled about",
+   "reverence": "holy",
+   "build": [
+    "IllustratedMap"
+   ]
+  },
+  {
+   "id": "time.the-sun-and-the-hours.clock",
+   "kind": "time",
+   "shows": "the sun and the hours",
+   "device": "clock",
+   "rung": "time",
+   "picture": "A stake in the ground and its shadow drawn at three lengths, each with a scratched mark.",
+   "frame": "the stake, the three shadows",
+   "right": "the hours of one day",
+   "wrong": "shadows turn as well as lengthen",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "time.the-sun-and-the-hours.clock2",
+   "kind": "time",
+   "shows": "the sun and the hours",
+   "device": "clock",
+   "rung": "time",
+   "picture": "The sun stands at the top of the sky and the land beneath goes dark as evening.",
+   "frame": "the high sun dimmed, the dark land, small figures",
+   "right": "Mark 15:33: darkness at the sixth hour",
+   "wrong": "darkness as back light and rim, never a grey filter",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "time.the-sun-and-the-hours.clock3",
+   "kind": "time",
+   "shows": "the sun and the hours",
+   "device": "clock",
+   "rung": "time",
+   "picture": "A clay lamp's oil line marked at dusk, at midnight and at first light.",
+   "frame": "the lamp, the three marks",
+   "right": "a night watched through",
+   "wrong": "oil lamps burn a few hours: refill is honest",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Label"
+   ]
+  },
+  {
+   "id": "time.the-sun-and-the-hours.clock4",
+   "kind": "time",
+   "shows": "the sun and the hours",
+   "device": "clock",
+   "rung": "time",
+   "picture": "The moon in four shapes along a strip of sky over the same tent.",
+   "frame": "the four moons, the tent",
+   "right": "a month passing",
+   "wrong": "moon shapes in true order",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "time.one-frame-through-time.timelapse",
+   "kind": "time",
+   "shows": "one frame through time",
+   "device": "timelapse",
+   "rung": "time",
+   "picture": "The same man's face three times in a row: a brown beard, a grey beard, a white beard, one scar on the brow in all three.",
+   "frame": "three faces, the scar",
+   "right": "a life's length",
+   "wrong": "must read as one man",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "SplitCompare"
+   ]
+  },
+  {
+   "id": "time.one-frame-through-time.timelapse2",
+   "kind": "time",
+   "shows": "one frame through time",
+   "device": "timelapse",
+   "rung": "time",
+   "picture": "Three notches up a doorpost, with a small child, a boy and a young man standing against each.",
+   "frame": "the doorpost, three notches, three figures",
+   "right": "growing up in one house",
+   "wrong": "the doorpost stays in one place",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "time.one-frame-through-time.timelapse3",
+   "kind": "time",
+   "shows": "one frame through time",
+   "device": "timelapse",
+   "rung": "time",
+   "picture": "One fig branch four times: bare, in bud, in leaf, with ripe figs.",
+   "frame": "the same branch, four stages",
+   "right": "Matthew 24:32: when its branch puts out leaves",
+   "wrong": "equal spacing",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "SplitCompare"
+   ]
+  },
+  {
+   "id": "time.one-frame-through-time.timelapse4",
+   "kind": "time",
+   "shows": "one frame through time",
+   "device": "timelapse",
+   "rung": "time",
+   "picture": "A way across a field: a faint track, then a bare trodden path, then a paved road.",
+   "frame": "the same field, three states",
+   "right": "a custom becoming a tradition",
+   "wrong": "same horizon in all three",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "SplitCompare"
+   ]
+  },
+  {
+   "id": "time.one-frame-through-time.timelapse5",
+   "kind": "time",
+   "shows": "one frame through time",
+   "device": "timelapse",
+   "rung": "time",
+   "picture": "A lyre on a wall with bright strings; the same lyre grey with dust, a spider's thread across the strings.",
+   "frame": "the same lyre, both states",
+   "right": "joy silenced; years of neglect",
+   "wrong": "the thread must be seen: back light",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "SplitCompare"
+   ]
+  },
+  {
+   "id": "time.how-big-how-heavy.scale",
+   "kind": "time",
+   "shows": "how big, how heavy",
+   "device": "scale",
+   "rung": "comparison",
+   "picture": "A man, a house and a great ship stand on one ground line, each in true proportion.",
+   "frame": "all three on one line, a size label",
+   "right": "300 cubits is about 135 metres",
+   "wrong": "the familiar thing first, then the big one",
+   "reverence": "holy",
+   "build": [
+    "ScaleCompare"
+   ]
+  },
+  {
+   "id": "time.how-big-how-heavy.scale2",
+   "kind": "time",
+   "shows": "how big, how heavy",
+   "device": "scale",
+   "rung": "comparison",
+   "picture": "A boy and a giant on one ground line with a measuring rod of cubits standing between them.",
+   "frame": "both figures whole, the rod",
+   "right": "how tall the text says he was",
+   "wrong": "two heights are given in old copies: say which",
+   "reverence": "ordinary",
+   "build": [
+    "ScaleCompare",
+    "LampRig",
+    "Label"
+   ]
+  },
+  {
+   "id": "time.how-big-how-heavy.scale3",
+   "kind": "time",
+   "shows": "how big, how heavy",
+   "device": "scale",
+   "rung": "comparison",
+   "picture": "A mustard seed, a grain of wheat and a fingertip side by side, each named.",
+   "frame": "the three things, the labels",
+   "right": "the smallest seed a farmer knew",
+   "wrong": "a pointer line, not a ring, on the seed. TESTED 2026-12-25, FAILED twice: a stone on an open palm was read as \"the small stone\", then as \"this one stone is what matters\". A hand alone does not say big or heavy: add a second known thing or the number",
+   "reverence": "holy",
+   "build": [
+    "ScaleCompare",
+    "Callout"
+   ]
+  },
+  {
+   "id": "time.how-big-how-heavy.scale4",
+   "kind": "time",
+   "shows": "how big, how heavy",
+   "device": "scale",
+   "rung": "comparison",
+   "picture": "A merchant's balance: a great talent weight on one pan, one small day-wage coin on the other.",
+   "frame": "the balance, the weight, the coin",
+   "right": "what a talent was worth",
+   "wrong": "period weights: stone or bronze",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Label"
+   ]
+  },
+  {
+   "id": "time.steps-and-degrees.count",
+   "kind": "time",
+   "shows": "steps and degrees",
+   "device": "count",
+   "rung": "comparison",
+   "picture": "Three broad steps with one figure on each: one hears, one does, one teaches.",
+   "frame": "the three steps, a figure on each",
+   "right": "degrees of a thing",
+   "wrong": "more than four steps is a lecture",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "Label"
+   ]
+  },
+  {
+   "id": "time.steps-and-degrees.matchcut",
+   "kind": "time",
+   "shows": "steps and degrees",
+   "device": "matchcut",
+   "rung": "comparison",
+   "picture": "Three different people in three ages kneel the same way at the same hour of morning.",
+   "frame": "the same pose three times, different dress",
+   "right": "the same practice across the centuries",
+   "wrong": "dress must be right for each age",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "castRig2027"
+   ]
+  },
+  {
+   "id": "time.two-moments-matched.matchcut",
+   "kind": "time",
+   "shows": "two moments matched",
+   "device": "matchcut",
+   "rung": "comparison",
+   "picture": "The strips of cloth round a newborn in one picture; in the next, linen strips lying empty at the same place in the frame.",
+   "frame": "the cloth, the same position",
+   "right": "the birth points to the empty tomb, Luke 2:7 and John 20:6-7",
+   "wrong": "too clever unless the voice says it; a reading, not a statement of the text",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)",
+    "KitProp"
+   ]
+  },
+  {
+   "id": "time.two-moments-matched.matchcut2",
+   "kind": "time",
+   "shows": "two moments matched",
+   "device": "matchcut",
+   "rung": "comparison",
+   "picture": "A baby's fist closed round a finger; an old man's hand closed round the same finger.",
+   "frame": "the two grips, the same framing",
+   "right": "a whole life between two pictures",
+   "wrong": "the finger's owner must be the same",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "TwoHands"
+   ]
+  },
+  {
+   "id": "time.two-moments-matched.matchcut3",
+   "kind": "time",
+   "shows": "two moments matched",
+   "device": "matchcut",
+   "rung": "comparison",
+   "picture": "A round stone door stands shut; in the next picture the rising sun sits exactly where the stone was.",
+   "frame": "the stone, the sun, the same place",
+   "right": "from the sealed tomb to the morning",
+   "wrong": "the sun is in the sky, never behind a head",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "time.time-without-end.clock",
+   "kind": "time",
+   "shows": "time without end",
+   "device": "clock",
+   "rung": "metaphor",
+   "picture": "An hourglass whose upper half never empties however long the sand runs.",
+   "frame": "the glass, the falling sand",
+   "right": "eternity made visible",
+   "wrong": "hourglasses are medieval: use only as a modern likeness with a PICTURE tag",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)",
+    "LayerTag"
+   ]
+  },
+  {
+   "id": "time.time-without-end.clock2",
+   "kind": "time",
+   "shows": "time without end",
+   "device": "clock",
+   "rung": "metaphor",
+   "picture": "A modern wall calendar with days crossed off up to one ringed date, in a present-day kitchen.",
+   "frame": "the calendar, the ringed date",
+   "right": "counting down to a day; a \"you\" scene",
+   "wrong": "plainly modern: never in a Bible scene",
+   "reverence": "ordinary",
+   "build": [
+    "new drawing (small)",
+    "LayerTag"
+   ]
+  }
+ ]
+}

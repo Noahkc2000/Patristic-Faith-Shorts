@@ -577,3 +577,9 @@ Still OFF and why: docs/decisions/PENDING_SWITCHES.md (top) and docs/RULES_CURRE
    and a `PhysMark` on each thing, never a typed time or a bare ease curve. (animation-physics, "True motion"; checklist steps D3P and E2X.)
 Nothing here comes by itself with `<LampstandStyle people="2027">`: it is all per line or per shot, also the slower kneel.
 Nothing is proven to hold viewers; it removes moments that looked cheap.
+
+## Many ways to show one line (stage 4, 2026-12-25): the picture bank, opt-in
+At the plan, before scene code, for every beat: `python tools/picture_pick.py for "<the line>" --video <video>`, then
+`- PIC: <id>` (or `- PIC: literal`) in the beat, then `python tools/picture_pick.py check docs/<video>/beats.md`.
+Full rule: skill creative-visuals, "The picture bank and the picker". The literal picture stays first. Humour only on ordinary
+people, animals and props, in a beat that says `TONE: light` and `holy: none`.

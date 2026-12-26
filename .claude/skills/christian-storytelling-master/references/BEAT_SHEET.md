@@ -1,4 +1,4 @@
-# The beat sheet: the exact format, every allowed word, and an empty sheet
+# The beat sheet: the exact format, every allowed word (two optional keys, `PIC:` and `TONE:`, are in section 6), and an empty sheet
 
 One file a video: `docs/<video>/beats.md`. `python tools/qa_story.py --template <video>` writes an empty one.
 `python tools/qa_story.py <video>` reads it. Worked example with real times: `docs/furnace/beats.md`.
@@ -109,7 +109,7 @@ What each `adds:` word means:
 | `acting:` | every beat | per person: FACE (from what to what, 0.2 s after which word), HANDS (their job), BODY. "nobody on screen" if so. Use the rig's names when one fits (section 3). |
 | `contrast:` | beat 1, and three beats or more | one pair that carries meaning: bound / free, one / many, high / low, light / dark, still / moving, before / after, big / small, warm / cold. |
 | `text:` | when there is any | the words on screen. Never the caption's words again. Two things to read at most, beside the caption. |
-| `holy:` | when a holy figure is in the beat | their short names. Everyone on the spine's `holy:` line is checked in every beat anyway; this line tells a reader who is here, and adds anyone the spine left out. |
+| `holy:` | when a holy figure is in the beat, or `none` when you say that nobody holy is (needed for a light picture) | their short names, or `none`. Everyone on the spine's `holy:` line is checked in every beat anyway; this line tells a reader who is here, and adds anyone the spine left out. |
 | `place:` | optional | where the beat happens, when the place changes (a new place with new people on a set-up line is the costliest cut we have measured). |
 
 How the reverence check reads names (the tool's row K7):
@@ -181,3 +181,13 @@ How the reverence check reads names (the tool's row K7):
    inside its times, that the sheet says the recorded words, and how long the picture runs after the last word (0.3 to
    0.6 s). Word times that are only an estimate (`tools/estimate_timings.py`) are named as such and are not used.
 3. If a line was changed in the recording, change the sheet, never the other way round without recording again.
+
+## 6. Two optional keys for the picture bank (stage 4, 2026-12-25)
+| Key | Where | What to write |
+|---|---|---|
+| `PIC:` | VISUAL | the id of the picture chosen with `python tools/picture_pick.py for "<the line>" --video <video>`, or `literal`. Two pictures in one beat: a comma between them. Nothing else: free words warn (F2p) |
+| `TONE:` | VISUAL | `light`, only for a light beat on ordinary people, animals or props, together with `- holy: none`. Leave it out everywhere else: a beat is solemn unless it says so |
+
+`seen:` and `acting:` still describe the picture: the story and reverence checks read those, not `PIC:`. A sheet with no
+`PIC:` key is fine (checklist step B2P shows "not used"); a sheet that uses it needs one in every beat. Check:
+`python tools/picture_pick.py check docs/<video>/beats.md`.

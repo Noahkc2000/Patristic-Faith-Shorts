@@ -1,0 +1,294 @@
+{
+ "_about": "Which picture device each video used, in the order the videos were made. tools/picture_pick.py reads it so the next video does not open with the last one's device, and prefers devices the channel has rarely used. The first 17 rows were MEASURED from finished videos (one tagger, one pass); a new video adds its own row from its PIC lines: python tools/picture_pick.py log <video>. Dates are the first build date in docs/opener_log.md or the file date: about, not exact.",
+ "videos": [
+  {
+   "video": "canon",
+   "date": "2026-12-05",
+   "opening": "whole",
+   "devices": {
+    "whole": 7,
+    "map": 5,
+    "evidence": 4,
+    "crowd": 2,
+    "metaphor": 2,
+    "light": 1,
+    "split": 1,
+    "matchcut": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "prayer",
+   "date": "2026-12-06",
+   "opening": "whole",
+   "devices": {
+    "whole": 6,
+    "light": 4,
+    "tiny": 2,
+    "scripture": 2,
+    "count": 2,
+    "motif": 2,
+    "shadow": 1,
+    "split": 1,
+    "face": 1,
+    "before": 1,
+    "object": 1,
+    "metaphor": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "war",
+   "date": "2026-12-08",
+   "opening": "whole",
+   "devices": {
+    "whole": 14,
+    "evidence": 2,
+    "pov": 2,
+    "count": 1,
+    "shadow": 1,
+    "before": 1,
+    "scripture": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "moment",
+   "date": "2026-12-09",
+   "opening": "face",
+   "devices": {
+    "whole": 11,
+    "face": 3,
+    "doorway": 2,
+    "object": 2,
+    "matchcut": 1,
+    "motif": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "joseph",
+   "date": "2026-12-10",
+   "opening": "face",
+   "devices": {
+    "whole": 12,
+    "face": 3,
+    "evidence": 3,
+    "motif": 2,
+    "ots": 1,
+    "back": 1,
+    "tiny": 1,
+    "map": 1,
+    "trace": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "forgive",
+   "date": "2026-12-12",
+   "opening": "whole",
+   "devices": {
+    "whole": 5,
+    "object": 4,
+    "metaphor": 3,
+    "ots": 2,
+    "scripture": 2,
+    "hands": 1,
+    "pov": 1,
+    "back": 1,
+    "count": 1,
+    "after": 1,
+    "motif": 1,
+    "light": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "unforgivable",
+   "date": "2026-12-14",
+   "opening": "whole",
+   "devices": {
+    "whole": 22,
+    "face": 5,
+    "motif": 2,
+    "words": 1,
+    "evidence": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "hell",
+   "date": "2026-12-15",
+   "opening": "whole",
+   "devices": {
+    "evidence": 6,
+    "light": 5,
+    "whole": 3,
+    "split": 3,
+    "ots": 3,
+    "clock": 1,
+    "watcher": 1,
+    "scripture": 1,
+    "object": 1,
+    "metaphor": 1,
+    "shadow": 1,
+    "motif": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "wisemen",
+   "date": "2026-12-15",
+   "opening": "whole",
+   "devices": {
+    "whole": 10,
+    "object": 10,
+    "beforeafter": 2,
+    "evidence": 1,
+    "yearline": 1,
+    "motif": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "christmas",
+   "date": "2026-12-16",
+   "opening": "whole",
+   "devices": {
+    "clock": 5,
+    "whole": 3,
+    "object": 3,
+    "evidence": 3,
+    "yearline": 2,
+    "example": 2,
+    "split": 1,
+    "light": 1,
+    "metaphor": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "santa",
+   "date": "2026-12-16",
+   "opening": "whole",
+   "devices": {
+    "whole": 12,
+    "object": 3,
+    "beforeafter": 2,
+    "evidence": 2,
+    "shadow": 1,
+    "watcher": 1,
+    "words": 1,
+    "back": 1,
+    "count": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "goliath",
+   "date": "2026-12-17",
+   "opening": "before",
+   "devices": {
+    "whole": 15,
+    "before": 2,
+    "timelapse": 2,
+    "watcher": 1,
+    "hands": 1,
+    "ots": 1,
+    "evidence": 1,
+    "example": 1,
+    "light": 1,
+    "result": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "daniel80",
+   "date": "2026-12-20",
+   "opening": "example",
+   "devices": {
+    "back": 5,
+    "whole": 4,
+    "motif": 3,
+    "example": 2,
+    "doorway": 2,
+    "inside": 2,
+    "ots": 2,
+    "yearline": 2,
+    "count": 1,
+    "twoages": 1,
+    "evidence": 1,
+    "top": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "cana",
+   "date": "2026-12-20",
+   "opening": "whole",
+   "devices": {
+    "whole": 11,
+    "object": 2,
+    "count": 2,
+    "top": 2,
+    "evidence": 2,
+    "scale": 1,
+    "scripture": 1,
+    "split": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "furnace",
+   "date": "2026-12-21",
+   "opening": "inside",
+   "devices": {
+    "whole": 5,
+    "ots": 4,
+    "face": 3,
+    "inside": 2,
+    "through": 2,
+    "count": 2,
+    "trace": 1,
+    "back": 1,
+    "watcher": 1,
+    "light": 1,
+    "evidence": 1,
+    "hands": 1,
+    "motif": 1,
+    "result": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "nicholas",
+   "date": "2026-12-22",
+   "opening": "whole",
+   "devices": {
+    "whole": 13,
+    "doorway": 3,
+    "back": 3,
+    "motif": 3,
+    "ots": 3,
+    "matchcut": 2,
+    "timelapse": 2,
+    "feet": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  },
+  {
+   "video": "baptism",
+   "date": "2026-12-25",
+   "opening": "whole",
+   "devices": {
+    "whole": 8,
+    "ots": 6,
+    "inside": 1,
+    "light": 1,
+    "through": 1,
+    "motif": 1
+   },
+   "source": "measured from the frames of the finished video (docs/research/CHARACTERS_2026-12/04_measure.json): one tagger, one pass"
+  }
+ ]
+}

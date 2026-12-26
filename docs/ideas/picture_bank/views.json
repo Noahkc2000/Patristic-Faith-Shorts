@@ -1,0 +1,1438 @@
+{
+ "_about": "Picture bank, kind \"view\". One entry = one drawable picture. Read with python tools/picture_pick.py. Fields: id, kind, shows, device, rung, picture, frame (what must be in it), right (when it is right), wrong (the clarity risk), reverence (holy = fine with holy figures, ordinary = ordinary people only, light = never in a solemn beat), build (kit names or \"new drawing (size)\"), verse, safe.",
+ "subjects": [
+  {
+   "key": "view.through-a-doorway",
+   "subject": "through a doorway",
+   "words": [
+    "door",
+    "doorway",
+    "gate",
+    "threshold",
+    "outside",
+    "inside",
+    "house",
+    "home",
+    "entrance"
+   ]
+  },
+  {
+   "key": "view.through-a-window",
+   "subject": "through a window",
+   "words": [
+    "window",
+    "lattice",
+    "look",
+    "in",
+    "look",
+    "out",
+    "peer",
+    "watched",
+    "from"
+   ]
+  },
+  {
+   "key": "view.through-a-crack",
+   "subject": "through a crack",
+   "words": [
+    "crack",
+    "keyhole",
+    "slit",
+    "gap",
+    "peep",
+    "spy",
+    "secretly",
+    "overheard"
+   ]
+  },
+  {
+   "key": "view.from-inside-a-container",
+   "subject": "from inside a container",
+   "words": [
+    "inside",
+    "jar",
+    "basket",
+    "chest",
+    "pit",
+    "cistern",
+    "well",
+    "from",
+    "within",
+    "bottom"
+   ]
+  },
+  {
+   "key": "view.from-the-floor",
+   "subject": "from the floor",
+   "words": [
+    "floor",
+    "ground",
+    "low",
+    "below",
+    "under",
+    "foot",
+    "looking",
+    "up",
+    "towering"
+   ]
+  },
+  {
+   "key": "view.from-straight-above",
+   "subject": "from straight above",
+   "words": [
+    "above",
+    "top",
+    "map",
+    "plan",
+    "overhead",
+    "bird",
+    "high",
+    "looking",
+    "down",
+    "pattern"
+   ]
+  },
+  {
+   "key": "view.over-a-shoulder",
+   "subject": "over a shoulder",
+   "words": [
+    "shoulder",
+    "behind",
+    "over",
+    "facing",
+    "listens",
+    "answer",
+    "between",
+    "two"
+   ]
+  },
+  {
+   "key": "view.in-a-polished-surface",
+   "subject": "in a polished surface",
+   "words": [
+    "reflection",
+    "reflected",
+    "mirror",
+    "water",
+    "shine",
+    "polished",
+    "surface",
+    "pool"
+   ]
+  },
+  {
+   "key": "view.against-the-light",
+   "subject": "against the light",
+   "words": [
+    "silhouette",
+    "outline",
+    "against",
+    "sunrise",
+    "sunset",
+    "backlit",
+    "dark",
+    "shape",
+    "shadow"
+   ]
+  },
+  {
+   "key": "view.cut-open",
+   "subject": "cut open",
+   "words": [
+    "cutaway",
+    "cut",
+    "open",
+    "section",
+    "inside",
+    "of",
+    "opened",
+    "inside",
+    "the"
+   ]
+  },
+  {
+   "key": "view.small-in-a-huge-place",
+   "subject": "small in a huge place",
+   "words": [
+    "tiny",
+    "small",
+    "vast",
+    "huge",
+    "enormous",
+    "wilderness",
+    "desert",
+    "sea",
+    "sky",
+    "alone",
+    "wide"
+   ]
+  },
+  {
+   "key": "view.very-close",
+   "subject": "very close",
+   "words": [
+    "close",
+    "closeup",
+    "close-up",
+    "detail",
+    "macro",
+    "tiny",
+    "thing",
+    "one",
+    "small"
+   ]
+  },
+  {
+   "key": "view.through-things-in-front",
+   "subject": "through things in front",
+   "words": [
+    "through",
+    "between",
+    "behind",
+    "reeds",
+    "branches",
+    "crowd",
+    "legs",
+    "net",
+    "bars",
+    "hidden",
+    "watching"
+   ]
+  },
+  {
+   "key": "view.through-our-own-eyes",
+   "subject": "through our own eyes",
+   "words": [
+    "pov",
+    "we",
+    "our",
+    "own",
+    "eyes",
+    "you",
+    "see",
+    "what",
+    "he",
+    "sees",
+    "first",
+    "person"
+   ]
+  },
+  {
+   "key": "view.the-main-thing-small",
+   "subject": "the main thing small",
+   "words": [
+    "hidden",
+    "unnoticed",
+    "nobody",
+    "noticed",
+    "quietly",
+    "overlooked",
+    "no",
+    "one",
+    "saw",
+    "corner"
+   ]
+  },
+  {
+   "key": "view.several-moments-in-one-picture",
+   "subject": "several moments in one picture",
+   "words": [
+    "whole",
+    "story",
+    "journey",
+    "life",
+    "then",
+    "and",
+    "then",
+    "stages",
+    "again"
+   ]
+  },
+  {
+   "key": "view.size-by-importance",
+   "subject": "size by importance",
+   "words": [
+    "important",
+    "central",
+    "greatest",
+    "authority",
+    "large",
+    "main",
+    "figure"
+   ]
+  },
+  {
+   "key": "view.god-acts-no-figure",
+   "subject": "god acts, no figure",
+   "words": [
+    "god",
+    "the",
+    "father",
+    "voice",
+    "from",
+    "heaven",
+    "the",
+    "lord",
+    "said",
+    "hand",
+    "of",
+    "god",
+    "heaven",
+    "opened"
+   ]
+  },
+  {
+   "key": "view.told-by-objects",
+   "subject": "told by objects",
+   "words": [
+    "objects",
+    "things",
+    "tools",
+    "instruments",
+    "without",
+    "showing",
+    "only",
+    "the",
+    "things"
+   ]
+  },
+  {
+   "key": "view.a-row-in-profile",
+   "subject": "a row in profile",
+   "words": [
+    "procession",
+    "line",
+    "row",
+    "tribute",
+    "march",
+    "carried",
+    "one",
+    "after",
+    "another"
+   ]
+  },
+  {
+   "key": "view.near-thing-far-thing",
+   "subject": "near thing, far thing",
+   "words": [
+    "foreground",
+    "background",
+    "near",
+    "far",
+    "in",
+    "front",
+    "of",
+    "beyond",
+    "while"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "view.through-a-doorway.doorway",
+   "kind": "view",
+   "shows": "through a doorway",
+   "device": "doorway",
+   "rung": "literal",
+   "picture": "From deep in a dark house looking out: a sunlit lane where the subject passes, the doorposts black at both sides.",
+   "frame": "both doorposts, the lit lane, the subject whole",
+   "right": "the world goes by outside; someone who will not come in",
+   "wrong": "dark sides eat the phone's width: use a tall, narrow door",
+   "reverence": "holy",
+   "build": [
+    "SeenThrough",
+    "HeroSetShot",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.through-a-doorway.doorway2",
+   "kind": "view",
+   "shows": "through a doorway",
+   "device": "doorway",
+   "rung": "literal",
+   "picture": "From the dark street through an open door: a lamplit family round one dish, the watcher's side of the frame cold.",
+   "frame": "the door frame, the warm room, the cold step",
+   "right": "belonging seen from outside",
+   "wrong": "the room must be bright enough to read faces",
+   "reverence": "ordinary",
+   "build": [
+    "SeenThrough",
+    "castRig2027",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.through-a-doorway.doorway3",
+   "kind": "view",
+   "shows": "through a doorway",
+   "device": "doorway",
+   "rung": "literal",
+   "picture": "Under the huge dark arch of a city gate, a caravan stands small in the daylight beyond.",
+   "frame": "the arch whole, the small caravan, the road",
+   "right": "arriving at a great city; smallness before power",
+   "wrong": "the arch needs stone detail, never flat black",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "QuadAnimal",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.through-a-window.doorway",
+   "kind": "view",
+   "shows": "through a window",
+   "device": "doorway",
+   "rung": "literal",
+   "picture": "A face-sized window in a mud wall at night; inside, a hand counts coins by one lamp.",
+   "frame": "the window's edge, the hand, the lamp",
+   "right": "a secret seen from the street",
+   "wrong": "spying: never on a holy person",
+   "reverence": "ordinary",
+   "build": [
+    "SeenThrough",
+    "TwoHands",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.through-a-window.through",
+   "kind": "view",
+   "shows": "through a window",
+   "device": "through",
+   "rung": "literal",
+   "picture": "From inside a room: the squares of a wooden lattice, and through them a road with one rider coming.",
+   "frame": "the lattice near, the rider small",
+   "right": "waiting and watching from within",
+   "wrong": "lattice lines stay off the caption band",
+   "reverence": "holy",
+   "build": [
+    "SeenThrough",
+    "QuadAnimal",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.through-a-crack.doorway",
+   "kind": "view",
+   "shows": "through a crack",
+   "device": "doorway",
+   "rung": "literal",
+   "picture": "A slit between two door planks one eye wide: beyond it two men bend over a table and a map.",
+   "frame": "the dark planks, the bright slit, the two men",
+   "right": "a plot overheard",
+   "wrong": "makes the viewer a spy: ordinary people only",
+   "reverence": "ordinary",
+   "build": [
+    "SeenThrough",
+    "castRig2027"
+   ]
+  },
+  {
+   "id": "view.from-inside-a-container.inside",
+   "kind": "view",
+   "shows": "from inside a container",
+   "device": "inside",
+   "rung": "literal",
+   "picture": "From the bottom of a flour jar: a ring of daylight, a woman's worried face, her fingers scraping the last flour.",
+   "frame": "the jar's rim all round, the face, the fingers",
+   "right": "need seen from where the food runs out",
+   "wrong": "no rim, no place: the rim must show. TESTED 2026-12-25 with a water jar, HALF READ: the opening was read as \"a round hole\", not as the inside of the jar. Show the vessel from outside first",
+   "reverence": "ordinary",
+   "build": [
+    "new drawing (medium)",
+    "castRig2027"
+   ]
+  },
+  {
+   "id": "view.from-inside-a-container.inside2",
+   "kind": "view",
+   "shows": "from inside a container",
+   "device": "inside",
+   "rung": "literal",
+   "picture": "From the floor of a lions' den: a ring of dawn sky, a king's anxious face at the edge, and beside us lions lying quiet.",
+   "frame": "the pit's rim, the king's face, two calm lions",
+   "right": "Daniel 6:19-22: the morning after",
+   "wrong": "lions real and calm, not cartoon cats. The proof of this view (a water jar, 2026-12-25) was HALF READ: \"a round hole\". Show the den from outside first",
+   "reverence": "ordinary",
+   "build": [
+    "new drawing (medium)",
+    "QuadAnimal"
+   ]
+  },
+  {
+   "id": "view.from-inside-a-container.inside3",
+   "kind": "view",
+   "shows": "from inside a container",
+   "device": "inside",
+   "rung": "literal",
+   "picture": "From inside a rock tomb: the round doorway bright with dawn, two women arriving as dark shapes with lit edges, the shelf beside us empty.",
+   "frame": "the doorway, the two women, the empty shelf",
+   "right": "the empty tomb from within",
+   "wrong": "the shelf's cloths lie flat; no figure in the tomb. The proof of this view (a water jar, 2026-12-25) was HALF READ: \"a round hole\". Show the tomb from outside first",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "LampRig",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.from-inside-a-container.inside4",
+   "kind": "view",
+   "shows": "from inside a container",
+   "device": "inside",
+   "rung": "literal",
+   "picture": "From within a furnace: flame at the frame's edges, four figures walking unharmed, a tiny astonished face at the far door.",
+   "frame": "the flames at the edges, four calm figures, the door",
+   "right": "Daniel 3:25: I see four men",
+   "wrong": "fire never tints skin; the fourth is calm light. The proof of this view (a water jar, 2026-12-25) was HALF READ: \"a round hole\". Show the furnace from outside first",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.from-the-floor.low",
+   "kind": "view",
+   "shows": "from the floor",
+   "device": "low",
+   "rung": "literal",
+   "picture": "From the ground: a giant's bronze greave and spear butt near us; far off, a boy's two small feet.",
+   "frame": "the greave huge, the boy small, the ground between",
+   "right": "size and threat without showing a face",
+   "wrong": "reads only if the boy is in clear light",
+   "reverence": "ordinary",
+   "build": [
+    "new drawing (medium)",
+    "LampRig",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.from-the-floor.low2",
+   "kind": "view",
+   "shows": "from the floor",
+   "device": "low",
+   "rung": "literal",
+   "picture": "From low on a hillside: the teacher seated above us against the sky, the backs of listeners' heads near the lens.",
+   "frame": "the near heads soft, the teacher whole, the sky",
+   "right": "we sit at the teacher's feet",
+   "wrong": "low angles suit holy figures: never the reverse",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "planCrowd",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.from-the-floor.low3",
+   "kind": "view",
+   "shows": "from the floor",
+   "device": "low",
+   "rung": "literal",
+   "picture": "From the floor of a packed room: a ragged hole in the roof, four faces round it, a mat coming down on ropes through dusty light.",
+   "frame": "the hole, the four faces, the mat",
+   "right": "Mark 2:4: lowered through the roof",
+   "wrong": "flat mud roof on beams, not tiles",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "castRig2027",
+    "new drawing (medium)"
+   ]
+  },
+  {
+   "id": "view.from-the-floor.low4",
+   "kind": "view",
+   "shows": "from the floor",
+   "device": "low",
+   "rung": "literal",
+   "picture": "From a child's height in a crowd: belts, baskets, hands, and one gap where a face bends down to listen.",
+   "frame": "the near waists, the gap, the bending face",
+   "right": "the small and overlooked",
+   "wrong": "the bending face must be lit",
+   "reverence": "holy",
+   "build": [
+    "planCrowd",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.from-the-floor.through",
+   "kind": "view",
+   "shows": "from the floor",
+   "device": "through",
+   "rung": "literal",
+   "picture": "From under a table: table legs, robe hems, sandalled feet, and a dog watching a crumb fall.",
+   "frame": "the legs, the hems, the dog",
+   "right": "Matthew 15:27: the crumbs under the table",
+   "wrong": "the woman's plea is solemn: the dog is not a gag",
+   "reverence": "holy",
+   "build": [
+    "QuadAnimal",
+    "KitProp",
+    "new drawing (small)"
+   ]
+  },
+  {
+   "id": "view.from-straight-above.top",
+   "kind": "view",
+   "shows": "from straight above",
+   "device": "top",
+   "rung": "literal",
+   "picture": "Straight down on a threshing floor: oxen tread a slow ring, the grain a pale gold round in brown earth.",
+   "frame": "the round floor, the oxen, a driver",
+   "right": "work as a pattern; a harvest",
+   "wrong": "people seen from above: ordinary only",
+   "reverence": "ordinary",
+   "build": [
+    "QuadAnimal",
+    "new drawing (medium)"
+   ]
+  },
+  {
+   "id": "view.from-straight-above.top2",
+   "kind": "view",
+   "shows": "from straight above",
+   "device": "top",
+   "rung": "literal",
+   "picture": "Straight down on a camp: tents in four blocks round a square with one larger tent at its centre.",
+   "frame": "the four blocks, the centre tent",
+   "right": "Numbers 2: the camp round the tabernacle",
+   "wrong": "a plan, not a view of persons",
+   "reverence": "ordinary",
+   "build": [
+    "new drawing (medium)",
+    "Label"
+   ]
+  },
+  {
+   "id": "view.from-straight-above.top3",
+   "kind": "view",
+   "shows": "from straight above",
+   "device": "top",
+   "rung": "literal",
+   "picture": "Straight down on a crossroads: one figure stands at the centre, four roads leave to the four edges.",
+   "frame": "the figure small, the four roads",
+   "right": "a choice; being lost",
+   "wrong": "never for a holy figure",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.over-a-shoulder.ots",
+   "kind": "view",
+   "shows": "over a shoulder",
+   "device": "ots",
+   "rung": "literal",
+   "picture": "Over a child's shoulder, from low: grown-up knees, and one adult face coming down to the child's level.",
+   "frame": "the child's shoulder and ear, the adult's face",
+   "right": "being heard by someone greater",
+   "wrong": "the shoulder is small: keep it at one edge",
+   "reverence": "holy",
+   "build": [
+    "overShoulder",
+    "castRig2027"
+   ]
+  },
+  {
+   "id": "view.over-a-shoulder.ots2",
+   "kind": "view",
+   "shows": "over a shoulder",
+   "device": "ots",
+   "rung": "literal",
+   "picture": "Over the shoulder of an accused man: a half circle of seated judges, each face different.",
+   "frame": "the dark shoulder, five judges",
+   "right": "standing alone before power",
+   "wrong": "never over Christ's shoulder from above",
+   "reverence": "ordinary",
+   "build": [
+    "overShoulder",
+    "castRig2027",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "view.over-a-shoulder.ots3",
+   "kind": "view",
+   "shows": "over a shoulder",
+   "device": "ots",
+   "rung": "literal",
+   "picture": "Over a mother's shoulder: a child's sleeping face against her neck, a fist in her hair.",
+   "frame": "her shoulder, the child's face",
+   "right": "safety; care",
+   "wrong": "soft and close: phone-size faces need 90 px",
+   "reverence": "ordinary",
+   "build": [
+    "overShoulder",
+    "TouchScene"
+   ]
+  },
+  {
+   "id": "view.in-a-polished-surface.reflection",
+   "kind": "view",
+   "shows": "in a polished surface",
+   "device": "reflection",
+   "rung": "literal",
+   "picture": "In a hand-held bronze mirror: the face of the person behind the holder, dim and warm.",
+   "frame": "the mirror in the hand, the dim face",
+   "right": "someone arrives behind us; seeing oneself",
+   "wrong": "bronze mirrors are dim: do not draw glass",
+   "reverence": "ordinary",
+   "build": [
+    "heldKit",
+    "LampRig",
+    "Lit"
+   ]
+  },
+  {
+   "id": "view.in-a-polished-surface.reflection2",
+   "kind": "view",
+   "shows": "in a polished surface",
+   "device": "reflection",
+   "rung": "literal",
+   "picture": "In a puddle on a paved street a procession passes upside down, until a sandal steps in it.",
+   "frame": "the puddle, the reflected figures, the sandal",
+   "right": "a great event seen by accident",
+   "wrong": "too small unless the puddle fills a third",
+   "reverence": "ordinary",
+   "build": [
+    "new drawing (medium)",
+    "planCrowd"
+   ]
+  },
+  {
+   "id": "view.in-a-polished-surface.reflection3",
+   "kind": "view",
+   "shows": "in a polished surface",
+   "device": "reflection",
+   "rung": "literal",
+   "picture": "In a soldier's polished shield boss: the whole watching crowd, bent small and round.",
+   "frame": "the boss, the bent crowd",
+   "right": "the crowd seen by the one they watch",
+   "wrong": "reads only with a clean dark shield round it",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "planCrowd"
+   ]
+  },
+  {
+   "id": "view.in-a-polished-surface.reflection4",
+   "kind": "view",
+   "shows": "in a polished surface",
+   "device": "reflection",
+   "rung": "literal",
+   "picture": "In a cup of dark wine: a lamp and three faces leaning in, trembling when the table is bumped.",
+   "frame": "the cup's rim, the lamp, the faces",
+   "right": "a meal seen from its centre",
+   "wrong": "not for the Supper",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "Fluids",
+    "new drawing (small)"
+   ]
+  },
+  {
+   "id": "view.against-the-light.shadow",
+   "kind": "view",
+   "shows": "against the light",
+   "device": "shadow",
+   "rung": "literal",
+   "picture": "On a ridge at sunrise: a shepherd and his flock as dark shapes with bright edges.",
+   "frame": "the ridge line, the shepherd, six sheep",
+   "right": "a clear action when identity does not matter",
+   "wrong": "our round heads read oddly as flat black: keep a lit edge",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.against-the-light.shadow2",
+   "kind": "view",
+   "shows": "against the light",
+   "device": "shadow",
+   "rung": "literal",
+   "picture": "A woman at a well is a dark shape against a white noon wall, the curve of her jar clear on her shoulder.",
+   "frame": "the wall, her outline, the jar",
+   "right": "a plain act made strong by its shape",
+   "wrong": "no face: only for a person whose name does not matter",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.against-the-light.shadow3",
+   "kind": "view",
+   "shows": "against the light",
+   "device": "shadow",
+   "rung": "literal",
+   "picture": "A lamp inside a tent throws a mother's shadow, rocking a child, onto the cloth wall.",
+   "frame": "the tent wall, the shadow whole",
+   "right": "private tenderness seen from outside",
+   "wrong": "a shadow can frighten: keep it soft and warm",
+   "reverence": "ordinary",
+   "build": [
+    "Lit",
+    "new drawing (small)"
+   ]
+  },
+  {
+   "id": "view.cut-open.cutaway",
+   "kind": "view",
+   "shows": "cut open",
+   "device": "cutaway",
+   "rung": "literal",
+   "picture": "A house with its front wall taken away: an upper room with a meal, a lower room with animals, a stair between.",
+   "frame": "both rooms, the stair, the roof line",
+   "right": "the opened building of the icons: inside and outside at once",
+   "wrong": "period structure must be right",
+   "reverence": "holy",
+   "build": [
+    "Kit",
+    "new drawing (large)"
+   ]
+  },
+  {
+   "id": "view.cut-open.cutaway2",
+   "kind": "view",
+   "shows": "cut open",
+   "device": "cutaway",
+   "rung": "literal",
+   "picture": "A hillside cut open: the tomb's low chamber, the shelf, and outside the round stone in its groove.",
+   "frame": "the chamber, the shelf, the stone and groove",
+   "right": "how a rolling-stone tomb works",
+   "wrong": "a diagram: no body shown",
+   "reverence": "holy",
+   "build": [
+    "new drawing (large)",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "view.cut-open.cutaway3",
+   "kind": "view",
+   "shows": "cut open",
+   "device": "cutaway",
+   "rung": "literal",
+   "picture": "A great sea creature in section, and in the dark of it a small man on his knees.",
+   "frame": "the creature whole, the man, the deep water",
+   "right": "Jonah 2:1: he prayed from inside",
+   "wrong": "an awe-inspiring ketos, not a cartoon whale",
+   "reverence": "holy",
+   "build": [
+    "new drawing (large)",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.cut-open.cutaway4",
+   "kind": "view",
+   "shows": "cut open",
+   "device": "cutaway",
+   "rung": "literal",
+   "picture": "A great ship cut along its length: three decks, stalls, a family at a lamp, rain on the roof.",
+   "frame": "the three decks, the family",
+   "right": "Genesis 6:16: lower, second and third decks",
+   "wrong": "the ark is a chest, not a pointed boat",
+   "reverence": "holy",
+   "build": [
+    "new drawing (large)",
+    "QuadAnimal"
+   ]
+  },
+  {
+   "id": "view.cut-open.cutaway5",
+   "kind": "view",
+   "shows": "cut open",
+   "device": "cutaway",
+   "rung": "literal",
+   "picture": "A city wall in section with a house built into it, a window, and a red cord hanging outside.",
+   "frame": "the wall's thickness, the window, the cord",
+   "right": "Joshua 2:15: her house was in the wall",
+   "wrong": "the cord is scarlet",
+   "reverence": "ordinary",
+   "build": [
+    "new drawing (large)",
+    "KitProp"
+   ]
+  },
+  {
+   "id": "view.small-in-a-huge-place.tiny",
+   "kind": "view",
+   "shows": "small in a huge place",
+   "device": "tiny",
+   "rung": "literal",
+   "picture": "A caravan no bigger than a thread crosses a field of dunes under a white sun.",
+   "frame": "the dunes, the thread of travellers",
+   "right": "the length of the way; exile",
+   "wrong": "keep the line dark on pale sand",
+   "reverence": "ordinary",
+   "build": [
+    "QuadAnimal",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.small-in-a-huge-place.tiny2",
+   "kind": "view",
+   "shows": "small in a huge place",
+   "device": "tiny",
+   "rung": "literal",
+   "picture": "One worshipper on the wide steps of a towering temple front.",
+   "frame": "the steps, the temple face, the one figure",
+   "right": "a person before the holy",
+   "wrong": "the figure 60 px or more",
+   "reverence": "ordinary",
+   "build": [
+    "HeroSetShot",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.small-in-a-huge-place.tiny3",
+   "kind": "view",
+   "shows": "small in a huge place",
+   "device": "tiny",
+   "rung": "literal",
+   "picture": "From across a lake at dawn: a small fire on the far beach, one figure by it, a boat between.",
+   "frame": "the far fire, the figure, the boat",
+   "right": "John 21:9: seen from the boat",
+   "wrong": "the fire is the bright point",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "floatAt",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.small-in-a-huge-place.low",
+   "kind": "view",
+   "shows": "small in a huge place",
+   "device": "low",
+   "rung": "literal",
+   "picture": "The horizon at the very bottom of the frame: a line of travellers under an immense field of stars.",
+   "frame": "the low horizon, the travellers, the stars",
+   "right": "Genesis 15:5 or Matthew 2: led by the sky",
+   "wrong": "stars uneven and real",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.very-close.macro",
+   "kind": "view",
+   "shows": "very close",
+   "device": "macro",
+   "rung": "literal",
+   "picture": "The stamped head on one silver coin, filling the frame, a thumb's edge beside it.",
+   "frame": "the coin's face, the thumb",
+   "right": "whose image is on it",
+   "wrong": "the coin must match the reign",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TwoHands"
+   ]
+  },
+  {
+   "id": "view.very-close.macro2",
+   "kind": "view",
+   "shows": "very close",
+   "device": "macro",
+   "rung": "literal",
+   "picture": "A knot pulled tight in a rope, the fibres straining.",
+   "frame": "the knot, the taut rope",
+   "right": "binding, a vow, tension",
+   "wrong": "whose rope: show before or after",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)"
+   ]
+  },
+  {
+   "id": "view.very-close.macro3",
+   "kind": "view",
+   "shows": "very close",
+   "device": "macro",
+   "rung": "literal",
+   "picture": "A drop gathers at the lower lid of an eye and holds.",
+   "frame": "the eye, the lid, the drop",
+   "right": "grief held back",
+   "wrong": "not on Christ's eye this close",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.very-close.macro4",
+   "kind": "view",
+   "shows": "very close",
+   "device": "macro",
+   "rung": "literal",
+   "picture": "A lamp wick's last red ember and the first curl of smoke.",
+   "frame": "the ember, the smoke",
+   "right": "an ending; a life going out",
+   "wrong": "needs dark round it",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Lit"
+   ]
+  },
+  {
+   "id": "view.very-close.macro5",
+   "kind": "view",
+   "shows": "very close",
+   "device": "macro",
+   "rung": "literal",
+   "picture": "Ink sinks into the fibres of papyrus at the end of a pen stroke.",
+   "frame": "the fibres, the wet stroke",
+   "right": "words being fixed for ever",
+   "wrong": "papyrus fibre runs two ways",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)"
+   ]
+  },
+  {
+   "id": "view.very-close.macro6",
+   "kind": "view",
+   "shows": "very close",
+   "device": "macro",
+   "rung": "literal",
+   "picture": "A callused palm with a splinter of wood in it.",
+   "frame": "the palm, the splinter",
+   "right": "a working life; the carpenter's trade",
+   "wrong": "never hint at the nails with it: too clever",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands"
+   ]
+  },
+  {
+   "id": "view.through-things-in-front.through",
+   "kind": "view",
+   "shows": "through things in front",
+   "device": "through",
+   "rung": "literal",
+   "picture": "Through a fishing net hung up to dry: a shore, a boat, men talking.",
+   "frame": "the net's mesh near, the shore",
+   "right": "the fishermen's world",
+   "wrong": "mesh must be coarse enough to see through",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.through-things-in-front.through2",
+   "kind": "view",
+   "shows": "through things in front",
+   "device": "through",
+   "rung": "literal",
+   "picture": "Through olive branches at night: torches below on the valley path.",
+   "frame": "the leaves near, the torches",
+   "right": "Gethsemane before the arrest",
+   "wrong": "leaves stay out of the caption band",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.through-things-in-front.through3",
+   "kind": "view",
+   "shows": "through things in front",
+   "device": "through",
+   "rung": "literal",
+   "picture": "From under an eave through falling rain: a neighbour's door with a lamp behind it.",
+   "frame": "the rain lines, the far door",
+   "right": "shelter; longing",
+   "wrong": "rain in one direction",
+   "reverence": "ordinary",
+   "build": [
+    "HeroSetShot",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.through-things-in-front.through4",
+   "kind": "view",
+   "shows": "through things in front",
+   "device": "through",
+   "rung": "literal",
+   "picture": "Between the shoulders and heads of a crowd: a gap, and in it the one they have come to see.",
+   "frame": "two dark shoulders, the gap, the subject lit",
+   "right": "the crowd's own view",
+   "wrong": "the subject must be the brightest thing",
+   "reverence": "holy",
+   "build": [
+    "planCrowd",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.through-things-in-front.through5",
+   "kind": "view",
+   "shows": "through things in front",
+   "device": "through",
+   "rung": "literal",
+   "picture": "A sling and five smooth stones lie large on a stream bank; far beyond them stands the giant.",
+   "frame": "the stones near, the giant far",
+   "right": "the small weapon before the great enemy",
+   "wrong": "both must be sharp enough to read",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.through-our-own-eyes.pov",
+   "kind": "view",
+   "shows": "through our own eyes",
+   "device": "pov",
+   "rung": "literal",
+   "picture": "Our own two hands hold a scroll open; over its top edge, faces wait for us to read.",
+   "frame": "both hands, the scroll, the waiting faces",
+   "right": "the viewer is the reader",
+   "wrong": "hands must be real: the flesh look, thumbs right",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "castRig2027"
+   ]
+  },
+  {
+   "id": "view.through-our-own-eyes.pov2",
+   "kind": "view",
+   "shows": "through our own eyes",
+   "device": "pov",
+   "rung": "literal",
+   "picture": "We lie on a mat: roof beams above, a ring of faces looking down, one hand reaching to us.",
+   "frame": "the faces round the edge, the reaching hand",
+   "right": "the sick person's own view",
+   "wrong": "the reaching hand may be Christ's: calm and whole",
+   "reverence": "holy",
+   "build": [
+    "castRig2027",
+    "TwoHands",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "view.through-our-own-eyes.pov3",
+   "kind": "view",
+   "shows": "through our own eyes",
+   "device": "pov",
+   "rung": "literal",
+   "picture": "We look down at our own two feet at the edge of dark water.",
+   "frame": "the feet, the edge, the water",
+   "right": "a step not yet taken",
+   "wrong": "feet real, with shoes right for the time",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "PremiumWater"
+   ]
+  },
+  {
+   "id": "view.through-our-own-eyes.pov4",
+   "kind": "view",
+   "shows": "through our own eyes",
+   "device": "pov",
+   "rung": "literal",
+   "picture": "Looking down our own arms at a loom: the shuttle in one hand, the cloth growing toward us.",
+   "frame": "both forearms, the shuttle, the cloth",
+   "right": "the maker's own view of the work",
+   "wrong": "arms need true length from this angle",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "KitProp"
+   ]
+  },
+  {
+   "id": "view.the-main-thing-small.hidden",
+   "kind": "view",
+   "shows": "the main thing small",
+   "device": "hidden",
+   "rung": "literal",
+   "picture": "A busy street at census time: stalls, soldiers, donkeys; at one edge a couple is shown round the back of a full house.",
+   "frame": "the crowd, the small couple at the edge",
+   "right": "Luke 2:7: no room",
+   "wrong": "light must find the couple or nobody will",
+   "reverence": "holy",
+   "build": [
+    "planCrowd",
+    "HeroSetShot",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.the-main-thing-small.hidden2",
+   "kind": "view",
+   "shows": "the main thing small",
+   "device": "hidden",
+   "rung": "literal",
+   "picture": "A crowded temple court; small in one corner, an old woman's hand over the chest.",
+   "frame": "the court, the rich givers, the small widow",
+   "right": "Mark 12:42: nobody noticed but one",
+   "wrong": "a soft pool of light on her corner, never a ring or disc on her head",
+   "reverence": "ordinary",
+   "build": [
+    "planCrowd",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "view.several-moments-in-one-picture.continuous",
+   "kind": "view",
+   "shows": "several moments in one picture",
+   "device": "continuous",
+   "rung": "time",
+   "picture": "One road down a hillside with the same young man three times: striding out in a bright coat, sitting thin among pigs, walking back in rags of the same coat.",
+   "frame": "the one road, the three figures, the house at the top",
+   "right": "Luke 15 in one picture, as the old icons do",
+   "wrong": "repeats read as three people: keep one colour on him",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.several-moments-in-one-picture.continuous2",
+   "kind": "view",
+   "shows": "several moments in one picture",
+   "device": "continuous",
+   "rung": "time",
+   "picture": "One mountain: a man small at the foot, the same man at the cloud's edge, the same man coming down with two tablets.",
+   "frame": "the mountain whole, the three figures",
+   "right": "Exodus 19 to 34 in one frame",
+   "wrong": "the three must be clearly the same man",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.several-moments-in-one-picture.continuous3",
+   "kind": "view",
+   "shows": "several moments in one picture",
+   "device": "continuous",
+   "rung": "time",
+   "picture": "One river bank: a proud officer steps down, the same man is under to the shoulders, the same man climbs out looking at his arm.",
+   "frame": "the bank, the three figures",
+   "right": "2 Kings 5:14 in one frame",
+   "wrong": "left to right in reading order",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "PremiumWater"
+   ]
+  },
+  {
+   "id": "view.size-by-importance.scale",
+   "kind": "view",
+   "shows": "size by importance",
+   "device": "scale",
+   "rung": "comparison",
+   "picture": "The speaker stands near the lens and large; the crowd, far behind, fills the lower part as rows of small heads.",
+   "frame": "the speaker whole, the far crowd",
+   "right": "the icons' size by importance, got honestly by distance",
+   "wrong": "must not look like a giant: ground both on one plane",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "planCrowd"
+   ]
+  },
+  {
+   "id": "view.size-by-importance.whole",
+   "kind": "view",
+   "shows": "size by importance",
+   "device": "whole",
+   "rung": "literal",
+   "picture": "One figure exactly at the centre of a hall whose pillars and lamps are equal on both sides.",
+   "frame": "the figure, the matched pillars",
+   "right": "authority, stillness, reverence",
+   "wrong": "perfect symmetry is stiff for ordinary talk",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "view.god-acts-no-figure.light",
+   "kind": "view",
+   "shows": "god acts, no figure",
+   "device": "light",
+   "rung": "symbol",
+   "picture": "From the top edge of the frame a hand of light reaches out of a cloud toward a man on a hilltop, broad rays round it.",
+   "frame": "the cloud, the hand of light, the man below",
+   "right": "the old sign for God's act or voice",
+   "wrong": "never an arm, a face or an old man; never large like a giant's",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "LandscapeShot"
+   ]
+  },
+  {
+   "id": "view.god-acts-no-figure.light2",
+   "kind": "view",
+   "shows": "god acts, no figure",
+   "device": "light",
+   "rung": "symbol",
+   "picture": "One broad ray falls from the top of the frame into the black mouth of a cave where a lamp-lit mother and child are small.",
+   "frame": "the ray, the cave mouth, mother and child",
+   "right": "the Nativity icon's own device",
+   "wrong": "a ray, never a ring or disc",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "HeroSetShot",
+    "LampRig"
+   ]
+  },
+  {
+   "id": "view.god-acts-no-figure.object",
+   "kind": "view",
+   "shows": "god acts, no figure",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "An empty throne with a folded cloak and a rolled scroll on its seat, light falling on it from above.",
+   "frame": "the throne, the scroll, the light",
+   "right": "He is awaited; judgement to come",
+   "wrong": "reads as a missing king unless the voice names it; the prepared throne is a later church picture, so use it as a symbol, never as an event",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.told-by-objects.object",
+   "kind": "view",
+   "shows": "told by objects",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "A ladder, a hammer and three nails lie on the ground beside a folded cloth at dusk.",
+   "frame": "the tools, the cloth, the low light",
+   "right": "the Passion told without a body",
+   "wrong": "unlit and unordered it is a list of props",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "lightPlan"
+   ]
+  },
+  {
+   "id": "view.told-by-objects.object2",
+   "kind": "view",
+   "shows": "told by objects",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "Two keys lie on a heap of fishing net.",
+   "frame": "the keys, the net",
+   "right": "Matthew 16:19: who Peter became",
+   "wrong": "a later sign for him: do not dress a history scene with it",
+   "reverence": "holy",
+   "build": [
+    "KitProp"
+   ]
+  },
+  {
+   "id": "view.told-by-objects.split",
+   "kind": "view",
+   "shows": "told by objects",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "Two matched panels: a prophet thrown up on a beach by a great fish; an open tomb at dawn.",
+   "frame": "both panels the same size and framing",
+   "right": "Matthew 12:40: the sign of Jonah",
+   "wrong": "say the link aloud",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "HeroSetShot",
+    "new drawing (medium)"
+   ]
+  },
+  {
+   "id": "view.a-row-in-profile.crowd",
+   "kind": "view",
+   "shows": "a row in profile",
+   "device": "crowd",
+   "rung": "literal",
+   "picture": "A line of porters in strict profile walks left to right along a wall, each carrying a different kind of tribute.",
+   "frame": "the whole line, each load different",
+   "right": "tax, tribute, a long procession",
+   "wrong": "a frieze is flat: one figure should break it by looking out",
+   "reverence": "ordinary",
+   "build": [
+    "castCrowd",
+    "heldKit",
+    "HeroSetShot"
+   ]
+  },
+  {
+   "id": "view.near-thing-far-thing.through",
+   "kind": "view",
+   "shows": "near thing, far thing",
+   "device": "through",
+   "rung": "literal",
+   "picture": "A cup stands large at the near edge of a long table; far down the table one man is rising to leave.",
+   "frame": "the cup near, the rising man far",
+   "right": "the thing left and the one who leaves it",
+   "wrong": "both must be readable: no blur as an excuse. TESTED 2026-12-25, HALF READ: the far person was read as \"walking away from\" the near thing, then as \"has not noticed it\". The person must be seen to have dealt with the near thing first",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "LampRig",
+    "scatterRoom"
+   ]
+  },
+  {
+   "id": "view.near-thing-far-thing.split",
+   "kind": "view",
+   "shows": "near thing, far thing",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "A pillar divides the frame: on one side a feast, on the other a servant weeping in the kitchen.",
+   "frame": "the pillar, both halves",
+   "right": "two truths in one house",
+   "wrong": "each half is small: one clear thing in each",
+   "reverence": "ordinary",
+   "build": [
+    "HeroSetShot",
+    "castRig2027"
+   ]
+  }
+ ]
+}

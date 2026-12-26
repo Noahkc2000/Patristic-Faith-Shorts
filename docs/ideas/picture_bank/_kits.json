@@ -1,0 +1,193 @@
+{
+ "_about": "Every name a bank entry may give under \"build\", with the file that holds it and a string that must be in that file. picture_pick.py --self-test checks each one.",
+ "kits": {
+  "LampRig": {
+   "file": "src/engine/Lampstand.tsx",
+   "has": "export const LampRig"
+  },
+  "castRig2027": {
+   "file": "src/characters/Casting.ts",
+   "has": "castRig2027"
+  },
+  "castCrowd": {
+   "file": "src/characters/Casting.ts",
+   "has": "castCrowd"
+  },
+  "poseById": {
+   "file": "src/engine/acting/StoryPoses.ts",
+   "has": "poseById"
+  },
+  "TwoHands": {
+   "file": "src/engine/hands/TwoHands.ts",
+   "has": "HandPlan"
+  },
+  "heldKit": {
+   "file": "src/props/kit/PropKit.tsx",
+   "has": "heldKit"
+  },
+  "KitProp": {
+   "file": "src/props/kit/PropKit.tsx",
+   "has": "KitProp"
+  },
+  "scatterRoom": {
+   "file": "src/props/kit/PropKit.tsx",
+   "has": "scatterRoom"
+  },
+  "TouchScene": {
+   "file": "src/engine/contact/TouchStage.tsx",
+   "has": "TouchScene"
+  },
+  "locoRig": {
+   "file": "src/engine/motion/Locomotion.ts",
+   "has": "locoRig"
+  },
+  "conversation": {
+   "file": "src/engine/face/Conversation.ts",
+   "has": "conversation"
+  },
+  "bakeAt": {
+   "file": "src/engine/physics/Bake.ts",
+   "has": "bakeAt"
+  },
+  "floatAt": {
+   "file": "src/engine/physics/Float.ts",
+   "has": "floatAt"
+  },
+  "dropAt": {
+   "file": "src/engine/physics/TrueMotion.ts",
+   "has": "dropAt"
+  },
+  "heavyAt": {
+   "file": "src/engine/physics/TrueMotion.ts",
+   "has": "heavyAt"
+  },
+  "Fluids": {
+   "file": "src/engine/physics/Fluids.tsx",
+   "has": "pourStream"
+  },
+  "QuadAnimal": {
+   "file": "src/engine/animals/QuadRig.tsx",
+   "has": "QuadAnimal"
+  },
+  "Creatures": {
+   "file": "src/engine/animals/Creatures.ts",
+   "has": "BIRDS"
+  },
+  "HeroSetShot": {
+   "file": "src/engine/sets/HeroSet.tsx",
+   "has": "HeroSetShot"
+  },
+  "Kit": {
+   "file": "src/engine/sets/Kit.tsx",
+   "has": "export"
+  },
+  "SeenThrough": {
+   "file": "src/engine/sets/SeenThrough.tsx",
+   "has": "SeenThrough"
+  },
+  "LandscapeShot": {
+   "file": "src/engine/nature/Landscape.tsx",
+   "has": "LandscapeShot"
+  },
+  "PlantKit": {
+   "file": "src/engine/nature/PlantKit.tsx",
+   "has": "export"
+  },
+  "PremiumWater": {
+   "file": "src/engine/world/PremiumWater.tsx",
+   "has": "export"
+  },
+  "IllustratedMap": {
+   "file": "src/engine/IllustratedMap.tsx",
+   "has": "Parchment"
+  },
+  "lightPlan": {
+   "file": "src/engine/light/LightPlan.ts",
+   "has": "lightPlan"
+  },
+  "Lit": {
+   "file": "src/engine/light/LightKit.tsx",
+   "has": "Lit"
+  },
+  "planCrowd": {
+   "file": "src/engine/world/Crowd.ts",
+   "has": "planCrowd"
+  },
+  "overShoulder": {
+   "file": "src/engine/Stylized3DEnvironment.tsx",
+   "has": "overShoulder"
+  },
+  "VerseCard": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "VerseCard"
+  },
+  "KeyWord": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "KeyWord"
+  },
+  "Label": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "Label"
+  },
+  "Ledger": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "Ledger"
+  },
+  "FamilyTree": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "FamilyTree"
+  },
+  "Compare": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "Compare"
+  },
+  "TimeLine": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "TimeLine"
+  },
+  "MapCallout": {
+   "file": "src/engine/words/WordsKit.tsx",
+   "has": "MapCallout"
+  },
+  "KineticWords": {
+   "file": "src/creative/KineticWords.tsx",
+   "has": "KineticWords"
+  },
+  "SplitCompare": {
+   "file": "src/creative/SplitCompare.tsx",
+   "has": "SplitCompare"
+  },
+  "TimelineRibbon": {
+   "file": "src/creative/TimelineRibbon.tsx",
+   "has": "TimelineRibbon"
+  },
+  "ScaleCompare": {
+   "file": "src/creative/ScaleCompare.tsx",
+   "has": "ScaleCompare"
+  },
+  "UnitGrid": {
+   "file": "src/creative/ScaleCompare.tsx",
+   "has": "UnitGrid"
+  },
+  "ZoomThrough": {
+   "file": "src/creative/ZoomThrough.tsx",
+   "has": "ZoomThrough"
+  },
+  "Stamp": {
+   "file": "src/creative/StampCallout.tsx",
+   "has": "Stamp"
+  },
+  "LayerTag": {
+   "file": "src/creative/StampCallout.tsx",
+   "has": "LayerTag"
+  },
+  "Callout": {
+   "file": "src/creative/StampCallout.tsx",
+   "has": "Callout"
+  },
+  "Spectacle": {
+   "file": "src/fx/spectacle/Spectacle.tsx",
+   "has": "LightReveal"
+  }
+ }
+}

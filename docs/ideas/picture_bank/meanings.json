@@ -1,0 +1,6494 @@
+{
+ "_about": "Picture bank, kind \"meaning\". One entry = one drawable picture. Read with python tools/picture_pick.py. Fields: id, kind, shows, device, rung, picture, frame (what must be in it), right (when it is right), wrong (the clarity risk), reverence (holy = fine with holy figures, ordinary = ordinary people only, light = never in a solemn beat), build (kit names or \"new drawing (size)\"), verse, safe.",
+ "subjects": [
+  {
+   "key": "mean.grace",
+   "subject": "grace",
+   "words": [
+    "grace",
+    "gracious",
+    "undeserved",
+    "free",
+    "gift",
+    "unearned",
+    "favour",
+    "favor"
+   ],
+   "also": [
+    "act.returns.object",
+    "act.forgives.whole"
+   ]
+  },
+  {
+   "key": "mean.debt",
+   "subject": "debt",
+   "words": [
+    "debt",
+    "debts",
+    "owe",
+    "owed",
+    "owes",
+    "debtor",
+    "bond",
+    "record",
+    "account"
+   ],
+   "also": [
+    "act.pays.evidence",
+    "act.pays.count",
+    "act.forgives.hands",
+    "act.forgives.beforeafter"
+   ]
+  },
+  {
+   "key": "mean.mercy",
+   "subject": "mercy",
+   "words": [
+    "mercy",
+    "merciful",
+    "compassion",
+    "pity",
+    "kindness",
+    "spared"
+   ]
+  },
+  {
+   "key": "mean.sin",
+   "subject": "sin",
+   "words": [
+    "sin",
+    "sins",
+    "sinned",
+    "sinner",
+    "sinful",
+    "wrong",
+    "evil",
+    "wicked",
+    "transgression",
+    "iniquity",
+    "trespass",
+    "sinless",
+    "without",
+    "no",
+    "stain",
+    "dirt",
+    "unclean"
+   ],
+   "also": [
+    "act.washes.beforeafter",
+    "mean.guilt.scripture",
+    "mean.debt.scripture2"
+   ]
+  },
+  {
+   "key": "mean.guilt",
+   "subject": "guilt",
+   "words": [
+    "guilt",
+    "guilty",
+    "shame",
+    "ashamed",
+    "conscience",
+    "blame",
+    "remorse"
+   ],
+   "also": [
+    "act.hides.result",
+    "act.washes.hands"
+   ]
+  },
+  {
+   "key": "mean.pride",
+   "subject": "pride",
+   "words": [
+    "pride",
+    "proud",
+    "arrogant",
+    "arrogance",
+    "boast",
+    "boasted",
+    "boasting",
+    "haughty",
+    "vain",
+    "glory"
+   ]
+  },
+  {
+   "key": "mean.humility",
+   "subject": "humility",
+   "words": [
+    "humble",
+    "humility",
+    "humbled",
+    "lowly",
+    "meek",
+    "modest",
+    "servant",
+    "of",
+    "all",
+    "stood",
+    "in",
+    "line",
+    "with",
+    "sinners",
+    "among",
+    "them",
+    "took",
+    "the",
+    "lowest"
+   ],
+   "also": [
+    "act.washes.whole",
+    "act.serves.whole"
+   ]
+  },
+  {
+   "key": "mean.doubt",
+   "subject": "doubt",
+   "words": [
+    "doubt",
+    "doubts",
+    "doubted",
+    "doubting",
+    "unsure",
+    "uncertain",
+    "waver",
+    "unbelief",
+    "not",
+    "believe"
+   ]
+  },
+  {
+   "key": "mean.faith",
+   "subject": "faith",
+   "words": [
+    "faith",
+    "believe",
+    "believed",
+    "believes",
+    "believing",
+    "trust",
+    "trusted",
+    "trusting"
+   ],
+   "also": [
+    "act.builds.cutaway",
+    "act.obeys.feet"
+   ]
+  },
+  {
+   "key": "mean.covenant",
+   "subject": "covenant",
+   "words": [
+    "covenant",
+    "testament",
+    "agreement",
+    "bond",
+    "between",
+    "pact"
+   ],
+   "also": [
+    "act.promises.light",
+    "act.promises.object",
+    "act.promises.back"
+   ]
+  },
+  {
+   "key": "mean.faithfulness",
+   "subject": "faithfulness",
+   "words": [
+    "faithful",
+    "faithfulness",
+    "kept",
+    "his",
+    "word",
+    "keeps",
+    "loyal",
+    "loyalty",
+    "steadfast",
+    "never",
+    "failed"
+   ]
+  },
+  {
+   "key": "mean.holiness",
+   "subject": "holiness",
+   "words": [
+    "holy",
+    "holiness",
+    "sacred",
+    "set",
+    "apart",
+    "sanctified",
+    "consecrated"
+   ],
+   "also": [
+    "act.worships.feet",
+    "act.calls.light"
+   ]
+  },
+  {
+   "key": "mean.time-passing",
+   "subject": "time passing",
+   "words": [
+    "time",
+    "years",
+    "later",
+    "long",
+    "ago",
+    "ages",
+    "century",
+    "centuries",
+    "generations",
+    "old",
+    "days",
+    "months",
+    "seasons",
+    "passed",
+    "young",
+    "age",
+    "aged",
+    "teenager",
+    "eighty",
+    "sixty",
+    "forty",
+    "seventeen",
+    "hundred"
+   ]
+  },
+  {
+   "key": "mean.power",
+   "subject": "power",
+   "words": [
+    "power",
+    "powerful",
+    "mighty",
+    "might",
+    "strength",
+    "strong",
+    "almighty",
+    "authority",
+    "giant",
+    "huge",
+    "bronze",
+    "armor",
+    "army",
+    "weapon",
+    "war"
+   ]
+  },
+  {
+   "key": "mean.weakness",
+   "subject": "weakness",
+   "words": [
+    "weak",
+    "weakness",
+    "frail",
+    "small",
+    "few",
+    "least",
+    "helpless",
+    "unable",
+    "boy",
+    "child",
+    "young",
+    "youth",
+    "little",
+    "unarmed",
+    "no",
+    "armor"
+   ]
+  },
+  {
+   "key": "mean.death",
+   "subject": "death",
+   "words": [
+    "death",
+    "grave",
+    "mortal",
+    "mortality",
+    "perish",
+    "dust",
+    "tomb",
+    "sting",
+    "the",
+    "dead"
+   ],
+   "also": [
+    "act.dies.light",
+    "act.dies.scripture",
+    "act.rises.light"
+   ]
+  },
+  {
+   "key": "mean.life",
+   "subject": "life",
+   "words": [
+    "life",
+    "alive",
+    "living",
+    "eternal",
+    "life",
+    "new",
+    "life",
+    "born",
+    "again",
+    "lives"
+   ],
+   "also": [
+    "act.sows.cutaway"
+   ]
+  },
+  {
+   "key": "mean.hope",
+   "subject": "hope",
+   "words": [
+    "hope",
+    "hopes",
+    "hoped",
+    "hoping",
+    "expect",
+    "expected",
+    "look",
+    "forward",
+    "one",
+    "day",
+    "will",
+    "come"
+   ],
+   "also": [
+    "act.waits.tiny",
+    "mean.faithfulness.scripture2",
+    "mean.life.scripture5"
+   ]
+  },
+  {
+   "key": "mean.love",
+   "subject": "love",
+   "words": [
+    "love",
+    "loves",
+    "loved",
+    "loving",
+    "beloved",
+    "charity",
+    "cares",
+    "cared"
+   ],
+   "also": [
+    "act.returns.hands",
+    "mean.mercy.scripture",
+    "mean.faithfulness.scripture"
+   ]
+  },
+  {
+   "key": "mean.temptation",
+   "subject": "temptation",
+   "words": [
+    "tempt",
+    "tempted",
+    "temptation",
+    "tempting",
+    "lure",
+    "lured",
+    "entice",
+    "desire",
+    "desires"
+   ]
+  },
+  {
+   "key": "mean.wisdom",
+   "subject": "wisdom",
+   "words": [
+    "wise",
+    "wisdom",
+    "understanding",
+    "discern",
+    "prudent",
+    "sensible"
+   ],
+   "also": [
+    "act.judges.whole",
+    "act.builds.cutaway"
+   ]
+  },
+  {
+   "key": "mean.folly",
+   "subject": "folly",
+   "words": [
+    "fool",
+    "foolish",
+    "folly",
+    "stupid",
+    "careless",
+    "senseless",
+    "trapped",
+    "own",
+    "trap",
+    "law",
+    "fell",
+    "into",
+    "pit",
+    "he",
+    "dug"
+   ]
+  },
+  {
+   "key": "mean.truth",
+   "subject": "truth",
+   "words": [
+    "truth",
+    "true",
+    "truly",
+    "honest",
+    "honesty",
+    "fact",
+    "certain",
+    "amen"
+   ],
+   "also": [
+    "act.reads.evidence",
+    "act.lights-a-lamp.result"
+   ]
+  },
+  {
+   "key": "mean.peace",
+   "subject": "peace",
+   "words": [
+    "peace",
+    "peaceful",
+    "calm",
+    "quiet",
+    "still",
+    "rest",
+    "reconciled",
+    "reconcile"
+   ],
+   "also": [
+    "mean.power.scripture"
+   ]
+  },
+  {
+   "key": "mean.joy",
+   "subject": "joy",
+   "words": [
+    "joy",
+    "joyful",
+    "rejoice",
+    "gladness",
+    "delight",
+    "glad",
+    "tidings"
+   ],
+   "also": [
+    "act.rejoices.result",
+    "act.rejoices.whole"
+   ]
+  },
+  {
+   "key": "mean.comfort",
+   "subject": "comfort",
+   "words": [
+    "comfort",
+    "comforted",
+    "consolation",
+    "sorrow",
+    "sad",
+    "sadness",
+    "tears",
+    "mourn",
+    "console"
+   ],
+   "also": [
+    "act.grieves.face",
+    "act.grieves.whole"
+   ]
+  },
+  {
+   "key": "mean.anger",
+   "subject": "anger",
+   "words": [
+    "anger",
+    "angry",
+    "wrath",
+    "rage",
+    "furious",
+    "temper",
+    "fury",
+    "enraged",
+    "shouted",
+    "hotter"
+   ]
+  },
+  {
+   "key": "mean.judgement",
+   "subject": "judgement",
+   "words": [
+    "judgement",
+    "judgment",
+    "judged",
+    "condemned",
+    "condemnation",
+    "wrath",
+    "to",
+    "come",
+    "last",
+    "day",
+    "reckoning",
+    "account"
+   ],
+   "also": [
+    "act.judges.split",
+    "act.judges.object",
+    "act.judges.doorway",
+    "act.judges.hands"
+   ]
+  },
+  {
+   "key": "mean.adoption",
+   "subject": "adoption",
+   "words": [
+    "adopt",
+    "adopted",
+    "adoption",
+    "heir",
+    "heirs",
+    "sons",
+    "of",
+    "god",
+    "children",
+    "of",
+    "god",
+    "inheritance",
+    "belong",
+    "to"
+   ],
+   "also": [
+    "act.returns.object"
+   ]
+  },
+  {
+   "key": "mean.exile",
+   "subject": "exile",
+   "words": [
+    "exile",
+    "exiled",
+    "captive",
+    "captivity",
+    "far",
+    "country",
+    "babylon",
+    "stranger",
+    "foreign",
+    "land",
+    "driven",
+    "out",
+    "away",
+    "from",
+    "home"
+   ]
+  },
+  {
+   "key": "mean.restoration",
+   "subject": "restoration",
+   "words": [
+    "restore",
+    "restored",
+    "rebuild",
+    "rebuilt",
+    "renew",
+    "renewed",
+    "again",
+    "made",
+    "new",
+    "back",
+    "home",
+    "homecoming"
+   ],
+   "also": [
+    "act.returns.whole",
+    "act.returns.twoages",
+    "act.builds.timelapse"
+   ]
+  },
+  {
+   "key": "mean.envy",
+   "subject": "envy",
+   "words": [
+    "envy",
+    "envious",
+    "jealous",
+    "jealousy",
+    "resent",
+    "resented",
+    "begrudge"
+   ]
+  },
+  {
+   "key": "mean.greed",
+   "subject": "greed",
+   "words": [
+    "greed",
+    "greedy",
+    "covet",
+    "coveted",
+    "love",
+    "of",
+    "money",
+    "riches",
+    "hoard",
+    "hoarded",
+    "more",
+    "and",
+    "more",
+    "mammon"
+   ],
+   "also": [
+    "mean.folly.scripture"
+   ]
+  },
+  {
+   "key": "mean.generosity",
+   "subject": "generosity",
+   "words": [
+    "generous",
+    "generosity",
+    "cheerful",
+    "giver",
+    "gave",
+    "freely",
+    "lavish",
+    "abundant",
+    "bounty",
+    "gift",
+    "gifts",
+    "bag",
+    "gold",
+    "dowry",
+    "threw"
+   ],
+   "also": [
+    "act.gives.hands",
+    "act.gives.trace"
+   ]
+  },
+  {
+   "key": "mean.riches-and-poverty",
+   "subject": "riches and poverty",
+   "words": [
+    "rich",
+    "poor",
+    "wealth",
+    "wealthy",
+    "poverty",
+    "beggar",
+    "needy",
+    "gold",
+    "treasure",
+    "money",
+    "coins",
+    "lost",
+    "everything",
+    "nothing",
+    "ruined",
+    "dowry"
+   ],
+   "also": [
+    "act.eats.watcher",
+    "act.gives.watcher"
+   ]
+  },
+  {
+   "key": "mean.freedom",
+   "subject": "freedom",
+   "words": [
+    "free",
+    "freedom",
+    "liberty",
+    "released",
+    "no",
+    "longer",
+    "bound",
+    "set",
+    "free",
+    "loosed"
+   ],
+   "also": [
+    "act.frees.whole",
+    "act.imprisons.object",
+    "act.frees.trace"
+   ]
+  },
+  {
+   "key": "mean.sacrifice",
+   "subject": "sacrifice",
+   "words": [
+    "sacrifice",
+    "sacrificed",
+    "offering",
+    "offered",
+    "altar",
+    "gave",
+    "up",
+    "laid",
+    "down",
+    "lamb"
+   ],
+   "also": [
+    "mean.love.scripture3",
+    "act.thanks.object"
+   ]
+  },
+  {
+   "key": "mean.ransom",
+   "subject": "ransom",
+   "words": [
+    "ransom",
+    "ransomed",
+    "redeem",
+    "redeemed",
+    "redemption",
+    "bought",
+    "back",
+    "price",
+    "paid",
+    "redeemer"
+   ]
+  },
+  {
+   "key": "mean.salvation",
+   "subject": "salvation",
+   "words": [
+    "salvation",
+    "saved",
+    "saviour",
+    "savior",
+    "rescue",
+    "rescued",
+    "deliverance",
+    "delivered"
+   ],
+   "also": [
+    "act.falls.hands",
+    "act.frees.result",
+    "act.finds.result"
+   ]
+  },
+  {
+   "key": "mean.resurrection",
+   "subject": "resurrection",
+   "words": [
+    "resurrection",
+    "risen",
+    "raised",
+    "from",
+    "the",
+    "dead",
+    "rose",
+    "again",
+    "third",
+    "day",
+    "alive",
+    "again"
+   ],
+   "also": [
+    "act.rises.light",
+    "act.rises.trace",
+    "act.sows.cutaway"
+   ]
+  },
+  {
+   "key": "mean.eternity",
+   "subject": "eternity",
+   "words": [
+    "eternal",
+    "eternity",
+    "forever",
+    "everlasting",
+    "without",
+    "end",
+    "always",
+    "for",
+    "ever",
+    "never",
+    "ending"
+   ]
+  },
+  {
+   "key": "mean.kingdom",
+   "subject": "kingdom",
+   "words": [
+    "kingdom",
+    "reign",
+    "reigns",
+    "kingdom",
+    "of",
+    "god",
+    "kingdom",
+    "of",
+    "heaven",
+    "king",
+    "of",
+    "kings"
+   ],
+   "also": [
+    "act.buys.object",
+    "act.finds.inside",
+    "act.bakes.hands",
+    "act.bakes.timelapse"
+   ]
+  },
+  {
+   "key": "mean.the-church",
+   "subject": "the church",
+   "words": [
+    "church",
+    "body",
+    "of",
+    "christ",
+    "believers",
+    "fellowship",
+    "gathered",
+    "one",
+    "body",
+    "congregation",
+    "together"
+   ],
+   "also": [
+    "act.lights-a-lamp.crowd",
+    "act.shares.top"
+   ]
+  },
+  {
+   "key": "mean.division",
+   "subject": "division",
+   "words": [
+    "divided",
+    "division",
+    "split",
+    "schism",
+    "quarrel",
+    "parties",
+    "factions",
+    "separate",
+    "separated"
+   ],
+   "also": [
+    "act.argues.split"
+   ]
+  },
+  {
+   "key": "mean.the-word-of-god",
+   "subject": "the word of god",
+   "words": [
+    "word",
+    "of",
+    "god",
+    "scripture",
+    "scriptures",
+    "bible",
+    "the",
+    "law",
+    "and",
+    "the",
+    "prophets",
+    "commandment",
+    "it",
+    "is",
+    "written"
+   ],
+   "also": [
+    "act.reads.evidence",
+    "mean.truth.scripture3",
+    "mean.eternity.scripture"
+   ]
+  },
+  {
+   "key": "mean.the-spirit",
+   "subject": "the spirit",
+   "words": [
+    "holy",
+    "spirit",
+    "spirit",
+    "of",
+    "god",
+    "comforter",
+    "breath",
+    "wind",
+    "dove",
+    "pentecost"
+   ],
+   "also": [
+    "act.baptizes.light",
+    "mean.the-church.scripture3"
+   ]
+  },
+  {
+   "key": "mean.the-presence-of-god",
+   "subject": "the presence of god",
+   "words": [
+    "presence",
+    "of",
+    "god",
+    "god",
+    "with",
+    "us",
+    "god",
+    "is",
+    "with",
+    "emmanuel",
+    "dwelt",
+    "near",
+    "the",
+    "lord",
+    "was"
+   ],
+   "also": [
+    "act.leads.light",
+    "act.listens.object"
+   ]
+  },
+  {
+   "key": "mean.glory",
+   "subject": "glory",
+   "words": [
+    "glory",
+    "glorious",
+    "radiant",
+    "shone",
+    "shining",
+    "majesty",
+    "splendour",
+    "splendor",
+    "transfigured",
+    "light",
+    "bright",
+    "rays",
+    "brighter"
+   ]
+  },
+  {
+   "key": "mean.calling",
+   "subject": "calling",
+   "words": [
+    "call",
+    "called",
+    "calling",
+    "chosen",
+    "chose",
+    "appointed",
+    "vocation",
+    "sent",
+    "for"
+   ],
+   "also": [
+    "act.calls.object",
+    "act.obeys.feet",
+    "act.crowns.whole"
+   ]
+  },
+  {
+   "key": "mean.blessing-and-curse",
+   "subject": "blessing and curse",
+   "words": [
+    "blessed",
+    "blessing",
+    "curse",
+    "cursed",
+    "woe",
+    "happy",
+    "are",
+    "flourish",
+    "wither"
+   ]
+  },
+  {
+   "key": "mean.the-law",
+   "subject": "the law",
+   "words": [
+    "law",
+    "commandments",
+    "commandment",
+    "ten",
+    "commandments",
+    "torah",
+    "rule",
+    "rules",
+    "statutes",
+    "decree",
+    "edict",
+    "legal",
+    "lawful",
+    "unlawful",
+    "own",
+    "cannot",
+    "change"
+   ]
+  },
+  {
+   "key": "mean.prophecy-fulfilled",
+   "subject": "prophecy fulfilled",
+   "words": [
+    "prophecy",
+    "prophet",
+    "prophets",
+    "foretold",
+    "fulfilled",
+    "fulfil",
+    "fulfill",
+    "as",
+    "it",
+    "is",
+    "written",
+    "long",
+    "before",
+    "promised",
+    "long",
+    "ago"
+   ],
+   "also": [
+    "time.a-line-of-years.yearline",
+    "view.told-by-objects.split"
+   ]
+  },
+  {
+   "key": "mean.hidden-and-revealed",
+   "subject": "hidden and revealed",
+   "words": [
+    "hidden",
+    "mystery",
+    "secret",
+    "revealed",
+    "reveal",
+    "unveiled",
+    "unseen",
+    "invisible",
+    "veil",
+    "opened",
+    "eyes",
+    "night",
+    "dark",
+    "quietly",
+    "in",
+    "no",
+    "one",
+    "would",
+    "know",
+    "nobody",
+    "knew"
+   ],
+   "also": [
+    "mean.holiness.scripture",
+    "mean.resurrection.scripture"
+   ]
+  },
+  {
+   "key": "mean.loneliness",
+   "subject": "loneliness",
+   "words": [
+    "lonely",
+    "alone",
+    "loneliness",
+    "forsaken",
+    "abandoned",
+    "no",
+    "one",
+    "nobody",
+    "outcast"
+   ],
+   "also": [
+    "act.waits.whole",
+    "mean.exile.scripture4"
+   ]
+  },
+  {
+   "key": "mean.belonging",
+   "subject": "belonging",
+   "words": [
+    "belong",
+    "belongs",
+    "welcome",
+    "welcomed",
+    "home",
+    "family",
+    "household",
+    "no",
+    "longer",
+    "strangers",
+    "accepted",
+    "included",
+    "mother",
+    "father",
+    "son",
+    "daughter",
+    "bride",
+    "husband",
+    "wife"
+   ],
+   "also": [
+    "mean.adoption.scripture",
+    "mean.grace.scripture3"
+   ]
+  },
+  {
+   "key": "mean.courage",
+   "subject": "courage",
+   "words": [
+    "courage",
+    "brave",
+    "bravery",
+    "bold",
+    "boldly",
+    "boldness",
+    "stood",
+    "firm",
+    "not",
+    "afraid",
+    "dared",
+    "would",
+    "bow",
+    "even",
+    "if",
+    "refused",
+    "alone",
+    "faced"
+   ],
+   "also": [
+    "act.refuses.face",
+    "act.commands.crowd"
+   ]
+  },
+  {
+   "key": "mean.small-beginnings",
+   "subject": "small beginnings",
+   "words": [
+    "small",
+    "beginning",
+    "beginnings",
+    "little",
+    "start",
+    "started",
+    "humble",
+    "start",
+    "first",
+    "step",
+    "tiny",
+    "seed",
+    "grows",
+    "grew",
+    "growth",
+    "few",
+    "jugs",
+    "enough",
+    "one",
+    "wedding"
+   ],
+   "also": [
+    "mean.kingdom.scripture",
+    "act.sows.macro"
+   ]
+  },
+  {
+   "key": "mean.hypocrisy",
+   "subject": "hypocrisy",
+   "words": [
+    "hypocrite",
+    "hypocrisy",
+    "pretend",
+    "outward",
+    "show",
+    "two-faced",
+    "appear",
+    "righteous"
+   ]
+  },
+  {
+   "key": "mean.purity",
+   "subject": "purity",
+   "words": [
+    "pure",
+    "purity",
+    "clean",
+    "cleansed",
+    "spotless",
+    "refine",
+    "refined",
+    "undefiled",
+    "sinless",
+    "without",
+    "sin",
+    "no",
+    "innocent",
+    "blameless"
+   ],
+   "also": [
+    "act.washes.beforeafter"
+   ]
+  },
+  {
+   "key": "mean.idolatry",
+   "subject": "idolatry",
+   "words": [
+    "idol",
+    "idols",
+    "idolatry",
+    "false",
+    "god",
+    "golden",
+    "calf",
+    "image",
+    "bowed",
+    "to",
+    "statue",
+    "gold",
+    "pagan",
+    "pagans",
+    "sun"
+   ],
+   "also": [
+    "act.refuses.face"
+   ]
+  },
+  {
+   "key": "mean.providence",
+   "subject": "providence",
+   "words": [
+    "provide",
+    "provided",
+    "providence",
+    "cares",
+    "for",
+    "supplies",
+    "need",
+    "needs",
+    "daily",
+    "bread",
+    "watch",
+    "over",
+    "sent",
+    "angel",
+    "shut",
+    "kept",
+    "safe",
+    "unhurt",
+    "rescued",
+    "in",
+    "time"
+   ],
+   "also": [
+    "act.feeds.watcher",
+    "act.feeds.result",
+    "mean.sacrifice.scripture"
+   ]
+  },
+  {
+   "key": "mean.suffering",
+   "subject": "suffering",
+   "words": [
+    "suffer",
+    "suffered",
+    "suffering",
+    "pain",
+    "trial",
+    "trials",
+    "affliction",
+    "hardship",
+    "persecuted",
+    "persecution",
+    "fire",
+    "furnace",
+    "burned",
+    "flames",
+    "lions",
+    "den"
+   ]
+  },
+  {
+   "key": "mean.cost",
+   "subject": "cost",
+   "words": [
+    "cost",
+    "costly",
+    "price",
+    "counted",
+    "worth",
+    "gave",
+    "up",
+    "everything",
+    "take",
+    "up",
+    "his",
+    "cross",
+    "lose",
+    "lost",
+    "paid",
+    "dearly"
+   ],
+   "also": [
+    "act.buys.object",
+    "mean.sacrifice.scripture3"
+   ]
+  },
+  {
+   "key": "mean.justice",
+   "subject": "justice",
+   "words": [
+    "justice",
+    "just",
+    "unjust",
+    "injustice",
+    "fair",
+    "unfair",
+    "oppressed",
+    "oppress",
+    "right",
+    "the",
+    "wrong",
+    "widow",
+    "orphan"
+   ],
+   "also": [
+    "act.lies.hands"
+   ]
+  },
+  {
+   "key": "mean.the-incarnation",
+   "subject": "the incarnation",
+   "words": [
+    "incarnation",
+    "became",
+    "flesh",
+    "became",
+    "man",
+    "word",
+    "became",
+    "born",
+    "of",
+    "made",
+    "man",
+    "god",
+    "with",
+    "us",
+    "emmanuel",
+    "stand",
+    "where",
+    "we",
+    "one",
+    "among",
+    "took",
+    "our",
+    "place"
+   ],
+   "also": [
+    "mean.humility.scripture3"
+   ]
+  },
+  {
+   "key": "mean.the-trinity",
+   "subject": "the trinity",
+   "words": [
+    "trinity",
+    "triune",
+    "father",
+    "son",
+    "and",
+    "holy",
+    "spirit",
+    "three",
+    "persons",
+    "one",
+    "god"
+   ],
+   "also": [
+    "act.baptizes.light",
+    "act.baptizes.whole"
+   ]
+  },
+  {
+   "key": "mean.the-cross",
+   "subject": "the cross",
+   "words": [
+    "cross",
+    "crucified",
+    "crucifixion",
+    "calvary",
+    "golgotha",
+    "finished",
+    "atonement"
+   ],
+   "also": [
+    "mean.debt.scripture2",
+    "act.dies.tiny",
+    "act.mocks.object",
+    "mean.holiness.scripture"
+   ]
+  },
+  {
+   "key": "mean.creation",
+   "subject": "creation",
+   "words": [
+    "creation",
+    "created",
+    "creator",
+    "made",
+    "the",
+    "heavens",
+    "in",
+    "the",
+    "beginning",
+    "let",
+    "there",
+    "be"
+   ]
+  },
+  {
+   "key": "mean.new-birth",
+   "subject": "new birth",
+   "words": [
+    "born",
+    "again",
+    "new",
+    "birth",
+    "new",
+    "creation",
+    "new",
+    "heart",
+    "regeneration",
+    "made",
+    "new",
+    "birthday",
+    "pregnant",
+    "child",
+    "baby"
+   ],
+   "also": [
+    "mean.life.scripture4"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "mean.grace.scripture",
+   "kind": "meaning",
+   "shows": "grace",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "At sunset a vineyard owner puts a full day's coin into the hand of the man hired last, while the first-hired watch.",
+   "frame": "the owner, the last man's open hand, the tired early workers",
+   "right": "grace is not a wage, Matthew 20:9",
+   "wrong": "must show the last man came late: long shadows, clean hands",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027",
+    "LandscapeShot"
+   ],
+   "verse": "Matthew 20:8-9"
+  },
+  {
+   "id": "mean.grace.scripture2",
+   "kind": "meaning",
+   "shows": "grace",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Rain falls alike on two fields side by side: a tidy one and one full of weeds.",
+   "frame": "both fields, one sheet of rain",
+   "right": "given to the just and the unjust",
+   "wrong": "reads as weather unless both fields differ clearly",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "SplitCompare"
+   ],
+   "verse": "Matthew 5:45"
+  },
+  {
+   "id": "mean.grace.split",
+   "kind": "meaning",
+   "shows": "grace",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "Two open hands: into one, coins are counted out one by one; into the other, a whole purse is simply set.",
+   "frame": "both hands the same size, the counted coins, the purse",
+   "right": "a wage against a gift",
+   "wrong": "hands need a label or the line: wage, gift",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "TwoHands"
+   ],
+   "verse": "Romans 4:4"
+  },
+  {
+   "id": "mean.grace.scripture3",
+   "kind": "meaning",
+   "shows": "grace",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Servants lead beggars and lame men in from the lanes to the empty cushions of a great feast.",
+   "frame": "the laden table, the poor guests arriving, empty places filling",
+   "right": "the invitation goes to those who cannot repay",
+   "wrong": "the poor are honoured guests, never comic",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "scatterRoom",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 14:21-23"
+  },
+  {
+   "id": "mean.grace.example",
+   "kind": "meaning",
+   "shows": "grace",
+   "device": "example",
+   "rung": "example",
+   "picture": "A man's account tablet has a second name written at the top of the debts in another hand.",
+   "frame": "the tablet, the list, the new name over it",
+   "right": "charge that to my account",
+   "wrong": "the names must be readable",
+   "reverence": "holy",
+   "build": [
+    "Ledger",
+    "KitProp"
+   ],
+   "verse": "Philemon 18"
+  },
+  {
+   "id": "mean.debt.scripture",
+   "kind": "meaning",
+   "shows": "debt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two written bonds on a lender's table, a large one and a small one, and he draws a line through both.",
+   "frame": "both bonds, the stylus, the two debtors' hands waiting",
+   "right": "both were forgiven; who loves more",
+   "wrong": "amounts must be seen: five hundred and fifty",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "TwoHands",
+    "Ledger"
+   ],
+   "verse": "Luke 7:41-42"
+  },
+  {
+   "id": "mean.debt.scripture2",
+   "kind": "meaning",
+   "shows": "debt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A written bond is fixed to a wooden beam by one nail, the list of charges facing us.",
+   "frame": "the bond, the nail, the beam",
+   "right": "the record nailed to the cross",
+   "wrong": "the beam, not a crucified body, carries it",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "new drawing (small)"
+   ],
+   "verse": "Colossians 2:14"
+  },
+  {
+   "id": "mean.debt.example",
+   "kind": "meaning",
+   "shows": "debt",
+   "device": "example",
+   "rung": "example",
+   "picture": "A man who was just let off a mountain of debt grips a fellow servant by the collar of his robe over a few coins.",
+   "frame": "both men, the few coins, the grip",
+   "right": "forgiven much, forgiving nothing",
+   "wrong": "a grip on cloth, never on a throat",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027"
+   ],
+   "verse": "Matthew 18:28"
+  },
+  {
+   "id": "mean.debt.metaphor",
+   "kind": "meaning",
+   "shows": "debt",
+   "device": "metaphor",
+   "rung": "metaphor",
+   "picture": "A borrower walks bent behind a lender, carrying the lender's bags as well as his own.",
+   "frame": "both men, the bags, the bent back",
+   "right": "the borrower serves the lender",
+   "wrong": "no chains, no whip: the load says it",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "heldKit"
+   ],
+   "verse": "Proverbs 22:7"
+  },
+  {
+   "id": "mean.mercy.scripture",
+   "kind": "meaning",
+   "shows": "mercy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A traveller kneels on a rocky road beside a hurt man and ties a cloth round his arm, his own donkey waiting.",
+   "frame": "the kneeling helper, the hurt man covered, the donkey",
+   "right": "mercy crosses the road",
+   "wrong": "wounds are covered: no blood, no bruises close",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "LampRig",
+    "QuadAnimal"
+   ],
+   "verse": "Luke 10:33-34"
+  },
+  {
+   "id": "mean.mercy.scripture2",
+   "kind": "meaning",
+   "shows": "mercy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Dew lies on every blade of a field as the sun's first edge clears the hill.",
+   "frame": "the dew bright, the sun's edge, the field",
+   "right": "new every morning",
+   "wrong": "pretty but empty unless the line says mercies",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "lightPlan"
+   ],
+   "verse": "Lamentations 3:22-23"
+  },
+  {
+   "id": "mean.mercy.scripture3",
+   "kind": "meaning",
+   "shows": "mercy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A father bends and lifts a child who has fallen in the dust, brushing its knees.",
+   "frame": "the father's bend, the child, the hands on the knees",
+   "right": "as a father has compassion",
+   "wrong": "plain, tender; not a holy figure needed",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027"
+   ],
+   "verse": "Psalm 103:13"
+  },
+  {
+   "id": "mean.mercy.result",
+   "kind": "meaning",
+   "shows": "mercy",
+   "device": "result",
+   "rung": "literal",
+   "picture": "A spear raised over a sleeping king stops in the air and is slowly lowered again.",
+   "frame": "the spear, the lowering arm, the sleeping man",
+   "right": "the blow that was not given",
+   "wrong": "the sleeper must be seen safe; no point near skin",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "KitProp"
+   ],
+   "verse": "1 Samuel 26:8-9"
+  },
+  {
+   "id": "mean.mercy.split",
+   "kind": "meaning",
+   "shows": "mercy",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "An altar piled with offerings on one side; on the other, a hand holding out bread to a stranger.",
+   "frame": "both panels equal, the altar, the bread",
+   "right": "I desire mercy, not sacrifice",
+   "wrong": "must not sneer at worship: both shown with respect",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "KitProp",
+    "TwoHands"
+   ],
+   "verse": "Hosea 6:6"
+  },
+  {
+   "id": "mean.sin.scripture",
+   "kind": "meaning",
+   "shows": "sin",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An arrow stands in the ground a few paces short of a target; the bowman lowers his bow.",
+   "frame": "the arrow, the target, the gap between them",
+   "right": "all fall short",
+   "wrong": "sin is not only a miss: use where the line says short",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Romans 3:23"
+  },
+  {
+   "id": "mean.sin.scripture2",
+   "kind": "meaning",
+   "shows": "sin",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "One sheep wanders off down a gully while the flock goes on along the ridge.",
+   "frame": "the one sheep, the flock leaving, the gully",
+   "right": "each has turned to his own way",
+   "wrong": "Isaiah 53 is solemn: no comic sheep",
+   "reverence": "holy",
+   "build": [
+    "QuadAnimal",
+    "LandscapeShot"
+   ],
+   "verse": "Isaiah 53:6"
+  },
+  {
+   "id": "mean.sin.scripture3",
+   "kind": "meaning",
+   "shows": "sin",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A dark shape lies low across a doorstep at dusk, waiting, as a man comes toward the door.",
+   "frame": "the door, the low shadow, the man's feet",
+   "right": "sin is crouching at the door",
+   "wrong": "evil is shadow only: no eyes, no teeth",
+   "reverence": "holy",
+   "build": [
+    "Lit",
+    "HeroSetShot",
+    "LampRig"
+   ],
+   "verse": "Genesis 4:7"
+  },
+  {
+   "id": "mean.sin.scripture4",
+   "kind": "meaning",
+   "shows": "sin",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Thorny creepers have wound round a runner's ankles; he strains forward against them.",
+   "frame": "the ankles, the creepers, the road ahead",
+   "right": "the sin that clings so closely",
+   "wrong": "plants, never chains on a person",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "PlantKit"
+   ],
+   "verse": "Hebrews 12:1"
+  },
+  {
+   "id": "mean.sin.scripture5",
+   "kind": "meaning",
+   "shows": "sin",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man tied by thin cords he is still knotting with his own hands.",
+   "frame": "his hands, the cords, his calm unknowing face",
+   "right": "caught in the cords of his own sin",
+   "wrong": "cords of his own making, never a captor",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "LampRig"
+   ],
+   "verse": "Proverbs 5:22"
+  },
+  {
+   "id": "mean.guilt.scripture",
+   "kind": "meaning",
+   "shows": "guilt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man walks bent double under a sack far bigger than himself on an empty road.",
+   "frame": "the man whole, the huge sack, the road",
+   "right": "a burden too heavy for me",
+   "wrong": "the sack must look impossible but real",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "heldKit"
+   ],
+   "verse": "Psalm 38:4"
+  },
+  {
+   "id": "mean.guilt.scripture2",
+   "kind": "meaning",
+   "shows": "guilt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A goat is led out through a camp toward the empty desert, people watching it go.",
+   "frame": "the goat, the leading hand, the desert ahead",
+   "right": "it carries their sins away",
+   "wrong": "Leviticus 16: explain in one line",
+   "reverence": "holy",
+   "build": [
+    "QuadAnimal",
+    "LandscapeShot",
+    "LampRig"
+   ],
+   "verse": "Leviticus 16:21-22"
+  },
+  {
+   "id": "mean.guilt.scripture3",
+   "kind": "meaning",
+   "shows": "guilt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A glowing coal held in tongs comes toward a man's lips; his eyes are shut.",
+   "frame": "the coal, the tongs, the lower face",
+   "right": "your guilt is taken away",
+   "wrong": "the seraph is light at the edge; no burn shown",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig"
+   ],
+   "verse": "Isaiah 6:6-7"
+  },
+  {
+   "id": "mean.guilt.light",
+   "kind": "meaning",
+   "shows": "guilt",
+   "device": "light",
+   "rung": "symbol",
+   "picture": "Wherever a man turns his head in a bright market, one stain on his sleeve stays in his eye-line.",
+   "frame": "the sleeve, the stain, his glance",
+   "right": "my sin is ever before me",
+   "wrong": "a stain on cloth, never on skin",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "KitProp"
+   ],
+   "verse": "Psalm 51:3"
+  },
+  {
+   "id": "mean.guilt.face",
+   "kind": "meaning",
+   "shows": "guilt",
+   "device": "face",
+   "rung": "literal",
+   "picture": "A man in a courtyard cannot lift his eyes from the ground while others pass him freely.",
+   "frame": "his lowered face, passing feet",
+   "right": "shame that isolates",
+   "wrong": "not humiliation: we stand with him",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "planCrowd"
+   ],
+   "verse": "Luke 18:13"
+  },
+  {
+   "id": "mean.pride.scripture",
+   "kind": "meaning",
+   "shows": "pride",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A king walks on his palace roof with arms spread over a great city at sunset.",
+   "frame": "the king, the roof edge, the city below",
+   "right": "is not this great Babylon",
+   "wrong": "he is seen level or from below: his own view of himself",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Daniel 4:30"
+  },
+  {
+   "id": "mean.pride.scripture2",
+   "kind": "meaning",
+   "shows": "pride",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A half-built tower of brick stands deserted on a plain, scaffolding empty, tools dropped.",
+   "frame": "the tower, the empty scaffold, the scattered tools",
+   "right": "a name for ourselves, Genesis 11",
+   "wrong": "mud brick and bitumen, not cut stone",
+   "reverence": "holy",
+   "build": [
+    "new drawing (large)",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 11:4"
+  },
+  {
+   "id": "mean.pride.scripture3",
+   "kind": "meaning",
+   "shows": "pride",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "At a feast a host walks a red-faced guest from the top cushion down past everyone to the lowest place.",
+   "frame": "the walk down, the watching guests",
+   "right": "everyone who exalts himself",
+   "wrong": "the guest is embarrassed, not ridiculed cruelly",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "scatterRoom"
+   ],
+   "verse": "Luke 14:8-11"
+  },
+  {
+   "id": "mean.pride.scripture4",
+   "kind": "meaning",
+   "shows": "pride",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man stands at the front of the temple court with his head high, counting on his fingers.",
+   "frame": "the standing man, the counting fingers, a far bowed figure",
+   "right": "he prayed thus with himself",
+   "wrong": "a serious devout man, never a villain",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 18:11"
+  },
+  {
+   "id": "mean.pride.before",
+   "kind": "meaning",
+   "shows": "pride",
+   "device": "before",
+   "rung": "literal",
+   "picture": "A foot in a fine sandal steps toward a stair's edge while its owner looks only upward.",
+   "frame": "the foot, the edge, the lifted chin",
+   "right": "pride goes before a fall",
+   "wrong": "the fall itself stays out of the picture",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Proverbs 16:18"
+  },
+  {
+   "id": "mean.humility.scripture",
+   "kind": "meaning",
+   "shows": "humility",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A small child stands in the middle of a ring of grown men who have stopped arguing.",
+   "frame": "the child, the ring of men, a hand on the child's shoulder",
+   "right": "whoever humbles himself like this child",
+   "wrong": "the child is calm, not cute for a laugh",
+   "reverence": "holy",
+   "build": [
+    "castRig2027",
+    "LampRig"
+   ],
+   "verse": "Matthew 18:2-4"
+  },
+  {
+   "id": "mean.humility.scripture2",
+   "kind": "meaning",
+   "shows": "humility",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A host bends to a guest on the lowest cushion and gestures him up the table.",
+   "frame": "the host's bend, the lowest place, the open way up",
+   "right": "friend, move up higher",
+   "wrong": "mirror the pride feast: same table",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "scatterRoom"
+   ],
+   "verse": "Luke 14:10"
+  },
+  {
+   "id": "mean.humility.scripture3",
+   "kind": "meaning",
+   "shows": "humility",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A newborn wrapped in strips of cloth lies in a stone feeding trough, an ox breathing warm beside it.",
+   "frame": "the child, the trough, the animal's head",
+   "right": "he emptied himself (the words are Philippians 2:7)",
+   "wrong": "the Child is calm and recognisable; no cute-baby gag; Luke names no animal (the ox is an old custom, from Isaiah 1:3)",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 2:7"
+  },
+  {
+   "id": "mean.humility.tiny",
+   "kind": "meaning",
+   "shows": "humility",
+   "device": "tiny",
+   "rung": "literal",
+   "picture": "A man stands far back by a pillar, small in a great court, his eyes on the floor.",
+   "frame": "the court, the small figure, the distance to the front",
+   "right": "standing far off",
+   "wrong": "small but findable: light on him",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 18:13"
+  },
+  {
+   "id": "mean.humility.scripture4",
+   "kind": "meaning",
+   "shows": "humility",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A king in a plain linen tunic dances before a wooden chest carried on poles, his crown nowhere.",
+   "frame": "the king dancing, the chest on poles, no crown",
+   "right": "I will become even more undignified",
+   "wrong": "joyful, never clownish",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "poseById",
+    "planCrowd"
+   ],
+   "verse": "2 Samuel 6:14, 22"
+  },
+  {
+   "id": "mean.doubt.scripture",
+   "kind": "meaning",
+   "shows": "doubt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man begins to sink between two waves, looking at the water and not at the one who called him.",
+   "frame": "the sinking man, the waves, the reaching hand",
+   "right": "he saw the wind",
+   "wrong": "Peter afraid, never ridiculous",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "PremiumWater",
+    "TouchScene"
+   ],
+   "verse": "Matthew 14:30"
+  },
+  {
+   "id": "mean.doubt.scripture2",
+   "kind": "meaning",
+   "shows": "doubt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "One wave in a grey sea is pushed one way by the wind, then the other.",
+   "frame": "the wave, the wind's marks on the water",
+   "right": "like a wave of the sea",
+   "wrong": "abstract: the voice must say doubt",
+   "reverence": "holy",
+   "build": [
+    "PremiumWater",
+    "LandscapeShot"
+   ],
+   "verse": "James 1:6"
+  },
+  {
+   "id": "mean.doubt.scripture3",
+   "kind": "meaning",
+   "shows": "doubt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A fleece lies on a threshing floor at dawn: the wool wet, the ground round it dry.",
+   "frame": "the fleece, the dry ground, a hand wringing water",
+   "right": "a sign asked for twice",
+   "wrong": "needs both mornings to make sense",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TwoHands",
+    "LandscapeShot"
+   ],
+   "verse": "Judges 6:37-40"
+  },
+  {
+   "id": "mean.doubt.scripture4",
+   "kind": "meaning",
+   "shows": "doubt",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A hand stops in the air a finger's width from an offered open palm.",
+   "frame": "both hands, the small gap",
+   "right": "unless I see",
+   "wrong": "the wound is a mark of light, never gore",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "TouchScene"
+   ],
+   "verse": "John 20:25-27"
+  },
+  {
+   "id": "mean.doubt.face",
+   "kind": "meaning",
+   "shows": "doubt",
+   "device": "face",
+   "rung": "literal",
+   "picture": "A father's face: the mouth says yes while the brows say he is not sure.",
+   "frame": "the whole face",
+   "right": "I believe; help my unbelief",
+   "wrong": "subtle: close shot only",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "conversation"
+   ],
+   "verse": "Mark 9:24"
+  },
+  {
+   "id": "mean.faith.scripture",
+   "kind": "meaning",
+   "shows": "faith",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A mustard seed on a palm, and behind the hand a mountain.",
+   "frame": "the seed, the palm, the mountain",
+   "right": "faith like a grain of mustard seed",
+   "wrong": "the seed is 1 mm: ring it with a pointer line",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "LandscapeShot",
+    "Callout"
+   ],
+   "verse": "Matthew 17:20"
+  },
+  {
+   "id": "mean.faith.scripture2",
+   "kind": "meaning",
+   "shows": "faith",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "In a pressing crowd a woman's fingers reach the edge of a robe from behind.",
+   "frame": "her hand, the robe's hem, legs of the crowd",
+   "right": "if I only touch his garment",
+   "wrong": "whose hem: Christ's face comes next",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "planCrowd"
+   ],
+   "verse": "Mark 5:27-28"
+  },
+  {
+   "id": "mean.faith.scripture3",
+   "kind": "meaning",
+   "shows": "faith",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An old man builds a huge ship on dry ground under a blue sky while neighbours shake their heads.",
+   "frame": "the hull, the dry ground, the clear sky",
+   "right": "things not yet seen",
+   "wrong": "neighbours' scorn is our picture: say so",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "new drawing (large)"
+   ],
+   "verse": "Hebrews 11:7"
+  },
+  {
+   "id": "mean.faith.scripture4",
+   "kind": "meaning",
+   "shows": "faith",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A foot comes down from a boat onto dark water and the water holds.",
+   "frame": "the foot, the gunwale, the water",
+   "right": "he got out of the boat",
+   "wrong": "do not show a footprint dent: it holds like ground",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "PremiumWater"
+   ],
+   "verse": "Matthew 14:29"
+  },
+  {
+   "id": "mean.faith.scripture5",
+   "kind": "meaning",
+   "shows": "faith",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A Roman officer on a road holds up a hand to stop the healer from coming further.",
+   "frame": "the officer, the hand, the road to his house",
+   "right": "only say the word",
+   "wrong": "Roman kit of the first century",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Matthew 8:8"
+  },
+  {
+   "id": "mean.faith.back",
+   "kind": "meaning",
+   "shows": "faith",
+   "device": "back",
+   "rung": "literal",
+   "picture": "A family walks away from a walled city into open country with no road ahead.",
+   "frame": "their backs, the city behind, the empty land",
+   "right": "not knowing where he was going",
+   "wrong": "no road is the point: do not draw one",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "LandscapeShot"
+   ],
+   "verse": "Hebrews 11:8"
+  },
+  {
+   "id": "mean.covenant.scripture",
+   "kind": "meaning",
+   "shows": "covenant",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A cup is lifted in two hands at a low table, the faces round it grave.",
+   "frame": "the cup, the hands, the table",
+   "right": "the new covenant",
+   "wrong": "the Supper: Christ central and calm",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "heldKit",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 22:20"
+  },
+  {
+   "id": "mean.covenant.scripture2",
+   "kind": "meaning",
+   "shows": "covenant",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Words cut into a stone tablet lift off as light and settle on a living chest.",
+   "frame": "the tablet, the words moving, the person",
+   "right": "written on their hearts",
+   "wrong": "only with the verse on screen",
+   "reverence": "ordinary",
+   "build": [
+    "Spectacle",
+    "VerseCard"
+   ],
+   "verse": "Jeremiah 31:33"
+  },
+  {
+   "id": "mean.covenant.scripture3",
+   "kind": "meaning",
+   "shows": "covenant",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A name on a clay seal is pressed out and a longer name pressed in.",
+   "frame": "the seal, both names",
+   "right": "a new name with the promise",
+   "wrong": "Abram to Abraham: letters readable",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "KeyWord"
+   ],
+   "verse": "Genesis 17:5"
+  },
+  {
+   "id": "mean.covenant.metaphor",
+   "kind": "meaning",
+   "shows": "covenant",
+   "device": "metaphor",
+   "rung": "metaphor",
+   "picture": "Two seal stones are pressed side by side into one tablet of wet clay.",
+   "frame": "both seals, the clay",
+   "right": "two parties, one bond",
+   "wrong": "which seal is whose must be said",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TwoHands"
+   ],
+   "verse": "Genesis 21:27"
+  },
+  {
+   "id": "mean.faithfulness.scripture",
+   "kind": "meaning",
+   "shows": "faithfulness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A young widow takes hold of an older widow's arm on a road and will not turn back; a second young woman walks away.",
+   "frame": "the two together, the one leaving, the road",
+   "right": "where you go I will go",
+   "wrong": "all three with dignity",
+   "reverence": "holy",
+   "build": [
+    "TouchScene",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Ruth 1:16-17"
+  },
+  {
+   "id": "mean.faithfulness.scripture2",
+   "kind": "meaning",
+   "shows": "faithfulness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An iron anchor lies gripped in rock under clear water, its rope rising taut out of the frame.",
+   "frame": "the anchor, the rock, the taut rope",
+   "right": "a sure and steady anchor",
+   "wrong": "period anchor shape; say hope or faithfulness",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "PremiumWater"
+   ],
+   "verse": "Hebrews 6:19"
+  },
+  {
+   "id": "mean.faithfulness.scripture3",
+   "kind": "meaning",
+   "shows": "faithfulness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A prince takes off his own robe and sword belt and puts them on a shepherd.",
+   "frame": "both young men, the robe changing shoulders",
+   "right": "he loved him as his own soul",
+   "wrong": "a real handing over, hands landing",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "LampRig",
+    "heldKit"
+   ],
+   "verse": "1 Samuel 18:3-4"
+  },
+  {
+   "id": "mean.faithfulness.scripture4",
+   "kind": "meaning",
+   "shows": "faithfulness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A very old woman laughs with a newborn in her arms, an old man beside her.",
+   "frame": "the old mother, the child, the old father",
+   "right": "the Lord did as he had promised",
+   "wrong": "great age drawn with care, not as a joke",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "TouchScene"
+   ],
+   "verse": "Genesis 21:1-2"
+  },
+  {
+   "id": "mean.faithfulness.clock",
+   "kind": "meaning",
+   "shows": "faithfulness",
+   "device": "clock",
+   "rung": "time",
+   "picture": "Seedtime, summer, harvest and winter pass over the same field in four narrow bands.",
+   "frame": "the same field four times",
+   "right": "these shall not cease",
+   "wrong": "four bands are small: one bold sign in each",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "SplitCompare"
+   ],
+   "verse": "Genesis 8:22"
+  },
+  {
+   "id": "mean.holiness.scripture",
+   "kind": "meaning",
+   "shows": "holiness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A great curtain in a temple tears from the top edge downward; light comes through the tear.",
+   "frame": "the curtain whole, the tear from the top, the light",
+   "right": "the way is open",
+   "wrong": "from the top down: not by hands",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "HeroSetShot"
+   ],
+   "verse": "Matthew 27:51"
+  },
+  {
+   "id": "mean.holiness.scripture2",
+   "kind": "meaning",
+   "shows": "holiness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Doorposts tremble and smoke fills a hall; a man has his face to the floor.",
+   "frame": "the shaking posts, the smoke, the man",
+   "right": "holy, holy, holy",
+   "wrong": "no figure on the throne: light and smoke",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Isaiah 6:3-4"
+  },
+  {
+   "id": "mean.holiness.scripture3",
+   "kind": "meaning",
+   "shows": "holiness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A line of stones marks a boundary round the foot of a smoking mountain; a crowd stands well behind it.",
+   "frame": "the stone line, the mountain, the crowd back",
+   "right": "do not touch the mountain",
+   "wrong": "cloud and fire, no figure",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "planCrowd"
+   ],
+   "verse": "Exodus 19:12"
+  },
+  {
+   "id": "mean.holiness.object",
+   "kind": "meaning",
+   "shows": "holiness",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "A plain bowl is lifted from among many like it and set alone on a clean cloth.",
+   "frame": "the many bowls, the one apart",
+   "right": "holy means set apart for one use",
+   "wrong": "abstract: the voice says set apart",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TwoHands"
+   ],
+   "verse": "2 Timothy 2:21"
+  },
+  {
+   "id": "mean.time-passing.scripture",
+   "kind": "meaning",
+   "shows": "time passing",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Grass and one flower stand fresh at dawn in the first panel; in the last, at evening, they are bent and dry.",
+   "frame": "the same tuft twice, the light changed",
+   "right": "in the morning it flourishes, in the evening it withers",
+   "wrong": "identical frame",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "SplitCompare"
+   ],
+   "verse": "Psalm 90:5-6"
+  },
+  {
+   "id": "mean.time-passing.scripture2",
+   "kind": "meaning",
+   "shows": "time passing",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A morning mist lies in a valley and is gone when the sun reaches it.",
+   "frame": "the mist, the sun line coming down the hill",
+   "right": "you are a mist",
+   "wrong": "not a crossfade: the mist thins in steps",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "lightPlan"
+   ],
+   "verse": "James 4:14"
+  },
+  {
+   "id": "mean.time-passing.timelapse",
+   "kind": "meaning",
+   "shows": "time passing",
+   "device": "timelapse",
+   "rung": "time",
+   "picture": "A child's hand, a grown hand and a spotted old hand rest in turn on the same doorpost notch.",
+   "frame": "the doorpost, the notch, each hand",
+   "right": "a life in three hands",
+   "wrong": "the notch must stay in one place",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "HeroSetShot"
+   ],
+   "verse": "Psalm 90:10"
+  },
+  {
+   "id": "mean.time-passing.object",
+   "kind": "meaning",
+   "shows": "time passing",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "A sapling in a courtyard in one picture; in the next the same courtyard shaded by a great tree.",
+   "frame": "the same courtyard, the tree's two sizes",
+   "right": "many years in one cut",
+   "wrong": "walls must match exactly",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "HeroSetShot"
+   ],
+   "verse": "Psalm 1:3"
+  },
+  {
+   "id": "mean.time-passing.count",
+   "kind": "meaning",
+   "shows": "time passing",
+   "device": "count",
+   "rung": "time",
+   "picture": "Scratches on a cell wall in groups of seven, the newest still white.",
+   "frame": "the wall, the groups, the newest mark",
+   "right": "days counted one by one",
+   "wrong": "number shown must match the story",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)",
+    "HeroSetShot"
+   ],
+   "verse": "Genesis 41:1"
+  },
+  {
+   "id": "mean.power.scripture",
+   "kind": "meaning",
+   "shows": "power",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man stands in the stern of a small boat with one hand raised; ahead of the hand the sea is flat, behind it still wild.",
+   "frame": "the man, the raised hand, both seas",
+   "right": "peace, be still",
+   "wrong": "Christ calm; the line between seas is the device",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "PremiumWater",
+    "floatAt"
+   ],
+   "verse": "Mark 4:39"
+  },
+  {
+   "id": "mean.power.scripture2",
+   "kind": "meaning",
+   "shows": "power",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "After wind, earthquake and fire have passed, a man wraps his cloak over his face at a cave mouth in total stillness.",
+   "frame": "the cave, the man, the still air",
+   "right": "a low whisper",
+   "wrong": "the stillness is the picture: nothing moves",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "1 Kings 19:12"
+  },
+  {
+   "id": "mean.power.scripture3",
+   "kind": "meaning",
+   "shows": "power",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A great cedar lies split down its length on a mountainside under a clearing sky.",
+   "frame": "the split tree, the sky",
+   "right": "the voice of the Lord breaks the cedars",
+   "wrong": "no figure: the tree is the evidence",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "LandscapeShot"
+   ],
+   "verse": "Psalm 29:5"
+  },
+  {
+   "id": "mean.power.split",
+   "kind": "meaning",
+   "shows": "power",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "A throne room with spears on one side; on the other, a lampstand burning between two olive trees.",
+   "frame": "both panels equal",
+   "right": "not by might, nor by power",
+   "wrong": "needs the verse: an unusual vision",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "KitProp",
+    "PlantKit"
+   ],
+   "verse": "Zechariah 4:6"
+  },
+  {
+   "id": "mean.power.scale",
+   "kind": "meaning",
+   "shows": "power",
+   "device": "scale",
+   "rung": "comparison",
+   "picture": "Kings' statues stand tiny at the foot of a rough stone that has grown into a mountain.",
+   "frame": "the mountain, the small statues",
+   "right": "the stone became a great mountain",
+   "wrong": "Daniel 2: explain it in the line",
+   "reverence": "holy",
+   "build": [
+    "ScaleCompare",
+    "LandscapeShot"
+   ],
+   "verse": "Daniel 2:35"
+  },
+  {
+   "id": "mean.weakness.scripture",
+   "kind": "meaning",
+   "shows": "weakness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A cracked clay jar on a shelf, and through the crack a lamp's light shines out.",
+   "frame": "the jar, the crack, the light through it",
+   "right": "treasure in jars of clay",
+   "wrong": "the light is the treasure: no coins",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Lit"
+   ],
+   "verse": "2 Corinthians 4:7"
+  },
+  {
+   "id": "mean.weakness.scripture2",
+   "kind": "meaning",
+   "shows": "weakness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A reed bent over at its middle, and a hand that props it instead of snapping it.",
+   "frame": "the reed, the hand",
+   "right": "a bruised reed he will not break",
+   "wrong": "the hand is gentle and whole",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "PlantKit"
+   ],
+   "verse": "Isaiah 42:3"
+  },
+  {
+   "id": "mean.weakness.scripture3",
+   "kind": "meaning",
+   "shows": "weakness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A camp of thousands on one hill; on the other, three hundred men holding only jars and trumpets.",
+   "frame": "both hills, the few with jars",
+   "right": "lest Israel boast",
+   "wrong": "counts are labelled, not counted",
+   "reverence": "ordinary",
+   "build": [
+    "planCrowd",
+    "UnitGrid",
+    "LandscapeShot"
+   ],
+   "verse": "Judges 7:2, 7"
+  },
+  {
+   "id": "mean.weakness.scripture4",
+   "kind": "meaning",
+   "shows": "weakness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Seven tall sons stand in a row; a prophet walks past them all toward a boy coming in from the field.",
+   "frame": "the row, the prophet's path, the small boy",
+   "right": "the Lord looks on the heart",
+   "wrong": "tallest first in the row",
+   "reverence": "holy",
+   "build": [
+    "castRig2027",
+    "LampRig"
+   ],
+   "verse": "1 Samuel 16:7"
+  },
+  {
+   "id": "mean.weakness.object",
+   "kind": "meaning",
+   "shows": "weakness",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "A lamp wick that only smokes is cupped by two hands and blown gently back to flame.",
+   "frame": "the wick, the hands",
+   "right": "a faintly burning wick he will not quench",
+   "wrong": "flame small and real",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "KitProp",
+    "Lit"
+   ],
+   "verse": "Isaiah 42:3"
+  },
+  {
+   "id": "mean.death.scripture",
+   "kind": "meaning",
+   "shows": "death",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Bronze doors lie flat and crossed on the ground with locks, bolts and keys scattered, light pouring over them.",
+   "frame": "the fallen doors, the scattered locks, the light",
+   "right": "he shatters the doors of bronze",
+   "wrong": "the Anastasis: Christ, if shown, stands on the doors, Adam and Eve raised by the wrist",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Spectacle",
+    "HeroSetShot"
+   ],
+   "verse": "Psalm 107:16"
+  },
+  {
+   "id": "mean.death.scripture2",
+   "kind": "meaning",
+   "shows": "death",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A bee crawls on a hand, its sting gone, and the hand does not flinch.",
+   "frame": "the bee, the hand",
+   "right": "where is your sting",
+   "wrong": "the bee picture is ours, the word is Paul's: say likeness",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "new drawing (small)"
+   ],
+   "verse": "1 Corinthians 15:55"
+  },
+  {
+   "id": "mean.death.scripture3",
+   "kind": "meaning",
+   "shows": "death",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man walks a narrow path through a dark ravine; a shepherd's staff is just visible ahead of him.",
+   "frame": "the ravine, the walker, the staff ahead",
+   "right": "the valley of the shadow of death",
+   "wrong": "dark with detail, never flat black",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "LandscapeShot",
+    "lightPlan"
+   ],
+   "verse": "Psalm 23:4"
+  },
+  {
+   "id": "mean.death.scripture4",
+   "kind": "meaning",
+   "shows": "death",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man bound in grave cloths stands in a tomb's doorway in daylight; hands begin to unwind him.",
+   "frame": "the figure wrapped, the doorway, the helping hands",
+   "right": "unbind him, and let him go",
+   "wrong": "calm, not a horror figure: face covered by a cloth, upright",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "TwoHands"
+   ],
+   "verse": "John 11:44"
+  },
+  {
+   "id": "mean.death.scripture5",
+   "kind": "meaning",
+   "shows": "death",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A handful of dust runs out between fingers and the wind takes it.",
+   "frame": "the hand, the dust in the wind",
+   "right": "to dust you shall return",
+   "wrong": "gentle, not grim",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "bakeAt"
+   ],
+   "verse": "Genesis 3:19"
+  },
+  {
+   "id": "mean.life.scripture",
+   "kind": "meaning",
+   "shows": "life",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A spring breaks out of dry ground at someone's feet and runs away down a cracked valley, green following it.",
+   "frame": "the spring, the dry ground, the green line",
+   "right": "a spring welling up to eternal life",
+   "wrong": "green must follow the water",
+   "reverence": "holy",
+   "build": [
+    "Fluids",
+    "LandscapeShot"
+   ],
+   "verse": "John 4:14"
+  },
+  {
+   "id": "mean.life.scripture2",
+   "kind": "meaning",
+   "shows": "life",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A cut branch lies grey on the ground; the same kind of branch on the vine is heavy with grapes.",
+   "frame": "the dead branch, the living branch, the vine",
+   "right": "apart from me you can do nothing",
+   "wrong": "both branches the same size",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "SplitCompare"
+   ],
+   "verse": "John 15:5"
+  },
+  {
+   "id": "mean.life.scripture3",
+   "kind": "meaning",
+   "shows": "life",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A river clear as glass runs down the middle of a city street, a fruiting tree on each bank.",
+   "frame": "the river, the trees, the street",
+   "right": "the river of the water of life",
+   "wrong": "a vision: label it as John's",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "PlantKit"
+   ],
+   "verse": "Revelation 22:1-2"
+  },
+  {
+   "id": "mean.life.scripture4",
+   "kind": "meaning",
+   "shows": "life",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Light from above falls on a figure of wet earth, and a breath of bright air moves across its face.",
+   "frame": "the light, the clay figure, the breath",
+   "right": "the breath of life",
+   "wrong": "no hands and no man for the Maker: light and air only",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "new drawing (medium)"
+   ],
+   "verse": "Genesis 2:7"
+  },
+  {
+   "id": "mean.life.scripture5",
+   "kind": "meaning",
+   "shows": "life",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A stump in bare ground with one green shoot rising from its side.",
+   "frame": "the stump, the shoot",
+   "right": "there is hope for a tree",
+   "wrong": "used also for Jesse's stump, Isaiah 11:1",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "LandscapeShot"
+   ],
+   "verse": "Job 14:7"
+  },
+  {
+   "id": "mean.hope.scripture",
+   "kind": "meaning",
+   "shows": "hope",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "People walking in a dark valley lift their faces as light breaks over the ridge ahead.",
+   "frame": "the walkers, the ridge, the first light on faces",
+   "right": "a great light",
+   "wrong": "brightness on skin only, no colour change",
+   "reverence": "holy",
+   "build": [
+    "planCrowd",
+    "LandscapeShot",
+    "lightPlan"
+   ],
+   "verse": "Isaiah 9:2"
+  },
+  {
+   "id": "mean.hope.scripture2",
+   "kind": "meaning",
+   "shows": "hope",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A farmer stands in a sown, bare field looking at clouds building in the west.",
+   "frame": "the farmer, the bare furrows, the clouds",
+   "right": "waiting for the early and the late rains",
+   "wrong": "rain comes from the west there",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "James 5:7"
+  },
+  {
+   "id": "mean.hope.scripture3",
+   "kind": "meaning",
+   "shows": "hope",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An old man in the temple court holds a six-week-old child and looks up.",
+   "frame": "the old man, the child, the mother's hands near",
+   "right": "my eyes have seen your salvation",
+   "wrong": "the Child calm; Simeon's joy is quiet",
+   "reverence": "holy",
+   "build": [
+    "TouchScene",
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 2:28-30"
+  },
+  {
+   "id": "mean.hope.scripture4",
+   "kind": "meaning",
+   "shows": "hope",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An eagle rises on still wings above a tired climber resting on a rock.",
+   "frame": "the eagle, the climber, the height",
+   "right": "they shall mount up with wings like eagles",
+   "wrong": "bird real, not heraldic",
+   "reverence": "ordinary",
+   "build": [
+    "Creatures",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Isaiah 40:31"
+  },
+  {
+   "id": "mean.hope.example",
+   "kind": "meaning",
+   "shows": "hope",
+   "device": "example",
+   "rung": "example",
+   "picture": "In a city under siege a man weighs out silver for a field he cannot visit.",
+   "frame": "the scales, the silver, the wall and smoke beyond",
+   "right": "houses and fields shall again be bought",
+   "wrong": "the siege is smoke far off, no fighting",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TwoHands",
+    "HeroSetShot"
+   ],
+   "verse": "Jeremiah 32:15"
+  },
+  {
+   "id": "mean.love.scripture",
+   "kind": "meaning",
+   "shows": "love",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A torrent pours over a small fire on a rock and the fire is still burning when the water has passed.",
+   "frame": "the fire, the water, the fire again",
+   "right": "many waters cannot quench love",
+   "wrong": "fire stays its own colour",
+   "reverence": "holy",
+   "build": [
+    "Fluids",
+    "Spectacle"
+   ],
+   "verse": "Song of Songs 8:7"
+  },
+  {
+   "id": "mean.love.scripture2",
+   "kind": "meaning",
+   "shows": "love",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A hen spreads her wings and chicks run in under them as a shadow crosses the yard.",
+   "frame": "the hen, the chicks, the passing shadow",
+   "right": "as a hen gathers her brood",
+   "wrong": "tender, not comic",
+   "reverence": "holy",
+   "build": [
+    "Creatures",
+    "HeroSetShot"
+   ],
+   "verse": "Matthew 23:37"
+  },
+  {
+   "id": "mean.love.scripture3",
+   "kind": "meaning",
+   "shows": "love",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man steps between a friend and a raised danger, arms out, back to the threat.",
+   "frame": "the friend behind, the shielding back",
+   "right": "lay down his life for his friends",
+   "wrong": "the threat stays shadow; no blow",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "Lit"
+   ],
+   "verse": "John 15:13"
+  },
+  {
+   "id": "mean.love.example",
+   "kind": "meaning",
+   "shows": "love",
+   "device": "example",
+   "rung": "example",
+   "picture": "A woman sits up all night beside a sick child's mat, changing a cloth on its forehead as the window goes from black to grey.",
+   "frame": "the mother, the child, the window",
+   "right": "love is patient",
+   "wrong": "ordinary love, plain and real",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027",
+    "lightPlan"
+   ],
+   "verse": "1 Corinthians 13:4"
+  },
+  {
+   "id": "mean.love.scripture4",
+   "kind": "meaning",
+   "shows": "love",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "From a cross seen only as its foot and a shadow on the ground, a line of sight joins a mother and a young man standing together.",
+   "frame": "the two below, the foot of the cross",
+   "right": "behold your mother",
+   "wrong": "the Crucified is not cropped as a body: only the foot of the wood",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "John 19:26-27"
+  },
+  {
+   "id": "mean.temptation.scripture",
+   "kind": "meaning",
+   "shows": "temptation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "In a stone desert a hungry man looks at round loaf-shaped stones; a shadow with no owner lies beside him.",
+   "frame": "the man, the stones, the shadow",
+   "right": "command these stones",
+   "wrong": "the tempter is only a shadow",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "LandscapeShot",
+    "Lit"
+   ],
+   "verse": "Matthew 4:3"
+  },
+  {
+   "id": "mean.temptation.scripture2",
+   "kind": "meaning",
+   "shows": "temptation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A hand reaches up into a tree toward fruit that catches the light.",
+   "frame": "the hand, the fruit, the leaves",
+   "right": "a delight to the eyes",
+   "wrong": "the fruit is not named an apple in the text",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "PlantKit"
+   ],
+   "verse": "Genesis 3:6"
+  },
+  {
+   "id": "mean.temptation.scripture3",
+   "kind": "meaning",
+   "shows": "temptation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A fish noses toward a baited hook, the line running up out of the frame.",
+   "frame": "the fish, the hook, the line",
+   "right": "lured and enticed by his own desire",
+   "wrong": "hooks of the period: plain bronze",
+   "reverence": "ordinary",
+   "build": [
+    "Creatures",
+    "new drawing (small)"
+   ],
+   "verse": "James 1:14"
+  },
+  {
+   "id": "mean.temptation.scripture4",
+   "kind": "meaning",
+   "shows": "temptation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A cloak is left in a grasping hand while its owner is already out of the door.",
+   "frame": "the hand with the cloak, the open door, a foot leaving",
+   "right": "he left his garment and fled",
+   "wrong": "the woman is a hand and a sleeve, no more",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "heldKit",
+    "HeroSetShot"
+   ],
+   "verse": "Genesis 39:12"
+  },
+  {
+   "id": "mean.temptation.scripture5",
+   "kind": "meaning",
+   "shows": "temptation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A wall of rock closes a narrow path, and beside it a small gap shows daylight.",
+   "frame": "the wall, the gap, the light",
+   "right": "the way of escape",
+   "wrong": "the gap must be findable in a second",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "lightPlan"
+   ],
+   "verse": "1 Corinthians 10:13"
+  },
+  {
+   "id": "mean.wisdom.scripture",
+   "kind": "meaning",
+   "shows": "wisdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Five lamps burn bright in a night procession; five others are dark and their carriers look at empty flasks.",
+   "frame": "ten girls, five lit lamps, five dark",
+   "right": "the wise took flasks of oil",
+   "wrong": "ten and five countable",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "heldKit",
+    "lightPlan"
+   ],
+   "verse": "Matthew 25:3-4"
+  },
+  {
+   "id": "mean.wisdom.scripture2",
+   "kind": "meaning",
+   "shows": "wisdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A line of ants carries grain past the feet of a man asleep against a wall in harvest sun.",
+   "frame": "the ants' line, the sleeper's feet",
+   "right": "go to the ant",
+   "wrong": "the text's own humour: light beats only",
+   "reverence": "light",
+   "build": [
+    "new drawing (small)",
+    "LampRig"
+   ],
+   "verse": "Proverbs 6:6"
+  },
+  {
+   "id": "mean.wisdom.scripture3",
+   "kind": "meaning",
+   "shows": "wisdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A path through dark hills grows lighter with each bend until its end is in full day.",
+   "frame": "the path, the growing light",
+   "right": "like the light of dawn",
+   "wrong": "light grows along the path, not everywhere",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "lightPlan"
+   ],
+   "verse": "Proverbs 4:18"
+  },
+  {
+   "id": "mean.wisdom.scripture4",
+   "kind": "meaning",
+   "shows": "wisdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A young king, asked what he wants, has gold, long life and victory offered as gleaming shapes and looks past them all.",
+   "frame": "the king, three gleaming things, his look beyond",
+   "right": "an understanding mind",
+   "wrong": "a dream: soft edges, label it",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "Spectacle"
+   ],
+   "verse": "1 Kings 3:9"
+  },
+  {
+   "id": "mean.folly.scripture",
+   "kind": "meaning",
+   "shows": "folly",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A rich farmer points proudly at bigger barns being built; the sun is at the horizon behind him.",
+   "frame": "the farmer, the barns, the setting sun",
+   "right": "fool, this night",
+   "wrong": "he is pleased, not wicked",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "new drawing (medium)",
+    "LandscapeShot"
+   ],
+   "verse": "Luke 12:18-20"
+  },
+  {
+   "id": "mean.folly.scripture2",
+   "kind": "meaning",
+   "shows": "folly",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A fine house on sand leans as a stream undercuts one corner; no one is inside.",
+   "frame": "the house, the sand, the stream",
+   "right": "built his house on the sand",
+   "wrong": "nobody in the house when it goes",
+   "reverence": "holy",
+   "build": [
+    "new drawing (medium)",
+    "LandscapeShot"
+   ],
+   "verse": "Matthew 7:26-27"
+  },
+  {
+   "id": "mean.folly.scripture3",
+   "kind": "meaning",
+   "shows": "folly",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man sits with his hand in the dish, too lazy to lift it to his mouth.",
+   "frame": "the man, the hand in the dish",
+   "right": "buries his hand in the dish",
+   "wrong": "the text's own joke: light beats only",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "KitProp"
+   ],
+   "verse": "Proverbs 26:15"
+  },
+  {
+   "id": "mean.folly.scripture4",
+   "kind": "meaning",
+   "shows": "folly",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A builder stares at a tower stopped at half height, his money bag turned inside out.",
+   "frame": "the half tower, the empty bag",
+   "right": "not able to finish",
+   "wrong": "neighbours may smile; he is not a clown",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "new drawing (medium)"
+   ],
+   "verse": "Luke 14:28-30"
+  },
+  {
+   "id": "mean.folly.shadow",
+   "kind": "meaning",
+   "shows": "folly",
+   "device": "shadow",
+   "rung": "metaphor",
+   "picture": "The lattice of his own window throws its shadow across a king like the bars of a cage.",
+   "frame": "the king whole, the bars of shadow across him and the floor, the light they come from",
+   "right": "caught by what he made himself",
+   "wrong": "the bars must cross the floor too, or they read as stripes on his robe",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "lightPlan",
+    "new drawing (small)"
+   ],
+   "verse": "Psalm 7:15"
+  },
+  {
+   "id": "mean.truth.scripture",
+   "kind": "meaning",
+   "shows": "truth",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A governor asks a question and turns away toward the door before any answer comes.",
+   "frame": "the governor turning, the silent prisoner",
+   "right": "what is truth",
+   "wrong": "Christ calm, level, silent",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "John 18:38"
+  },
+  {
+   "id": "mean.truth.scripture2",
+   "kind": "meaning",
+   "shows": "truth",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two marks on a doorpost: one cut deep in stone, one scrawled in chalk and half washed off by rain.",
+   "frame": "both marks, the rain",
+   "right": "truthful lips endure forever",
+   "wrong": "abstract: needs the proverb",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)",
+    "HeroSetShot"
+   ],
+   "verse": "Proverbs 12:19"
+  },
+  {
+   "id": "mean.truth.scripture3",
+   "kind": "meaning",
+   "shows": "truth",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A lamp is held low over a dark path and shows a pit one step ahead.",
+   "frame": "the lamp, the path, the pit's edge",
+   "right": "a lamp to my feet",
+   "wrong": "the lamp shows one step, not the whole road",
+   "reverence": "holy",
+   "build": [
+    "heldKit",
+    "lightPlan",
+    "LampRig"
+   ],
+   "verse": "Psalm 119:105"
+  },
+  {
+   "id": "mean.truth.object",
+   "kind": "meaning",
+   "shows": "truth",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "A plumb line hangs dead straight against a wall that leans.",
+   "frame": "the line, the weight, the leaning wall",
+   "right": "a plumb line in the midst of my people",
+   "wrong": "wall must lean visibly",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "HeroSetShot"
+   ],
+   "verse": "Amos 7:7-8"
+  },
+  {
+   "id": "mean.peace.scripture",
+   "kind": "meaning",
+   "shows": "peace",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A smith hammers a sword blade flat into a ploughshare, other blades waiting in a heap.",
+   "frame": "the smith, the blade becoming a share, the heap",
+   "right": "swords into ploughshares",
+   "wrong": "the change is shown mid-way",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "KitProp"
+   ],
+   "verse": "Isaiah 2:4"
+  },
+  {
+   "id": "mean.peace.scripture2",
+   "kind": "meaning",
+   "shows": "peace",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A wolf lies in the grass beside a lamb, and a small child walks ahead of them.",
+   "frame": "the wolf, the lamb, the child",
+   "right": "the wolf shall dwell with the lamb",
+   "wrong": "animals real, not cartoon friends",
+   "reverence": "holy",
+   "build": [
+    "QuadAnimal",
+    "castRig2027",
+    "LandscapeShot"
+   ],
+   "verse": "Isaiah 11:6"
+  },
+  {
+   "id": "mean.peace.scripture3",
+   "kind": "meaning",
+   "shows": "peace",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man sits in the shade of his own vine and fig tree, door open, no wall round the garden.",
+   "frame": "the man, the vine, the open door",
+   "right": "none shall make them afraid",
+   "wrong": "the missing wall is the point",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "PlantKit",
+    "HeroSetShot"
+   ],
+   "verse": "Micah 4:4"
+  },
+  {
+   "id": "mean.peace.scripture4",
+   "kind": "meaning",
+   "shows": "peace",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Sheep drink at a pool so still that the hills stand in it upside down.",
+   "frame": "the sheep, the pool, the mirrored hills",
+   "right": "beside still waters",
+   "wrong": "water flat as glass",
+   "reverence": "holy",
+   "build": [
+    "QuadAnimal",
+    "PremiumWater",
+    "LandscapeShot"
+   ],
+   "verse": "Psalm 23:2"
+  },
+  {
+   "id": "mean.peace.result",
+   "kind": "meaning",
+   "shows": "peace",
+   "device": "result",
+   "rung": "literal",
+   "picture": "Two brothers who parted as enemies hold each other on a road, their herds mingling behind them.",
+   "frame": "the embrace, the mingled herds",
+   "right": "Esau ran to meet him",
+   "wrong": "faces glad and wet",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "QuadAnimal",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 33:4"
+  },
+  {
+   "id": "mean.joy.scripture",
+   "kind": "meaning",
+   "shows": "joy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A dark window at night with a bowed head beside it; the same window at sunrise with the head lifted.",
+   "frame": "the same window twice",
+   "right": "joy comes with the morning",
+   "wrong": "identical frame",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "LampRig",
+    "lightPlan"
+   ],
+   "verse": "Psalm 30:5"
+  },
+  {
+   "id": "mean.joy.scripture2",
+   "kind": "meaning",
+   "shows": "joy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A sower walks out weeping with a seed bag; the same figure comes back at harvest with sheaves on one shoulder.",
+   "frame": "the same path, the bag, the sheaves",
+   "right": "sow in tears, reap with shouts of joy",
+   "wrong": "one person: keep one colour",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "heldKit",
+    "LandscapeShot"
+   ],
+   "verse": "Psalm 126:5-6"
+  },
+  {
+   "id": "mean.joy.scripture3",
+   "kind": "meaning",
+   "shows": "joy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Shepherds on a night hill shield their eyes as the whole sky brightens above the flock.",
+   "frame": "the shepherds, the sheep, the bright sky",
+   "right": "good news of great joy",
+   "wrong": "angels as light or calm figures, no rings",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "QuadAnimal",
+    "LampRig"
+   ],
+   "verse": "Luke 2:9-10"
+  },
+  {
+   "id": "mean.joy.scripture4",
+   "kind": "meaning",
+   "shows": "joy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A chariot rolls on down a desert road beside a pool, its passenger wet-haired and laughing, a scroll on his knee.",
+   "frame": "the chariot, the pool, the scroll",
+   "right": "he went on his way rejoicing",
+   "wrong": "an Ethiopian court official: dress and skin true",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "LandscapeShot"
+   ],
+   "verse": "Acts 8:39"
+  },
+  {
+   "id": "mean.comfort.scripture",
+   "kind": "meaning",
+   "shows": "comfort",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A hand wipes a tear from a cheek with the side of a thumb.",
+   "frame": "the hand, the cheek, the tear",
+   "right": "he will wipe away every tear",
+   "wrong": "the hand is gentle; whose hand is light or unseen",
+   "reverence": "holy",
+   "build": [
+    "TouchScene",
+    "TwoHands"
+   ],
+   "verse": "Revelation 21:4"
+  },
+  {
+   "id": "mean.comfort.scripture2",
+   "kind": "meaning",
+   "shows": "comfort",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A small leather flask hangs by a lamp, and one clear drop falls into its open neck.",
+   "frame": "the flask, the drop, the lamp",
+   "right": "put my tears in your bottle",
+   "wrong": "the word means a skin bottle, not glass; say it is a likeness",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Lit"
+   ],
+   "verse": "Psalm 56:8"
+  },
+  {
+   "id": "mean.comfort.scripture3",
+   "kind": "meaning",
+   "shows": "comfort",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A mother holds a crying child against her shoulder and rocks, her eyes shut.",
+   "frame": "the mother, the child, her hand on its back",
+   "right": "as one whom his mother comforts",
+   "wrong": "plain and warm",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027"
+   ],
+   "verse": "Isaiah 66:13"
+  },
+  {
+   "id": "mean.comfort.scripture4",
+   "kind": "meaning",
+   "shows": "comfort",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Friends sit on the ground beside a grieving man for days and say nothing.",
+   "frame": "the row of seated men, the silence",
+   "right": "no one spoke a word to him",
+   "wrong": "sitting, not standing over him",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "LampRig"
+   ],
+   "verse": "Job 2:13"
+  },
+  {
+   "id": "mean.anger.scripture",
+   "kind": "meaning",
+   "shows": "anger",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two men stand with their backs to each other on a roof while the sun touches the horizon.",
+   "frame": "the two backs, the sun",
+   "right": "do not let the sun go down on your anger",
+   "wrong": "sun low and clear",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Ephesians 4:26"
+  },
+  {
+   "id": "mean.anger.scripture2",
+   "kind": "meaning",
+   "shows": "anger",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A shouting man's raised fist comes slowly down as the other answers with an open hand.",
+   "frame": "the fist, the open hand, both faces",
+   "right": "a soft answer turns away wrath",
+   "wrong": "only the speaker's mouth moves",
+   "reverence": "ordinary",
+   "build": [
+    "conversation",
+    "LampRig"
+   ],
+   "verse": "Proverbs 15:1"
+  },
+  {
+   "id": "mean.anger.scripture3",
+   "kind": "meaning",
+   "shows": "anger",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A farmer's face falls as he looks from his own offering of grain to his brother's across the field.",
+   "frame": "the fallen face, the two offerings far",
+   "right": "why has your face fallen",
+   "wrong": "no blow: the story stops at the face",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 4:5-6"
+  },
+  {
+   "id": "mean.anger.object",
+   "kind": "meaning",
+   "shows": "anger",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "A clay pot on a fire boils over and puts its own fire out.",
+   "frame": "the pot, the froth, the hissing coals",
+   "right": "anger that harms the angry one",
+   "wrong": "our own likeness: the line must say so",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "Fluids"
+   ],
+   "verse": "Proverbs 29:11"
+  },
+  {
+   "id": "mean.judgement.scripture",
+   "kind": "meaning",
+   "shows": "judgement",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Wheat and weeds grow tangled in one field while a farmer holds back a servant's sickle.",
+   "frame": "the mixed field, the farmer's staying hand",
+   "right": "let both grow until the harvest",
+   "wrong": "the two plants look alike until the ear forms",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot",
+    "PlantKit"
+   ],
+   "verse": "Matthew 13:30"
+  },
+  {
+   "id": "mean.judgement.scripture2",
+   "kind": "meaning",
+   "shows": "judgement",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An axe leans against the foot of a fruit tree that has leaves and no fruit.",
+   "frame": "the axe, the root, the bare branches",
+   "right": "the axe is laid to the root",
+   "wrong": "the axe rests: the blow is not shown",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "PlantKit"
+   ],
+   "verse": "Matthew 3:10"
+  },
+  {
+   "id": "mean.judgement.scripture3",
+   "kind": "meaning",
+   "shows": "judgement",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A gardener kneels digging round a barren fig tree while the owner waits with folded arms.",
+   "frame": "the gardener, the tree, the owner",
+   "right": "leave it this year also",
+   "wrong": "mercy inside judgement: both men calm",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "PlantKit"
+   ],
+   "verse": "Luke 13:8-9"
+  },
+  {
+   "id": "mean.judgement.scripture4",
+   "kind": "meaning",
+   "shows": "judgement",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A scoop of grain is levelled with a stick, and the same scoop is then held out to the seller.",
+   "frame": "the scoop, the levelling stick, the second hand",
+   "right": "the measure you use",
+   "wrong": "a period dry measure, not a jug",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "TwoHands"
+   ],
+   "verse": "Matthew 7:2"
+  },
+  {
+   "id": "mean.judgement.scripture5",
+   "kind": "meaning",
+   "shows": "judgement",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Great scrolls lie open along a stone table, their columns lit from above, and a silent crowd stands small beyond them.",
+   "frame": "the open scrolls, the light, the small crowd",
+   "right": "the books were opened",
+   "wrong": "no judge drawn: light only; 'books' in the first century are scrolls",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "planCrowd",
+    "lightPlan"
+   ],
+   "verse": "Revelation 20:12"
+  },
+  {
+   "id": "mean.adoption.scripture",
+   "kind": "meaning",
+   "shows": "adoption",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A crippled young man is carried to a king's table and seated among the princes.",
+   "frame": "the king's table, the princes, the newcomer being seated",
+   "right": "he ate at the king's table like one of his sons",
+   "wrong": "his feet are simply still; no mockery",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "TouchScene",
+    "scatterRoom"
+   ],
+   "verse": "2 Samuel 9:11"
+  },
+  {
+   "id": "mean.adoption.scripture2",
+   "kind": "meaning",
+   "shows": "adoption",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A princess lifts a crying baby out of a pitch-covered basket among river reeds.",
+   "frame": "the princess, the basket, the reeds",
+   "right": "she took him as her son",
+   "wrong": "Egyptian New Kingdom dress",
+   "reverence": "holy",
+   "build": [
+    "TouchScene",
+    "LampRig",
+    "PlantKit"
+   ],
+   "verse": "Exodus 2:10"
+  },
+  {
+   "id": "mean.adoption.scripture3",
+   "kind": "meaning",
+   "shows": "adoption",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A wild olive shoot is bound into a slit in an old cultivated trunk, sap bright at the join.",
+   "frame": "the old trunk, the grafted shoot, the binding",
+   "right": "grafted in among the others",
+   "wrong": "the join must be close and clear",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "TwoHands"
+   ],
+   "verse": "Romans 11:17"
+  },
+  {
+   "id": "mean.adoption.scripture4",
+   "kind": "meaning",
+   "shows": "adoption",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A small child at a doorway reaches both arms up and a father's hands come down to meet them.",
+   "frame": "the child, the reaching arms, the father's hands",
+   "right": "we cry, Abba, Father",
+   "wrong": "a human father and child stand for it",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027"
+   ],
+   "verse": "Romans 8:15"
+  },
+  {
+   "id": "mean.adoption.evidence",
+   "kind": "meaning",
+   "shows": "adoption",
+   "device": "evidence",
+   "rung": "evidence",
+   "picture": "A family list where a new name is written in at the end of the line in fresh ink.",
+   "frame": "the list, the fresh name",
+   "right": "no longer a slave, but a son and heir",
+   "wrong": "the names readable",
+   "reverence": "holy",
+   "build": [
+    "FamilyTree",
+    "KeyWord"
+   ],
+   "verse": "Galatians 4:7"
+  },
+  {
+   "id": "mean.exile.scripture",
+   "kind": "meaning",
+   "shows": "exile",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Small harps hang in the branches of poplars beside a broad foreign river; people sit below with bowed heads.",
+   "frame": "the harps in the trees, the river, the seated people",
+   "right": "by the waters of Babylon",
+   "wrong": "no ropes on anyone: grief is enough",
+   "reverence": "ordinary",
+   "build": [
+    "PlantKit",
+    "castRig2027",
+    "LandscapeShot"
+   ],
+   "verse": "Psalm 137:1-2"
+  },
+  {
+   "id": "mean.exile.scripture2",
+   "kind": "meaning",
+   "shows": "exile",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man kneels at an upstairs window that stands open toward the west, a strange city below.",
+   "frame": "the man, the open window, the foreign roofs",
+   "right": "windows open toward Jerusalem",
+   "wrong": "the direction matters: say it",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Daniel 6:10"
+  },
+  {
+   "id": "mean.exile.scripture3",
+   "kind": "meaning",
+   "shows": "exile",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two figures in skins walk away from a garden whose gate is barred by a turning blade of flame.",
+   "frame": "the two walking, the gate, the flame",
+   "right": "he drove out the man",
+   "wrong": "the guard is flame and light",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "Spectacle",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 3:23-24"
+  },
+  {
+   "id": "mean.exile.scripture4",
+   "kind": "meaning",
+   "shows": "exile",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A city gate with no one in it, weeds in the roadway, a jackal crossing.",
+   "frame": "the gate, the weeds, the animal",
+   "right": "how lonely sits the city",
+   "wrong": "empty must look abandoned, not unfinished",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "QuadAnimal"
+   ],
+   "verse": "Lamentations 1:1"
+  },
+  {
+   "id": "mean.exile.scripture5",
+   "kind": "meaning",
+   "shows": "exile",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "In a foreign town an exile plants a young vine by a mud-brick house he has just built.",
+   "frame": "the planter, the vine, the new house",
+   "right": "build houses and plant gardens",
+   "wrong": "hope inside exile",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "PlantKit"
+   ],
+   "verse": "Jeremiah 29:5"
+  },
+  {
+   "id": "mean.restoration.scripture",
+   "kind": "meaning",
+   "shows": "restoration",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Men set stones on a broken city wall with one hand, a sword hanging ready at each belt.",
+   "frame": "the builders, the wall's gap closing, the belted swords",
+   "right": "each with his sword at his side",
+   "wrong": "no fighting shown",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "HeroSetShot"
+   ],
+   "verse": "Nehemiah 4:18"
+  },
+  {
+   "id": "mean.restoration.scripture2",
+   "kind": "meaning",
+   "shows": "restoration",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A long line of people with bundles comes over a ridge laughing, the ruins of a city ahead in the sun.",
+   "frame": "the line, the laughter, the far ruins",
+   "right": "we were like those who dream",
+   "wrong": "glad faces, tired feet",
+   "reverence": "ordinary",
+   "build": [
+    "planCrowd",
+    "LandscapeShot"
+   ],
+   "verse": "Psalm 126:1-2"
+  },
+  {
+   "id": "mean.restoration.scripture3",
+   "kind": "meaning",
+   "shows": "restoration",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A field stripped to bare stalks in one panel; the same field heavy with grain in the next.",
+   "frame": "the same field twice",
+   "right": "the years that the locust has eaten",
+   "wrong": "identical frame",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "SplitCompare"
+   ],
+   "verse": "Joel 2:25"
+  },
+  {
+   "id": "mean.restoration.scripture4",
+   "kind": "meaning",
+   "shows": "restoration",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An old woman sits with a baby on her lap while neighbours crowd her doorway smiling.",
+   "frame": "the old woman, the baby, the neighbours",
+   "right": "a restorer of life",
+   "wrong": "Naomi's joy: quiet",
+   "reverence": "holy",
+   "build": [
+    "TouchScene",
+    "castRig2027"
+   ],
+   "verse": "Ruth 4:15-16"
+  },
+  {
+   "id": "mean.restoration.scripture5",
+   "kind": "meaning",
+   "shows": "restoration",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A straight raised road runs through a desert, valleys filled and hills cut for it.",
+   "frame": "the road, the cut hill, the filled valley",
+   "right": "prepare the way of the Lord",
+   "wrong": "no modern machinery",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "new drawing (medium)"
+   ],
+   "verse": "Isaiah 40:3-4"
+  },
+  {
+   "id": "mean.envy.scripture",
+   "kind": "meaning",
+   "shows": "envy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Ten brothers in plain wool watch a boy in a long coloured coat cross a field toward them.",
+   "frame": "the ten, their looks, the bright coat",
+   "right": "they hated him",
+   "wrong": "countable: enough brothers to feel many",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 37:4"
+  },
+  {
+   "id": "mean.envy.scripture2",
+   "kind": "meaning",
+   "shows": "envy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A king on a balcony watches a young captain cheered in the street, his hand tightening on a spear.",
+   "frame": "the king's face, the hand, the cheering below",
+   "right": "Saul eyed David from that day",
+   "wrong": "the spear stays in the hand",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "planCrowd"
+   ],
+   "verse": "1 Samuel 18:8-9"
+  },
+  {
+   "id": "mean.envy.scripture3",
+   "kind": "meaning",
+   "shows": "envy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Workers hold their day's coin and glare sideways at another man's identical coin.",
+   "frame": "two hands with the same coin, the glare",
+   "right": "is your eye evil because I am generous",
+   "wrong": "both coins the same size",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "castRig2027"
+   ],
+   "verse": "Matthew 20:15"
+  },
+  {
+   "id": "mean.envy.scripture4",
+   "kind": "meaning",
+   "shows": "envy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An elder son stands in the dark field outside a lit house, music and shadows of dancers on its wall.",
+   "frame": "the son's back, the lit house, the dancing shadows",
+   "right": "he was angry and refused to go in",
+   "wrong": "the father comes out next",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "Luke 15:28"
+  },
+  {
+   "id": "mean.greed.scripture",
+   "kind": "meaning",
+   "shows": "greed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Fine robes in a chest with moth holes through them, a rusted lock, a gap in the wall behind.",
+   "frame": "the holed cloth, the rust, the broken wall",
+   "right": "where moth and rust destroy",
+   "wrong": "three things: light the cloth first",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "HeroSetShot"
+   ],
+   "verse": "Matthew 6:19"
+  },
+  {
+   "id": "mean.greed.scripture2",
+   "kind": "meaning",
+   "shows": "greed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man tries to bow to two lords at once, one hand toward each, and is pulled apart at the middle of the road.",
+   "frame": "the man, the two lords at each side",
+   "right": "no one can serve two masters",
+   "wrong": "lords are ordinary men: no figure for God",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TouchScene"
+   ],
+   "verse": "Matthew 6:24"
+  },
+  {
+   "id": "mean.greed.scripture3",
+   "kind": "meaning",
+   "shows": "greed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A fine cloak, silver and a bar of gold lie in a hole under a tent floor.",
+   "frame": "the hole, the three stolen things, the tent",
+   "right": "I coveted them and took them",
+   "wrong": "Achan's hoard: the things only",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "new drawing (small)"
+   ],
+   "verse": "Joshua 7:21"
+  },
+  {
+   "id": "mean.greed.scripture4",
+   "kind": "meaning",
+   "shows": "greed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A well-dressed young man walks away with his head down, a purse heavy at his belt.",
+   "frame": "his back, the purse, the road",
+   "right": "he went away sorrowful",
+   "wrong": "sorrow, not a sneer",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "heldKit"
+   ],
+   "verse": "Mark 10:22"
+  },
+  {
+   "id": "mean.greed.scripture5",
+   "kind": "meaning",
+   "shows": "greed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A king lies on his bed with his face to the wall; through the window a neighbour's small vineyard.",
+   "frame": "the king, the window, the vineyard",
+   "right": "Naboth's vineyard",
+   "wrong": "sulking, not comic: it ends in murder",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "PlantKit"
+   ],
+   "verse": "1 Kings 21:4"
+  },
+  {
+   "id": "mean.generosity.scripture",
+   "kind": "meaning",
+   "shows": "generosity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Grain is pressed down in a measure, shaken, and poured running over into a held-out fold of a robe.",
+   "frame": "the measure, the overflow, the fold",
+   "right": "pressed down, shaken together, running over",
+   "wrong": "the overflow must spill",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "bakeAt",
+    "KitProp"
+   ],
+   "verse": "Luke 6:38"
+  },
+  {
+   "id": "mean.generosity.scripture2",
+   "kind": "meaning",
+   "shows": "generosity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A broken stone jar on the floor, oil spreading; every guest turns as the scent reaches them.",
+   "frame": "the broken jar, the oil, the turning heads",
+   "right": "the house was filled with the fragrance",
+   "wrong": "scent cannot be drawn: heads turn in order",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Fluids",
+    "castRig2027"
+   ],
+   "verse": "Mark 14:3; John 12:3"
+  },
+  {
+   "id": "mean.generosity.scripture3",
+   "kind": "meaning",
+   "shows": "generosity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man lays the whole price of a field at the feet of others and steps back empty-handed.",
+   "frame": "the money on the ground, the stepping back",
+   "right": "he sold a field",
+   "wrong": "apostles' feet only, at the frame's edge",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "LampRig"
+   ],
+   "verse": "Acts 4:36-37"
+  },
+  {
+   "id": "mean.generosity.split",
+   "kind": "meaning",
+   "shows": "generosity",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "A thin handful of seed and a thin crop; a full sweep of seed and a field standing thick.",
+   "frame": "two sowings, two fields",
+   "right": "whoever sows bountifully",
+   "wrong": "both panels the same framing",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "TwoHands",
+    "LandscapeShot"
+   ],
+   "verse": "2 Corinthians 9:6"
+  },
+  {
+   "id": "mean.riches-and-poverty.scripture",
+   "kind": "meaning",
+   "shows": "riches and poverty",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A camel stands with its nose at the eye of a sewing needle held up in two fingers.",
+   "frame": "the camel, the needle, the fingers",
+   "right": "easier for a camel",
+   "wrong": "the Lord's own exaggeration: a light beat, kept short",
+   "reverence": "light",
+   "build": [
+    "QuadAnimal",
+    "TwoHands"
+   ],
+   "verse": "Matthew 19:24"
+  },
+  {
+   "id": "mean.riches-and-poverty.scripture2",
+   "kind": "meaning",
+   "shows": "riches and poverty",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A beggar lies at a rich man's gate while dogs sit by him; through the gate a table gleams.",
+   "frame": "the beggar covered, the dogs, the bright table",
+   "right": "at his gate was laid a poor man",
+   "wrong": "sores never shown: he is wrapped",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "HeroSetShot"
+   ],
+   "verse": "Luke 16:20-21"
+  },
+  {
+   "id": "mean.riches-and-poverty.scripture3",
+   "kind": "meaning",
+   "shows": "riches and poverty",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two men enter a gathering: a gold ring and fine robe is shown to a cushion, a shabby cloak to the floor by a footstool.",
+   "frame": "both arrivals, the cushion, the floor place",
+   "right": "sit here at my feet",
+   "wrong": "the poor man keeps his dignity",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "scatterRoom"
+   ],
+   "verse": "James 2:2-3"
+  },
+  {
+   "id": "mean.riches-and-poverty.scripture4",
+   "kind": "meaning",
+   "shows": "riches and poverty",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A purse with a hole in it lets coins fall behind a walking man who does not notice.",
+   "frame": "the purse, the falling coins, the trail",
+   "right": "a bag with holes",
+   "wrong": "Haggai's picture: say it is the prophet's",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "dropAt"
+   ],
+   "verse": "Haggai 1:6"
+  },
+  {
+   "id": "mean.freedom.scripture",
+   "kind": "meaning",
+   "shows": "freedom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A fowler's snare lies snapped in the grass and a small bird is already high above it.",
+   "frame": "the broken snare, the bird rising",
+   "right": "the snare is broken and we have escaped",
+   "wrong": "the bird small but bright",
+   "reverence": "holy",
+   "build": [
+    "Creatures",
+    "new drawing (small)"
+   ],
+   "verse": "Psalm 124:7"
+  },
+  {
+   "id": "mean.freedom.scripture2",
+   "kind": "meaning",
+   "shows": "freedom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An ox yoke lies split on the ground beside a road; the oxen graze free in the distance.",
+   "frame": "the broken yoke, the grazing oxen",
+   "right": "do not submit again to a yoke",
+   "wrong": "a yoke on the ground, never on a person",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "QuadAnimal",
+    "LandscapeShot"
+   ],
+   "verse": "Galatians 5:1"
+  },
+  {
+   "id": "mean.freedom.scripture3",
+   "kind": "meaning",
+   "shows": "freedom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A prison's inner door and outer gate stand open in a line, morning beyond the last.",
+   "frame": "the doors in a row, the daylight at the end",
+   "right": "liberty to the captives",
+   "wrong": "the cell is empty: no prisoners shown",
+   "reverence": "holy",
+   "build": [
+    "SeenThrough",
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "Luke 4:18"
+  },
+  {
+   "id": "mean.sacrifice.scripture",
+   "kind": "meaning",
+   "shows": "sacrifice",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A ram stands caught by its horns in a thorn bush beside a rough stone altar.",
+   "frame": "the ram, the thicket, the altar",
+   "right": "the Lord will provide",
+   "wrong": "Abraham and Isaac may be small beyond",
+   "reverence": "holy",
+   "build": [
+    "QuadAnimal",
+    "PlantKit",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 22:13-14"
+  },
+  {
+   "id": "mean.sacrifice.scripture2",
+   "kind": "meaning",
+   "shows": "sacrifice",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man by a river points, and where he points a figure walks alone along the bank toward the crowd.",
+   "frame": "the pointing arm, the lone figure",
+   "right": "behold, the Lamb of God",
+   "wrong": "Christ is a man walking, not a drawn lamb",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "PremiumWater"
+   ],
+   "verse": "John 1:29"
+  },
+  {
+   "id": "mean.sacrifice.scripture3",
+   "kind": "meaning",
+   "shows": "sacrifice",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A king pushes a free gift of oxen back toward a farmer and holds out silver instead.",
+   "frame": "the king's refusing hand, the silver, the oxen",
+   "right": "I will not offer what costs me nothing",
+   "wrong": "both men level",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "LampRig",
+    "QuadAnimal"
+   ],
+   "verse": "2 Samuel 24:24"
+  },
+  {
+   "id": "mean.sacrifice.scripture4",
+   "kind": "meaning",
+   "shows": "sacrifice",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A priest stands at an altar day after day in four small panels; in a fifth, a seat is taken and the altar is still.",
+   "frame": "the repeated priest, the one seat",
+   "right": "once for all",
+   "wrong": "Hebrews' contrast: needs the verse",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "LampRig"
+   ],
+   "verse": "Hebrews 10:11-12"
+  },
+  {
+   "id": "mean.ransom.scripture",
+   "kind": "meaning",
+   "shows": "ransom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "At a town gate before seated elders one man hands his sandal to another.",
+   "frame": "the sandal, both men, the elders",
+   "right": "the custom of redeeming",
+   "wrong": "the sandal custom needs one line",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "Ruth 4:7-8"
+  },
+  {
+   "id": "mean.ransom.scripture2",
+   "kind": "meaning",
+   "shows": "ransom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A hand with a bunch of hyssop marks the lintel and both posts of a door at dusk.",
+   "frame": "the hand, the hyssop, the marked doorframe",
+   "right": "when I see the blood, I will pass over",
+   "wrong": "a dark mark on wood, never a dripping one",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "HeroSetShot"
+   ],
+   "verse": "Exodus 12:7, 13"
+  },
+  {
+   "id": "mean.ransom.scripture3",
+   "kind": "meaning",
+   "shows": "ransom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Scales with silver and gold in one pan; the pan does not move, and beyond it a lamb stands in the light.",
+   "frame": "the scales, the unmoved pan, the lamb",
+   "right": "not with silver or gold",
+   "wrong": "a likeness built from the verse: say so",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "QuadAnimal",
+    "Lit"
+   ],
+   "verse": "1 Peter 1:18-19"
+  },
+  {
+   "id": "mean.ransom.scripture4",
+   "kind": "meaning",
+   "shows": "ransom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man counts out silver and measures barley to bring home the wife who left him.",
+   "frame": "the silver, the barley, her bundle",
+   "right": "so I bought her",
+   "wrong": "Hosea's wife keeps her dignity",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "KitProp",
+    "LampRig"
+   ],
+   "verse": "Hosea 3:2"
+  },
+  {
+   "id": "mean.salvation.scripture",
+   "kind": "meaning",
+   "shows": "salvation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man is drawn up out of a muddy pit by a rope and set on a flat rock in daylight.",
+   "frame": "the pit's mouth, the man rising, the rock",
+   "right": "out of the miry bog, my feet upon a rock",
+   "wrong": "the puller is hands and light at the edge",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "LandscapeShot"
+   ],
+   "verse": "Psalm 40:2"
+  },
+  {
+   "id": "mean.salvation.scripture2",
+   "kind": "meaning",
+   "shows": "salvation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A great door in the side of a ship closes from outside as the first rain falls.",
+   "frame": "the door, the rain, the dark sky",
+   "right": "the Lord shut him in",
+   "wrong": "no hand drawn: the door moves",
+   "reverence": "holy",
+   "build": [
+    "new drawing (large)",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 7:16"
+  },
+  {
+   "id": "mean.salvation.scripture3",
+   "kind": "meaning",
+   "shows": "salvation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A bronze serpent on a pole stands in a camp; people on mats turn their faces up to it.",
+   "frame": "the pole, the turned faces",
+   "right": "as Moses lifted up the serpent",
+   "wrong": "the bitten are resting, not writhing",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "castRig2027",
+    "LandscapeShot"
+   ],
+   "verse": "John 3:14"
+  },
+  {
+   "id": "mean.salvation.scripture4",
+   "kind": "meaning",
+   "shows": "salvation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A jailer with a torch kneels shaking before two prisoners who are still in their cell, the doors all open.",
+   "frame": "the jailer, the two men, the open doors",
+   "right": "what must I do to be saved",
+   "wrong": "Paul and Silas calm",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "Acts 16:29-30"
+  },
+  {
+   "id": "mean.resurrection.scripture",
+   "kind": "meaning",
+   "shows": "resurrection",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "At a table in an inn, hands break bread; two travellers' eyes go wide; then the third place is empty.",
+   "frame": "the breaking hands, the two faces, the empty place",
+   "right": "their eyes were opened",
+   "wrong": "not a ghost fade: He is simply gone in the next picture",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "LampRig",
+    "scatterRoom"
+   ],
+   "verse": "Luke 24:30-31"
+  },
+  {
+   "id": "mean.resurrection.scripture2",
+   "kind": "meaning",
+   "shows": "resurrection",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A weeping woman in a garden turns at the sound of her name.",
+   "frame": "the woman turning, the gardener's figure at the edge",
+   "right": "Mary",
+   "wrong": "the risen Lord calm, whole, in morning light",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "John 20:16"
+  },
+  {
+   "id": "mean.resurrection.scripture3",
+   "kind": "meaning",
+   "shows": "resurrection",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A first sheaf of barley is lifted before the altar while the whole field behind still stands uncut.",
+   "frame": "the sheaf, the standing field",
+   "right": "the firstfruits of those who have fallen asleep",
+   "wrong": "the field is the rest of us: say it",
+   "reverence": "holy",
+   "build": [
+    "heldKit",
+    "LandscapeShot"
+   ],
+   "verse": "1 Corinthians 15:20"
+  },
+  {
+   "id": "mean.resurrection.scripture4",
+   "kind": "meaning",
+   "shows": "resurrection",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A great stone lies rolled away with a figure in white seated on it; the guards lie still, as if dead.",
+   "frame": "the stone, the seated angel, the guards",
+   "right": "he is not here",
+   "wrong": "angel calm and bright, no rings",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "Spectacle"
+   ],
+   "verse": "Matthew 28:2-6"
+  },
+  {
+   "id": "mean.eternity.scripture",
+   "kind": "meaning",
+   "shows": "eternity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A flower in a field drops its petals; behind it, words cut in rock stand unchanged.",
+   "frame": "the flower, the falling petals, the cut words",
+   "right": "the word of our God will stand forever",
+   "wrong": "the words must be readable",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "KeyWord"
+   ],
+   "verse": "Isaiah 40:8"
+  },
+  {
+   "id": "mean.eternity.scripture2",
+   "kind": "meaning",
+   "shows": "eternity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A city with open gates and no lamps anywhere, yet every street is bright.",
+   "frame": "the gates open, the lit streets, no sun in the sky",
+   "right": "they need no light of lamp or sun",
+   "wrong": "a vision: label it John's",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "Revelation 22:5"
+  },
+  {
+   "id": "mean.eternity.split",
+   "kind": "meaning",
+   "shows": "eternity",
+   "device": "split",
+   "rung": "comparison",
+   "picture": "Two bars run side by side off the edge of the picture, equal, with no end shown.",
+   "frame": "both bars, the frame edge",
+   "right": "the same word for life and for punishment",
+   "wrong": "label readings that are debated",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "Compare"
+   ],
+   "verse": "Matthew 25:46"
+  },
+  {
+   "id": "mean.eternity.scripture3",
+   "kind": "meaning",
+   "shows": "eternity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Mountains rise and wear down like waves while one light above them does not change.",
+   "frame": "the mountains at three ages, the steady light",
+   "right": "from everlasting to everlasting",
+   "wrong": "three ages in one frame: keep it simple",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "SplitCompare"
+   ],
+   "verse": "Psalm 90:2"
+  },
+  {
+   "id": "mean.kingdom.scripture",
+   "kind": "meaning",
+   "shows": "kingdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A great garden plant with birds settling in its branches, and on a palm in front the tiny seed it came from.",
+   "frame": "the plant, the birds, the seed on the palm",
+   "right": "the smallest of all seeds",
+   "wrong": "mustard is a tall garden plant, not an oak",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "Creatures",
+    "TwoHands"
+   ],
+   "verse": "Matthew 13:31-32"
+  },
+  {
+   "id": "mean.kingdom.scripture2",
+   "kind": "meaning",
+   "shows": "kingdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A farmer sleeps under a tree while behind him green blades stand a hand high in the field he sowed.",
+   "frame": "the sleeper, the new green",
+   "right": "the seed sprouts, he knows not how",
+   "wrong": "restful, not lazy",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Mark 4:26-27"
+  },
+  {
+   "id": "mean.kingdom.scripture3",
+   "kind": "meaning",
+   "shows": "kingdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A dragnet is sorted on a beach: good fish into baskets, the rest thrown back.",
+   "frame": "the net, the two piles, the sorting hands",
+   "right": "a net that gathered fish of every kind",
+   "wrong": "clean and unclean fish differ: scaled and not",
+   "reverence": "ordinary",
+   "build": [
+    "Creatures",
+    "TwoHands",
+    "KitProp"
+   ],
+   "verse": "Matthew 13:47-48"
+  },
+  {
+   "id": "mean.kingdom.scripture4",
+   "kind": "meaning",
+   "shows": "kingdom",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A king's servants stand at an empty wedding table, then go out to the crossroads.",
+   "frame": "the empty table, the servants leaving",
+   "right": "invite as many as you find",
+   "wrong": "the guests who refused are not mocked",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "scatterRoom"
+   ],
+   "verse": "Matthew 22:8-9"
+  },
+  {
+   "id": "mean.the-church.scripture",
+   "kind": "meaning",
+   "shows": "the church",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Masons set stone on stone in a rising wall, and each stone has a different grain and colour.",
+   "frame": "the wall, the varied stones, a hand placing one",
+   "right": "living stones",
+   "wrong": "no faces on stones: holy things are never mascots",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "KitProp",
+    "HeroSetShot"
+   ],
+   "verse": "1 Peter 2:5"
+  },
+  {
+   "id": "mean.the-church.scripture2",
+   "kind": "meaning",
+   "shows": "the church",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A hand, a foot and an eye, drawn as one whole person at work: the hand grips, the foot braces, the eye aims.",
+   "frame": "one person, the three parts each doing its job",
+   "right": "many members, one body",
+   "wrong": "never as separate floating parts",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands"
+   ],
+   "verse": "1 Corinthians 12:12"
+  },
+  {
+   "id": "mean.the-church.scripture3",
+   "kind": "meaning",
+   "shows": "the church",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "In an upper room a rush of wind lifts every lamp flame and curtain the same way, and a small flame rests above each head.",
+   "frame": "the room, the bent flames, the tongues of fire",
+   "right": "tongues as of fire",
+   "wrong": "flames above heads, never a ring",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "HeroSetShot",
+    "castRig2027"
+   ],
+   "verse": "Acts 2:2-3"
+  },
+  {
+   "id": "mean.the-church.scripture4",
+   "kind": "meaning",
+   "shows": "the church",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Sheep from two different folds come down two hillsides toward one shepherd.",
+   "frame": "both flocks, the one shepherd",
+   "right": "one flock, one shepherd",
+   "wrong": "the shepherd is central and calm",
+   "reverence": "holy",
+   "build": [
+    "QuadAnimal",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "John 10:16"
+  },
+  {
+   "id": "mean.division.scripture",
+   "kind": "meaning",
+   "shows": "division",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A house with a crack running from roof to ground, each half leaning its own way.",
+   "frame": "the house, the crack, the lean",
+   "right": "a house divided cannot stand",
+   "wrong": "nobody inside when it leans",
+   "reverence": "holy",
+   "build": [
+    "new drawing (medium)",
+    "HeroSetShot"
+   ],
+   "verse": "Mark 3:25"
+  },
+  {
+   "id": "mean.division.scripture2",
+   "kind": "meaning",
+   "shows": "division",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A prophet tears a new cloak into twelve pieces and holds ten out to one man.",
+   "frame": "the torn pieces, the ten held out",
+   "right": "he tore it into twelve pieces",
+   "wrong": "pieces countable in two groups",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "heldKit",
+    "LampRig"
+   ],
+   "verse": "1 Kings 11:30-31"
+  },
+  {
+   "id": "mean.division.scripture3",
+   "kind": "meaning",
+   "shows": "division",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Builders on a half-made tower turn to each other with open mouths and puzzled hands, tools idle.",
+   "frame": "three workers, the puzzled gestures",
+   "right": "they did not understand one another",
+   "wrong": "confusion, not slapstick",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "conversation"
+   ],
+   "verse": "Genesis 11:7"
+  },
+  {
+   "id": "mean.division.scripture4",
+   "kind": "meaning",
+   "shows": "division",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two herdsmen stand on a ridge; one points to the green valley, and their flocks part.",
+   "frame": "the two men, the pointing, the parting flocks",
+   "right": "let there be no strife between us",
+   "wrong": "a peaceful parting",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 13:8-9"
+  },
+  {
+   "id": "mean.the-word-of-god.scripture",
+   "kind": "meaning",
+   "shows": "the word of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Rain and snow fall on bare ground, and in the same frame a green shoot is already through.",
+   "frame": "the rain, the soil, the shoot",
+   "right": "it shall not return to me empty",
+   "wrong": "rain and shoot in one picture",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "PlantKit"
+   ],
+   "verse": "Isaiah 55:10-11"
+  },
+  {
+   "id": "mean.the-word-of-god.scripture2",
+   "kind": "meaning",
+   "shows": "the word of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A king cuts strips from a scroll with a penknife and drops them into a brazier; a scribe nearby is already writing again.",
+   "frame": "the king, the brazier, the scribe writing",
+   "right": "he wrote on it all the words again",
+   "wrong": "Jeremiah 36: the word outlasts the fire",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "KitProp"
+   ],
+   "verse": "Jeremiah 36:23, 32"
+  },
+  {
+   "id": "mean.the-word-of-god.scripture3",
+   "kind": "meaning",
+   "shows": "the word of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A hammer comes down on a rock and the rock splits clean.",
+   "frame": "the hammer, the split",
+   "right": "like a hammer that breaks the rock in pieces",
+   "wrong": "no one near the rock",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "bakeAt"
+   ],
+   "verse": "Jeremiah 23:29"
+  },
+  {
+   "id": "mean.the-word-of-god.scripture4",
+   "kind": "meaning",
+   "shows": "the word of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A father ties a small written strip to a doorpost while a child watches and mouths the words.",
+   "frame": "the father's hands, the doorpost, the child",
+   "right": "write them on the doorposts",
+   "wrong": "period practice: a mezuzah case",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "Deuteronomy 6:9"
+  },
+  {
+   "id": "mean.the-spirit.scripture",
+   "kind": "meaning",
+   "shows": "the spirit",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Wind runs through a field of grain toward a house, bending everything one way; nothing shows what moves it.",
+   "frame": "the grain bending, the house",
+   "right": "the wind blows where it wishes",
+   "wrong": "wind seen only by what it moves",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot"
+   ],
+   "verse": "John 3:8"
+  },
+  {
+   "id": "mean.the-spirit.scripture2",
+   "kind": "meaning",
+   "shows": "the spirit",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man breathes toward his friends in a shut room and their hair and the lamp flame stir.",
+   "frame": "the breath's effect, the faces, the shut door",
+   "right": "he breathed on them",
+   "wrong": "Christ calm; breath shown by what it moves",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "John 20:22"
+  },
+  {
+   "id": "mean.the-spirit.scripture3",
+   "kind": "meaning",
+   "shows": "the spirit",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Branches of one tree carry nine different fruits in the same light.",
+   "frame": "the tree, the varied fruit",
+   "right": "the fruit of the Spirit",
+   "wrong": "a likeness: label it",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "Label"
+   ],
+   "verse": "Galatians 5:22-23"
+  },
+  {
+   "id": "mean.the-spirit.scripture4",
+   "kind": "meaning",
+   "shows": "the spirit",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Water runs out from under a doorstep and grows from a trickle to a river as it leaves the picture.",
+   "frame": "the doorstep, the widening water",
+   "right": "rivers of living water",
+   "wrong": "Ezekiel 47 gives the same picture",
+   "reverence": "holy",
+   "build": [
+    "Fluids",
+    "HeroSetShot"
+   ],
+   "verse": "John 7:38"
+  },
+  {
+   "id": "mean.the-presence-of-god.scripture",
+   "kind": "meaning",
+   "shows": "the presence of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A cloud fills a tent of meeting so thickly that a man at its door steps back.",
+   "frame": "the tent, the cloud, the man stepping back",
+   "right": "the glory filled the tabernacle",
+   "wrong": "cloud and light: no figure",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Exodus 40:34-35"
+  },
+  {
+   "id": "mean.the-presence-of-god.scripture2",
+   "kind": "meaning",
+   "shows": "the presence of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man wakes beside a stone in open country and looks round at an ordinary field as if it were a temple.",
+   "frame": "the man, the stone, the plain field",
+   "right": "the Lord is in this place, and I did not know it",
+   "wrong": "nothing changes but his face",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 28:16"
+  },
+  {
+   "id": "mean.the-presence-of-god.scripture3",
+   "kind": "meaning",
+   "shows": "the presence of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man stands in a crack of a cliff with brightness passing outside and a shadow like a hand across the opening.",
+   "frame": "the cleft, the man, the passing light",
+   "right": "I will cover you with my hand",
+   "wrong": "the hand is shade and light, never drawn flesh",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Exodus 33:22"
+  },
+  {
+   "id": "mean.the-presence-of-god.scripture4",
+   "kind": "meaning",
+   "shows": "the presence of god",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two or three people sit close together in a plain room, and the lamp between them burns taller than a lamp should.",
+   "frame": "the small group, the tall flame",
+   "right": "there am I among them",
+   "wrong": "a likeness: light stands for presence",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "KitProp",
+    "lightPlan"
+   ],
+   "verse": "Matthew 18:20"
+  },
+  {
+   "id": "mean.glory.scripture",
+   "kind": "meaning",
+   "shows": "glory",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "On a mountain top one figure stands in garments white as light while three men lie dazed on the ground.",
+   "frame": "the bright figure whole, the three below",
+   "right": "his clothes became dazzling white",
+   "wrong": "broad light from the whole figure, never a ring or disc",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Luke 9:29"
+  },
+  {
+   "id": "mean.glory.scripture2",
+   "kind": "meaning",
+   "shows": "glory",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man comes down a mountain with two tablets and people shade their eyes and step back.",
+   "frame": "the man, the tablets, the shaded eyes",
+   "right": "the skin of his face shone",
+   "wrong": "brightness on skin, no colour change, no horns",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "heldKit",
+    "planCrowd"
+   ],
+   "verse": "Exodus 34:29-30"
+  },
+  {
+   "id": "mean.glory.scripture3",
+   "kind": "meaning",
+   "shows": "glory",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A clear night sky over a sleeping shepherd, so full of stars that the hills are edged with light.",
+   "frame": "the stars, the hills, the sleeper",
+   "right": "the heavens declare the glory of God",
+   "wrong": "uneven real star field",
+   "reverence": "holy",
+   "build": [
+    "LandscapeShot",
+    "LampRig"
+   ],
+   "verse": "Psalm 19:1"
+  },
+  {
+   "id": "mean.calling.scripture",
+   "kind": "meaning",
+   "shows": "calling",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A blinding light falls on a rider on a road; his horse rears; his companions stand speechless.",
+   "frame": "the light from above, the fallen man, the others",
+   "right": "a light from heaven",
+   "wrong": "Acts does not name a horse: our choice, say so; no stirrups at this date",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Acts 9:3-4"
+  },
+  {
+   "id": "mean.calling.scripture2",
+   "kind": "meaning",
+   "shows": "calling",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man sits under a fig tree thinking himself alone; far up the road a figure has stopped and looks his way.",
+   "frame": "the man, the fig tree, the far figure",
+   "right": "I saw you under the fig tree",
+   "wrong": "the far figure must be findable",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "PlantKit",
+    "LandscapeShot"
+   ],
+   "verse": "John 1:48"
+  },
+  {
+   "id": "mean.calling.scripture3",
+   "kind": "meaning",
+   "shows": "calling",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A boy lies awake in a dark shrine, turned toward a voice that comes from the lamp-lit dark.",
+   "frame": "the boy's lifted head, the lamp, the curtain",
+   "right": "speak, for your servant hears",
+   "wrong": "no figure: the lamp and the curtain",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "1 Samuel 3:10"
+  },
+  {
+   "id": "mean.blessing-and-curse.scripture",
+   "kind": "meaning",
+   "shows": "blessing and curse",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A tree stands green beside a stream; beside it, chaff blows off a threshing floor and is gone.",
+   "frame": "the tree, the stream, the blowing chaff",
+   "right": "like a tree planted by streams of water",
+   "wrong": "both halves in one landscape",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "LandscapeShot",
+    "bakeAt"
+   ],
+   "verse": "Psalm 1:3-4"
+  },
+  {
+   "id": "mean.blessing-and-curse.scripture2",
+   "kind": "meaning",
+   "shows": "blessing and curse",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A leafy fig tree by a road, green in one picture and withered from the roots in the next.",
+   "frame": "the same tree twice",
+   "right": "may no one ever eat fruit from you",
+   "wrong": "identical frame; Christ is not made angry",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "SplitCompare"
+   ],
+   "verse": "Mark 11:20-21"
+  },
+  {
+   "id": "mean.blessing-and-curse.scripture3",
+   "kind": "meaning",
+   "shows": "blessing and curse",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two mountains face each other across a valley, a crowd on the slope of each, a town between.",
+   "frame": "both mountains, both crowds",
+   "right": "blessing on Gerizim, curse on Ebal",
+   "wrong": "name both mountains",
+   "reverence": "ordinary",
+   "build": [
+    "LandscapeShot",
+    "planCrowd",
+    "MapCallout"
+   ],
+   "verse": "Deuteronomy 11:29"
+  },
+  {
+   "id": "mean.the-law.scripture",
+   "kind": "meaning",
+   "shows": "the law",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two stone tablets are carried down a mountain path in the crook of an arm.",
+   "frame": "the tablets, the arm, the path",
+   "right": "tablets written with the finger of God",
+   "wrong": "flat-topped or round is unknown: our choice",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "heldKit",
+    "LandscapeShot"
+   ],
+   "verse": "Exodus 31:18"
+  },
+  {
+   "id": "mean.the-law.scripture2",
+   "kind": "meaning",
+   "shows": "the law",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man looks into a bronze mirror, sees a smear on his face, and walks off without wiping it.",
+   "frame": "the mirror, the smear, the walking away",
+   "right": "a hearer who forgets",
+   "wrong": "polished bronze mirror, dim image",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "heldKit"
+   ],
+   "verse": "James 1:23-24"
+  },
+  {
+   "id": "mean.the-law.scripture3",
+   "kind": "meaning",
+   "shows": "the law",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A household servant walks a boy to his teacher's door and stops at the threshold.",
+   "frame": "the servant, the boy, the door",
+   "right": "the law was our guardian until Christ",
+   "wrong": "the guardian is kind, not harsh",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "Galatians 3:24"
+  },
+  {
+   "id": "mean.the-law.scripture4",
+   "kind": "meaning",
+   "shows": "the law",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A whole long scroll hangs from just two pegs on a wall.",
+   "frame": "the scroll, the two pegs",
+   "right": "on these two commandments hang all the Law",
+   "wrong": "label the two pegs",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Label"
+   ],
+   "verse": "Matthew 22:40"
+  },
+  {
+   "id": "mean.prophecy-fulfilled.scripture",
+   "kind": "meaning",
+   "shows": "prophecy fulfilled",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "An old scroll and a living scene side by side: the scroll names a small town, and in the scene that town's lamps are lit.",
+   "frame": "the scroll's line, the town",
+   "right": "you, O Bethlehem",
+   "wrong": "both texts on screen",
+   "reverence": "holy",
+   "build": [
+    "SplitCompare",
+    "VerseCard",
+    "HeroSetShot"
+   ],
+   "verse": "Micah 5:2"
+  },
+  {
+   "id": "mean.prophecy-fulfilled.scripture2",
+   "kind": "meaning",
+   "shows": "prophecy fulfilled",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A reader lowers a scroll in a hushed synagogue and every eye is on him.",
+   "frame": "the reader, the rolled scroll, the fixed eyes",
+   "right": "today this Scripture has been fulfilled",
+   "wrong": "Christ calm, seated to teach",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "castRig2027"
+   ],
+   "verse": "Luke 4:20-21"
+  },
+  {
+   "id": "mean.prophecy-fulfilled.scripture3",
+   "kind": "meaning",
+   "shows": "prophecy fulfilled",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A court official in a chariot holds a scroll and looks up, puzzled, as a traveller runs alongside.",
+   "frame": "the chariot, the scroll, the runner",
+   "right": "about whom does the prophet say this",
+   "wrong": "Ethiopian official: true dress and skin",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "heldKit"
+   ],
+   "verse": "Acts 8:30-34"
+  },
+  {
+   "id": "mean.prophecy-fulfilled.scripture4",
+   "kind": "meaning",
+   "shows": "prophecy fulfilled",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Soldiers crouch over a seamless tunic and one shakes dice in a cup.",
+   "frame": "the tunic, the dice, the cup",
+   "right": "for my clothing they cast lots",
+   "wrong": "the cross is out of frame: objects only",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TwoHands",
+    "castRig2027"
+   ],
+   "verse": "John 19:24"
+  },
+  {
+   "id": "mean.hidden-and-revealed.scripture",
+   "kind": "meaning",
+   "shows": "hidden and revealed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A servant rubs his eyes on a city wall: the hills round the enemy army are full of horses and chariots of fire.",
+   "frame": "the servant, the enemy camp small, the bright hills",
+   "right": "open his eyes that he may see",
+   "wrong": "the fiery host is light, the enemy is ordinary",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "2 Kings 6:17"
+  },
+  {
+   "id": "mean.hidden-and-revealed.scripture2",
+   "kind": "meaning",
+   "shows": "hidden and revealed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A dim, warped face in a polished bronze mirror; beside it the same face seen clear and close.",
+   "frame": "the mirror image, the true face",
+   "right": "now in a mirror dimly, then face to face",
+   "wrong": "ancient mirrors were dim: that is the point",
+   "reverence": "ordinary",
+   "build": [
+    "SplitCompare",
+    "LampRig",
+    "heldKit"
+   ],
+   "verse": "1 Corinthians 13:12"
+  },
+  {
+   "id": "mean.hidden-and-revealed.scripture3",
+   "kind": "meaning",
+   "shows": "hidden and revealed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A lamp is lifted from under a bed and every corner of the room shows what was in it.",
+   "frame": "the lamp, the bed, the corners",
+   "right": "nothing is hidden that will not be made manifest",
+   "wrong": "a reveal by light, in steps",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "lightPlan",
+    "scatterRoom"
+   ],
+   "verse": "Luke 8:16-17"
+  },
+  {
+   "id": "mean.hidden-and-revealed.scripture4",
+   "kind": "meaning",
+   "shows": "hidden and revealed",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A scroll sealed with seven seals lies on an open hand of light; nobody near can open it.",
+   "frame": "the scroll, the seals countable, the bowed heads",
+   "right": "who is worthy to open the scroll",
+   "wrong": "the hand is light, no figure on the throne",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Spectacle"
+   ],
+   "verse": "Revelation 5:1-3"
+  },
+  {
+   "id": "mean.loneliness.scripture",
+   "kind": "meaning",
+   "shows": "loneliness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "One small bird sits on a flat roof at evening while the town's windows light up below it.",
+   "frame": "the bird, the roof, the lit windows",
+   "right": "like a lonely sparrow on the housetop",
+   "wrong": "bird small against a plain sky",
+   "reverence": "ordinary",
+   "build": [
+    "Creatures",
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "Psalm 102:7"
+  },
+  {
+   "id": "mean.loneliness.scripture2",
+   "kind": "meaning",
+   "shows": "loneliness",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man sits at a cave mouth on a mountain sure he is the last one left; far below, lamps burn in many small houses.",
+   "frame": "the man, the cave, the scattered lamps",
+   "right": "seven thousand in Israel",
+   "wrong": "he cannot see the lamps: we can",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "LandscapeShot",
+    "lightPlan"
+   ],
+   "verse": "1 Kings 19:14-18"
+  },
+  {
+   "id": "mean.loneliness.tiny",
+   "kind": "meaning",
+   "shows": "loneliness",
+   "device": "tiny",
+   "rung": "literal",
+   "picture": "One figure on a wide empty shore, footprints leading to where it stands and none beside.",
+   "frame": "the figure, the single track",
+   "right": "alone",
+   "wrong": "too small unless the sand is plain",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Psalm 25:16"
+  },
+  {
+   "id": "mean.belonging.scripture",
+   "kind": "meaning",
+   "shows": "belonging",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A short, rich man hurries down out of a tree toward an open hand below.",
+   "frame": "the man climbing down, the open hand",
+   "right": "I must stay at your house today",
+   "wrong": "Christ looks up at him: never the reverse angle from above",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "PlantKit",
+    "TouchScene"
+   ],
+   "verse": "Luke 19:5"
+  },
+  {
+   "id": "mean.belonging.scripture2",
+   "kind": "meaning",
+   "shows": "belonging",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A tax office table, and at a house table that evening its owner sits among fishermen with the teacher.",
+   "frame": "the house table, the mixed guests",
+   "right": "he eats with tax collectors and sinners",
+   "wrong": "guests are people, not types",
+   "reverence": "holy",
+   "build": [
+    "castRig2027",
+    "scatterRoom",
+    "LampRig"
+   ],
+   "verse": "Mark 2:15"
+  },
+  {
+   "id": "mean.belonging.scripture3",
+   "kind": "meaning",
+   "shows": "belonging",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A family opens its door and draws a lone traveller in from the lane to the lit table.",
+   "frame": "the door, the traveller, the table",
+   "right": "God settles the solitary in a home",
+   "wrong": "warm and plain",
+   "reverence": "ordinary",
+   "build": [
+    "TouchScene",
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "Psalm 68:6"
+  },
+  {
+   "id": "mean.courage.scripture",
+   "kind": "meaning",
+   "shows": "courage",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A young queen in royal robes walks alone across a great court toward a throne; the sceptre has not yet moved.",
+   "frame": "the queen small, the long court, the far throne",
+   "right": "if I perish, I perish",
+   "wrong": "Persian court of Xerxes",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Esther 4:16"
+  },
+  {
+   "id": "mean.courage.scripture2",
+   "kind": "meaning",
+   "shows": "courage",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A boy with a shepherd's bag walks down a hillside toward a giant; an army stays behind him on the ridge.",
+   "frame": "the boy, the giant far, the army above",
+   "right": "I come to you in the name of the Lord",
+   "wrong": "the giant about three metres at most",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "planCrowd",
+    "LandscapeShot"
+   ],
+   "verse": "1 Samuel 17:45"
+  },
+  {
+   "id": "mean.courage.scripture3",
+   "kind": "meaning",
+   "shows": "courage",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Two fishermen stand straight before a ring of seated rulers in fine robes.",
+   "frame": "the two standing, the seated ring",
+   "right": "we cannot but speak",
+   "wrong": "apostles calm and level",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "Acts 4:19-20"
+  },
+  {
+   "id": "mean.small-beginnings.scripture",
+   "kind": "meaning",
+   "shows": "small beginnings",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A cloud no bigger than a hand stands on a sea horizon; a man on a hilltop points at it.",
+   "frame": "the tiny cloud, the pointing man, the wide sky",
+   "right": "a little cloud like a man's hand",
+   "wrong": "the cloud is small: nothing else in that sky",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "1 Kings 18:44"
+  },
+  {
+   "id": "mean.small-beginnings.scripture2",
+   "kind": "meaning",
+   "shows": "small beginnings",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "The same stalk three times: a blade, an ear, a full head of grain.",
+   "frame": "three stages in a row",
+   "right": "first the blade, then the ear",
+   "wrong": "equal spacing, same scale",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "SplitCompare"
+   ],
+   "verse": "Mark 4:28"
+  },
+  {
+   "id": "mean.small-beginnings.scripture3",
+   "kind": "meaning",
+   "shows": "small beginnings",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "One man plants a cutting, another waters it, and it grows while both are looking elsewhere.",
+   "frame": "the planter, the waterer, the new leaves",
+   "right": "God gave the growth",
+   "wrong": "neither man makes it grow",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "PlantKit"
+   ],
+   "verse": "1 Corinthians 3:6"
+  },
+  {
+   "id": "mean.small-beginnings.scripture4",
+   "kind": "meaning",
+   "shows": "small beginnings",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A plumb line in a builder's hand over the first single course of a great foundation.",
+   "frame": "the line, the one course, the wide empty site",
+   "right": "who has despised the day of small things",
+   "wrong": "the empty site is the point",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "KitProp",
+    "HeroSetShot"
+   ],
+   "verse": "Zechariah 4:10"
+  },
+  {
+   "id": "mean.hypocrisy.scripture",
+   "kind": "meaning",
+   "shows": "hypocrisy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A row of whitewashed tombs gleams in spring sun on a hillside.",
+   "frame": "the white tombs, the sun",
+   "right": "whitewashed tombs",
+   "wrong": "nothing shown inside",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "LandscapeShot"
+   ],
+   "verse": "Matthew 23:27"
+  },
+  {
+   "id": "mean.hypocrisy.scripture2",
+   "kind": "meaning",
+   "shows": "hypocrisy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A cup shining on the outside is turned to show a ring of old dregs inside.",
+   "frame": "the cup's outside, then its inside",
+   "right": "you clean the outside of the cup",
+   "wrong": "one cup, two views",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "TwoHands"
+   ],
+   "verse": "Matthew 23:25"
+  },
+  {
+   "id": "mean.hypocrisy.scripture3",
+   "kind": "meaning",
+   "shows": "hypocrisy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man with a roof beam on his shoulder peers closely into his neighbour's eye.",
+   "frame": "the beam, the peering, the neighbour's patience",
+   "right": "the log in your own eye",
+   "wrong": "the Lord's own joke: a light beat, ordinary men",
+   "reverence": "light",
+   "build": [
+    "castRig2027",
+    "heldKit"
+   ],
+   "verse": "Matthew 7:3-5"
+  },
+  {
+   "id": "mean.hypocrisy.scripture4",
+   "kind": "meaning",
+   "shows": "hypocrisy",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man drops coins into a chest with a wide sweep of the arm while a hired trumpeter blows beside him.",
+   "frame": "the giver, the trumpet, the watching street",
+   "right": "sound no trumpet before you",
+   "wrong": "a serious man, not a clown",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "castRig2027",
+    "heldKit"
+   ],
+   "verse": "Matthew 6:2"
+  },
+  {
+   "id": "mean.purity.scripture",
+   "kind": "meaning",
+   "shows": "purity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A silversmith leans over a crucible skimming the dross, and his own face shows in the bright metal.",
+   "frame": "the smith, the crucible, the reflection",
+   "right": "like a refiner's fire",
+   "wrong": "heat brightens skin, never reddens it",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "Lit"
+   ],
+   "verse": "Malachi 3:2-3"
+  },
+  {
+   "id": "mean.purity.scripture2",
+   "kind": "meaning",
+   "shows": "purity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A branch of hyssop dips into a bowl of water and sprinkles a doorstep.",
+   "frame": "the hyssop, the bowl, the drops",
+   "right": "purge me with hyssop",
+   "wrong": "hyssop is a small bushy herb",
+   "reverence": "holy",
+   "build": [
+    "TwoHands",
+    "KitProp",
+    "Fluids"
+   ],
+   "verse": "Psalm 51:7"
+  },
+  {
+   "id": "mean.purity.scripture3",
+   "kind": "meaning",
+   "shows": "purity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man stops at the foot of the temple steps and pours water over his hands from a small jar before he climbs.",
+   "frame": "the man, the jar, the steps rising",
+   "right": "clean hands and a pure heart",
+   "wrong": "washing before worship: plain, unhurried",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "Fluids"
+   ],
+   "verse": "Psalm 24:3-4"
+  },
+  {
+   "id": "mean.purity.result",
+   "kind": "meaning",
+   "shows": "purity",
+   "device": "result",
+   "rung": "example",
+   "picture": "A line of people stands in a river and the water clouds brown round each of them; round one it stays clear.",
+   "frame": "the line of people, the clouded water, the one clear patch",
+   "right": "one among many has nothing to wash away",
+   "wrong": "the clouds must be dark enough to read at phone size; from behind and at eye level when the one is Christ",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "new drawing (small)"
+   ],
+   "verse": "Hebrews 4:15"
+  },
+  {
+   "id": "mean.purity.object",
+   "kind": "meaning",
+   "shows": "purity",
+   "device": "object",
+   "rung": "symbol",
+   "picture": "Wax tablets hang in a row, each crowded with tally marks; one tablet is clean.",
+   "frame": "the row of tablets, the marks, the clean one in the light",
+   "right": "a record with nothing against it",
+   "wrong": "a reader may take it for a count of days: plant what the marks are first",
+   "reverence": "holy",
+   "build": [
+    "new drawing (small)"
+   ],
+   "verse": "1 Peter 2:22"
+  },
+  {
+   "id": "mean.idolatry.scripture",
+   "kind": "meaning",
+   "shows": "idolatry",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A carpenter cuts a log in two: one half warms his supper on the fire, the other half he is carving a face on.",
+   "frame": "the two halves, the fire, the carving",
+   "right": "half of it he burns, of the rest he makes a god",
+   "wrong": "Isaiah's own irony: keep it dry, not mocking a person",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "KitProp"
+   ],
+   "verse": "Isaiah 44:16-17"
+  },
+  {
+   "id": "mean.idolatry.scripture2",
+   "kind": "meaning",
+   "shows": "idolatry",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A stone statue lies face down on a temple floor before a plain wooden chest on poles.",
+   "frame": "the fallen statue, the chest",
+   "right": "Dagon had fallen on his face",
+   "wrong": "the chest is the ark: nobody touches it",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "HeroSetShot"
+   ],
+   "verse": "1 Samuel 5:3"
+  },
+  {
+   "id": "mean.idolatry.scripture3",
+   "kind": "meaning",
+   "shows": "idolatry",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A gold calf on a stand, dancers round it, and far above on the mountain a cloud with fire in it.",
+   "frame": "the calf, the dancers, the mountain cloud",
+   "right": "these are your gods",
+   "wrong": "dancers clothed and human",
+   "reverence": "ordinary",
+   "build": [
+    "KitProp",
+    "planCrowd",
+    "LandscapeShot"
+   ],
+   "verse": "Exodus 32:4"
+  },
+  {
+   "id": "mean.idolatry.scripture4",
+   "kind": "meaning",
+   "shows": "idolatry",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "On a market street of marble altars, one plain altar with a short inscription.",
+   "frame": "the row of altars, the plain one",
+   "right": "to the unknown god",
+   "wrong": "Athens, first century; words in Greek with a label",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "KitProp",
+    "Label"
+   ],
+   "verse": "Acts 17:23"
+  },
+  {
+   "id": "mean.providence.scripture",
+   "kind": "meaning",
+   "shows": "providence",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Sparrows peck in a market for a coin's worth of seed; one flutters down and lands safe.",
+   "frame": "the sparrows, the one landing",
+   "right": "not one of them will fall apart from your Father",
+   "wrong": "birds real and small",
+   "reverence": "holy",
+   "build": [
+    "Creatures",
+    "HeroSetShot"
+   ],
+   "verse": "Matthew 10:29"
+  },
+  {
+   "id": "mean.providence.scripture2",
+   "kind": "meaning",
+   "shows": "providence",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Wild lilies on a hillside; behind them, tiny and far, a king's procession in dyed robes.",
+   "frame": "the lilies large, the king small",
+   "right": "even Solomon was not arrayed like one of these",
+   "wrong": "the flowers win the frame",
+   "reverence": "holy",
+   "build": [
+    "PlantKit",
+    "LandscapeShot"
+   ],
+   "verse": "Matthew 6:28-29"
+  },
+  {
+   "id": "mean.providence.scripture3",
+   "kind": "meaning",
+   "shows": "providence",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A jar of flour and a jug of oil on a shelf, used every day and at the same level every day.",
+   "frame": "the jar, the jug, a tally of days beside them",
+   "right": "the jar of flour was not spent",
+   "wrong": "the tally marks make the days visible",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "new drawing (small)"
+   ],
+   "verse": "1 Kings 17:16"
+  },
+  {
+   "id": "mean.providence.scripture4",
+   "kind": "meaning",
+   "shows": "providence",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man in Egyptian linen looks at brothers bowing before him and at full granaries behind them.",
+   "frame": "the brothers, the granaries, his face",
+   "right": "you meant evil, God meant it for good",
+   "wrong": "Middle Kingdom Egypt",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "Genesis 50:20"
+  },
+  {
+   "id": "mean.suffering.scripture",
+   "kind": "meaning",
+   "shows": "suffering",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man sits on an ash heap outside a town, friends at a distance, the sky enormous.",
+   "frame": "the man, the ash heap, the far friends",
+   "right": "shall we receive good, and not also evil",
+   "wrong": "sores not shown: he is wrapped",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "LandscapeShot"
+   ],
+   "verse": "Job 2:8-10"
+  },
+  {
+   "id": "mean.suffering.scripture2",
+   "kind": "meaning",
+   "shows": "suffering",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Gold glows in a crucible in a furnace mouth and comes out brighter.",
+   "frame": "the crucible, the fire, the brighter gold",
+   "right": "tested by fire",
+   "wrong": "no people in the fire",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Lit"
+   ],
+   "verse": "1 Peter 1:7"
+  },
+  {
+   "id": "mean.suffering.scripture3",
+   "kind": "meaning",
+   "shows": "suffering",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A clay lamp, cracked and mended, still burning on its stand in a wind.",
+   "frame": "the mended lamp, the bent flame",
+   "right": "struck down, but not destroyed",
+   "wrong": "the mend is visible",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "Lit"
+   ],
+   "verse": "2 Corinthians 4:8-9"
+  },
+  {
+   "id": "mean.suffering.scripture4",
+   "kind": "meaning",
+   "shows": "suffering",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A vinedresser cuts a living branch back hard; next to it last year's cut branch carries the most grapes.",
+   "frame": "the knife, the cut, the heavy branch",
+   "right": "he prunes, that it may bear more fruit",
+   "wrong": "pruning knife of the period",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "PlantKit"
+   ],
+   "verse": "John 15:2"
+  },
+  {
+   "id": "mean.cost.scripture",
+   "kind": "meaning",
+   "shows": "cost",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A ploughman with both hands on the plough looks back over his shoulder and the furrow behind him bends.",
+   "frame": "the plough, the turned head, the crooked furrow",
+   "right": "no one who looks back",
+   "wrong": "one ox team, a wooden scratch plough",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "QuadAnimal"
+   ],
+   "verse": "Luke 9:62"
+  },
+  {
+   "id": "mean.cost.scripture2",
+   "kind": "meaning",
+   "shows": "cost",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A man sits with a tally board before an unbuilt site, counting stones he does not yet have.",
+   "frame": "the tally, the empty site",
+   "right": "first sit down and count the cost",
+   "wrong": "sitting and counting, not building",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "TwoHands",
+    "Ledger"
+   ],
+   "verse": "Luke 14:28"
+  },
+  {
+   "id": "mean.cost.scripture3",
+   "kind": "meaning",
+   "shows": "cost",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Scales: on one pan a heap of honours, seals and fine cloth; the other pan, holding nothing we can see, is the heavier.",
+   "frame": "the scales, the heap, the heavier empty pan",
+   "right": "I count everything as loss",
+   "wrong": "odd picture: the voice names what outweighs",
+   "reverence": "holy",
+   "build": [
+    "KitProp",
+    "new drawing (small)"
+   ],
+   "verse": "Philippians 3:8"
+  },
+  {
+   "id": "mean.justice.scripture",
+   "kind": "meaning",
+   "shows": "justice",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Water bursts down a dry stream bed in a brown wall and keeps coming.",
+   "frame": "the dry bed, the water arriving",
+   "right": "let justice roll down like waters",
+   "wrong": "a wadi in flood",
+   "reverence": "holy",
+   "build": [
+    "Fluids",
+    "LandscapeShot"
+   ],
+   "verse": "Amos 5:24"
+  },
+  {
+   "id": "mean.justice.scripture2",
+   "kind": "meaning",
+   "shows": "justice",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A widow stands at a judge's door at dawn, noon and night; on the third his door opens a crack.",
+   "frame": "the same door three times, the widow",
+   "right": "she kept coming to him",
+   "wrong": "identical frame; she is dignified, not a pest",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "HeroSetShot",
+    "SplitCompare"
+   ],
+   "verse": "Luke 18:3-5"
+  },
+  {
+   "id": "mean.justice.scripture3",
+   "kind": "meaning",
+   "shows": "justice",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Reapers walk home at dusk with empty hands past a landowner's full, barred storehouse.",
+   "frame": "the empty hands, the barred door",
+   "right": "the wages you kept back cry out",
+   "wrong": "no beating, no rags for effect",
+   "reverence": "ordinary",
+   "build": [
+    "castRig2027",
+    "HeroSetShot"
+   ],
+   "verse": "James 5:4"
+  },
+  {
+   "id": "mean.the-incarnation.scripture",
+   "kind": "meaning",
+   "shows": "the incarnation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A night sky crowded with stars; the view comes down to one lamp-lit cave mouth in a hillside town.",
+   "frame": "the stars, the town, the one lit opening",
+   "right": "the Word became flesh",
+   "wrong": "Bethlehem: a cave or house, never a wooden stable",
+   "reverence": "holy",
+   "build": [
+    "ZoomThrough",
+    "LandscapeShot",
+    "HeroSetShot"
+   ],
+   "verse": "John 1:14"
+  },
+  {
+   "id": "mean.the-incarnation.scripture2",
+   "kind": "meaning",
+   "shows": "the incarnation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A newborn's whole hand closes round one finger of a carpenter's hand.",
+   "frame": "the small hand, the big finger",
+   "right": "and dwelt among us",
+   "wrong": "the Child's hand is a real infant's",
+   "reverence": "holy",
+   "build": [
+    "TouchScene",
+    "TwoHands"
+   ],
+   "verse": "John 1:14"
+  },
+  {
+   "id": "mean.the-incarnation.scale",
+   "kind": "meaning",
+   "shows": "the incarnation",
+   "device": "scale",
+   "rung": "comparison",
+   "picture": "A manger of stone, a hand's width of straw, and above the low roof the whole turning sky.",
+   "frame": "the manger small, the sky vast",
+   "right": "the fullness of time",
+   "wrong": "scale is the point: keep the manger findable",
+   "reverence": "holy",
+   "build": [
+    "ScaleCompare",
+    "LandscapeShot"
+   ],
+   "verse": "Galatians 4:4"
+  },
+  {
+   "id": "mean.the-trinity.scripture",
+   "kind": "meaning",
+   "shows": "the trinity",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "At the river: the Son in the water, the dove coming down, light and a voice from the opened sky, all in one frame.",
+   "frame": "the Son, the dove, the opened sky",
+   "right": "the three named together",
+   "wrong": "the Father is light and voice only",
+   "reverence": "holy",
+   "build": [
+    "Spectacle",
+    "LampRig",
+    "Creatures"
+   ],
+   "verse": "Matthew 3:16-17"
+  },
+  {
+   "id": "mean.the-trinity.words",
+   "kind": "meaning",
+   "shows": "the trinity",
+   "device": "words",
+   "rung": "evidence",
+   "picture": "Three names are spoken, and on screen the word NAME stands once, singular.",
+   "frame": "the word NAME, the three names smaller",
+   "right": "in the name, not names",
+   "wrong": "the verse reference on screen",
+   "reverence": "holy",
+   "build": [
+    "KeyWord",
+    "VerseCard"
+   ],
+   "verse": "Matthew 28:19"
+  },
+  {
+   "id": "mean.the-trinity.words2",
+   "kind": "meaning",
+   "shows": "the trinity",
+   "device": "words",
+   "rung": "comparison",
+   "picture": "Water, ice and steam appear and are struck out with the reason beside them.",
+   "frame": "the three states, the strike, the reason",
+   "right": "an analogy shown only to be refused",
+   "wrong": "never leave it on screen unrefused",
+   "reverence": "holy",
+   "build": [
+    "KineticWords",
+    "Stamp"
+   ],
+   "verse": "2 Corinthians 13:14"
+  },
+  {
+   "id": "mean.the-cross.scripture",
+   "kind": "meaning",
+   "shows": "the cross",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A Roman officer stands with his helmet under his arm, looking up, his face changed.",
+   "frame": "the officer, the helmet, the upward look",
+   "right": "truly this man was the Son of God",
+   "wrong": "we see the witness, not the wounds",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "HeroSetShot"
+   ],
+   "verse": "Mark 15:39"
+  },
+  {
+   "id": "mean.the-cross.scripture2",
+   "kind": "meaning",
+   "shows": "the cross",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "One word stands alone on a dark frame at noon-dark: FINISHED, with its Greek beneath.",
+   "frame": "the word, the Greek, the reference",
+   "right": "it is finished",
+   "wrong": "the Greek word means finished, completed; do not add 'paid in full': that is a popular claim, not a sure one",
+   "reverence": "holy",
+   "build": [
+    "KeyWord",
+    "LayerTag"
+   ],
+   "verse": "John 19:30"
+  },
+  {
+   "id": "mean.the-cross.scripture3",
+   "kind": "meaning",
+   "shows": "the cross",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Three crosses on a hill; from the middle one a line of light reaches the man on one side only.",
+   "frame": "the three crosses far, the light",
+   "right": "today you will be with me",
+   "wrong": "kept at a distance, colour kept",
+   "reverence": "holy",
+   "build": [
+    "HeroSetShot",
+    "lightPlan"
+   ],
+   "verse": "Luke 23:43"
+  },
+  {
+   "id": "mean.creation.scripture",
+   "kind": "meaning",
+   "shows": "creation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Black, then one clean edge of light dividing the frame, water below it.",
+   "frame": "the dark, the edge of light, the water",
+   "right": "let there be light",
+   "wrong": "no figure, no hand: the light alone",
+   "reverence": "holy",
+   "build": [
+    "Spectacle"
+   ],
+   "verse": "Genesis 1:3"
+  },
+  {
+   "id": "mean.creation.scripture2",
+   "kind": "meaning",
+   "shows": "creation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A potter's wheel turns and a vessel rises under two wet hands.",
+   "frame": "the hands, the clay rising",
+   "right": "we are the clay, you are our potter",
+   "wrong": "human hands as a likeness: say so",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "KitProp"
+   ],
+   "verse": "Isaiah 64:8"
+  },
+  {
+   "id": "mean.creation.scripture3",
+   "kind": "meaning",
+   "shows": "creation",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A garden at first light with animals of every kind coming, one after another, to a man who is naming them.",
+   "frame": "the man, the animals, the garden",
+   "right": "whatever the man called every living creature",
+   "wrong": "Adam dignified; animals real",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "QuadAnimal",
+    "LandscapeShot"
+   ],
+   "verse": "Genesis 2:19"
+  },
+  {
+   "id": "mean.new-birth.scripture",
+   "kind": "meaning",
+   "shows": "new birth",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "At night on a flat roof an old teacher leans toward a younger one, lamp between them, wind lifting both their cloaks.",
+   "frame": "the two men, the lamp, the wind",
+   "right": "you must be born again",
+   "wrong": "Nicodemus is a serious elder",
+   "reverence": "holy",
+   "build": [
+    "LampRig",
+    "conversation",
+    "HeroSetShot"
+   ],
+   "verse": "John 3:3-7"
+  },
+  {
+   "id": "mean.new-birth.scripture2",
+   "kind": "meaning",
+   "shows": "new birth",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "A grey stone the shape of a heart lies in an open hand; beside it, a hand rests over a living chest that rises with breath.",
+   "frame": "the stone, the breathing chest",
+   "right": "a heart of flesh for a heart of stone",
+   "wrong": "a likeness: with the verse on screen",
+   "reverence": "ordinary",
+   "build": [
+    "TwoHands",
+    "LampRig",
+    "VerseCard"
+   ],
+   "verse": "Ezekiel 36:26"
+  },
+  {
+   "id": "mean.new-birth.scripture3",
+   "kind": "meaning",
+   "shows": "new birth",
+   "device": "scripture",
+   "rung": "metaphor",
+   "picture": "Old clothes lie in a heap on a river bank; a figure in a clean white garment walks up from the water.",
+   "frame": "the old heap, the white garment",
+   "right": "the old has passed away",
+   "wrong": "early baptism custom: tag as tradition",
+   "reverence": "ordinary",
+   "build": [
+    "LampRig",
+    "KitProp",
+    "LayerTag"
+   ],
+   "verse": "2 Corinthians 5:17"
+  }
+ ]
+}

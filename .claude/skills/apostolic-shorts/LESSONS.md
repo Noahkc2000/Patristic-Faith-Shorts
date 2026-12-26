@@ -2090,3 +2090,14 @@ are still alike. Outline needs a pose, a prop and a height, which the look alone
   Test the guard with the word left out.
 - A SMALL GAIN DOES NOT GO INTO THE ONE WORD. The slower kneel won by "only less bad"; it is per shot.
 - We look at frames. We do not listen. Every delivery with a talking mouth says so, and the owner listens.
+
+## Stage 4, picture ideas (2026-12-25)
+- HOW NARROW WE WERE: 17 videos, 413 lines. The whole person doing it: 39 %. Eye level: 84 %. Twelve of 17 open on a whole person.
+- AN INDIRECT PICTURE COSTS CLARITY. Of 18 drawn options, 8 carried the line, 8 half, 2 nothing. The first marking said 13:
+  mark by the point of the LINE, not by "the picture is clear".
+- A WORD LIST IS NOT A REVERENCE GUARD. Humour was offered for "the King of kings rode a donkey" and "the Baptizer refused",
+  because no listed name was in the line. Now somebody has to SAY that nobody holy is there (`--ordinary`, `holy: none`).
+- `KitHeld` HIDES A SMALL HELD THING between the body and the arms. For a tipped jar or a seal draw the body, then the thing,
+  then the arms (`layer="body"`, `layer="arms"` on `LampRig`), and look at the elbow and the sleeve end at full size.
+- THE KIT `crown` IS A EUROPEAN SHAPE. Not for a Persian or Babylonian king.
+- A NEW KEY IN THE BEAT SHEET needs the older check too: first it cost four points, then its free words were read by nobody.

@@ -1,0 +1,148 @@
+PICTURE IDEAS (stage 4 of the character upgrade), 2026-12-25: skill text for the picture bank and the picker.
+NOT INSTALLED AND REPLACED: the independent reviewer corrected this text. Install pictures.APPROVED.fix.txt in this folder instead (13 of 18, the guards and the counts below are out of date). The old commands:
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/04_skill_fixes/pictures.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/04_skill_fixes/pictures.fix.txt
+Seven blocks, all `append` (nothing existing is replaced).
+KNOWN from stages 1 to 3: the tool's ALLOWED list refuses five of these seven paths (only the two under
+christian-storytelling-master are allowed today). Add the files to ALLOWED in tools/apply_skill_fixes.py, or paste each
+block by hand at the end of its file:
+  .claude/skills/creative-visuals/SKILL.md
+  .claude/skills/creative-visuals/references/METAPHOR_BANK.md
+  .claude/skills/shot-design/SKILL.md
+  .claude/skills/christian-storytelling-master/SKILL.md
+  .claude/skills/christian-storytelling-master/references/BEAT_SHEET.md
+  .claude/skills/apostolic-shorts/SKILL.md
+  .claude/skills/apostolic-shorts/LESSONS.md
+Proof sheets: out/characters/stage4/sheets/ (six lines, one sheet of twelve views). Report:
+docs/research/CHARACTERS_2026-12/04_PICTURES_REPORT.md. Research: 04_PICTURES_RESEARCH.md. Diagnosis: 04_PICTURES_DIAGNOSIS.md.
+Every command below was run once on 2026-12-25.
+
+
+### append | .claude/skills/creative-visuals/SKILL.md | PIC-1 the picture bank and the picker
+<<<<<<< TEXT
+
+## The picture bank and the picker (stage 4, 2026-12-25): opt-in, for every NEW Christian video
+Measured on 17 finished videos (413 lines): the main picture is the whole person doing it 39 % of the time, five ways of
+showing carry 61.5 % of all lines, and 84 % are seen from eye level. So step 3 of "WHAT TO DO" no longer starts from an empty head.
+
+1. Ask the bank for each line: `python tools/picture_pick.py for "<the line>" --video <video>`. It prints the LITERAL
+   picture first (still the fallback, still often right), then options of different kinds and different devices.
+2. The bank is `docs/ideas/picture_bank/` (831 pictures: 419 actions, 288 meanings, 68 views, 38 time and comparison,
+   18 humour). One entry is one drawable picture: what must be in the frame, when it is right, its risk, a reverence
+   class, and which kit builds it. `python tools/picture_pick.py show <id>` prints one; `subjects meaning` lists the ideas.
+3. Nothing fits? The tool matches WORDS. Say the point in five plain words and ask again, or name the subjects:
+   `python tools/picture_pick.py for "<the line>" --as gives,grace`.
+4. A VIEW entry is an idea for a still frame ("through a doorway", "cut open"): put THIS line's subject into it.
+5. Run the one-second test (section 4) on your pick, with a person who has not read the script. The tool cannot see.
+6. Write the choice into the beat sheet, inside `[2D VISUAL & CHARACTER ACTING]`: `- PIC: <bank id>` or `- PIC: literal`.
+   A light beat also gets `- TONE: light`. Without it the beat is solemn.
+7. Check the sheet: `python tools/picture_pick.py check docs/<video>/beats.md` (checklist step B2P). It FAILS on humour
+   in a beat with a holy figure or without `TONE: light`, and on an id that is not in the bank. It WARNS when one device
+   repeats, when the creativity budget is passed, and when an idea line has only its literal noun. For an animatic it
+   also runs `python tools/picture_board.py check docs/<video>/animatic.json` and prints that tool's line.
+8. For the FIRST line add `--first`: it names the device the last video opened with. 12 of 17 videos open on a whole person.
+9. When the plan is fixed: `python tools/picture_pick.py log <video>`, so the next video knows what this one used.
+10. The budget does not change (`references/CREATIVITY_BUDGET.md`). The bank widens the choice; it is no reason to be
+    clever on every line. Guard-rails (section 5) and the reverence guard win over any bank entry.
+
+WHAT THE PROOF TAUGHT (18 drawn options, each shown alone to a fresh viewer; `out/characters/stage4/sheets/`):
+- A watcher's reaction alone does not say WHAT happened. Show the cause in the same picture, or just before.
+- "From inside a thing" is read as a round hole unless the rim, the contents and a hand on the rim are all seen.
+- A thing on an open palm is not read as big or heavy. Size needs a second known thing beside it.
+- Two panels are read as "one against the other". The voice must say what the comparison is.
+- The moment after (an empty seat, a spilled cup) says "in a hurry", not why.
+- A change of VIEW on a plain action is the safe variety: 11 of 12 views of one action were read at once.
+Entries that failed carry the words "TESTED 2026-12-25" in their risk line.
+
+HONEST LIMITS: the verses in the bank were written from memory: check the verse before it goes on screen. On our own
+413 lines the tool finds a subject for 85 %, measured on the lines it was tuned on. No video has been made with the
+bank yet. The fresh viewers of the proof were AI helpers looking at a still, not people watching a phone.
+>>>>>>> END
+
+
+### append | .claude/skills/creative-visuals/references/METAPHOR_BANK.md | PIC-2 the larger bank
+<<<<<<< TEXT
+
+## The larger bank (stage 4, 2026-12-25)
+The table above is the short list, with its three rules. The long list is data: `docs/ideas/picture_bank/meanings.json`
+(288 pictures for 69 ideas, each with a verse; 252 of them are a picture the Bible itself uses for the idea). Ask it with
+`python tools/picture_pick.py for "<the line>"` or list the ideas with `python tools/picture_pick.py subjects meaning`.
+Where the two differ, THIS page's rules win: Scripture's own picture first, the line must say the link, and a holy
+figure is never the metaphor's material. The verses in the JSON were written from memory: check each before use.
+>>>>>>> END
+
+
+### append | .claude/skills/shot-design/SKILL.md | PIC-3 pointer to the picture bank
+<<<<<<< TEXT
+
+## Many ways to show one line (stage 4, 2026-12-25, opt-in)
+Before the coverage menu, ask what the picture could be: `python tools/picture_pick.py for "<the line>" --video <video>`
+(the picture bank, skill creative-visuals). Its 68 VIEW entries (over a shoulder, through a doorway, from inside, cut
+open, only the shadow, straight down) are STILL frames: the move, the lens and the reason still come from this skill.
+Our rig cannot be drawn from straight above or straight below; those views are new drawings.
+>>>>>>> END
+
+
+### append | .claude/skills/christian-storytelling-master/SKILL.md | PIC-4 the picture field takes its options from the picker
+<<<<<<< TEXT
+
+## The picture field and the picture bank (stage 4, 2026-12-25, opt-in)
+When you fill `[2D VISUAL & CHARACTER ACTING]`, ask for options first:
+`python tools/picture_pick.py for "<the beat's spoken line>" --video <video>`. Take the literal picture or one option,
+write `seen:` and `acting:` for THAT picture, and add one key: `- PIC: <bank id>` (or `- PIC: literal`).
+A beat is solemn unless it says `- TONE: light`. Then `python tools/picture_pick.py check docs/<video>/beats.md`.
+`python tools/qa_story.py <video>` knows both keys since 2026-12-25 and scores the sheet as before.
+Pillar 4 still holds: the voice never repeats the picture. An indirect picture makes that easier, and it makes the
+`adds:` line more important, because the voice must now name what the picture means.
+>>>>>>> END
+
+
+### append | .claude/skills/christian-storytelling-master/references/BEAT_SHEET.md | PIC-5 two optional keys
+<<<<<<< TEXT
+
+## 6. Two optional keys for the picture bank (stage 4, 2026-12-25)
+| Key | Where | What to write |
+|---|---|---|
+| `PIC:` | VISUAL | the id of the picture chosen from the bank (`python tools/picture_pick.py for "<the line>"`), or `literal`. Two pictures in one beat: `PIC: <id>, <id>` |
+| `TONE:` | VISUAL | `light`, only for a light beat on ordinary people. Leave it out everywhere else: a beat is solemn unless it says so |
+
+A sheet with no `PIC:` key is fine: the checklist shows step B2P as "not used". A sheet that uses it needs one in every beat.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | PIC-6 the picture bank in a new video
+<<<<<<< TEXT
+
+## Many ways to show one line (stage 4, 2026-12-25): the picture bank, opt-in
+At the plan, before any scene code, for every beat: `python tools/picture_pick.py for "<the line>" --video <video>`,
+then `- PIC: <id>` (or `- PIC: literal`) in the beat, then `python tools/picture_pick.py check docs/<video>/beats.md`.
+Full rule: skill creative-visuals, "The picture bank and the picker". Checklist step B2P.
+Three things that do not bend: the literal picture stays first and is often right; humour only in a beat marked
+`TONE: light`, on ordinary people, animals and props, never beside a holy figure; an indirect picture goes in only after
+a person who has not read the script said what it shows.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | PIC-7 lessons of stage 4
+<<<<<<< TEXT
+
+## Stage 4, picture ideas (2026-12-25)
+- HOW NARROW WE WERE: 17 videos, 413 lines. The whole person doing it: 39 %. Eye level: 84 %. Twelve of 17 videos open on
+  a whole person. Eight ways of showing were never the main picture (a reflection, the object's own view, from the
+  floor, very close, cut open, an animal, a prop, an ordinary human moment).
+- A FIRST DRAWING OF AN INDIRECT PICTURE IS OFTEN WRONG. Of 30 proof stills, at least 14 needed a repair before anyone
+  else saw them: a jar hidden behind the hands that held it, a stream that did not leave the jar's mouth, a helmet dented where
+  the text says the forehead was struck (1 Samuel 17:49). Look at every still at full size before the test.
+- FOUR OF EIGHTEEN OPTIONS FAILED THE FRESH VIEWER on the first try. After one repair each, one passed, one half read,
+  two still failed (the watchers alone; the stone on a palm). Those entries now say so in the bank.
+- THE POSE KIT HIDES A SMALL HELD THING. `KitHeld` draws the object between the body and the arms. For a tipped jar or
+  a seal, draw the body, then the thing, then the arms (`layer="body"`, `layer="arms"` on `LampRig`).
+- THE RIG'S ARM DOES NOT CROSS THE CHEST and the hand does not get above the head. A sling whirled overhead, a hand on
+  the far shoulder: new drawing, or another picture.
+- TEST THE GUARD WITH THE FLAG LEFT OUT. A line that names Christ gets no humour without `--holy`; a beat without a
+  `TONE:` line is solemn; a beat whose `holy:` key names someone fails humour though the voice names nobody.
+- A NEW KEY IN THE BEAT SHEET COST FOUR POINTS in the story check until the check learned it ("a key the sheet does not
+  know"). When a tool adds a key, run the older check on a sheet that uses it.
+- THE SIZE OF THE GAIN, said honestly: a real, large list to choose from at the plan. Not yet a better video: none has
+  been made with it.
+>>>>>>> END

@@ -21,10 +21,12 @@ STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no sc
 
 # evidence kinds:  file:<glob>   grep:<glob>::<regex>   row:<file>::<regex with {v}>   look (a person judges)   any:[...]
 #                  story:<video> (the beat sheet PASSES tools/qa_story.py: a file alone is not enough)
+#                  pick:<video>  (the beat sheet's PIC lines PASS tools/picture_pick.py check, and every beat has one)
 # required:        True | False (only if the video has that thing) | 'grep:...' (required only where that is found: a step that is newer than
 #                  the finished videos is asked of the new ones and stays "not used" on the old ones)
 PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
 MOUTH_TRACK = 'grep:src/{v}/**/*.tsx::\\bsays='          # the mouth on the sound (stage 3, 2026-12-25): asked where a person speaks with `says=`
+PICTURE_BANK = r'grep:docs/{v}/beats.md::(?m)^[\s*\-]*PIC:\s*\S'   # the picture bank (stage 4, 2026-12-25): asked where the beat sheet has `PIC:` lines
 STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
@@ -58,6 +60,8 @@ STEPS = [
      'no FAIL; keep every version; transitions are planned here'),
     ('plan', 'B2', 'A picture for every line (more than one kind)', 'creative-visuals, shot-design (VISUAL_STORYTELLING)', 'python tools/picture_board.py check docs/{v}/animatic.json', ['file:docs/{v}/animatic.json'], True,
      'four rungs or more, three not literal, a proof by 7 s'),
+    ('plan', 'B2P', 'Picture options from the bank, one choice written in every beat', 'creative-visuals (the picture bank), christian-storytelling-master, shot-design', 'python tools/picture_pick.py for "<the line>" --video {v}; write PIC: <id> (or PIC: literal) in the beat; python tools/picture_pick.py check docs/{v}/beats.md', ['pick:{v}'], PICTURE_BANK,
+     'opt-in: asked only where the beat sheet has PIC lines. The literal picture comes first and is often right. Humour never on a holy figure or in a solemn beat. Then the one-second test by a person: the tool cannot see a picture'),
     ('plan', 'B3', 'Camera checks on the plan', 'shot-design (CAMERA_LANGUAGE_CARD)', 'python tools/qa_camera_plan.py --name {v}', ['file:docs/{v}/shots.json'], True,
      'continuity, the camera card, eye trace'),
     ('plan', 'B3C', 'The first cut on the plan keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py docs/{v}/shots.json --json docs/{v}/firstcut_plan.json   (before shots.json exists: python tools/qa_firstcut.py docs/{v}/animatic.json)', [r'grep:docs/{v}/firstcut_plan.json::"verdict": "FIRST CUT[^"]*PASS'], True,
@@ -216,6 +220,21 @@ def check(ev, v, c):
             return r.returncode == 0, os.path.relpath(got[-1], ROOT).replace(os.sep, '/') + (' passes its gate' if r.returncode == 0 else ' has open items')
         except Exception as e:
             return False, f'the gate did not run ({type(e).__name__})'
+    if kind == 'pick':       # the beat sheet's PIC lines pass tools/picture_pick.py check, and EVERY beat has one (a part check is not done)
+        p = os.path.join(ROOT, 'docs', rest, 'beats.md')
+        if not os.path.exists(p):
+            return False, f'docs/{rest}/beats.md with a `PIC:` line in every beat'
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'picture_pick.py'), 'check', p, '--json'], capture_output=True, text=True,
+                               encoding='utf-8', errors='replace', timeout=180, env={**os.environ, 'PYTHONUTF8': '1'})
+            j = json.loads(r.stdout.strip().split('\n')[-1])
+        except Exception as e:
+            return False, f'python tools/picture_pick.py check docs/{rest}/beats.md did not run ({type(e).__name__})'
+        if not j.get('used'):
+            return False, f'no `PIC:` line in docs/{rest}/beats.md (the picture bank is not used here)'
+        whole = j.get('with_pic') == j.get('beats')
+        ok = bool(j.get('pass')) and whole
+        return ok, f'python tools/picture_pick.py check docs/{rest}/beats.md: {j.get("with_pic")} of {j.get("beats")} beats have a PIC line, {len(j.get("fails") or [])} FAIL, {len(j.get("warns") or [])} WARN' + ('' if whole else ' (every beat needs one)')
     if kind == 'row':
         f, _, rx = rest.partition('::')
         p = os.path.join(ROOT, f)
@@ -237,7 +256,7 @@ def write_md():
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
-            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
+            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'the picture check passes, a PIC line in every beat' if e.startswith('pick:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
             L.append(f"| {n} | {name}{'' if req is True else ' *(new people only)*' if req == PEOPLE_2027 else ' *(where used)*' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',

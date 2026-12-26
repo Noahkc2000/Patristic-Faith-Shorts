@@ -1,0 +1,98 @@
+PICTURE IDEAS (stage 4 of the character upgrade), 2026-12-25: skill text for the picture bank and the picker.
+APPROVED by the independent reviewer of stage 4, with corrections (docs/research/CHARACTERS_2026-12/04_verify.md). Install THIS
+file, not pictures.fix.txt:
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/04_skill_fixes/pictures.APPROVED.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/04_skill_fixes/pictures.APPROVED.fix.txt
+Five blocks, all `append` (nothing existing is replaced). The old lines that stage 4 makes untrue are listed, with their new
+wording, in 04_verify.md, "Old skill lines to change": change those by hand in the same go.
+KNOWN from stages 1 to 3: the tool's ALLOWED list refuses four of these five paths (all but BEAT_SHEET.md). Add the files to
+ALLOWED in tools/apply_skill_fixes.py, or paste each block by hand at the end of its file.
+Proof sheets: out/characters/stage4/sheets/. Report: 04_PICTURES_REPORT.md (same folder as 04_verify.md).
+
+
+### append | .claude/skills/creative-visuals/SKILL.md | PIC-1 the picture bank and the picker
+<<<<<<< TEXT
+
+## The picture bank and the picker (stage 4, 2026-12-25): opt-in, for every NEW Christian video
+WHAT: `docs/ideas/picture_bank/` holds 831 entries (about 815 to 820 different pictures): 419 actions, 288 meanings with a
+verse, 68 views, 38 time and comparison, 18 humour. Each says what must be in the frame, its risk, its reverence class and what
+builds it. WHEN: step 3 of "WHAT TO DO", at the plan, before scene code. WHY: in 17 finished videos (413 lines) 39 % of the
+main pictures are the whole person doing it, and 84 % are seen from eye level.
+
+1. `python tools/picture_pick.py for "<the line>" --video <video>`. The LITERAL picture comes first (the fallback, often
+   right), then options of different devices. First line of the video: add `--first`.
+2. Say who is in the picture. `--holy` when a holy person is. A line that only says "he" or "she" is treated as holy until you
+   say `--ordinary` (nobody holy is in this picture). A listed holy name or sad word cannot be switched off.
+3. Humour is shown only with BOTH `--tone light` and `--ordinary`. In the beat: `- TONE: light` and `- holy: none`.
+4. Nothing fits? The tool matches words, not meaning. Say the point in five plain words, or name subjects:
+   `python tools/picture_pick.py for "<the line>" --as gives,grace` (list: `python tools/picture_pick.py subjects`).
+5. Run the one-second test (section 4) on your pick, with a person who has not read the script.
+6. Write `- PIC: <bank id>` or `- PIC: literal` in the beat's VISUAL field, then
+   `python tools/picture_pick.py check docs/<video>/beats.md` (checklist step B2P).
+7. When the plan is fixed: `python tools/picture_pick.py log <video>`, so the next video does not open the same way.
+The creativity budget, the guard-rails (section 5) and the reverence guard win over any bank entry.
+
+WHAT THE PROOF SHOWED (18 options drawn, each shown alone to an AI viewer with no time limit): 8 carried the point of the line,
+8 carried half of it, 2 none of it. Entries that fell short say so in their risk line ("TESTED 2026-12-25").
+- People who watch do not say WHAT happened. Show the cause in the same picture, or just before it.
+- "From inside a thing" reads as a round hole. Show the thing from outside first.
+- A thing on an open palm does not read as big or heavy. Put a second known thing beside it.
+- Two panels read as "one against the other". The voice must say what is compared.
+- A new VIEW of a plain action is the safe variety (11 of 12 were read). A new SUBJECT is the risky kind.
+
+LIMITS: the guards are word lists and miss what is not on them, so the person who writes `holy: none` answers for it. The verses were
+written and checked from memory: read each in a Bible before use. No video has been made with the bank yet.
+>>>>>>> END
+
+
+### append | .claude/skills/christian-storytelling-master/references/BEAT_SHEET.md | PIC-2 two optional keys
+<<<<<<< TEXT
+
+## 6. Two optional keys for the picture bank (stage 4, 2026-12-25)
+| Key | Where | What to write |
+|---|---|---|
+| `PIC:` | VISUAL | the id of the picture chosen with `python tools/picture_pick.py for "<the line>" --video <video>`, or `literal`. Two pictures in one beat: a comma between them. Nothing else: free words warn (F2p) |
+| `TONE:` | VISUAL | `light`, only for a light beat on ordinary people, animals or props, together with `- holy: none`. Leave it out everywhere else: a beat is solemn unless it says so |
+
+`seen:` and `acting:` still describe the picture: the story and reverence checks read those, not `PIC:`. A sheet with no
+`PIC:` key is fine (checklist step B2P shows "not used"); a sheet that uses it needs one in every beat. Check:
+`python tools/picture_pick.py check docs/<video>/beats.md`.
+>>>>>>> END
+
+
+### append | .claude/skills/shot-design/SKILL.md | PIC-3 pointer to the picture bank
+<<<<<<< TEXT
+
+## Many ways to show one line (stage 4, 2026-12-25, opt-in)
+Before the coverage menu, ask what the picture could be: `python tools/picture_pick.py for "<the line>" --video <video>`
+(skill creative-visuals, "The picture bank and the picker"). Its 68 VIEW entries are STILL frames: the move, the lens and the
+reason come from this skill. The rig cannot be drawn from straight above or below: those views are new drawings, and
+never of a holy figure.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | PIC-4 the picture bank in a new video
+<<<<<<< TEXT
+
+## Many ways to show one line (stage 4, 2026-12-25): the picture bank, opt-in
+At the plan, before scene code, for every beat: `python tools/picture_pick.py for "<the line>" --video <video>`, then
+`- PIC: <id>` (or `- PIC: literal`) in the beat, then `python tools/picture_pick.py check docs/<video>/beats.md`.
+Full rule: skill creative-visuals, "The picture bank and the picker". The literal picture stays first. Humour only on ordinary
+people, animals and props, in a beat that says `TONE: light` and `holy: none`.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | PIC-5 lessons of stage 4
+<<<<<<< TEXT
+
+## Stage 4, picture ideas (2026-12-25)
+- HOW NARROW WE WERE: 17 videos, 413 lines. The whole person doing it: 39 %. Eye level: 84 %. Twelve of 17 open on a whole person.
+- AN INDIRECT PICTURE COSTS CLARITY. Of 18 drawn options, 8 carried the line, 8 half, 2 nothing. The first marking said 13:
+  mark by the point of the LINE, not by "the picture is clear".
+- A WORD LIST IS NOT A REVERENCE GUARD. Humour was offered for "the King of kings rode a donkey" and "the Baptizer refused",
+  because no listed name was in the line. Now somebody has to SAY that nobody holy is there (`--ordinary`, `holy: none`).
+- `KitHeld` HIDES A SMALL HELD THING between the body and the arms. For a tipped jar or a seal draw the body, then the thing,
+  then the arms (`layer="body"`, `layer="arms"` on `LampRig`), and look at the elbow and the sleeve end at full size.
+- THE KIT `crown` IS A EUROPEAN SHAPE. Not for a Persian or Babylonian king.
+- A NEW KEY IN THE BEAT SHEET needs the older check too: first it cost four points, then its free words were read by nobody.
+>>>>>>> END
