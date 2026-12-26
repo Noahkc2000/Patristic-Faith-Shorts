@@ -615,3 +615,17 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   `2_side_walk.mp4`, `4_talk.mp4`, `6_follow_beside.mp4`. Do not show as progress: `now_hold_a_thing.mp4`,
   `1_turnaround_5_old.png`, `6_black_shapes.png`, `now_follow_three_quarter_behind.mp4`, `5_follow_behind.mp4`.
 - Usage: stage 7's first run cost 8 points of weekly Fable; read again after the commit.
+
+## about 11:05 on 2026-12-26: STAGE 7 COMMITTED (`c9cd51d`), PUSHED, DELIVERED
+
+- My own fast-check run after the install (scratch `checks7.txt`): 24 of 24 exit 0; story scores 88 / 96 / 100 unchanged.
+- Ask A1 closed: `python tools/asks.py check turned_views --version v1` printed PASS.
+- Sent to the owner: `7_shoulder_was_now.png`, `4_christ_every_angle.png`, clips `4_talk.mp4`, `2_side_walk.mp4`,
+  `6_follow_beside.mp4`.
+- ASKED the owner ONE thing: may the "Built but still OFF" paragraph of `CLAUDE.md` be updated? If yes: the two edits
+  are rows 17 and 18 of `docs/research/CHARACTERS_2026-12/07_verify.md`, part 8. If auto mode blocks the edit, it is
+  not done another way.
+- NOT STARTED, his choice: a neck (sample sheet, then his yes), the shoulder and mantle again, turned armour or
+  vestments. Do not start any of them unasked.
+- Usage after stage 7: 5-hour 18 %, weekly 40 %, weekly Fable 45 % (stage 7 cost about 10 points of Fable in all). My
+  context: 69 % (auto-compacts at 92 %).
