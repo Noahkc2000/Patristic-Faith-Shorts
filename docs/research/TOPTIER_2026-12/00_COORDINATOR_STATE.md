@@ -419,3 +419,30 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - Three points the lead left open, for my decision after the reviewer's word: the size words (CU / MCU metres are
   wrong for a 2027 person), the high angle that `ShotPresets.ts` still allows on a holy figure (file not to be edited:
   finished videos use it), and whether new videos push in less (72 % of finished shots are a push-in).
+
+## 2026-12-26, about 00:15: STAGE 5 (the camera) REVIEWED, INSTALLED, COMMITTED
+
+- The reviewer's verdict: INSTALL WITH THESE CHANGES (`docs/research/CHARACTERS_2026-12/05_verify.md`). It repaired: the
+  holy guard (24 of 125 beats had leaked; now no forbidden camera until somebody says who is in the picture), the plan
+  and draft checks (names outside `beat`, crashes on bad input, a wrong file name that passed), the recipes (a crane
+  over Christ passed, `holy: false` cleared Him, a time of Infinity filled the memory), 11 table and view entries
+  (mostly too fast), three clips drawn again (`follow_behind`, `way_behind`: the lit door stood round the head like a
+  halo; `holy_speaks`: a half-dark open hand). Golden: not needed, not run (only two NEW engine files; no video imports them).
+- Its strict marks: 1 clean pass (`follow_lead`), 6 PART. Every fresh viewer said the people are flat cards.
+- I installed the four approved skill blocks (shot-design, apostolic-shorts SKILL and LESSONS, creative-visuals) and
+  changed the 12 older skill lines by hand (shot-design 8, WORLD_CARD, LENS_AND_MOVE_MEANING, apostolic-shorts 222,
+  variation-engine DIMENSIONS).
+- THREE POINTS DECIDED under the owner's go-ahead (the reviewer and I agree), all for NEW videos only:
+  1. Size words for a 2027 person: CU 1.35 m (head to belt), MCU 1.65 (to the thighs), MS 2.2, FS 3.0 to 3.4.
+  2. `ShotPresets.ts` is left alone (finished videos use it). A high angle on a holy figure is forbidden by skill rule
+     and refused by the new tools.
+  3. A new video with a camera plan pushes in less ("never dead, and never moving without a reason"); RULES_CURRENT row
+     "Camera energy" says so. To take it back: no `camera_plan.json`, or the owner says "keep pushing in".
+- For the owner, listed, not done: `holy_speaks` uses the light kit's soft edge (`edge`), a look he has not seen, in
+  that one proof clip only. The biggest thing left is the people themselves (flat from the side and from behind):
+  not a camera matter, and not stage 6's; it goes in the final summary as the next step to offer.
+- Usage after stage 5: 5-hour 18 %, weekly 30 %, weekly Fable 29 % (stage 5 cost about 5 points). My context: 57 %.
+- STAGE 6 (backgrounds, objects, every shot) STARTS right after this commit: one lead helper, Fable, background. Its
+  brief: scratchpad `stage6_brief.md` (with a section "ADDED AFTER STAGE 5"). WHEN IT REPORTS: my own look at its
+  sheets, an independent Opus-high reviewer (golden REQUIRED there: the stage edits set and kit files), install,
+  commit, push, send the sheets, then the FINAL SUMMARY of all six stages for the owner.

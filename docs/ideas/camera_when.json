@@ -1,0 +1,227 @@
+{
+ "_about": "THE WHEN TABLE (stage 5, the camera, 2026-12-25). Which camera for which story moment: a first choice and one alternative for 22 situations. Read with: python tools/camera_pick.py for \"<the beat>\". It is PLANNING HELP: no viewer number stands behind any row. The rows follow .claude/skills/shot-design (the beat table, the reverence table), src/engine/camera (the recipes and the speed limits) and docs/research/CHARACTERS_2026-12/05_CAMERA_RESEARCH.md. `holy` under a situation = what is offered instead when a holy figure is, or may be, in the picture. Lens = full-frame millimetres (src/engine/camera/Lens.ts LENSES). Seconds = the usual length of the shot. `tested` under a situation = what a fresh viewer said about a clip filmed this way (one viewer, one clip: a hint, not a law).",
+ "sizes": {
+  "ECU": "one feature (eyes, a mouth): never a holy face for shock",
+  "CU": "the face: the head is about half the picture (1.9 m of picture height on the older big-headed figure; about 1.35 m on a 2027 figure, closer cuts the hair)",
+  "MCU": "the face with the chest: the head is about two fifths of the picture (2.3 m on the older figure; about 1.65 m on a 2027 figure, who is then seen down to the thighs, hands in the picture)",
+  "MS": "the person, the head about a third of the picture (3.0 m on the older figure; about 2.2 m on a 2027 figure, whose feet then sit at the bottom edge under the buttons: go wider if the feet matter)",
+  "FS": "the whole person inside the safe part of the screen (3.0 to 3.4 m at least for a 2027 figure; 3.9 m with room)",
+  "WS": "the person in the place (5 to 12 m)",
+  "EWS": "the place, people small (14 m and more)",
+  "INSERT": "a thing or a hand, no face"
+ },
+ "angles": {
+  "eye": {"says": "level with the eyes: we are with them", "holy": true},
+  "low": {"says": "from a little below (6 to 18 degrees): weight, authority, awe", "holy": true},
+  "high": {"says": "from above, looking down: smallness, loss, how many", "holy": false},
+  "overhead": {"says": "straight down: a map, a pattern; the rig cannot be drawn from here", "holy": false},
+  "ots": {"says": "over a shoulder: we hear it as the one it is said to", "holy": true},
+  "pov": {"says": "through someone's own eyes", "holy": true},
+  "profile": {"says": "from the side: a meeting, a journey, prayer", "holy": true}
+ },
+ "moves": {
+  "hold": {"recipe": "lockOff", "holy": true, "says": "a frame held on purpose (with breath: camShake calm)"},
+  "slow push in": {"recipe": "pushIn", "holy": true, "says": "a slow push that settles on the word"},
+  "punch in": {"recipe": "punchIn", "holy": false, "says": "a fast push on a key word: once or twice a video, never on a holy figure"},
+  "pull out": {"recipe": "pullOut", "holy": true, "says": "from a detail to the whole, the end frame held"},
+  "follow behind": {"recipe": "followWalker", "holy": true, "says": "the camera goes with a walker, behind him"},
+  "follow lead": {"recipe": "followWalker", "holy": true, "says": "the camera walks backwards in front of a walker"},
+  "follow beside": {"recipe": "followWalker", "holy": true, "says": "the camera travels at a walker's side"},
+  "pan with": {"recipe": "panWith", "holy": true, "says": "the camera stands and turns with a mover"},
+  "pan reveal": {"recipe": "panReveal", "holy": true, "says": "the camera turns from one thing to another"},
+  "tilt up": {"recipe": "tiltUp", "holy": true, "says": "from the foot of a thing to its top"},
+  "crane up": {"recipe": "craneUp", "holy": false, "says": "rise and draw back: it ends looking down"},
+  "arc": {"recipe": "arcSmall", "holy": true, "says": "a small move round a person, 15 degrees at most"},
+  "rack focus": {"recipe": "rackBetween", "holy": true, "says": "the focus goes from one thing to another"},
+  "enter by a doorway": {"recipe": "enterByDoor", "holy": true, "says": "through an opening into a place"},
+  "whip pan": {"recipe": "whipPan", "holy": false, "says": "a very fast turn: never on a holy figure"},
+  "handheld": {"recipe": "camShake", "holy": false, "says": "a camera in a hand: unrest; never on a holy figure"},
+  "dolly zoom": {"recipe": "dollyZoom", "holy": false, "says": "the world bends round a face: never on a holy figure"}
+ },
+ "situations": [
+  {
+   "id": "hook",
+   "name": "the hook: the first second",
+   "words": ["hook", "open", "opens", "opening", "first", "frame", "start", "starts", "begins", "second"],
+   "first": {"size": "FS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [1.5, 3], "why": "By one second something must HAPPEN and be read. The event moves, the camera does not: a moving camera would compete with it. The person and what hits him are whole in the frame."},
+   "alt": {"size": "FS", "angle": "low", "lens": 24, "move": "hold", "seconds": [1.5, 3], "why": "The thing comes AT the lens over the floor: toward the camera is the strongest movement a tall frame has. Low and wide makes it come fast."},
+   "holy": {"alt": {"size": "MS", "angle": "low", "lens": 50, "move": "slow push in", "seconds": [2, 3], "why": "He is already doing something when we arrive (a hand reaches, a step is taken): the push is slow and only supports the act."}},
+   "not": ["A zoom or a label is not an event.", "Never open on a camera move over a picture where nothing happens.", "Do not cut inside the first 1.2 seconds unless the cut IS the event."]
+  },
+  {
+   "id": "walks",
+   "name": "someone walks",
+   "words": ["walk", "walks", "walked", "walking", "went", "goes", "going", "road", "way", "journey", "travel", "travelled", "traveled", "hallway", "corridor", "street", "path", "stride", "steps", "followed", "follow", "follows", "set", "out", "carried", "hurried", "ran", "runs"],
+   "first": {"size": "FS", "angle": "eye", "lens": 35, "move": "follow behind", "seconds": [4, 8], "why": "We go WITH him and see what he walks toward: we do not know what waits. Walls and doors pass close, so the way has length. The camera comes to rest when he stops."},
+   "alt": {"size": "MS", "angle": "eye", "lens": 50, "move": "follow lead", "seconds": [3, 6], "why": "The camera walks backwards in front of him: his face matters more than the place. What does he feel on the way?"},
+   "not": ["A camera that stands while he crosses the frame in one second: the walk is lost.", "A side track in a tall frame leaves no room ahead of him: use it only when the wall he passes is the point.", "Never move a walker without planted feet (planRoute, locoRig, and routePlace3 in depth)."],
+   "tested": ["2026-12-25, one fresh viewer, four cameras on one walk to a door, no marks shown (four_ways): the follow from behind told best WHERE he is going (\"the only one showing the goal ahead of him\"), the lead told best WHAT HE FEELS, the follow beside was the weakest (\"like a side-scrolling game\"). Asked to keep ONE camera, the viewer kept the HELD frame from inside the doorway: when the walk ENDS at a door inside the same shot, look at the row \"someone enters\" too (--as enters)."]
+  },
+  {
+   "id": "enters",
+   "name": "someone enters",
+   "words": ["enter", "enters", "entered", "came", "comes", "come", "in", "into", "inside", "door", "doorway", "threshold", "gate", "stepped", "arrive"],
+   "first": {"size": "WS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [2.5, 4], "why": "The camera is already inside and still: the room was waiting, and we see who comes in as the room sees it. The doorway frames him."},
+   "alt": {"size": "FS", "angle": "eye", "lens": 24, "move": "enter by a doorway", "seconds": [3, 5], "why": "We go through the opening after him: we are let in with him, and the room is found, not shown."},
+   "not": ["Cutting in when he is already inside: the entrance IS the event.", "A doorway nearer than the person and in front of him: flat people are drawn over the set, he would stand on the jamb."],
+   "tested": ["2026-12-25, one fresh viewer each: the alternative (enter by a doorway) was read as \"you step in from the sunlight through a doorway and find a boy and his mother quietly waiting\" (door_enter); the first choice (a held frame from inside) was the one camera a viewer kept for a walk that ends at a door (four_ways): \"the still camera in the dark doorway turns a plain walk into an approach\"."]
+  },
+  {
+   "id": "leaves",
+   "name": "someone leaves",
+   "words": ["leave", "leaves", "left", "away", "departed", "depart", "gone", "fled", "exit", "walked", "off", "back", "turned"],
+   "first": {"size": "FS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [3, 5], "why": "The camera stays where he was. He goes away from us and gets small: we are the ones left behind."},
+   "alt": {"size": "MS", "angle": "eye", "lens": 50, "move": "pan with", "seconds": [3, 4.5], "why": "The camera turns after him to the door and stays on the empty doorway for a second: the one who stays watches him go."},
+   "not": ["Following someone who leaves: then nobody is left, and the leaving is not felt.", "A cut before he is gone."]
+  },
+  {
+   "id": "arrives",
+   "name": "someone arrives at a place",
+   "words": ["arrive", "arrives", "arrived", "reached", "reach", "reaches", "stood", "before", "stopped", "stops", "at", "last", "finally", "temple", "city", "house", "tomb", "mountain", "shore"],
+   "first": {"size": "FS", "angle": "eye", "lens": 35, "move": "follow behind", "seconds": [4, 6], "why": "The follow ends: he stops, the camera settles a moment after him, and the place stands in front of both of us. The stop is on the word."},
+   "alt": {"size": "WS", "angle": "low", "lens": 24, "move": "tilt up", "seconds": [3, 4], "why": "From his feet on the threshold up to the top of the place: how big it is beside him."},
+   "not": ["A cut straight to a close face: an arrival needs the place.", "A tilt whose top is already in the picture: it shows nothing new."]
+  },
+  {
+   "id": "speaks",
+   "name": "someone speaks",
+   "words": ["say", "says", "said", "speak", "speaks", "spoke", "tell", "tells", "told", "ask", "asks", "asked", "answer", "answered", "cried", "called", "word", "words", "voice", "replied", "shouted", "whispered"],
+   "first": {"size": "MCU", "angle": "eye", "lens": 65, "move": "hold", "seconds": [2, 5], "why": "We listen to a face. The speaker stays in the picture while his own words are heard; a breath of movement, no more."},
+   "alt": {"size": "MCU", "angle": "ots", "lens": 50, "move": "hold", "seconds": [2, 4], "why": "Over the listener's shoulder: we hear it as the one it is said to. The camera stands 3 m or more back, so the shoulder is an edge and not a wall."},
+   "not": ["A cut-away longer than 2 seconds while his words play.", "A caption on the mouth.", "A move that starts in the middle of the sentence."]
+  },
+  {
+   "id": "listens",
+   "name": "someone listens",
+   "words": ["listen", "listens", "listened", "hear", "hears", "heard", "silent", "silence", "watch", "watched", "watches", "looked", "stared", "waited", "reaction"],
+   "first": {"size": "CU", "angle": "eye", "lens": 85, "move": "hold", "seconds": [1.2, 2], "why": "The words land on a face. Short: the speaker is back within two seconds."},
+   "alt": {"size": "MCU", "angle": "ots", "lens": 85, "move": "rack focus", "seconds": [2, 3], "why": "The focus goes from the speaker's near shoulder to the listener's face on the key word, without a cut."},
+   "not": ["Staying on the speaker for the whole speech.", "A listener whose face does not change.", "A rack between two things at the same distance: nothing changes."]
+  },
+  {
+   "id": "decides",
+   "name": "someone decides",
+   "words": ["decide", "decides", "decided", "chose", "choose", "chooses", "choice", "made", "up", "mind", "resolved", "knew", "understood", "realised", "realized", "thought", "must"],
+   "first": {"size": "MCU", "angle": "eye", "lens": 50, "move": "slow push in", "seconds": [2.5, 4], "why": "The thought goes inward and the camera goes with it. The push has settled when the mind is made up: on the word, not after it."},
+   "alt": {"size": "INSERT", "angle": "eye", "lens": 85, "move": "hold", "seconds": [1.2, 2], "why": "The hands do it: they close on the thing, let it go, or pick it up. A decision is an act."},
+   "not": ["A punch-in on a quiet decision.", "A push that is still moving after the word.", "A push on every line: it then says nothing (72 % of our finished shots were pushes)."]
+  },
+  {
+   "id": "refuses",
+   "name": "someone refuses",
+   "words": ["refuse", "refuses", "refused", "no", "not", "would", "never", "denied", "deny", "rejected", "turned", "away", "bow", "kneel"],
+   "first": {"size": "MS", "angle": "eye", "lens": 50, "move": "hold", "seconds": [2.5, 4], "why": "The camera stays where the offer was made. He steps back or turns in a frame that does not follow him: the no is his, not the camera's."},
+   "alt": {"size": "FS", "angle": "eye", "lens": 35, "move": "pull out", "seconds": [3.5, 5], "why": "Drawing back leaves him alone with his no in the place, and shows what he refused."},
+   "not": ["Pushing in on a refusal: it turns firmness into anger.", "A tilted frame."]
+  },
+  {
+   "id": "thing",
+   "name": "a thing matters",
+   "words": ["coin", "coins", "key", "keys", "cup", "bread", "stone", "stones", "ring", "scroll", "letter", "lamp", "jar", "jars", "bag", "sword", "sling", "net", "nets", "cloak", "robe", "nails", "crown", "hand", "hands", "held", "holds", "took", "takes", "gave", "gives", "gold", "silver", "oil", "water", "wine"],
+   "first": {"size": "INSERT", "angle": "eye", "lens": 85, "move": "rack focus", "seconds": [1.5, 2.5], "why": "Begin on the owner's face or sleeve, then the focus goes to the thing in his hand: we know whose it is and why it matters."},
+   "alt": {"size": "INSERT", "angle": "eye", "lens": 50, "move": "pull out", "seconds": [5, 6.5], "why": "From the thing alone back to the person who holds it and where he stands: the thing was the question, the person is the answer."},
+   "not": ["A thing that floats with no hand and no owner shown.", "An insert under one second.", "A small thing hidden behind the hands (KitHeld does that: look at the still)."]
+  },
+  {
+   "id": "reveal",
+   "name": "a reveal",
+   "words": ["reveal", "reveals", "revealed", "but", "behind", "hidden", "secret", "saw", "sees", "found", "finds", "there", "was", "whole", "truth", "really", "all", "along", "turned", "showed", "shows", "open", "opened", "uncovered"],
+   "first": {"size": "WS", "angle": "eye", "lens": 35, "move": "pull out", "seconds": [6, 7], "why": "From one small thing back to the whole: what we took for the story was a part of it. The end frame is planned first and held a second. From a very small detail to a wide place takes 6 seconds at walking speed; with less time start on something bigger."},
+   "alt": {"size": "MS", "angle": "eye", "lens": 50, "move": "pan reveal", "seconds": [2.5, 4], "why": "The camera turns from what we were shown to what stood beside it all the time. A near edge passing the lens (a pillar, a jamb) is the cheapest strong reveal."},
+   "not": ["Revealing something that was already in the picture.", "A zoom on a flat picture: the camera must travel, or near and far change together.", "A cut: the viewer has to travel to the reveal."],
+   "tested": ["2026-12-25, one fresh viewer (pull_out): read as \"a small lamp is burning at night in a big dark hall, and an old man is standing alone beside it, waiting\". A pull-out that also TURNS brings the person in over the edge of the picture, sliced, for about half a second: start the detail ON the person, keep the turn small, or let him come in small."]
+  },
+  {
+   "id": "miracle",
+   "name": "a miracle",
+   "words": ["miracle", "healed", "heal", "heals", "rose", "raised", "risen", "opened", "wonder", "sign", "calmed", "walked", "water", "wine", "blind", "lame", "multiplied", "fed", "fire", "unharmed", "shut", "mouths", "parted"],
+   "first": {"size": "WS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [3, 5], "why": "The camera stands still and level: the wonder is in what happens, not in the lens. The witnesses are in the frame, so their faces tell us it is real."},
+   "alt": {"size": "MCU", "angle": "eye", "lens": 65, "move": "slow push in", "seconds": [2.5, 4], "why": "A slow push on a WITNESS, eyes first; then the work; then the Holy One, calm."},
+   "not": ["Shake, whip, punch-in, dolly zoom.", "The Holy One from above.", "The miracle without anyone who sees it."]
+  },
+  {
+   "id": "holy",
+   "name": "a holy figure speaks or acts",
+   "words": [],
+   "first": {"size": "MCU", "angle": "low", "lens": 65, "move": "hold", "seconds": [3, 5], "why": "Stillness is attention: nothing moves but His words. From a little below (6 to 12 degrees), frontal, calm, light from behind or above."},
+   "alt": {"size": "MCU", "angle": "ots", "lens": 65, "move": "slow push in", "seconds": [3, 5], "why": "Over the hearer's shoulder, a very slow push (5 % at most) that settles on the key word: the promise is said to ONE person, and we stand with that person."},
+   "not": ["No punch-in, whip, shake or tilted frame.", "No high angle looking down.", "No ECU of the face for shock, no cut at the neck.", "No ring, disc or round glow at the head."],
+   "tested": ["2026-12-25, one fresh viewer (holy_speaks, the alternative: a slow push of 8 % in 2.6 s, the whole figure in frame, the lens 7 degrees below the eyes): \"respectful: about chest height, not looking down, nothing sudden or jokey\", and \"so small that many people would not notice it\"."]
+  },
+  {
+   "id": "crowd",
+   "name": "a crowd",
+   "words": ["crowd", "crowds", "people", "many", "thousand", "thousands", "multitude", "army", "soldiers", "city", "everyone", "all", "gathered", "followed", "nation", "tribes", "men", "host"],
+   "first": {"size": "EWS", "angle": "high", "lens": 24, "move": "crane up", "seconds": [4, 6], "why": "The camera rises over the heads until the edge of the crowd is in the frame: the number is counted by the eye, and each one is small."},
+   "alt": {"size": "MS", "angle": "eye", "lens": 50, "move": "follow behind", "seconds": [3, 5], "why": "From inside the crowd, between shoulders, moving with it toward the one they came to see: we are one of them."},
+   "holy": {"first": {"size": "WS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [3, 4.5], "why": "Level, from within the crowd: shoulders and heads near the lens, and in the gap the One they came to see, in the middle, never looked down on."}},
+   "not": ["A row of faces at one height (a school photo): stage them in depth.", "A crowd nobody can count: show the edge of it."]
+  },
+  {
+   "id": "danger",
+   "name": "danger",
+   "words": ["danger", "threat", "enemy", "lion", "lions", "giant", "sword", "spear", "storm", "fire", "furnace", "army", "afraid", "fear", "feared", "terror", "seized", "arrested", "soldiers", "chased", "hunted", "wolf", "wolves", "snake", "flames", "threatened", "trap"],
+   "first": {"size": "FS", "angle": "low", "lens": 24, "move": "hold", "seconds": [2, 3.5], "why": "Low and wide on the threat while it comes toward the lens: it grows in the frame without the camera doing anything."},
+   "alt": {"size": "MS", "angle": "pov", "lens": 35, "move": "handheld", "seconds": [1.5, 3], "why": "Through the eyes of the one in danger, the camera in a hand: we are where he is."},
+   "holy": {"alt": {"size": "MS", "angle": "eye", "lens": 50, "move": "hold", "seconds": [2.5, 4], "why": "The threat is in the frame and moves; the holy figure is level, whole and still. The calm IS the picture."}},
+   "not": ["Fast cuts that hide what the danger is.", "Gore.", "Shake on a holy figure."]
+  },
+  {
+   "id": "grief",
+   "name": "grief",
+   "words": ["grief", "wept", "weep", "weeps", "weeping", "cried", "tears", "mourn", "mourned", "mourning", "sorrow", "lost", "alone", "broken", "lament", "sad", "bitterly"],
+   "first": {"size": "WS", "angle": "eye", "lens": 50, "move": "hold", "seconds": [4, 6], "why": "A respectful distance and a long, still frame with empty space round the person: stillness lets it hurt."},
+   "alt": {"size": "WS", "angle": "high", "lens": 35, "move": "pull out", "seconds": [4, 6], "why": "Drawing back and up leaves them small and alone in the place."},
+   "holy": {"alt": {"size": "WS", "angle": "eye", "lens": 35, "move": "pull out", "seconds": [5, 6.5], "why": "Drawing back LEVEL leaves them alone in the place; the camera does not rise over them."}},
+   "not": ["Pushing in on a crying face: that is prying.", "Cutting quickly.", "A close-up that hides the loneliness."]
+  },
+  {
+   "id": "death",
+   "name": "a death, told by a sign",
+   "words": ["die", "dies", "died", "death", "dead", "killed", "slain", "breathed", "last", "buried", "tomb", "grave", "martyr", "martyred", "crucified", "cross", "perished", "fell", "asleep"],
+   "first": {"size": "INSERT", "angle": "eye", "lens": 85, "move": "pan reveal", "seconds": [3, 4.5], "why": "The camera leaves the person and comes to rest on a thing that says it: a lamp that goes out, an empty mat, a cloak on the ground. We are not shown the death."},
+   "alt": {"size": "WS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [3.5, 5], "why": "A still, wide frame against the light: dark shapes, a long shadow. Distance is the mercy."},
+   "not": ["Showing the death itself, wounds or blood.", "A fast move.", "A high angle on a holy body."]
+  },
+  {
+   "id": "comparison",
+   "name": "a comparison",
+   "words": ["compare", "comparison", "like", "unlike", "same", "both", "other", "than", "while", "whereas", "versus", "two", "second", "again", "just", "as", "before", "after", "parallel", "also"],
+   "first": {"size": "MS", "angle": "eye", "lens": 50, "move": "hold", "seconds": [1.5, 2.5], "why": "Two frames with the SAME size, angle, lens and place on the screen, a hard cut between them: only the thing compared changes, so the eye finds it at once."},
+   "alt": {"size": "MS", "angle": "eye", "lens": 50, "move": "pan reveal", "seconds": [3, 4.5], "why": "One slow turn from the first to the second in one room: the camera itself says these two belong together."},
+   "not": ["A different lens or size on the two sides: then the camera is the difference.", "More than two things in one comparison shot."]
+  },
+  {
+   "id": "time",
+   "name": "time passes",
+   "words": ["time", "years", "year", "days", "day", "nights", "night", "later", "passed", "after", "long", "waited", "until", "morning", "evening", "seasons", "generations", "months", "hours", "old", "grew"],
+   "first": {"size": "WS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [2, 3.5], "why": "The camera does not move at all: the light does. A shadow crosses the floor, a lamp is lit, the same frame at another hour. A locked frame makes the change the only event."},
+   "alt": {"size": "FS", "angle": "eye", "lens": 35, "move": "follow beside", "seconds": [3, 5], "why": "The camera travels with a walker while the place behind him changes from one season or town to the next at a hard cut on the same step."},
+   "not": ["A crossfade (this channel cuts hard).", "A spinning clock or flying calendar pages.", "A camera move during the light change: it hides it."]
+  },
+  {
+   "id": "turn",
+   "name": "the turn of the story",
+   "words": ["turn", "but", "then", "suddenly", "instead", "yet", "until", "however", "except", "changed", "everything"],
+   "first": {"size": "CU", "angle": "eye", "lens": 85, "move": "hold", "seconds": [1.5, 2.5], "why": "When the story turns the picture turns: a hard cut that jumps two sizes (wide to close) or goes to the opposite view, then stillness. It must not look like the shots before it."},
+   "alt": {"size": "MS", "angle": "eye", "lens": 50, "move": "arc", "seconds": [3, 4], "why": "A small arc (12 degrees) brings a new side of the same moment into view: what stood behind him now stands in the picture."},
+   "not": ["The same move as the shots before: the turn is then not felt.", "An arc wider than 15 degrees round flat people.", "A whip on a holy figure."]
+  },
+  {
+   "id": "answer",
+   "name": "the answer line",
+   "words": ["answer", "because", "so", "therefore", "that", "is", "why", "means", "meant", "was", "the", "last", "line"],
+   "first": {"size": "MCU", "angle": "eye", "lens": 65, "move": "hold", "seconds": [2, 4], "why": "The answer is said to a still picture. Any push has settled BEFORE the line. The cut comes 0.3 to 0.6 seconds after the last word: no fade, no held tableau."},
+   "alt": {"size": "WS", "angle": "eye", "lens": 35, "move": "pull out", "seconds": [5, 6], "why": "A pull-out whose end frame is the opening frame: the answer closes the circle and the video runs on into frame 0. Start no closer than a medium close-up, or the camera has to rush."},
+   "not": ["A new move that starts on the answer.", "Wrap-up framing, a fade, a held end picture.", "A second question."]
+  },
+  {
+   "id": "loop",
+   "name": "the loop into frame 0",
+   "words": ["loop", "loops", "again", "frame", "zero", "end", "ends", "ending", "beginning", "back", "start", "circle"],
+   "first": {"size": "FS", "angle": "eye", "lens": 35, "move": "hold", "seconds": [0.6, 1.5], "why": "The last frame is built to BE frame 0: the same size, the same place on the screen, the same direction of movement. A hard cut, and the motion carries over it."},
+   "alt": {"size": "FS", "angle": "eye", "lens": 35, "move": "pull out", "seconds": [2.5, 4], "why": "A move that is still under way at the cut and goes on in frame 0 (a pull-out that the opening continues): the eye does not find the seam."},
+   "not": ["A whip into the loop when a holy figure is in either frame.", "A fade or a held picture.", "A last frame that is a different size from frame 0."]
+  }
+ ]
+}

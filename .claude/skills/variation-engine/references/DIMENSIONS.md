@@ -29,7 +29,7 @@ them. A family's "Stayed %" counts only when three or more measured videos used 
 |---|---|---|---|
 | snap | 1 image + ≤ 5 words, hard cut at 1.2–1.8 s; line 2 carries the tension | myths, claims, numbers | the first cut lands on a CLOSER or more surprising picture; line 2 by 1.8 s |
 | standard | hook stack, change at 1 s, cut at 2.0–2.8 s (the default so far) | anything | the 1 s change is an EVENT, not just a zoom |
-| held | one continuous shot 3.5–5 s whose action escalates every ~1 s (lamp flares → he sits up → he looks at us) | story, history, mystery | something new happens each second; camera never stops; words on screen from frame 0 |
+| held | one continuous shot 3.5–5 s whose action escalates every ~1 s (lamp flares → he sits up → he looks at us) | story, history, mystery | something new happens each second; the camera breathes or moves for a reason; words on screen from frame 0 |
 | double | picture A (1.2 s) then picture B that contradicts it by ~2.5 s ("Peter cut off an ear" → "Jesus healed it") | debate, myth, argument | B must be readable alone on mute; the contradiction IS the question |
 Details and timing: HOOK_TIMING.md.
 

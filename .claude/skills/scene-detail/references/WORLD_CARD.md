@@ -43,7 +43,8 @@ camera stands. Only then do you know which things are seen.
 - Plan every shot in the animatic before any scene code:
   `npx tsx tools/make_animatic.ts docs/<video>/animatic.json --render`.
 - Take every number from one file: `src/engine/camera/CameraStd.ts`. This figure's eyes are 1.5 m up.
-  Picture heights: full 3.8 m, medium 3.0 m, medium close 2.3 m, close 1.9 m.
+  Picture heights: full 3.8 m, medium 3.0 m, medium close 2.3 m, close 1.9 m (older figure). A 2027 person (new
+  videos): full 3.0 to 3.4, medium 2.2, medium close 1.65, close 1.35.
   An over-the-shoulder camera stands 3 m back with a long lens.
 - Use the HEIGHT of the frame: something near at the bottom, the person in the middle, the place above.
   Never a row of people. Every move has a reason.

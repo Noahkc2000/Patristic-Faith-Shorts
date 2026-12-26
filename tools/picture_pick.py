@@ -167,6 +167,9 @@ class Bank:
         dj = json.load(open(os.path.join(folder, '_devices.json'), encoding='utf-8'))
         self.devices, self.rungs = dj['devices'], dj['rungs']
         self.kits = json.load(open(os.path.join(folder, '_kits.json'), encoding='utf-8'))['kits']
+        # stage 5 (the camera): each view picture's own move, lens and reason, when the file is there (python tools/camera_pick.py view <id>)
+        vc = os.path.join(folder, '_view_camera.json')
+        self.view_cam = json.load(open(vc, encoding='utf-8')).get('views', {}) if os.path.exists(vc) else {}
         self.by_subject = {}
         for e in self.entries:
             self.by_subject.setdefault(e['id'].rsplit('.', 1)[0], []).append(e)
@@ -490,6 +493,9 @@ def show_entry(bank, e, n=None, head=None, use=None, total=None, why=None):
     print(f"   RISK        {e['wrong']}")
     print(f"   BUILDS WITH {', '.join(e['build'])}" + (f"   ·   VERSE {e['verse']} (from memory: read it in a Bible before it is used)" if e.get('verse') else ''))
     print(f"   CLASS       {REV_SAYS[e['reverence']]}" + (f"   ·   SAFE BECAUSE {e['safe']}" if e.get('safe') else ''))
+    cam = bank.view_cam.get(e['id']) if e['kind'] == 'view' else None
+    if cam:
+        print(f"   CAMERA      {cam['size']}, {cam['angle']} angle, {cam['lens']} mm, {cam['move']}, {cam['seconds'][0]} to {cam['seconds'][1]} s: {cam['why']}" + (f"   FIRST: {cam['first']}" if cam.get('first') else ''))
 
 
 def cmd_for(a):

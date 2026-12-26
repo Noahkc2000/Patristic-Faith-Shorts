@@ -1,0 +1,770 @@
+{
+ "_about": "A CAMERA FOR EACH VIEW IDEA (stage 5, 2026-12-25). The 68 view pictures of the bank (views.json) are still frames; this file gives each its size, angle, lens, move, length and the reason for the move. Read with: python tools/camera_pick.py view <id>, and shown by python tools/picture_pick.py for / show under the view. The words are those of docs/ideas/camera_when.json. `first` = a shot that must come before it; `not` = what to avoid. Planning help: no view was filmed with its move except where the stage 5 report says so.",
+ "views": {
+  "view.through-a-doorway.doorway": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "The camera stays inside and still: the doorway is the frame and the passer-by is the only thing that moves. A pan would break the frame the door makes.",
+   "not": "A door nearer than the person and in front of him: flat people are drawn over the set."
+  },
+  "view.through-a-doorway.doorway2": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "slow push in",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "A slow push toward the lit door from the cold street: the watcher is drawn to the warmth and stops before the threshold.",
+   "not": "Going in: the picture is about being outside."
+  },
+  "view.through-a-doorway.doorway3": {
+   "size": "EWS",
+   "angle": "low",
+   "lens": 24,
+   "move": "hold",
+   "seconds": [
+    3,
+    4
+   ],
+   "why": "Low, wide and still under the arch: the gate is huge and the caravan small. The size is told by the frame, not by a move."
+  },
+  "view.through-a-window.doorway": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "slow push in",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "A slow push toward the small bright window out of the dark: we look in where we should not. A long lens keeps the wall flat, so the window is the only light."
+  },
+  "view.through-a-window.through": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "rack focus",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "The focus goes from the lattice near the lens to the rider on the road: first where we are, then who is coming.",
+   "not": "A lattice and a road at nearly the same distance: nothing would change."
+  },
+  "view.through-a-crack.doorway": {
+   "size": "MS",
+   "angle": "eye",
+   "lens": 85,
+   "move": "hold",
+   "seconds": [
+    2,
+    3.5
+   ],
+   "why": "Held still: the narrow slit already says hiding. A long lens flattens the planks into two dark bars at the sides.",
+   "first": "The door from outside first, or the two bars are not read as a door."
+  },
+  "view.from-inside-a-container.inside": {
+   "size": "CU",
+   "angle": "low",
+   "lens": 24,
+   "move": "hold",
+   "seconds": [
+    2,
+    3
+   ],
+   "why": "Looking up from the bottom, wide and still: the ring of light is the frame, and her hand coming down is the move.",
+   "first": "Show the jar from outside first (one second): alone, the inside reads only as a round hole."
+  },
+  "view.from-inside-a-container.inside2": {
+   "size": "WS",
+   "angle": "low",
+   "lens": 24,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "We are down where the danger was; the small face far above is the one who is afraid. The lions do not move, so the camera may not.",
+   "first": "The mouth of the den from outside first."
+  },
+  "view.from-inside-a-container.inside3": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    3,
+    5
+   ],
+   "why": "Level and still in the dark: the bright doorway is the frame and the women walk into it. The stillness is the emptiness of the shelf beside us.",
+   "first": "The tomb from outside first, with its stone."
+  },
+  "view.from-inside-a-container.inside4": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "slow push in",
+   "seconds": [
+    3,
+    5
+   ],
+   "why": "A very slow push through the flames toward the four who walk: the camera is as unharmed as they are. Level: the fourth is never looked down on.",
+   "first": "The furnace door from outside first."
+  },
+  "view.from-the-floor.low": {
+   "size": "WS",
+   "angle": "low",
+   "lens": 24,
+   "move": "rack focus",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "From the ground, wide: the bronze greave is huge beside the lens and the boy's feet are tiny far off. The focus goes from the greave to the boy: size alone asks who will win."
+  },
+  "view.from-the-floor.low2": {
+   "size": "WS",
+   "angle": "low",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    3,
+    5
+   ],
+   "why": "From among the listeners, low and still: we sit on the hillside with them and look up. From below is the reverent side."
+  },
+  "view.from-the-floor.low3": {
+   "size": "WS",
+   "angle": "low",
+   "lens": 24,
+   "move": "hold",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "Looking up from the floor, still: the mat comes DOWN toward the lens, the one movement a tall frame shows best."
+  },
+  "view.from-the-floor.low4": {
+   "size": "MS",
+   "angle": "low",
+   "lens": 35,
+   "move": "slow push in",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "At a child's height, a slow push through the gap between the grown-ups toward the face that bends down: the camera is the child."
+  },
+  "view.from-the-floor.through": {
+   "size": "MS",
+   "angle": "low",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    2,
+    3
+   ],
+   "why": "Held low under the table: the crumb falls through a still frame and the dog's head follows it. Only the dog is funny."
+  },
+  "view.from-straight-above.top": {
+   "size": "EWS",
+   "angle": "overhead",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "Straight down and still: the ring the oxen tread is a pattern, and a pattern needs a frame that does not move.",
+   "not": "People drawn with the rig: it cannot be seen from above. Oxen, grain and small shapes only."
+  },
+  "view.from-straight-above.top2": {
+   "size": "EWS",
+   "angle": "overhead",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "Straight down and still, like a map: the order of the camp is the point, and a move would hide it.",
+   "not": "People drawn with the rig."
+  },
+  "view.from-straight-above.top3": {
+   "size": "EWS",
+   "angle": "overhead",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "Straight down and still: four roads leave to the four edges and one small shape stands where they meet. The choice is the picture.",
+   "not": "The rig from above: the figure is a small shape with a shadow. Never a holy figure."
+  },
+  "view.over-a-shoulder.ots": {
+   "size": "MCU",
+   "angle": "ots",
+   "lens": 50,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "Over the child's shoulder from below, still: the grown-up face comes down INTO the frame. The bending down is the event."
+  },
+  "view.over-a-shoulder.ots2": {
+   "size": "WS",
+   "angle": "ots",
+   "lens": 35,
+   "move": "pan reveal",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "From behind his shoulder the camera turns slowly along the half circle of judges, face by face: we are judged with him."
+  },
+  "view.over-a-shoulder.ots3": {
+   "size": "CU",
+   "angle": "ots",
+   "lens": 85,
+   "move": "hold",
+   "seconds": [
+    2,
+    3.5
+   ],
+   "why": "Close, on a long lens, still but for breath: the camera must not wake the sleeping face."
+  },
+  "view.in-a-polished-surface.reflection": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "rack focus",
+   "seconds": [
+    2,
+    3.5
+   ],
+   "why": "The focus goes from the rim of the mirror to the face inside it: first the thing, then who stands behind us."
+  },
+  "view.in-a-polished-surface.reflection2": {
+   "size": "INSERT",
+   "angle": "high",
+   "lens": 50,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "Looking down at the puddle and waiting: the procession passes upside down, then the sandal breaks it. The camera does nothing; the foot does."
+  },
+  "view.in-a-polished-surface.reflection3": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "slow push in",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "A slow push toward the shield boss until the bent crowd in it can be read.",
+   "first": "The soldier and his shield first, or the round picture has no owner."
+  },
+  "view.in-a-polished-surface.reflection4": {
+   "size": "INSERT",
+   "angle": "high",
+   "lens": 85,
+   "move": "hold",
+   "seconds": [
+    2,
+    3
+   ],
+   "why": "Looking down into the cup, still, so that the tremble of the wine is the only movement in the frame."
+  },
+  "view.against-the-light.shadow": {
+   "size": "EWS",
+   "angle": "low",
+   "lens": 35,
+   "move": "pan with",
+   "seconds": [
+    3.5,
+    5
+   ],
+   "why": "From below the ridge the camera turns slowly with the flock along the skyline: dark shapes on the light, and no face is needed."
+  },
+  "view.against-the-light.shadow2": {
+   "size": "FS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "Square on and still: a dark shape is read by its outline, and an outline needs a frame that does not move."
+  },
+  "view.against-the-light.shadow3": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "slow push in",
+   "seconds": [
+    3,
+    5
+   ],
+   "why": "A slow push toward the lit cloth from the dark outside: we come near and do not go in."
+  },
+  "view.cut-open.cutaway": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "tilt up",
+   "seconds": [
+    3.5,
+    5
+   ],
+   "why": "From the lower room up the stair to the upper room: the camera climbs the house as a guest would, and the two floors are read in order."
+  },
+  "view.cut-open.cutaway2": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "pan reveal",
+   "seconds": [
+    3.5,
+    5
+   ],
+   "why": "The camera turns slowly from the round stone in its groove outside to the shelf inside: outside first, then inside, in one frame."
+  },
+  "view.cut-open.cutaway3": {
+   "size": "EWS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "slow push in",
+   "seconds": [
+    5,
+    6
+   ],
+   "why": "From the whole creature a very slow push, a quarter nearer at most, toward the small man on his knees: the size first, then the prayer. Level with him.",
+   "not": "A push all the way to his face: from this far it is faster than the camera may move with a holy figure. Cut closer instead."
+  },
+  "view.cut-open.cutaway4": {
+   "size": "EWS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "pan reveal",
+   "seconds": [
+    4,
+    6
+   ],
+   "why": "One slow turn along the ship, deck over deck, coming to rest on the family at the lamp."
+  },
+  "view.cut-open.cutaway5": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "tilt up",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "From the foot of the wall up to the window and the red cord: how high it is, and where the cord hangs."
+  },
+  "view.small-in-a-huge-place.tiny": {
+   "size": "EWS",
+   "angle": "high",
+   "lens": 24,
+   "move": "hold",
+   "seconds": [
+    3,
+    5
+   ],
+   "why": "Far, high and still: the caravan moves a finger's width in the whole shot. The stillness is the size of the desert."
+  },
+  "view.small-in-a-huge-place.tiny2": {
+   "size": "EWS",
+   "angle": "low",
+   "lens": 24,
+   "move": "tilt up",
+   "seconds": [
+    3.5,
+    5
+   ],
+   "why": "From the one worshipper up the steps and the front to the sky: he is small because the camera had to travel to find the top."
+  },
+  "view.small-in-a-huge-place.tiny3": {
+   "size": "EWS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "slow push in",
+   "seconds": [
+    4,
+    6
+   ],
+   "why": "Level over the water, a very slow push toward the small fire: we come as the boat comes."
+  },
+  "view.small-in-a-huge-place.low": {
+   "size": "EWS",
+   "angle": "low",
+   "lens": 24,
+   "move": "hold",
+   "seconds": [
+    3,
+    5
+   ],
+   "why": "Still, the horizon at the very bottom: nine tenths of the frame is sky. A move would make the stars slide, and they must stand."
+  },
+  "view.very-close.macro": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 50,
+   "move": "pull out",
+   "seconds": [
+    5.5,
+    7
+   ],
+   "why": "Start on the stamped head, pull back slowly to the hand and then to its owner: whose image it is, and in whose hand it lies. A long lens would have to fly back too fast for a holy figure."
+  },
+  "view.very-close.macro2": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "hold",
+   "seconds": [
+    1.2,
+    2
+   ],
+   "why": "Held: the rope moves and its fibres strain. A camera move would hide the pull.",
+   "first": "The hands that pull, in the shot before or at the frame's edge."
+  },
+  "view.very-close.macro3": {
+   "size": "ECU",
+   "angle": "eye",
+   "lens": 85,
+   "move": "hold",
+   "seconds": [
+    1.5,
+    2.5
+   ],
+   "why": "Held very close until the drop falls or does not. For ordinary people only: never this close on a holy face.",
+   "first": "The whole face first, so we know whose eye it is."
+  },
+  "view.very-close.macro4": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "hold",
+   "seconds": [
+    2,
+    3
+   ],
+   "why": "Held on the wick while the flame dies and the smoke rises: the light going out is the whole event."
+  },
+  "view.very-close.macro5": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "pan with",
+   "seconds": [
+    2,
+    3.5
+   ],
+   "why": "The camera turns with the pen along the line it writes, at the speed of the hand."
+  },
+  "view.very-close.macro6": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "rack focus",
+   "seconds": [
+    2,
+    3
+   ],
+   "why": "The focus goes from the worker's face to the splinter in his palm: whose hand, then what hurts."
+  },
+  "view.through-things-in-front.through": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "rack focus",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "The focus goes from the knots of the net beside the lens to the men on the shore: their work first, then their talk."
+  },
+  "view.through-things-in-front.through2": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "pan with",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "From behind the branches the camera turns with the line of torches; the leaves near the lens slide across them. We are the ones who hide."
+  },
+  "view.through-things-in-front.through3": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "slow push in",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "A slow push through the falling rain toward the neighbour's lit door: the dry warm place is over there."
+  },
+  "view.through-things-in-front.through4": {
+   "size": "MS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "follow behind",
+   "seconds": [
+    3,
+    5
+   ],
+   "why": "The camera moves with the crowd between the shoulders until the gap opens on the One they came to see. Level, from within the crowd.",
+   "not": "Looking over the heads from above."
+  },
+  "view.through-things-in-front.through5": {
+   "size": "WS",
+   "angle": "low",
+   "lens": 24,
+   "move": "rack focus",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "The focus goes from the five stones beside the lens to the giant far off: this, against that."
+  },
+  "view.through-our-own-eyes.pov": {
+   "size": "MS",
+   "angle": "pov",
+   "lens": 35,
+   "move": "tilt up",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "From the scroll in our own hands up to the faces that wait: the reader looks up."
+  },
+  "view.through-our-own-eyes.pov2": {
+   "size": "MS",
+   "angle": "pov",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "Still, looking up from the mat: the hand comes down to US. The camera looks up, which is the reverent side.",
+   "not": "Looking up more than 25 degrees: the flat figure cannot be drawn from there. Let Him bend down into the frame."
+  },
+  "view.through-our-own-eyes.pov3": {
+   "size": "INSERT",
+   "angle": "pov",
+   "lens": 35,
+   "move": "tilt up",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "From our own feet at the edge of the water the camera lifts to the far bank: how far it is, seen by the one who must cross."
+  },
+  "view.through-our-own-eyes.pov4": {
+   "size": "INSERT",
+   "angle": "pov",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    2,
+    3.5
+   ],
+   "why": "Held over our own arms: the shuttle crosses and the cloth grows toward us. The work is the movement."
+  },
+  "view.the-main-thing-small.hidden": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "pan reveal",
+   "seconds": [
+    3.5,
+    5
+   ],
+   "why": "The camera turns slowly from the busy middle of the street to the couple at its edge: the viewer finds them a moment after the camera does."
+  },
+  "view.the-main-thing-small.hidden2": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "slow push in",
+   "seconds": [
+    5.5,
+    7
+   ],
+   "why": "A slow push across the court that ends on the hand over the chest: everything big falls out of the frame."
+  },
+  "view.several-moments-in-one-picture.continuous": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "pan with",
+   "seconds": [
+    4,
+    6
+   ],
+   "why": "One slow turn down the road from the first figure to the third: the camera's travel is the time that passes."
+  },
+  "view.several-moments-in-one-picture.continuous2": {
+   "size": "EWS",
+   "angle": "low",
+   "lens": 35,
+   "move": "tilt up",
+   "seconds": [
+    4,
+    6
+   ],
+   "why": "From the foot of the mountain up to the cloud: the three figures are met in the order of the story. From below."
+  },
+  "view.several-moments-in-one-picture.continuous3": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "pan with",
+   "seconds": [
+    4,
+    6
+   ],
+   "why": "One slow turn along the bank from the proud step down to the man who climbs out: three moments, one move."
+  },
+  "view.size-by-importance.scale": {
+   "size": "MS",
+   "angle": "low",
+   "lens": 35,
+   "move": "hold",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "Near and a little below: the speaker is large because he is close and the crowd small because it is far. Still. Not wider than 35 mm: a wide lens bends a holy face."
+  },
+  "view.size-by-importance.whole": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "slow push in",
+   "seconds": [
+    3.5,
+    5
+   ],
+   "why": "Dead centre and level, a very slow push straight down the middle of the hall: the pillars pass equally on both sides."
+  },
+  "view.god-acts-no-figure.light": {
+   "size": "WS",
+   "angle": "low",
+   "lens": 35,
+   "move": "tilt up",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "From the man on the hill up to the hand of light: the eye goes where his eyes go. From below; the Father is never drawn as a man."
+  },
+  "view.god-acts-no-figure.light2": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "slow push in",
+   "seconds": [
+    4,
+    6
+   ],
+   "why": "Level, a very slow push down the ray toward the mouth of the cave. It stops far off: the camera does not go in."
+  },
+  "view.god-acts-no-figure.object": {
+   "size": "WS",
+   "angle": "low",
+   "lens": 50,
+   "move": "hold",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "From a little below and still: the empty seat is looked UP to."
+  },
+  "view.told-by-objects.object": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 50,
+   "move": "pan reveal",
+   "seconds": [
+    3.5,
+    5
+   ],
+   "why": "The camera moves slowly from the ladder to the nails to the folded cloth and rests there: the things tell it, in order."
+  },
+  "view.told-by-objects.object2": {
+   "size": "INSERT",
+   "angle": "eye",
+   "lens": 85,
+   "move": "rack focus",
+   "seconds": [
+    2,
+    3
+   ],
+   "why": "The focus goes from the net to the keys that lie on it: the old work, then the new charge."
+  },
+  "view.told-by-objects.split": {
+   "size": "MS",
+   "angle": "eye",
+   "lens": 50,
+   "move": "hold",
+   "seconds": [
+    2,
+    3
+   ],
+   "why": "Two frames with the same size, angle and lens and a hard cut between them: only what is compared changes."
+  },
+  "view.a-row-in-profile.crowd": {
+   "size": "FS",
+   "angle": "profile",
+   "lens": 50,
+   "move": "follow beside",
+   "seconds": [
+    4,
+    6
+   ],
+   "why": "The camera travels beside the line at its own pace: each porter and his load comes through the middle of the frame in turn."
+  },
+  "view.near-thing-far-thing.through": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "rack focus",
+   "seconds": [
+    2.5,
+    4
+   ],
+   "why": "The focus goes from the cup beside the lens to the man who rises at the far end of the table: what he leaves, then that he leaves."
+  },
+  "view.near-thing-far-thing.split": {
+   "size": "WS",
+   "angle": "eye",
+   "lens": 35,
+   "move": "pan reveal",
+   "seconds": [
+    3,
+    4.5
+   ],
+   "why": "The camera turns from the feast past the pillar to the kitchen: the pillar wipes one world away and shows the other."
+  }
+ }
+}

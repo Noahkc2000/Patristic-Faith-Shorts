@@ -219,7 +219,8 @@ drawn — check faces at full size when using strong `turn`/`pitch`.
 
 ## 5. Camera and transitions
 `Cam` (`src/components/Cam.tsx`): keys `{t, x, y, z, r, ease: 'cubic'|'expo'|'sine'}`, `shake`, `Layer depth` for parallax.
-Never static (2–4% drift); punch-ins 8–15% over 6–10 f on key words (expo); shake 6–15 f on impacts. Angle by meaning: low =
+Never dead: a held frame keeps its calm breath (2–4% drift). Punch-ins 8–15% over 6–10 f (expo) only where the story
+gives a reason, not on every line (finished videos pushed in on 72 % of shots), never on a holy figure; shake 6–15 f on real impacts. Angle by meaning: low =
 power (Christ, saints teaching); high/overhead = smallness; dutch 5–12° = chaos; POV = immersion; CU/ECU = emotion and details.
 ≥3 angle types and ≥4 framings per video; something changes every 1.5–3 s; no shot unchanged > 4 s. Hook: the most striking
 moving image + sound on frame 1. Ending (HIDDEN ENDING, 2026-12-05): the payoff is the last line; cut 0.3–0.6 s after it with the
@@ -583,3 +584,11 @@ At the plan, before scene code, for every beat: `python tools/picture_pick.py fo
 `- PIC: <id>` (or `- PIC: literal`) in the beat, then `python tools/picture_pick.py check docs/<video>/beats.md`.
 Full rule: skill creative-visuals, "The picture bank and the picker". The literal picture stays first. Humour only on ordinary
 people, animals and props, in a beat that says `TONE: light` and `holy: none`.
+
+## The camera plan (stage 5, 2026-12-25): opt-in, for every NEW Christian video
+At the plan, before scene code: for every shot ask the WHEN table (`python tools/camera_pick.py for "<the beat>"`), write
+the pick and YOUR reason in `docs/<video>/camera_plan.json`, and pass `python tools/camera_pick.py check <video>`
+(checklist B3W). Build the moves with the recipes of `src/engine/camera/Recipes.ts` and read each recipe's own check.
+On the draft run `npx tsx tools/qa_camera_draft.ts --video <video> --comp <Comp>` (checklist E2C) and look at the clip.
+A beat with only "he", "she" or "a man" counts as holy until the row says `"holy": "none"`: write who is there in every row. A finished video has no camera plan
+and both steps print "not used". Full text: skill shot-design, "The WHEN table and the recipes".

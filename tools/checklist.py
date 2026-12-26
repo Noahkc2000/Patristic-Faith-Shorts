@@ -22,11 +22,13 @@ STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no sc
 # evidence kinds:  file:<glob>   grep:<glob>::<regex>   row:<file>::<regex with {v}>   look (a person judges)   any:[...]
 #                  story:<video> (the beat sheet PASSES tools/qa_story.py: a file alone is not enough)
 #                  pick:<video>  (the beat sheet's PIC lines PASS tools/picture_pick.py check, and every beat has one)
+#                  camplan:<video> (docs/<video>/camera_plan.json PASSES tools/camera_pick.py check: a file alone is not enough)
 # required:        True | False (only if the video has that thing) | 'grep:...' (required only where that is found: a step that is newer than
 #                  the finished videos is asked of the new ones and stays "not used" on the old ones)
 PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
 MOUTH_TRACK = 'grep:src/{v}/**/*.tsx::\\bsays='          # the mouth on the sound (stage 3, 2026-12-25): asked where a person speaks with `says=`
 PICTURE_BANK = r'grep:docs/{v}/beats.md::(?m)^[\s*\-]*PIC:\s*\S'   # the picture bank (stage 4, 2026-12-25): asked where the beat sheet has `PIC:` lines
+CAMERA_PLAN = 'file:docs/{v}/camera_plan.json'            # the camera plan (stage 5, 2026-12-25): asked where the video has one
 STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
@@ -64,6 +66,10 @@ STEPS = [
      'opt-in: asked only where the beat sheet has PIC lines. The literal picture comes first and is often right. Humour never on a holy figure or in a solemn beat. Then the one-second test by a person: the tool cannot see a picture'),
     ('plan', 'B3', 'Camera checks on the plan', 'shot-design (CAMERA_LANGUAGE_CARD)', 'python tools/qa_camera_plan.py --name {v}', ['file:docs/{v}/shots.json'], True,
      'continuity, the camera card, eye trace'),
+    ('plan', 'B3W', 'The camera plan: for every shot a size, an angle, a move and its WHY', 'shot-design (the WHEN table and the recipes)',
+     'python tools/camera_pick.py for "<the beat>" [--walks]; python tools/camera_pick.py check --template > docs/{v}/camera_plan.json, fill one row a shot; python tools/camera_pick.py check {v}',
+     ['camplan:{v}'], CAMERA_PLAN,
+     'opt-in: asked only where docs/{v}/camera_plan.json exists. The table often says HOLD: that is a choice, not a gap. A beat with only he, she or a title is treated as holy until the row says "holy": "none". DONE means every row has a reason of 12 letters or more and no forbidden move or angle on a holy figure: the tool matches words, it cannot tell a good reason from a bad one. Build each moving shot with its recipe (src/engine/camera/Recipes.ts) and read its report'),
     ('plan', 'B3C', 'The first cut on the plan keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py docs/{v}/shots.json --json docs/{v}/firstcut_plan.json   (before shots.json exists: python tools/qa_firstcut.py docs/{v}/animatic.json)', [r'grep:docs/{v}/firstcut_plan.json::"verdict": "FIRST CUT[^"]*PASS'], True,
      'FAIL = shot 2 leaves the frame-0 person: change shot 2. NOT JUDGED = the cut goes to an insert or to nobody: say who it is (--same goliath=coat) or judge by eye. "The two sizes could not be compared" beside a PASS means the named person was never measured in the frame: look at shot 2. It does not judge a LATE cut: the hook score row M6 does'),
     ('plan', 'B3E', 'Era card: which time and place this is', 'object-truth (section 0), scene-detail (references/WORLD_CARD.md)', 'python tools/era_card.py find "<story, verse, year or {v}>"; python tools/era_card.py show <id>; python tools/era_card.py traps <id>',
@@ -135,6 +141,10 @@ STEPS = [
      'python tools/qa_truemotion.py out/qa/life/{c}_probe.json --name {v} --json out/qa/motion/{v}_motion.json',
      ['file:out/qa/motion/{v}_motion.json'], PEOPLE_2027,
      'DONE here means the check was run, not that it passed: read its RESULT line. Every FAIL is opened as a picture and fixed (JUMP, SNAP, GLIDE on people; JUMP, TURN, FALL, LINEAR, BRAKE, THROUGH, START, STOP, SLIP on marked things); a WARN is looked at: a moving camera causes some; it cannot see legs bending, water, fire or cloth, and it sees a thing only if the scene marked it (step D3P); uses the every-frame probe of step E2L'),
+    ('qa', 'E2C', 'Camera check: does the draft do what the camera plan says?', 'shot-design (the WHEN table and the recipes)',
+     'npx tsx tools/qa_camera_draft.ts --video {v} --comp {c} --probe out/qa/life/{c}_probe.json --out out/qa/camera/{v}_camera.json',
+     ['file:out/qa/camera/{v}_camera.json'], CAMERA_PLAN,
+     'DONE here means the check was run, not that it passed: read its RESULT line. It FAILS a moving shot with no reason in the plan (REASON), a holy shot that is fast, punched, whipped or shaken (HOLY-MOVE) or looked down on (HOLY-HIGH), the main person, who was whole, cut by the edge during a move or at its end (CUT), a planted foot that slides under a following camera (SLIDE); it WARNS when a person comes in over the edge for 0.4 s or more (ENTERS), when most shots stand still or one move carries the video. It cannot see a tilted camera, and it does not judge whether the move helps: look at the clip. Uses the every-frame probe of step E2L; a video without a camera plan prints "not used"'),
     ('qa', 'E3', 'All checks in one', 'frame-critic', 'python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx', ['any:out/qa/{v}*_*.txt'], True, 'fix every FAIL and every real WARN; re-render only the changed frames'),
     ('qa', 'E3C', 'The first cut keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py out/qa/{c}_probe.json --words src/data/{v}_words.json --plan docs/{v}/shots.json', ['look'], True,
      'FAIL = the cut leaves the frame-0 person: fix it. NOT MEASURED (a 2D opening, or no cut in the probe) is not a pass: judge the cut by eye. One person = one stage name in every shot'),
@@ -235,6 +245,18 @@ def check(ev, v, c):
         whole = j.get('with_pic') == j.get('beats')
         ok = bool(j.get('pass')) and whole
         return ok, f'python tools/picture_pick.py check docs/{rest}/beats.md: {j.get("with_pic")} of {j.get("beats")} beats have a PIC line, {len(j.get("fails") or [])} FAIL, {len(j.get("warns") or [])} WARN' + ('' if whole else ' (every beat needs one)')
+    if kind == 'camplan':    # the camera plan passes tools/camera_pick.py check (stage 5): a file alone is not enough
+        p = os.path.join(ROOT, 'docs', rest, 'camera_plan.json')
+        if not os.path.exists(p):
+            return False, f'docs/{rest}/camera_plan.json (the camera plan is not used here)'
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'camera_pick.py'), 'check', p, '--json'], capture_output=True, text=True,
+                               encoding='utf-8', errors='replace', timeout=180, env={**os.environ, 'PYTHONUTF8': '1'})
+            j = json.loads(r.stdout.strip().split('\n')[-1])
+        except Exception as e:                                # the check could not run: say so, never call it done
+            return False, f'python tools/camera_pick.py check {rest} did not run ({type(e).__name__})'
+        ok = bool(j.get('used')) and bool(j.get('pass')) and int(j.get('shots') or 0) > 0
+        return ok, f'python tools/camera_pick.py check {rest}: {j.get("shots")} shot(s), {len(j.get("fails") or [])} FAIL, {len(j.get("warns") or [])} WARN'
     if kind == 'row':
         f, _, rx = rest.partition('::')
         p = os.path.join(ROOT, f)
@@ -256,7 +278,7 @@ def write_md():
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
-            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'the picture check passes, a PIC line in every beat' if e.startswith('pick:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
+            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'the picture check passes, a PIC line in every beat' if e.startswith('pick:') else 'the camera plan passes its check' if e.startswith('camplan:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
             L.append(f"| {n} | {name}{'' if req is True else ' *(new people only)*' if req == PEOPLE_2027 else ' *(where used)*' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',

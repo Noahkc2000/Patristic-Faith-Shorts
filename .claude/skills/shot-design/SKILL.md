@@ -45,7 +45,7 @@ Use this there only if the owner says so. It works WITH: swipe-stopper + HOOK_MA
 | The key line / promise / verdict | **Strongest angle**: LOW 3/4 on the one with authority (Christ: elev −10…−18°), slow push landing ON the key word | Cut to the hearer's CU reaction (eyes first) | A flat eye-level CU with the caption on the mouth |
 | Someone looks at something | **POV** from his eye point (slight handheld, focus pull onto the thing) | CU of his reaction | Showing the thing without the look |
 | A small thing matters (rope, pen nib, seal, coin, the stone in its channel, a hand letting go) | **Insert ECU** (fov 20–26, 0.4–0.8 m away), 0.6–1.2 s | Back to the person | Expecting viewers to see it in a wide |
-| Smallness, loss, death | **HIGH angle** (elev +25…+50°), subject small in the lower third, empty space around | Slow pull-out | A tight CU that hides the loneliness |
+| Smallness, loss, death | **HIGH angle** (elev +25…+50°; never on a holy figure: a level pull-out instead), subject small in the lower third, empty space around | Slow pull-out | A tight CU that hides the loneliness |
 | Power, triumph, resurrection | **LOW angle**, sky/light behind, crane up as he rises or steps | Wide hero frame | Eye level |
 | Time jump / place jump | Whip or match cut on a shape (cross beam → tomb lintel, sun → lamp) | A new establishing angle | A plain cut to an unrelated frame |
 | Callback to an earlier image | **Same subject, NEW angle and size** (e.g. the opening CU now from a high 3/4) | | The identical framing |
@@ -116,6 +116,9 @@ Helpers in `src/engine/Stylized3DEnvironment.tsx`: `frameOn(t, subjectPoint, H, 
 picture height), `overShoulder(t, listenerHead, speakerHead, side, back, up, fov)`, `orbit()`, `camAt()` (2 keys),
 `camPath()` (3+ keys, one continuous move).
 
+The H numbers of FS, MS, MCU and CU in this table fit neither figure of ours: use the line "a close-up is ..." in
+section 3b (it has the numbers for the older figure and for a 2027 person).
+
 | Shot | H (picture height) | fov | elev | yaw | Use |
 |---|---|---|---|---|---|
 | EWS establishing | 15–40 m | 40–50 | +5…+15 | any | place, scale, time of day |
@@ -126,7 +129,7 @@ picture height), `overShoulder(t, listenerHead, speakerHead, side, back, up, fov
 | CU | 0.6–0.8 | 28–32 | | 25–45 | emotion; eyes at y 30–38 % |
 | ECU / insert | 0.25–0.4 | 20–28 | | as needed | a detail, the eyes, a hand |
 | LOW (power/hope) | any | 28–34 | **−10…−20** | 20–40 | Christ teaching/promising, a rising figure |
-| HIGH (small/alone) | any | 34–44 | **+25…+50** | any | death, loss, a crowd seen from above |
+| HIGH (small/alone) | any | 34–44 | **+25…+50** | any | death, loss, a crowd seen from above; never a holy figure |
 | (REPLACED 2026-12-20: see section 3b and `docs/research/ULTRA_2026-12/23b_CAMERA_R2_BUILD.md` section 5, rule 2) OTS | `overShoulder` back 0.6–0.9 m, side ±0.32 m | 28–32 | slight | – | conversations |
 | **OTS (new number)** | camera **3 m or more** behind the near person: `otsShot(t, listener, speaker, lineSide, {back: 3.2, out: 0.9, mm})`, H about 2.3 | a long lens: about 30 when the two stand 1.2 m apart, narrower when farther | slight | – | conversations; the near person in the outer third |
 | POV | camera AT the viewer's eye point | 40–50 | the real look direction | – | immersion; add handheld |
@@ -148,7 +151,9 @@ picture height), `overShoulder(t, listenerHead, speakerHead, side, back, up, fov
 **Animatic: `docs/research/ULTRA_2026-12/24_ANIMATIC_BUILD.md`** (before any scene code)
 - Type the script's shot table in exactly as written first. Version 1 is the honest test of the script.
 - Never put the camera on the line between two people: the front shot of one has the other's head in the way.
-- For this big-headed figure a close-up is 1.9 m of picture height (MCU 2.3, MS 3.0, FS 3.8). Closer cuts the head.
+- For the OLDER big-headed figure a close-up is 1.9 m of picture height (MCU 2.3, MS 3.0, FS 3.8). For a 2027 person
+  (new videos): CU 1.35 (head to belt), MCU 1.65 (head to thighs, hands in), MS 2.2 (the whole person, feet at the bottom
+  edge), FS 3.0 to 3.4 (whole inside the safe part), times `heightK`. Closer cuts the head. Finished videos keep theirs.
 - Look at the rendered animatic, not only at the review. Words on screen must add something to the caption.
 **Proof: `docs/research/ULTRA_2026-12/34_PROOF.md`** (section 7)
 - A wall can be the reveal: the person close in front of the big thing, then pull back. Film something huge from LOW down.
@@ -164,7 +169,7 @@ picture height), `overShoulder(t, listenerHead, speakerHead, side, back, up, fov
 | **Crane up** | hope, rising, revealing what's beyond | camera y +1…+4 m while target y rises less: `camPath` 3 keys |
 | **Crane down / tilt down** | arriving, grounding, "here" | opposite of the above, ends on the subject |
 | **Truck (sideways) with foreground** | journey, searching, time passing | camera x moves 1–3 m; a foreground object within 0.5–2 m MUST pass the lens (that is the parallax) |
-| **Arc / orbit 15–40°** | a decision, a turn of thought; the background swings behind the face | `orbit(target, r, angleDeg, h)` keys with `camPath` |
+| **Arc, 15° at most round our flat people (a set or an object: up to 40°)** | a decision, a turn of thought; the background swings behind the face | `orbit(target, r, angleDeg, h)` keys with `camPath` |
 | **Tilt-up reveal** | dignity, the figure revealed (feet → face) | target y rises from the feet to the face over 1.5–2.5 s |
 | **Rack focus** | attention passes from near to far | SceneWrapper `focus={[[t0, 0], [t1, 2]]}` (12–18 frames) |
 | **Whip** | jump in time/place | `<WhipCut>` 6–10 frames with blur |
@@ -217,7 +222,7 @@ Rules:
 
 ## 8. The per-video coverage budget (a 30–55 s Short)
 ☐ ≥ 1 establishing in depth with a reveal move · ☐ every conversation: two-shot + OTS both ways · ☐ ≥ 2 inserts (hands, ropes,
-objects) · ☐ ≥ 1 LOW and ≥ 1 HIGH angle used for their meaning · ☐ ≥ 1 POV or rack focus · ☐ ≥ 4 shot sizes · ☐ ≥ 3 angle
+objects) · ☐ ≥ 1 LOW and ≥ 1 HIGH angle used for their meaning (HIGH never on a holy figure) · ☐ ≥ 1 POV or rack focus · ☐ ≥ 4 shot sizes · ☐ ≥ 3 angle
 types · ☐ no framing reused without a new angle/size (`qa_shots` REPEAT) · ☐ ≥ 1 foreground-parallax move · ☐ ≥ 1 match cut or
 push-through · ☐ shots average 1.8–2.8 s, none over 3.5 s without an inner change · ☐ no dead camera ≥ 2 s (`qa_shots` DEADCAM).
 
@@ -272,11 +277,44 @@ the thing offered or touched in clear space, heads at different heights. Worked 
 - The cut score finds bad cuts. It does not rank good ones, and it takes the emotion of a shot on the author's word.
 - The motion check reads strong depth, a big close figure or a slamming word as camera trouble. Read the recorded camera path before changing the shot.
 - Lens blur is one blur for the whole set. A far flat layer always faces the camera.
-- Turned bodies are not approved yet, so a walker is filmed only from in front or from behind.
+- Turned bodies are not approved yet, so film a walker from in front or from behind. From the side only when the wall
+  he passes is the point, and short (stage 5: the side view is the rig's weak view).
 - None of this is proven to hold more viewers. It is craft.
 
 ## Many ways to show one line (stage 4, 2026-12-25, opt-in)
 Before the coverage menu, ask what the picture could be: `python tools/picture_pick.py for "<the line>" --video <video>`
-(skill creative-visuals, "The picture bank and the picker"). Its 68 VIEW entries are STILL frames: the move, the lens and the
-reason come from this skill. The rig cannot be drawn from straight above or below: those views are new drawings, and
+(skill creative-visuals, "The picture bank and the picker"). Its 68 VIEW entries are still frames;
+`python tools/camera_pick.py view <id>` proposes a move, a lens and a reason for each (stage 5, last section). The rig cannot be drawn from straight above or below: those views are new drawings, and
 never of a holy figure.
+
+## The WHEN table and the recipes (stage 5, 2026-12-25): opt-in, per shot, for every NEW Christian video
+WHY: in 21 finished videos (422 shots) the camera pushes in on 72 % of the shots, 381 moves have no reason written, and a
+walker is followed in 7 shots. The camera language card and `shots.json` stay; this adds the WHEN and the WHY of each shot.
+1. Ask, for every beat: `python tools/camera_pick.py for "<what happens>" [--walks]`. It prints a FIRST CHOICE and ONE
+   ALTERNATIVE out of 22 story situations (`docs/ideas/camera_when.json`), what NOT to do, and the recipe that builds it.
+   It matches words: when it guesses wrong say `--as <situation>` (list: `python tools/camera_pick.py situations`).
+2. Say who is in the picture. A holy name gets only the allowed cameras: no punch-in, whip, shake, tilted frame, high angle or
+   crane up; an arc of 15 degrees at most; 2.0 m/s at most; no move under 1.2 s. "He", "a man", "the boy" or a title is held as
+   holy too, until you say `--ordinary` (nobody holy is in this picture). Never say it to get a camera you like.
+3. Write one row a shot in `docs/<video>/camera_plan.json` (`python tools/camera_pick.py check --template`): size, angle,
+   lens, move, seconds and `why` in the story's own words; in `holy` the person's name, or `"none"` only when you are sure
+   (a row without `holy` gets no forbidden camera). Then
+   `python tools/camera_pick.py check <video>` (checklist step B3W). 15 of 22 first choices are a HELD frame: a hold is
+   a choice, and the move is kept for the beat that needs it.
+4. Build each move with ONE call from `src/engine/camera/Recipes.ts`: `followWalker({mode: 'behind' | 'lead' | 'beside'})`,
+   `pullOut`, `pushIn`, `panWith`, `tiltUp`, `craneUp`, `arcSmall`, `rackBetween`, `enterByDoor`, `lockOff`. Each returns
+   `camAt(t)` and a `note` (the MoveNote with your why). Run `r.check({walls, blocks})` and read every line: it FAILS a
+   lens that goes through a wall or under the floor, a person outside the safe part, a camera still moving after the word.
+   THE RECIPE GUARDS NOTHING UNTIL `r.check()` IS RUN. Give every subject `name` and `holy: true` or `holy: false`.
+5. A walker keeps planted feet under any follow: `planRoute`, `routeAt`, `locoRig` with `routePlace3(cam, ...)`.
+6. A view picture from the bank has its camera too: `python tools/camera_pick.py view <id>`.
+7. On the draft: `npx tsx tools/qa_camera_draft.ts --video <video> --comp <Comp>` (checklist step E2C). Then LOOK at the clip.
+SIZES: the metres in section 3 were made for the older figure. A 2027 person: about 1.35 m of picture height = down to the
+belt (CU), 1.65 = to the thighs, hands in (MCU), 2.2 = the whole person with the feet at the bottom edge (MS), 3.0 to 3.4 = whole
+inside the safe part (FS). A shorter person or a child: multiply by `heightK`.
+NEVER A HIGH ANGLE ON A HOLY FIGURE in a new video, also not from `ShotPresets.ts`: `HOLY.crossFar` (22 degrees from above) and the
+high angle that `reverenceIssues` lets through for cross, grief, prayer and tomb are for finished videos only. For the same
+beat use `pullOut` with `elev1: 0`: level, far, alone.
+LIMITS: no row has a viewer number, and no video has been made with the table yet. The people are flat cards: from the side the rig is weak, round a person never more than
+15 degrees. Self-tests: `npx tsx src/engine/camera/qa_recipes.ts`, `python tools/camera_pick.py --self-test`,
+`npx tsx tools/qa_camera_draft.ts --self-test`.

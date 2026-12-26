@@ -28,8 +28,8 @@ is a stomach-drop realisation — once per video at most, never on a holy face.
 | −35 … −20° | menace, overwhelming power, a giant | NO (max −18°) |
 | −18 … −6° | authority, hope, the one with the answer (HOLY.teach −12°) | yes |
 | −4 … +6° | equal, honest | yes |
-| +8 … +25° | smaller, watched, burdened | context (grief) |
-| +30 … +90° | pattern, defeat, aftermath, God's-eye | context (icon frames, the empty tomb) |
+| +8 … +25° | smaller, watched, burdened | NO in new videos (the stage 5 tools refuse from 15° up; older videos used it for grief) |
+| +30 … +90° | pattern, defeat, aftermath, God's-eye | NO (a place with nobody holy in it: yes) |
 | dutch 5–12° | chaos, a world wrong | NO |
 
 ## Moves (the meaning is the reason; write it in the plan)

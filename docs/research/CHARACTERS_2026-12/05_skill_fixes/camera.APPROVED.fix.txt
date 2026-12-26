@@ -1,0 +1,105 @@
+THE CAMERA (stage 5 of the character upgrade), 2026-12-25: skill text for the WHEN table, the recipes and the two checks.
+APPROVED by the independent reviewer of stage 5, with corrections (docs/research/CHARACTERS_2026-12/05_verify.md). Install THIS
+file, not camera.fix.txt:
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/05_skill_fixes/camera.APPROVED.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/05_skill_fixes/camera.APPROVED.fix.txt
+Four blocks, all `append` (nothing existing is replaced). The old lines that stage 5 makes untrue are listed, with their new
+wording, in 05_verify.md, "Older skill lines to change": change those by hand in the same go.
+KNOWN from stages 1 to 4: the tool's ALLOWED list refuses these paths. Add the files to ALLOWED in
+tools/apply_skill_fixes.py, or paste each block by hand at the end of its file.
+
+
+### append | .claude/skills/shot-design/SKILL.md | CAM-1 the WHEN table and the recipes
+<<<<<<< TEXT
+
+## The WHEN table and the recipes (stage 5, 2026-12-25): opt-in, per shot, for every NEW Christian video
+WHY: in 21 finished videos (422 shots) the camera pushes in on 72 % of the shots, 381 moves have no reason written, and a
+walker is followed in 7 shots. The camera language card and `shots.json` stay; this adds the WHEN and the WHY of each shot.
+1. Ask, for every beat: `python tools/camera_pick.py for "<what happens>" [--walks]`. It prints a FIRST CHOICE and ONE
+   ALTERNATIVE out of 22 story situations (`docs/ideas/camera_when.json`), what NOT to do, and the recipe that builds it.
+   It matches words: when it guesses wrong say `--as <situation>` (list: `python tools/camera_pick.py situations`).
+2. Say who is in the picture. A holy name gets only the allowed cameras: no punch-in, whip, shake, tilted frame, high angle or
+   crane up; an arc of 15 degrees at most; 2.0 m/s at most; no move under 1.2 s. "He", "a man", "the boy" or a title is held as
+   holy too, until you say `--ordinary` (nobody holy is in this picture). Never say it to get a camera you like.
+3. Write one row a shot in `docs/<video>/camera_plan.json` (`python tools/camera_pick.py check --template`): size, angle,
+   lens, move, seconds and `why` in the story's own words; in `holy` the person's name, or `"none"` only when you are sure
+   (a row without `holy` gets no forbidden camera). Then
+   `python tools/camera_pick.py check <video>` (checklist step B3W). 15 of 22 first choices are a HELD frame: a hold is
+   a choice, and the move is kept for the beat that needs it.
+4. Build each move with ONE call from `src/engine/camera/Recipes.ts`: `followWalker({mode: 'behind' | 'lead' | 'beside'})`,
+   `pullOut`, `pushIn`, `panWith`, `tiltUp`, `craneUp`, `arcSmall`, `rackBetween`, `enterByDoor`, `lockOff`. Each returns
+   `camAt(t)` and a `note` (the MoveNote with your why). Run `r.check({walls, blocks})` and read every line: it FAILS a
+   lens that goes through a wall or under the floor, a person outside the safe part, a camera still moving after the word.
+   THE RECIPE GUARDS NOTHING UNTIL `r.check()` IS RUN. Give every subject `name` and `holy: true` or `holy: false`.
+5. A walker keeps planted feet under any follow: `planRoute`, `routeAt`, `locoRig` with `routePlace3(cam, ...)`.
+6. A view picture from the bank has its camera too: `python tools/camera_pick.py view <id>`.
+7. On the draft: `npx tsx tools/qa_camera_draft.ts --video <video> --comp <Comp>` (checklist step E2C). Then LOOK at the clip.
+SIZES: the metres in section 3 were made for the older figure. A 2027 person: about 1.35 m of picture height = down to the
+belt (CU), 1.65 = to the thighs, hands in (MCU), 2.2 = the whole person with the feet at the bottom edge (MS), 3.0 to 3.4 = whole
+inside the safe part (FS). A shorter person or a child: multiply by `heightK`.
+NEVER A HIGH ANGLE ON A HOLY FIGURE in a new video, also not from `ShotPresets.ts`: `HOLY.crossFar` (22 degrees from above) and the
+high angle that `reverenceIssues` lets through for cross, grief, prayer and tomb are for finished videos only. For the same
+beat use `pullOut` with `elev1: 0`: level, far, alone.
+LIMITS: no row has a viewer number, and no video has been made with the table yet. The people are flat cards: from the side the rig is weak, round a person never more than
+15 degrees. Self-tests: `npx tsx src/engine/camera/qa_recipes.ts`, `python tools/camera_pick.py --self-test`,
+`npx tsx tools/qa_camera_draft.ts --self-test`.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | CAM-2 the camera plan in a new video
+<<<<<<< TEXT
+
+## The camera plan (stage 5, 2026-12-25): opt-in, for every NEW Christian video
+At the plan, before scene code: for every shot ask the WHEN table (`python tools/camera_pick.py for "<the beat>"`), write
+the pick and YOUR reason in `docs/<video>/camera_plan.json`, and pass `python tools/camera_pick.py check <video>`
+(checklist B3W). Build the moves with the recipes of `src/engine/camera/Recipes.ts` and read each recipe's own check.
+On the draft run `npx tsx tools/qa_camera_draft.ts --video <video> --comp <Comp>` (checklist E2C) and look at the clip.
+A beat with only "he", "she" or "a man" counts as holy until the row says `"holy": "none"`: write who is there in every row. A finished video has no camera plan
+and both steps print "not used". Full text: skill shot-design, "The WHEN table and the recipes".
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | CAM-3 lessons of stage 5 (the camera)
+<<<<<<< TEXT
+
+## Stage 5, the camera (2026-12-25): what ten fresh AI viewers said about seven proof clips (no sound, still frames in order)
+- HONEST MARKS: one clean pass (the lead from in front). Six are PART: the point lands, and the person looks wrong somewhere.
+- WORKED. Follow from behind: "we are going with this person to that door". Lead from in front: the face stays readable,
+  she "looks at us as if about to speak". Pull out from a lamp: "an old man is standing alone beside it, waiting". Through a
+  doorway: "you step in ... and find a boy and his mother quietly waiting". A slow push of 8 % on Christ: "respectful ...
+  so small that many people would not notice it". No walker slid (0.0 to 0.4 px a frame on the probe).
+- ONE BEAT, FOUR CAMERAS, no marks shown: behind told best WHERE he goes, lead told best WHAT HE FEELS, beside was the
+  weakest. Asked to keep one, the viewer kept the HELD frame from inside the doorway. A walk that ends at a door in the
+  same shot: look at the row "someone enters" too.
+- FAILED, the person not the camera: a walker seen from the SIDE is "a pure side cut-out" with a front-view mouth and a
+  ball shoulder. Use a beside follow only when the wall he passes is the point, and keep it short.
+- EVERY viewer said flat card, in every clip. A move does not hide it; a move round a person shows it.
+- A pull-out that also TURNS brings the person in over the edge, sliced, for about half a second. Start the detail ON the
+  person, keep the turn small, or let him come in small. The draft check now says ENTERS for this.
+- GUARD BY WORDS LEAKS: a list of holy names missed "the boy with the sling" and "two men in white". What works is to ask: no
+  forbidden camera until somebody has said who is in the picture.
+- A long lens pulls out FAST: from a coin to a whole person at 85 mm in 3.5 s is 5.8 m/s. Take 50 mm and 5 s or more.
+- The size numbers (CU 1.9, MCU 2.3 m) are for the older figure: at 2.3 m a 2027 person is whole in frame.
+- A 2027 person walks under 1 m/s: six seconds are 4 to 5 m. Plan a hallway walk for that, or cut into it.
+- Never change a hand pose in the frame a walker stops: it was a one-frame jump of 13 to 17 px and, from behind, a mirror
+  flip. Never turn a head slowly THROUGH the front view: the ear changes sides and the nose pops.
+- Things BEHIND a hand touch it in the flat picture: an amphora "hung" from Christ's open hand, then a bench "stuck out
+  of him". Look at what stands behind every raised hand; clear it or move the person.
+- End frames: no prop cut large in a corner (a basket read as a mistake). A lit round-topped door behind a head reads
+  as a halo: let the walker keep to one side, so the door stands BESIDE him. Never behind a holy figure.
+- Roof beams under a low sun threw a scalloped shadow: "dripping paint". Beams without shadow, or a higher sun.
+- A person in the sun beside long column shadows needs a shadow of his own (`shapeShadows` on the shot) and gets darker
+  inside a column's shade. NOT from the side: there the shadow on the wall behind him was "a lumpy blob ... a second figure".
+- The recipe's own check caught a lens under the floor (a low angle with the eyes placed high): read its lines.
+- The table is craft written down. Nothing here is proven to hold a viewer.
+>>>>>>> END
+
+
+### append | .claude/skills/creative-visuals/SKILL.md | CAM-4 the camera of a view picture
+<<<<<<< TEXT
+
+## The camera of a view picture (stage 5, 2026-12-25)
+A VIEW picture from the bank now has a camera. `python tools/picture_pick.py for "<the line>"` prints it as a `CAMERA` line, and
+`python tools/camera_pick.py view <id>` prints all of it: size, angle, lens, move, seconds, why, what must come first. It is a
+proposal: write your own reason in `docs/<video>/camera_plan.json` (skill shot-design, "The WHEN table and the recipes").
+>>>>>>> END

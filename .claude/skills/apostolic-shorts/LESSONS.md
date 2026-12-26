@@ -2101,3 +2101,34 @@ are still alike. Outline needs a pose, a prop and a height, which the look alone
   then the arms (`layer="body"`, `layer="arms"` on `LampRig`), and look at the elbow and the sleeve end at full size.
 - THE KIT `crown` IS A EUROPEAN SHAPE. Not for a Persian or Babylonian king.
 - A NEW KEY IN THE BEAT SHEET needs the older check too: first it cost four points, then its free words were read by nobody.
+
+## Stage 5, the camera (2026-12-25): what ten fresh AI viewers said about seven proof clips (no sound, still frames in order)
+- HONEST MARKS: one clean pass (the lead from in front). Six are PART: the point lands, and the person looks wrong somewhere.
+- WORKED. Follow from behind: "we are going with this person to that door". Lead from in front: the face stays readable,
+  she "looks at us as if about to speak". Pull out from a lamp: "an old man is standing alone beside it, waiting". Through a
+  doorway: "you step in ... and find a boy and his mother quietly waiting". A slow push of 8 % on Christ: "respectful ...
+  so small that many people would not notice it". No walker slid (0.0 to 0.4 px a frame on the probe).
+- ONE BEAT, FOUR CAMERAS, no marks shown: behind told best WHERE he goes, lead told best WHAT HE FEELS, beside was the
+  weakest. Asked to keep one, the viewer kept the HELD frame from inside the doorway. A walk that ends at a door in the
+  same shot: look at the row "someone enters" too.
+- FAILED, the person not the camera: a walker seen from the SIDE is "a pure side cut-out" with a front-view mouth and a
+  ball shoulder. Use a beside follow only when the wall he passes is the point, and keep it short.
+- EVERY viewer said flat card, in every clip. A move does not hide it; a move round a person shows it.
+- A pull-out that also TURNS brings the person in over the edge, sliced, for about half a second. Start the detail ON the
+  person, keep the turn small, or let him come in small. The draft check now says ENTERS for this.
+- GUARD BY WORDS LEAKS: a list of holy names missed "the boy with the sling" and "two men in white". What works is to ask: no
+  forbidden camera until somebody has said who is in the picture.
+- A long lens pulls out FAST: from a coin to a whole person at 85 mm in 3.5 s is 5.8 m/s. Take 50 mm and 5 s or more.
+- The size numbers (CU 1.9, MCU 2.3 m) are for the older figure: at 2.3 m a 2027 person is whole in frame.
+- A 2027 person walks under 1 m/s: six seconds are 4 to 5 m. Plan a hallway walk for that, or cut into it.
+- Never change a hand pose in the frame a walker stops: it was a one-frame jump of 13 to 17 px and, from behind, a mirror
+  flip. Never turn a head slowly THROUGH the front view: the ear changes sides and the nose pops.
+- Things BEHIND a hand touch it in the flat picture: an amphora "hung" from Christ's open hand, then a bench "stuck out
+  of him". Look at what stands behind every raised hand; clear it or move the person.
+- End frames: no prop cut large in a corner (a basket read as a mistake). A lit round-topped door behind a head reads
+  as a halo: let the walker keep to one side, so the door stands BESIDE him. Never behind a holy figure.
+- Roof beams under a low sun threw a scalloped shadow: "dripping paint". Beams without shadow, or a higher sun.
+- A person in the sun beside long column shadows needs a shadow of his own (`shapeShadows` on the shot) and gets darker
+  inside a column's shade. NOT from the side: there the shadow on the wall behind him was "a lumpy blob ... a second figure".
+- The recipe's own check caught a lens under the floor (a low angle with the eyes placed high): read its lines.
+- The table is craft written down. Nothing here is proven to hold a viewer.

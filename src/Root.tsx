@@ -132,6 +132,7 @@ import {LifeStage2Walk, LifeStage2Back} from './sheets/stage2/LifeStage2Walk';
 import {MouthClip, MouthShapeSheet, mouthClipFrames, type MouthClipProps} from './sheets/stage3/MouthClip';
 import {PHYS_FRAMES, PhysicsClip, type PhysicsClipProps} from './sheets/stage3/PhysicsClip';
 import {PicturesStage4, STAGE4_IDS} from './sheets/stage4/PicturesStage4';
+import {CameraStage5, stage5Frames, type Stage5Clip} from './sheets/stage5/CameraStage5';
 import {LifeEngineTest} from './engine/life/LifeEngineTest';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {ProcessionWalkTest, PROCESSION_WALK_FRAMES} from './sheets/toptier/people/ProcessionWalkTest';
@@ -377,6 +378,11 @@ export const RemotionRoot: React.FC = () => (
         calculateMetadata={({props}) => ({durationInFrames: mouthClipFrames(props.line, FPS)})} />
       {/* stage 4 (picture ideas): the drawn proof. shot 'seq' = frame n draws shot n. Used by no video */}
       <Composition id="PicturesStage4" component={PicturesStage4} durationInFrames={Math.max(1, STAGE4_IDS.length)} fps={FPS} width={W} height={H} defaultProps={{shot: 'seq'}} />
+      {/* stage 5 (the camera): the moving proof of the camera recipes, one comp per clip. Used by no video */}
+      {([['Stage5FollowBehind', 'follow_behind'], ['Stage5FollowLead', 'follow_lead'], ['Stage5FollowBeside', 'follow_beside'], ['Stage5PullOut', 'pull_out'], ['Stage5HolySpeaks', 'holy_speaks'], ['Stage5DoorEnter', 'door_enter'],
+        ['Stage5WayBehind', 'way_behind'], ['Stage5WayLead', 'way_lead'], ['Stage5WayHold', 'way_hold'], ['Stage5WayBeside', 'way_beside']] as [string, Stage5Clip][]).map(([id, clip]) => (
+        <Composition key={id} id={id} component={CameraStage5} durationInFrames={stage5Frames(clip)} fps={30} width={W} height={H} defaultProps={{clip, label: false}} />
+      ))}
       <Composition id="LifeStage2Clip" component={LifeStage2Clip} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{shot: 1, side: 'both', label: true}} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="ProcessionWalkTest" component={ProcessionWalkTest} durationInFrames={PROCESSION_WALK_FRAMES} fps={FPS} width={W} height={H} />

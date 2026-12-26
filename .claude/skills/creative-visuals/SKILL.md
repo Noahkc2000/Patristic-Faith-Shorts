@@ -180,3 +180,8 @@ WHAT THE PROOF SHOWED (18 options drawn, each shown alone to an AI viewer with n
 
 LIMITS: the guards are word lists and miss what is not on them, so the person who writes `holy: none` answers for it. The verses were
 written and checked from memory: read each in a Bible before use. No video has been made with the bank yet.
+
+## The camera of a view picture (stage 5, 2026-12-25)
+A VIEW picture from the bank now has a camera. `python tools/picture_pick.py for "<the line>"` prints it as a `CAMERA` line, and
+`python tools/camera_pick.py view <id>` prints all of it: size, angle, lens, move, seconds, why, what must come first. It is a
+proposal: write your own reason in `docs/<video>/camera_plan.json` (skill shot-design, "The WHEN table and the recipes").
