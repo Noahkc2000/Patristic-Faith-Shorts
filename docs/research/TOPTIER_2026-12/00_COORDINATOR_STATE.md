@@ -322,3 +322,20 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   Fable, background. Hand-over: 02_LIFE_REPORT.md section 11. WHEN IT REPORTS: same path as stage 2 (look myself,
   independent Opus-high reviewer, install, commit by exact path, push, send the owner the best before and after),
   then START STAGE 4 (the bank of picture ideas) in the same turn.
+- 2026-12-25 about 17:25: STAGE 3 LEAD REPORTED (nothing committed). Report: docs/research/CHARACTERS_2026-12/
+  03_MOUTH_PHYSICS_REPORT.md (section 10 = every file; section 11 = hand-over to stages 4, 5, 6). Its claims: mouths in
+  Daniel, Cana, Furnace were 1 to 4.5 frames late and flickered; the new mouth (tools/mouth_track.py -> makePhonemeMouth
+  -> <LampRig says>) is 0 to 0.5 frames early with no flicker on six test lines; physics helpers in
+  src/engine/physics/TrueMotion.ts; ON by the word only the kneel time by age (its weakest switch); checks qa_mouth.py,
+  qa_truemotion.py; checklist steps D3M, D3P, E2M, E2X. One golden run of its six printed FAIL on GoliathVideoV4-00676
+  (8 pixels), the same code then PASS twice. It installed pocketsphinx and cmudict from PyPI. Nobody listened.
+  I looked at the steward strips (old flaps in silence with a tooth bar; new is shut before, on the words, shut after),
+  the holy youth strip (small, calm, no teeth), the crown sheet (old jumps to the floor, new falls) and the kneel sheet
+  (new is slower with no bounce, but the robe changes its drawing while the head is still high: doubtful).
+  The INDEPENDENT REVIEWER (Opus high, background) is running: golden under the lock and the one failing run, all
+  self-tests, tries to break the holy mouth and the kneel, measures the lag a second way from the mp4 itself, checks the
+  sound tracker against the other aligner's word times, gives a kneel verdict (keep on the word, per shot only, or
+  repair), writes 03_verify.md + 03_skill_fixes/mouth_physics.APPROVED.fix.txt. WHEN IT REPORTS: read 03_verify.md,
+  look at what it names, install with the scratch installer (dry run first), fix skill lines that became untrue,
+  re-run the fast checks, commit by exact path, push, send the owner three clips, read usage, then START STAGE 4.
+  USAGE at 17:25: 5-hour 10 %, weekly all 23 %, weekly Fable 19 % (stage 3 cost about 9 points of Fable).
