@@ -207,12 +207,15 @@ def main():
     script = L['script']
     def first_line(path): return re.split(r'(?<=[.!?…"”])\s+', re.sub(r'\s+', ' ', open(os.path.join(ROOT, path), encoding='utf-8').read()).strip())[0]
     line1 = first_line(script)
+    # opt-in (2026-12-26): a hook that is ONE spoken line of two short sentences ("God made everything good. So who made sin?")
+    # is named whole in hook_lab.json as "line1"; without the key the first sentence is line 1, as before
+    if L.get('line1'): line1 = L['line1']
     C, problems = [], []
     for c in L.get('candidates', []):
         plan = {**L.get('base_plan', {}), **c.get('plan', {})}
         sp = c.get('script') or script
         sc, rows, proof, sc_out = scorecard(sp, plan, None if c.get('script') else L.get('words'))
-        faults = [('headline', x) for x in headline_faults(c.get('headline', ''), first_line(sp))]
+        faults = [('headline', x) for x in headline_faults(c.get('headline', ''), line1 if (L.get('line1') and not c.get('script')) else first_line(sp))]
         P = None; fr = load_frame(c)
         if fr is not None:
             P = picture(fr, c.get('subject_box'), c.get('headline_box')); faults += [('picture', x) for x in picture_faults(P, bool(c.get('rough')))]

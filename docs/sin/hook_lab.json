@@ -1,0 +1,169 @@
+{
+ "_note": "Written 2026-12-26 AFTER the script was approved and recorded, so only the PICTURE could still be chosen. All five are on paper: no image was made, and the by_eye lines are faults of the plan. The search phrases are our guess: nothing was looked up.",
+ "script": "voiceover/scripts/sin.txt",
+ "line1": "God made everything good. So who made sin?",
+ "words": "src/data/sin_words.json",
+ "label": "sin",
+ "family": "flash-forward",
+ "change": "the script rule: three-line beats, a reset every 7 to 9 s, a longer video (100 s)",
+ "base_plan": {
+  "line1_subject": "what God made, all of it good, and where sin then came from (two sentences: 'God made everything good.' / 'So who made sin?')",
+  "familiar_named": "",
+  "hook_kind": "abstract",
+  "hook_len": "held",
+  "first_instalment": {
+   "at": 6.1
+  },
+  "key_word": "who",
+  "answer": "Not a thing God created",
+  "promise": "if God made everything good, the video will say where sin came from: first proof the card VERY GOOD, Genesis 1:31, at about 6.1 s; then was the tree a trap (27.3 s, No), what changed (57.4 to 62.5 s, something left), what sin is (75.3 to 80.5 s); the last line at 96.1 s gives the answer and what God did about it",
+  "paid": "God never made sin",
+  "question": "WHERE DID SIN COME FROM?",
+  "gap_word": "",
+  "sound_frame0": "the narrator's first word at 0.12 s; the script also writes 'soft garden air' under it",
+  "text_by_0_5s": "WHERE DID SIN COME FROM? on screen from frame 0 (5 words; not line 1 again)",
+  "cut1_at": 3.98,
+  "beats_2_7s": 2
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "name": "The hand alone (the script's frame 0)",
+   "family": "flash-forward",
+   "device": "frozen-peak",
+   "headline": "WHERE DID SIN COME FROM?",
+   "frame0": "garden at dawn: a hand already reaching up to a low branch, one dark fruit an inch from the fingertips, gold rays from above; by 1 s the fingers stop short and hang there; no face",
+   "why": "The planned opening. It reads with the sound off: a garden, a hand, the one dark fruit, and the question in words.",
+   "plan": {
+    "frame0_subject": "a hand already reaching up to a low branch in the garden, one dark fruit an inch from the fingertips, warm gold rays from above (nobody's face)",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "event_by_1_3s": "the hand is still rising on frame 0; by 1 s the fingers stop short, an inch from the fruit, and hang there (unfinished: will it take the fruit?)",
+    "alive_second1": "0 to 1 s: the hand rises the last inches, fingers opening one after another. 1 to 3.98 s: only a slow drift along the arm is planned (WEAK, see _note_weak)",
+    "lit_subject": "the hand and leaves in warm gold light from above, the fruit the one dark thing against them; luma and range to be measured on the draft (floor: mean 55, range 120)"
+   },
+   "by_eye": [
+    "on paper: after the fingers stop at 1 s nothing new is planned until the cut at 3.98 s"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "The same reach, with Eve's face in the frame",
+   "family": "flash-forward",
+   "device": "frozen-peak",
+   "headline": "WHERE DID SIN COME FROM?",
+   "frame0": "the same garden, branch, fruit and reaching hand, seen a little wider so that Eve's face (three-quarter view, shoulders behind leaves) is under the hand; by 1 s the fingers stop an inch short; at about 2 s her eyes leave the fruit for the light above, and at about 3 s they come back to it",
+   "why": "The planned frame 0 with one thing added: whose hand it is. It keeps the hand an inch from the fruit, the stop at 1 s, the first cut (now truly 'closer on the same hand') and the loop. A face gives seconds 1 to 4 something to do, which the hand alone does not, and the owner's standing note asks that close shots of hands start on the owner's face. Genesis 3:6: she took and ate first, so beat 12 can finish this very reach. Risks: headline, fruit, hand and face must all fit between y 260 and about y 1100 without the words covering the fruit; and it must not make Eve alone the guilty one (Adam's bite is beat 13). Chosen on paper; no picture has been made.",
+   "plan": {
+    "frame0_subject": "Eve reaching for the one dark fruit: her face and her hand, the fruit an inch from her fingertips",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "event_by_1_3s": "the hand is still rising on frame 0; by 1 s the fingers stop an inch short and hang there",
+    "alive_second1": "her eyes leave the fruit for the light at about 2 s and come back to it at about 3 s; leaves move",
+    "lit_subject": "her face and hand in warm gold light from above, the fruit the one dark thing"
+   }
+  },
+  {
+   "id": "C",
+   "name": "The guess, written and struck out",
+   "family": "wrong-answer",
+   "device": "cross-out",
+   "headline": "WHERE DID SIN COME FROM?",
+   "frame0": "the glowing garden with the one tree; under the question the small line GOD MADE IT? is stamped on and struck through by 2 s",
+   "why": "Names the viewer's guess at once.",
+   "plan": {
+    "frame0_subject": "the words GOD MADE IT? over the garden",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": false,
+    "answer": {
+     "at": 2.0
+    },
+    "event_by_1_3s": "a red line starts across the guess",
+    "alive_second1": "the line finishes",
+    "lit_subject": "the glowing garden"
+   },
+   "by_eye": [
+    "the strike gives half of the answer at 2 s, 74 s before the voice does",
+    "the strike comes before its reason (VERY GOOD is not on screen yet)"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "The page: VERY GOOD",
+   "family": "verse-slam",
+   "device": "page-and-finger",
+   "headline": "WHERE DID SIN COME FROM?",
+   "frame0": "an open Bible page at Genesis 1; a finger comes down on the words 'very good'; a dark drop of juice falls beside it",
+   "why": "It is exactly what line 1 says, and the proof is there from the first second.",
+   "plan": {
+    "frame0_subject": "the page of Genesis 1 with the words 'very good'",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": false,
+    "first_instalment": {
+     "at": 0.5
+    },
+    "event_by_1_3s": "the finger lands on 'very good'",
+    "alive_second1": "a dark drop falls on the page",
+    "lit_subject": "the pale page"
+   },
+   "by_eye": [
+    "a page of small print under a two-line headline: words fight words",
+    "the page is the proof itself, and the device card keeps that for 3 to 7 s"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Two halves: gold and grey",
+   "family": "split-contradiction",
+   "device": "split-wipe",
+   "headline": "WHERE DID SIN COME FROM?",
+   "frame0": "the same garden spot cut in two, gold on the left and grey on the right; the dividing line slides left",
+   "why": "Good against not good, in one picture.",
+   "plan": {
+    "frame0_subject": "one garden spot, half gold and half grey",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": false,
+    "event_by_1_3s": "the dividing line slides",
+    "alive_second1": "the grey half grows",
+    "lit_subject": "the gold half"
+   },
+   "by_eye": [
+    "it spends the before-and-after picture of beat 17 (55.6 s)",
+    "nobody and no act in it: a graphic, not something happening"
+   ]
+  }
+ ],
+ "thumbs": [
+  {
+   "words": "VERY GOOD?",
+   "picture": "a bright gold garden, and in the middle of it a hand an inch from one dark fruit",
+   "proves": "everything in the picture is bright except the one thing the hand wants"
+  },
+  {
+   "words": "NOT DECEIVED",
+   "picture": "Adam close, jaw tight, looking straight at the bitten fruit in Eve's open palm",
+   "proves": "his eyes are on the fruit and his face shows he knows what it is (1 Timothy 2:14)"
+  },
+  {
+   "words": "WHO MADE THIS?",
+   "picture": "Adam from behind, light in front of the trees behind him, his long dark shadow stretched out on the grass before him",
+   "proves": "the only dark thing in the picture is thrown by his own back"
+  }
+ ],
+ "titles": [
+  "Where Did Sin Come From? Did God Create It?",
+  "If God Made Everything Good, Who Made Sin?",
+  "Did God Create Sin? What Genesis Really Says"
+ ],
+ "search": [
+  "where did sin come from",
+  "did god create sin",
+  "who created sin"
+ ],
+ "_note_line1": "line 1 is the whole spoken hook (0.12 to 3.38 s, 8 words, heard as one sentence): the headline shares the word SIN with it"
+}

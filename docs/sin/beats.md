@@ -3,10 +3,10 @@
 Format and every allowed word: .claude/skills/christian-storytelling-master/references/BEAT_SHEET.md
 Check: python tools/qa_story.py sin
 
-Made on 2026-12-26 FROM the approved script `docs/sin/script_human.md` (34 script beats). The spoken words are the
+Made on 2026-12-26 FROM the approved script `docs/sin/script_human.md` (33 script beats; the times are the REAL times of the owner's recording, `docs/sin/timing.md`). The spoken words are the
 script's, in order, with nothing changed. Neighbouring script beats are joined into 20 sheet beats ("script beats 6 + 7").
 The times are the script checker's estimate at 155 words a minute; no voice is recorded yet. The script's planned pauses
-(0.3 + 0.3 + 0.5 + 0.3 s) are not added to them. The length, 102 s, is the owner's word ("a couple minutes at most").
+(0.3 + 0.3 + 0.5 + 0.3 s) are not added to them. The length, 100 s, is the owner's word ("a couple minutes at most").
 
 Two things to know, said plainly:
 - The question on screen is really answered in B15 ("That's sin. Not a thing God created ..."), at about 72 s. The last line
@@ -21,7 +21,7 @@ up, or behind tall grass and leaves; skin changes in brightness only, never in c
 - script rule: human
 - video: sin
 - title: Where Did Sin Come From?
-- length: 101.8
+- length: 100.0
 - message: God did not make sin; it is a good creature turning its back on Him, and He came looking for us anyway.
 - question: WHERE DID SIN COME FROM?
 - tension: misread
@@ -39,7 +39,7 @@ up, or behind tall grass and leaves; skin changes in brightness only, never in c
 ## THE BEATS
 
 ### B01 · THE HOOK
-[TIME / BEAT] 0.00-3.10
+[TIME / BEAT] 0.00-3.56
 - link: HOOK
 - plants: WANT (in the picture: a hand already reaching for the fruit), CLUE (light from above, one dark thing in it)
 - opens: who made sin, if God made everything good?
@@ -51,16 +51,16 @@ God made everything good. So who made sin?
 - frame0: the garden God made, at dawn: a hand already reaching up to a low branch, one dark fruit an inch from the fingertips; warm gold rays from above on the hand and the leaves, the fruit the one dark thing; the hand is still rising
 - shot: insert, eye level, a slow drift along the arm toward the fruit; the first cut comes after "sin"
 - seen: the hand rises the last inches toward the fruit
-- acting: nobody's face; the hand: fingers opening one after another, the forefinger first, the wrist loose
+- acting: Eve's face is in the frame with her hand (shoulders up among leaves): by 1 s the fingers stop an inch short; at about 2 s her eyes leave the fruit for the light above; at about 3 s they come back down to the fruit. Beat 12 finishes this same reach
 - contrast: warm gold light / one dark fruit
 - text: WHERE DID SIN COME FROM?
 [SFX & PACING]
 - pace: FAST
-- sound: the voice alone over soft garden air
+- sound: the voice alone (the garden air starts after "sin?", 3.58 s)
 - silence: none
 
 ### B02 · A TEST?
-[TIME / BEAT] 3.10-7.70
+[TIME / BEAT] 3.56-7.44
 - link: BUT (if all of it was very good, a God who makes sin to test us does not fit)
 - pays: PROOF ("VERY GOOD", GENESIS 1:31, on the card)
 - holds: then who made sin?
@@ -80,7 +80,7 @@ Did God create it and let humanity fall, just to test us?
 - silence: none
 
 ### B03 · WHAT IS IT?
-[TIME / BEAT] 7.70-9.70
+[TIME / BEAT] 7.44-9.68
 - link: THEREFORE (before we can say who made it, we have to know what it is)
 - opens: what is sin?
 [VOICEOVER]
@@ -99,7 +99,7 @@ And what is sin, exactly?
 - silence: none
 
 ### B04 · EVERYTHING TO LOSE
-[TIME / BEAT] 9.70-15.10
+[TIME / BEAT] 9.68-15.32
 - link: THEREFORE (to see what sin is, look at the garden before it)
 - plants: STAKE, CLUE (their shadows lie BEHIND them)
 - pays: INSIGHT (he had life without death, and God near: Genesis 2:17, 3:8)
@@ -121,7 +121,7 @@ Adam had everything to lose: life without death, and God walking in the garden.
 - silence: none
 
 ### B05 · NO SHADOW BETWEEN THEM
-[TIME / BEAT] 15.10-20.10
+[TIME / BEAT] 15.32-21.28
 - link: THEREFORE (with God that near, nothing in them had to be hidden)
 - pays: INSIGHT (Genesis's own words for it: "very good")
 - holds: then where did sin come from?
@@ -142,7 +142,7 @@ Genesis calls it "very good": no shame, no hiding, no shadow between them.
 - silence: none
 
 ### B06 · ONE WARNING
-[TIME / BEAT] 20.10-24.80
+[TIME / BEAT] 21.28-25.96
 - link: BUT (in all that good there was one thing he was told not to take)
 - pays: STEP (how could he lose it? By one tree, and he was told first: Genesis 2:17)
 - opens: was the tree a trap?
@@ -164,7 +164,7 @@ Eat from that tree, and "you shall surely die."
 - silence: none
 
 ### B07 · WHY THE TREE WAS THERE
-[TIME / BEAT] 24.80-31.70
+[TIME / BEAT] 25.96-32.86
 - link: BUT (it looks like a trap, and it is the opposite: the room to say no)
 - pays: STEP (was it a trap? No: nothing hidden, one free choice)
 - opens: will they say no to Him?
@@ -185,7 +185,7 @@ A love that can't refuse isn't love, so God left one way to say no.
 - silence: none
 
 ### B08 · THE SHORTCUT
-[TIME / BEAT] 31.70-36.80
+[TIME / BEAT] 32.86-37.94
 - link: BUT (somebody offers them the same prize without the Giver)
 - pays: INSIGHT (the bait was not the taste of a fruit; it was "you will be like God", Genesis 3:5)
 - opens: who will believe him?
@@ -205,7 +205,7 @@ But the serpent offered a shortcut: "you will be like God", without God.
 - silence: none
 
 ### B09 · NOT DECEIVED
-[TIME / BEAT] 36.80-42.60
+[TIME / BEAT] 37.94-44.18
 - link: THEREFORE (she takes his word over God's, and Adam follows with his eyes open)
 - pays: INSIGHT (Adam was not fooled: 1 Timothy 2:14)
 - opens: what happens to them now?
@@ -226,7 +226,7 @@ Adam didn't; Scripture says he "was not deceived", and he ate anyway.
 - silence: none
 
 ### B10 · THEIR EYES OPENED
-[TIME / BEAT] 42.60-48.80
+[TIME / BEAT] 44.18-50.52
 - link: THEREFORE (they ate, so the opened eyes he promised come, and show them something else)
 - pays: STEP (did they become what he promised? They saw their own nakedness: Genesis 3:7)
 - holds: what did that bite do?
@@ -247,7 +247,7 @@ But what they saw was themselves, naked, and they ran for leaves.
 - silence: none
 
 ### B11 · THEY HID
-[TIME / BEAT] 48.80-54.20
+[TIME / BEAT] 50.52-55.00
 - link: THEREFORE (they cannot bear to be seen, so they hide from Him too)
 - pays: REVEAL (for the first time their shadows stretch out IN FRONT of them)
 - holds: where did this come from?
@@ -268,7 +268,7 @@ The two who "were not ashamed" now hid from the One who made them.
 - silence: none
 
 ### B12 · SOMETHING LEFT
-[TIME / BEAT] 54.20-60.00
+[TIME / BEAT] 55.00-62.24
 - link: BUT (everything is different, and yet nothing was added)
 - turn: yes
 - pays: REVEAL (what changed? The light left)
@@ -292,30 +292,49 @@ Something left.
 - silence: 0.5 s before "Something left" (HARD SILENCE in the script: the garden stops; only the faint room tone stays)
 
 ### B13 · THE EYE
-[TIME / BEAT] 60.00-67.70
+[TIME / BEAT] 62.24-65.12
 - link: THEREFORE (if something left, sin may be a loss and not a thing, and an old teacher has a picture for that)
-- pays: INSIGHT (St. Basil's picture from the fourth century: blindness was never made)
-- opens: is sin like that?
+- pays: REVEAL (a new place and a new man: a bishop at his desk in the fourth century)
+- opens: what did he say about an eye?
 [VOICEOVER]
 St. Basil the Great explained it with an eye:
-God made the eye, not blindness.
-Blindness is only sight, gone.
-- adds: WHO, MEANING
-- read: script beats 20 + 21 + 22; calm, a teacher at his desk; a small stop before "gone"
+- adds: WHO
+- read: script beat 20; calm, a teacher at his desk
 [2D VISUAL & CHARACTER ACTING]
-- shot: MS, level camera, still, a lamp-lit study in the fourth century; cut to an insert of his parchment; the page then darkens in the same framing
-- seen: Basil writes at a desk; on his parchment is a simple drawn eye, bright; a lid lowers over it and the page dims; at the end the page is dark, with the eye's outline still faintly there
+- shot: MS, level camera, still, a lamp-lit study in the fourth century
+- seen: Basil writes at a desk by one lamp; the reed pen moves across the parchment
 - acting: Basil: grave and dignified, thin face, full dark hair, long dark pointed beard, eyes on his work, lips closed; his right hand draws the reed pen, his left holds the parchment flat
-- contrast: bright eye / dark page
-- text: ST. BASIL THE GREAT · 4TH CENTURY (a name tag only: the two eye lines are our paraphrase, so no quotation marks)
+- contrast: warm lamp light / the grey garden before it
+- text: ST. BASIL THE GREAT · 4TH CENTURY (a name tag only)
 - holy: Basil
 [SFX & PACING]
 - pace: STEADY
-- sound: a reed pen on parchment, a lamp flame; a soft brush of cloth; the lamp flame flutters
+- sound: a reed pen on parchment, a lamp flame
+- silence: none
+
+### B13b · NOT BLINDNESS
+[TIME / BEAT] 65.12-70.42
+- link: BUT (God made the eye, yet nobody ever made blindness)
+- pays: INSIGHT (St. Basil's picture: blindness was never made; it is only sight, gone)
+- opens: is sin like that?
+[VOICEOVER]
+God made the eye, not blindness.
+Blindness is only sight, gone.
+- adds: MEANING
+- read: script beats 21 + 22; a small stop before "gone"
+[2D VISUAL & CHARACTER ACTING]
+- shot: insert of his parchment, level; the page then darkens in the same framing
+- seen: on his parchment is a simple drawn eye, bright; a shade of ink lowers over it and the page dims; at the end the page is dark, with the eye's outline still faintly there
+- acting: only his hand: the pen lifts away from the page and stays still above it
+- contrast: bright eye / dark page
+- text: none (the two eye lines are our paraphrase of him, so no quotation marks on screen)
+[SFX & PACING]
+- pace: STEADY, then a HOLD on the dark page
+- sound: a soft brush of cloth; the lamp flame flutters
 - silence: none
 
 ### B14 · THE SHADOW
-[TIME / BEAT] 67.70-72.40
+[TIME / BEAT] 70.42-74.72
 - link: THEREFORE (a shadow works the same way, and Adam is standing in his own)
 - pays: STEP (is sin like that? The shadow planted at 9.7 s is the picture of it)
 - holds: then what is sin?
@@ -336,7 +355,7 @@ Nobody makes a shadow either; it's only where something blocks the light.
 - silence: none
 
 ### B15 · THAT'S SIN
-[TIME / BEAT] 72.40-78.60
+[TIME / BEAT] 74.72-80.32
 - link: THEREFORE (no light is made dark; a creature turns, and the dark is where he stands)
 - pays: STEP (what is sin? A good creature turning its back on God)
 - opens: and what about death?
@@ -358,7 +377,7 @@ Not a thing God created, but a good creature turning its back on Him.
 - silence: none
 
 ### B16 · THE CUT BRANCH
-[TIME / BEAT] 78.60-84.00
+[TIME / BEAT] 80.32-84.38
 - link: THEREFORE (a creature that turns from its life loses the life)
 - pays: STEP (and death? It is what being cut off does: Romans 5:12)
 - opens: did God leave them there?
@@ -379,7 +398,7 @@ Cut a branch from its tree and nobody has to kill it.
 - silence: none
 
 ### B17 · WHERE ARE YOU?
-[TIME / BEAT] 84.00-87.90
+[TIME / BEAT] 84.38-88.54
 - link: BUT (they turned from Him, and He comes toward them)
 - pays: INSIGHT (His first recorded words after the bite are a question: Genesis 3:9)
 - opens: what will Adam answer?
@@ -401,7 +420,7 @@ But listen to God's first words afterward.
 - silence: none
 
 ### B18 · THE BLAME
-[TIME / BEAT] 87.90-93.70
+[TIME / BEAT] 88.54-93.70
 - link: BUT (asked where he is, he points at everyone except himself)
 - pays: INSIGHT (he blames his wife and the One who gave her: Genesis 3:12)
 - holds: what does God do with a man who hides and blames?
@@ -423,7 +442,7 @@ Adam blamed his wife, and God:
 - silence: none
 
 ### B19 · CLOTHED
-[TIME / BEAT] 93.70-95.20
+[TIME / BEAT] 93.70-95.52
 - link: BUT (he has just been blamed, and He covers them)
 - pays: INSIGHT (God clothed them: Genesis 3:21)
 - holds: where did sin come from?
@@ -444,7 +463,7 @@ God clothed them anyway.
 - silence: none
 
 ### B20 · HE CAME LOOKING
-[TIME / BEAT] 95.20-101.80
+[TIME / BEAT] 95.52-100.00
 - link: THEREFORE (He asked, He heard the blame, He clothed them: the dark was never His, and He came into it)
 - pays: MAIN (God never made sin; He came looking for us)
 [VOICEOVER]
@@ -462,4 +481,4 @@ God never made sin; He came looking for us, because
 - pace: HOLD (the shadow shrinks; the camera never quite stops)
 - sound: one bird sings again; soft garden air
 - silence: none
-- loop: the match cut lands on "Which"; the last words run into "God made everything good."
+- loop: the match cut to frame 0 lands just before "because" (99.62 s); that last word runs into "God made everything good."

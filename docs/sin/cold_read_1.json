@@ -1,0 +1,43 @@
+{
+ "message": "God did not create sin; sin is a good creature turning its back on God, the way blindness is sight that is gone and a shadow is light that is blocked.",
+ "hook_answer": "God did not make sin. Sin is not a thing He created but a good creature turning away from Him, like blindness is only sight gone, and a shadow is only where light is blocked.",
+ "steps": [
+  {"what": "God made everything good.", "why": "no reason given"},
+  {"what": "Adam had life without death and God walking in the garden.", "why": "no reason given beyond that this is what he had to lose"},
+  {"what": "God gave one warning: do not eat from that tree, 'you shall surely die'.", "why": "A love that can't refuse isn't love, so God left one way to say no."},
+  {"what": "The serpent offered a shortcut: 'you will be like God', without God.", "why": "no reason given for why the serpent would lie or where its wrong came from"},
+  {"what": "Eve believed the serpent.", "why": "no reason given"},
+  {"what": "Adam was not deceived, and he ate anyway.", "why": "no reason given"},
+  {"what": "Their eyes opened, they saw themselves naked, and they ran for leaves.", "why": "no reason given; the shame is shown, not explained"},
+  {"what": "They hid from the One who made them.", "why": "no reason given beyond the shame just shown"},
+  {"what": "The bite did not create one new thing; something left.", "why": "St. Basil's eye: God made the eye, not blindness. Blindness is only sight, gone. A shadow is where something blocks the light."},
+  {"what": "Sin is not a thing God created but a good creature turning its back on Him.", "why": "the blindness and shadow comparison"},
+  {"what": "Death: cut a branch from its tree and nobody has to kill it.", "why": "only an analogy; the link from separation to death is implied, not stated"},
+  {"what": "God's first words afterward were 'Where are you?'", "why": "no reason given"},
+  {"what": "Adam blamed his wife, and God.", "why": "no reason given"},
+  {"what": "God clothed them anyway.", "why": "no reason given"},
+  {"what": "God never made sin; He came looking for us, because", "why": "cut off mid-sentence, so the reason is never given"}
+ ],
+ "questions": [
+  "Where did the serpent's evil come from, if God made everything good?",
+  "Why did God allow the fall if He did not send it as a test?",
+  "Why did Adam eat when he was not deceived?",
+  "How exactly does losing God lead to death? The branch line only hints at it.",
+  "What is the reason God came looking for us? The sentence is cut off.",
+  "Who is the serpent? The narration never says it is the devil."
+ ],
+ "lost_at": [
+  "A love that can't refuse isn't love, so God left one way to say no.",
+  "Look closely: that bite didn't create one new thing.",
+  "Cut a branch from its tree and nobody has to kill it.",
+  "God never made sin; He came looking for us, because"
+ ],
+ "terms": [
+  "St. Basil the Great (who he is is not said)",
+  "Genesis (named as the source of 'very good', never explained)",
+  "Scripture (named, not explained)",
+  "the serpent (not identified)"
+ ],
+ "would_stop_at": "Cut a branch from its tree and nobody has to kill it.",
+ "felt": "It ends on 'because' mid-sentence, so the answer to who God is and why He came looking never lands and the video feels cut off rather than finished."
+}

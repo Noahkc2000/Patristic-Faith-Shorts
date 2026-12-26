@@ -1,0 +1,39 @@
+{
+ "message": "God didn't create sin: it isn't a thing but what happens when a good creature turns away from God, leaving something missing, and God still came looking for us.",
+ "hook_answer": "Nobody made sin as a thing. It's like blindness or a shadow, just the absence of something good, and it came from humans freely turning away. God didn't set a trap; He left a way to say no because love has to be a choice.",
+ "steps": [
+  {"what": "God made everything good, and Adam had a perfect life: no death, no shame, God walking with him in the garden.", "why": "no reason given"},
+  {"what": "God gave one warning: eat from that tree and you will die.", "why": "It wasn't a trap. Love that can't refuse isn't love, so God left one way to say no."},
+  {"what": "The serpent offered a shortcut: be like God, without God.", "why": "no reason given"},
+  {"what": "Eve believed the serpent. Adam wasn't fooled but ate anyway.", "why": "Eve: she believed him. Adam: no reason given"},
+  {"what": "Their eyes opened, they saw they were naked, ran for leaves and hid from God.", "why": "no reason given (I took it that they now felt shame because of what they had done)"},
+  {"what": "The bite didn't create anything new; something left.", "why": "Sin is like blindness, which is just sight gone (St. Basil), or a shadow, which is just blocked light."},
+  {"what": "Sin is a good creature turning its back on God, not a thing God made.", "why": "God made the eye, not blindness; in the same way He made the creature, not its turning away."},
+  {"what": "Death follows from sin.", "why": "A branch cut from its tree dies without anyone killing it, so I guessed that being cut off from God is what kills."},
+  {"what": "God asked 'Where are you?' and Adam blamed his wife and also God for giving her to him.", "why": "no reason given"},
+  {"what": "God clothed them anyway.", "why": "no reason given"},
+  {"what": "God never made sin; He came looking for us.", "why": "The sentence stopped at 'because', so no reason given (unless it loops back to 'God made everything good')."}
+ ],
+ "questions": [
+  "Who made the serpent, and why was it already bad if everything was good? Isn't that where sin really started?",
+  "If Adam wasn't deceived, why did he eat it?",
+  "Why would a good creature turn its back on God in the first place?",
+  "What exactly was the 'something' that left?",
+  "They were told they would surely die, so why didn't they drop dead that day?",
+  "Why did God ask 'Where are you?' if He already knew?",
+  "God came looking for us, but then what? How does this get fixed?",
+  "Because what? The last sentence didn't finish."
+ ],
+ "lost_at": [
+  "Something left.",
+  "Adam didn't; Scripture says he \"was not deceived\", and he ate anyway.",
+  "Cut a branch from its tree and nobody has to kill it.",
+  "Adam blamed his wife, and God:",
+  "God never made sin; He came looking for us, because"
+ ],
+ "terms": [
+  "St. Basil the Great (named, but I have no idea who he was or when he lived)"
+ ],
+ "would_stop_at": "",
+ "felt": "The blindness and shadow idea stuck with me and I'd have stayed to the end, but it cut off on 'because' and felt unfinished unless I noticed it loop back to 'God made everything good', and the serpent question still bugged me."
+}

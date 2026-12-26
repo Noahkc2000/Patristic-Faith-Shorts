@@ -1,0 +1,213 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "script": "voiceover/scripts/sin.txt",
+ "message": "God did not make sin: it is not a created thing but a good creature turning its back on Him, and He came looking for us anyway.",
+ "message_ideas": [
+  [
+   "did not make sin",
+   "didn't create sin",
+   "not created",
+   "never made sin",
+   "not make sin",
+   "God not source"
+  ],
+  [
+   "turn",
+   "turning away",
+   "turned back",
+   "rejecting God",
+   "absence",
+   "separation",
+   "lack",
+   "missing",
+   "away from God"
+  ],
+  [
+   "looking",
+   "came for us",
+   "seeks",
+   "searches",
+   "still loved",
+   "clothed",
+   "pursues"
+  ]
+ ],
+ "hook_question": "God made everything good. So who made sin?",
+ "hook_answer_ideas": [
+  [
+   "nobody",
+   "no one",
+   "not a thing",
+   "not created",
+   "not God",
+   "never made",
+   "God didn't",
+   "God did not"
+  ],
+  [
+   "turn",
+   "absence",
+   "lack",
+   "away from God",
+   "shadow",
+   "blindness",
+   "choice",
+   "chose",
+   "separation"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "says": "Did God create it ... just to test us? / A trap? No.",
+   "why_ideas": [
+    [
+     "love",
+     "free",
+     "refuse",
+     "choice",
+     "choose",
+     "say no"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "says": "so God left one way to say no.",
+   "why_ideas": [
+    [
+     "love",
+     "refuse",
+     "free",
+     "choice"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "says": "the serpent offered a shortcut: \"you will be like God\", without God.",
+   "why_ideas": [
+    [
+     "like God",
+     "shortcut",
+     "without God"
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "says": "Adam didn't; Scripture says he \"was not deceived\", and he ate anyway.",
+   "why_ideas": [
+    [
+     "not deceived",
+     "knew",
+     "knowing",
+     "anyway",
+     "wasn't fooled",
+     "not fooled"
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "says": "they ran for leaves / hid from the One who made them.",
+   "why_ideas": [
+    [
+     "naked",
+     "ashamed",
+     "shame"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "says": "that bite didn't create one new thing. Something left.",
+   "why_ideas": [
+    [
+     "left",
+     "lost",
+     "nothing new",
+     "went away",
+     "absence",
+     "gone"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "says": "God made the eye, not blindness. Blindness is only sight, gone.",
+   "why_ideas": [
+    [
+     "blind",
+     "sight",
+     "eye"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "says": "Nobody makes a shadow either",
+   "why_ideas": [
+    [
+     "shadow",
+     "blocks",
+     "light"
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "says": "a good creature turning its back on Him.",
+   "why_ideas": [
+    [
+     "turn",
+     "back on",
+     "away"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "says": "And death? Cut a branch from its tree and nobody has to kill it.",
+   "why_ideas": [
+    [
+     "branch",
+     "cut off",
+     "separated",
+     "disconnected",
+     "dies on its own",
+     "source"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "says": "Adam blamed his wife, and God",
+   "why_ideas": [
+    [
+     "blame"
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "says": "\"Where are you?\" ... He came looking for us",
+   "why_ideas": [
+    [
+     "looking",
+     "where are you",
+     "came",
+     "called",
+     "searching",
+     "seeking"
+    ]
+   ]
+  }
+ ],
+ "open_questions": [],
+ "known_terms": [],
+ "want": "Adam wants what the tree seems to offer: to be like God, without God (docs/sin/beats.md).",
+ "stake": "He can lose life without death, and God walking with him in the garden (heard at 10.3 s on the recording).",
+ "_note": "Written 2026-12-26 after the voice was recorded and BEFORE the three cold reads. The words can no longer change: a fault here goes to the PICTURE of that beat, not to the script.",
+ "_note_tool": "The tool's sentence splitter breaks 'St. Basil' into two lines ('St.' / 'Basil the Great ...'). The strangers were given the prompt exactly as the tool prints it."
+}

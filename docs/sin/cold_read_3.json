@@ -1,0 +1,52 @@
+{
+ "message": "God did not make sin; sin is a good creature (humanity) turning its back on God, the way blindness is only sight gone and a shadow is only where something blocks the light.",
+ "hook_answer": "A good creature turning its back on God. Sin is not a thing God created; it is the turning away, and it is 'something left', not something new.",
+ "steps": [
+  {"what": "God made everything good.", "why": "no reason given"},
+  {"what": "Adam had everything to lose: life without death, and God walking in the garden.", "why": "no reason given"},
+  {"what": "Genesis calls the state 'very good': no shame, no hiding, no shadow between them.", "why": "Genesis calls it very good; the narration gives no further reason"},
+  {"what": "God gave one warning: eat from that tree and 'you shall surely die'.", "why": "A love that can't refuse isn't love, so God left one way to say no."},
+  {"what": "The serpent offered a shortcut: 'you will be like God', without God.", "why": "no reason given"},
+  {"what": "Eve believed the serpent.", "why": "no reason given"},
+  {"what": "Adam did not believe him (Scripture says he 'was not deceived') and ate anyway.", "why": "no reason given"},
+  {"what": "Their eyes opened; they saw themselves naked and ran for leaves.", "why": "no reason given"},
+  {"what": "The two who 'were not ashamed' now hid from the One who made them.", "why": "no reason given"},
+  {"what": "The bite did not create one new thing; something left.", "why": "Basil's eye image: God made the eye, not blindness; blindness is only sight gone. The narration does not say directly what 'left' is."},
+  {"what": "Sin is a good creature turning its back on God, not a thing God created.", "why": "Stated as the answer; supported by the blindness and shadow comparisons, which are analogies only"},
+  {"what": "Death is cut off like a branch from its tree, and nobody has to kill it.", "why": "Analogy only; the narration does not explain how sin leads to death"},
+  {"what": "God's first words afterward were 'Where are you?'", "why": "no reason given"},
+  {"what": "Adam blamed his wife, and God: 'The woman whom You gave to be with me.'", "why": "no reason given beyond the blame"},
+  {"what": "God clothed them anyway.", "why": "no reason given"},
+  {"what": "God never made sin; He came looking for us, because", "why": "no reason given; the sentence is cut off before its reason"}
+ ],
+ "questions": [
+  "Who is the serpent, and is it the devil? The narration never names it.",
+  "Why did Adam eat if he was 'not deceived'? The jump from 'not deceived' to 'ate anyway' has no reason.",
+  "What exactly is the 'something' that left after the bite?",
+  "How does a turned-away creature become death? The branch analogy does not say.",
+  "Why did God ask 'Where are you?' if He is all-knowing? Is the question for Him or for them?",
+  "Why did God clothe them, and what does that mean?",
+  "Why did God leave the tree in the garden at all, if it was a trap or not?",
+  "What was the 'because' at the end? The video stops before it finishes the thought.",
+  "Who is St Basil the Great, and why is his eye image the authority here?",
+  "If sin is only an absence, is it still real and serious? The video does not say how much it matters."
+ ],
+ "lost_at": [
+  "Something left.",
+  "Look closely: that bite didn't create one new thing.",
+  "Nobody makes a shadow either; it's only where something blocks the light.",
+  "Cut a branch from its tree and nobody has to kill it.",
+  "A love that can't refuse isn't love, so God left one way to say no.",
+  "Adam didn't; Scripture says he \"was not deceived\", and he ate anyway.",
+  "God never made sin; He came looking for us, because"
+ ],
+ "terms": [
+  "Genesis",
+  "Scripture",
+  "St. Basil the Great (named, with his eye image, but who he is is not explained)",
+  "the serpent (not identified)",
+  "Eve and Adam as historical figures (taken as known)"
+ ],
+ "would_stop_at": "Cut a branch from its tree and nobody has to kill it.",
+ "felt": "The video ends mid-sentence on 'because' and the question of why God came looking is left hanging, so the ending feels unfinished rather than satisfying."
+}

@@ -324,6 +324,36 @@
     "sd": 3.98
    },
    "result": null
+  },
+  {
+   "id": "sin",
+   "folder": "sin",
+   "title": "Where Did Sin Come From?",
+   "predicted_on": "2026-12-26",
+   "lo": 57.0,
+   "hi": 70.0,
+   "mid": 61.0,
+   "method": "the plain guess (the middle band of our six measured videos); the middle set a little lower by judgement",
+   "why": "For it: a story everyone knows (Adam and Eve), one question on screen from frame 0, proof by about 6 s, and an unfinished reach on frame 0. Against it: a question of doctrine (Forgive held 59 and 50 %, Joseph 70 %), line 1 names nobody who is in the picture, and the first cut is late (3.98 s). It is 100 s long, twice our usual length: that does not decide 'stayed to watch', but it usually lowers the average percent viewed, so do not compare that number with our 45 to 55 s videos. Three cold readers all got the answer but lost the thread at the branch line and the unfinished last word. The hook lab's own line says 58 to 66 %; it has missed the only time it was scored, so the plain guess is logged. Written after the script was recorded and before any scene was built.",
+   "change": "the script rule: three-line beats, a reset every 7 to 9 s, a longer video (100 s)",
+   "factors": {
+    "idea": "hard-question",
+    "question": "on",
+    "form": "spoken",
+    "answer": "last-line"
+   },
+   "idea_score": 74.0,
+   "hook_score": 88.0,
+   "source": "docs/sin/hook_lab.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
   }
  ]
 }

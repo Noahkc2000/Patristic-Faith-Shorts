@@ -1,0 +1,31 @@
+{
+ "frame0_subject": "a hand already reaching up to a low branch in the garden, one dark fruit an inch from the fingertips, warm gold rays from above (nobody's face)",
+ "line1_subject": "what God made, all of it good, and where sin then came from (two sentences: 'God made everything good.' / 'So who made sin?')",
+ "familiar_named": "",
+ "hook_kind": "abstract",
+ "hook_len": "held",
+ "first_instalment": {
+  "at": 6.1
+ },
+ "key_word": "who",
+ "answer": "Not a thing God created",
+ "promise": "if God made everything good, the video will say where sin came from: first proof the card VERY GOOD, Genesis 1:31, at about 6.1 s; then was the tree a trap (27.3 s, No), what changed (57.4 to 62.5 s, something left), what sin is (75.3 to 80.5 s); the last line at 96.1 s gives the answer and what God did about it",
+ "paid": "God never made sin",
+ "question": "WHERE DID SIN COME FROM?",
+ "gap_word": "",
+ "sound_frame0": "the narrator's first word at 0.12 s; the script also writes 'soft garden air' under it",
+ "text_by_0_5s": "WHERE DID SIN COME FROM? on screen from frame 0 (5 words; not line 1 again)",
+ "cut1_at": 3.98,
+ "beats_2_7s": 2,
+ "subject_match": true,
+ "familiar_shown": true,
+ "cut1_keeps_subject": true,
+ "device": "frozen-peak",
+ "event_by_1_3s": "the hand is still rising on frame 0; by 1 s the fingers stop short, an inch from the fruit, and hang there (unfinished: will it take the fruit?)",
+ "alive_second1": "0 to 1 s: the hand rises the last inches, fingers opening one after another. 1 to 3.98 s: only a slow drift along the arm is planned (WEAK, see _note_weak)",
+ "lit_subject": "the hand and leaves in warm gold light from above, the fruit the one dark thing against them; luma and range to be measured on the draft (floor: mean 55, range 120)",
+ "_note": "Written 2026-12-26 AFTER the script was approved and recorded: it describes the opening, it did not choose it. Times are the recorded voice's times (src/data/sin_words.json, docs/sin/timing.md).",
+ "_note_judgements": "subject_match is a judgement: line 1's grammatical subject is God, and frame 0 shows a hand at the forbidden fruit. It is marked true because the hook as spoken asks who made sin, and this is the moment sin comes in. A stricter reader says false: then 15 points fall away and the plan is under the bar. familiar_named is empty: line 1 names nobody who is in the picture ('God' is heard at 0.12 s but is never drawn). hook_kind is abstract: 'who made sin?' is a question of doctrine, like Forgive, although its first half is checkable (Genesis 1:31). key_word is 'who' (2.72 s), the word that opens the gap; 'everything' (0.92 s) is only stressed.",
+ "_note_family": "Family flash-forward, device frozen-peak. The plain description of frame 0 is a cold open, but cold-open is blocked (twice in the last six rows) and the pair cold-open + frozen-peak was Goliath hook 2. Flash-forward is true of it: the reach belongs to 38.6 s of the video, and at 10.3 s the story goes back to the garden before it. It is only honest if beat 12 finishes this same reach (same hand, same framing, the fingers close). hand-enters was not used: it was the last video's device, and here the hand is there from frame 0. Last two: hidden-detail / caught-in-the-act (Nicholas), shocking-claim / hand-enters (Baptism).",
+ "_note_weak": "hook_len is held because the first cut is at 3.98 s (one shot under the whole of line 1). A held hook must escalate about every second; the script plans nothing new between 1 s and 3.98 s. The two beats in 2 to 7 s are the cut at 3.98 s and the card at about 6.1 s. The device card allows frozen-peak only when the frozen moment does not show the answer: it does not."
+}
