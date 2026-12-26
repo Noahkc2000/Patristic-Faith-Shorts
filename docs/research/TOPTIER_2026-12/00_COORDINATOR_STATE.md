@@ -565,3 +565,22 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   commit by exact path; push; send WAS / NOW; close ask A1 in `docs/turned_views/asks_v1.md`.
 - Usage at this point: 5-hour 11 %, weekly 38 %, weekly Fable 43 % (stage 7's first run cost 8 points of Fable). My
   context: 44 %.
+
+## about 09:35 on 2026-12-26: STAGE 7, THE SHOULDER ROUND IS BACK; THE INDEPENDENT REVIEWER IS RUNNING
+
+- The lead's second round (75 minutes): the round ball at the shoulder is gone at every turned angle. In 9 old / new
+  pairs (21 looks) the new shoulder was "more like a real person's" 18 times; only 3 of the 9 pairs were seen in the
+  final form. Alone, 0 of 5 final stills were free of a named fault; the shoulder was still named in 4 of 5 ("a
+  separate piece stuck onto the shoulder", a mantle "like a shoulder pad"), nobody said doll or puppet. Long hair from
+  the side now lies on the back (a step where it leaves the skull remains). Golden after its last `src/` edit (08:57),
+  as it printed: `RESULT: PASS — 103 identical (2 within rounding noise), 0 changed, 2 skipped, 11.8 min`.
+- My own look at `out/characters/stage7/sheets/7_shoulder_was_now.png`: true. Better, not clean. The mantle flap on
+  Christ and on the bearded man is stiff and square; the fisherman's short sleeves from behind keep small notches.
+- The independent reviewer (Opus high, background) runs with scratchpad `stage7_review_brief.md`. It hands back
+  `docs/research/CHARACTERS_2026-12/07_verify.md` and `07_skill_fixes/turn.APPROVED.fix.txt`.
+- NEXT: read the verdict; look at what it repaired; install with `apply_approved.py` (dry run first); change the old
+  skill lines it confirms; fast checks; commit by exact path; push; send the owner `7_shoulder_was_now.png`,
+  `4_christ_every_angle.png` and the clips it names; close ask A1 (`python tools/asks.py check turned_views --version
+  v1`); then ONE question: may the "Built but still OFF" paragraph of `CLAUDE.md` be updated?
+- Open after this stage, for the owner to choose: a neck (a change of look for every person: sample sheet + his yes), a
+  softer mantle, the hair step, turned armour and vestments.
