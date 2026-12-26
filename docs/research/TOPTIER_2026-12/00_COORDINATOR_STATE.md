@@ -446,3 +446,35 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   brief: scratchpad `stage6_brief.md` (with a section "ADDED AFTER STAGE 5"). WHEN IT REPORTS: my own look at its
   sheets, an independent Opus-high reviewer (golden REQUIRED there: the stage edits set and kit files), install,
   commit, push, send the sheets, then the FINAL SUMMARY of all six stages for the owner.
+
+## 2026-12-26, about 03:05: STAGE 6 LEAD REPORTED. THE INDEPENDENT REVIEWER (Opus high) IS RUNNING
+
+- The lead's report: `docs/research/CHARACTERS_2026-12/06_WORLD_REPORT.md`. Nothing is committed yet. Its own honest
+  verdict: the owner's goal ("no shot looks crappy, unrealistic or unable to be understood") is NOT reached. Six of the
+  worst shots were rebuilt; fresh AI viewers understood all six; 0 of 6 passed, twice (40, then 39 faults; about half
+  are the flat people, half this stage's own objects).
+- The pass: 10 finished videos, 224 shots: 3 GOOD, 102 FINE, 104 WEAK, 15 BAD (marks about one step strict). Most
+  common: bare background 97, words on the subject 85, flat people 80, physics 76. The owner's list:
+  `06_FINISHED_VIDEOS_LIST.md` (nothing repaired; he decides re-renders). It claims four calendar pages in Christmas
+  show a 31st day in months of 30 days: the reviewer is told to check that claim first.
+- Built, opt-in: `WorldMotion.ts` + `WorldFx.tsx` (pour, fire, smoke, set-down, swing), `KitWorld.tsx` (`DeepNiche`,
+  `LightPatch`, `APART`), three headdresses in `Person.tsx` (`babylonCap`, `persianCrown`, `featherBand`), three kit
+  cards, Synagogue `floorApart`, `ClearGround.ts` (numbers only), `tools/qa_world.py`, checklist steps D3W and E2W.
+  The lead's golden: "RESULT: PASS — 103 identical (2 within rounding noise), 0 changed, 2 skipped".
+- MY OWN LOOK at the seven sheets and three physics strips: the water (level rises) and the fire (shapes travel up and
+  break off) are truly better. The Persian crown is better than the storybook crown. The six rebuilt shots are PLAINER
+  than the old ones and not clearly better as pictures; only the object in each is clearer. Doubts I passed to the
+  reviewer: `featherBand` reads as a Native American headdress; `babylonCap` with a grey beard reads as a gnome hat;
+  the sealed stone in C reads as a gift parcel; the new man in B looks worse than the old; in E the shield floats and
+  the giant is not tall; the hanging cord in `phys_weight` has a kink; the bowl in F lies on flat fingers.
+- The reviewer's brief asks for: golden under the render lock after its last edit; every fast check; breaking
+  `qa_world.py`, `WorldMotion.ts`, `KitWorld.tsx`; proof or disproof of Synagogue `floorApart`; period truth of the new
+  pieces from real reliefs; one repair round for cheap things; a re-mark of 24 shot rows; the truth of the owner's
+  list; a verdict per piece (USE / AVAILABLE / DOUBTFUL / REMOVE); `06_verify.md` and
+  `06_skill_fixes/world.APPROVED.fix.txt`.
+- Not touched and listed for the owner: `out/refs/oil-lamp-roman-judea/` holds one indecent museum picture (a Roman
+  lamp). Nobody opens it, it is not in git, it is not sent. Deleting it is his word.
+- Usage when the lead reported: 5-hour 10 %, weekly 33 %, weekly Fable 34 % (stage 6 lead cost about 5 points).
+- WHEN THE REVIEWER REPORTS: read `06_verify.md`, look at the repaired sheets, install with the scratch installer
+  (dry run first), change the listed old skill lines, re-run the fast checks, commit stage 6 by exact path, push, send
+  the sheets, then the FINAL SUMMARY of all six stages.
