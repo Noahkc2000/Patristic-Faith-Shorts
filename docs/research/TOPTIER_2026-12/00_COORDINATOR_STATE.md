@@ -712,3 +712,10 @@ was out of order.
   15 to 18, the shadow shots, the spectacle, the rest → sound → draft → every check → fresh eyes → master.
 - Decided: St Basil's tag is ST BASIL THE GREAT / "Caesarea, 4th century". The question words sit below Eve's chin over
   the leaves in frame 0 (y 1040 to 1290). Bare shoulders: a kilt look cut at the collarbone by a 2D leaf layer.
+- BUILD STARTED (about 16:00): `src/sin/sinTimes.ts` written (41 cuts keyed to words, checked against shots.json).
+  `src/Root.tsx` includes two holders, `src/sin/SinRootMain.tsx` and `src/sin/SinRootBasil.tsx`, so two builders never
+  edit one registration file. Two helpers are running: (1) cast, garden, the opening in versions B, A, C with its
+  verdict, notes in `docs/sin/build_notes_main.md`; (2) St Basil's room, shots 26 to 28, `src/sin/SinBasil.tsx`, notes in
+  `docs/sin/build_notes_basil.md`. Nothing of `src/sin/` is committed yet. AFTER THEM: shots 4 to 12 (SinShotsA),
+  13 to 25 (SinShotsB, hero and spectacle), 29 to 33 (SinShotsC), 34 to 41 (SinShotsD), SinVideo, sinSound,
+  `docs/sin/camera_card.json`, then the draft and every check.
