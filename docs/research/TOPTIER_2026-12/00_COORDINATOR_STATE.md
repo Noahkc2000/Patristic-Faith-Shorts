@@ -692,3 +692,23 @@ was out of order.
 - Not done: the rest of the script path (idea score, variation log, cold reader, hook lab, prediction, script gate);
   four patristic sources in the ledger are marked "to be checked"; the verse cards must be read against a printed NKJV
   before they are drawn. No voice, no scene code.
+
+## 2026-12-26, late afternoon: THE SIN VIDEO IS BEING BUILT (the owner: "heres the audio. Go ahead and start making the video")
+
+- Voice: his take `voiceover/output/sin_a.mp3` (109.3 s, all 255 words). Pauses shortened inside silence only
+  (`tighten_vo.py --max 0.40 --keep thing`, then the first ten seconds to 0.30 s with
+  the script in the scratchpad `sin_retime.py`): `public/audio/sin.mp3`, 100.0 s = 3000 frames; words
+  `src/data/sin_words.json`; real beat times `docs/sin/timing.md`. One fast line (263 wpm): "Cut a branch from its tree
+  and nobody has to kill it." Not re-recorded; judge it against the picture.
+- Idea-stage pages done after the fact (commit 7c08a87): stranger test (the main point understood; eight lines the picture
+  must carry, listed in the build brief, section 3), hook plan 88, hook lab pick B (Eve's face WITH the reaching hand in
+  frame 0), prediction 57 to 70 %, story 88. All three strangers asked where the serpent's evil came from: write an honest
+  reply for the pinned comment at packaging time.
+- Picture plan done (stage B, `checklist --upto plan --strict`: 20 done, 0 missing): `docs/sin/cards.md`, `animatic.json`
+  (v3, 41 shots), `shots.json` (two hand marks `offscreen` on Eve in shots 02 and 13; re-running the animatic tool rewrites
+  it: use `--no-shots`), `colour_script.json`, `hero.md` (hero = Adam's bite 41.64 to 44.28 s; spectacle = the light leaves,
+  59.84 to 62.34 s), and THE BUILD BRIEF `docs/sin/build_brief.md` (read it first, whole). No `camera_card.json` yet.
+- Build order: `src/sin/` sinTimes, SinCast, SinWorld (stills) → the opening in versions A, B, C and its verdict → shots
+  15 to 18, the shadow shots, the spectacle, the rest → sound → draft → every check → fresh eyes → master.
+- Decided: St Basil's tag is ST BASIL THE GREAT / "Caesarea, 4th century". The question words sit below Eve's chin over
+  the leaves in frame 0 (y 1040 to 1290). Bare shoulders: a kilt look cut at the collarbone by a 2D leaf layer.

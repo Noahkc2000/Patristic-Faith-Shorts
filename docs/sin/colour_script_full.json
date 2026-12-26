@@ -1,0 +1,116 @@
+{
+ "video": "sin",
+ "dur": 100.0,
+ "acts": [
+  {
+   "id": "gold morning: the garden from dawn to full morning, green grass and round trees in broad gold light from above; the two face the light (beats 1 to 10; the 2 s insert on black at 7.5 s sits inside it)",
+   "from": 0,
+   "to": 32.98,
+   "light": "sun",
+   "grade": "golden",
+   "dominant": {
+    "family": "yellow-olive",
+    "share": 0.44
+   },
+   "second": {
+    "family": "green",
+    "share": 0.3
+   },
+   "accent": {
+    "family": "purple",
+    "share": 0.03,
+    "what": "the one dark fruit"
+   },
+   "warm": 62,
+   "value": 66,
+   "change": "first",
+   "why": "everything is lit and faces the light: the picture of \"very good\""
+  },
+  {
+   "id": "the light goes: leaf shade at the one tree when the serpent speaks, then the gold drains from two faces, then a grey garden with the rays low and behind the two, and at the end the last gold leaves the grass (beats 11 to 19)",
+   "from": 32.98,
+   "to": 62.36,
+   "light": "lowSun",
+   "grade": "grief",
+   "dominant": {
+    "family": "neutral",
+    "share": 0.46
+   },
+   "second": {
+    "family": "green",
+    "share": 0.3
+   },
+   "accent": {
+    "family": "yellow-olive",
+    "share": 0.06,
+    "what": "the low rays behind them, and the gold that leaves in beat 19"
+   },
+   "warm": 24,
+   "value": 46,
+   "change": "light",
+   "why": "nothing is added to the garden: the same place loses its light, first by shade, then because the two turn their backs to it"
+  },
+  {
+   "id": "St Basil's room at night: one small bronze oil lamp, warm brown walls, cream parchment, deep shade (beats 20 to 22)",
+   "from": 62.36,
+   "to": 70.52,
+   "light": "lamp",
+   "grade": "lamp",
+   "dominant": {
+    "family": "orange-brown",
+    "share": 0.56
+   },
+   "second": {
+    "family": "red",
+    "share": 0.2
+   },
+   "warm": 84,
+   "value": 38,
+   "change": "place",
+   "why": "a new voice in a new world: small, warm and still after the grey"
+  },
+  {
+   "id": "the grey garden: pale grey ground and grey-green trees, the rays far and low behind Adam, his long hard shadow, the cut branch going brown (beats 23 to 27)",
+   "from": 70.52,
+   "to": 84.48,
+   "light": "lowSun",
+   "grade": "grief",
+   "dominant": {
+    "family": "neutral",
+    "share": 0.5
+   },
+   "second": {
+    "family": "green",
+    "share": 0.24
+   },
+   "accent": {
+    "family": "orange-brown",
+    "share": 0.05,
+    "what": "the far rays, the browning leaves"
+   },
+   "warm": 20,
+   "value": 50,
+   "change": "place",
+   "why": "the coldest, plainest act: the answer is drawn as light, a back and a shadow"
+  },
+  {
+   "id": "the cool of the day: a blue evening, and warm rays that come between the trunks and warm whatever they reach; tunics of pale hide; the last second is the gold dawn of frame 0 (beats 28 to 33)",
+   "from": 84.48,
+   "to": 100.0,
+   "light": "dusk",
+   "grade": "dusk",
+   "dominant": {
+    "family": "cyan-blue",
+    "share": 0.48
+   },
+   "second": {
+    "family": "orange-brown",
+    "share": 0.26
+   },
+   "warm": 32,
+   "value": 44,
+   "change": "hour",
+   "why": "evening (Genesis 3:8); the warm part of the picture grows as the rays come nearer, so the match cut to the gold of frame 0 is prepared"
+  }
+ ]
+}

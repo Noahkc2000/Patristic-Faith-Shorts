@@ -1,0 +1,476 @@
+{
+ "verdict": "FIRST CUT ON THE PLAN: PASS",
+ "file": "docs/sin/shots.json",
+ "plan_file": "",
+ "findings": [
+  [
+   "PASS",
+   "C1",
+   "the first cut (3.67 s, \"02 fingers stop short\") goes to an insert the plan says is PART of eve. Check by eye that a first-time viewer sees whose it is"
+  ],
+  [
+   "INFO",
+   "C7",
+   "shot 2 says it is about eve, but the eye point of eve is outside the frame of its own camera. Fine for a shot of a hand or of a thing held; if a face was meant, the camera misses it"
+  ],
+  [
+   "INFO",
+   "C4",
+   "of 19 planned cuts between shots with named people: 17 keep someone on screen (90 %), 1 return to people seen before, 1 bring only NEW people. LOG these beside the video's retention"
+  ]
+ ],
+ "cuts": [
+  {
+   "t": 3.67,
+   "shot": "02 fingers stop short",
+   "kind": "keeps",
+   "keeps": [
+    "eve"
+   ],
+   "before": [
+    "eve"
+   ],
+   "after": [
+    "eve"
+   ],
+   "said": "Did God create it and let humanity fall just to test us?",
+   "off_before": []
+  },
+  {
+   "t": 7.53,
+   "shot": "03 what is sin",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 9.77,
+   "shot": "04 turned to the light",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 13.33,
+   "shot": "05 God walking",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 15.43,
+   "shot": "06 at ease in the light",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 17.8,
+   "shot": "07 no shadow between them",
+   "kind": "keeps",
+   "keeps": [
+    "adam",
+    "eve"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "No shame, no hiding, no shadow between them.",
+   "off_before": []
+  },
+  {
+   "t": 21.37,
+   "shot": "08 the tree apart",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 22.87,
+   "shot": "09 the warning",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 26.07,
+   "shot": "10 no fence",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 27.57,
+   "shot": "11 two open paths",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 30.37,
+   "shot": "12 one way to say no",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 32.97,
+   "shot": "13 the serpent",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 35.13,
+   "shot": "14 like God",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 38.03,
+   "shot": "15 the reach finished",
+   "kind": "keeps",
+   "keeps": [
+    "eve"
+   ],
+   "before": [
+    "eve"
+   ],
+   "after": [
+    "eve"
+   ],
+   "said": "Eve believed him.",
+   "off_before": []
+  },
+  {
+   "t": 39.3,
+   "shot": "16 Adam knows",
+   "kind": "keeps",
+   "keeps": [
+    "eve"
+   ],
+   "before": [
+    "eve"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "Adam didn't.",
+   "off_before": []
+  },
+  {
+   "t": 41.63,
+   "shot": "17 he ate anyway",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam"
+   ],
+   "said": "Scripture says he was not deceived, and he ate anyway.",
+   "off_before": []
+  },
+  {
+   "t": 44.27,
+   "shot": "18 their eyes opened",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "Their eyes opened, but what they saw was themselves, naked, and they ran for leaves.",
+   "off_before": []
+  },
+  {
+   "t": 45.83,
+   "shot": "19 they saw themselves",
+   "kind": "keeps",
+   "keeps": [
+    "adam",
+    "eve"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "Their eyes opened, but what they saw was themselves, naked, and they ran for leaves.",
+   "off_before": []
+  },
+  {
+   "t": 48.93,
+   "shot": "20 ran for leaves",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 50.63,
+   "shot": "21 among the trees",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 52.87,
+   "shot": "22 shadows in front",
+   "kind": "keeps",
+   "keeps": [
+    "adam",
+    "eve"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "The two who were not ashamed now hid from the one who made them.",
+   "off_before": []
+  },
+  {
+   "t": 55.1,
+   "shot": "23 what changed",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 57.97,
+   "shot": "24 the bite made nothing",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 59.83,
+   "shot": "25 something left",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 62.33,
+   "shot": "26 St Basil writes",
+   "kind": "new",
+   "keeps": [],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "basil"
+   ],
+   "said": "St.",
+   "off_before": []
+  },
+  {
+   "t": 65.77,
+   "shot": "27 the eye",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 67.87,
+   "shot": "28 sight, gone",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 70.53,
+   "shot": "29 his back to the light",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 72.4,
+   "shot": "30 light, man, shadow",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam"
+   ],
+   "after": [
+    "adam"
+   ],
+   "said": "It's only where something blocks the light.",
+   "off_before": []
+  },
+  {
+   "t": 74.83,
+   "shot": "31 that is sin",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 77.7,
+   "shot": "32 a good creature, turned",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 80.43,
+   "shot": "33 the cut branch",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam"
+   ],
+   "after": [
+    "adam"
+   ],
+   "said": "And death?",
+   "off_before": []
+  },
+  {
+   "t": 84.47,
+   "shot": "34 the cool of the day",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "But listen to God's first words afterward: \"Where are you?\"",
+   "off_before": []
+  },
+  {
+   "t": 86.93,
+   "shot": "35 where are you",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam"
+   ],
+   "said": "But listen to God's first words afterward: \"Where are you?\"",
+   "off_before": []
+  },
+  {
+   "t": 88.63,
+   "shot": "36 the finger",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "Adam blamed his wife and God, \"The woman whom you gave to be with me.\"",
+   "off_before": []
+  },
+  {
+   "t": 91.23,
+   "shot": "37 the woman You gave",
+   "kind": "keeps",
+   "keeps": [
+    "adam",
+    "eve"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "Adam blamed his wife and God, \"The woman whom you gave to be with me.\"",
+   "off_before": []
+  },
+  {
+   "t": 93.8,
+   "shot": "38 clothed anyway",
+   "kind": "keeps",
+   "keeps": [
+    "adam",
+    "eve"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "God clothed them anyway.",
+   "off_before": []
+  },
+  {
+   "t": 95.63,
+   "shot": "39 the shadow shrinks",
+   "kind": "keeps",
+   "keeps": [
+    "adam",
+    "eve"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam",
+    "eve"
+   ],
+   "said": "God never made sin.",
+   "off_before": []
+  },
+  {
+   "t": 97.93,
+   "shot": "40 his face lifts",
+   "kind": "keeps",
+   "keeps": [
+    "adam"
+   ],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "adam"
+   ],
+   "said": "He came looking for us because...",
+   "off_before": []
+  },
+  {
+   "t": 99.03,
+   "shot": "41 frame 0 again",
+   "kind": "returns",
+   "keeps": [],
+   "before": [
+    "adam"
+   ],
+   "after": [
+    "eve"
+   ],
+   "said": "He came looking for us because...",
+   "off_before": []
+  }
+ ],
+ "shots": 41,
+ "source": "table",
+ "new": [
+  {
+   "t": 62.33,
+   "shot": "26 St Basil writes",
+   "kind": "new",
+   "keeps": [],
+   "before": [
+    "adam",
+    "eve"
+   ],
+   "after": [
+    "basil"
+   ],
+   "said": "St.",
+   "off_before": []
+  }
+ ],
+ "keep_share": 89.5,
+ "measured_share": 100.0
+}

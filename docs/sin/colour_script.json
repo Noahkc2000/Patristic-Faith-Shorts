@@ -1,0 +1,61 @@
+{
+ "video": "sin",
+ "dur": 100.0,
+ "acts": [
+  {
+   "id": "gold morning: the garden from dawn to full morning, green grass and round trees in broad gold light from above; the two face the light (beats 1 to 10; the 2 s insert on black at 7.5 s sits inside it)",
+   "from": 0,
+   "to": 32.98,
+   "light": "sun",
+   "dominant": "yellow-olive",
+   "second": "green",
+   "warm": 62,
+   "value": 66,
+   "change": "first"
+  },
+  {
+   "id": "the light goes: leaf shade at the one tree when the serpent speaks, then the gold drains from two faces, then a grey garden with the rays low and behind the two, and at the end the last gold leaves the grass (beats 11 to 19)",
+   "from": 32.98,
+   "to": 62.36,
+   "light": "lowSun",
+   "dominant": "neutral",
+   "second": "green",
+   "warm": 24,
+   "value": 46,
+   "change": "light"
+  },
+  {
+   "id": "St Basil's room at night: one small bronze oil lamp, warm brown walls, cream parchment, deep shade (beats 20 to 22)",
+   "from": 62.36,
+   "to": 70.52,
+   "light": "lamp",
+   "dominant": "orange-brown",
+   "second": "red",
+   "warm": 84,
+   "value": 38,
+   "change": "place"
+  },
+  {
+   "id": "the grey garden: pale grey ground and grey-green trees, the rays far and low behind Adam, his long hard shadow, the cut branch going brown (beats 23 to 27)",
+   "from": 70.52,
+   "to": 84.48,
+   "light": "lowSun",
+   "dominant": "neutral",
+   "second": "green",
+   "warm": 20,
+   "value": 50,
+   "change": "place"
+  },
+  {
+   "id": "the cool of the day: a blue evening, and warm rays that come between the trunks and warm whatever they reach; tunics of pale hide; the last second is the gold dawn of frame 0 (beats 28 to 33)",
+   "from": 84.48,
+   "to": 100.0,
+   "light": "dusk",
+   "dominant": "cyan-blue",
+   "second": "orange-brown",
+   "warm": 32,
+   "value": 44,
+   "change": "hour"
+  }
+ ]
+}

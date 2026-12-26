@@ -1,0 +1,1989 @@
+{
+ "video": "sin",
+ "version": "v2",
+ "tail": 0.3,
+ "captions": {
+  "maxWords": 3,
+  "maxChars": 12,
+  "emphasis": [
+   "SIN",
+   "LEFT",
+   "LOOKING"
+  ]
+ },
+ "cast": {
+  "eve": {
+   "name": "Eve",
+   "holy": true,
+   "colour": "#C48F6A",
+   "aliases": [
+    "Eve"
+   ]
+  },
+  "adam": {
+   "name": "Adam",
+   "holy": true,
+   "colour": "#9A6A44",
+   "aliases": [
+    "Adam"
+   ]
+  },
+  "basil": {
+   "name": "St Basil",
+   "holy": true,
+   "colour": "#3B4E7A",
+   "aliases": [
+    "Basil"
+   ]
+  }
+ },
+ "places": {
+  "tree": {
+   "label": "at the one tree, morning: dark leaves all round, gold rays from above right (the camera side)",
+   "ground": "#6E9448",
+   "sky": "#3F6A3C",
+   "props": [
+    {
+     "id": "THE ONE TREE (trunk)",
+     "at": [
+      1.5,
+      -1.1
+     ],
+     "w": 0.9,
+     "h": 4.6,
+     "colour": "#4A3A2A"
+    },
+    {
+     "id": "its low branch, the dark fruit",
+     "at": [
+      -0.9,
+      -0.5
+     ],
+     "w": 1.6,
+     "h": 2.6,
+     "colour": "#2F5A33"
+    },
+    {
+     "id": "leaves in front, to the collarbone",
+     "at": [
+      0.2,
+      0.9
+     ],
+     "w": 3.4,
+     "h": 1.12,
+     "colour": "#3E7A3E"
+    }
+   ]
+  },
+  "garden": {
+   "label": "the garden, dawn to morning: the rays stand beyond the two (they face them); the one tree stands apart on the right",
+   "ground": "#86A552",
+   "sky": "#F4DC9A",
+   "props": [
+    {
+     "id": "broad rays from above (God near)",
+     "at": [
+      -1.5,
+      -16
+     ],
+     "w": 12,
+     "h": 16,
+     "colour": "#FBEFC0"
+    },
+    {
+     "id": "far trees",
+     "at": [
+      0,
+      -24
+     ],
+     "w": 60,
+     "h": 7,
+     "colour": "#5F8A4A"
+    },
+    {
+     "id": "trees",
+     "at": [
+      -6.5,
+      -8
+     ],
+     "w": 4,
+     "h": 6.5,
+     "colour": "#4F7F45"
+    },
+    {
+     "id": "trees",
+     "at": [
+      9,
+      -13
+     ],
+     "w": 5,
+     "h": 6.5,
+     "colour": "#4F7F45"
+    },
+    {
+     "id": "THE ONE TREE, apart",
+     "at": [
+      4.2,
+      -3.2
+     ],
+     "w": 2.6,
+     "h": 3.8,
+     "colour": "#2F5A33"
+    },
+    {
+     "id": "tall grass, shoulder deep",
+     "at": [
+      0,
+      1.1
+     ],
+     "w": 9,
+     "h": 1.15,
+     "colour": "#9DB85C"
+    }
+   ]
+  },
+  "gardenFront": {
+   "label": "the same garden seen from the rays: the light is behind the camera and on their faces",
+   "ground": "#93B25A",
+   "sky": "#CFE0A8",
+   "props": [
+    {
+     "id": "trees behind them",
+     "at": [
+      0,
+      14
+     ],
+     "w": 40,
+     "h": 7,
+     "colour": "#5F8A4A"
+    },
+    {
+     "id": "tall grass, to the collarbone",
+     "at": [
+      0,
+      -1.0
+     ],
+     "w": 9,
+     "h": 1.15,
+     "colour": "#A9C566"
+    }
+   ]
+  },
+  "paths": {
+   "label": "where the wide path splits in two: left into the rays, right to the one tree; no fence, no guard on either",
+   "ground": "#86A552",
+   "sky": "#F4DC9A",
+   "props": [
+    {
+     "id": "broad rays from above (God near)",
+     "at": [
+      -5,
+      -16
+     ],
+     "w": 9,
+     "h": 16,
+     "colour": "#FBEFC0"
+    },
+    {
+     "id": "far trees",
+     "at": [
+      0,
+      -24
+     ],
+     "w": 60,
+     "h": 7,
+     "colour": "#5F8A4A"
+    },
+    {
+     "id": "open path into the light",
+     "at": [
+      -3.2,
+      -5
+     ],
+     "w": 2.4,
+     "h": 0.12,
+     "colour": "#E7D9A4"
+    },
+    {
+     "id": "open path to THE ONE TREE",
+     "at": [
+      3.4,
+      -5
+     ],
+     "w": 2.4,
+     "h": 0.12,
+     "colour": "#D9C98F"
+    },
+    {
+     "id": "THE ONE TREE",
+     "at": [
+      5.2,
+      -8.5
+     ],
+     "w": 2.6,
+     "h": 3.8,
+     "colour": "#2F5A33"
+    },
+    {
+     "id": "tall grass, to the shoulder blades",
+     "at": [
+      0,
+      3.2
+     ],
+     "w": 9,
+     "h": 1.2,
+     "colour": "#9DB85C"
+    }
+   ]
+  },
+  "grey": {
+   "label": "the garden after the eating: grey, the rays low and behind the two (their backs are to them)",
+   "ground": "#A9AB98",
+   "sky": "#B9BCB6",
+   "props": [
+    {
+     "id": "broad rays from above (God near)",
+     "at": [
+      0,
+      -15
+     ],
+     "w": 7,
+     "h": 7,
+     "colour": "#E9DFB8"
+    },
+    {
+     "id": "far trees, grey",
+     "at": [
+      0,
+      -24
+     ],
+     "w": 60,
+     "h": 7,
+     "colour": "#6F7A68"
+    },
+    {
+     "id": "trunk",
+     "at": [
+      -1.9,
+      -1.2
+     ],
+     "w": 0.7,
+     "h": 5,
+     "colour": "#4A4338"
+    },
+    {
+     "id": "trunk",
+     "at": [
+      2.0,
+      -1.5
+     ],
+     "w": 0.7,
+     "h": 5,
+     "colour": "#4A4338"
+    },
+    {
+     "id": "fig bush, chest high",
+     "at": [
+      0,
+      0.5
+     ],
+     "w": 2.6,
+     "h": 0.95,
+     "colour": "#5E7352"
+    }
+   ]
+  },
+  "greyBack": {
+   "label": "the same grey garden seen from the rays: the light passes over the camera onto their backs",
+   "ground": "#A9AB98",
+   "sky": "#9FA39C",
+   "props": [
+    {
+     "id": "grey trees beyond",
+     "at": [
+      0,
+      14
+     ],
+     "w": 40,
+     "h": 7,
+     "colour": "#6F7A68"
+    },
+    {
+     "id": "green trunk, still lit",
+     "at": [
+      2.3,
+      -1.6
+     ],
+     "w": 0.8,
+     "h": 5,
+     "colour": "#4F7F45"
+    }
+   ]
+  },
+  "study": {
+   "label": "St Basil's room in Caesarea, about AD 370, night: one small bronze oil lamp on the table",
+   "ground": "#5A4632",
+   "sky": "#2E2620",
+   "props": [
+    {
+     "id": "plastered wall",
+     "at": [
+      0,
+      -2.2
+     ],
+     "w": 9,
+     "h": 4,
+     "colour": "#6E5A44"
+    },
+    {
+     "id": "plain table, parchment leaves",
+     "at": [
+      0.1,
+      0.55
+     ],
+     "w": 1.6,
+     "h": 0.72,
+     "colour": "#7A5A3A"
+    },
+    {
+     "id": "bronze lamp on its stand (35 cm), on the table",
+     "at": [
+      -0.5,
+      0.5
+     ],
+     "w": 0.16,
+     "h": 1.07,
+     "colour": "#D9A441"
+    }
+   ]
+  },
+  "evening": {
+   "label": "the garden in the cool of the day (Gen 3:8): cool blue, warm rays coming between the trunks from behind the two",
+   "ground": "#5E7480",
+   "sky": "#6E86A0",
+   "props": [
+    {
+     "id": "broad rays from above (God near)",
+     "at": [
+      -2.5,
+      -12
+     ],
+     "w": 6,
+     "h": 10,
+     "colour": "#F3D9A0"
+    },
+    {
+     "id": "far trees, blue",
+     "at": [
+      0,
+      -24
+     ],
+     "w": 60,
+     "h": 7,
+     "colour": "#44586A"
+    },
+    {
+     "id": "trunk",
+     "at": [
+      -2.2,
+      -2.0
+     ],
+     "w": 0.7,
+     "h": 5,
+     "colour": "#3B3F44"
+    },
+    {
+     "id": "trunk",
+     "at": [
+      2.4,
+      -2.6
+     ],
+     "w": 0.7,
+     "h": 5,
+     "colour": "#3B3F44"
+    },
+    {
+     "id": "trunk",
+     "at": [
+      0.3,
+      -5.0
+     ],
+     "w": 0.7,
+     "h": 5,
+     "colour": "#3B3F44"
+    },
+    {
+     "id": "fig bush, chest high",
+     "at": [
+      0,
+      0.5
+     ],
+     "w": 2.6,
+     "h": 0.95,
+     "colour": "#4E6A5A"
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "the reach",
+   "place": "tree",
+   "subject": "eve",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 0,
+   "eyeY": 0.33,
+   "move": "drift",
+   "actors": {
+    "eve": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "shows": "Eve from the collarbone up among dark leaves, gold light on her face; her right hand is already rising to ONE dark round fruit on a low branch and stops an inch short. Hand, fruit and her face are all whole in the upper half of the frame; the question sits below her chin, over the leaves, clear of the fruit and of her eyes",
+   "why": "version B of the hook lab: the question, a face and an unfinished act in one picture; a flash-forward that beat 12 finishes",
+   "feel": "do not. And: who is she?",
+   "text": [
+    "WHERE DID SIN COME FROM?"
+   ],
+   "beats": [
+    {
+     "at": 0.85,
+     "what": "her fingers stop an inch from the fruit; the branch she brushed still sways"
+    },
+    {
+     "at": 2.0,
+     "what": "her eyes leave the fruit and go UP to the rays (the light on her face grows)"
+    },
+    {
+     "at": 3.0,
+     "what": "her eyes come back down to the fruit"
+    }
+   ],
+   "tags": [
+    "hook"
+   ],
+   "intensity": 8,
+   "device": "time"
+  },
+  {
+   "id": "fingers stop short",
+   "from": "Did God",
+   "place": "tree",
+   "at": [
+    -0.12,
+    1.98,
+    0.2
+   ],
+   "size": "INSERT",
+   "angle": 2,
+   "yaw": 6,
+   "move": "drift",
+   "actors": {
+    "eve": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "shows": "Closer on the SAME hand and the same fruit: the fingertips hang an inch away, open, not closing. The fruit is dark, round, with no name; nothing guards it",
+   "why": "the first cut keeps the person we opened on (her hand) and goes closer; the verse is the first proof",
+   "feel": "she has not done it yet",
+   "text": [
+    "“VERY GOOD” · GENESIS 1:31"
+   ],
+   "beats": [
+    {
+     "at": "create",
+     "what": "the fingers draw back a finger-width and hang there"
+    },
+    {
+     "at": "fall",
+     "what": "the card lands: VERY GOOD, GENESIS 1:31"
+    },
+    {
+     "at": "test",
+     "what": "one leaf beside the fruit turns over"
+    }
+   ],
+   "tags": [
+    "insert",
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "what is sin",
+   "from": "And what",
+   "kind": "insert",
+   "shows": "Hard cut to black. The same fruit alone, a bite already missing; beside it the word SIN? One drop of juice falls from the bite",
+   "why": "the second question as a picture: the thing everyone calls sin, alone, so the video can show that it is not the answer",
+   "feel": "is THAT it?",
+   "text": [
+    "SIN?"
+   ],
+   "beats": [
+    {
+     "at": "sin",
+     "what": "the word SIN? lands beside the fruit"
+    },
+    {
+     "at": "exactly",
+     "what": "one drop falls from the bite"
+    }
+   ],
+   "tags": [],
+   "intensity": 6,
+   "device": "symbol"
+  },
+  {
+   "id": "turned to the light",
+   "from": "Adam had",
+   "place": "garden",
+   "subject": "adam",
+   "at": [
+    0.05,
+    1.5,
+    -0.1
+   ],
+   "size": "WS",
+   "angle": 10,
+   "yaw": 0,
+   "eyeY": 0.44,
+   "move": "drift",
+   "actors": {
+    "adam": [
+     0.5,
+     0,
+     180
+    ],
+    "eve": [
+     -0.45,
+     -0.4,
+     180
+    ]
+   },
+   "shows": "Wide, from behind and a little above, shoulder-deep in tall grass: Adam and Eve stand turned to the broad gold rays that fill the top of the picture, faces lifted into them. Their two short soft shadows lie BEHIND them, pressed into the grass toward us, and they do not look at them",
+   "why": "the rays are where they look and what lights them: the light is Someone near. The shadow is planted here, behind them",
+   "feel": "they have everything, and they are looking at it",
+   "beats": [
+    {
+     "at": "lose",
+     "what": "both lift their faces a little more into the rays"
+    },
+    {
+     "at": "life",
+     "what": "Eve leans her head toward Adam, at ease"
+    },
+    {
+     "at": "death",
+     "what": "a bird crosses the rays"
+    }
+   ],
+   "tags": [
+    "establishing"
+   ],
+   "intensity": 5,
+   "device": "literal"
+  },
+  {
+   "id": "God walking",
+   "from": "and God",
+   "place": "garden",
+   "at": [
+    -1.5,
+    2.4,
+    -8
+   ],
+   "size": "FS",
+   "angle": 2,
+   "yaw": 8,
+   "move": "truck",
+   "to": {
+    "yaw": -4
+   },
+   "shows": "What the two are looking at: the broad gold rays move slowly between the trunks, coming nearer; the grass bows where they pass. No figure, no footprints: light, and its sound",
+   "why": "\"God walking\" is drawn as the rays moving, never as a man; it also parts the back view from the front view",
+   "feel": "He is here, and it is good",
+   "beats": [
+    {
+     "at": "walking",
+     "what": "the rays pass a trunk; the grass bows along their path"
+    },
+    {
+     "at": "garden",
+     "what": "the nearest ray reaches the lens"
+    }
+   ],
+   "tags": [],
+   "intensity": 5,
+   "device": "metaphor"
+  },
+  {
+   "id": "at ease in the light",
+   "from": "Genesis calls",
+   "place": "gardenFront",
+   "subject": "eve",
+   "size": "CU",
+   "angle": 2,
+   "yaw": 188,
+   "move": "drift",
+   "actors": {
+    "eve": [
+     -0.2,
+     0,
+     180
+    ],
+    "adam": [
+     0.42,
+     0.7,
+     180
+    ]
+   },
+   "shows": "Eve's face from the front, collarbone up in the grass: lit, calm, unguarded, eyes raised into the glow; Adam a little behind her shoulder, the same light on him",
+   "why": "the same face as frame 0, now at rest: this is what she has to lose",
+   "feel": "nothing is wrong here",
+   "beats": [
+    {
+     "at": "very",
+     "what": "her eyes close for a breath in the warmth, then open"
+    }
+   ],
+   "tags": [],
+   "intensity": 4,
+   "device": "literal"
+  },
+  {
+   "id": "no shadow between them",
+   "from": "No shame",
+   "place": "gardenFront",
+   "subject": "adam",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 168,
+   "move": "truck",
+   "to": {
+    "yaw": 176
+   },
+   "actors": {
+    "eve": [
+     -0.36,
+     0.3,
+     180
+    ],
+    "adam": [
+     0.34,
+     -0.1,
+     180
+    ]
+   },
+   "shows": "Both faces, collarbone up, side by side in depth in the full light. Adam turns his head to Eve; she meets his eyes; the grass between their shoulders is as bright as their faces: nothing dark anywhere in the frame",
+   "why": "three things the voice lists, three small acts; the bright gap between them is the \"no shadow\" the ending will pay off",
+   "feel": "open, unafraid",
+   "beats": [
+    {
+     "at": "shame",
+     "what": "Adam turns his head to Eve, face open"
+    },
+    {
+     "at": "hiding",
+     "what": "Eve meets his eyes; neither looks away"
+    },
+    {
+     "at": "shadow",
+     "what": "the gap of grass between their shoulders brightens"
+    }
+   ],
+   "tags": [],
+   "intensity": 4,
+   "device": "evidence"
+  },
+  {
+   "id": "the tree apart",
+   "from": "Just one",
+   "place": "garden",
+   "at": [
+    4.2,
+    1.9,
+    -3.2
+   ],
+   "size": "WS",
+   "angle": 2,
+   "yaw": -22,
+   "move": "truck",
+   "to": {
+    "yaw": -30
+   },
+   "shows": "The camera drifts past the grass to ONE tree that stands apart from all the others, its fruit darker than theirs",
+   "why": "one tree, plainly single, before the warning is heard",
+   "feel": "that one",
+   "beats": [
+    {
+     "at": "warning",
+     "what": "the drift stops on the one tree"
+    }
+   ],
+   "tags": [],
+   "intensity": 5,
+   "device": "literal"
+  },
+  {
+   "id": "the warning",
+   "from": "eat from",
+   "place": "tree",
+   "subject": "adam",
+   "size": "MCU",
+   "angle": "low",
+   "yaw": -14,
+   "eyeY": 0.36,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0.1,
+     0,
+     0
+    ]
+   },
+   "shows": "Low under that tree: Adam from the collarbone up among the leaves, his face raised and listening, the rays resting on it; his hand comes down from the branch, EMPTY",
+   "why": "the warning comes from the light, to a face that hears it; the empty hand shows he understood",
+   "feel": "he was told, plainly",
+   "text": [
+    "GENESIS 2:17"
+   ],
+   "beats": [
+    {
+     "at": "tree",
+     "what": "his hand lets go of the branch and comes down, empty"
+    },
+    {
+     "at": "surely",
+     "what": "he nods once, eyes still on the rays"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 6,
+   "device": "evidence"
+  },
+  {
+   "id": "no fence",
+   "from": "A trap",
+   "place": "tree",
+   "at": [
+    -0.12,
+    1.98,
+    0.2
+   ],
+   "size": "INSERT",
+   "angle": 2,
+   "yaw": -30,
+   "move": "drift",
+   "shows": "The fruit close, hanging at hand height in open air: no fence, no thorn, nothing guarding it",
+   "why": "the guess \"a trap\" is answered by the picture before the word No",
+   "feel": "it was simply there",
+   "beats": [
+    {
+     "at": "No",
+     "what": "one bee passes in front of the fruit"
+    }
+   ],
+   "tags": [],
+   "intensity": 5,
+   "device": "evidence"
+  },
+  {
+   "id": "two open paths",
+   "from": "A love",
+   "place": "paths",
+   "subject": "eve",
+   "size": "WS",
+   "angle": 10,
+   "yaw": 0,
+   "eyeY": 0.4,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0.5,
+     2.0,
+     180
+    ],
+    "eve": [
+     -0.5,
+     2.3,
+     180
+    ]
+   },
+   "shows": "From behind, in grass to the shoulder blades: the two stand where a wide path splits. The left way runs on into the rays; the right way bends to the one tree. Both lie open: no fence, no gate, no guard",
+   "why": "the choice is seen to be free: two ways, equally open",
+   "feel": "they could go either way",
+   "beats": [
+    {
+     "at": "refuse",
+     "what": "Eve's weight shifts: her shoulders tip toward the right-hand way, then back"
+    },
+    {
+     "at": "isn't",
+     "what": "Adam looks down the right-hand way, then to the rays again"
+    }
+   ],
+   "tags": [],
+   "intensity": 5,
+   "device": "comparison"
+  },
+  {
+   "id": "one way to say no",
+   "from": "so God",
+   "place": "paths",
+   "at": [
+    1.2,
+    2.5,
+    -6
+   ],
+   "size": "EWS",
+   "angle": 14,
+   "yaw": 0,
+   "move": "craneUp",
+   "shows": "The camera rises over them: every tree in the garden glows gold, and the one tree stands in plain view among them, reached by its open path",
+   "why": "the rise shows the whole gift and the one \"no\" inside it",
+   "feel": "all this, and one door out",
+   "beats": [
+    {
+     "at": "one way",
+     "what": "the one tree comes into view, darker, plain to see"
+    }
+   ],
+   "tags": [],
+   "intensity": 5,
+   "device": "metaphor"
+  },
+  {
+   "id": "the serpent",
+   "from": "But the serpent",
+   "place": "tree",
+   "at": [
+    -0.3,
+    1.78,
+    0.05
+   ],
+   "size": "INSERT",
+   "angle": 2,
+   "yaw": -26,
+   "move": "drift",
+   "actors": {
+    "eve": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "shows": "The fruit branch, close, a hand's width above her ear: leaf shade cools the picture, and in it a real snake lies coiled round the branch, dull bands, half in shade. Its head slides down out of the leaves toward a woman's ear at the edge of the frame",
+   "why": "the thing leads the beat: evil comes in as a shape in shade, not a monster, and it comes DOWN to her",
+   "feel": "do not listen",
+   "beats": [
+    {
+     "at": "serpent",
+     "what": "a coil tightens on the branch: scales on bark"
+    },
+    {
+     "at": "offered",
+     "what": "the snake's head slides down, level with her ear"
+    }
+   ],
+   "tags": [
+    "insert",
+    "turn"
+   ],
+   "intensity": 6,
+   "device": "literal"
+  },
+  {
+   "id": "like God",
+   "from": "you will be",
+   "place": "tree",
+   "subject": "eve",
+   "size": "CU",
+   "angle": 2,
+   "yaw": 16,
+   "eyeY": 0.4,
+   "move": "hold",
+   "actors": {
+    "eve": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "shows": "Close on Eve, collarbone up: the snake's head in the shade at her ear on one side, the gold rays on the other. Her eyes leave the rays and settle on the snake; its branch's shade crosses her face",
+   "why": "the choice happens in her eyes: from the light to the voice in the shade",
+   "feel": "she is believing it",
+   "text": [
+    "GENESIS 3:5"
+   ],
+   "beats": [
+    {
+     "at": "like God",
+     "what": "her eyes leave the rays and go to the snake"
+    },
+    {
+     "at": "without",
+     "what": "the shade of its branch crosses her face: cooler"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "the reach finished",
+   "from": "Eve believed",
+   "place": "tree",
+   "subject": "eve",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 14,
+   "eyeY": 0.33,
+   "move": "hold",
+   "actors": {
+    "eve": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "shows": "The frame-0 picture again, a little wider to the left: the same hand, the same fruit, and now the snake at her ear. Her fingers close round the fruit and the stem snaps. Her eyes stay on the snake, away from the rays",
+   "why": "the opening was this moment: the reach we saw stop is finished here, as promised",
+   "feel": "there it is",
+   "beats": [
+    {
+     "at": "believed",
+     "what": "the fingers close; the stem snaps"
+    }
+   ],
+   "tags": [],
+   "intensity": 8,
+   "device": "time"
+  },
+  {
+   "id": "Adam knows",
+   "from": "Adam didn't",
+   "place": "tree",
+   "subject": "adam",
+   "size": "MS",
+   "angle": 2,
+   "yaw": -16,
+   "eyeY": 0.34,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     -0.5,
+     0.25,
+     0
+    ],
+    "eve": [
+     0.65,
+     -0.35,
+     0
+    ]
+   },
+   "shows": "Two-shot in the leaves, collarbone up: Adam nearer and larger, one step from her. Eve holds the bitten fruit out on her open palm. He looks at it, then up at the rays, then down: jaw tight, silent. His fingers take it from her palm",
+   "why": "he gets the greater weight: his eyes go to the light first, so we see that he knows",
+   "feel": "he knows exactly what this is",
+   "beats": [
+    {
+     "at": "didn't",
+     "what": "his eyes go from the fruit up to the rays"
+    },
+    {
+     "at": "Scripture",
+     "what": "his eyes come down; his jaw sets"
+    },
+    {
+     "at": "says",
+     "what": "his fingers take the fruit from her open palm"
+    }
+   ],
+   "tags": [],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "he ate anyway",
+   "from": "not deceived",
+   "place": "tree",
+   "subject": "adam",
+   "size": "CU",
+   "angle": 2,
+   "yaw": 4,
+   "eyeY": 0.4,
+   "move": "pushIn",
+   "actors": {
+    "adam": [
+     -0.5,
+     0.25,
+     0
+    ],
+    "eve": [
+     0.75,
+     -0.5,
+     0
+    ]
+   },
+   "shows": "THE HERO MOMENT. Adam alone, close, collarbone up, the fruit in his hand. One last look up at the rays; his eyes come down open; a breath in; the fruit rises and covers his mouth; one bite. Then the gold on his face starts to thin",
+   "why": "the one act the whole video turns on, with open eyes; a slow push that arrives before the bite and then holds",
+   "feel": "no. He did it knowing",
+   "text": [
+    "“NOT DECEIVED” · 1 TIMOTHY 2:14"
+   ],
+   "beats": [
+    {
+     "at": "not deceived",
+     "what": "one last look up at the rays, then down to the fruit"
+    },
+    {
+     "at": "and he",
+     "what": "a breath in; the fruit rises"
+    },
+    {
+     "at": "ate",
+     "what": "the bite (the fruit covers his mouth)"
+    },
+    {
+     "at": "anyway",
+     "what": "the gold on his cheek begins to thin"
+    }
+   ],
+   "tags": [
+    "hero",
+    "proof"
+   ],
+   "intensity": 10,
+   "device": "literal"
+  },
+  {
+   "id": "their eyes opened",
+   "from": "Their eyes",
+   "place": "tree",
+   "subject": "eve",
+   "at": [
+    0.02,
+    1.5,
+    0
+   ],
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 20,
+   "eyeY": 0.38,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     -0.36,
+     0.12,
+     0
+    ],
+    "eve": [
+     0.36,
+     -0.12,
+     0
+    ]
+   },
+   "shows": "Both faces close together, collarbone up. The warm light on them drains to cold grey (the LIGHT changes, never the skin); their pupils shrink; their shoulders pull in and apart",
+   "why": "the result of the bite, held on two faces: nothing arrives, something goes",
+   "feel": "cold",
+   "beats": [
+    {
+     "at": "eyes",
+     "what": "the gold goes out of the light on both faces"
+    },
+    {
+     "at": "opened",
+     "what": "pupils shrink; the two shoulders pull apart"
+    }
+   ],
+   "tags": [
+    "hero"
+   ],
+   "intensity": 9,
+   "device": "literal"
+  },
+  {
+   "id": "they saw themselves",
+   "from": "but what",
+   "place": "greyBack",
+   "subject": "adam",
+   "at": [
+    0,
+    1.5,
+    0.2
+   ],
+   "size": "FS",
+   "angle": 6,
+   "yaw": 180,
+   "eyeY": 0.4,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0.42,
+     0,
+     0
+    ],
+    "eve": [
+     -0.42,
+     0.4,
+     0
+    ]
+   },
+   "shows": "From behind, in grey light, grass to the shoulder blades: each looks down at themselves; their backs hunch, their arms fold in across their own chests, and they turn away from each other",
+   "why": "from behind, shame is read in two backs; nothing is shown",
+   "feel": "they want to be covered",
+   "beats": [
+    {
+     "at": "themselves",
+     "what": "both heads drop; the backs hunch"
+    },
+    {
+     "at": "naked",
+     "what": "they turn their shoulders away from each other"
+    }
+   ],
+   "tags": [],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "ran for leaves",
+   "from": "and they ran",
+   "kind": "insert",
+   "shows": "Hands only, very close: fingers tear broad FIG leaves from a branch and push a stem through them to join them, shaking",
+   "why": "the first thing they ever make is a cover; hands tell it faster than bodies",
+   "feel": "hurry, hide",
+   "beats": [
+    {
+     "at": "ran",
+     "what": "a fig branch is torn down"
+    },
+    {
+     "at": "leaves",
+     "what": "a stem is pushed through two leaves"
+    }
+   ],
+   "tags": [
+    "insert"
+   ],
+   "intensity": 8,
+   "device": "evidence"
+  },
+  {
+   "id": "among the trees",
+   "from": "The two",
+   "place": "grey",
+   "subject": "eve",
+   "at": [
+    0,
+    1.2,
+    0.1
+   ],
+   "size": "FS",
+   "angle": 4,
+   "yaw": -22,
+   "eyeY": 0.34,
+   "move": "truck",
+   "to": {
+    "yaw": -14
+   },
+   "actors": {
+    "adam": [
+     -0.42,
+     0,
+     0,
+     -0.3
+    ],
+    "eve": [
+     0.4,
+     0.3,
+     0,
+     -0.35
+    ]
+   },
+   "shows": "From the front, a little to one side: in fig-leaf coverings the two come in between the trunks and drop behind a chest-high fig bush, backs to the low rays",
+   "why": "where they go: among the trees, away from the light they used to face",
+   "feel": "they are hiding from Him",
+   "text": [
+    "“NOT ASHAMED” · GENESIS 2:25"
+   ],
+   "beats": [
+    {
+     "at": "two",
+     "what": "they duck in between the trunks"
+    },
+    {
+     "at": "ashamed",
+     "what": "both sink behind the fig bush to the chest"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "shadows in front",
+   "from": "now hid",
+   "place": "grey",
+   "subject": "adam",
+   "at": [
+    0,
+    1.05,
+    0.1
+   ],
+   "size": "WS",
+   "angle": 12,
+   "yaw": 0,
+   "eyeY": 0.23,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     -0.6,
+     0,
+     0,
+     -0.45
+    ],
+    "eve": [
+     0.6,
+     0.35,
+     0,
+     -0.5
+    ]
+   },
+   "shows": "The same place, wide, straight on and a little from above: the low rays break between the trunks behind them, and for the first time two long hard shadows pour out IN FRONT of them, down the pale ground toward us. They look into their own shadows",
+   "why": "the prop turns: the shadow that lay behind them is now in front of them. The whole lower frame is shadow, so a phone shows it",
+   "feel": "that was not there before",
+   "beats": [
+    {
+     "at": "hid",
+     "what": "the rays break through behind them; two long shadows shoot forward"
+    },
+    {
+     "at": "one who",
+     "what": "both heads sink lower, into their own shadows"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 8,
+   "device": "comparison"
+  },
+  {
+   "id": "what changed",
+   "from": "So what",
+   "kind": "split",
+   "shows": "Split frame, the SAME spot twice: left, gold morning, the two turned to the rays; right, grey, the two hidden with their backs to the rays. Same trees, same grass, same ground: nothing has been added to the right-hand picture",
+   "why": "the re-hook as a spot-the-difference the viewer plays: held through \"Look closely\" so the eye can search and find nothing new",
+   "feel": "what is different? I cannot find a thing that was added",
+   "text": [
+    "BEFORE",
+    "AFTER"
+   ],
+   "beats": [
+    {
+     "at": "changed",
+     "what": "a thin frame runs round each half in turn, inviting the search"
+    },
+    {
+     "at": "Look",
+     "what": "both halves hold still, side by side"
+    }
+   ],
+   "tags": [
+    "rehook"
+   ],
+   "intensity": 7,
+   "device": "comparison"
+  },
+  {
+   "id": "the bite made nothing",
+   "from": "That bite",
+   "kind": "insert",
+   "shows": "The bitten fruit on the ground, very close, in grey light: pale flesh, a clean bite. No smoke, no creature, no stain coming out of it. A fly lands and leaves",
+   "why": "the thing everyone blames, looked at closely: it made nothing",
+   "feel": "then where is the sin?",
+   "beats": [
+    {
+     "at": "create",
+     "what": "a fly lands on the fruit, and leaves"
+    }
+   ],
+   "tags": [
+    "insert"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "something left",
+   "from": "new thing",
+   "place": "greyBack",
+   "subject": "adam",
+   "at": [
+    0,
+    1.2,
+    0.2
+   ],
+   "size": "FS",
+   "angle": 8,
+   "yaw": 180,
+   "eyeY": 0.42,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0.45,
+     0,
+     0,
+     -0.3
+    ],
+    "eve": [
+     -0.45,
+     0.4,
+     0,
+     -0.35
+    ]
+   },
+   "shows": "THE SPECTACLE, in silence. Locked frame from the side of the light: two backs with the last gold rays lying on them and on the grass round them. The rays lift off their backs and the gold runs out of the grass from the far side to the near edge, until the whole picture is grey",
+   "why": "the answer begins as a picture: nothing came, the light went. We stand where the light is, and it backs away",
+   "feel": "oh. It LEFT",
+   "beats": [
+    {
+     "at": 60.34,
+     "what": "the rays begin to lift off their backs (the hard silence)"
+    },
+    {
+     "at": "Something",
+     "what": "the gold runs out of the grass toward us"
+    },
+    {
+     "at": "left",
+     "what": "the last gold is gone: grey"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 10,
+   "device": "symbol"
+  },
+  {
+   "id": "St Basil writes",
+   "from": "St. Basil",
+   "place": "study",
+   "subject": "basil",
+   "size": "MS",
+   "angle": 2,
+   "yaw": -18,
+   "eyeY": 0.34,
+   "move": "hold",
+   "actors": {
+    "basil": [
+     0.15,
+     0,
+     0
+    ]
+   },
+   "shows": "Hard cut to a warm lamp-lit room, the fourth century. St Basil the Great, full dark hair, long dark pointed beard, thin grave face, sits at a plain table and writes on a parchment leaf with a reed pen; a small bronze lamp burns on the table at his left. Level, still",
+   "why": "a new voice needs a new world: warm, small and still after the grey garden",
+   "feel": "someone has thought about this",
+   "text": [
+    "ST BASIL THE GREAT · Caesarea, about AD 370"
+   ],
+   "beats": [
+    {
+     "at": "explained",
+     "what": "he dips the reed pen in the inkwell"
+    },
+    {
+     "at": "eye",
+     "what": "the pen draws one curved line"
+    },
+    {
+     "at": "God made",
+     "what": "he lifts his eyes from the page for a moment, then looks down again"
+    }
+   ],
+   "tags": [],
+   "intensity": 5,
+   "device": "literal"
+  },
+  {
+   "id": "the eye",
+   "from": "the eye",
+   "kind": "insert",
+   "shows": "His parchment, close, in lamp light: a simple eye drawn in ink, the page bright. The shade of his own sleeve comes down over it like a lid, and the page dims",
+   "why": "St Basil's picture drawn once, with a real cause: the lid is a shade, and a shade is what the next beat is about",
+   "feel": "I see: the dark is not drawn",
+   "text": [
+    "ST BASIL THE GREAT"
+   ],
+   "beats": [
+    {
+     "at": 65.9,
+     "what": "the last stroke: the drawn eye is whole and bright"
+    },
+    {
+     "at": "not",
+     "what": "the shade of his sleeve lowers over the eye like a lid; the page dims"
+    }
+   ],
+   "tags": [
+    "insert"
+   ],
+   "intensity": 6,
+   "device": "example"
+  },
+  {
+   "id": "sight, gone",
+   "from": "Blindness is",
+   "kind": "insert",
+   "shows": "The same drawn eye, closer and dark: no new ink on it, the outline still faintly there. The lamp flame flutters and the outline shows, then sinks again",
+   "why": "closer on the same eye: nothing was added to the page, the light went off it",
+   "feel": "nothing was put there. Something is missing",
+   "text": [
+    "ST BASIL THE GREAT"
+   ],
+   "beats": [
+    {
+     "at": "only",
+     "what": "the lamp flame flutters: the outline shows for a moment"
+    },
+    {
+     "at": "gone",
+     "what": "the outline sinks back into the dark"
+    }
+   ],
+   "tags": [
+    "insert"
+   ],
+   "intensity": 6,
+   "device": "metaphor"
+  },
+  {
+   "id": "his back to the light",
+   "from": "Nobody makes",
+   "place": "greyBack",
+   "subject": "adam",
+   "size": "FS",
+   "angle": 14,
+   "yaw": 172,
+   "eyeY": 0.42,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0,
+     0,
+     0
+    ]
+   },
+   "shows": "The garden again, from the side of the light: the rays pass over us and lie bright on Adam's BACK; beyond him, on the far side, his own shadow runs away from his feet, long and sharp",
+   "why": "light, back, shadow in one line: the cause is in the picture",
+   "feel": "he is making that himself",
+   "beats": [
+    {
+     "at": "shadow",
+     "what": "the rays brighten on his back; the shadow beyond him sharpens"
+    }
+   ],
+   "tags": [],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "light, man, shadow",
+   "from": "It's only",
+   "place": "grey",
+   "subject": "adam",
+   "size": "WS",
+   "angle": 12,
+   "yaw": 0,
+   "eyeY": 0.23,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0,
+     0,
+     0,
+     -0.2
+    ]
+   },
+   "shows": "From the front, one tall picture read from top to bottom: the low rays at the top, Adam in the middle with his back to them (a bright edge round his head and shoulders), and his own long, sharp shadow pouring down the pale ground toward us, ending in the plain shape of his head and shoulders. Locked",
+   "why": "the three things stacked in the tall frame, light, the back that blocks it, the shadow: the sentence drawn as a diagram",
+   "feel": "a shadow is only where the light is blocked",
+   "beats": [
+    {
+     "at": "something",
+     "what": "a leaf blows from the light, over his shoulder, and goes dark as it crosses into his shadow"
+    },
+    {
+     "at": "blocks",
+     "what": "the bright edge round his shoulders flares; the shadow is at its darkest"
+    }
+   ],
+   "tags": [],
+   "intensity": 8,
+   "device": "comparison"
+  },
+  {
+   "id": "that is sin",
+   "from": "That's sin",
+   "kind": "insert",
+   "shows": "Close on the edge of Adam's shadow across the pale grass. The word SIN rests INSIDE the shadow; then its letters thin until only an empty outline is left: no thing, a hole in the light",
+   "why": "the answer: the word everyone thinks is a thing is shown to be an absence; it empties on the words \"not a thing\"",
+   "feel": "sin is not a thing at all",
+   "text": [
+    "SIN"
+   ],
+   "beats": [
+    {
+     "at": "sin",
+     "what": "the word SIN is inside the shadow"
+    },
+    {
+     "at": "Not a thing",
+     "what": "the letters thin to an empty outline"
+    }
+   ],
+   "tags": [
+    "answer",
+    "insert"
+   ],
+   "intensity": 9,
+   "device": "symbol"
+  },
+  {
+   "id": "a good creature, turned",
+   "from": "but a good",
+   "place": "grey",
+   "subject": "adam",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 34,
+   "eyeY": 0.36,
+   "move": "drift",
+   "actors": {
+    "adam": [
+     0,
+     0,
+     0
+    ]
+   },
+   "shows": "Adam from the collarbone up, three-quarter: his face still whole and good, eyes down; the glow is behind his far shoulder, and his shoulders are set away from it",
+   "why": "the creature is still good; only its direction is wrong. The face must stay noble",
+   "feel": "he is not a monster. He is turned the wrong way",
+   "beats": [
+    {
+     "at": "creature",
+     "what": "the glow behind his far shoulder brightens a little; he does not turn"
+    },
+    {
+     "at": "back",
+     "what": "his shoulders set a little further from it"
+    }
+   ],
+   "tags": [],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "the cut branch",
+   "from": "And death",
+   "place": "greyBack",
+   "subject": "adam",
+   "size": "FS",
+   "angle": 10,
+   "yaw": 196,
+   "eyeY": 0.34,
+   "move": "craneDown",
+   "actors": {
+    "adam": [
+     -0.3,
+     1.6,
+     0
+    ]
+   },
+   "shows": "From the side of the light: Adam's turned back against the grey sky. The camera comes down to a GREEN BRANCH lying at our feet, cut from the trunk beside it; the trunk stays green and lit, and over three seconds the branch's leaves curl and brown. The same grey lies on the man and on the branch",
+   "why": "the branch is the man: apart from what feeds it, it needs no killer. One move ties the two",
+   "feel": "death is being cut off",
+   "text": [
+    "“YOU SHALL SURELY DIE” · GENESIS 2:17",
+    "ROMANS 5:12"
+   ],
+   "beats": [
+    {
+     "at": "death",
+     "what": "the card: YOU SHALL SURELY DIE, GENESIS 2:17"
+    },
+    {
+     "at": "Cut",
+     "what": "the camera comes down to the cut branch; its first leaf curls"
+    },
+    {
+     "at": "tree",
+     "what": "leaf after leaf curls and browns; the trunk beside it stays green"
+    },
+    {
+     "at": "nobody",
+     "what": "the first card goes; ROMANS 5:12"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "metaphor"
+  },
+  {
+   "id": "the cool of the day",
+   "from": "But listen",
+   "place": "evening",
+   "subject": "adam",
+   "at": [
+    0,
+    1.05,
+    0.2
+   ],
+   "size": "WS",
+   "angle": 4,
+   "yaw": -22,
+   "eyeY": 0.36,
+   "move": "truck",
+   "to": {
+    "yaw": -10
+   },
+   "actors": {
+    "adam": [
+     -0.6,
+     0,
+     0,
+     -0.45
+    ],
+    "eve": [
+     0.7,
+     0.5,
+     0,
+     -0.5
+    ]
+   },
+   "shows": "Evening, cool blue. Broad warm rays move slowly between the trunks toward the two crouched figures; where the rays pass, the blue grass turns warm",
+   "why": "the light that left comes back, walking: the whole turn of the ending in one move",
+   "feel": "He is coming to them",
+   "beats": [
+    {
+     "at": "listen",
+     "what": "the rays pass the far trunk"
+    },
+    {
+     "at": "first",
+     "what": "the rays pass the next trunk, nearer"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 7,
+   "device": "metaphor"
+  },
+  {
+   "id": "where are you",
+   "from": "\"Where",
+   "place": "evening",
+   "subject": "adam",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 10,
+   "eyeY": 0.36,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     -0.6,
+     0,
+     0,
+     -0.45
+    ]
+   },
+   "shows": "Adam close, behind the fig bush, the warm rays standing still at the trees behind him. His head comes up an inch, eyes wide, breath held. God speaks as light: no figure, no mouth",
+   "why": "the question is asked of a face; the rays stop, as someone stops to call",
+   "feel": "He is asking, not striking",
+   "text": [
+    "GENESIS 3:9"
+   ],
+   "beats": [
+    {
+     "at": "Where",
+     "what": "the rays stop at the trees"
+    },
+    {
+     "at": "are you",
+     "what": "Adam's head comes up an inch; he holds his breath"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "the finger",
+   "from": "Adam blamed",
+   "place": "evening",
+   "subject": "adam",
+   "at": [
+    -0.25,
+    1.15,
+    0.45
+   ],
+   "size": "CU",
+   "angle": 2,
+   "yaw": -28,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     -0.6,
+     0,
+     0,
+     -0.45
+    ],
+    "eve": [
+     0.75,
+     -0.5,
+     0,
+     -0.45
+    ]
+   },
+   "shows": "Adam's hand, large in the frame, Eve beyond it: with his eyes down he raises his index finger and points at Eve; the finger is held; then it tips slowly UP, from her toward the rays",
+   "why": "the blame is one finger moving between two targets: his wife, then God. Held, so no one misses the second",
+   "feel": "he is blaming God",
+   "beats": [
+    {
+     "at": "blamed",
+     "what": "the index finger comes up and points at Eve"
+    },
+    {
+     "at": "wife",
+     "what": "the finger is held on her"
+    },
+    {
+     "at": "and God",
+     "what": "the finger tips slowly up toward the rays, and is held"
+    }
+   ],
+   "tags": [
+    "insert"
+   ],
+   "intensity": 9,
+   "device": "literal"
+  },
+  {
+   "id": "the woman You gave",
+   "from": "\"The woman",
+   "place": "evening",
+   "subject": "adam",
+   "size": "MS",
+   "angle": 2,
+   "yaw": -12,
+   "eyeY": 0.34,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     -0.3,
+     0.3,
+     0,
+     -0.3
+    ],
+    "eve": [
+     0.42,
+     -0.6,
+     0,
+     -0.3
+    ]
+   },
+   "shows": "Two-shot: Adam nearer the lens, SPEAKING with his eyes down, the finger still half raised toward the rays. Behind him Eve draws back half a step, one hand at her collarbone",
+   "why": "his own words, so his mouth moves; her half step back is the cost of them",
+   "feel": "we do that",
+   "text": [
+    "GENESIS 3:12"
+   ],
+   "beats": [
+    {
+     "at": "woman",
+     "what": "Eve draws back half a step, a hand to her collarbone"
+    },
+    {
+     "at": "You gave",
+     "what": "his finger, half raised, twitches toward the rays"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 9,
+   "device": "literal"
+  },
+  {
+   "id": "clothed anyway",
+   "from": "God clothed",
+   "place": "evening",
+   "subject": "eve",
+   "at": [
+    0,
+    1.5,
+    0
+   ],
+   "size": "FS",
+   "angle": 2,
+   "yaw": -8,
+   "eyeY": 0.3,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     -0.42,
+     0.1,
+     0
+    ],
+    "eve": [
+     0.42,
+     -0.2,
+     0
+    ]
+   },
+   "shows": "Broad warm rays lie over the two, who now stand in long plain tunics of skin; their shoulders come down; the blue round them warms where the rays reach",
+   "why": "the answer to the blame is a gift: the first full-length sight of them, clothed",
+   "feel": "He covered them Himself",
+   "text": [
+    "GENESIS 3:21"
+   ],
+   "beats": [
+    {
+     "at": "clothed",
+     "what": "the heavy tunics settle on their shoulders; the shoulders come down"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 8,
+   "device": "evidence"
+  },
+  {
+   "id": "the shadow shrinks",
+   "from": "God never",
+   "place": "evening",
+   "subject": "adam",
+   "size": "WS",
+   "angle": 12,
+   "yaw": 0,
+   "eyeY": 0.23,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0,
+     0,
+     0
+    ],
+    "eve": [
+     1.1,
+     -0.9,
+     0
+    ]
+   },
+   "shows": "The frame of 'light, man, shadow' again, in the evening, both now in tunics of skin: Adam's long shadow lies toward us. The warm rays come on, over him, reach the shadow, and it runs back to his feet",
+   "why": "the prop is paid off: the shadow goes when the light comes to him, not when he mends himself",
+   "feel": "He came for us",
+   "beats": [
+    {
+     "at": "sin",
+     "what": "the rays reach the tip of Adam's long shadow"
+    },
+    {
+     "at": "He came",
+     "what": "the rays come over him; the shadow runs back toward his feet"
+    }
+   ],
+   "tags": [
+    "payoff"
+   ],
+   "intensity": 10,
+   "device": "comparison"
+  },
+  {
+   "id": "his face lifts",
+   "from": "looking",
+   "place": "evening",
+   "subject": "adam",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 0,
+   "eyeY": 0.33,
+   "move": "hold",
+   "actors": {
+    "adam": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "shows": "Adam's face, close, the neck of the skin tunic at the bottom: his eyes come up and the warm rays lie on his face; it sits exactly where Eve's face sits in frame 0",
+   "why": "the turn back begins in a face; it is also the first half of the match cut",
+   "feel": "found",
+   "beats": [
+    {
+     "at": "for us",
+     "what": "his eyes come up into the light"
+    }
+   ],
+   "tags": [],
+   "intensity": 9,
+   "device": "literal"
+  },
+  {
+   "id": "frame 0 again",
+   "from": "because@-0.1",
+   "place": "tree",
+   "subject": "eve",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 0,
+   "eyeY": 0.33,
+   "move": "drift",
+   "actors": {
+    "eve": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "in": "match",
+   "inNote": {
+    "match": "Adam's lit face becomes Eve's lit face: same place in the frame, same size, the rays at the same slant. The face turning back to the light becomes the face about to turn from it"
+   },
+   "shows": "Match cut to the frame-0 picture, before the word 'because': the garden at dawn, Eve's face, her hand starting up out of the leaves toward the fruit, the question on screen as at frame 0. The hand's rise runs on into frame 0",
+   "why": "the loop: 'because' is the first word of the answer the video then gives again",
+   "feel": "because... (watch it again)",
+   "beats": [
+    {
+     "at": "because",
+     "what": "her hand comes up out of the leaves, toward the fruit"
+    }
+   ],
+   "tags": [
+    "loop"
+   ],
+   "intensity": 8,
+   "device": "time"
+  }
+ ]
+}
