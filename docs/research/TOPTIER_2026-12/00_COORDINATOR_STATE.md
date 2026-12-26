@@ -368,3 +368,16 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   file; auto mode blocked the last edit to it). Finished videos with late mouths (Daniel, Cana, Furnace) are unchanged.
 - STAGE 4 (the bank of picture ideas, with a picker) STARTS right after this commit: one lead helper, Fable, background.
   Its brief is in the scratchpad (stage4_brief.md). WHEN IT REPORTS: the same path, then START STAGE 5 (camera).
+- about 20:05: STAGE 4 LEAD REPORTED (nothing committed yet). It built: a bank of picture ideas in
+  docs/ideas/picture_bank/ (it counts 831: actions 419, meanings 288, views 68, time 38, humour 18), the picker
+  tools/picture_pick.py (`for "<line>"`, `check docs/<video>/beats.md`, `stats`, `--self-test`), 7 proof sheets in
+  out/characters/stage4/sheets/, checklist step B2P, a section in RULES_CURRENT, and it edited tools/qa_story.py
+  (+2 keys: pic, tone). Its own honest answer: a big help for PLANNING, unproven for the viewer; fresh-eyes test of 18
+  drawn options: 13 pass, 3 part, 2 fail; the picker found only 7 of its 18 options from the bare line; the verses in
+  the bank were written from memory. I looked at five of the seven sheets myself: the baptism sheet and the twelve
+  views are the strong ones. THE INDEPENDENT REVIEWER (Opus high, background) IS RUNNING: it writes
+  docs/research/CHARACTERS_2026-12/04_verify.md and 04_skill_fixes/pictures.APPROVED.fix.txt.
+  WHEN IT REPORTS: read 04_verify.md, install the approved skill text (scratchpad apply_approved.py, dry run first),
+  change the old skill lines it lists, re-run the fast checks, commit stage 4 by exact path, push, send the owner the
+  three sheets it names, read usage, then START STAGE 5 (camera): its brief is ready in the scratchpad
+  (stage5_brief.md); one lead helper, Fable, background.
