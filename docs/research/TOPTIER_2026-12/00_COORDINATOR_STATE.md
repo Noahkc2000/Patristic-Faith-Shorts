@@ -517,3 +517,25 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   (80 of 224 finished shots; every test viewer in stages 5 and 6 said so). Turned views (`yaw`) are built and OFF. The
   next step to OFFER, not to start: a sample sheet of side and back views for his yes.
 - NEXT: nothing runs. The final summary of all six stages goes to the owner in the chat.
+
+## 2026-12-26, about 04:35: THE OWNER SAID YES TO TURNED VIEWS. STAGE 7 (turned views) IS RUNNING
+
+- After the final summary of the six stages the owner quoted "The biggest thing left" (flat people from the side and
+  from behind) and wrote: **"for this you have my yes to build or use turned views"**. So turned views may be BUILT
+  (repaired until they look right) and USED in NEW videos. Finished videos never change.
+- The ask is registered: `docs/turned_views/asks_v1.md` (one ask, A1). Close it at delivery: status, proof, "told him",
+  then `python tools/asks.py check turned_views --version v1` must print PASS, then `say`.
+- What exists: `src/characters/Turnaround.ts` (one model, 0 to 180 degrees), `yaw` / `bodyYaw` / `yawStyle="clean"` on
+  `Person.tsx`, comp `TurnaroundTest`. `LAMPSTAND_PENDING` says: OFF, 12 to 30 degrees only, drawing faults, never tested
+  on the people of 2027; a head that turns on a person seen from behind has ear faults.
+- Stage 7 runs as ONE lead helper (Fable, background). Its brief: scratchpad `stage7_brief.md`. It delivers sheets in
+  `out/characters/stage7/sheets/`, clips in `out/characters/stage7/clips/`, pages `07_TURN_*.md` in
+  `docs/research/CHARACTERS_2026-12/`, skill text staged in `07_skill_fixes/turn.fix.txt`, a RULES_CURRENT section, and
+  the pending lists brought in line. Golden must PASS after its last edit under `src/`.
+- WHEN IT REPORTS: my own look at its sheets and clips (every person head to feet; Christ at every angle; hair never a
+  box; thumbs; shoes), an independent Opus-high reviewer (golden REQUIRED), install with the scratch installer, change
+  the listed old skill lines, re-run the fast checks, commit by exact path, push, send WAS / NOW pictures.
+- Then ONE question for the owner, as in stage 1: may the "Built but still OFF" paragraph of `CLAUDE.md` be updated to
+  match his yes? (Never edit `CLAUDE.md` without his own word for it. `LAMPSTAND_PENDING` and RULES_CURRENT are the
+  true lists and are updated by the stage.)
+- Usage when stage 7 started: 5-hour 12 %, weekly 34 %, weekly Fable 35 %. My context: 64 % (auto-compacts at 92 %).
