@@ -1,0 +1,448 @@
+{
+ "name": "sin",
+ "script": "voiceover/scripts/sin_paste.txt",
+ "base_lps": 11.6,
+ "total_s": 100.7,
+ "planned_pause_before": 13,
+ "pause_range": [
+  0.4,
+  0.9
+ ],
+ "gap_cap": 0.48,
+ "lines": [
+  {
+   "k": 1,
+   "line": "God made everything good. So who made sin?",
+   "role": "hook",
+   "lps": 12.5,
+   "pace": "quick",
+   "wpm": 182,
+   "words": 8,
+   "letters": 33,
+   "dur": 2.64,
+   "start": 0.0,
+   "stress": [
+    "everything"
+   ],
+   "gap_before": 0.0,
+   "planned_pause": false,
+   "note": "Quick and sure. No pause inside it. The key word lands by 1.2 s.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 2,
+   "line": "Did God create it and let humanity fall, just to test us?",
+   "role": "question",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 185,
+   "words": 12,
+   "letters": 44,
+   "dur": 3.89,
+   "start": 2.92,
+   "stress": [
+    "test"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A real question: the voice rises on the stressed word, not on the last syllable.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 3,
+   "line": "And what is sin, exactly?",
+   "role": "question",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 173,
+   "words": 5,
+   "letters": 19,
+   "dur": 1.74,
+   "start": 7.09,
+   "stress": [
+    "is"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A real question: the voice rises on the stressed word, not on the last syllable.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 4,
+   "line": "Adam had everything to lose: life without death, and God walking in the garden.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 149,
+   "words": 14,
+   "letters": 63,
+   "dur": 5.63,
+   "start": 9.11,
+   "stress": [
+    "everything"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 5,
+   "line": "Genesis calls it \"very good\": no shame, no hiding, no shadow between them.",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 143,
+   "words": 13,
+   "letters": 56,
+   "dur": 5.44,
+   "start": 15.02,
+   "stress": [
+    "no",
+    "between"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 6,
+   "line": "Just one warning. Eat from that tree, and \"you shall surely die.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 157,
+   "words": 12,
+   "letters": 49,
+   "dur": 4.6,
+   "start": 20.74,
+   "stress": [
+    "die"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 7,
+   "line": "A trap? No. A love that can't refuse isn't love, so God left one way to say no.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 212,
+   "words": 18,
+   "letters": 58,
+   "dur": 5.1,
+   "start": 25.62,
+   "stress": [
+    "left"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 8,
+   "line": "But the serpent offered a shortcut: \"you will be like God\", without God.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 154,
+   "words": 13,
+   "letters": 55,
+   "dur": 5.07,
+   "start": 31.0,
+   "stress": [
+    "God"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 9,
+   "line": "Eve believed him. Adam didn't; Scripture says he \"was not deceived\", and he ate anyway.",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 144,
+   "words": 15,
+   "letters": 67,
+   "dur": 6.25,
+   "start": 36.34,
+   "stress": [
+    "not",
+    "anyway"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 10,
+   "line": "Their eyes opened. But what they saw was themselves, naked, and they ran for leaves.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 153,
+   "words": 15,
+   "letters": 66,
+   "dur": 5.89,
+   "start": 42.87,
+   "stress": [
+    "leaves"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 11,
+   "line": "The two who \"were not ashamed\" now hid from the One who made them.",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 183,
+   "words": 14,
+   "letters": 50,
+   "dur": 4.59,
+   "start": 49.04,
+   "stress": [
+    "not",
+    "made"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 12,
+   "line": "So what had changed? Look closely: that bite didn't create one new thing.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 149,
+   "words": 13,
+   "letters": 58,
+   "dur": 5.23,
+   "start": 53.91,
+   "stress": [
+    "thing"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 13,
+   "line": "Something left.",
+   "role": "beat",
+   "lps": 9.0,
+   "pace": "slow",
+   "wpm": 83,
+   "words": 2,
+   "letters": 13,
+   "dur": 1.44,
+   "start": 59.69,
+   "stress": [
+    "left"
+   ],
+   "gap_before": 0.55,
+   "planned_pause": true,
+   "note": "Slow. Every word gets its own weight. Leave a clear gap after it.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 14,
+   "line": "St. Basil the Great explained it with an eye: God made the eye, not blindness. Blindness is only sight, gone.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 159,
+   "words": 20,
+   "letters": 84,
+   "dur": 7.54,
+   "start": 61.51,
+   "stress": [
+    "Blindness",
+    "is"
+   ],
+   "gap_before": 0.38,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [
+    "Basil"
+   ],
+   "respell": []
+  },
+  {
+   "k": 15,
+   "line": "Nobody makes a shadow either; it's only where something blocks the light.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 139,
+   "words": 12,
+   "letters": 60,
+   "dur": 5.17,
+   "start": 69.33,
+   "stress": [
+    "Nobody",
+    "light"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 16,
+   "line": "That's sin. Not a thing God created, but a good creature turning its back on Him.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 174,
+   "words": 16,
+   "letters": 63,
+   "dur": 5.53,
+   "start": 74.79,
+   "stress": [
+    "Not",
+    "back"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 17,
+   "line": "And death? Cut a branch from its tree and nobody has to kill it.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 199,
+   "words": 14,
+   "letters": 49,
+   "dur": 4.22,
+   "start": 80.6,
+   "stress": [
+    "nobody",
+    "kill"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 18,
+   "line": "But listen to God's first words afterward. \"Where are you?\"",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 147,
+   "words": 10,
+   "letters": 46,
+   "dur": 4.07,
+   "start": 85.1,
+   "stress": [
+    "first",
+    "afterward"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 19,
+   "line": "Adam blamed his wife, and God: \"The woman whom You gave to be with me.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 181,
+   "words": 15,
+   "letters": 52,
+   "dur": 4.97,
+   "start": 89.45,
+   "stress": [
+    "gave"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 20,
+   "line": "God clothed them anyway.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 139,
+   "words": 4,
+   "letters": 20,
+   "dur": 1.72,
+   "start": 94.7,
+   "stress": [
+    "anyway"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 21,
+   "line": "God never made sin; He came looking for us, because",
+   "role": "payoff",
+   "lps": 10.2,
+   "pace": "slow",
+   "wpm": 149,
+   "words": 10,
+   "letters": 40,
+   "dur": 4.02,
+   "start": 96.71,
+   "stress": [
+    "looking"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "The slowest line. Level, not loud. Stop cleanly on the last word (no trailing breath).",
+   "watch": [],
+   "respell": []
+  }
+ ],
+ "send_text": "God made everything good. So who made sin?\nDid God create it and let humanity fall, just to test us?\nAnd what is sin, exactly?\nAdam had everything to lose: life without death, and God walking in the garden.\nGenesis calls it \"very good\": no shame, no hiding, no shadow between them.\nJust one warning. Eat from that tree, and \"you shall surely die.\"\nA trap? No. A love that can't refuse isn't love, so God left one way to say no.\nBut the serpent offered a shortcut: \"you will be like God\", without God.\nEve believed him. Adam didn't; Scripture says he \"was not deceived\", and he ate anyway.\nTheir eyes opened. But what they saw was themselves, naked, and they ran for leaves.\nThe two who \"were not ashamed\" now hid from the One who made them.\nSo what had changed? Look closely: that bite didn't create one new thing...\nSomething left.\nSt. Basil the Great explained it with an eye: God made the eye, not blindness. Blindness is only sight, gone.\nNobody makes a shadow either; it's only where something blocks the light.\nThat's sin. Not a thing God created, but a good creature turning its back on Him.\nAnd death? Cut a branch from its tree and nobody has to kill it.\nBut listen to God's first words afterward. \"Where are you?\"\nAdam blamed his wife, and God: \"The woman whom You gave to be with me.\"\nGod clothed them anyway.\nGod never made sin; He came looking for us, because",
+ "faults": [
+  "the read comes to 100.7 s at these paces: over the 55 s limit"
+ ]
+}
