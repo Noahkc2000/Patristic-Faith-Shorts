@@ -4,6 +4,8 @@
     python tools/qa_story.py <video>                      # reads docs/<video>/beats.md
     python tools/qa_story.py path/to/beats.md [--words W.json] [--script S.txt]
     python tools/qa_story.py <video> --say                # every row, with what it means
+    python tools/qa_story.py <video> --human              # the human script rule (or the line "script rule: human" in the sheet):
+                                                          # sentences of 12 to 16 words are allowed, a payoff every 9 s at most
     python tools/qa_story.py <video> --vo                 # the narration only, one beat a line (the text to record)
     python tools/qa_story.py <video> --vo --out voiceover/scripts/<video>.txt   # ... written as the script file
     python tools/qa_story.py --template <video> [--beats 11] [--dur 45]   # an empty sheet (never over an existing one)
@@ -66,6 +68,7 @@ ABBR_RE = re.compile(r'\b(St|Mt|Dr|Mr|Mrs|Ms|vs|ca|cf)\.')
 BOOK_RE = re.compile(r'\b(Gen|Ex|Exod|Lev|Num|Deut|Josh|Judg|Sam|Kgs|Chr|Neh|Ps|Pss|Prov|Eccl|Isa|Jer|Lam|Ezek|Dan|Hos|Mic|Hab|Zeph|Hag|'
                      r'Zech|Mal|Matt|Mk|Lk|Jn|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Tit|Heb|Jas|Pet|Rev|ch|chs|v|vv)\.(?=\s*\d)')
 INITIALS_RE = re.compile(r'\b((?:[A-Z]\.){2,})')            # B.C., A.D.
+HUMAN_RE = re.compile(r'^\s*(?:[-*]\s+)?script rule\s*:\s*human\s*(?:\(.*\))?\.?\s*$', re.I)    # opt-in (skill human-retention-scriptwriter)
 SILENT_RE = re.compile(r'^\(?\s*(no words|silent|silence|no narration|-+)\s*\)?\.?$', re.I)
 
 STOP = set('''a an the and or but so then than that this these those there here it its is are was were be been being am do does did
@@ -347,6 +350,9 @@ def parse(text):
     spine, beats, cur, field, lastkey, in_spine = {}, [], None, None, None, True
     for ln, raw in enumerate(text.splitlines(), 1):
         line = raw.rstrip()
+        if HUMAN_RE.match(line):                          # a switch for the whole sheet, wherever it stands; never narration
+            spine['script_rule'] = 'human'
+            continue
         mb = BEAT_RE.match(line)
         if mb:
             cur = {'id': 'B' + mb.group(1)[1:], 'title': mb.group(2).strip(), 'line': ln, 'has': [], 'keys': {}, 'where': {},
@@ -444,6 +450,7 @@ class Rows:
 
 def check(spine, beats, opts=None):
     opts = opts or {}
+    human = bool(opts.get('human')) or spine.get('script_rule') == 'human'      # off = every rule below is the old one
     R, F = Rows(), {}
     if not beats:
         R.add(4, 'FAIL', 'F0', 'no beats found: a beat starts with a line like "### B01 · THE HOOK"')
@@ -524,7 +531,7 @@ def check(spine, beats, opts=None):
     show = lambda x: f'{x[0]["id"]} ({x[2]} words) "{x[1][:70]}"'
     if too_long:
         R.add(4, 'FAIL', 'F3', 'a sentence nobody can say in one breath: ' + '; '.join(show(x) for x in too_long))
-    mid = [x for x in long_plain if x[2] <= 16]
+    mid = [] if human else [x for x in long_plain if x[2] <= 16]
     if len(mid) >= 3:
         R.add(4, 'FAIL', 'F3', f'{len(mid)} sentences of 12 words or more (two is the most): ' + '; '.join(show(x) for x in mid))
     else:
@@ -535,7 +542,8 @@ def check(spine, beats, opts=None):
     if unpaired:
         R.add(4, 'WARN', 'F3u', f'a quotation mark is opened and never closed ({ids(unpaired)})')
     if not too_long and not mid and not long_quote:
-        R.add(4, 'PASS', 'F3', f'every sentence is under 12 words ({len(sents)} sentences; a quotation may run to 16)')
+        R.add(4, 'PASS', 'F3', f'no sentence is over 16 words ({len(sents)} sentences; the human script rule is on: 12 to 16 words is allowed, as often as you like)'
+              if human else f'every sentence is under 12 words ({len(sents)} sentences; a quotation may run to 16)')
     F['long'] = len(mid) + len(too_long)
     # what the voice adds
     spoken = [b for b in beats if not b['silent']]
@@ -866,14 +874,15 @@ def check(spine, beats, opts=None):
         ps = [(b['t0'], b['id']) for b in paying]
         worst = max(((b2[0] - a2[0], a2[1], b2[1]) for a2, b2 in zip(ps, ps[1:])), default=(0, '', ''))
         F['payoffs'], F['pay_gap'] = len(ps), worst[0]
+        wait = 9.0 if human else 15.0
         if len(ps) < 2:
-            R.add(5, 'WARN', 'R4', 'fewer than two payoffs marked: a Short pays something small about every 10 to 15 s')
+            R.add(5, 'WARN', 'R4', f'fewer than two payoffs marked: a Short pays something small about every {"7 to 9" if human else "10 to 15"} s')
         elif worst[0] > 20.0:
             R.add(5, 'FAIL', 'R4', f'{worst[0]:.1f} s between payoffs ({worst[1]} to {worst[2]}): nobody waits that long')
-        elif worst[0] > 15.0:
-            R.add(5, 'WARN', 'R4', f'{worst[0]:.1f} s between payoffs ({worst[1]} to {worst[2]}): 15 s is the limit')
+        elif worst[0] > wait + (1e-6 if human else 0):
+            R.add(5, 'WARN', 'R4', f'{worst[0]:.1f} s between payoffs ({worst[1]} to {worst[2]}): {wait:.0f} s is the limit')
         else:
-            R.add(5, 'PASS', 'R4', f'{len(ps)} payoffs; the longest wait between two is {worst[0]:.1f} s (15 s is the limit)')
+            R.add(5, 'PASS', 'R4', f'{len(ps)} payoffs; the longest wait between two is {worst[0]:.1f} s ({wait:.0f} s is the limit)')
     dead = [b for b in paying if b is not last
             and not any(c['k']('opens') or c['k']('holds') for c in beats[idx[b['id']]:idx[b['id']] + 2])]
     if dead:
@@ -1420,6 +1429,40 @@ def self_test():
             ok += 1
         else:
             bad.append(f'{name}: the last line was read as "{got}"')
+    # --- the human script rule (opt-in): the line in the sheet, or opts human (--human)
+    dawn, law = 'At dawn he ran to the den and called out.', 'So the king, trapped by his law, gave the order.'
+    long13, long16 = 'At dawn the king ran down to the den and he called out loudly.', 'So the king, trapped by the law he had signed himself, stood and gave the order.'
+    many = sub('That night the king ate nothing and slept nothing.', 'That night the king ate nothing at all and he slept for no hours.', sub(law, long16, sub(dawn, long13)))
+    rule = lambda text, line='- script rule: human': sub('- loop: the last picture', line + '\n- loop: the last picture', text)
+    in_beat = lambda text, line: sub(dawn if dawn in text else long13, line + '\n' + (dawn if dawn in text else long13), text)
+    expect('off: three sentences of 12 to 16 words', many, ['F3'], level='FAIL')
+    expect('human, the line: three sentences of 12 to 16 words', rule(many), absent=['F3'])
+    expect('human, the flag: three sentences of 12 to 16 words', many, absent=['F3'], human=True)
+    for line in ('script rule: human', '- Script Rule: HUMAN', '* script rule: human (owner 2026-12-26)'):
+        expect(f'human, "{line}" inside a beat', in_beat(many, line), absent=['F3', 'F2u'])
+        if vo_of(in_beat(GOOD, line), 'B06') == dawn:
+            ok += 1
+        else:
+            bad.append(f'the switch line became narration: {vo_of(in_beat(GOOD, line), "B06")}')
+    expect('another script rule does not switch it on', rule(many, '- script rule: old'), ['F3'], level='FAIL')
+    expect('"not human" does not switch it on', rule(many, '- script rule: not human'), ['F3'], level='FAIL')
+    over = sub(dawn, 'At dawn the king got up and ran all the way to the den and called out.')
+    expect('human: a 17-word sentence still fails', rule(over), ['F3'], level='FAIL')
+    quote = '"My God sent His angel, and he shut the mouths of all the lions that lay around me in the dark."'
+    expect('human: the quotation rule stays', rule(sub('"My God sent His angel and shut the lions\' mouths."', quote)), ['F3q'], absent=['F3'], level='WARN')
+    msg = lambda text, code, **o: ' '.join(m for _, _, c, m in run(text, **o)[0].rows if c == code)
+    late = sub('[TIME / BEAT] 14-18', '[TIME / BEAT] 14-17', sub('[TIME / BEAT] 18-22.5', '[TIME / BEAT] 17-23.5', sub('[TIME / BEAT] 22.5-26', '[TIME / BEAT] 23.5-26')))
+    expect('off: 9.5 s between payoffs is fine', late, absent=['R4'])
+    expect('human: 9.5 s between payoffs', rule(late), ['R4'], level='WARN')
+    expect('human, the flag: 9.5 s between payoffs', late, ['R4'], level='WARN', human=True)
+    expect('human: 8.5 s between payoffs is fine', rule(GOOD), absent=['R4', 'F3'])
+    for name, got, want in [('the PASS line says the rule', '12 to 16 words is allowed' in msg(rule(GOOD), 'F3') and '(9 s is the limit)' in msg(rule(GOOD), 'R4'), True),
+                            ('the old PASS lines are unchanged', (msg(GOOD, 'F3'), msg(GOOD, 'R4')),
+                             ('every sentence is under 12 words (10 sentences; a quotation may run to 16)', '5 payoffs; the longest wait between two is 8.5 s (15 s is the limit)'))]:
+        if got == want:
+            ok += 1
+        else:
+            bad.append(f'{name}: got {got}')
     # --- sound
     expect('a riser in the score line', sub('- sound: the hall, far voices', '- sound: the hall, far voices\n- score: a riser into a bass drop'), ['H8'], level='FAIL')
     expect('score: none under the hook is fine', sub('- sound: the voice alone; one soft scrape of stone on stone', '- sound: the voice alone; one soft scrape of stone on stone\n- score: none'), absent=['H8h'])
@@ -1561,6 +1604,7 @@ def main():
     ap.add_argument('--vo', action='store_true'); ap.add_argument('--json', action='store_true')
     ap.add_argument('--out'); ap.add_argument('--force', action='store_true')
     ap.add_argument('--template'); ap.add_argument('--beats', type=int, default=11); ap.add_argument('--dur', type=float, default=45)
+    ap.add_argument('--human', action='store_true', help='the human script rule: 12 to 16 word sentences allowed, a payoff every 9 s at most')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
     if a.self_test:
@@ -1603,7 +1647,7 @@ def main():
     estimate = bool(wf) and is_estimate(wf)
     if estimate:
         wf = None                                          # estimated times are not a recording: the sheet keeps its own clock
-    R, F = check(spine, beats, {'real_times': bool(wf)})
+    R, F = check(spine, beats, {'real_times': bool(wf), 'human': a.human})
     if estimate:
         R.add(7, 'INFO', 'T0', 'the word times on disk are ESTIMATES (no voice yet): the beats are not checked against a recording')
     if beats and (wf or sf):

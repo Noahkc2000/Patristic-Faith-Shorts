@@ -638,3 +638,33 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - The DECIDED paragraph at the end of `docs/RULES_CURRENT.md` now says `CLAUDE.md` agrees.
 - Stage 7 is closed. Nothing is running. Open choices for the owner (not started): a neck (sample sheet first), the
   shoulder and mantle again, turned armour or vestments.
+
+## about 11:50 on 2026-12-26: THE SCRIPT RULE (skill human-retention-scriptwriter); DONE, two edits blocked
+
+The owner (11:25): "Create a comprehensive, master-level scriptwriting skill file at
+`.claude/skills/human-retention-scriptwriter/SKILL.md` and update `CLAUDE.md` so you automatically load and strictly
+enforce this skill whenever I ask you to research, outline, write, or revise any video script. Encode every rule below
+as an unbreakable hard constraint. Do not summarize or water down any section". His nine sections came in a paste that
+was out of order.
+
+- DONE: the skill (350 lines; Part One = his nine sections word for word, put back in order by a script; Part Two =
+  the gate, the measure of every rule, where a never-bends rule sets the edge, how it sits beside the older script
+  skills, the two answer shapes, lessons) and `references/example_script.md` (an invented story; prints RESULT: PASS).
+- DONE: the proof `python docs/script_skill/verbatim_check.py` (74 rule lines, PASS); the checker
+  `tools/qa_human_script.py` (18 checks, self-test 196 of 196; built by an Opus helper, read and extended by me: other
+  channels keep their own word budget, H11c); an opt-in switch in `tools/qa_story.py` (`script rule: human` in the
+  sheet, or `--human`: sentences up to 16 words, a payoff every 9 s; self-test 161 of 161; furnace 88, baptism 96,
+  nicholas 100, unchanged).
+- DONE: `CLAUDE.md` (a third mandatory block at the top; section D length line now 45 to 60 s); `docs/RULES_CURRENT.md`
+  (three rows amended, one section added); the corrections log; pointers in christian-storytelling-master,
+  retention-script, `docs/ideas/SCRIPT_AND_HOOK_CARD.md` and `docs/VIDEO_PIPELINE.md`; the ask sheet
+  `docs/script_skill/asks_v1.md` (check PASS).
+- NOT DONE, blocked by auto mode, not done another way: (1) `.claude/hooks/skill_router.py`: one "SCRIPT RULE" row on
+  every channel for script messages, the story row's "under 12 words" brought in line, and a repair of the wrong
+  Stickman guess (his long paste says "stickman/2D rigs" in section 9), with new cases in `tools/qa_router.py`;
+  (2) `.claude/commands/engage.md`: a step 5a0 that points to the skill. Both need the owner's own word naming the edit.
+- NOT DONE by choice: no row in `tools/checklist.py` (it has no clean way to ask a step of new videos only at script
+  time). No script for a real video has been written under the skill yet.
+- Choices the owner can overrule in a sentence: no riser on the Christian channel; HARD SILENCE keeps room tone; truth
+  and the ledger before a vivid line; a holy figure is never the joke; other channels keep their own rate and length;
+  a Short is now 45 to 60 s (was 30 to 55), never padded.

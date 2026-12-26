@@ -22,13 +22,13 @@ included) has to work it out again. Christian channel unless marked. If the owne
 | Safe zones | faces/captions above y 1536 and left of x 940; faces below y ≈ 600 under top captions | **action y 20–58 %, captions y 62–72 %, nothing important in the bottom 22 %** (viral-polish 12-08). The right side, the top and the sides: REPLACED 2026-12-24 by the rows "Words near the sides" to "Caption band" below (skill phone-screen) |
 | Lighting look | sunny afternoon (Ep 1) vs dark candlelit (Style Bible) | **Per scene, motivated** (painted-light colour key per scene, 12-09) |
 | Voice | Brady J, Mark, eleven_multilingual_v2 | **Marcus `C9fbwSpEaejywLWx722Z`, Eleven v4** (12-05) |
-| Length | 45–62 s, under 60 s | **30–55 s, chosen per idea** (12-06) |
+| Length | 45–62 s, under 60 s; then 30–55 s, chosen per idea (12-06) | **45–60 s** (the script rule, 2026-12-26: Mode A of skill human-retention-scriptwriter). Never padded: a smaller idea is told shorter and the owner is told |
 | Halos | cross-in-halo for Christ (Style Bible §2) | **No halos on anyone, no ring/disc at a holy head** (11-29) |
 | Thumbnail mark | small gold three-bar cross | **No Orthodox cross on thumbnails** (12-05) |
 | Description | retell the argument + sources | **1–2 sentences + one sources line + 3 hashtags**; full sources in the pinned comment (12-05) |
 | Hook: what decides it (Christian) | frame-0 picture rules first: headline REQUIRED, luma ≥ 75 / range ≥ 150, eye contact by frame 3–6 (FIRST_2_SECONDS 12-10) | **0–7 s MEANING rules first** (swipe-stopper PLAYBOOK_0_7S, 12-16): frame-0 subject = line-1 subject, a familiar figure named by 1.5 s, the first cut keeps it, a concrete hook, the first PROOF on screen by ≤ 7 s. Picture rules become floors: words on screen by 0.5 s (headline OR captions), luma ≥ 55 / range ≥ 120, eye contact optional (a visible event by ~1 s). Score: `tools/hook_scorecard.py` ≥ 85 on the script AND the draft |
 | First instalment of the promise | "a concrete new fact by ~12–18 s" (retention-script §2, variation-engine) | **First PROOF ≤ 7 s (target 3–5 s); second instalment 12–18 s** (12-16) |
-| Narration pace (Christian) | Hard to Fathom's (3D, formerly Linchpin) 165–180 wpm sometimes quoted | **Marcus 150–165 wpm**, real 0.3–0.5 s pauses before key lines, never sped up or time-stretched (12-16; older-viewer evidence). Hard to Fathom keeps 165–180 |
+| Narration pace (Christian) | Hard to Fathom's (3D, formerly Linchpin) 165–180 wpm sometimes quoted | **Marcus 150–165 wpm; the word budget is counted at 155** (the script rule, 2026-12-26; 157 before), real 0.3–0.5 s pauses before key lines, never sped up or time-stretched (12-16; older-viewer evidence). Hard to Fathom keeps 165–180 |
 | Retention score (Christian) | qa_retention picture-only score; one caption band | **`qa_retention.py --plan docs/<video>/hook_plan.json` with `CAP_BAND=auto`** = half picture score, half the 0–7 s hook score (qa_all does this when the plan exists); other channels unchanged |
 | Opener families | 14 | **16** — Christian only adds `hidden-detail` and `three-way` (12-16) |
 | Folders | characters/, backgrounds/ … (Style Bible §12) | **src/<video>/ + src/engine, src/characters, src/lore, src/fx** (what the repo actually uses) |
@@ -91,7 +91,7 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | "And then" | counted as two words (`qa_script.py` S7: it fired on 0 of 25 scripts) | **Every beat names its link**: BUT or THEREFORE with the reason, BECAUSE for the one rewind, AND is a fault. No BUT or THEREFORE for 8 s warns, 12 s fails |
 | Sentence length | line 1: 8 words, 11 the limit; other lines "about 20 at most"; 16 (signature voice) | **11 words or fewer in every sentence** (12 to 16 warns; three such, or one over 16, fails); a sentence that is mostly a quotation may run to 16 (over 22 fails); line 1 keeps its tighter limit |
 | A turn | "a turn every 8 to 12 s" (older playbook); the owner's brief: every 5 to 8 s | **8 s warns, 12 s fails** |
-| A payoff | "a small win about every 12 s" (instant-question); the brief: every 10 to 15 s | The same thing: **15 s warns, 20 s fails**; each payoff opens or holds a question |
+| A payoff | "a small win about every 12 s" (instant-question); the brief: every 10 to 15 s | The same thing: **15 s warns, 20 s fails** (for a script under the script rule of 2026-12-26: a reversal, number shock or reveal every **7 to 9 s**, long-form every 25 to 35 s); each payoff opens or holds a question |
 | Where the answer goes | "the answer at 60 to 75 %" (retention-script map, the hook audit's Promise line) | **The TURN at 60 to 75 %; the answer is the LAST line** (both older lines now carry a marked pointer) |
 | The want and the stake | optional lines in the script page (checklist A4W) | **Needed in the spine, with the human struggle, and marked on the beat where the viewer first has them** (by 8 s is the aim; later warns) |
 | Voice against picture | "say it, see it"; the hook stack | **Same subject, different information.** Each beat says what the voice ADDS; an echo is free in the first 7 s and in the last beat, a warning anywhere else |
@@ -438,3 +438,33 @@ in one hand by a turned person, `turned="away"` together with `turnedHead=`, and
 from behind. Always a medium or wide shot and a short time: a close, long look at a main person stays at the front. To
 take all of it back: leave `turned` out; nothing else depends on it. `CLAUDE.md`, section F, says the same since
 2026-12-26 (the owner's own yes to that edit: "Yes, update CLAUDE.md").
+
+## Added 2026-12-26: the script rule (skill human-retention-scriptwriter)
+
+The owner's word, 2026-12-26: "Create a comprehensive, master-level scriptwriting skill file ... and update `CLAUDE.md` so
+you automatically load and strictly enforce this skill whenever I ask you to research, outline, write, or revise any
+video script. Encode every rule below as an unbreakable hard constraint." His nine sections stand word for word in
+`.claude/skills/human-retention-scriptwriter/SKILL.md` (proof: `python docs/script_skill/verbatim_check.py` prints
+PASS). The checker: `python tools/qa_human_script.py <script>` must print `RESULT: PASS`. It loads for EVERY channel.
+
+| Topic | Before | **Now (wins)** |
+|---|---|---|
+| The first answer to a topic or to research bullets | A pitch, a brief or a whole script | **ONLY** the one-sentence ending payoff, three hooks under 12 words (paradox, high-stakes action, secret or mistake) and the BUT / THEREFORE skeleton with Chekhov's prop and the human mirror. The full script after he picks a hook or writes "FULL DRAFT". One `TRUTH FLAG:` line is allowed when the topic rests on something false |
+| The script on the page | The beat sheet in four fields | Three lines a beat for the owner: `[VISUAL: ...]`, `[SFX: ...]`, `AUDIO: ...`. The four-field sheet `docs/<video>/beats.md` is made FROM it for the story check, with the line `script rule: human` |
+| Sentence length | Every sentence under 12 words, two longer ones at most (`qa_story.py` F3) | Sentence lengths swing: momentum sentences of 12 to 16 words in turn with punchlines of 1 to 5; never three of similar length in a row; nothing over 16. `qa_story.py` allows it when the sheet says `script rule: human` |
+| A small payoff | Every 10 to 15 s | A reversal, a number shock or a reveal every 7 to 9 s in a Short, every 25 to 35 s in long-form |
+| The word budget | 157 words a minute | 155 spoken words a minute; 45 to 50 s = 115 to 130 words; 60 s = 145 to 155 words. Tags and delivery cues are not counted |
+| Length of a Short | 30 to 55 s, chosen per idea | 45 to 60 s. Never padded |
+| The words | The clarity and voice rules of the older skills | Also: the banned AI words in any form (one exception: the names "Old Testament" and "New Testament"), contractions always, no passive verb, no emotion label, no "and then", no sign-off. Scripture and named sources keep their own wording inside quotation marks |
+| What a script shows before the owner sees it | The script | Only Draft 2 (Draft 1 is audited and cut by 15 percent first), then the exact spoken word count, the runtime and the checklist. The `[3-SECOND HOOK AUDIT]` block still stands above it |
+| Silence | One drop before the reveal is advised | `[SFX: HARD SILENCE]` at least once, right before the biggest twist. In the mix the room's own quiet stays: never digital zero |
+| Humour | "No slapstick on holy figures; light comedy on animals/props only" | Unchanged, and now with a switch: `[TONE: LIVELY]` / `[TONE: WITTY]` turn it on, `[TONE: REVERENT]`, martyrdoms, sacred mysteries, deep tragedy and Scripture of judgment or suffering lock it out. The narration stays deadpan; the joke is in the `[VISUAL]` line. A holy figure is never the joke |
+
+What did NOT change, and holds the edge where a new rule meets it (skill section 12): truth first (every spoken number,
+name, quote and deed is in the claim ledger; a legend is told as a legend); the reverence guard; no riser, boom, deep
+thud or sub-bass hit on the Christian channel (the `[SFX]` line picks a foley sound or HARD SILENCE); the narrator is
+never sped up or stretched; the answer is the last line and the end runs into line 1. On the Jobs, Hard to Fathom and
+Stickman channels the skill loads and its writing rules apply; that channel's own speaking rate, length and word count
+stay until the owner says the new budgets replace them there.
+Honest size: no script has been written under this rule yet. The checker reads 18 kinds of fault; open loops, subtext,
+the reset clock, the mood swings and the loop are read by eye and aloud.

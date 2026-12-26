@@ -4,6 +4,9 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 ## MANDATORY STORY RULE (Christian channel, owner 2026-12-22)
 Whenever I ask you to write, rewrite, plan or re-cut ANY Christian-channel script, story, beat map or shot table, you MUST load `.claude/skills/christian-storytelling-master/SKILL.md` and write the story as ONE BEAT SHEET, `docs/<video>/beats.md`: the spine (who, want, stake, struggle, the kind of tension, the answer), then every beat in four fields: `[TIME / BEAT]`, `[VOICEOVER]`, `[2D VISUAL & CHARACTER ACTING]`, `[SFX & PACING]`. It must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) BEFORE any voiceover is recorded and BEFORE any scene code, and you show me THE STORY IN ONE BLOCK that the tool prints, with the `STORY:` line in the hook audit. This adds to the hook rule above and replaces no older skill.
 
+## MANDATORY SCRIPT RULE (every channel, owner 2026-12-26)
+Whenever I ask you to research, outline, write or revise ANY video script, you MUST FIRST load `.claude/skills/human-retention-scriptwriter/SKILL.md` and obey its nine sections as hard constraints, without me needing to remind you. Unless I write "FULL DRAFT", your first answer to a topic or to research bullets is ONLY the one-sentence ending payoff, three hooks under 12 words (paradox, high-stakes action, secret or mistake) and the BUT / THEREFORE skeleton with Chekhov's prop and the human mirror. The script itself is three lines a beat (`[VISUAL]`, `[SFX]`, `AUDIO`), counted at 155 spoken words a minute, shown only after the draft-and-destroy pass, with the word count, the runtime and the checklist under it. It must pass `python tools/qa_human_script.py <script>` (`RESULT: PASS`). This adds to the two rules above and replaces no older skill; where it is newer or stricter it wins (`docs/RULES_CURRENT.md`, "Added 2026-12-26: the script rule").
+
 # Lampstand (Patristic / Apostolic Faith Animated): YouTube Shorts in Remotion
 
 The owner is a beginner. Explain what you do in plain, short sentences.
@@ -86,7 +89,8 @@ options; its default output never changes. A change the owner asks for on one vi
 1. **Idea and script.** `/engage <idea>`. A famous story anyone gets in one second, with a hidden detail. Next videos:
    `docs/VIDEO_IDEAS_TOP50_2027.md` in order, then `docs/VIDEO_IDEAS_QUESTIONS_50.md` (change the data file in
    `docs/ideas/`, never the page). Claim ledger, shape log, beat sheet, `qa_script.py` 85 or more, cold reader, five
-   first frames with a logged prediction (`hook_lab.py`), then `script_gate.py`. Length 30 to 55 s, chosen per idea.
+   first frames with a logged prediction (`hook_lab.py`), then `script_gate.py`. Length 45 to 60 s (the script rule at the
+   top, since 2026-12-26; never padded: a smaller idea is told shorter and the owner is told).
 2. **Plan the picture. No scene code yet.** The animatic, made, looked at, changed and written up
    (`make_animatic.ts`). A picture for every line, colour script, ONE hero moment, ONE spectacle.
 3. **Voice.** Marcus `C9fbwSpEaejywLWx722Z`, model Eleven v4. The owner records; making voice through the API costs his

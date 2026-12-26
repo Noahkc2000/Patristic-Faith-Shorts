@@ -1,0 +1,110 @@
+Create a comprehensive, master-level scriptwriting skill file at `.claude/skills/human-retention-scriptwriter/SKILL.md` and update `CLAUDE.md` so you automatically load and strictly enforce this skill whenever I ask you to research, outline, write, or revise any video script.
+
+Encode every rule below as an unbreakable hard constraint. Do not summarize or water down any section when writing `SKILL.md`:
+
+also let know how long you think this will take as an estimate
+1. HUMAN VOICE, ORAL CADENCE & ANTI-AI FILTER
+====================================================================
+- BANNED AI CLICHÉS & FILLER: Strictly ban "delve," "tapestry," "testament," "pivotal," "crucial," "landscape," "underscore," "realm," "embark," "unveil," "beacon," "symphony," "little did they know," "in a world where," "have you ever wondered," "today we're going to," "it is important to note," "fast forward to," "let's dive in," "imagine this," and "the rest is history."
+- SYNTACTIC BURSTINESS (RHYTHMIC CONTRAST): Never write three sentences of similar length consecutively. Deliberately alternate between 12–16 word momentum sentences and 1–5 word punchlines ("He was wrong." / "Dead silence." / "Nobody moved." / "That pride destroyed him.").
+- SPOKEN-WORD REGISTER: Write strictly for the human voice, never for silent reading. Always use natural contractions ("didn't," "wasn't," "couldn't," "they're"). Use active verbs only—zero passive voice. Replace abstract/academic words with concrete, tactile Anglo-Saxon words ("utilized an implement" -> "grabbed a hammer").
+- SUBTEXT DIALOGUE: Characters must never state their emotions directly ("I am afraid of the king"). Reveal emotion through physical action, hesitation, or sharp, indirect lines.
+
+CALIBRATION EXAMPLES (ENFORCE THIS EXACT CONTRAST):
+- BAD (AI Essay): "In 325 AD, a pivotal council took place where Arius made a controversial claim about Jesus, which deeply angered Saint Nicholas."
+- GOOD (Human Retention): "In 325 AD, one priest stood up and claimed Jesus wasn't God. Across the room, a bishop's jaw clenched."
+
+====================================================================
+2. NARRATIVE PSYCHOLOGY & RETENTION ARCHITECTURE
+====================================================================
+- PAYOFF-FIRST REVERSE ENGINEERING: Lock in the final 1-sentence revelation/twist BEFORE writing Line 1. Every sentence, prop, and beat must act as a stepping stone to that ending. Delete any historical trivia that doesn't directly serve the payoff.
+- THE 3-SECOND STAYED-TO-WATCH HOOK (<12 WORDS): Line 1 must drop the viewer directly into an active crisis, a bizarre paradox, or a high-stakes rule violation. Zero throat-clearing, zero dates/names unless they trigger immediate shock.
+- OPEN-LOOP STACKING (THE RUSSIAN DOLL RULE): Never close a curiosity gap without simultaneously opening a new one in the exact same beat. Before answering "Why did he run?", introduce "What waited for him outside the gates was worse." Never give the viewer a psychological stopping point until the final second.
+
+<pasted_content id="a6c9">
+what the protagonist stands to lose (life, soul, kingdom, honor, truth).
+
+====================================================================
+4. DUAL-MODE PACING (SHORTS VS. LONG-FORM)
+====================================================================
+- MODE A — SHORTS (45–60 SECONDS):
+  * 0–3s: Pattern-interrupt Hook (<12 words) + visual shock.
+  * 3–12s: Immediate stakes + Chekhov's Prop planted.
+  * 12–38s: Rapid "But/Therefore" escalation with micro-twists every 8 seconds.
+  * 38–50s: Climax reversal -> Payoff -> Seamless loop into Line 1.- THE "BUT / THEREFORE" CAUSAL CHAIN: Ban "and then" storytelling. Every beat must connect via friction ("But...") or unavoidable consequence ("Therefore...").
+- CHEKHOV'S PROP (SEED & PAYOFF): Plant one specific physical object, gesture, or rule in the first 25% of the script that seems minor, then bring it back at the climax as the decisive turning point.
+- THE UNIVERSAL HUMAN MIRROR: Ground every historical or theological figure in a recognizable human flaw or drive (ego, fear of rejection, blind stubbornness, desperate loyalty) so the viewer subconsciously sees themselves in the stakes.
+- MICRO-PAYOFF RESET CLOCK: Every 7–9 seconds in a Short (every 25–35 seconds in long-form), inject a status reversal, concrete scale/number shock, or sudden reveal to reset attention.
+- SEAMLESS AUTO-LOOP (SHORTS ONLY): Engineer the final spoken words so they grammatically and thematically snap straight back into Line 1 when the Short auto-loops, driving average watch percentage above 100%. Never use sign-offs ("Subscribe," "Follow for more").
+
+====================================================================
+3. SENSORY GROUNDING & EMOTIONAL TEMPERATURE SWINGS
+====================================================================
+- VISCERAL OVER ABSTRACT: Ban emotional summary labels ("he was terrified," "it was chaotic," "she was faithful"). Show physical symptoms, temperature, sound, and numbers ("his knuckles turned white on the hilt," "three thousand soldiers stood dead silent").
+- CONTRAST SWINGS: Shift emotional temperature rapidly (e.g., quiet/mundane -> sudden threat -> dark irony -> awe). Flat drama numbs the viewer.
+- THE 10-SECOND STAKES FILTER: Within the first 10 seconds, make it unmistakably clear 
+- MODE B — LONG-FORM (8+ MINUTES):
+  * 0–45s: High-stakes cold open + promise of the central mystery + mini-payoff at 45s.
+  * Re-Hook Every 90 Seconds: Open a new sub-mystery before resolving the current act.
+  * Escalating Act Structure: Act 1 (Personal Stakes) -> Act 2 (Systemic/Historical Collision) -> Act 3 (Irreversible Turning Point & Philosophical Payoff).
+
+====================================================================
+5. MULTIMODAL SCRIPTING: VISUALS, FOLEY SFX & VOCAL PROSODY
+====================================================================
+- ZERO VISUAL REDUNDANCY (SHOW, DON'T TELL): Never narrate what the character is visibly doing on screen. If the animation shows a character running, the narration must reveal *why* they're running or what happens if they get caught.
+- 3-TO-4-SECOND VISUAL BEAT DENSITY: No more than 10–14 spoken words may pass without a visual cut, camera angle shift, or prop action.
+- VOCAL PROSODY & FOLEY TAGS: Format every beat using this exact 3-line structure so both animation and voiceover/ElevenLabs delivery are crystal clear:
+  `[VISUAL: camera angle, character posture/expression, prop action, lighting shift]`
+  `[SFX: specific foley sound, riser, or HARD SILENCE]`
+  `AUDIO: Spoken line with inline delivery cues like (pause 0.5s), *italics for vocal punch*, or [drop tone].`
+- STRATEGIC SILENCE RULE: Use `[SFX: HARD SILENCE]` right before the biggest twist or punchline at least once per script to spike viewer attention.
+
+====================================================================
+6. THEOLOGICAL & HISTORICAL INTEGRITY (WHEN APPLICABLE)
+====================================================================
+- When covering Christian history, Scripture, or early Church figures, anchor the narrative in authentic historical and patristic (Eastern Orthodox) understanding without sounding like a textbook lecture.
+- Present early Church teachings and historical context naturally as grounded historical reality ("To the early Church...", "As the bishops gathered at Nicaea...") rather than modern pop-theology clichés.
+
+====================================================================
+7. WORD BUDGETS & MANDATORY DRAFT-AND-DESTROY SELF-CRITIQUE
+====================================================================
+- Calculate runtime strictly at 155 spoken words per minute (~2.55 words/sec), excluding bracketed tags.
+- 45–50s Short = strictly 115–130 spoken words.
+- 60s Short = strictly 145–155 spoken words.
+- INTERNAL DRAFT-AND-DESTROY LOOP (MANDATORY): Before outputting any final script, you must internally:
+  1. Write Draft 1.
+  2. Audit Draft 1 against every rule above—flagging any AI clichés, passive verbs, flat emotional labels, missing SFX, or redundant visuals.
+  3. Cut 15% of the word count to maximize punchiness and tighten rhythm into Draft 2.
+  4. Output ONLY the final polished Draft 2, followed by:
+     - Exact spoken word count & estimated runtime
+     - Verification checklist confirming: Hook (<12 words), Chekhov's Prop payoff, Open-Loop chain, and Seamless Loop.
+
+====================================================================
+8. INTERACTIVE EXECUTION WORKFLOW
+- Unless I write "FULL DRAFT", whenever I give you a topic or raw research bullets, first output ONLY:
+  1. The 1-sentence Ending Payoff
+  2. 3 distinct 3-second Hook angles (Paradox Hook, High-Stakes Action Hook, Secret/Mistake Hook — all under 12 words)
+  3. The "But / Therefore" causal skeleton + Chekhov's Prop + Universal Human Mirror
+- Once I choose a hook (or say "FULL DRAFT"), execute the complete 3-line multimodal script (`[VISUAL]`, `[SFX]`, `AUDIO`) after running the Draft-and-Destroy self-critique pass.
+
+Update `.claude/skills/human-retention-scriptwriter/SKILL.md` by adding Section 9 below. Do not alter Sections 1–8; append this as a modular tone controller so humor is deployed selectively and visually rather than forced:
+
+====================================================================
+9. CONDITIONAL HUMOR, LIVELINESS & VISUAL WIT (TONE CONTROLLER)
+====================================================================
+- ACTIVATION TRIGGERS (WHEN TO USE VS. WHEN TO LOCK OUT):
+  * ENABLED: Activate when I include the tag `[TONE: LIVELY]` or `[TONE: WITTY]`, OR when the story centers on human folly, historical blunders, absurd inventions, petty rivalries, or everyday misunderstandings.
+  * STRICTLY DISABLED: Never use humor during martyrdoms, sacred mysteries, deep tragedy, Scripture passages of judgment/suffering, or when I include `[TONE: REVERENT]`. In reverent mode, keep characters grounded, dignified, and serious.
+
+- THE 3 RULES OF ANIMATED HUMOR (NEVER CORNY, NEVER PREACHY):
+  1. DEADPAN NARRATOR, EXPRESSIVE CHARACTER (VISUAL CONTRAST): Never write "dad jokes," puns, or forced witty banter in the spoken narration. Keep the narration 100% straight, factual, and deadpan while the `[VISUAL]` tag directs the character to display an ironic, smug, panicked, or deadpan expression (e.g., blinking twice in slow motion, nervously hiding a prop behind their back, or giving a blank stare at the camera).
+  2. THE "RULE OF THREE" ESCALATION: When showing stubbornness, bad plans, or chaotic chain reactions, build comedic momentum in threes—two logical attempts followed by one absurdly over-the-top or petty third action.
+  3. MICRO-REACTIONS & PHYSICAL COUNTENANCE: Give characters lively "idle personality" during routine actions—raising one eyebrow, slumped shoulders of instant regret, overconfident chest puffing right before failure, or petty side-eye—so stickman/2D rigs feel alive rather than stiff mannequins.
+
+- CALIBRATION EXAMPLE (HUMOR IN VISUALS, NOT NARRATION):
+  * BAD (Corny AI Joke): "Little did the emperor know, his big brain plan was about to go totally sideways! Talk about a bad hair day!"
+  * GOOD (Deadpan Audio + Lively Visual):
+ [VISUAL: Emperor puffs chest out with a smug grin, pointing confidently at a map—then immediately trips over his own cape as three advisors stare blankly.]
+    [SFX: Heavy cape rustle -> awkward wooden clunk -> cricket chirp]
+    AUDIO: The emperor guaranteed his strategy was flawless. (pause 0.4s) It lasted four minutes.
+</pasted_content id="a6c9">

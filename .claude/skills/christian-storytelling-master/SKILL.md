@@ -16,6 +16,14 @@ description: Christian channel (Lampstand) — THE STORY LAYER of every Short: t
 9. Check: `python tools/qa_story.py <video>` (85 or more, no FAIL), then the eight tests by eye. Show the owner THE STORY IN ONE BLOCK.
 10. No voiceover and no scene code before the sheet passes. The whole path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
 
+**Since 2026-12-26 the script rule comes first** (skill human-retention-scriptwriter: the owner's nine hard rules, every
+channel). The script is written there, three lines a beat, and passes `python tools/qa_human_script.py`. The beat sheet
+of this skill is then made FROM that script, with the line `script rule: human` in the sheet (the story check then allows
+the longer sentences and asks for the faster payoff clock).
+Where this page and that skill differ, that skill wins: sentence lengths swing between 12 to 16 words and 1 to 5 words
+(not "all under 12"; none over 16); a reversal, a number shock or a reveal every 7 to 9 s (not every 15 s); the word
+budget is counted at 155 words a minute (not 157); a Short is 45 to 60 s, never padded. Everything else here still holds.
+
 
 # Christian Storytelling Master: the story layer and the beat sheet
 

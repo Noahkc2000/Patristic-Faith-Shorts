@@ -16,6 +16,13 @@ description: Write (or rewrite) the SCRIPT of any Short on either channel for hi
 9. Check: `python tools/qa_script.py <script> --answer "..."` (85 or more, no FAIL). Budget 157 words a minute (seconds x 2.6).
 10. The whole path, with every number that wins: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
 
+**Since 2026-12-26 the script rule comes first** (skill human-retention-scriptwriter: the owner's nine hard rules, every
+channel). The script is written there, three lines a beat, and passes `python tools/qa_human_script.py`. Score the narration
+with `python tools/qa_script.py <script> --wpm 155 --answer "..."`.
+Where this page and that skill differ, that skill wins: sentence lengths swing between 12 to 16 words and 1 to 5 words
+(not "all under 12"; none over 16); a reversal, a number shock or a reveal every 7 to 9 s (not every 15 s); the word
+budget is counted at 155 words a minute (not 157); a Short is 45 to 60 s, never padded. Everything else here still holds.
+
 
 # Retention Script — know before recording whether people will stay
 

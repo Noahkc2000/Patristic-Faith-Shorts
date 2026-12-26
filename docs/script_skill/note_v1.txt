@@ -1,0 +1,4 @@
+Create a comprehensive, master-level scriptwriting skill file at `.claude/skills/human-retention-scriptwriter/SKILL.md` and update `CLAUDE.md` so you automatically load and strictly enforce this skill whenever I ask you to research, outline, write, or revise any video script.
+Encode every rule below as an unbreakable hard constraint. Do not summarize or water down any section when writing `SKILL.md`:
+also let know how long you think this will take as an estimate
+Update `.claude/skills/human-retention-scriptwriter/SKILL.md` by adding Section 9 below. Do not alter Sections 1–8; append this as a modular tone controller so humor is deployed selectively and visually rather than forced:

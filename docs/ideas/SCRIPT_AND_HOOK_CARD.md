@@ -42,13 +42,13 @@ word · **YOUTUBE** = YouTube's own pages · **HOUSE** = the owner's rule · **G
 | First proof | On screen by 7 s | HOUSE. It helps clarity. It did not protect "stayed" (Goliath: proof at 3.0 s, 60 %) |
 | The chain | Every beat is CAUSED by the one before: BUT or THEREFORE at most every 8 s (12 fails). Judge the tie by eye | OUTSIDE strong for memory and understanding, untested for staying · GUESS for the clock |
 | Want and stake | Known by 8 s, in the picture if not in the voice | GUESS for the clock |
-| Small answers | A small question answered at most every 15 s (20 fails). Each turn brings NEW information; no line only announces | OUTSIDE weak (long waits turn curiosity into annoyance) · OURS mixed for "new information holds": it held in Forgive, not in Prayer |
+| Small answers | A reversal, a number shock or a reveal every 7 to 9 s (the script rule, 2026-12-26, skill human-retention-scriptwriter; before: a small question answered at most every 15 s, 20 fails). Each turn brings NEW information; no line only announces | OUTSIDE weak (long waits turn curiosity into annoyance) · OURS mixed for "new information holds": it held in Forgive, not in Prayer |
 | The turn | At about 60 to 75 %, in every structure | GUESS (no data for any position) |
 | The answer | It is the LAST line. Nothing answers the opening question before it, and nothing ending-shaped comes before it | OURS 2 (Canon answered at 3.7 s, Forgive 4 s before its end: each then lost more than usual) · for "ending-shaped": HOUSE |
 | The last line | 10 words or fewer; what IS, never what you SHOULD; cut 0.3 to 0.6 s after it; loop into frame 0; no question or "subscribe" in the voice | OURS 1 (Forgive) · OUTSIDE strong (what people remember of an experience is its strongest and its last moment) |
 | Sentences | 11 words or fewer (Scripture's own words to 16); plain words | HOUSE · OUTSIDE weak |
-| Pace | 157 words a minute is our narrator's measured pace (seconds x 2.6 = words). Never time-stretch. ONE planned pause, before the last line | HOUSE · a taste, not a limit |
-| Length | 30 to 55 s: the shortest that lands the answer | HOUSE · YOUTUBE: "There's no universal 'ideal' length" |
+| Pace | The word budget is counted at 155 words a minute (the script rule, 2026-12-26: 45 to 50 s = 115 to 130 words, 60 s = 145 to 155 words). Our narrator measures about 157. Never time-stretch. ONE planned pause, before the last line | HOUSE · a taste, not a limit |
+| Length | 45 to 60 s (the script rule, 2026-12-26; before: 30 to 55 s). Never padded: a smaller idea is told shorter and the owner is told | HOUSE · YOUTUBE: "There's no universal 'ideal' length" |
 | Rate of change | Something changes every 1.5 to 3 s; no shot unchanged past 4 s; one hold-then-snap | HOUSE |
 
 ## 3. What every video logs (this is how the next uploads teach us)
