@@ -668,3 +668,14 @@ was out of order.
 - Choices the owner can overrule in a sentence: no riser on the Christian channel; HARD SILENCE keeps room tone; truth
   and the ledger before a vivid line; a holy figure is never the joke; other channels keep their own rate and length;
   a Short is now 45 to 60 s (was 30 to 55), never padded.
+
+## about 12:00 on 2026-12-26: THE OWNER SAID "Yes, edit both"; DONE
+
+- `.claude/hooks/skill_router.py`: one row "SCRIPT RULE, every channel" right under the always row, on any script
+  message (all four channels); the story row's "under 12 words" now names the `script rule: human` line; Stickman is
+  the channel only when the word stands in the first 1,500 letters or next to video / channel / script (his long paste
+  with "stickman/2D rigs" in section 9 now routes to the Christian channel). `python tools/qa_router.py`: PASS, 40
+  messages (31 old, 9 new). A picture fix or a render gets no script row.
+- `.claude/commands/engage.md`: step 5a0 points to the skill before 5a and 5a2.
+- The script rule is closed. Still not done by choice: no row in `tools/checklist.py`. No script for a real video has
+  been written under the skill yet. Nothing is running.

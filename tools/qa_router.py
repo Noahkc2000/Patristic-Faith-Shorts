@@ -13,7 +13,7 @@ HOOK = os.path.join(ROOT, '.claude', 'hooks', 'skill_router.py')
 say = '--say' in sys.argv
 CH = {'christian': 'CHRISTIAN "LAMPSTAND"', 'jobs': 'JOBS CHANNEL', '3d': 'HARD TO FATHOM', 'stick': 'STICKMAN'}
 ST = {'idea': '• idea/script:', 'voice': '• voice/timings:', 'build': '• build/fix:', 'qa': '• render/QA/deliver:', 'thumb': '• thumbnail:', 'ref': '• video reference:',
-      'numbers': '• the numbers came in:', 'growth': '• growth/sound/upload:', 'story': '• story:'}
+      'numbers': '• the numbers came in:', 'growth': '• growth/sound/upload:', 'story': '• story:', 'script': '• SCRIPT RULE, every channel'}
 # (message, channel or None for silent, stages that MUST be there, stages that must NOT, extra text that must be there)
 CASES = [
     ('make the video for idea 51', 'christian', ['idea', 'build', 'qa'], [], ['BUILD_CHECKLIST', 'ANIMATIC FIRST', 'hook_lab']),
@@ -47,6 +47,18 @@ CASES = [
     ('<system-reminder>\nLinked sessions now: baptism-video-script-for = local_x (idle); thumb-lab = local_y\n</system-reminder>\n\ndo whatever else you need without my permission i trust you', None, [], [], []),
     ('Another Claude session sent a message:\n<agent-message from="a1">\n[Subagent hand-back] fix the hand in the video draft and render it</agent-message>', None, [], [], []),
     ('give me a new video idea that opens with a question for the christian channel', 'christian', ['idea'], [], ['instant-question', 'qa_question']),
+    # 2026-12-26, the script rule (skill human-retention-scriptwriter): one row on every channel, none on picture work
+    ('write a script about the widow and her two coins', 'christian', ['idea', 'script'], [], ['human-retention-scriptwriter', 'qa_human_script', 'FULL DRAFT']),
+    ('revise the narration of the cana video, it sounds like AI', 'christian', ['script'], [], ['human-retention-scriptwriter']),
+    ('jobs channel: outline a script about the lamplighter', 'jobs', ['script'], [], ['human-retention-scriptwriter']),
+    ('hard to fathom: write the script for the tanker video', '3d', ['script'], [], ['human-retention-scriptwriter']),
+    ('stickman video script about the heist', 'stick', ['script'], [], ['human-retention-scriptwriter']),
+    ("fix the father's hand at 0:35 in the nicholas video", 'christian', ['build'], ['script'], []),
+    ('render the draft of the furnace video', 'christian', ['qa'], ['script'], []),
+    # the owner's own message of 2026-12-26: a long pasted rule text that says "stickman/2D rigs" far down is NOT the Stickman channel
+    ('create a scriptwriting skill file and enforce it whenever i ask you to write or revise any video script. ' + 'every beat connects with but or therefore. ' * 60
+     + 'give characters lively idle personality so stickman/2d rigs feel alive rather than stiff mannequins.', 'christian', ['script'], [], ['human-retention-scriptwriter']),
+    ('here is a long note. ' * 90 + 'make all of this into a video for the stickman channel', 'stick', [], [], []),
 ]
 passed, fails = 0, []
 for msg, ch, need, forbid, extra in CASES:

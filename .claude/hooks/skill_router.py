@@ -44,7 +44,11 @@ if not re.search(VIDEO, p) and not occupation:
 if re.search(r'\b(skill|skills|hook(?! shot| line| frame)|hooks|command|commands|settings|setup)\b', p) and not occupation and not re.search(r'\b(make|build|render|fix|create|write)\b.*\b(video|short|scene|script)\b', p):
     sys.exit(0)
 
-stick = bool(re.search(r'stick ?man|told by noah|doodle folk', p))  # Stickman PAUSED 2026-12-13: only when named
+_sm = re.search(r'stick ?man|told by noah|doodle folk', p)  # Stickman PAUSED 2026-12-13: only when named
+# 2026-12-26: the owner pasted a long rule text whose section 9 says "stickman/2D rigs"; the whole message was routed to
+# Stickman. The channel is named when the word stands in the first 1,500 letters, or next to video / channel / script.
+stick = bool(_sm) and (_sm.start() < 1500 or re.search(
+    r'(stick ?man|told by noah|doodle folk)[^.\n]{0,30}\b(channel|video|short|script|episode|idea|story)', p) is not None)
 # 3D EXPLAINER CHANNEL (owner 2026-12-14, docs "New channel code" + "New channel prompt skill"): tactile 3D explainer Shorts
 # 3D channel = "LINCHPIN" (owner 2026-12-15: "this channel is the 3d animation channel, not christian videos or the odd jobs
 # one … take note of that when i say for the 3d video channel"). RENAMED "HARD TO FATHOM" 2026-12-17 (Linchpin still routes here). Any "3d … channel" wording, the channel name, or a project name.
@@ -128,7 +132,7 @@ C['qa'] += _SIX + ' · `python tools/qa_six.py <mp4> --name <video> --comp <Comp
 C['numbers'] += ' · no curve? `python tools/diagnose_retention.py --stayed <%> --dur <s> --avg-viewed <%>` gives the verdict from the two numbers (low stayed + high average viewed = HOOK: change only the first 2 seconds, see FIRST_2_DEVICES.md)'
 # owner 2026-12-22: THE STORY LAYER (skill christian-storytelling-master): one beat sheet a video, checked by tools/qa_story.py.
 _ST = ('★ THE STORY LAYER (skill christian-storytelling-master): after the question, write ONE BEAT SHEET docs/<video>/beats.md (the spine: who, want, stake, '
-       'struggle, tension; then four fields a beat: [TIME / BEAT] with a BUT or THEREFORE link, [VOICEOVER] under 12 words a sentence + what the voice ADDS, '
+       'struggle, tension; then four fields a beat: [TIME / BEAT] with a BUT or THEREFORE link, [VOICEOVER] under 12 words a sentence (a script under the SCRIPT RULE puts `script rule: human` in the sheet: sentences of 12 to 16 words are then allowed, none over 16) + what the voice ADDS, '
        '[2D VISUAL & CHARACTER ACTING], [SFX & PACING] with the pace and the silence) and pass `python tools/qa_story.py <video>` (85 or more, no FAIL) BEFORE '
        'recording and before any scene code; the narration file comes out of the sheet (`--vo --out`); example docs/furnace/beats.md')
 C['idea'] = (C['idea'].replace(') · skill retention-script', ') · ' + _ST + ' · skill retention-script', 1)
@@ -189,6 +193,15 @@ lines = [f'SKILL ROUTER (docs/VIDEO_PIPELINE.md) — channel: {ch}. Load these B
 names = {'numbers': 'the numbers came in', 'idea': 'idea/script', 'voice': 'voice/timings', 'build': 'build/fix', 'qa': 'render/QA/deliver', 'thumb': 'thumbnail', 'ref': 'video reference'}
 for s in dict.fromkeys(stages):
     lines.append(f'• {names[s]}: {M[s]}')
+# owner 2026-12-26: "automatically load and strictly enforce this skill whenever I ask you to research, outline, write, or
+# revise any video script". One row, EVERY channel, placed right under the always row.
+if 'idea' in stages or has(r'\b(scripts?|scriptwrit\w*|narration|outlines?|rewrit\w*|revis\w*|full draft|hook (angle|line|sentence)s?|research (bullets|notes)|sounds? like (an? )?ai|robotic|punchier)\b|\[tone:'):
+    lines.insert(2, '• SCRIPT RULE, every channel (owner 2026-12-26, CLAUDE.md "MANDATORY SCRIPT RULE"): load skill human-retention-scriptwriter FIRST; its nine sections are hard rules. '
+                 'A topic or research bullets WITHOUT the words FULL DRAFT: answer ONLY the one-sentence ending payoff + three hooks under 12 words (paradox, high-stakes action, secret or mistake) + '
+                 'the BUT / THEREFORE skeleton with Chekhov\'s prop and the human mirror, then stop. After his pick or FULL DRAFT: three lines a beat ([VISUAL], [SFX], AUDIO), 155 spoken words a minute '
+                 '(45 to 50 s = 115 to 130 words, 60 s = 145 to 155), draft and destroy (cut 15 %), then `python tools/qa_human_script.py docs/<video>/script_human.md` must print RESULT: PASS; show only '
+                 'Draft 2 with the word count, the runtime and the checklist. Truth, reverence and the sound rules hold the edge (skill section 12); on Jobs / Hard to Fathom / Stickman that channel\'s '
+                 'own rate and length numbers stay.')
 if x3d and re.search(r'full[- ]?(size|render|quality|version|animation)|re-?render|render (it|the|my)|on (my|this|the) pc', p):
     lines.append('PC FULL-SIZE FINAL: run the /render-pc command (.claude/commands/render-pc.md → tools/x3d_render_pc.sh <video>); "boat/ship video" = schenectady. In the cloud it cannot use the PC: say so and point to /render-pc.')
 if not (x3d or jobs or stick) and re.search(r'\b(upload|title|description|pinned|playlist|series|season|growth|grow|subscri\w*|packag\w*|post(s|ing)?|sound|music|score|mix|brand|sting|signature|top channel)\b', p):

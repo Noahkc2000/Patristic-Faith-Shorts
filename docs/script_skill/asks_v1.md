@@ -49,8 +49,8 @@ measure:     Read the two existing blocks and the length line; check after the e
 same fault:  The automatic helper (.claude/hooks/skill_router.py) and the /engage command (.claude/commands/engage.md) should name the skill too.
 done when:   CLAUDE.md has a MANDATORY SCRIPT RULE block and the length line agrees with it.
 status:      RULE SAVED
-proof:       CLAUDE.md; saved to CLAUDE.md ("MANDATORY SCRIPT RULE (every channel, owner 2026-12-26)") and docs/RULES_CURRENT.md ("Added 2026-12-26: the script rule")
-told him:    CLAUDE.md now orders it for every script, on every channel. Two extra edits were blocked by auto mode and are NOT done: the automatic helper and the /engage command. They need your word.
+proof:       CLAUDE.md; saved to CLAUDE.md ("MANDATORY SCRIPT RULE (every channel, owner 2026-12-26)") and docs/RULES_CURRENT.md ("Added 2026-12-26: the script rule"); .claude/hooks/skill_router.py (python tools/qa_router.py: PASS, 40 messages) and .claude/commands/engage.md (step 5a0)
+told him:    CLAUDE.md now orders it for every script, on every channel. After your "Yes, edit both", the automatic helper and the /engage command name the skill too.
 
 ### A3 | HOW | no time given (hard rules, nothing shortened)
 pieces:      S2, S3

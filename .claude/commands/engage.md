@@ -58,6 +58,13 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    options", "line 1 ≤ 15 words", "readable on mute by ~1 s"; audit row 20, W1, W4] — say which you'd pick and why, the script with real spellings at the CHOSEN LENGTH (step 4b), and the
    ElevenLabs version (years as words, respellings, "…" pauses, no break tags). Check the script against the wording table
    and the hidden-ending checklist (no wrap-up words in the last 10 s; payoff = last sentence; loop into line 1).
+5a0. THE SCRIPT RULE (owner 2026-12-26, every channel; it comes BEFORE 5a and 5a2): load
+   `.claude/skills/human-retention-scriptwriter/SKILL.md`. Unless the owner wrote FULL DRAFT, the answer to an idea is ONLY
+   the one-sentence ending payoff, three hooks under 12 words (paradox, high-stakes action, secret or mistake) and the
+   BUT / THEREFORE skeleton with Chekhov's prop and the human mirror; the steps below run after he picks a hook. The script
+   is three lines a beat (`docs/<video>/script_human.md`), 155 spoken words a minute (45 to 60 s), draft and destroy, and
+   `python tools/qa_human_script.py docs/<video>/script_human.md` must print `RESULT: PASS`. The beat sheet of 5a2 is made
+   FROM it, with the line `script rule: human`. Where a number below differs (line length, pace, length), that skill wins.
 5a. Load `.claude/skills/retention-script/` (last line first, but/therefore chain, retention map) and write the script AS a
    shot table (narration · picture · camera · on-screen · sound · device). Score it: `python tools/qa_script.py
    voiceover/scripts/<name>.txt --answer "<phrase that answers the hook>"` → ≥ 85, no FAIL, before the owner records.
