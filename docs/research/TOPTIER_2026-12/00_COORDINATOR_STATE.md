@@ -403,3 +403,19 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - STAGE 5 (the camera) STARTS right after this commit: one lead helper, Fable, background. Its brief is in the
   scratchpad (stage5_brief.md). WHEN IT REPORTS: the same path (my own look, an independent Opus-high reviewer,
   install, commit, push, send clips, read usage), then START STAGE 6 (backgrounds, objects, every shot).
+
+## 2026-12-25, about 23:20: STAGE 5 LEAD REPORTED. THE INDEPENDENT REVIEWER (Opus high) IS RUNNING
+
+- The lead's report: `docs/research/CHARACTERS_2026-12/05_CAMERA_REPORT.md`. Nothing committed yet. It says no existing
+  engine file was edited (two NEW files: `src/engine/camera/Recipes.ts`, `qa_recipes.ts`), so golden was not run.
+- My own look (the sheet `out/characters/stage5/sheets/angles.png` and three strips): the follows, the pull-out and the
+  calm push on Christ read. Faults I saw: in `follow_behind` the lit doorway sits behind the servant's head and reads
+  as a halo; in `pull_out` the old man comes in cut by the right edge; the side view of a walker is weak; from behind
+  the steps are tiny. All people still read as flat cards (every fresh viewer said so).
+- The reviewer writes `05_verify.md` and `05_skill_fixes/camera.APPROVED.fix.txt`. WHEN IT REPORTS: read both, install
+  with the scratch installer (dry run first), change the older skill lines it lists by hand, re-run the fast checks,
+  commit by exact path, push, send the owner the clips it names, read usage, then START STAGE 6 (one lead helper,
+  Fable, background; brief in the scratchpad: `stage6_brief.md`; add the notes of report section 11).
+- Three points the lead left open, for my decision after the reviewer's word: the size words (CU / MCU metres are
+  wrong for a 2027 person), the high angle that `ShotPresets.ts` still allows on a holy figure (file not to be edited:
+  finished videos use it), and whether new videos push in less (72 % of finished shots are a push-in).
