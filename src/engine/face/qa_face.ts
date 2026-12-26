@@ -16,6 +16,7 @@ import {makeFaceLife, FaceLifePlan} from './FaceLife';
 import {FACE_BEATS, withBeats, beat} from './FaceBeats';
 import {conversation} from './Conversation';
 import {headMovesAt, HeadCue} from './HeadMoves';
+import {applyPhonemeMouth, HOLY_CURVE, HOLY_OPEN, makePhonemeMouth, mouthOf, type PhonemeMouth, type PhoneTrack} from './PhonemeMouth';
 
 let fails = 0;
 const ok = (name: string, pass: boolean, info = '') => { if (!pass) fails++; console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`); };
@@ -321,6 +322,32 @@ ok('holy guard on all Bible emotions (inner brows ≥ level except zeal, no smir
       ok('mirrorHead: a holy listener only nods, at half of that', hol.length > 0 && hol.every((h) => h[1] === 'nod' && Math.abs((h[2] ?? 1) - 0.175) < 1e-6), hol.map((h) => `${h[1]} ${h[2]}`).join(' '));
     }
   }
+}
+// ---- the mouth on the sound (stage 3; the holy cases by its reviewer, 2026-12-25)
+{
+  // "Bah, foam! ... Oh" with loud open vowels, an F, an M, a B and a pause
+  const P = (rows: [string, number, number][]) => rows;
+  const track: PhoneTrack = {words: [
+    {w: 'Bah', s: 1, e: 1.4, ph: P([['B', 1, 1.08], ['AA1', 1.08, 1.4]])}, {w: 'foam', s: 1.4, e: 1.9, ph: P([['F', 1.4, 1.5], ['OW1', 1.5, 1.78], ['M', 1.78, 1.9]])},
+    {w: 'Oh', s: 2.6, e: 3, ph: P([['OW1', 2.6, 3]])}], loud: {t0: 0, dt: 0.02, v: Array.from({length: 200}, () => 95)}};
+  const FACE = (curve: number, open: number, x: FaceParams['x'] = {}): FaceParams => ({bl: [0, 0, 0], br: [0, 0, 0], lid: [1, 0], pupil: 1, m: [40, curve, open, 0], x});
+  const frames = Array.from({length: 120}, (_, i) => i / 30);
+  const run = (says: PhonemeMouth | PhonemeMouth[], holy: boolean, face: FaceParams) => frames.map((t) => { const q = mouthOf(says, t, holy); return {q, f: applyPhonemeMouth(face, q.m, {holy: q.holy, teeth: q.teeth})}; });
+  const plain = makePhonemeMouth(track), shout = makePhonemeMouth(track, {style: 'strong', amount: 3, teeth: true}), holyPlan = makePhonemeMouth(track, {holy: true, amount: 3, teeth: true});
+  const grin = FACE(14, 12, {teeth: 1, stretch: 1, teethDrop: 0.8});
+  const max = (r: ReturnType<typeof run>, g: (f: FaceParams) => number) => Math.max(...r.map((q) => g(q.f)));
+  ok('says: an ordinary shout opens wide (the test track is loud enough to show a fault)', max(run(shout, false, FACE(3, 0)), (f) => f.m[2]) > 13);
+  for (const [n, pl] of [['a plain plan', plain], ['strong, amount 3, teeth', shout], ['its own holy plan, amount 3, teeth', holyPlan], ['two plans, one a shout', [holyPlan, shout]]] as [string, PhonemeMouth | PhonemeMouth[]][])
+    for (const [fn, face] of [['a calm face', FACE(3, 0)], ['a typed grin with teeth', grin]] as [string, FaceParams][]) {
+      const r = run(pl, true, face), open = max(r, (f) => f.m[2]), curve = max(r, (f) => f.m[1]), tth = max(r, (f) => (f.x?.teeth ?? 0) + (f.x?.stretch ?? 0) + (f.x?.teethDrop ?? 0));
+      ok(`says on a HOLY rig, ${n}, ${fn}: small, no teeth, no grin, in and out of the line`, open <= HOLY_OPEN + 1e-9 && curve <= HOLY_CURVE + 1e-9 && tth === 0 && max(r, (f) => f.x?.funnel ?? 0) < 0.5, `open ${open.toFixed(1)}, curve ${curve.toFixed(1)}, funnel ${max(r, (f) => f.x?.funnel ?? 0).toFixed(2)}`);
+    }
+  ok('says on a HOLY rig still speaks, whatever the plan: the lips part', [plain, shout, holyPlan].every((pl) => max(run(pl, true, FACE(3, 0)), (f) => f.m[2]) > 5));
+  const jumpOf = (r: ReturnType<typeof run>, g: (q: {m: {jaw: number; line: number}}) => number) => Math.max(...r.slice(1).map((q, i) => Math.abs(g(q.q) - g(r[i].q))));
+  const one = run(plain, false, FACE(3, 0)), two = run([makePhonemeMouth(track, {to: 2}), makePhonemeMouth(track, {from: 2})], false, FACE(3, 0));
+  ok('says: two lines of one speaker join without a jump', jumpOf(two, (q) => q.m.line) < jumpOf(one, (q) => q.m.line) + 0.05 && jumpOf(two, (q) => q.m.jaw) < jumpOf(one, (q) => q.m.jaw) + 0.05, `line step ${jumpOf(two, (q) => q.m.line).toFixed(2)}`);
+  ok('says: shut in the pause and after the last sound', [2.3, 3.2, 3.9].every((t) => plain.at(t).jaw < 0.02));
+  ok('says: an empty list and a line that holds no sounds stay shut', mouthOf([], 1.2).m.jaw === 0 && frames.every((t) => mouthOf(makePhonemeMouth(track, {from: 8, to: 9}), t).m.jaw === 0));
 }
 if (process.argv.includes('--table')) console.log('\n' + bibleEmotionTable());
 console.log(fails ? `\n${fails} FAIL` : '\nALL PASS');

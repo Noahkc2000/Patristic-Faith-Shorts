@@ -50,7 +50,7 @@ A WARN is looked at, never only listed: fix the video, or say in one line why it
   of 3 to 5 s nobody changes leg unless the story asks. (certain, as counted in the 1950s)
 - A listener repeats the speaker's big head move, smaller, about 18 frames later, and nods small and quick about a fifth of
   the time, on the speaker's stressed words. (strong; "on stressed words" is our guess)
-- A mouth changes 1 to 2 frames early inside a sentence and 4 to 6 after a silence; no shape under 3 frames; it stays open
+- (With `says=` the rig does this: 1 frame early, open 2 frames before a phrase, shut within 3 after it.) A mouth changes 1 to 2 frames early inside a sentence and 4 to 6 after a silence; no shape under 3 frames; it stays open
   2 to 3 frames after a phrase unless the phrase ends in M, P or B. (strong)
 - Twin arms, measured on our own videos: Goliath re-cut 6 %, Nicholas 36 %, Cana 55 %, the furnace 73 % of screen time.
 

@@ -24,6 +24,7 @@ STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no sc
 # required:        True | False (only if the video has that thing) | 'grep:...' (required only where that is found: a step that is newer than
 #                  the finished videos is asked of the new ones and stays "not used" on the old ones)
 PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
+MOUTH_TRACK = 'grep:src/{v}/**/*.tsx::\\bsays='          # the mouth on the sound (stage 3, 2026-12-25): asked where a person speaks with `says=`
 STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
@@ -78,8 +79,8 @@ STEPS = [
     ('voice', 'C3', 'Word timings from what was heard', '-', 'python tools/stt.py <take>.mp3 voiceover/output/{v}_<take>_words.json', ['any:src/data/{v}_words.json|voiceover/output/{v}*_words.json', 'any:public/audio/{v}*.mp3|voiceover/output/{v}*.mp3|voiceover/output/{v}*.wav|public/{v}/voice.mp3'], True, 'every cut and gesture is keyed to these (timings without a recording are only an estimate)'),
     ('voice', 'C4', 'Choose the takes line by line', 'viral-polish (VOICE_EDITING)', 'python tools/take_picker.py docs/{v}/performance_sheet.json --takes ... --audio ...', ['file:docs/{v}/takes.md'], False,
      'needed when there is more than one take; listen to the LISTEN FIRST lines'),
-    ('voice', 'C5', 'Pauses, pace, lip sync', 'viral-polish', 'python tools/voice_edit_clean.py ...; python tools/qa_pacing.py ...; bash tools/lipsync.sh ...', ['file:src/data/{v}_words.json', 'file:src/data/{v}_mouth.json'], True,
-     'cuts only inside silence; never a time-stretch'),
+    ('voice', 'C5', 'Pauses, pace, lip sync', 'viral-polish', 'python tools/voice_edit_clean.py ...; python tools/qa_pacing.py ...; python tools/mouth_track.py <voice> src/data/{v}_words.json --out src/data/{v}_phones.json', ['file:src/data/{v}_words.json', 'any:src/data/{v}_phones.json|src/data/{v}_mouth.json'], True,
+     'cuts only inside silence; never a time-stretch; make the mouth track again after every re-cut (tools/lipsync.sh cannot run on this PC; older videos have a _mouth.json)'),
     ('voice', 'C6', 'Animatic again with the real voice', 'shot-design', 'npx tsx tools/make_animatic.ts docs/{v}/animatic.json --render', ['look'], True, 'real timings change which shots are too long'),
     # ---------------- D
     ('build', 'D0', 'THE OPENING FIRST: build seconds 0 to 2.5, three versions of the event, judge by eye', 'swipe-stopper (OPENING_GATE) FIRST, HOOK_MASTER_SKILL.md',
@@ -99,6 +100,14 @@ STEPS = [
      ['grep:src/{v}/**/*.tsx::<Lit\\b|lightPlan3?\\(|lampPlans3\\('], True, 'approved by the owner 2026-12-20; never also pass light / rim / formLight by hand'),
     ('build', 'D3', 'Walks, hands, touch, physics, animals from the planners', 'animation-physics (04, 09), tool-handling, motion-lab', 'planRoute / TwoHands plans / TouchScene / bakeAt / planQuad',
      ['grep:src/{v}/**/*.ts*::planRoute|rigProps\\(|TouchScene|bakeAt|planQuad'], False, 'nothing slides, nothing is placed by eye'),
+    ('build', 'D3M', 'A mouth track for every line a person speaks', 'face-acting (the mouth on the sound), apostolic-shorts',
+     'python tools/mouth_track.py public/audio/{v}.mp3 src/data/{v}_words.json --out src/data/{v}_phones.json; then makePhonemeMouth(track, {from, to}) -> <LampRig says={...}>',
+     ['file:src/data/{v}_phones.json', 'grep:src/{v}/**/*.tsx::\\bsays='], False,
+     'only for a person whose OWN words are heard; no viseme= and no speaking= beside it; Christ and the saints get holy (small, calm, no teeth); from/to are caption times, the tool finds the real sounds; the tool names every word it could not place and exits 1 when the words do not seem to belong to the recording; DONE here means the track file exists and a scene says says=, not that every speaker has it'),
+    ('build', 'D3P', 'Things that fall, fly, roll, pour or are pushed: from TrueMotion, and marked', 'animation-physics, motion-lab',
+     'dropAt / tossAt / heavyAt / bodyMoveAt / jetAt (src/engine/physics/TrueMotion.ts) + <PhysMark id kind at floorY /> on each thing',
+     ['grep:src/{v}/**/*.tsx::PhysMark|dropAt\\(|tossAt\\(|heavyAt\\(|bodyMoveAt\\(|jetAt\\('], False,
+     'the time of a fall comes from its height, never typed; a heavy thing strains first and never stops dead; a person leans before rising; a thing without a PhysMark is invisible to the motion check; DONE here means one of the names is in the scene code, not that every thing uses it'),
     ('build', 'D4', 'Camera from the one standard', 'shot-design', 'src/engine/camera/CameraStd.ts', ['grep:src/{v}/**/*.ts*::CameraStd|frameExact|camSpring|springMove'], False, 'every move says why'),
     ('build', 'D5', 'Words on screen from the kit', 'creative-visuals', 'src/engine/words/WordsKit.tsx (VerseCard, KeyWord, LampCaptions)', ['grep:src/{v}/**/*.tsx::WordsKit|VerseCard|LampCaptions'], True, 'sizes are never chosen by eye; place words, faces and key props by .claude/skills/phone-screen/PHONE_CARD.md'),
     ('build', 'D6', 'Sound planned from the scene', 'sound-design, viral-polish, channel-growth', 'planSound + src/engine/sound/Foley.ts; python tools/make_score.py --prompt-file docs/{v}/score_prompt.txt',
@@ -114,6 +123,14 @@ STEPS = [
      'GL=angle node tools/probe_scene.mjs {c} --every 1 --out out/qa/life/{c}_probe.json; python tools/qa_life.py out/qa/life/{c}_probe.json --name {v} --words src/data/{v}_words.json --json out/qa/life/{v}_life.json',
      ['file:out/qa/life/{v}_life.json'], PEOPLE_2027,
      'every shot with people has ONE life plan (shotLife -> alive=); read the rows marked DEAD, LOW and TOO BUSY; open the worst hold the tool names and look at it; DONE here means the check was run, not that the people are alive; it is a warning tool: the picture decides; Christ and the saints stay calm; asked of videos with the people of 2027 (step D1L), an older finished video is not rebuilt for this'),
+    ('qa', 'E2M', 'Mouth check: is every mouth on its sound?', 'face-acting (the mouth on the sound)',
+     'python tools/qa_mouth.py out/qa/life/{c}_probe.json --phones src/data/{v}_phones.json --name {v} --json out/qa/mouth/{v}_mouth.json --strip out/qa/mouth/{v}_strip.png --video out/{v}_v1.mp4',
+     ['file:out/qa/mouth/{v}_mouth.json'], MOUTH_TRACK,
+     'DONE here means the check was run, not that it passed: read its RESULT line. It must print PASS: not late (1 frame at most), opens with the first sound, lips shut on every M B P, shut in pauses, no one-frame shapes, no mouth moving in silence; then READ the strip (each frame with its sound under it), and the owner LISTENS once (Claude cannot hear); uses the every-frame probe of step E2L; an older finished video is not rebuilt for this'),
+    ('qa', 'E2X', 'Motion check: jumps, snaps, slides, falls', 'animation-physics, motion-lab',
+     'python tools/qa_truemotion.py out/qa/life/{c}_probe.json --name {v} --json out/qa/motion/{v}_motion.json',
+     ['file:out/qa/motion/{v}_motion.json'], PEOPLE_2027,
+     'DONE here means the check was run, not that it passed: read its RESULT line. Every FAIL is opened as a picture and fixed (JUMP, SNAP, GLIDE on people; JUMP, TURN, FALL, LINEAR, BRAKE, THROUGH, START, STOP, SLIP on marked things); a WARN is looked at: a moving camera causes some; it cannot see legs bending, water, fire or cloth, and it sees a thing only if the scene marked it (step D3P); uses the every-frame probe of step E2L'),
     ('qa', 'E3', 'All checks in one', 'frame-critic', 'python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx', ['any:out/qa/{v}*_*.txt'], True, 'fix every FAIL and every real WARN; re-render only the changed frames'),
     ('qa', 'E3C', 'The first cut keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py out/qa/{c}_probe.json --words src/data/{v}_words.json --plan docs/{v}/shots.json', ['look'], True,
      'FAIL = the cut leaves the frame-0 person: fix it. NOT MEASURED (a 2D opening, or no cut in the probe) is not a pass: judge the cut by eye. One person = one stage name in every shot'),
@@ -214,14 +231,14 @@ def write_md():
     L = ['# The build checklist: a video from idea to upload', '',
          'Christian channel. Written by `python tools/checklist.py --write-md` from the list inside that tool: change the tool, not this page.',
          'For one video: `python tools/checklist.py <video> --comp <Comp>` prints which steps are DONE, which are MISSING and what comes NEXT.',
-         'A step marked *(if needed)* applies only when the video has that thing. *(new people only)* = needed in every video that says `people="2027"`. LOOK = only a person can judge it.', '']
+         'A step marked *(if needed)* applies only when the video has that thing. *(new people only)* = needed in every video that says `people="2027"`. *(where used)* = needed where the scene code uses it. LOOK = only a person can judge it.', '']
     for sid, title in STAGES:
         L += [f'## {title}', '', '| # | Step | Load | Run | Leaves behind | Remember |', '|---|---|---|---|---|---|']
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
             ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
-            L.append(f"| {n} | {name}{'' if req is True else ' *(new people only)*' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
+            L.append(f"| {n} | {name}{'' if req is True else ' *(new people only)*' if req == PEOPLE_2027 else ' *(where used)*' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',
           '1. No scene code before stage B is done. The animatic costs a minute; a wrong shot costs an hour.',

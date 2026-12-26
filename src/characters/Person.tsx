@@ -91,7 +91,10 @@ export const CharacterStyleContext = React.createContext<{proportion?: Proportio
    *  their own (breath, blinks, resting eyes, a slow head, the weight). `<LampstandStyle life="own">`, src/engine/life/OwnLife.ts */
   lifeLook?: 'own';
   /** read by LampRig only (src/engine/Lampstand.tsx): 'natural' = free arms take a rest attitude, never mirror twins */
-  restLook?: 'natural' | 'calm'}>({});
+  restLook?: 'natural' | 'calm';
+  /** read by LampRig only (stage 3, 2026-12-25, opt-in per shot): 'aged' = a kneel takes a time that goes by the person's age, not
+   *  12 frames for everyone. `<LampstandStyle bodyTime="aged">`, src/engine/physics/TrueMotion.ts */
+  bodyTime?: 'aged'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -430,6 +433,11 @@ export type FaceX = {
    *           (with the readable gaze that arc came loose from the eye: "big" events, the startle) */
   /*  lowMax   the drawn lower lid never rises past this (0 = it stays down: no held squint) */
   lidMax?: number; raiseIn?: number; lowMax?: number;
+  /* the mouth on the sound (stage 3, 2026-12-25), read only when present:
+   *  teethDrop  0..1, opt-in (the mouth on the sound): up to 0.5 the lip line thins so the upper teeth show under the lip (F V: the teeth on
+   *             the lower lip); above 0.5 the teeth also come further down the opening (S Z: the teeth nearly together). Absent = as before.
+   *             Without it the teeth are the thin strip under the upper lip, as before */
+  teethDrop?: number;
 };
 type Face = FaceParams;
 const FACES: Record<Expression, Face> = {
@@ -2488,7 +2496,9 @@ export const Person: React.FC<PersonProps> = ({
     const uL = yL0 + (yU - yL0) * hy + uls, uR = yR0 + (yU - yR0) * hy - uls, dL = yL0 + (yD - yL0) * hy, dR = yR0 + (yD - yR0) * hy;
     const d = `M ${xL} ${yL0} C ${cx0 - w * ax} ${uL} ${cx0 + w * ax} ${uR} ${xR} ${yR0} C ${cx0 + w * ax} ${dR} ${cx0 - w * ax} ${dL} ${xL} ${yL0} Z`;
     const fillK = smooth(open / 2.5);
-    const sw = clean ? 1.5 + 3 * smooth(open / 4) : ((soft ? 9 : 8) + ((6 - (soft ? 9 : 8)) * smooth(open / 6))) * (1 - 0.3 * press * (1 - so));
+    const sw0 = clean ? 1.5 + 3 * smooth(open / 4) : ((soft ? 9 : 8) + ((6 - (soft ? 9 : 8)) * smooth(open / 6))) * (1 - 0.3 * press * (1 - so));
+    // teeth in a small gap (F V, S Z: `teethDrop`) need a thinner lip line, or the ink covers them (absent: the line of before)
+    const sw = X.teethDrop ? sw0 * (1 - 0.5 * Math.min(1, X.teethDrop * 2)) : sw0;
     const midU = 0.125 * (yL0 + yR0) + 0.375 * (uL + uR), midD = 0.125 * (yL0 + yR0) + 0.375 * (dL + dR);
     const tA = Math.min(1, Math.max(X.teeth ?? 0, smooth((curve0 - 6) / 6), str * 0.8)) * smooth((open - 1.5) / 3);
     const tongue = 0.7 * smooth((open - 10) / 8);
@@ -2507,7 +2517,7 @@ export const Person: React.FC<PersonProps> = ({
         {fillK > 0.01 && <clipPath id={`${uid}smm`}><path d={d} /></clipPath>}
         <path d={d} fill={clean ? mixHex(INK, '#3B1512', fillK) : '#3B1512'} fillOpacity={clean ? 1 : fillK} stroke={INK} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round" />
         {fillK > 0.01 && (tA > 0.01 || tongue > 0.01) && <g clipPath={`url(#${uid}smm)`}>
-          {tA > 0.01 && <rect x={xL} y={midU - 6} width={w * 2} height={9 + 3 * so} rx={2} fill={look.face?.teeth?.shade ?? '#F4EEE4'} opacity={tA} />}
+          {tA > 0.01 && <rect x={xL} y={midU - 6} width={w * 2} height={9 + 3 * so + Math.max(0, (X.teethDrop ?? 0) - 0.5) * 2 * Math.max(0, midD - midU)} rx={2} fill={look.face?.teeth?.shade ?? '#F4EEE4'} opacity={tA} />}
           {tA > 0.01 && (look.face?.teeth?.gaps ?? []).map((gp, gi) => <rect key={`tg${gi}`} x={dx + gp * w - 2.6} y={midU - 6} width={5.2} height={10 + 3 * so} fill="#3B1512" opacity={tA} />)}
           {tongue > 0.01 && <ellipse cx={dx} cy={midD - 2} rx={w * 0.55} ry={8} fill="#C2544A" opacity={tongue} />}
         </g>}

@@ -31,7 +31,7 @@ const C = conversation(
 <LampRig look={MARY}  t={t} x={780} y={FY} turn={0.42} flip fl={C.mary} />
 ```
 
-- `words` are the word timings of THAT person's own lines (from the voiceover timings). `cues` is the Rhubarb file.
+- `words` are the word timings of THAT person's own lines (from the voiceover timings). `cues` is the Rhubarb file; in a new video leave `cues` out and give the speaker's rig `says=`.
 - Narration nobody on screen says goes in `{narration: {words}}`: everyone hears it, nobody's mouth moves.
 - `attitude`: `agree` (nods) · `doubt` (few nods, pressed lips) · `awe` (still, brows) · `grief` (slow nods).
   Holy figures get the quiet, dignified one automatically.

@@ -86,7 +86,7 @@ and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argume
   continuous room tone; effects only for visible actions, well under the voice; −14 LUFS, TP ≤ −1; (2026-12-24: the HIDDEN ENDING wins: sound runs to the last frame with a 0.25 s micro-fade) fade before the last frame.
 - Voice glitches = a sentence far faster than the rest (moral v4: 20 vs 12 letters/s). Re-generate ONLY that sentence with
   ElevenLabs (same voice/model, `previous_text`/`next_text`, a few seeds), verify the transcript with STT, splice into the
-  surrounding silence so nothing else moves, update word timings, re-run Rhubarb, keep `voice_v1_original.mp3`.
+  surrounding silence so nothing else moves, update word timings, make the mouth track again (`tools/mouth_track.py`), keep `voice_v1_original.mp3`.
 - Pronunciations: "Nyssa" sent as "Nissa", "Cyril" as "Seerul" (captions keep the real spelling).
 
 ## Toolkit that worked (reuse)
@@ -494,7 +494,7 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   on heads in tight shots.
 - When a close-up camera is already at its clamp (max centre y = 1920 − 960/z), lower the CHARACTER (ground y), not the camera,
   to get the face out from under the captions.
-- qa_lipsync only recognises `viseme={lip(...)}`; a custom lip function (christLip) reads as "no moving mouths" — check that
+- qa_lipsync only recognises `viseme={lip(...)}`; a custom lip function (christLip) or `says=` reads as "no moving mouths" (for `says=` run `tools/qa_mouth.py`) — check that
   shot in a still instead.
 
 ## 2026-12-08 — War video v2 (owner corrections)
@@ -2060,3 +2060,33 @@ are still alike. Outline needs a pose, a prop and a height, which the look alone
   handsBehindBack (the arms end in stumps). A head turn on a person seen from behind does not draw cleanly (`yaw`).
 - A talking hand must not cross the person beside the speaker: leave room, or let the free, camera-side hand talk.
 - In a clip under 10 s one weight shift is normal. Do not read "8.6 a minute" as busy.
+
+## Mouths and physics, stage 3 (2026-12-25): what we learned
+- CAPTION TIMES ARE NOT SOUND TIMES. A caption word begins when the word lights up and can swallow a pause: `"You` began
+  0.45 s before the voice. A mouth made from caption times flapped for 15 frames in silence, and the first version of the
+  NEW mouth lost that same word because it chose its words by caption times too. Use the times of the SOUNDS.
+- A CHECK THAT TRUSTS THE RIG IS BLIND WHERE THE RIG IS WRONG. The mouth check took the line's start from the rig's own
+  flag, so a line that began one word late passed. A blind reviewer saw it ("You hardly opens"). The check now compares
+  the line with the quotation marks in the captions.
+- THE FIRST VERSION PASSED EVERY NUMBER AND STILL HAD FIVE FAULTS a reviewer found on stills: open five frames early,
+  slow to shut, parted through short pauses, too small on loud short vowels, a stark white tooth shape on V. Numbers
+  first, then a reviewer who does not know which side is new, then repair, then the reviewer again.
+- TEETH: the animation books draw F and V with the teeth on the lip. On our mouth it read as "a white sliver". Off.
+- A RE-CUT VOICE NEEDS A NEW MOUTH TRACK. Goliath's cue file was made for an older recording: 4 frames late.
+- `tools/lipsync.sh` cannot run on this PC (it calls `python3` and a Linux Rhubarb). That is probably how the newest
+  videos slid back to word-flapping. The mouth track tool needs neither.
+- THE OLD TUMBLE WAS BETTER THAN THE FIRST NEW FALL. A reviewer preferred the old bag (it tumbled) to the first new one
+  (right time, but it "flew like a sticker along a curve"). True time is not enough: a thrown thing turns, about its own
+  middle, and lies where it lands.
+- A CALM RISE IS NOT AN ALARMED ONE. The plain `bodyMoveAt` rise starts gently; for "he sprang up" use `startled: true`.
+- A FALSE ALARM TEACHES THE CHECK. "Joseph jumps 1.24 m in one frame" was two shots overlapping, the same man drawn
+  twice. Look at the frames before believing a FAIL; then fix the check and add the case to its self-test.
+- THE SIZE OF THE GAIN, said honestly: mouths, large against the three newest videos, small against a Rhubarb mouth made
+  for the right recording. Physics, clear where a thing jumped or snapped, modest elsewhere. What still reads cheap is
+  drawing, not timing: legs that do not bend, a kneel with no lean and no hand, flames that do not rise, a stream with
+  no splash.
+- A PROMISE TESTED ONLY WITH THE PROMISE TYPED TWICE IS NOT TESTED. "`holy` on the rig is enough" was written in five places; the
+  test clips passed `holy` to the rig AND to the line, so nobody saw that the rig alone let a holy mouth open as wide as a shout.
+  Test the guard with the word left out.
+- A SMALL GAIN DOES NOT GO INTO THE ONE WORD. The slower kneel won by "only less bad"; it is per shot.
+- We look at frames. We do not listen. Every delivery with a talking mouth says so, and the owner listens.

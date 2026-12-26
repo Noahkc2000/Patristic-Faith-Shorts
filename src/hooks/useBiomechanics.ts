@@ -356,6 +356,9 @@ export type BalanceOptions = {
   supportLeg?: -1 | 1;
   /** fall height in rig units (default 236 = hips to the ground) */
   fallHeight?: number;
+  /** stage 3 (2026-12-25, opt-in): frames a kneel or a sit-down takes. Default 12, as before. An old body needs more:
+   *  `kneelFramesFor(age)` in src/engine/physics/TrueMotion.ts */
+  stanceFrames?: number;
 };
 
 export type BalanceFrame = {
@@ -444,9 +447,19 @@ export function useBodyBalance(frame: number, fps: number, stance: Stance = 'con
     lean = 15; elbowDeg = 75; spineDeg = 0;
   } else if (s === 'kneel' || s === 'sit') {
     // hips compress over 12 frames (10–14); the torso hinges forward 15–20° during the descent, then straightens
-    const u = clamp((frame - st0) / 12);
+    const u = clamp((frame - st0) / (o.stanceFrames ?? 12));
     descent = easeInOutSine(u);
     hinge = 18 * Math.sin(Math.PI * u);
+    if (o.stanceFrames !== undefined && s === 'kneel') {
+      // a kneel with its own time (stage 3) goes down as a person does, in TWO moves and never at one even speed: down onto
+      // the first knee (the legs brake, so it slows before the knee meets the ground), a short catch with the weight on that
+      // knee, then the second knee. No bounce at the bottom. The trunk leans in as the first knee goes down (from rest: no
+      // jump on the first frame), STAYS leaning through the catch, and straightens only while the second knee goes down,
+      // always more slowly than the body sinks: so the head never comes up on the way down (measured on the probe).
+      const sm5 = (x: number) => { const q = clamp(x); return q * q * q * (q * (q * 6 - 15) + 10); };
+      descent = 0.55 * sm5(u / 0.55) + 0.45 * sm5((u - 0.63) / 0.37);
+      hinge = 12 * (sm5(u / 0.45) - sm5((u - 0.63) / 0.37));
+    }
     bodyDy = (s === 'kneel' ? 104 : 130) * descent;
     hipX *= 1 - descent; pelvisDeg *= 1 - descent; shoulderDeg *= 1 - descent; spineDeg *= 1 - descent;
   } else if (s === 'flinch' && actionTrigger !== undefined) {

@@ -1,0 +1,163 @@
+MOUTHS AND PHYSICS (stage 3 of the character upgrade), 2026-12-25: skill text for mouths on the sound and for true motion.
+APPROVED by the independent reviewer of stage 3, with corrections (docs/research/CHARACTERS_2026-12/03_verify.md). Install THIS
+file, not mouth_physics.fix.txt:
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/03_skill_fixes/mouth_physics.APPROVED.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/03_skill_fixes/mouth_physics.APPROVED.fix.txt
+Four blocks, all `append` (nothing existing is replaced). The old lines that stage 3 makes untrue are listed, with their new
+wording, in 03_verify.md section 9: change those by hand in the same go, or the skills will say two things.
+KNOWN from stages 1 and 2: the tool's ALLOWED list may refuse these paths. Then add the files to ALLOWED in
+tools/apply_skill_fixes.py, or paste each block by hand at the end of its file:
+  .claude/skills/face-acting/SKILL.md
+  .claude/skills/animation-physics/SKILL.md
+  .claude/skills/apostolic-shorts/SKILL.md
+  .claude/skills/apostolic-shorts/LESSONS.md
+Proof clips: comps `MouthClip` and `PhysicsClip`, files in out/characters/stage3/clips/. Report:
+docs/research/CHARACTERS_2026-12/03_MOUTH_PHYSICS_REPORT.md. Research: 03_MOUTH_PHYSICS_RESEARCH.md. Diagnosis:
+03_MOUTH_PHYSICS_DIAGNOSIS.md.
+
+
+### append | .claude/skills/face-acting/SKILL.md | MOUTH-1 the mouth on the sound
+<<<<<<< TEXT
+
+## The mouth on the sound (stage 3, 2026-12-25): every NEW video, every person whose own words are heard
+Measured on the finished videos: the three newest (Daniel, Cana, Furnace) opened the mouth "in the middle of each caption
+word". The mouths ran 1 to 4.5 frames late, flickered (8 to 17 one-frame shapes a line), and in Cana a mouth flapped for
+15 frames before the voice, because a caption word can begin long before its sound. The older Rhubarb mouths were mostly within
+a frame. So: NEVER make a mouth from caption word times (`visemeAt(t, from, to)` is the old way; it stays in the finished
+videos and goes into no new one).
+
+THE WAY NOW (opt-in, per speaker, per line):
+1. Make the sound track once per voice file (free, on this PC, no key):
+   `python tools/mouth_track.py <voice.mp3 or .wav> <words.json> --out src/data/<video>_phones.json`
+   It names every word it could not place ("spread" = a guess): look at those on a strip. It WARNS and exits 1 when the words
+   do not seem to belong to the recording: then check both files first. Hard names: `tools/mouth_words.json`.
+   Re-run it whenever the voice file is re-cut (Goliath's mouths ran 4 frames late because its cue file was made for an
+   older recording).
+2. In the scene, one line of one speaker:
+   `import {makePhonemeMouth, type PhoneTrack} from '../engine/face/PhonemeMouth';`
+   `const S = makePhonemeMouth(phones as unknown as PhoneTrack, {from: <first sound>, to: <last sound>});`   (once, outside the component)
+   `<LampRig ... says={S} />`   (several lines of the same person: `says={[S1, S2]}`)
+   `from` / `to` are seconds of the RECORDING and must hold the WHOLE quote, first word to last. Do NOT also pass
+   `viseme` or `talking`. Everyone else gets nothing and stays shut.
+3. Styles: `style: 'calm' | 'plain' | 'strong'` (a shout, a scoff: 'strong'). A figure with `holy` on the rig gets the small
+   calm mouth whatever the line asks: lips that part, never teeth, no grin, never wide or round. Pass `holy: true` to
+   `makePhonemeMouth` too: the shapes are then made small from the start, not cut down.
+4. TEETH ARE OFF in this mouth. `teeth: true` on a line draws the upper teeth on F V S Z; a blind reviewer called them
+   "a stark white sliver". Do not use it without the owner's yes.
+5. Check every draft with a talking mouth (checklist step E2M):
+   `GL=angle node tools/probe_scene.mjs <Comp> --every 1 --scale 0.2 --out out/qa/life/<Comp>_probe.json`
+   `python tools/qa_mouth.py out/qa/life/<Comp>_probe.json --phones src/data/<video>_phones.json --name <video> --json out/qa/mouth/<video>_mouth.json --strip out/qa/mouth/<video>_strip.png --video <draft.mp4>`
+   (Run the probe without `--every 1` and it proves nothing about mouths.) Read the RESULT line: a written report is not a pass.
+   It fails a line that is late (over 1 frame), early (over 3), does not follow the sounds, opens over 3.75 frames
+   before the first sound, is still open over 5 frames after the last, has open lips on M B P, never shuts in a pause, has a
+   one-frame shape, talks in silence, is shorter than its quote, or runs on into the narrator's words after it (give
+   `to` the time of the quote's LAST sound). A row "LOOK: a quoted line is heard and no mouth
+   speaks it" means: people are in the picture while a quote plays; if the speaker is one of them, the mouth must move.
+   Then LOOK at the strip: every frame of the mouth with its sound under it. The check cannot hear, and neither can you:
+   say so in the delivery ("I looked at frames, I did not listen"), and never write that a mouth matches "exactly".
+
+What it does, so nobody types it by hand: shut on M B P for two frames at least; a narrow tucked mouth on F V; round
+and narrow for OO, W, OH, starting early; T D N K G L take the lips of the vowel beside them, and T D N dip the jaw
+between two vowels (the beat of the word); a stressed vowel opens wider and a loud one wider still; the mouth runs
+25 ms early; it opens two frames before the first sound of a phrase, is shut within three frames of the last, and is
+shut in a pause of four frames or more; no one-frame shapes.
+The table is ONE file for the rig and the check: `src/data/mouth_shapes.json`.
+
+Limits, said plainly: the aligner (PocketSphinx) has no published accuracy figure. Checked on 54 S and SH sounds found in
+the recording itself: about half a frame off, worst 3.8 frames; vowels were not checked that way. Measured on three finished
+clips, dark mouth against the sound: the old mouths 1.5 frames late (fit 0.21), the new half a frame early (0.63).
+Three blind reviewers each picked this mouth over the old one on the same six test lines; the last one
+would ship it "with small faults": a run of small sounds ("-ne until", "even if He") is one small shape for 10 to 13
+frames, and some loud short vowels stay small. Look for both on the strip; `style: 'strong'` or `amount` helps a shout. A holy mouth is small on purpose and may be hard to see at phone size in a full-figure shot:
+give a holy speaker a closer shot for the line, never a bigger mouth. Rhubarb mouths (`viseme` from a cue file made
+for THIS recording) are still allowed; they are mostly on the sound within a frame but swap whole drawings.
+>>>>>>> END
+
+
+### append | .claude/skills/animation-physics/SKILL.md | PHYS-1 true motion
+<<<<<<< TEXT
+
+## True motion (stage 3, 2026-12-25): the time comes from the height and the weight, never from a typed number
+Looked at 13 finished videos: 109 things that move, 65 with a fault (12 of those unsure). The habits behind them: a fall time typed by hand
+(`land = 0.16`), one ease curve standing in for every force, people who go up and down like a lift, a walk speed in the
+wrong unit, gravity softened by hand. For every NEW video use `src/engine/physics/TrueMotion.ts`:
+
+| The thing | Use | What it gives |
+|---|---|---|
+| Falls, is dropped, lands | `dropAt(t, {from, floorY, rest, mat, spin, restAngles})` | the fall time from the height (1 m = about 14 frames), a bounce as the material does (`metal`, `clay`, `stone`, `wood`, `sack`, `cloth`, `body`: craft numbers), a rock onto a face it can lie on, then still |
+| Is thrown from A to B | `tossAt(t, {from, to, apex})` | a true arc; READ its `T`, never type the flight time |
+| Heavy: pushed, rolled, dragged | `heavyAt(t, {...})` | it strains first, starts slowly, moves in heaves (the speed swells and sinks about once a second; drive the pushers' lean with `effort`) and stops slowly. A tonne of stone takes seconds: plan the shot for that, or cut into the move. Draw the people who push |
+| A person sits, kneels, gets up | `bodyMoveAt(t, {travel, kind, age, pace})` | the lean before the rise, the braking on the way down, slower with age. `startled: true` = he springs up: a flinch, then fast, about 10 frames, never 4 |
+| The rig's own kneel | 12 frames for everyone. PER SHOT: `kneelFrames={kneelFramesFor(age)}` on the LampRig | 24 frames for an adult, 31 at sixty, 40 at eighty, 18 for a child, in two moves, no bounce. NOT clearly better: for about eight frames the robe already kneels while the head is still up (a stretched figure). Look at those frames, or cut in when the person is down. Someone who kneels from frame 0 needs an `actionAt` far enough before 0 (`-2`) |
+| A poured or spilled stream | `jetAt({from, speed, angle, toY})` | the head of the stream travels, the stream curves, the tail falls away when the pour stops |
+
+Rules that go with it:
+- A thing in the air turns about its own MIDDLE, and it lies where it lands. A bag of coins that lands on its side does
+  not stand up. Nothing snaps to a tidy angle on the landing frame.
+- Give every falling or pushed thing a `<PhysMark id kind at rot floorY half />` (src/engine/physics/PhysMark.tsx).
+  Without a mark the check cannot see it.
+- `walkSpeed` is in rig units a second (400 = 1 m): give it the speed the body really travels (a body that covers 285
+  units a second gets 285), never 0.8 or 1.2 as if it were metres. Better: plan the walk with `planRoute` (kit F).
+- `engine/PhysicsEngine.ts` assumes 300 units a metre; the channel uses 400. Pass your scale or use TrueMotion.
+- Changed TrueMotion.ts? `npx tsx src/engine/physics/qa_truemotion.ts` must print ALL PASS.
+- Check every draft (checklist step E2X): the every-frame probe, then `python tools/qa_truemotion.py out/qa/life/<Comp>_probe.json --name <video> --json out/qa/motion/<video>_motion.json`.
+  FAIL = a jump, a turn of over 90 degrees in one frame, a heavy thing at speed on its first frame, a person who travels
+  without walking, a fall at the wrong gravity. WARN = look (a camera move causes many). It cannot see legs that do
+  not bend, flames, water or cloth: those are for your eyes.
+
+What TIMING does NOT give (drawing work, still open): the slower kneel has only a small lean and no hand to the
+ground, and the robe changes its drawing on the first frame; the body rises as one piece with no push from the hands;
+big flames sway and do not rise; a stream is one even line with no splash. Say these in the delivery when a shot shows
+them, and stage the shot so they are not the subject.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | MP-1 mouths and motion in a new video
+<<<<<<< TEXT
+
+## Mouths on the sound and true motion (stage 3, 2026-12-25): three duties in every NEW Christian video
+1. A person whose own words are heard: `says={makePhonemeMouth(...)}` from a sound track made by
+   `tools/mouth_track.py`. Never a mouth from caption times. The line holds the whole quote. (face-acting, "The mouth on
+   the sound"; checklist steps D3M and E2M.)
+2. A quote that is heard while its speaker is in the picture and the mouth is not covered: the mouth moves. The check
+   lists these as LOOK rows (Cana 0:16, "They have no wine", was one).
+3. Anything that falls, is thrown, pushed, poured, and anyone who sits or gets up by the scene's own numbers: `TrueMotion.ts`,
+   and a `PhysMark` on each thing, never a typed time or a bare ease curve. (animation-physics, "True motion"; checklist steps D3P and E2X.)
+Nothing here comes by itself with `<LampstandStyle people="2027">`: it is all per line or per shot, also the slower kneel.
+Nothing is proven to hold viewers; it removes moments that looked cheap.
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | MP-2 lessons
+<<<<<<< TEXT
+
+## Mouths and physics, stage 3 (2026-12-25): what we learned
+- CAPTION TIMES ARE NOT SOUND TIMES. A caption word begins when the word lights up and can swallow a pause: `"You` began
+  0.45 s before the voice. A mouth made from caption times flapped for 15 frames in silence, and the first version of the
+  NEW mouth lost that same word because it chose its words by caption times too. Use the times of the SOUNDS.
+- A CHECK THAT TRUSTS THE RIG IS BLIND WHERE THE RIG IS WRONG. The mouth check took the line's start from the rig's own
+  flag, so a line that began one word late passed. A blind reviewer saw it ("You hardly opens"). The check now compares
+  the line with the quotation marks in the captions.
+- THE FIRST VERSION PASSED EVERY NUMBER AND STILL HAD FIVE FAULTS a reviewer found on stills: open five frames early,
+  slow to shut, parted through short pauses, too small on loud short vowels, a stark white tooth shape on V. Numbers
+  first, then a reviewer who does not know which side is new, then repair, then the reviewer again.
+- TEETH: the animation books draw F and V with the teeth on the lip. On our mouth it read as "a white sliver". Off.
+- A RE-CUT VOICE NEEDS A NEW MOUTH TRACK. Goliath's cue file was made for an older recording: 4 frames late.
+- `tools/lipsync.sh` cannot run on this PC (it calls `python3` and a Linux Rhubarb). That is probably how the newest
+  videos slid back to word-flapping. The mouth track tool needs neither.
+- THE OLD TUMBLE WAS BETTER THAN THE FIRST NEW FALL. A reviewer preferred the old bag (it tumbled) to the first new one
+  (right time, but it "flew like a sticker along a curve"). True time is not enough: a thrown thing turns, about its own
+  middle, and lies where it lands.
+- A CALM RISE IS NOT AN ALARMED ONE. The plain `bodyMoveAt` rise starts gently; for "he sprang up" use `startled: true`.
+- A FALSE ALARM TEACHES THE CHECK. "Joseph jumps 1.24 m in one frame" was two shots overlapping, the same man drawn
+  twice. Look at the frames before believing a FAIL; then fix the check and add the case to its self-test.
+- THE SIZE OF THE GAIN, said honestly: mouths, large against the three newest videos, small against a Rhubarb mouth made
+  for the right recording. Physics, clear where a thing jumped or snapped, modest elsewhere. What still reads cheap is
+  drawing, not timing: legs that do not bend, a kneel with no lean and no hand, flames that do not rise, a stream with
+  no splash.
+- A PROMISE TESTED ONLY WITH THE PROMISE TYPED TWICE IS NOT TESTED. "`holy` on the rig is enough" was written in five places; the
+  test clips passed `holy` to the rig AND to the line, so nobody saw that the rig alone let a holy mouth open as wide as a shout.
+  Test the guard with the word left out.
+- A SMALL GAIN DOES NOT GO INTO THE ONE WORD. The slower kneel won by "only less bad"; it is per shot.
+- We look at frames. We do not listen. Every delivery with a talking mouth says so, and the owner listens.
+>>>>>>> END

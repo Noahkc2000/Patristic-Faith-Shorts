@@ -253,3 +253,29 @@ Reasons and undo: `docs/decisions/PENDING_SWITCHES.md` (top). Proof clips: comp 
 
 What this stage did NOT solve, so nobody claims it: the chest does not turn with the head, the back does not bend,
 robes do not swing, hands hold one shape, the face has a small range. Those are drawing work on the rig.
+
+## Added 2026-12-25 (stage 3): mouths on the sound, and true motion
+
+Measured first (`docs/research/CHARACTERS_2026-12/03_MOUTH_PHYSICS_DIAGNOSIS.md`). Reasons and what stays off:
+`docs/decisions/PENDING_SWITCHES.md` ("Added by stage 3"). Proof clips: comps `MouthClip` and `PhysicsClip`, files in
+`out/characters/stage3/clips/`. Report: `docs/research/CHARACTERS_2026-12/03_MOUTH_PHYSICS_REPORT.md`.
+Finished videos keep what they have.
+
+| Topic | Before | **Now (wins)** |
+|---|---|---|
+| The mouth of a person whose own words are heard | the three newest videos: open and shut in the middle of each caption word (`visemeAt(t, from, to)`); older ones: Rhubarb cues swapped drawing by drawing | **Made from the SOUNDS of the recording, per line:** `python tools/mouth_track.py <voice> <words.json> --out src/data/<video>_phones.json`, then `makePhonemeMouth(phones, {from, to})` -> `<LampRig says={...}>`. Never a mouth from caption word times in a new video. A Rhubarb cue file made for THIS recording is still allowed |
+| The line of a mouth | from caption times | `from` / `to` hold the WHOLE quote, first sound to last. A caption word can begin long before its sound |
+| A re-cut voice | the old cue file kept | **Make the mouth track again** for the new file |
+| Teeth in a talking mouth | the old round mouth shows a tooth bar | **None.** The new mouth draws no teeth. `teeth: true` exists and waits for the owner's yes |
+| A holy speaker | a softer word-flap | The small calm mouth when the figure has `holy`, whatever the line asks: lips that part, no teeth, no grin, never wide or round. The reverence guard still wins |
+| A quote heard while its speaker is in the picture | sometimes a still mouth | The mouth moves, unless it is covered (a finger on the lips). The check lists these as LOOK rows |
+| Checking mouths | by eye | **Checklist step E2M** wherever `says=` is used: the every-frame probe, then `python tools/qa_mouth.py`, then LOOK at the strip. Say in the delivery that frames were looked at and nobody listened |
+| A fall, a throw, a push, a pour | a typed time (`land = 0.16`), one ease curve for every force | **The time comes from the height and the weight:** `dropAt`, `tossAt`, `heavyAt`, `jetAt` in `src/engine/physics/TrueMotion.ts`, with a `<PhysMark>` on the thing. A thing in the air turns about its own middle and lies where it lands |
+| A person who sits, kneels or gets up by a scene's own numbers | the whole figure shifted on an ease curve, any age | `bodyMoveAt` (lean first, slower with age; `startled: true` when he springs up) |
+| The rig's own kneel (`pose="kneel"`) | 12 frames for everyone | **Still 12 frames; the slower one is PER SHOT:** `kneelFrames={kneelFramesFor(age)}` (24 for an adult, 31 at sixty, 40 at eighty, 18 for a child; two moves, no bounce). It does NOT come with the word: not clearly better, and the robe shows a stretched figure for about eight frames. Look at those frames before using it, or cut in when the person is already down |
+| `walkSpeed` | 0.8, 1.2 typed as if metres | Rig units a second (400 = 1 m). Better: `planRoute` |
+| Checking motion | - | **Checklist step E2X** for every `people="2027"` video: `python tools/qa_truemotion.py <every-frame probe>`. FAIL is looked at on the picture before it is believed |
+
+What this stage did NOT solve, so nobody claims it: the slower kneel has two moves but only a small lean, no
+hand to the ground and a robe that changes its drawing on the first frame; a body rises as one piece; big flames sway and do not rise; a stream has no splash; robes do not swing in a run or a
+fall. Those are drawing work.

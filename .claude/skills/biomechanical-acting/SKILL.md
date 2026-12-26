@@ -78,7 +78,7 @@ Maintain grounded anatomical silhouettes across all stances:
 - **Rig arm limits still win:** the 2D `<Person>` arms stay `ikLimited` (shoulder ≤ 60° except BIG_POSES, elbows down,
   0–145° bend); the joint stagger and overshoot are applied to the TARGETS, never past these limits.
 - **Voice coupling:** on the Christian channel the narration is the narrator's voice — audio-driven nods/jaw apply to a
-  character only while THEIR OWN quoted words play (Rhubarb visemes stay the mouth source); listeners get reactions + idle life.
+  character only while THEIR OWN quoted words play (the mouth source in a new video is `says=`, face-acting); listeners get reactions + idle life.
 - **Pre-render check (add to every audit):** brows peak in 3–5 frames · blinks close faster than they open · a blink on every
   fast head turn > 20° · eyes snap, then hold · the face changes 4–8 frames before a character's line · pelvis moves before
   shoulders · no limb chain moving on one frame · hands on arcs · standing figures in contrapposto with a weight shift every 4–6 s.

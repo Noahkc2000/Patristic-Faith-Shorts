@@ -105,7 +105,7 @@ skill_router hook shows the rows for each request — use every row that applies
    (letters/s); a sentence far faster than the rest sounds glitchy → re-generate just that sentence (LESSONS: Voice).
    Frame numbers for phrases: `node tools/key_frames.mjs "crash down@0.5"` (it reads Episode 1 unless you set
    `WORDS=src/data/<name>_words.json`). The older path `python3 tools/sync_voiceover.py <episode>` → copies MP3 to `public/audio/` and timings to `src/data/`. (Here: `python`.)
-4. **Lip sync** — `tools/lipsync.sh public/<name>/voice.mp3 voiceover/scripts/<name>.txt src/data/<name>_mouth.json` → `viseme`.
+4. **Lip sync** (2026-12-25) — `python tools/mouth_track.py <voice> src/data/<name>_words.json --out src/data/<name>_phones.json`, then `makePhonemeMouth` → `<LampRig says={...}>` (the section "Mouths on the sound" below). `tools/lipsync.sh` cannot run on this PC.
 5. **Shot list** (`shotlist.yaml`) + the retention audit table (ENGAGEMENT_PLAYBOOK §4; the card `docs/ideas/SCRIPT_AND_HOOK_CARD.md` wins where they differ): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
    character: `emotion` (a reference name below), `intensity`, `reason` (MANDATORY, from the narration line), `gaze`,
    `gesture`, `speaking`. Run the **director pass** (§2.4) and show the owner the table.
@@ -566,3 +566,14 @@ const L = shotLife({from: tl.at('phrase'), until: tl.at('next phrase'),
   the worst hold it names and LOOK. The opposite fault is as bad: nothing twitchy, nothing busy, a few clear moves with
   rests between. The score is a warning. The picture decides. DONE in the checklist only means the check was run.
 Still OFF and why: docs/decisions/PENDING_SWITCHES.md (top) and docs/RULES_CURRENT.md ("Added 2026-12-25 (life stage 2)").
+
+## Mouths on the sound and true motion (stage 3, 2026-12-25): three duties in every NEW Christian video
+1. A person whose own words are heard: `says={makePhonemeMouth(...)}` from a sound track made by
+   `tools/mouth_track.py`. Never a mouth from caption times. The line holds the whole quote. (face-acting, "The mouth on
+   the sound"; checklist steps D3M and E2M.)
+2. A quote that is heard while its speaker is in the picture and the mouth is not covered: the mouth moves. The check
+   lists these as LOOK rows (Cana 0:16, "They have no wine", was one).
+3. Anything that falls, is thrown, pushed, poured, and anyone who sits or gets up by the scene's own numbers: `TrueMotion.ts`,
+   and a `PhysMark` on each thing, never a typed time or a bare ease curve. (animation-physics, "True motion"; checklist steps D3P and E2X.)
+Nothing here comes by itself with `<LampstandStyle people="2027">`: it is all per line or per shot, also the slower kneel.
+Nothing is proven to hold viewers; it removes moments that looked cheap.

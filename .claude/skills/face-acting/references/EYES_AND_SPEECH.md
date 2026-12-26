@@ -21,7 +21,7 @@ Research and sources: `docs/research/MASTERY_2026-12/03_FACES.md` (§1, §3). En
    rubber ball, and no catchlight slit stays visible.
 
 ## Mouth while talking
-7. Use the continuous mouth: `mouth: {cues, mode: 'continuous'}` in makeFaceLife + the AU layer (`smooth`), and do NOT
+7. (2026-12-25: a NEW video uses `says={makePhonemeMouth(...)}`, face-acting SKILL.md, last section; it replaces the cues here.) Otherwise the continuous mouth: `mouth: {cues, mode: 'continuous'}` in makeFaceLife + the AU layer (`smooth`), and do NOT
    pass `viseme`. The jaw opens, the LOWER lip rides down with it, the upper lip mostly stays; rounding (oo, w) starts
    ~110 ms early; M/B/P close fully for ≥ 2 frames; a pause relaxes the lips, never snaps them shut.
 8. Teeth show only through the opening and only when the sound or the feeling shows them (B/C/D visemes, a big smile,

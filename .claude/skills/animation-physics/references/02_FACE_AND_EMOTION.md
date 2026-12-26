@@ -190,7 +190,7 @@ eyes on the speaker/task, blinks 8–12/min, breathing visible, small weight shi
 - Body: still, breathing slow and deep, hands at the chest/on a surface/raised in orans (file 05).
 
 ## Part D — Speech and the mouth
-- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Mouth while talking"; still true: only on the character's own words; what changed is HOW: the continuous mouth, never `viseme` as well): Mouths move ONLY on that character's own words (Rhubarb visemes A–H, X; channel rules decide who speaks).
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Mouth while talking"; still true: only on the character's own words; what changed is HOW: the continuous mouth, never `viseme` as well; since 2026-12-25 `says=` in new videos): Mouths move ONLY on that character's own words (channel rules decide who speaks).
 - The jaw leads: open vowels (A, E) drop the jaw; O/U round and push the lips forward; M/B/P close the lips completely
   (and they must close — a missing "M" closure is the most visible lip-sync error); F/V put the lower lip under the top
   teeth; L/TH show the tongue tip behind the teeth.

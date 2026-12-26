@@ -1,0 +1,221 @@
+{
+"gol": [
+{
+"start": 26.9,
+"end": 27.2,
+"value": "B"
+},
+{
+"start": 27.2,
+"end": 27.28,
+"value": "C"
+},
+{
+"start": 27.28,
+"end": 27.41,
+"value": "A"
+},
+{
+"start": 27.41,
+"end": 27.47,
+"value": "C"
+},
+{
+"start": 27.47,
+"end": 27.52,
+"value": "B"
+},
+{
+"start": 27.52,
+"end": 27.59,
+"value": "C"
+},
+{
+"start": 27.59,
+"end": 27.8,
+"value": "B"
+},
+{
+"start": 27.8,
+"end": 28.15,
+"value": "E"
+},
+{
+"start": 28.15,
+"end": 28.29,
+"value": "C"
+},
+{
+"start": 28.29,
+"end": 28.46,
+"value": "B"
+},
+{
+"start": 28.46,
+"end": 28.62,
+"value": "F"
+},
+{
+"start": 28.62,
+"end": 28.66,
+"value": "E"
+},
+{
+"start": 28.66,
+"end": 28.85,
+"value": "C"
+},
+{
+"start": 28.85,
+"end": 28.92,
+"value": "A"
+},
+{
+"start": 28.92,
+"end": 28.98,
+"value": "B"
+},
+{
+"start": 28.98,
+"end": 29.06,
+"value": "A"
+},
+{
+"start": 29.06,
+"end": 29.13,
+"value": "B"
+},
+{
+"start": 29.13,
+"end": 29.19,
+"value": "F"
+},
+{
+"start": 29.19,
+"end": 30.11,
+"value": "B"
+},
+{
+"start": 30.11,
+"end": 30.25,
+"value": "A"
+},
+{
+"start": 30.25,
+"end": 30.29,
+"value": "B"
+},
+{
+"start": 30.29,
+"end": 30.4,
+"value": "C"
+},
+{
+"start": 30.4,
+"end": 30.89,
+"value": "B"
+},
+{
+"start": 30.89,
+"end": 30.9,
+"value": "X"
+}
+],
+"cana": [
+{
+"start": 25.2,
+"end": 25.28,
+"value": "A"
+},
+{
+"start": 25.28,
+"end": 25.37,
+"value": "B"
+},
+{
+"start": 25.37,
+"end": 25.94,
+"value": "X"
+},
+{
+"start": 25.94,
+"end": 26.07,
+"value": "F"
+},
+{
+"start": 26.07,
+"end": 26.14,
+"value": "C"
+},
+{
+"start": 26.14,
+"end": 26.21,
+"value": "G"
+},
+{
+"start": 26.21,
+"end": 26.35,
+"value": "C"
+},
+{
+"start": 26.35,
+"end": 26.43,
+"value": "A"
+},
+{
+"start": 26.43,
+"end": 26.57,
+"value": "B"
+},
+{
+"start": 26.57,
+"end": 26.64,
+"value": "C"
+},
+{
+"start": 26.64,
+"end": 26.92,
+"value": "F"
+},
+{
+"start": 26.92,
+"end": 26.99,
+"value": "B"
+},
+{
+"start": 26.99,
+"end": 27.06,
+"value": "F"
+},
+{
+"start": 27.06,
+"end": 27.13,
+"value": "C"
+},
+{
+"start": 27.13,
+"end": 27.55,
+"value": "B"
+},
+{
+"start": 27.55,
+"end": 27.62,
+"value": "C"
+},
+{
+"start": 27.62,
+"end": 27.9,
+"value": "D"
+},
+{
+"start": 27.9,
+"end": 28.04,
+"value": "E"
+},
+{
+"start": 28.04,
+"end": 28.6,
+"value": "X"
+}
+]
+}

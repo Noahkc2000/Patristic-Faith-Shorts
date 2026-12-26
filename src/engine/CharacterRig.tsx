@@ -44,7 +44,7 @@ import React from 'react';
 import {LitContext} from './light/LitContext';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {ActingPerson, ActingPersonProps, actingAt, Cue} from './FacialActingController';
-import {ikLimited, HandKind, Pose} from '../characters/Person';
+import {ikLimited, HandKind, Pose, type FaceParams} from '../characters/Person';
 import {KNEEL_DROP} from '../prayer/PrayerProps';
 import {useFacialPhysics, useBodyBalance, useGestureArc, toActingEmotion, BioEmotion, Stance} from '../hooks/useBiomechanics';
 import {useScene} from './SceneWrapper';
@@ -134,13 +134,22 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
   /** the scene light for this character (overrides the surrounding SceneWrapper's) — in 3D sets use
       `paintedCharLight(preset, camera)` from PaintedLight so the rim/form light match the 3D key light */
   light?: {color: string; angle: number; strength: number};
+  /** THE MOUTH ON THE SOUND (stage 3, 2026-12-25, opt-in): written into the finished face LAST, after the acting, the
+   *  performance and the face engines, so a speaker's own words always reach the mouth. Set by `<LampRig says=...>`
+   *  (src/engine/face/PhonemeMouth.ts). Absent = nothing changes. */
+  mouthPost?: (face: FaceParams) => FaceParams;
+  /** stage 3 (2026-12-25, opt-in): frames the kneel (pose="kneel") takes. Default 12, as before. Per shot:
+   *  `kneelFramesFor(age)`; `<LampstandStyle bodyTime="aged">` sets it from the person's age. */
+  kneelFrames?: number;
 };
 
 export const CharacterRig: React.FC<CharacterRigProps> = ({
   lift = 0, shadow: shadowIn = true, feetHidden = false, shadowOpacity: shadowOpacityIn, rim: rimIn, rimWidth: rimWidthIn, breathe = true, blinks = true, darts = true,
   weight = true, follow = true, snap = true, motion, plane = 1, formLight: formLightIn, formDepth: formDepthIn, formEdge: formEdgeIn, bounce: bounceIn, lightWrap: lightWrapIn, light: lightIn,
-  acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, kneelLegs, kneelTip = 0, kneelCaps = true, ...p
+  acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, kneelLegs, kneelTip = 0, kneelCaps = true, mouthPost, kneelFrames, ...p
 }) => {
+  /** the speaker's mouth goes on after whatever wrote the face before it (without `mouthPost` this returns its argument untouched) */
+  const post = (fp?: (face: FaceParams) => FaceParams) => (mouthPost ? (fp ? (face: FaceParams) => mouthPost(fp(face)) : mouthPost) : fp);
   const shadow = shadowIn && !feetHidden;
   // LIGHT PLAN (opt-in, T21): inside a <Lit> wrapper the plan supplies what the props leave out; with no plan the old defaults stand
   const lit = React.useContext(LitContext);
@@ -174,7 +183,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
   const actF = (actionAt ?? 0.3) * fps;
   const side = pointHand === 'l' ? -1 : 1;                              // in the rig's own (unflipped) frame
   const trig = stance === 'gesturePoint' || stance === 'flinch' || stance === 'kneel' ? actF : undefined;
-  const balance = (fr: number) => useBodyBalance(fr, fps, stance, trig, {seed, holy, supportLeg: (side * (p.flip ? -1 : 1)) as -1 | 1, stanceStart: stance === 'walk' ? (actionAt ?? 0) * fps : actF});
+  const balance = (fr: number) => useBodyBalance(fr, fps, stance, trig, {seed, holy, supportLeg: (side * (p.flip ? -1 : 1)) as -1 | 1, stanceStart: stance === 'walk' ? (actionAt ?? 0) * fps : actF, ...(kneelFrames ? {stanceFrames: kneelFrames} : {})});
   const B = bio ? balance(frame) : undefined;
   const lean = (b: ReturnType<typeof balance>) => (b.hipX / 9) * 1.0;      // body leans over the weight foot (deg, screen space)
   const sgnFlip = p.flip ? -1 : 1;
@@ -359,7 +368,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           const look = p.look;
           const shade = look.robeShade ?? '#00000040';
           const torso = `translate(0 ${drop}) translate(${x} ${hipY - drop}) scale(1 ${1 - 0.1 * hingeK}) translate(${-x} ${-(hipY - drop)})`;
-          const common = {...p, autoPose: false, pose: rigPose, x, y: y - lift, t, life, facePost: F?.apply, headAdd, pitch: (p.pitch ?? 0) + pitchAdd,
+          const common = {...p, autoPose: false, pose: rigPose, x, y: y - lift, t, life, facePost: post(F?.apply), headAdd, pitch: (p.pitch ?? 0) + pitchAdd,
             hands: p.hands ?? handsBio, handShape: p.handShape ?? shapeBio, hideBelow: true} as const;
           const KL = kneelLegs && look.short;
           const tipT = KL && kneelTip ? `rotate(${kneelTip} ${x} ${y - 24 * scale})` : '';
@@ -403,8 +412,8 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           );
         })() : (
           <ActingPerson {...p} acting={cues} holy={holy} pose={rigPose} x={x} y={y - lift} t={t} life={life}
-            {...(B ? {autoPose: stance === 'gesturePoint' || stance === 'flinch' ? false : p.autoPose ?? false, facePost: F?.apply, headAdd, pitch: (p.pitch ?? 0) + pitchAdd, hands: p.hands ?? handsBio, handShape: p.handShape ?? shapeBio,
-              walking: p.walking ?? (stance === 'walk')} : F ? {facePost: F.apply, pitch: (p.pitch ?? 0) + pitchAdd} : {})} />
+            {...(B ? {autoPose: stance === 'gesturePoint' || stance === 'flinch' ? false : p.autoPose ?? false, facePost: post(F?.apply), headAdd, pitch: (p.pitch ?? 0) + pitchAdd, hands: p.hands ?? handsBio, handShape: p.handShape ?? shapeBio,
+              walking: p.walking ?? (stance === 'walk')} : F ? {facePost: post(F.apply), pitch: (p.pitch ?? 0) + pitchAdd} : mouthPost ? {facePost: post(p.facePost)} : {})} />
         )}
       </g>
       </ProBody>

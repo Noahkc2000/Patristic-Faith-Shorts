@@ -339,3 +339,32 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   look at what it names, install with the scratch installer (dry run first), fix skill lines that became untrue,
   re-run the fast checks, commit by exact path, push, send the owner three clips, read usage, then START STAGE 4.
   USAGE at 17:25: 5-hour 10 %, weekly all 23 %, weekly Fable 19 % (stage 3 cost about 9 points of Fable).
+- 2026-12-25 about 18:30: STAGE 3 REVIEWED, INSTALLED, COMMITTED. Reviewer verdict INSTALL WITH THESE CHANGES
+  (docs/research/CHARACTERS_2026-12/03_verify.md). Its repairs: `holy` on the rig did NOT limit a `says` mouth (Christ's
+  could open to 15 of 16; now about 7 at most, no teeth, no grin, 8 guard cases in qa_face.ts); THE SLOWER KNEEL IS OFF
+  THE WORD (verdict b: not clearly better, a stretched figure for about eight frames; per shot only,
+  `kneelFrames={kneelFramesFor(age)}` or `<LampstandStyle bodyTime="aged">`); two lines of one speaker joined; TrueMotion
+  gave no number in four edge cases (77 cases in the new src/engine/physics/qa_truemotion.ts); mouth_track.py now warns
+  on a wrong recording; checklist D3M, D3P, E2M, E2X say what DONE means; overclaims reworded ("exactly", "impossible").
+  Golden as received and again after its last source edit (started 17:51, last edit 17:49): PASS, 103 identical,
+  0 changed, 2 skipped. The lead's one failing run (Goliath frame 676, 8 pixels): four more renders PASS, cause not
+  proven, read as a one-off render fault; baseline untouched. My own re-run after install: tsc 0, qa_rig 80/80,
+  qa_cast 110, qa_shotlife 50, qa_face ALL PASS, qa_truemotion.ts 77, qa_life 26/26, qa_mouth 17, qa_truemotion.py PASS,
+  mouth_track PASS, checklist nicholas 39 done / 9 missing / 10 by eye. Skill text installed (4 blocks: face-acting,
+  animation-physics, apostolic-shorts SKILL and LESSONS) and nine old skill lines changed by hand (03_verify.md
+  section 9) so the skills do not say two things.
+  NOTHING from stage 3 comes with the word people="2027". ALL PER LINE OR PER SHOT: the mouth on the sound
+  (tools/mouth_track.py -> makePhonemeMouth -> <LampRig says>), TrueMotion.ts (dropAt, tossAt, heavyAt, bodyMoveAt,
+  jetAt) with <PhysMark>, the slower kneel. Checks: tools/qa_mouth.py, tools/qa_truemotion.py.
+  HONEST SIZE: mouths large against Daniel, Cana, Furnace (measured from the mp4: old 1.5 frames late, fit 0.21; new
+  0.5 early, fit 0.63), small against a Rhubarb mouth made for the right recording; physics clear where a thing jumped
+  or snapped, modest or nothing in people who kneel and rise. Not "exactly". NOBODY LISTENED: the owner should.
+  STILL WRONG: small mouth mumbles in runs of small sounds; a holy mouth may not be seen at phone size in a full
+  figure (give the line a closer shot); any kneel pops the robe; weak heaves on the stone; no splash; the rise has no
+  hands or face; the motion check warns on camera moves; the checklist cannot tell that a new video still uses the old
+  word-flap (only the LOOK rows guard it); a holy face with a typed `viseme` is not covered by the guard;
+  tools/qa_lipsync.py does not know `says=`. Outside the repo: pip installed pocketsphinx and cmudict (PyPI).
+  FOR THE OWNER, not done: CLAUDE.md kit table F could gain a row "A mouth that speaks | mouth_track.py + says=" (his
+  file; auto mode blocked the last edit to it). Finished videos with late mouths (Daniel, Cana, Furnace) are unchanged.
+- STAGE 4 (the bank of picture ideas, with a picker) STARTS right after this commit: one lead helper, Fable, background.
+  Its brief is in the scratchpad (stage4_brief.md). WHEN IT REPORTS: the same path, then START STAGE 5 (camera).

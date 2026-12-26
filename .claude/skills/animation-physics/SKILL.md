@@ -147,3 +147,36 @@ reminders. When two copies differ, the owner below wins; when you change a rule,
 - The library's sitting and kneeling times are quicker than real people. (references/08)
 - `tools/qa_pose.ts` checks only named poses; the rig audit reads the solved rig.
 - References 01 to 06 carry no date of their own (2026-12-08). Where they differ from a dated section, the dated one wins.
+
+## True motion (stage 3, 2026-12-25): the time comes from the height and the weight, never from a typed number
+Looked at 13 finished videos: 109 things that move, 65 with a fault (12 of those unsure). The habits behind them: a fall time typed by hand
+(`land = 0.16`), one ease curve standing in for every force, people who go up and down like a lift, a walk speed in the
+wrong unit, gravity softened by hand. For every NEW video use `src/engine/physics/TrueMotion.ts`:
+
+| The thing | Use | What it gives |
+|---|---|---|
+| Falls, is dropped, lands | `dropAt(t, {from, floorY, rest, mat, spin, restAngles})` | the fall time from the height (1 m = about 14 frames), a bounce as the material does (`metal`, `clay`, `stone`, `wood`, `sack`, `cloth`, `body`: craft numbers), a rock onto a face it can lie on, then still |
+| Is thrown from A to B | `tossAt(t, {from, to, apex})` | a true arc; READ its `T`, never type the flight time |
+| Heavy: pushed, rolled, dragged | `heavyAt(t, {...})` | it strains first, starts slowly, moves in heaves (the speed swells and sinks about once a second; drive the pushers' lean with `effort`) and stops slowly. A tonne of stone takes seconds: plan the shot for that, or cut into the move. Draw the people who push |
+| A person sits, kneels, gets up | `bodyMoveAt(t, {travel, kind, age, pace})` | the lean before the rise, the braking on the way down, slower with age. `startled: true` = he springs up: a flinch, then fast, about 10 frames, never 4 |
+| The rig's own kneel | 12 frames for everyone. PER SHOT: `kneelFrames={kneelFramesFor(age)}` on the LampRig | 24 frames for an adult, 31 at sixty, 40 at eighty, 18 for a child, in two moves, no bounce. NOT clearly better: for about eight frames the robe already kneels while the head is still up (a stretched figure). Look at those frames, or cut in when the person is down. Someone who kneels from frame 0 needs an `actionAt` far enough before 0 (`-2`) |
+| A poured or spilled stream | `jetAt({from, speed, angle, toY})` | the head of the stream travels, the stream curves, the tail falls away when the pour stops |
+
+Rules that go with it:
+- A thing in the air turns about its own MIDDLE, and it lies where it lands. A bag of coins that lands on its side does
+  not stand up. Nothing snaps to a tidy angle on the landing frame.
+- Give every falling or pushed thing a `<PhysMark id kind at rot floorY half />` (src/engine/physics/PhysMark.tsx).
+  Without a mark the check cannot see it.
+- `walkSpeed` is in rig units a second (400 = 1 m): give it the speed the body really travels (a body that covers 285
+  units a second gets 285), never 0.8 or 1.2 as if it were metres. Better: plan the walk with `planRoute` (kit F).
+- `engine/PhysicsEngine.ts` assumes 300 units a metre; the channel uses 400. Pass your scale or use TrueMotion.
+- Changed TrueMotion.ts? `npx tsx src/engine/physics/qa_truemotion.ts` must print ALL PASS.
+- Check every draft (checklist step E2X): the every-frame probe, then `python tools/qa_truemotion.py out/qa/life/<Comp>_probe.json --name <video> --json out/qa/motion/<video>_motion.json`.
+  FAIL = a jump, a turn of over 90 degrees in one frame, a heavy thing at speed on its first frame, a person who travels
+  without walking, a fall at the wrong gravity. WARN = look (a camera move causes many). It cannot see legs that do
+  not bend, flames, water or cloth: those are for your eyes.
+
+What TIMING does NOT give (drawing work, still open): the slower kneel has only a small lean and no hand to the
+ground, and the robe changes its drawing on the first frame; the body rises as one piece with no push from the hands;
+big flames sway and do not rise; a stream is one even line with no splash. Say these in the delivery when a shot shows
+them, and stage the shot so they are not the subject.

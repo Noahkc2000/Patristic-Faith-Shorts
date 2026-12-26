@@ -12,7 +12,7 @@ description: Christian channel only — professional FACIAL ACTING for every cha
 4. Pick the preset from references/EXPRESSION_CATALOGUE.md. (section 4)
 5. Write the cues and a look track for the speaker and every listener. A look that matters turns the HEAD. (section 4)
 6. Pass `holy` on holy figures. (section 1)
-7. Speech: `makeFaceLife` with mouth `{mode: 'continuous'}`; never also `viseme`. (the 2026-12-17 section)
+7. Speech in a new video: `says={makePhonemeMouth(...)}` on the LampRig; never also `viseme`. (the last section, "The mouth on the sound")
 8. Render 3 to 5 stills at the beats and one at phone size; run references/CHECKLIST.md. (section 4)
 9. Run `npx tsx src/engine/face/qa_face.ts`.
 10. Log the owner's notes in `.claude/skills/apostolic-shorts/LESSONS.md`. (section 4)
@@ -172,3 +172,56 @@ is said. Your typed cue still wins at its moment. Rules that came out of the bli
   Type `serene`, `warm` or `compassion`; never `joy`, `smirk` or `contempt`.
   Never take a still or a thumbnail from a blink frame: a face caught mid-blink reads as sleepy or sneering.
 - A listener's mouth stays shut. No feeling you add to a listener may part the lips.
+
+## The mouth on the sound (stage 3, 2026-12-25): every NEW video, every person whose own words are heard
+Measured on the finished videos: the three newest (Daniel, Cana, Furnace) opened the mouth "in the middle of each caption
+word". The mouths ran 1 to 4.5 frames late, flickered (8 to 17 one-frame shapes a line), and in Cana a mouth flapped for
+15 frames before the voice, because a caption word can begin long before its sound. The older Rhubarb mouths were mostly within
+a frame. So: NEVER make a mouth from caption word times (`visemeAt(t, from, to)` is the old way; it stays in the finished
+videos and goes into no new one).
+
+THE WAY NOW (opt-in, per speaker, per line):
+1. Make the sound track once per voice file (free, on this PC, no key):
+   `python tools/mouth_track.py <voice.mp3 or .wav> <words.json> --out src/data/<video>_phones.json`
+   It names every word it could not place ("spread" = a guess): look at those on a strip. It WARNS and exits 1 when the words
+   do not seem to belong to the recording: then check both files first. Hard names: `tools/mouth_words.json`.
+   Re-run it whenever the voice file is re-cut (Goliath's mouths ran 4 frames late because its cue file was made for an
+   older recording).
+2. In the scene, one line of one speaker:
+   `import {makePhonemeMouth, type PhoneTrack} from '../engine/face/PhonemeMouth';`
+   `const S = makePhonemeMouth(phones as unknown as PhoneTrack, {from: <first sound>, to: <last sound>});`   (once, outside the component)
+   `<LampRig ... says={S} />`   (several lines of the same person: `says={[S1, S2]}`)
+   `from` / `to` are seconds of the RECORDING and must hold the WHOLE quote, first word to last. Do NOT also pass
+   `viseme` or `talking`. Everyone else gets nothing and stays shut.
+3. Styles: `style: 'calm' | 'plain' | 'strong'` (a shout, a scoff: 'strong'). A figure with `holy` on the rig gets the small
+   calm mouth whatever the line asks: lips that part, never teeth, no grin, never wide or round. Pass `holy: true` to
+   `makePhonemeMouth` too: the shapes are then made small from the start, not cut down.
+4. TEETH ARE OFF in this mouth. `teeth: true` on a line draws the upper teeth on F V S Z; a blind reviewer called them
+   "a stark white sliver". Do not use it without the owner's yes.
+5. Check every draft with a talking mouth (checklist step E2M):
+   `GL=angle node tools/probe_scene.mjs <Comp> --every 1 --scale 0.2 --out out/qa/life/<Comp>_probe.json`
+   `python tools/qa_mouth.py out/qa/life/<Comp>_probe.json --phones src/data/<video>_phones.json --name <video> --json out/qa/mouth/<video>_mouth.json --strip out/qa/mouth/<video>_strip.png --video <draft.mp4>`
+   (Run the probe without `--every 1` and it proves nothing about mouths.) Read the RESULT line: a written report is not a pass.
+   It fails a line that is late (over 1 frame), early (over 3), does not follow the sounds, opens over 3.75 frames
+   before the first sound, is still open over 5 frames after the last, has open lips on M B P, never shuts in a pause, has a
+   one-frame shape, talks in silence, is shorter than its quote, or runs on into the narrator's words after it (give
+   `to` the time of the quote's LAST sound). A row "LOOK: a quoted line is heard and no mouth
+   speaks it" means: people are in the picture while a quote plays; if the speaker is one of them, the mouth must move.
+   Then LOOK at the strip: every frame of the mouth with its sound under it. The check cannot hear, and neither can you:
+   say so in the delivery ("I looked at frames, I did not listen"), and never write that a mouth matches "exactly".
+
+What it does, so nobody types it by hand: shut on M B P for two frames at least; a narrow tucked mouth on F V; round
+and narrow for OO, W, OH, starting early; T D N K G L take the lips of the vowel beside them, and T D N dip the jaw
+between two vowels (the beat of the word); a stressed vowel opens wider and a loud one wider still; the mouth runs
+25 ms early; it opens two frames before the first sound of a phrase, is shut within three frames of the last, and is
+shut in a pause of four frames or more; no one-frame shapes.
+The table is ONE file for the rig and the check: `src/data/mouth_shapes.json`.
+
+Limits, said plainly: the aligner (PocketSphinx) has no published accuracy figure. Checked on 54 S and SH sounds found in
+the recording itself: about half a frame off, worst 3.8 frames; vowels were not checked that way. Measured on three finished
+clips, dark mouth against the sound: the old mouths 1.5 frames late (fit 0.21), the new half a frame early (0.63).
+Three blind reviewers each picked this mouth over the old one on the same six test lines; the last one
+would ship it "with small faults": a run of small sounds ("-ne until", "even if He") is one small shape for 10 to 13
+frames, and some loud short vowels stay small. Look for both on the strip; `style: 'strong'` or `amount` helps a shout. A holy mouth is small on purpose and may be hard to see at phone size in a full-figure shot:
+give a holy speaker a closer shot for the line, never a bigger mouth. Rhubarb mouths (`viseme` from a cue file made
+for THIS recording) are still allowed; they are mostly on the sound within a frame but swap whole drawings.

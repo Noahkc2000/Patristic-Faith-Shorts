@@ -129,6 +129,8 @@ import {PeopleUpgradeSheet, PEOPLE_UPGRADE_PAGES} from './sheets/toptier/people/
 import {LookStage1Sheet} from './sheets/stage1/LookStage1Sheet';
 import {LifeStage2Clip} from './sheets/stage2/LifeStage2Clip';
 import {LifeStage2Walk, LifeStage2Back} from './sheets/stage2/LifeStage2Walk';
+import {MouthClip, MouthShapeSheet, mouthClipFrames, type MouthClipProps} from './sheets/stage3/MouthClip';
+import {PHYS_FRAMES, PhysicsClip, type PhysicsClipProps} from './sheets/stage3/PhysicsClip';
 import {LifeEngineTest} from './engine/life/LifeEngineTest';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {ProcessionWalkTest, PROCESSION_WALK_FRAMES} from './sheets/toptier/people/ProcessionWalkTest';
@@ -367,6 +369,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="LifeEngineTest" component={LifeEngineTest} durationInFrames={240} fps={FPS} width={W} height={H} defaultProps={{page: 0 as const, plain: false}} />
       <Composition id="LifeStage2Walk" component={LifeStage2Walk} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{view: 'side' as const, who: 'man' as const, label: true}} />
       <Composition id="LifeStage2Back" component={LifeStage2Back} durationInFrames={60} fps={FPS} width={W} height={H} defaultProps={{now: true}} />
+      <Composition id="PhysicsClip" component={PhysicsClip} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{shot: 'crown', side: 'both', label: true} as PhysicsClipProps}
+        calculateMetadata={({props}) => ({durationInFrames: PHYS_FRAMES[props.shot]})} />
+      <Composition id="MouthShapeSheet" component={MouthShapeSheet} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{who: 'steward' as const}} />
+      <Composition id="MouthClip" component={MouthClip} durationInFrames={120} fps={FPS} width={W} height={H} defaultProps={{line: 'steward', side: 'both', label: true} as MouthClipProps}
+        calculateMetadata={({props}) => ({durationInFrames: mouthClipFrames(props.line, FPS)})} />
       <Composition id="LifeStage2Clip" component={LifeStage2Clip} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{shot: 1, side: 'both', label: true}} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="ProcessionWalkTest" component={ProcessionWalkTest} durationInFrames={PROCESSION_WALK_FRAMES} fps={FPS} width={W} height={H} />

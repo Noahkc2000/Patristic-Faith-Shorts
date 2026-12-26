@@ -1,6 +1,6 @@
 # The looks of your people: what is ON, what is OFF, what waits
 
-**Updated 25 December 2026** by stage 1 of the character upgrade (how the people look) and by stage 2 (how alive they are: see "Added by stage 2" below).
+**Updated 25 December 2026** by stage 1 of the character upgrade (how the people look), by stage 2 (how alive they are: see "Added by stage 2" below) and by stage 3 (mouths and physics: see "Added by stage 3" below).
 
 You said: "do whatever else you need without my permission i trust you are making the right enhancements and decisions".
 So I decided each look below. This part of the page says what I chose and why. You can undo any of them with one line.
@@ -58,6 +58,23 @@ Stage 2 measured how lively your people are and built what was missing. The full
 | Three hand habits (chin, robe, hands behind the back) | OFF | They draw wrongly: an elbow flips, arms end in stumps. They wait to be redrawn. | - |
 | A head that turns on a person seen from behind | OFF | An ear floats in the hair and the far ear vanishes. | - |
 | A chest that turns with the head, a back that bends | Not built | This is drawing work on the body. It is the largest thing still missing. | - |
+
+## Added by stage 3: mouths on the sound, and true motion (25 December 2026)
+
+Stage 3 measured the mouths and the physics of your finished videos and built what was missing. The full report:
+`docs/research/CHARACTERS_2026-12/03_MOUTH_PHYSICS_REPORT.md`. The proof clips, with sound: `out/characters/stage3/clips/`.
+
+| What | Now | Why, in one line | How to undo |
+|---|---|---|---|
+| A slower kneel, by the person's age | **OFF. Shot by shot** (`kneelFrames`) | Everyone kneels in 12 frames, a man of eighty too. The slower one takes 24 frames for an adult and 40 at eighty, in two moves. But it is not clearly better: the robe already kneels while the head is still up, so the person looks stretched for a moment. One of three reviewers preferred the old one. | Leave `kneelFrames` out. |
+| The mouth on the sound | **ON, line by line.** It is the rule for every new video. | In your three newest videos the mouths were late and flickered. The new mouth is made from the sounds of the recording. In the tests it is within half a frame of the sound, by numbers. Nobody has listened to it. It needs to know who speaks which line, so one word cannot do it. | Leave `says` out. |
+| Teeth in the new mouth (on F, V, S, Z) | OFF | Built. A reviewer who did not know which side was new called them "a stark white sliver". And stage 1 decided our people are never toothy. | It is off unless a line asks (`teeth: true`). |
+| The bigger mouth for a shout (`style: 'strong'`) | Line by line | For a giant who scoffs or a king who calls. Never on a holy figure. | Leave `style` out. |
+| True motion: falls, throws, pushes, pours, getting up | **ON, thing by thing.** It is the rule for every new video. | The time comes from the height and the weight. In the test clips a crown no longer jumps to the floor and a heavy stone starts slowly. Each thing must be named in the scene, so one word cannot do it. | Use the old numbers. |
+| A person who springs up in alarm (`startled`) | Shot by shot | A plain rise read as calm. | Leave it out. |
+| A kneel with a clear forward lean and a hand to the ground | Not built | This is drawing work on the body. One reviewer called the new kneel "only less bad"; the next preferred the old one, until the new one got its two moves. | - |
+| Flames that rise, water that splashes, a robe that swings in a run or a fall | Not built | Drawing work. Stage 2 also found that the cloth track buckles a skirt at the feet. | - |
+| The old Rhubarb tool on this PC (`tools/lipsync.sh`) | Not repaired | It calls `python3` and a Linux program, so it cannot run here. The new mouth track does not need it. | - |
 
 ## What I am not sure of
 
