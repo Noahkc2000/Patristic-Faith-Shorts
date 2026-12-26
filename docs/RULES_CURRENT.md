@@ -436,5 +436,5 @@ person who stands turned, `turnedHead`, the camera three quarters behind a walke
 behind (His profile for a short look only). **OFF until the owner has seen a picture of it that he likes:** a thing held
 in one hand by a turned person, `turned="away"` together with `turnedHead=`, and a bald man with white hair first seen
 from behind. Always a medium or wide shot and a short time: a close, long look at a main person stays at the front. To
-take all of it back: leave `turned` out; nothing else depends on it. `CLAUDE.md`, section F, still lists turned views
-as OFF: that file is changed only on the owner's own word, and until then this page wins (section A, point 1).
+take all of it back: leave `turned` out; nothing else depends on it. `CLAUDE.md`, section F, says the same since
+2026-12-26 (the owner's own yes to that edit: "Yes, update CLAUDE.md").

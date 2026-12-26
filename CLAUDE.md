@@ -175,10 +175,12 @@ hair, age lines from 58. Unnamed people are drawn with `castRig2027`. Finished v
 skill apostolic-shorts, "The people of 2027"; the sheets he saw: `out/characters/stage1/sheets/`.
 
 **Built but still OFF until the owner says yes or picks** (`LAMPSTAND_PENDING` in `Lampstand.tsx` is the true list):
-the longer step and cloth simulation (`cloth`), both waiting for the movement stage · Pro Look shading · turned views
+the longer step and cloth simulation (`cloth`), both waiting for the movement stage · Pro Look shading · the FIRST turned views
 (`yaw`) · the swaying stance, any stance on bare legs, `spine` by hand (a HELD `stance` on a robed main person is allowed
 shot by shot) · teeth · lashes · the `adult` / `tall` proportions. Also OFF, in RULES_CURRENT: bodies on twos. A change of
-LOOK needs a sample sheet and his yes.
+LOOK needs a sample sheet and his yes. **Turned views are allowed in new videos since 2026-12-26 (the owner's yes):**
+`turned=` on `LampRig`, at 0 to 38, 75 to 100 and 140 to 180 degrees, in a medium or wide shot, for a short time (skill
+apostolic-shorts, "Turned views").
 
 ## G. Working with the owner
 

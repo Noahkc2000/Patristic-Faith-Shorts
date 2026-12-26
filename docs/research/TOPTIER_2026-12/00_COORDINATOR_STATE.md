@@ -629,3 +629,12 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   vestments. Do not start any of them unasked.
 - Usage after stage 7: 5-hour 18 %, weekly 40 %, weekly Fable 45 % (stage 7 cost about 10 points of Fable in all). My
   context: 69 % (auto-compacts at 92 %).
+
+## about 11:20 on 2026-12-26: THE OWNER SAID "Yes, update CLAUDE.md"; DONE
+
+- `CLAUDE.md`, section F: "turned views (`yaw`)" is now "the FIRST turned views (`yaw`)" in the OFF list, and one
+  sentence was added after it: turned views are allowed in new videos since 2026-12-26, `turned=` on `LampRig`, at 0 to
+  38, 75 to 100 and 140 to 180 degrees, medium or wide, short. Nothing else in that file was touched.
+- The DECIDED paragraph at the end of `docs/RULES_CURRENT.md` now says `CLAUDE.md` agrees.
+- Stage 7 is closed. Nothing is running. Open choices for the owner (not started): a neck (sample sheet first), the
+  shoulder and mantle again, turned armour or vestments.
