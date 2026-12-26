@@ -539,3 +539,29 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   match his yes? (Never edit `CLAUDE.md` without his own word for it. `LAMPSTAND_PENDING` and RULES_CURRENT are the
   true lists and are updated by the stage.)
 - Usage when stage 7 started: 5-hour 12 %, weekly 34 %, weekly Fable 35 %. My context: 64 % (auto-compacts at 92 %).
+
+## about 08:15 on 2026-12-26: STAGE 7 LEAD REPORTED; SENT BACK FOR ONE NARROW ROUND ON THE SHOULDER
+
+- The lead (agent `a409199e70fb1fbc6`) reported after 3.8 hours. Its own verdict: "the flat look is BETTER, it is NOT
+  solved". Fresh AI viewers read the facing right in 12 of 12 stills and chose the new drawing in 12 of 12 pairs, but 0
+  of 12 stills were free of a named fault; the shoulder ("a round cap, like a doll's joint") was named in 12 of 12.
+  Golden, as it printed: `RESULT: PASS — 103 identical (2 within rounding noise), 0 changed, 2 skipped, 11.7 min`.
+- Built (opt-in, NEW videos, inside `people="2027"`): `turned=` and `turnedHead=` on `LampRig`
+  (`src/characters/SolidTurn.ts`, `SolidBody.tsx`, the turned path in `Person.tsx`), `locoRig({turned:true})`,
+  `followWalker({turned:true})`, `recipe.turnedAt`, `turnedFor`, checks `src/characters/qa_turn.ts`,
+  `tools/qa_turn_frames.py`, warning WALK-WAY in `tools/qa_rig.mjs`. No checklist row. Nothing committed.
+- Angles by the lead: GOOD 0 to 38, 75 to 100, 140 to 180; WEAK (pass through only) 40 to 70 and 105 to 135. Not yet:
+  armour, vestments, modern clothes, two-hand holds.
+- MY OWN LOOK (full-size crops in scratchpad `look7/`): the talk at 34 degrees, the back views and the heads with a
+  back are clearly better. The shoulder is a closed round outlined cap on top of the arm (a blue ball on Christ's red
+  sleeve; puffed ends beside the neck from behind). That breaks the owner's "never puppet-like". Christ's hair in
+  profile is a narrow strap. A bald old man from behind may read as a face with no features.
+- DECIDED: the lead was resumed (SendMessage) for ONE more narrow round: item 1 the shoulder (variants as stills, pairs
+  to fresh viewers), item 2 Christ's side hair if cheap. Golden again after its last `src/` edit.
+- NEXT, when it reports: look at the shoulder myself; then the independent Opus-high reviewer with the brief in
+  scratchpad `stage7_review_brief.md` (golden REQUIRED, break tests, its own fresh eyes, verdict per angle range and
+  per piece, `07_verify.md`, `07_skill_fixes/turn.APPROVED.fix.txt`); install with `apply_approved.py`; change the old
+  skill lines of report section 9 (rows 1 to 11; row 12 is `CLAUDE.md` and needs the owner's own word); fast checks;
+  commit by exact path; push; send WAS / NOW; close ask A1 in `docs/turned_views/asks_v1.md`.
+- Usage at this point: 5-hour 11 %, weekly 38 %, weekly Fable 43 % (stage 7's first run cost 8 points of Fable). My
+  context: 44 %.
