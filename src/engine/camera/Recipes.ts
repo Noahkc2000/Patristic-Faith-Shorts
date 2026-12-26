@@ -56,6 +56,8 @@ export type Recipe = {
   camAt: (t: number) => Cam3; note: MoveNote; subject?: Subject;
   /** which part of the subject must stay whole in the frame: the whole body, or the head (a close size cuts the body by design) */ keep: 'body' | 'head' | 'none';
   /** rack focus only: the focus distance at second t (give it to lensDof / dofChars) */ focusAt?: (t: number) => number;
+  /** a follow only (stage 7): the angle the walker is seen at through this camera at second t, for `<LampRig turned={...}>`
+      (0 = his face, 90 = his side as he goes to the right, 180 = his back) */ turnedAt?: (t: number) => number;
   check: (o?: CheckOpts) => RecipeReport;
 };
 type Common = {id?: string; t0: number; t1: number; /** why the camera does this, in the story's own words (12 letters or more) */ why: string; holy?: boolean};
@@ -227,6 +229,14 @@ const make = (r: Omit<Recipe, 'check' | 'note'> & {why: string; fast?: boolean},
   return {...full, check: (o) => report(full, extra, o)};
 };
 
+/** THE ANGLE A PERSON IS SEEN AT (stage 7, turned views). `at` = where the person stands, `dir` = the way the person faces
+    on the floor, `cam` = the shot's camera. The answer goes into `<LampRig turned={...}>`: 0 = we see the face, 90 = the
+    side of someone who faces the picture's right, -90 = the picture's left, 180 = the back. */
+export const turnedFor = (cam: Cam3, at: V3, dir: V3): number => {
+  const toCam = flat(sub(cam.pos, at)), d = flat(dir), right = norm(cross(mul(toCam, -1), [0, 1, 0]));
+  return Math.atan2(dot(d, right), dot(d, toCam)) / D2R;
+};
+
 /* ------------------------------------------------------------------------------------------------ 1. follow a walker */
 export type FollowOpts = Common & {
   mode: 'behind' | 'lead' | 'beside'; walker: Subject;
@@ -239,6 +249,8 @@ export type FollowOpts = Common & {
   /** the soft lag: THE spring's 90 % time in seconds (default 0.45; 0.7 = a heavier camera) */ lag?: number; fov?: number;
   /** how much of the lag the operator makes up by aiming ahead, 0 to 1 (default 0.6; beside 0.85: there the lag eats the room ahead of him) */ anticipate?: number;
   /** the second he arrives (a word): the camera must have come to rest soon after it */ word?: number;
+  /** stage 7: the walker is drawn with TURNED VIEWS (`<LampRig turned={recipe.turnedAt(t)}>`), so the camera may stand up to 60
+      degrees off the pure view: the 15 degree limit is for flat people */ turned?: boolean;
 };
 /** FOLLOW A WALKER. The walker is held at a chosen place on the screen; the camera is carried at his speed with a soft lag
     and comes to rest when he stops. `behind`: we go with him and see what he walks toward (draw him with `back`).
@@ -261,8 +273,10 @@ export function followWalker(o: FollowOpts): Recipe {
   const track = springTrack(aim, o.t0 - 1, o.t1 + 2.5, lag);
   const camAt = (t: number): Cam3 => { const k = frameExact(t, track(t), H, eyeY, yawOf(c), elev, fov, screenX); return {pos: k.pos, target: k.target, fov: k.fov}; };
   const id = o.id ?? `follow-${o.mode}`;
-  return make({said: o.holy !== undefined, id, move: `follow ${o.mode}`, kind: 'foot', t0: o.t0, t1: o.t1, holy, camAt, subject: S, keep: H >= BODY_H ? 'body' : 'head', why: String(o.why ?? '')}, (issues) => {
-    if (Math.abs(o.off ?? 0) > FLAT_ARC.ok) issues.push({level: Math.abs(o.off ?? 0) >= FLAT_ARC.refuse ? 'FAIL' : 'WARN', what: `the camera stands ${Math.abs(o.off ?? 0)} degrees off the ${o.mode === 'beside' ? 'side' : o.mode === 'lead' ? 'front' : 'back'} view: flat people are drawn from the front, the back or the side, so keep it within ${FLAT_ARC.ok}`});
+  const turnedAt = (t: number) => turnedFor(camAt(t), S.feet(t), d0);
+  return make({said: o.holy !== undefined, id, move: `follow ${o.mode}`, kind: 'foot', t0: o.t0, t1: o.t1, holy, camAt, subject: S, keep: H >= BODY_H ? 'body' : 'head', why: String(o.why ?? ''), turnedAt}, (issues) => {
+    if (o.turned) { if (Math.abs(o.off ?? 0) > 60) issues.push({level: 'WARN', what: `the camera stands ${Math.abs(o.off ?? 0)} degrees off the ${o.mode === 'beside' ? 'side' : o.mode === 'lead' ? 'front' : 'back'} view: that is a different kind of follow (name the mode it is nearest to)`}); }
+    else if (Math.abs(o.off ?? 0) > FLAT_ARC.ok) issues.push({level: Math.abs(o.off ?? 0) >= FLAT_ARC.refuse ? 'FAIL' : 'WARN', what: `the camera stands ${Math.abs(o.off ?? 0)} degrees off the ${o.mode === 'beside' ? 'side' : o.mode === 'lead' ? 'front' : 'back'} view: flat people are drawn from the front, the back or the side, so keep it within ${FLAT_ARC.ok}`});
     const walked = dist(S.feet(o.t0), S.feet(o.t1)), went = flat(sub(S.feet(o.t1), S.feet(o.t0)));
     if (walked < 0.3) issues.push({level: 'FAIL', what: `nobody walks here (${walked.toFixed(1)} m): a follow needs a walk (use lockOff or pushIn)`});
     else if (dot(went, d0) < 0.5) issues.push({level: 'FAIL', what: `the walker does not go the way \`dir\` says: the camera would stand on the wrong side of him (leave \`dir\` out, or turn it round)`});

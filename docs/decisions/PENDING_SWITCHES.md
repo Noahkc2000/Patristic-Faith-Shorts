@@ -1,6 +1,6 @@
 # The looks of your people: what is ON, what is OFF, what waits
 
-**Updated 25 December 2026** by stage 1 of the character upgrade (how the people look), by stage 2 (how alive they are: see "Added by stage 2" below) and by stage 3 (mouths and physics: see "Added by stage 3" below).
+**Updated 25 December 2026** by stage 1 of the character upgrade (how the people look), by stage 2 (how alive they are: see "Added by stage 2" below) and by stage 3 (mouths and physics: see "Added by stage 3" below). **Updated 26 December 2026** by stage 7 (turned views: see "Added by stage 7" below).
 
 You said: "do whatever else you need without my permission i trust you are making the right enhancements and decisions".
 So I decided each look below. This part of the page says what I chose and why. You can undo any of them with one line.
@@ -27,7 +27,7 @@ So I decided each look below. This part of the page says what I chose and why. Y
 | 11 | A shoe with a sole | **ON where the legs show** | Good on a soldier or a short tunic. Under a long robe it read as a flat bar, so there the soft toe of today stays. |
 | 4 | The weight on one leg, HELD | **ON, shot by shot** | For a robed main person who stands still. It is asked for in the shot, not by the one word. |
 | 4 | The swaying stance, and any stance on bare legs | OFF | On bare legs a soldier looked as if he was tipping over. |
-| 3 | Turned bodies | OFF. Try it on ONE new video. | It still has drawing faults, and the new looks are not tested on a turned body. |
+| 3 | Turned bodies | **ALLOWED in new videos since 26 December 2026 (your yes), person by person, as a NEW drawing.** The first turned body stays OFF. | Stage 7 built a new turned view. It is easier to read than the old one in every test pair. It is not clean: fresh viewers named a fault in every picture. The shoulder, named most, was drawn again: it is better, and still named. Usable from the front to 38 degrees, from the side and from behind, in medium or wide shots. Weak in between. See "Added by stage 7" below. |
 | 2 | Pro Look (its heavier outer line) | OFF | Our line is already heavy. |
 | 1 | A longer step | **ON, walk by walk: the middle step (172)** | Decided by stage 2 on clips of the grown body. The short step shuffles on the longer leg. The longest over-reaches on bare legs. |
 | 8 | Cloth that behaves | **Shot by shot only** | Decided by stage 2 on a clip. In a calm walk you cannot see it on a phone. It is for a shot where the cloth is the subject: wind, a run, a fall. |
@@ -76,6 +76,31 @@ Stage 3 measured the mouths and the physics of your finished videos and built wh
 | Flames that rise, water that splashes, a robe that swings in a run or a fall | Not built | Drawing work. Stage 2 also found that the cloth track buckles a skirt at the feet. | - |
 | The old Rhubarb tool on this PC (`tools/lipsync.sh`) | Not repaired | It calls `python3` and a Linux program, so it cannot run here. The new mouth track does not need it. | - |
 
+## Added by stage 7: turned views (26 December 2026)
+
+You said: "for this you have my yes to build or use turned views". Stage 7 measured the turned view as it was, found it
+too weak to use, and built a new one. The full report: `docs/research/CHARACTERS_2026-12/07_TURN_REPORT.md`.
+The sheets: `out/characters/stage7/sheets/`. Start with `7_shoulder_was_now.png` and `4_christ_every_angle.png`.
+The clips: `out/characters/stage7/clips/`. Start with `1_slow_turn.mp4`.
+
+The honest answer first. **The flat look is better. It is not solved.** An independent reviewer checked the work after it was finished and showed it to new AI viewers. Beside the old turned body they picked the new one in 9 of 9 pairs, three times only just. They saw at once which way each person faces. But when they saw one person alone, they named a fault every time (0 of 20 pictures were clean). In 18 of 20 they named the shoulder, the sleeve or the arm. In 8 of 20 they said "doll" or "puppet" (6 of the first 10; 2 of the 10 of the final drawing, both about the legs). You asked that this never happens, so this is not finished. Use a turned person in a medium or wide shot, for a short time. Keep a close, long look at a main person at the front.
+
+| What | Now | Why, in one line | How to undo |
+|---|---|---|---|
+| A person turned 0 to 38 degrees (three quarters) | **Allowed in new videos, person by person** (`turned={34}`) | Both eyes are there. Two people can face each other. No rest at 9 to 14 degrees: an arm is half-way behind the body. | Leave `turned` out. |
+| A person seen from the side (75 to 100 degrees) | **Allowed**, for a walk across the picture and a short held look | The head has a real side, the beard follows the jaw, the feet point the way he goes. With a veil or a head cloth only to about 95. | Leave `turned` out. |
+| A person seen from behind (140 to 180 degrees) | **Allowed**, for a walk away and an over-the-shoulder shot | Hair to the nape, long hair down the back, heels. A back has little to show: keep it short. No rest at 152 to 158. A bald man with white hair is not first seen from behind: the hair can read as a mask. | Leave `turned` out. |
+| 40 to 70 degrees, for everybody | **WEAK. Pass through it, never hold a shot there.** | One eye is left. The far edge of a veil or a beard is ragged. | - |
+| 105 to 135 degrees, for everybody | **WEAK. Pass through it.** | The face is a strip of cheek with no eye. A long beard is a narrow strip by the cheek. | - |
+| Christ | Held at 0 to 30 degrees or from behind. His profile only for a short look. | He is known at every angle by His hair, beard and clothes. No halo, no ring. At 45 to 60 degrees the drawing is weak, so no shot rests there. In profile His long hair lies on His back; viewers still see a step where it leaves the head. | Leave `turned` out. |
+| A walker who faces the way he goes | **Allowed** (`turned: true` on the walk) | A side walk no longer shows a front-view face that slides sideways. | Leave it out. |
+| The first turned body (`yaw`, look 3 below) | OFF | The new one replaced it. It stays in the code for its own test sheets. | - |
+| Turned people in armour, modern clothes, a kilt, vestments, a chlamys, a sheepskin, an imperial robe, a loincloth | Not built | They keep the first, narrow turned body, which is not good. Do not turn them yet. | - |
+| A thing held in two hands on a turned person | Not built | The thing stays at its front place. A staff or a cup in one hand works. | - |
+| A shoulder nobody names | Better, not solved | The round cap is gone and the smudges at the armpits are cleaned up. Alone, viewers still named the shoulder, the sleeve or the arm in 8 of the 10 pictures of the final drawing. | - |
+| A lifted arm on the far side | Not solved | Its shoulder shows on the chest. Turned people keep their hands low. | - |
+| A neck; a tassel that hangs from the belt | Not built | Fresh viewers named both. Both are in the front drawing too, so they are a change of every person, not of the turn. | - |
+
 ## What I am not sure of
 
 - Nothing here is proven to hold viewers. It is craft judgement, checked twice by a reviewer who did not know which side was new. Both picked the new look for every adult. The last small repairs were made after the second check, so no reviewer has seen them.
@@ -107,7 +132,7 @@ clip: 1, 3 and 8.
 |---|---|---|---|---|
 | 1 | A longer step, and a robe that opens over it | PICK B | also B | you see it in every walk |
 | 2 | Pro Look: now only a heavier outer line | NO | no | very small |
-| 3 | Turned bodies: people who face each other | YES, on ONE new video first | NOT YET (it saw the first picture; three faults are repaired since) | large |
+| 3 | Turned bodies: people who face each other | YES, on ONE new video first. **Decided 26 December 2026: you said yes.** Stage 7 then built a new turned view: see "Added by stage 7" | NOT YET (it saw the first picture; three faults are repaired since) | large |
 | 4 | Bodies that bend: the weight on one leg | YES | yes, held only | small |
 | 5 | Age lines (and teeth) | YES to lines, NOT YET to teeth | the same | small |
 | 6 | A full cast: women's hair, lashes, real children | **YES** | yes, WITHOUT the lashes | clear |
@@ -163,6 +188,10 @@ Picture: `out/decisions/02_prolook_T21.jpg`. Left as published, middle all of Pr
 - **Fixed on the way.** The pale plate that Pro Look drew under each figure is gone.
 
 ## 3. Turned bodies: people who face each other
+
+**Update, 26 December 2026.** You said: "for this you have my yes to build or use turned views". Stage 7 built a NEW
+turned view and new videos use that one. The picture and the clip below show the FIRST turned body. It is no longer the
+one to use. The new sheets are in `out/characters/stage7/sheets/`. Read "Added by stage 7" above first.
 
 ![turned](../../out/decisions/03_turned_T05.jpg)
 
@@ -373,7 +402,7 @@ through the one switch to its old look, and run `GL=angle node tools/qa_golden.m
 |---|---|---|
 | 1 | T13 | per walk: `planRoute({legs: [{to, maxStep: 172}]})` with `life={{robeStride: true}}`; pick B = 172, C = 186 |
 | 2 | T21 | the outer line alone: `<ProLook {...PRO_LOOK_CRISP}>` around the video (src/engine/ProLook.tsx). The shading passes are no longer offered: they double the light plan |
-| 3 | T05 | `yaw` (degrees) and `bodyYaw` on `<LampRig>`, ALWAYS with `yawStyle="clean"` (the repaired far arm, beard cut and veil; without it the first pass is drawn). A person who stands turned: 12 to about 30 degrees (under 12 a hanging far arm is half-way behind the body); Christ and long loose hair up to about 20. Acted turns from `turnAt()`: quick, or started on a cut (the back of a mantle comes into view in one frame at 14 degrees). Proof page: comp `TurnedStandTest` (frames 240 to 359 = a small turn) |
+| 3 | T05 | `yaw` (degrees) and `bodyYaw` on `<LampRig>`, ALWAYS with `yawStyle="clean"` (the repaired far arm, beard cut and veil; without it the first pass is drawn). A person who stands turned: 12 to about 30 degrees (under 12 a hanging far arm is half-way behind the body); Christ and long loose hair up to about 20. Acted turns from `turnAt()`: quick, or started on a cut (the back of a mantle comes into view in one frame at 14 degrees). Proof page: comp `TurnedStandTest` (frames 240 to 359 = a small turn). **Since stage 7 (2026-12-26) a new video does NOT use this: it uses `turned=` / `turnedHead=` on `<LampRig>` (the solid turn, `yawStyle: 'solid'` inside). `yaw` / `bodyYaw` with `yawStyle="clean"` stay in the code so that their own test sheets draw as before** |
 | 4 | T06 | `<LampRig stance={[{at: 0, side: 'l'}]}>` (held) or `stance="idle"` |
 | 5 | T11 | `look.face.age` (lines); `look.face.teeth` stays off |
 | 6 | T08 | `castPerson` / `castRig`; `<LampRig age={8}>` + `childFace`; `hairStyle: 'womanLong' \| 'braid' \| 'bun'`; `face.lashes`. If the owner says "no lashes": `<LampstandStyle lashes={false}>` (it sets the style field `noLashes`, so no look has to change and the golden sheet `CastSheet` stays as it is) |

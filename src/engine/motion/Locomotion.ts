@@ -474,8 +474,13 @@ export function placeLine2(a: {x: number; y: number; scale: number}, b: {x: numb
  *  `place` of ITS OWN spot on the route, so a planted foot stays on its floor point while the body comes toward the lens
  *  and grows (or goes away and shrinks, or crosses a 3D floor at any angle). The nearer foot is drawn lower, the farther
  *  one higher; the arms swing toward and away from the camera; the head turns only as far as the walk goes sideways.
- *  With `place` the three numbers above are not read. Draw a walker who goes AWAY with `back` on the rig. */
-export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; originX?: number; front?: boolean; arm?: number; robeStride?: boolean; place?: RoutePlace; /** with `place`: the x of the picture's middle (default 540) */ centerX?: number}) {
+ *  With `place` the three numbers above are not read. Draw a walker who goes AWAY with `back` on the rig.
+ *  TURNED VIEWS (opt-in, stage 7, 2026-12-26; for <LampRig> only): `turned: true` gives the walker the SOLID turned body
+ *  at the angle of his own way of travel, as the props `turned` and `turnedHead`. Across the picture that is the route's
+ *  own angle (`routeAt(route, t, {sideYaw: 90})` = a true side view). With `place` it is the way ahead as the picture
+ *  sees it: 0 = he comes at the lens, 90 = he crosses to the right, 180 = he goes away (then do NOT also write `back`).
+ *  Not built: a turn-round on a `place` route (the angle would jump by half a circle; turn him on a route across). */
+export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; originX?: number; front?: boolean; arm?: number; robeStride?: boolean; place?: RoutePlace; /** with `place`: the x of the picture's middle (default 540) */ centerX?: number; /** opt-in: the solid turned body at the angle of travel (see above) */ turned?: boolean}) {
   const s = o.scale ?? 1, armK = o.arm ?? 1;
   // A person does not lean like a plank: only the first few degrees tip the whole body from the ankles. The rest of a
   // forward lean is carried by the upper back and neck, which this rig shows as the head moving forward and down.
@@ -490,6 +495,8 @@ export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; orig
     const cx = o.centerX ?? 540, ah = P(f.x + f.facing * 40);
     const lat = Math.max(-1, Math.min(1, ((ah.x - cx) / Math.max(1e-6, ah.scale) - (b.x - cx) / sb) / 40));
     const turn = 0.55 * lat * (f.phase === 'turn' ? Math.cos(Math.PI * f.turning / 2) : 1);
+    // stage 7: the body's own angle to the lens, from the way ahead (it goes away when the figure gets smaller ahead)
+    const ang = o.turned ? Math.atan2(lat, (ah.scale < b.scale ? -1 : 1) * Math.sqrt(Math.max(0, 1 - lat * lat))) * 180 / Math.PI : 0;
     // the rig stands each foot 52 units to its side of the body (less when the head is turned), at the BODY'S size. A foot
     // planted farther off or nearer is seen at its own size: without the last term it crept sideways as the body came on
     // (0.13 px a frame on the first page).
@@ -509,6 +516,10 @@ export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; orig
     };
     const feet = {l: foot(f.l, -1), r: foot(f.r, 1), armL: f.armL * armK, armR: f.armR * armK, swing: {l: swing(f.armL, -1), r: swing(f.armR, 1)},
       hipBob: f.hipBob, lean: bodyLean * Math.abs(lat), roll: f.sideLean, travel: 1, side: lat * (1 - f.turning)};
+    if (o.turned) return {x: b.x, y: b.y - f.h * sb, scale: sb, pitch: f.headPitch + Math.max(0, extra) * 0.012,
+      headAdd: [lat * extra * 3.4 * 0.5, Math.abs(extra) * 1.1] as [number, number],
+      life: {feet, robeStride: o.robeStride ?? true},
+      turn: 0, turned: ang, turnedHead: ang};
     return {x: b.x, y: b.y - f.h * sb, scale: sb, pitch: f.headPitch + Math.max(0, extra) * 0.012,
       headAdd: [lat * extra * 3.4 * 0.5, Math.abs(extra) * 1.1] as [number, number],
       life: {feet, robeStride: o.robeStride ?? true},
@@ -521,6 +532,7 @@ export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; orig
   const base = {x: (o.originX ?? 0) + f.x * s, y: (o.groundY ?? 0) - f.h * s, scale: s, pitch: f.headPitch + Math.max(0, extra) * 0.012,
     headAdd: [f.facing * extra * 3.4 * (o.front ? 0.5 : 1), Math.abs(extra) * 1.1] as [number, number],
     life: {feet, robeStride: o.robeStride ?? true}};
+  if (o.turned && !o.front) return {...base, turn: undefined as number | undefined, turned: f.yaw, turnedHead: f.headYaw};
   return o.front ? {...base, turn: 0.55 * f.facing * (f.phase === 'turn' ? Math.cos(Math.PI * f.turning / 2) : 1)}
     : {...base, yaw: f.headYaw, bodyYaw: f.yaw};
 }

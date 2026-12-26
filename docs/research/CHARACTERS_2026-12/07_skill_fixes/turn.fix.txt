@@ -1,0 +1,188 @@
+TURNED VIEWS (stage 7 of the character upgrade), 2026-12-26: skill text for people who are seen from the side, at three
+quarters and from behind. PREPARED by the lead of stage 7, NOT installed (a lead does not write under .claude/).
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/07_skill_fixes/turn.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/07_skill_fixes/turn.fix.txt
+Six blocks, all `append`. The OLD skill lines that stage 7 makes untrue are listed, with their new wording, in
+docs/research/CHARACTERS_2026-12/07_TURN_REPORT.md, section 9: change those by hand in the same go.
+KNOWN from stages 1 to 6: the tool's ALLOWED list refuses some of these paths. Add the files to ALLOWED in
+tools/apply_skill_fixes.py, or paste each block by hand at the end of its file.
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | TURN-1 turned views: how to ask, which angles
+<<<<<<< TEXT
+
+---
+## Turned views (stage 7, 2026-12-26): a person seen from the side, at three quarters, from behind
+The owner said yes on 2026-12-26: "for this you have my yes to build or use turned views". For NEW videos only, inside
+`<LampstandStyle people="2027">`. A person without the word below draws exactly as before. Finished videos never get it.
+
+**Ask in one word, on `<LampRig>`:** `turned="right"` or `turned={30}`.
+Words: `front` (0), `threeQuarterRight` (34), `right` (90, the side, the face toward the picture's right), `awayRight` (138),
+`away` (180, from behind), and the same four to the left. A number is degrees; a minus sign means to the left.
+`turnedHead=` turns the head alone (it stays within 75 degrees of the body): a look over the shoulder, or a head that leads a turn.
+Never together with `flip`, `back`, `turn`, `yaw` or `bodyYaw` on the same person.
+
+**Two people who talk:** one `turned={34}`, the other `turned={-34}`, so they turn toward each other and we still see both
+faces whole. Not more than 38: past that the far eye is no longer drawn and the face reads as a side view.
+Leave `turnedHead` out here, or keep it within 4 degrees of the body: a head that turns further lands in the weak range.
+The speaker's mouth still moves with `says=`. Hands still follow `hands=`.
+
+**A walker** (he faces the way he goes, by himself):
+- across the picture: `routeAt(route, t, {sideYaw: 90})`, then `locoRig(f, {scale, groundY, originX, turned: true})`
+- in depth, toward the lens or away: `locoRig(f, {place, turned: true})`
+- in a 3D set with a camera that follows: `followWalker({... turned: true})`; the angle a person is seen at:
+  `turnedFor(cam, place, wayHeFaces)` (`src/engine/camera/Recipes.ts`).
+
+**Which angles to choose** (looked at on seven people; details and pictures in
+`docs/research/CHARACTERS_2026-12/07_TURN_REPORT.md`):
+
+| Angle | Use |
+|---|---|
+| 0 to 38 | GOOD. Both eyes are whole. The range for people who talk. Christ: 0 to 30. |
+| 40 to 70 | WEAK. One eye is left, the far edge of a veil is a thin strip, the far corner of a full beard sticks out in a point (worst at about 45). Fine while a person turns THROUGH it. Never hold a main person here. |
+| 75 to 100 (the side) | GOOD for a walk across the picture and for a short held look. |
+| 105 to 135 | WEAK. From 106 the face is a strip of cheek with no eye, and a long beard is a narrow strip by the cheek. Only a veiled head is calm here. Pass through it, never hold it. |
+| 140 to 180 (from behind) | GOOD for a walk away and an over-the-shoulder shot. A back has little to show: keep it short. |
+
+**Do NOT turn yet:** a person in modern clothes, a kilt, armour, a bishop's or priest's vestments, a chlamys, a sheepskin,
+an imperial robe or a loincloth (`solidCan` in `src/characters/SolidBody.tsx` says no: they fall back to the old narrow
+body). A thing held in TWO hands (it stays at its front place). A staff or a cup in one hand works at three quarters.
+
+**Holy figures.** The reverence guard is unchanged. Christ is known at every angle by His design (long centre-parted
+hair, full beard, dark red chiton, blue himation); no halo, no ring. Hold Him at the front, turned up to 30 degrees,
+or from behind. His profile is for a short look only (His long hair lies on the nape and the back as one mass with the head; a fresh
+viewer still saw a step where it leaves the skull). Never spin a holy
+figure for effect: a turn has a reason and takes its time.
+
+**Still open, named by fresh viewers after both repair rounds** (no still was free of a named fault: 0 of 12, 0 of 12,
+0 of 5): a mantle over a shoulder can read as "a stiff, boxy flap", and short sleeves from behind as "separate caps
+stuck onto the body" (the round cap "like a doll's joint" is gone since the second repair round); a far arm that is
+LIFTED shows its shoulder on the chest; there is no neck; short hair is a smooth helmet; long hair seen from the side
+shows "a step" where it leaves the skull; the tassel hangs free. So a turned person is for a medium or
+wide shot and a short time. For a close, long look at a main person, use the front.
+
+**Check it.** `npx tsx src/characters/qa_turn.ts` (the drawing's own rules, 17 checks). On a one-shot clip:
+`python tools/qa_turn_frames.py <clip.mp4>` names a frame where the drawing jumps (it cannot read a clip with cuts).
+The rig audit (`node tools/qa_rig.mjs`) warns WALK-WAY when a turned body moves against the way it faces.
+Then LOOK: the ear, the beard, the far arm, both thumbs, both feet (the people card).
+>>>>>>> END
+
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | TURN-2 lessons of stage 7
+<<<<<<< TEXT
+
+---
+## Lessons of stage 7 (turned views), 2026-12-26
+- A turned person is drawn as a SOLID (rings round the body), not as the front drawing pressed narrow. The pressed
+  drawing is what read as "a flat paper figure".
+- Never swap one drawing for another in one frame. Wipe the new one in behind an edge. The frame check
+  (`tools/qa_turn_frames.py`) found a swap at exactly 180 degrees that the eye had missed in stills.
+- Long hair hangs on the BACK and turns with the body, not with the head: one sheet, narrower than the shoulders, with
+  uneven ends (`solidHairFall`). Drawn as part of the head it was a slab in front of the shoulder: hair as a box, on Christ.
+  Seen from the SIDE it lies ON the nape and the upper back, one mass with the hair on the skull, with no line between
+  the two (second repair round). Hung behind the body it was "a separate plank or strap", with background between the
+  strap and the neck.
+- The shoulder belongs to the GARMENT. A round cap in the sleeve's colour on a robe of another colour read as "a paper
+  puppet's joint" and "an arm stuck on" in 13 of 19 fresh answers. The sleeve comes out from under the robe's shoulder.
+  NOT SOLVED by that: after the repair the viewers named the shoulder in 12 of 12 stills, now as a robe-coloured cap
+  "like a doll's joint". A cap of ANY colour with its own outline over a sleeve reads as a joint.
+- A CLOSED, OUTLINED ROUND SHAPE AT A JOINT READS AS A DOLL (second repair round). A sleeved robe has no part at the
+  shoulder. The sleeve runs up to the shoulder in its own colour; its two edge lines run up into the body and end, with
+  no closing arc and no stroke across. The shoulder is the body's own line: an arm is inked only where it stands
+  outside the body's outline. A mantle over a shoulder is cloth that HANGS: wider than the arm, over the upper arm to a
+  slanted hem, with a fold; never a ball fitted to the arm. A short sleeve ends in a plain hem. Tested: beside the old
+  cap the open shoulder was called "more like a real person's" in 18 of 21 looks, and the cap "more like a doll or a
+  puppet" in 19 of 21. NOT CLEAN: alone it was still named in 4 of 5 stills, the mantle as "a stiff, boxy flap", a
+  line that ends on the body as a "smudge".
+- Two traps found on the way. A flat round of cloth colour on a SHADED back shows as "a round disc ... like a ball joint
+  pressed onto the back": let its inner side run out into the body's cloth. And every new clip or gradient in
+  `Person.tsx` needs a name no other part uses: one clash painted hair over a whole body, and it looked right in two
+  stills before it showed.
+- Never fade a piece of clothing in. Half-way it is a mixed colour that belongs to neither cloth (a purple shoulder on
+  Christ at 15 degrees). Let it grow in its own full colour.
+- What the front drawing paints ON the face (a shade crescent, a moustache) stays where it was when the face turns: in
+  profile it became "a dark band through the eye" and "a moustache behind the lips". Fade it out or move it with the face.
+- A FAR eye that would be a scratch at the edge of the face is better not drawn (`EYE_MIN_W`). But the NEAR eye must stay
+  until the face has turned away (about 106 degrees): cut at 100 by the same rule, a woman had "no eye at all, just a
+  blank patch of skin". One rule for two eyes was wrong.
+- The near arm across the body is not the cure for a lifted far arm: it reads as a hand on the belly. Tried, looked at.
+- Fresh viewers read the DIRECTION right in 12 of 12 stills and still named a fault in every one. "Which way does he
+  face" and "is anything wrong" are two different questions: ask both.
+- "Three quarters" is 34 degrees on our heads, not 45: look at a close row of heads every 4 degrees before naming a range.
+- White hair in a curve with even lines on a bald head read as a row of TEETH from behind. Hair goes down to the nape,
+  with few lines of different lengths.
+- In a flat front drawing an arm swing can only lift the hand, and that pushes the elbow out: from behind it read as
+  hands on the hips. A turned walker's arm swings as a pendulum from the shoulder.
+- A check that names a frame is not yet a fault: the acting engine dips the body 0.1 s before a face change, and the
+  walk plan shifts the figure at its first step. Both were in the OLD clip too. Compare with the old clip before repairing.
+- The head row of a child must be framed for a child. A sheet that cuts a chin proves nothing.
+>>>>>>> END
+
+
+### append | .claude/skills/shot-design/SKILL.md | TURN-3 the camera and turned people
+<<<<<<< TEXT
+
+---
+## Turned people and the camera (stage 7, 2026-12-26)
+For NEW videos whose people are drawn with `turned=` (apostolic-shorts, "Turned views").
+- A walker may now be filmed from the SIDE and from three quarters behind: `followWalker({... turned: true})`. The old
+  limit of 15 degrees round a flat person does not hold for him; the recipe warns above 60 degrees off his line.
+- A person who is NOT drawn with `turned=` is still flat: for him the 15 degree limit stays.
+- Two people who talk: turn each about 34 degrees toward the other (not more than 38; the head with the body). A flat
+  two-shot with both bodies square to the lens is no longer the only way.
+- Do not hold anybody between 40 and 70 degrees or between 105 and 135. Cut to three quarters (up to 38), to the profile
+  or to the back. A turned person is for a medium or wide shot: close up, a mantle over the shoulder still reads as a stiff flap.
+- The reverence rules are unchanged: no arc over 15 degrees round a holy figure, no fast move, no high angle.
+>>>>>>> END
+
+
+### append | .claude/skills/staging-logic/SKILL.md | TURN-4 which way people face
+<<<<<<< TEXT
+
+---
+## Which way people face (stage 7, 2026-12-26)
+In a NEW video a person can face any way: `turned=` on `<LampRig>` (apostolic-shorts, "Turned views").
+- People who talk face EACH OTHER, not the lens.
+- A walker faces the way he goes. The rig audit warns WALK-WAY when a turned body moves against its facing for half a
+  second: that is a man walking backwards. Look first: with a camera that travels the picture can lie.
+- A person who listens to someone behind him turns the head first (`turnedHead=`), then the body.
+- People in clothes the turn cannot draw yet (soldiers in armour, bishops, priests, modern clothes) still face the lens or
+  show their backs with the older drawing. Stage them so that this is natural: on guard at a door, at an altar, in a row.
+>>>>>>> END
+
+
+### append | .claude/skills/animation-physics/references/PEOPLE_CARD.md | TURN-5 head to feet on a turned person
+<<<<<<< TEXT
+
+---
+## A TURNED person, head to feet (stage 7, 2026-12-26)
+Walk down every turned person at full size, as for any person, and also:
+1. HAIR: it ends in a hairline, never in a straight cut and never in a box. From behind it reaches the nape. Long
+   loose hair lies on the back, narrower than the shoulders.
+2. EAR: one ear on the side of the head at three quarters and in profile; two small ears at the edges from behind.
+3. FACE: up to 38 degrees both eyes are whole, the far one narrower. From 40 to 70 one eye is left and the far side of
+   a veil or a beard is ragged: a person may pass through, a shot is not held there. No dark band down a side face.
+4. BEARD AND EYE PAST THE SIDE: the near eye stays to about 105 degrees. Between 105 and 135 the face is a strip of cheek
+   with no eye and a long beard is a narrow strip: do not hold the shot there.
+5. SHOULDER AND FAR ARM: no round cap of any colour on a turned shoulder. A sleeve runs up into the body and its lines
+   end there; a mantle over the shoulder hangs to a slanted hem and the sleeve comes out under it; no skin above a short
+   sleeve. The far arm is behind the body from about 12 degrees on. It never grows out of the chest. KNOWN WEAK: the
+   mantle can read as a stiff flap, and a far arm that is LIFTED shows its shoulder on the chest. Look at it; keep such a person out of a close shot.
+6. HANDS: a hand that hangs has its thumb toward the body, at the front and from behind; in profile the thumb is forward.
+7. FEET: both point the way the body faces. From the side a shoe is long, from behind we see heels.
+8. A WALKER faces the way he goes (WALK-WAY in the rig audit) and his planted foot does not slide.
+Still OFF under a turn: the small weight shift of a standing person. Breath, blinks and the head's small life work.
+>>>>>>> END
+
+
+### append | .claude/skills/body-language/SKILL.md | TURN-6 the chest can turn
+<<<<<<< TEXT
+
+---
+## The chest can turn now (stage 7, 2026-12-26)
+In a NEW video the whole person turns with `turned=` on `<LampRig>` (apostolic-shorts, "Turned views"), and the head
+alone with `turnedHead=`. The older work-around (a head turn and a small body shift) is for people drawn without
+`turned=`. A person who turns to someone: the head leads by a few degrees (`turnedHead` a little more than `turned`),
+then the body follows. The full order of a real turn (eyes, head, chest, feet) is not built in: do it in the scene.
+Gestures work on a turned person; a thing held in two hands does not follow the turn yet.
+>>>>>>> END

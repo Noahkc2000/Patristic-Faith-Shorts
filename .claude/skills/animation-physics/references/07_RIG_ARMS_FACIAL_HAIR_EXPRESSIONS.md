@@ -143,8 +143,8 @@ cos(θ ± 30°) of its width:
 - ONE NOSE (owner 2026-12-11: "it looks like they have another nose" at the farthest turn): the old 3/4 drew a pointed nose
   tip breaking the cheek line past turn 0.62 while the real nose stayed drawn inside the face — two noses. On a real head the
   nose only breaks the silhouette near full PROFILE (> ~60° yaw); at a 3/4 the edge is brow → cheekbone → jaw. Physical mode
-  drops the bump (the edge shows the smooth cheekbone only). A true profile view would need its own head drawing — never fake
-  it with a bump on the 3/4 head.
+  drops the bump (the edge shows the smooth cheekbone only). A true profile comes with `turned="right"` or `"left"` (stage 7, new videos). Never
+  fake it with a bump on the 3/4 head.
 
 ## 3. Hair for the period (checked 2026-12-11)
 - 1st-century Jewish men: short to medium hair (the one surviving male hair sample from a 1st-century Jerusalem tomb is about

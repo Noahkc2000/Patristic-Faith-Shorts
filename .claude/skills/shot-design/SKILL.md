@@ -57,13 +57,12 @@ and OTS reverses need people who face each other: `turnMode="threeQuarter"` with
 (features toward the turned side, far eye narrower, side nose, the back ear); ±0.8…1 is near profile (the nose breaks the
 silhouette). Use it for every conversation, listener and reaction CU; keep `turn` 0 only for icon-like frontal shots.
 
-**True turnaround (Ultra T05, 2026-12-18, opt-in until the owner says yes):** `yaw` (degrees) on `LampRig` / `Person` turns the
-WHOLE figure through every angle with no jump: 0 front, 30 three-quarter, 60 near side, 90 profile (one eye, nose and chin
-on the outline, ear mid-head), 135 from behind, 180 back. `bodyYaw` lets the body turn less than the head (a look over the
-shoulder). For a turn that moves like a person, take both from `turnAt()` in src/engine/motion/Turn.ts (eyes first, head,
-then body; a blink on big turns; holy figures unhurried). Use ±50…70 for two people facing each other; true profile only
-for a deliberate two-shot or a walk-on, never for the speaker of a key line; no walking near 90° yet. QA comp
-`TurnaroundTest` (pages 0–3). Limits: docs/research/ULTRA_2026-12/07b_TURNAROUND_BUILD.md §4.
+**True turnaround (stage 7, 2026-12-26, new videos only):** `turned=` on `LampRig` turns the WHOLE figure, by a word or by
+degrees. Use 0 to 38, 75 to 100 (the side) and 140 to 180 (from behind), in a medium or wide shot, for a short time. Never
+hold 40 to 70 or 105 to 135, and do not rest at 9 to 14 or 152 to 158. Two people who talk: 34 each toward the other, not
+more than 38. A walk near 90 is allowed. A profile is for a walk or a short look, not for the speaker of a key line. How to
+ask, clothes and limits: "Turned views" in the skill apostolic-shorts. The first turnaround (`yaw`, `bodyYaw`, Ultra T05)
+stays OFF.
 
 ### 1b. Cause before effect: the lead-up to every big hit (owner, Goliath re-cut 2, 2026-12-21)
 The owner on the published Goliath: the knock-out "just feels it goes straight to that". For 4.8 s the picture was only the
@@ -169,7 +168,7 @@ section 3b (it has the numbers for the older figure and for a 2027 person).
 | **Crane up** | hope, rising, revealing what's beyond | camera y +1…+4 m while target y rises less: `camPath` 3 keys |
 | **Crane down / tilt down** | arriving, grounding, "here" | opposite of the above, ends on the subject |
 | **Truck (sideways) with foreground** | journey, searching, time passing | camera x moves 1–3 m; a foreground object within 0.5–2 m MUST pass the lens (that is the parallax) |
-| **Arc, 15° at most round our flat people (a set or an object: up to 40°)** | a decision, a turn of thought; the background swings behind the face | `orbit(target, r, angleDeg, h)` keys with `camPath` |
+| **Arc, 15° at most round a person drawn without `turned=`, and round every holy figure (a set or an object: up to 40°). A person with `turned=` can be seen from any side: do not stop in the weak angles** | a decision, a turn of thought; the background swings behind the face | `orbit(target, r, angleDeg, h)` keys with `camPath` |
 | **Tilt-up reveal** | dignity, the figure revealed (feet → face) | target y rises from the feet to the face over 1.5–2.5 s |
 | **Rack focus** | attention passes from near to far | SceneWrapper `focus={[[t0, 0], [t1, 2]]}` (12–18 frames) |
 | **Whip** | jump in time/place | `<WhipCut>` 6–10 frames with blur |
@@ -277,8 +276,8 @@ the thing offered or touched in clear space, heads at different heights. Worked 
 - The cut score finds bad cuts. It does not rank good ones, and it takes the emotion of a shot on the author's word.
 - The motion check reads strong depth, a big close figure or a slamming word as camera trouble. Read the recorded camera path before changing the shot.
 - Lens blur is one blur for the whole set. A far flat layer always faces the camera.
-- Turned bodies are not approved yet, so film a walker from in front or from behind. From the side only when the wall
-  he passes is the point, and short (stage 5: the side view is the rig's weak view).
+- A walker drawn with `turned: true` (stage 7) may be filmed from the side and from three quarters behind. A walker without
+  it: from in front or from behind, and from the side only when the wall he passes is the point, and short.
 - None of this is proven to hold more viewers. It is craft.
 
 ## Many ways to show one line (stage 4, 2026-12-25, opt-in)
@@ -315,6 +314,19 @@ inside the safe part (FS). A shorter person or a child: multiply by `heightK`.
 NEVER A HIGH ANGLE ON A HOLY FIGURE in a new video, also not from `ShotPresets.ts`: `HOLY.crossFar` (22 degrees from above) and the
 high angle that `reverenceIssues` lets through for cross, grief, prayer and tomb are for finished videos only. For the same
 beat use `pullOut` with `elev1: 0`: level, far, alone.
-LIMITS: no row has a viewer number, and no video has been made with the table yet. The people are flat cards: from the side the rig is weak, round a person never more than
-15 degrees. Self-tests: `npx tsx src/engine/camera/qa_recipes.ts`, `python tools/camera_pick.py --self-test`,
+LIMITS: no row has a viewer number, and no video has been made with the table yet. A person drawn without `turned=` is a flat card: from the side he is weak, and the camera goes round him
+15 degrees at most. Self-tests: `npx tsx src/engine/camera/qa_recipes.ts`, `python tools/camera_pick.py --self-test`,
 `npx tsx tools/qa_camera_draft.ts --self-test`.
+
+---
+#### Turned people and the camera (stage 7, 2026-12-26)
+For NEW videos whose people are drawn with `turned=` (apostolic-shorts, "Turned views").
+- A walker may now be filmed from the SIDE and from three quarters behind: `followWalker({... turned: true})`. The old
+  limit of 15 degrees round a flat person does not hold for him; the recipe warns above 60 degrees off his line.
+- A person who is NOT drawn with `turned=` is still flat: for him the 15 degree limit stays.
+- Two people who talk: turn each about 34 degrees toward the other (not more than 38; the head with the body). This beats
+  the older "50 to 70 for two people facing each other" in this skill.
+- Do not hold anybody between 40 and 70 degrees or between 105 and 135. Cut to three quarters (up to 38), to the profile
+  or to the back. A turned person is for a medium or wide shot, for a short time: close up the shoulder still reads as a
+  piece that is laid on.
+- The reverence rules are unchanged: no arc over 15 degrees round a holy figure, no fast move, no high angle.

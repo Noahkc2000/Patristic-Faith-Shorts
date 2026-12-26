@@ -613,3 +613,66 @@ Finished videos use none of it. Full rows: `docs/RULES_CURRENT.md`, "Added 2026-
 - Six worked shots to copy from: `src/sheets/stage6/WorldStage6.tsx` (places: `Stage6Place.tsx`); the was / now sheets:
   `out/characters/stage6/sheets/`. HONEST: no fresh viewer passed any of the six,
   and beside the old shots they were the better picture in only 3 of 6. Copy the pieces, not the bare rooms.
+
+---
+#### Turned views (stage 7, 2026-12-26): a person seen from the side, at three quarters, from behind
+The owner said yes on 2026-12-26: "for this you have my yes to build or use turned views". For NEW videos only, inside
+`<LampstandStyle people="2027">`. A person without the word below draws exactly as before. Finished videos never get it.
+
+**Ask in one word, on `<LampRig>`:** `turned="right"` or `turned={30}`.
+Words: `front` (0), `threeQuarterRight` (34), `right` (90, the side, the face toward the picture's right), `awayRight` (138),
+`away` (180, from behind), and the same four to the left. A number is degrees; a minus sign means to the left.
+`turnedHead=` turns the head alone (it stays within 75 degrees of the body): a look over the shoulder, or a head that leads a turn.
+Never together with `flip`, `back`, `turn`, `yaw` or `bodyYaw` on the same person, and never outside `people="2027"`: the
+rig prints a warning (`turned=...`) in the render log. Read the log. A word or number it cannot read draws the FRONT view
+and warns.
+
+**Two people who talk:** one `turned={34}`, the other `turned={-34}`, so they turn toward each other and we still see both
+faces whole. Not more than 38: past that the far eye is no longer drawn. Turn them from the first frame, or turn
+them through 9 to 14 degrees without a stop.
+Leave `turnedHead` out here, or keep it within 4 degrees of the body: a head that turns further lands in the weak range.
+The speaker's mouth still moves with `says=`. Hands still follow `hands=`.
+
+**A walker** (he faces the way he goes, by himself):
+- across the picture: `routeAt(route, t, {sideYaw: 90})`, then `locoRig(f, {scale, groundY, originX, turned: true})`
+- in depth, toward the lens or away: `locoRig(f, {place, turned: true})`
+- in a 3D set with a camera that follows: `followWalker({... turned: true})`; the angle a person is seen at:
+  `turnedFor(cam, place, wayHeFaces)` (`src/engine/camera/Recipes.ts`).
+
+**Which angles to choose** (looked at on seven people; details and pictures in
+`docs/research/CHARACTERS_2026-12/07_TURN_REPORT.md`):
+
+| Angle | Use |
+|---|---|
+| 0 to 38 | USE. Both eyes are there. The range for people who talk. Christ: 0 to 30. Do not rest at 9 to 14: an arm is half-way behind the body and a mantle is half-way in. |
+| 40 to 70 | WEAK. One eye is left, the far edge of hair, veil, head cloth or a full beard is ragged, on Christ a red sliver shows above the mantle (56 to 69). A person turns THROUGH it. Never hold it. |
+| 75 to 100 (the side) | USE for a walk across the picture and for a short held look. With a veil or a head cloth only to about 95: past that the cloth cuts the eye. |
+| 105 to 135 | WEAK. A strip of cheek with no eye. Pass through it, never hold it. |
+| 140 to 180 (from behind) | USE for a walk away and an over-the-shoulder shot. Keep it short. Do not rest at 152 to 158: a hand is half-way round the body. |
+| a braid | only 0 to 38 and 115 to 180. Between them the braid is missing, a stub or a thread. |
+| a bald man with white hair | not first seen from behind: the white hair can read as a mask or a beard. Show his face first. |
+
+**Do NOT turn yet:** a person in modern clothes, a kilt, armour, a bishop's or priest's vestments, a chlamys, a sheepskin,
+an imperial robe or a loincloth (`solidCan` in `src/characters/SolidBody.tsx` says no: they fall back to the old narrow
+body). A thing held in TWO hands (it stays at its front place). A staff or a cup in one hand works at three quarters; a cup arm
+can still read as a stump, so look. Never `armsBehind=` on a turned person (the old stump arms are drawn). Praying,
+pointing and arms raised do not read from the side: do them at the front or at up to 38 degrees, and look.
+
+**Holy figures.** The reverence guard is unchanged. Christ is known at every angle by His design (long centre-parted
+hair, full beard, dark red chiton, blue himation); no halo, no ring. Hold Him at the front, turned up to 30 degrees,
+or from behind. His profile is for a short look only (His long hair lies on the nape and the back as one mass with the head; a fresh
+viewer still saw a step where it leaves the skull). Never spin a holy
+figure for effect: a turn has a reason and takes its time.
+
+**How good it is, measured.** Fresh AI viewers picked the new drawing over the first turned body in 9 of 9 pairs of the
+independent review (three of them narrowly) and read the direction right in every still. They still named a fault in
+every single still (0 of 20 clean), the shoulder, the sleeve or the arm in 18 of 20, and they used the words doll or puppet
+in 8 of 20 (in the ten stills of the final drawing: 8 and 2).
+The owner's rule is that no body part may look like a puppet's. So: a medium or wide shot, a short time, a person who
+moves or talks. A close, long look at a main person stays at the front. No real viewer and no real video has tested it.
+
+**Check it.** `npx tsx src/characters/qa_turn.ts` (the drawing's own rules, 17 checks). On a one-shot clip:
+`python tools/qa_turn_frames.py <clip.mp4>` names a frame where the drawing jumps (no cuts, 10 frames or more; it
+also names a fast honest move, so look at the frame).
+The rig audit (`node tools/qa_rig.mjs`) warns WALK-WAY when a turned body moves against the way it faces.
+Then LOOK: the ear, the beard, the far arm, both thumbs, both feet (the people card).

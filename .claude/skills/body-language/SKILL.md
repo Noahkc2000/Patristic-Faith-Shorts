@@ -97,7 +97,7 @@ furnace 73 %. It also prints A6 EYES ON THE LENS (WARN over 60 %; it needs a pro
 A person never turns as one stiff block. The eyes go first, the head follows about 0.05 s later, the chest and hips later
 still and only about half as far (measured: chest 52 %, hips 42 % of the head's turn). A quick 90° head turn takes about
 0.32 s, a calm one about 0.5 s; REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "1. Facial Muscle Physics & Micro-Expressions (FACS Timing Rules)"; 33° is the figure for a jump of the GAZE, a HEAD turn over 20° brings a blink): people blink on any turn over about 33°. `turnAt([{at, to, pace?, whole?}], t, {holy})`
-(src/engine/motion/Turn.ts) returns `yaw`, `bodyYaw`, `lookX` and `blink` (pass it as `eyesClosed`) for the rig's true turnaround. `whole: true`
+(src/engine/motion/Turn.ts) returns `yaw`, `bodyYaw`, `lookX` and `blink` (pass it as `eyesClosed`) for the FIRST turned body, which stays OFF. A new video uses `turned=` (skill apostolic-shorts, "Turned views"). `whole: true`
 = the feet turn too (walking off, turning his back). Holy figures: 1.25× slower, no blink snap.
 
 ## Checks (every draft with people)
@@ -133,10 +133,20 @@ still and only about half as far (measured: chest 52 %, hips 42 % of the head's 
 
 ## HONEST LIMITS
 - Folded arms cannot be drawn: the forearm is too short for the chest. (references/ARMS_FROM_THE_VIEWER.md)
-- The chest cannot turn by itself; use the head turn and a small body shift. The turned body (`yaw`) is OFF until the owner's
-  yes: do not use it in a video. Its picture and its limits: `docs/decisions/PENDING_SWITCHES.md`, look 3.
+- In a NEW video the whole person turns with `turned=` on `<LampRig>` (stage 7, 2026-12-26). Its angles and limits: "Turned
+  views" in the skill apostolic-shorts. Without `turned=` the chest cannot turn by itself: use the head turn and a small body
+  shift. The first turned body (`yaw`) stays OFF.
 - In `embrace` the near arm crosses the chest; `point` has little body behind it.
 - An arm cannot point at the camera unless you give the elbow.
 - Correct hands look small from far away, because the head is big.
 - `stance`, `turnAt` and the rest attitudes wait for the owner's yes; `stance` is too heavy for crowds.
 - None of this is proven to hold viewers. It is how a drawn person reads, checked on stills and sheets.
+
+---
+#### The chest can turn now (stage 7, 2026-12-26)
+In a NEW video the whole person turns with `turned=` on `<LampRig>` (apostolic-shorts, "Turned views"), and the head
+alone with `turnedHead=`. The older work-around (a head turn and a small body shift) is for people drawn without
+`turned=`. A person who turns to someone: the head leads by a few degrees (`turnedHead` a little more than `turned`),
+then the body follows. The full order of a real turn (eyes, head, chest, feet) is not built in: do it in the scene.
+Low gestures work up to 38 degrees. From the side praying, pointing and raised arms do not read. A far arm that is lifted
+shows its shoulder on the chest. A thing held in two hands does not follow the turn yet.

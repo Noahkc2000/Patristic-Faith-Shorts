@@ -30,6 +30,8 @@ import {idleStance, sideBend, spineAdd, stanceAt, type StanceKey} from './motion
 import {gestureAt, type GestureFrame} from './motion/Gesture';
 import type {PersonLife} from './life/ShotLife';
 import {ownLife} from './life/OwnLife';
+import {facingDeg, type Facing, solidHeadLife} from '../characters/SolidTurn';
+import {solidCan} from '../characters/SolidBody';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {applyPhonemeMouth, mouthOf, type PhonemeMouth} from './face/PhonemeMouth';
 import {wetColour, type ClothDrive, type ClothPose, type GarmentFabric} from './secondary/Garments';
@@ -239,6 +241,16 @@ export type LampRigProps = Omit<RigP, 'cloth'> & {
    *  whatever the plan asks (guarded in PhonemeMouth.ts, cases in qa_face.ts).
    *  Check: `python tools/qa_mouth.py <probe.json> --phones src/data/<video>_phones.json`. */
   says?: PhonemeMouth | PhonemeMouth[];
+  /** TURNED VIEWS (stage 7, 2026-12-26, the owner's yes; OFF unless you give it): which way this person is turned, in one
+   *  word or as an angle. 'front' = toward us (0), 'threeQuarterRight' (34), 'right' = profile, the face toward the
+   *  picture's right (90), 'awayRight' = three quarters from behind (138), 'away' = seen from behind (180), and the same
+   *  to the left. A number is degrees: 0 front, 90 profile right, 180 from behind, negative = to the left.
+   *  It draws the SOLID turned body (`yawStyle="solid"`, src/characters/SolidTurn.ts): a body with a chest, a back and a
+   *  side, arms that hang, shoes that point the way the feet point. Do not combine it with `flip`, `back` or `turn`.
+   *  `turnedHead`: the head alone looks another way (kept within 75 degrees of the body).
+   *  Which angles are good and which are weak: docs/research/CHARACTERS_2026-12/07_TURN_REPORT.md. */
+  turned?: Facing;
+  turnedHead?: Facing;
 };
 export type LampCloth = boolean | GarmentFabric | {
   fabric?: GarmentFabric;
@@ -288,10 +300,24 @@ const perfBlinks = (perf: NonNullable<RigP['performance']>, seed: number, holy: 
   return tr;
 };
 
+/** TURNED VIEWS: what does not go together with `turned` is said out loud, once (it draws, but not what was meant) */
+const warned = new Set<string>();
+const warnOnce = (m: string) => { if (!warned.has(m)) { warned.add(m); console.warn(`LampRig: ${m}`); } };
+const turnedWarn = (p: LampRigProps, grown: boolean) => {
+  const q = p as unknown as Record<string, unknown>;
+  const bad = ['flip', 'back', 'turn', 'yaw', 'bodyYaw'].filter((k) => q[k] !== undefined && q[k] !== false && q[k] !== 0);
+  if (bad.length) warnOnce(`turned together with ${bad.join(', ')}: use turned alone (and turnedHead for the head).`);
+  if (!grown) warnOnce('turned outside <LampstandStyle people="2027">: the turned drawing is made for the people of 2027 only.');
+  if (!solidCan(p.look)) warnOnce('turned on a garment that has no turned drawing yet (armour, vestments, a kilt, modern clothes): the old turned body is drawn. Do not use it.');
+};
+
 export const LampRig: React.FC<LampRigProps> = (propsIn) => {
   const pv = React.useContext(LampstandPreviewContext);
-  const {age, heightK, headW, ...rest} = pv?.rig ? pv.rig(propsIn) : propsIn;
+  const {age, heightK, headW, turned, turnedHead, ...rest0} = pv?.rig ? pv.rig(propsIn) : propsIn;
+  // TURNED VIEWS (opt-in `turned`): one word or an angle becomes the body's angle, the head's angle and the solid style
+  const rest = turned === undefined ? rest0 : {...rest0, bodyYaw: facingDeg(turned), yaw: turnedHead === undefined ? facingDeg(turned) : facingDeg(turnedHead), yawStyle: 'solid' as const};
   const styleNow = React.useContext(CharacterStyleContext);
+  if (turned !== undefined) turnedWarn(propsIn, styleNow.faceLook === 'grown'); else if (turnedHead !== undefined) warnOnce('turnedHead does nothing without turned.');
   // With the grown look (faceLook 'grown' = the people of 2027) a CHILD is built on the storybook body, not on the grown one:
   // a child's head is big and round, and a blind check read the child on the grown body as a shrunken adult.
   const childStory = age !== undefined && age < ADULT_AGE && styleNow.faceLook === 'grown';
@@ -445,7 +471,7 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'> & {
   if (!f || !fl) {
     // performance-driven blinks (only when the scene has not set blinks itself)
     const pb = p.performance && p.blinks === undefined && p.life?.blink === undefined ? perfBlinks(p.performance, p.seed ?? 0, !!p.holy).at(p.t ?? 0) : undefined;
-    if (ownL) return <CharacterRig {...base} {...p} {...mp} pitch={pitch + (ownH?.pitch ?? 0)} tilt={tilt + (ownH?.tilt ?? 0)} {...(ownH && p.yaw === undefined ? {turn: ownTurn(ownH.turn)} : {})}
+    if (ownL) return <CharacterRig {...base} {...p} {...mp} pitch={pitch + (ownH?.pitch ?? 0)} tilt={tilt + (ownH?.tilt ?? 0)} {...(ownH && p.yaw === undefined ? {turn: ownTurn(ownH.turn)} : ownH && p.yaw !== undefined && p.yawStyle === 'solid' ? solidHeadLife(p.yaw, p.bodyYaw, ownH.turn) : {})}
       breathe={false} {...(stands && !p.performance ? {darts: false} : {})} {...(ownBlink ? {blinks: false} : {})} {...(ownW ? {weight: false} : {})} {...(pb ? {blinks: false, life: {...life, blink: pb.closure}} : {life})} {...say} />;
     return <CharacterRig {...base} {...p} {...mp} pitch={pitch} tilt={tilt} {...(pb ? {blinks: false, life: {...life, blink: pb.closure}} : {life})} {...say} />;
   }
@@ -531,6 +557,9 @@ export const LAMPSTAND_PER_SHOT: {what: string; where: string; since: string}[] 
     where: 'dropAt, tossAt, heavyAt, bodyMoveAt, jetAt (src/engine/physics/TrueMotion.ts) + <PhysMark id kind at /> (src/engine/physics/PhysMark.tsx); breaking, floating, nets: bakeAt, floatAt (kit F)', since: '2026-12-25'},
   {what: 'a slower kneel in two moves, by age (24 frames for an adult, 31 at sixty, 40 at eighty, 18 for a child; without it 12 for everyone). LOOK at the first ten frames: the robe already has its kneeling drawing while the head is still at full height. Never for someone who should be down at frame 0, unless actionAt lies early enough',
     where: '<LampRig pose="kneel" kneelFrames={kneelFramesFor(age)} /> or <LampstandStyle bodyTime="aged">', since: '2026-12-25'},
+  // stage 7 (2026-12-26): turned views, the owner's yes: "for this you have my yes to build or use turned views"
+  {what: 'TURNED VIEWS: a person seen at three quarters, from the side or from behind, drawn as a solid body (a chest, a side, a back; arms that hang; feet that point the way the body faces). USE in a medium or wide shot, for a short time: 0 to 38 degrees, 75 to 100 (the side; a veil or a head cloth only to about 95, then it cuts the eye), 140 to 180 (from behind). Inside those ranges do not REST at 9 to 14 or at 152 to 158: an arm is half-way round the body there. WEAK, pass through and never hold: 40 to 70 and 105 to 135. Christ is held at 0 to 30 or from behind; His profile for a short look. A person with a braid: 0 to 38 or 115 to 180 only (the braid is not drawn, or is a thread, between). NOT CLEAN: fresh AI viewers preferred it to the first turned body in 9 of 9 pairs (three of them narrowly), and still named a fault in 10 of 10 single stills: most often the shoulder and arm (a flap or a tube laid on the body), then no neck, hair like a helmet with a step where long hair leaves the skull, the white hair of a bald man seen from behind that can read as a mask. A lifted far arm shows its shoulder on the chest; never armsBehind= on a turned person (stumps); praying and pointing do not read from the side. NOT YET for modern clothes, armour, a kilt, a bishop or a priest, a chlamys, a sheepskin, an imperial robe, a loincloth (solidCan says no: they keep the first, narrow turned body), and not with a thing held in two hands',
+    where: '<LampRig turned="threeQuarterRight" /> (34 degrees) or turned={30}; turnedHead= for the head alone; a walker: locoRig(f, {..., turned: true}); a camera that follows: followWalker({..., turned: true}); the angle in a 3D set: turnedFor(cam, place, dir). Two people who talk: turned={34} and turned={-34}, the head with the body. Check: npx tsx src/characters/qa_turn.ts; python tools/qa_turn_frames.py <a clip without cuts>; WALK-WAY in node tools/qa_rig.mjs; then LOOK, no check judges the picture. Report: docs/research/CHARACTERS_2026-12/07_TURN_REPORT.md', since: '2026-12-26'},
 ];
 /** built, but NOT in the switch until the owner has seen a sample sheet and said yes */
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
@@ -540,9 +569,10 @@ export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   // stage 3 (2026-12-25): mouths and physics
   {what: 'OFF: teeth in the talking mouth (makePhonemeMouth(..., {teeth: true}) draws the upper teeth on F V S Z). A blind reviewer called them a stark white sliver, and our people are never toothy. Never on a holy figure', task: 'stage 3'},
   {what: 'NOT BUILT: a kneel that is good enough to come with the word: a clear forward lean, a hand to the ground, a robe that changes with the body (the slower kneel is per shot: its slow start shows a stretched figure), flames that rise, a stream with a splash, a robe that swings in a run or a fall. Drawing work', task: 'stage 3'},
-  {what: 'OFF: a head that turns on a person seen from behind (yaw from -179.5): an ear floats in the hair and the far ear vanishes in one frame. From behind a person shows life by breath, a tilt, weight and arms', task: 'life stage 2'},
+  {what: 'OFF: a head that turns on a person seen from behind with the FIRST turned view (yaw from -179.5): an ear floats in the hair and the far ear vanishes in one frame. With the turned view of stage 7 (turned="away" and turnedHead=) it is built and drew without damage in the few stills the reviewer looked at; no fresh viewer has judged it: look before a video uses it. From behind a person shows life by breath, a tilt, weight and arms', task: 'life stage 2'},
   {what: 'OFF: Pro Look. Only its heavier outer line is still offered, and our line is already heavy; its own shading was replaced by the light plan', task: 'T21'},
-  {what: 'OFF, try on ONE new video first: turned bodies (yaw= / bodyYaw= on LampRig), ALWAYS with yawStyle="clean" and only 12 to 30 degrees. It still has drawing faults, and the looks of 2027 are not tested on turned bodies. Sheet TurnaroundTest', task: 'T05'},
+  {what: 'OFF: the FIRST turned body (yaw= / bodyYaw= on LampRig, with or without yawStyle="clean"). Stage 7 replaced it for new videos by turned= (see LAMPSTAND_PER_SHOT); it stays in the code so that its own test sheets draw as before. Sheet TurnaroundTest', task: 'T05'},
+  {what: 'WEAK inside turned views (turned=), so never HELD in a shot: 40 to 70 degrees and 105 to 135 for everybody; a person with a braid between about 40 and 115 (the braid is not drawn there, or is a stub or a thread). Named by fresh viewers and not solved: the shoulder and arm, no neck and a tassel that hangs free (both in the front drawing too), the step in long hair. NOT BUILT: a turned body in the clothes solidCan refuses, a thing held in two hands that follows the turn, the small weight shift while turned, a turn-round on a route in depth, the order eyes, head, chest, feet', task: 'stage 7'},
   {what: 'OFF: the swaying "idle" stance, any stance on bare legs, and spine= by hand. (The HELD stance for a robed person is in LAMPSTAND_PER_SHOT.) Sheet SpineBendTest', task: 'T06'},
   {what: 'OFF: teeth per person (look.face.teeth). Our people are never toothy', task: 'T11'},
   {what: 'OFF: lashes (a woman with lashes read as a doll, and the lashes as scratches)', task: 'T08'},

@@ -1283,7 +1283,7 @@ What was learned:
    change, and reads stronger.
 7. **Three things said to the owner were corrected by the research or the numbers:** posting hour is not a lever for
    Shorts (YouTube's own staff); "every shot is a school photo" was a quarter of the shots or fewer by count (the real
-   cause of sameness is that bodies cannot turn until `yaw` is approved); and point 3 above.
+   cause of sameness was that bodies could not turn; since stage 7 a new video can turn them with `turned=`); and point 3 above.
 8. **Stop polishing finished videos.** A re-cut that changes five things teaches nothing about any of them. One change
    per upload, logged with a prediction.
 
@@ -2057,7 +2057,7 @@ are still alike. Outline needs a pose, a prop and a height, which the look alone
   stiff after this stage is drawing, not timing: a chest that does not turn with the head, robes that do not swing,
   hands that hold one shape, faces with a small range.
 - Three hand habits draw wrongly and are out of the pool until redrawn: touchChin, smoothRobe (the elbow flips),
-  handsBehindBack (the arms end in stumps). A head turn on a person seen from behind does not draw cleanly (`yaw`).
+  handsBehindBack (the arms end in stumps). A head turn on a person seen from behind does not draw cleanly with `yaw`. With `turned="away"` and `turnedHead=` it drew without damage in a few stills; no fresh viewer has judged it: LOOK first.
 - A talking hand must not cross the person beside the speaker: leave room, or let the free, camera-side hand talk.
 - In a clip under 10 s one weight shift is normal. Do not read "8.6 a minute" as busy.
 
@@ -2157,3 +2157,58 @@ are still alike. Outline needs a pose, a prop and a height, which the look alone
 - **A seal, a sign, a letter: check what the mark LOOKS like.** The checker's first seal on Daniel's stone looked like a small cross,
   five centuries too early. Look at every small sign at full size.
 - **Two pictures side by side, unnamed, tell more than one alone.** "Clearer" and "better" are two questions: ask both.
+
+---
+#### Lessons of stage 7 (turned views), 2026-12-26
+- A turned person is drawn as a SOLID (rings round the body), not as the front drawing pressed narrow. The pressed
+  drawing is what read as "a flat paper figure".
+- Never swap one drawing for another in one frame. Wipe the new one in behind an edge. The frame check
+  (`tools/qa_turn_frames.py`) found a swap at exactly 180 degrees that the eye had missed in stills.
+- Long hair hangs on the BACK and turns with the body, not with the head: one sheet, narrower than the shoulders, with
+  uneven ends (`solidHairFall`). Drawn as part of the head it was a slab in front of the shoulder: hair as a box, on Christ.
+  Seen from the SIDE it lies ON the nape and the upper back, one mass with the hair on the skull, with no line between
+  the two (second repair round). Hung behind the body it was "a separate plank or strap", with background between the
+  strap and the neck.
+- The shoulder belongs to the GARMENT. A round cap in the sleeve's colour on a robe of another colour read as "a paper
+  puppet's joint" and "an arm stuck on" in 13 of 19 fresh answers. The sleeve comes out from under the robe's shoulder.
+- A CLOSED, OUTLINED ROUND SHAPE AT A JOINT READS AS A DOLL (second repair round). A sleeved robe has no part at the
+  shoulder. The sleeve runs up to the shoulder in its own colour; its two edge lines run up into the body and end, with
+  no closing arc and no stroke across. The shoulder is the body's own line: an arm is inked only where it stands
+  outside the body's outline. A mantle over a shoulder is cloth that HANGS: wider than the arm, over the upper arm to a
+  slanted hem, with a fold; never a ball fitted to the arm. A short sleeve ends in a plain hem. Tested: beside the old
+  cap the open shoulder was called "more like a real person's" in 18 of 21 looks, and the cap "more like a doll or a
+  puppet" in 19 of 21. NOT CLEAN: alone the shoulder, sleeve or arm was still named in 18 of 20 stills of the independent review.
+- An ink line that ends ON the body ends like a pen line. A soft, blurred end read as "a dark smudge at the armpit" in 7
+  answers. From the SIDE it is the other way round: there a hard end read as an arm that is cut off, and the soft end won.
+- The top of an arm seen from the side must not have its own flat colour: a pale disc on shaded cloth is a ball joint. Let
+  it fade upward into the cloth of the body.
+- An arm that passes behind the body is cut by the body's OWN edge, never by a straight line: the straight cut drew a
+  black spike and an arm with no hand.
+- A pair test and a single-picture test answer different questions. The new drawing won every pair and no single picture
+  was clean. Trust the single pictures.
+- Two traps found on the way. A flat round of cloth colour on a SHADED back shows as "a round disc ... like a ball joint
+  pressed onto the back": let its inner side run out into the body's cloth. And every new clip or gradient in
+  `Person.tsx` needs a name no other part uses: one clash painted hair over a whole body, and it looked right in two
+  stills before it showed.
+- A piece of clothing that comes in during a turn: do not let it GROW (a torn scrap on the shoulder at 8 to 15 degrees),
+  and do not leave it half see-through where anybody rests (a purple shoulder on Christ). It comes in whole, inside 5
+  degrees (9 to 14), and no shot rests there.
+- What the front drawing paints ON the face (a shade crescent, a moustache) stays where it was when the face turns: in
+  profile it became "a dark band through the eye" and "a moustache behind the lips". Fade it out or move it with the face.
+- A FAR eye that would be a scratch at the edge of the face is better not drawn (`EYE_MIN_W`). But the NEAR eye must stay
+  until the face has turned away (about 106 degrees): cut at 100 by the same rule, a woman had "no eye at all, just a
+  blank patch of skin". One rule for two eyes was wrong.
+- The near arm across the body is not the cure for a lifted far arm: it reads as a hand on the belly. Tried, looked at.
+- Fresh viewers read the DIRECTION right in 12 of 12 stills and still named a fault in every one. "Which way does he
+  face" and "is anything wrong" are two different questions: ask both.
+- "Three quarters" is 34 degrees on our heads, not 45: look at a close row of heads every 4 degrees before naming a range.
+- White hair on a bald head from behind: low and sagging it read as a beard on a man with no face. Its top edge goes from
+  ear to ear at the height of the ears, nearly level, with strand lines of different lengths. Better, and still "a bit
+  like a mask".
+- A colour patch that hides a line inside the hair also wiped out the hair's outer line: a small hole in the outline. After
+  any patch, look at both ends of it at full size.
+- In a flat front drawing an arm swing can only lift the hand, and that pushes the elbow out: from behind it read as
+  hands on the hips. A turned walker's arm swings as a pendulum from the shoulder.
+- A check that names a frame is not yet a fault: the acting engine dips the body 0.1 s before a face change, and the
+  walk plan shifts the figure at its first step. Both were in the OLD clip too. Compare with the old clip before repairing.
+- The head row of a child must be framed for a child. A sheet that cuts a chin proves nothing.

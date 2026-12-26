@@ -584,3 +584,34 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   v1`); then ONE question: may the "Built but still OFF" paragraph of `CLAUDE.md` be updated?
 - Open after this stage, for the owner to choose: a neck (a change of look for every person: sample sheet + his yes), a
   softer mantle, the hair step, turned armour and vestments.
+
+## about 10:50 on 2026-12-26: STAGE 7 (turned views) REVIEWED AND INSTALLED
+
+- The independent reviewer (Opus high): **INSTALL WITH THESE CHANGES.** Golden after its last `src/` edit (09:56:11;
+  golden 09:57:03 to 10:09:28; I checked that no file under `src/` is newer), as printed:
+  `RESULT: PASS — 103 identical (3 within rounding noise), 0 changed, 2 skipped, 11.7 min`. 24 of 24 fast checks exit 0.
+- Its fresh eyes: new better than the first turned body in 9 of 9 pairs (three narrowly); direction read right in 20 of
+  20 stills; 0 of 20 stills free of a named fault; shoulder, sleeve or arm named in 18 of 20 (10 of 10, then 8 of 10);
+  "doll" or "puppet" 6 of 10, then 2 of 10 (not the same ten pictures, so the drop proves little).
+- Its repairs (turned path only): far arm cut by a black line, a torn mantle scrap, the pale ball on the shoulder, a
+  beard spike, blush over hair, armpit smudges, a hole in a hair outline, the bald man's hair (better, not solved),
+  warnings for bad values, forbidden mixes and clothes that cannot turn, the frame check on a too-short clip.
+- VERDICTS. Angles: USE 0 to 38, 75 to 100, 140 to 180 (no rest at 9 to 14 or 152 to 158); pass through only 40 to 70
+  and 105 to 135. Pieces: USE two people talking (34 each, hands low), the side walk, the walk away, `turnedFor`,
+  `followWalker({turned})` beside or straight behind. AVAILABLE: a person who stands turned, `turnedHead`, the camera
+  three quarters behind, Christ at 0 to 30 and from behind (profile for a short look). DOUBTFUL / OFF: a thing in one
+  hand, `turned="away"` with `turnedHead`, a bald man with white hair first seen from behind.
+- INSTALLED by me: `07_skill_fixes/turn.APPROVED.fix.txt` (6 blocks in 6 skill files, "0 do not fit", APPLIED); 16
+  old lines changed with scratch `old_lines7.py` ("16 of 16 fit exactly once"; rows 1 to 14 in skills, 15 and 16 in
+  `docs/rules/UPGRADES_2026-12.md`); a DECIDED paragraph at the end of `docs/RULES_CURRENT.md`; one entry at the end of
+  `docs/rules/CORRECTIONS_LOG.md`. NOT done: rows 17 and 18 of the reviewer's list (`CLAUDE.md`, section F): the
+  owner's own word is needed; asked as ONE question at delivery.
+- STILL OPEN (the owner's choice what comes next): the shoulder and arm still read as laid on, a mantle as a stiff
+  flap; a lifted far arm shows its shoulder on the chest; no neck (a change of look for every person: sample sheet and
+  his yes); hair like a helmet with a step in long hair; turned armour, vestments and modern clothes; two-hand holds;
+  `armsBehind` on a turned person; a turn-round in depth snaps in one frame. Nothing proven with real viewers; no real
+  video built with a turned person.
+- Show first: `out/characters/stage7/sheets/7_shoulder_was_now.png`, `4_christ_every_angle.png`, clips
+  `2_side_walk.mp4`, `4_talk.mp4`, `6_follow_beside.mp4`. Do not show as progress: `now_hold_a_thing.mp4`,
+  `1_turnaround_5_old.png`, `6_black_shapes.png`, `now_follow_three_quarter_behind.mp4`, `5_follow_behind.mp4`.
+- Usage: stage 7's first run cost 8 points of weekly Fable; read again after the commit.

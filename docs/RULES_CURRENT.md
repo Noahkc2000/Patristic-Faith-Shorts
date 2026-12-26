@@ -73,7 +73,7 @@ shading is still OFF.
 
 **Built but OFF until the owner says yes or picks** (CHANGED 2026-12-25: grown body, women's hair, child bodies and age lines
 are now ON for new videos; read "Added 2026-12-25" at the end of this page, it wins over this list): cloth
-simulation (T12) · turned views `yaw` (T05) · bodies that bend (T06) · proportions `grown` / `adult` and the adult face
+simulation (T12) · turned views `yaw` (T05; since 2026-12-26 new videos use `turned=`, see "Added 2026-12-26 (stage 7)" at the end) · bodies that bend (T06) · proportions `grown` / `adult` and the adult face
 (T07) · women's long hair, lashes, child bodies (T08) · face age lines and teeth (T11) · the longer step (T13) ·
 stepped bodies "on twos" (T14).
 
@@ -154,7 +154,7 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 
 - T13, the longer step: longer strides, and the robe opens over them.
 - T21, Pro Look: only a heavier outer line is still offered, and the advice is no. Its shading is no longer offered (it doubles the light plan).
-- T05, turned bodies (`yaw`, only ever with `yawStyle="clean"`): head and body turn from front to side to back. Not for long loose hair.
+- T05, turned bodies (`yaw`, only ever with `yawStyle="clean"`): head and body turn from front to side to back. Not for long loose hair. (BEATEN 2026-12-26: turned views are allowed in new videos as `turned=`, see "Added 2026-12-26 (stage 7)" at the end)
 - T06, bodies that bend (`stance`, `spine`): weight on one leg, a side bend, a chest turn.
 - T11, age lines and teeth: fine lines by age, and teeth that differ from person to person.
 - T08, the full cast: children by age, women's and girls' hair, lashes, shawls, patterned cloth. He can say yes without the lashes (`lashes={false}`).
@@ -218,7 +218,7 @@ pictures in `out/characters/stage1/sheets/`. Report: `docs/research/CHARACTERS_2
 | T11 age lines / teeth | off | **Age lines ON** from about 58 years (`look.face.age`). **Teeth stay OFF** |
 | A named man's hair and beard | one fringe, one beard outline | Give each named man of a new video a **`hairLine`** and a **`beardCut`** on his look. `hairLine: 'part'` only for later periods and today. Holy figures keep their icon hair and beard |
 | T06 stance | off | **Per shot only:** a HELD stance (`stance={[{at: 0, side}]}`) for a ROBED main person who stands still. Never on bare legs, never the swaying "idle" |
-| T05 turned bodies | off | **Still OFF.** Try on one new video first, always `yawStyle="clean"`, 12 to 30 degrees |
+| T05 turned bodies | off | **Still OFF.** Try on one new video first, always `yawStyle="clean"`, 12 to 30 degrees (BEATEN 2026-12-26: turned views are allowed in new videos as `turned=`, see "Added 2026-12-26 (stage 7)" at the end) |
 | T21 Pro Look | off | **Still OFF** (declined: our line is already heavy) |
 | T13 the longer step, T12 cloth | off | **DECIDED by life stage 2 (next section):** the step is 172 on the grown body, per walk; cloth only in a shot where the cloth is the subject |
 
@@ -245,7 +245,7 @@ Reasons and undo: `docs/decisions/PENDING_SWITCHES.md` (top). Proof clips: comp 
 | A walking bare leg | one straight piece from a fixed point under the hem | **A knee, ON through the word** (`legs: 'jointed'`): thigh, knee, shin, a shoe that rolls. Standing, kneeling, sitting unchanged. Not on a kilt |
 | T13 the longer step | off | **172 rig units (0.43 m) on the grown body**, per walk: `planRoute(..., {maxStep: LAMP_STEP_2027})`. 150 shuffles on the longer leg; 186 over-reaches on bare legs |
 | T12 cloth | off | **Per shot, only where the cloth is the subject** (wind, a run, a fall). Not through the word: in a calm walk nobody sees it on a phone. Never `feet` in the cloth track (the skirt buckles; open fault) |
-| From behind | both arms hang as twins | One elbow bent, one hand at the side, thumbs toward the body: comes with `rest: 'calm'`. A head turn from behind (`yaw`) stays OFF: it does not draw cleanly |
+| From behind | both arms hang as twins | One elbow bent, one hand at the side, thumbs toward the body: comes with `rest: 'calm'`. A head turn from behind (`yaw`) stays OFF: it does not draw cleanly (2026-12-26: with `turned="away"` and `turnedHead=` it is built, and nobody has looked at it yet; see stage 7 at the end) |
 | The crowd kit | `castRig`, one shared fringe | Draws the people of 2027 when the word stands round the shot (planned heights kept) |
 | Hand habits | all in the pool | `touchChin`, `smoothRobe`, `handsBehindBack` are OUT until redrawn (elbow flips, stumps) |
 | Checking a draft | - | **Checklist step E2L:** probe at every frame, then `python tools/qa_life.py`. It warns (DEAD, LOW, TOO BUSY); the picture decides. DONE in the checklist = it was run, not that it was good. Too busy is a fault too |
@@ -330,7 +330,7 @@ What this stage did NOT solve, so nobody claims it: strictly marked, ONE of the 
 front); in the others the camera does its work and the person looks plainly wrong somewhere. The people are flat cards and every one
 of nine fresh viewers (seven clips) said so. A follow from the SIDE shows the rig's weak view (a front-view mouth on a side face, a ball shoulder,
 one arm): the camera passed, the person did not. Free turned views (`yaw`) stay OFF, so no camera can go round a person
-more than about 15 degrees. From behind the arms hardly swing and the hair does not match the front. A pull-out that
+more than about 15 degrees (BEATEN 2026-12-26 for a person drawn with `turned=`: see stage 7 at the end). From behind the arms hardly swing and the hair does not match the front. A pull-out that
 turns brings the person in over the edge of the picture for about half a second. The picker matches words. No row of
 the table has a viewer number, and no video has been made with it yet. The fresh viewers were AI viewers who read every
 5th frame with no time limit and no sound. The check cannot see a tilted camera. `ShotPresets.ts` (`HOLY.crossFar`,
@@ -382,3 +382,59 @@ proven as a picture: smoke, the lamp flame, `DeepNiche` (lit only), `LightPatch`
 and the soft shade edge (`edge` on `<Lit>`). Not needed: the Synagogue option `floorApart`. To take any of it back:
 do not call the piece; a video without `out/qa/world/<video>_world.json` shows steps D3W and E2W as "not used".
 Checked by: `docs/research/CHARACTERS_2026-12/06_verify.md` (golden PASS, 0 changed, after the last edit under `src/`).
+
+## Added 2026-12-26 (stage 7): turned views
+
+The owner's word, 2026-12-26: "for this you have my yes to build or use turned views". Measured first
+(`docs/research/CHARACTERS_2026-12/07_TURN_DIAGNOSIS.md`): seven different people of 2027 at seven angles with the turned
+view as it was (`yaw` with `yawStyle="clean"`): the body was the front drawing pressed narrow, the hair was cut by a
+straight line, a beard was a box, the feet stayed side by side. Research: `07_TURN_RESEARCH.md`. Sheets:
+`out/characters/stage7/sheets/`. Clips: `out/characters/stage7/clips/`. Report: `07_TURN_REPORT.md` (same folder as the
+diagnosis). Everything here is OPT-IN, person by person, for NEW videos inside `<LampstandStyle people="2027">`. A person
+without the new word draws exactly as before, and finished videos never get it (golden, run again by the independent reviewer after the last edit under `src/`: `RESULT: PASS — 103 identical (3 within rounding noise), 0 changed, 2 skipped, 11.7 min`).
+
+| Topic | Before | **Now (wins)** |
+|---|---|---|
+| A person seen from the side, at three quarters or from behind | Built as `yaw` with `yawStyle="clean"`, switched OFF. "Try on one new video first, 12 to 30 degrees" | **Allowed in NEW videos**, with ONE word on `<LampRig>`: **`turned="right"`** or `turned={30}`. Words: `front` 0, `threeQuarterRight` 34, `right` 90, `awayRight` 138, `away` 180, and the same to the left (a minus sign). It is a NEW drawing, the solid turn: a body with a side and a back, arms that hang, feet that point the way the body faces (`src/characters/SolidTurn.ts`, `SolidBody.tsx`). The FIRST turned body (`yaw=`, `bodyYaw=`) stays OFF and is not used in a video. Never `turned` together with `flip`, `back`, `turn`, `yaw` or `bodyYaw` on one person |
+| Which angles | 12 to 30 degrees | **USE, in a medium or wide shot and for a short time:** 0 to 38 degrees, 75 to 100 (the side; with a veil or a head cloth only to about 95), 140 to 180 (from behind). Do not REST at 9 to 14 or at 152 to 158: an arm is half-way round the body there. **WEAK, pass through and never hold:** 40 to 70 (one eye is left, the far edge of a veil, of hair or of a full beard is ragged) and 105 to 135 (a strip of cheek with no eye, a long beard is a narrow strip). **A braid:** only 0 to 38 and 115 to 180. **A bald man with white hair:** not first seen from behind, the hair can read as a mask. **Christ** is held at 0 to 30 or from behind; His profile only for a short look. A turned person is for a medium or wide shot and a short time: a close, long look at a main person stays at the front |
+| Two people who talk | Both bodies square to the lens, only the heads turn | One `turned={34}`, the other `turned={-34}`. Not more than 38. Keep `turnedHead` out or within 4 degrees of the body |
+| The head alone | `turn` / `lookX` (a head turn and a small body shift) | `turnedHead=` on a person who has `turned=` (within 75 degrees of the body). The older way stays for a person without `turned=` |
+| A walker | Filmed from in front or from behind. "From the side only when the wall he passes is the point, and short" (stage 5) | He may be filmed from the side and from three quarters behind. He faces the way he goes by himself: `locoRig(f, {..., turned: true})`; with a camera that follows: `followWalker({..., turned: true})` and `recipe.turnedAt(t)`; the angle of anybody in a 3D set: `turnedFor(cam, place, wayHeFaces)` |
+| A camera arc round a person | 15 degrees at most round our flat people | Still 15 for a person drawn WITHOUT `turned=`. A person with `turned=` can be seen from any side, so the arc is limited by the weak ranges, not by 15. Round a holy figure: still 15 degrees at most, as before |
+| A head that turns on a person seen from behind | OFF (an ear floats in the hair) | With the FIRST turned view: still OFF. With `turned="away"` and `turnedHead=`: built; it drew without damage in the few stills the reviewer looked at, and no fresh viewer has judged it. LOOK before a video uses it |
+| Which clothes can turn | - | Robes, tunics, mantles, veils, head cloths, the himation. **NOT YET:** modern clothes, armour, a kilt, a bishop's or priest's vestments, a chlamys, a sheepskin, an imperial robe, a loincloth (`solidCan` in `SolidBody.tsx` says no: they keep the first, narrow turned body, which is not good). Stage those people facing the lens or with their backs to it |
+| A thing in the hand, a gesture | - | A staff or a cup in ONE hand works at three quarters (a cup arm can read as a stump: look). A thing held in TWO hands does not follow the turn. Praying, pointing and raised arms do not read from the side. Never `armsBehind=` with `turned=` (the old stump arms are drawn). The rig prints a warning in the render log for the mixes it does not allow and for clothes it cannot turn |
+| Checks | - | `npx tsx src/characters/qa_turn.ts` (17 checks on the drawing's own numbers: mirror, no jump, eyes and ears, thumbs, feet, the hair on the back, a head whose small life never flickers an eye). `python tools/qa_turn_frames.py <clip without cuts>` names a frame where the drawing jumps (10 frames or more; it also names a fast honest move, so look at the frame). The rig audit warns **WALK-WAY** when a turned body moves against the way it faces. No new checklist row: no check here can judge a picture, so LOOK (the people card, "A turned person") |
+| Holy figures | The reverence rules | Unchanged. Christ is known at every angle by His design (long centre-parted hair, full beard, dark red chiton, blue himation). No halo, no ring. A turn of a holy figure has a reason and takes its time |
+
+Older lines on this page that this section beats: "T05, turned bodies (`yaw`, only ever with `yawStyle="clean"`)" in the
+list of built looks; "turned views `yaw` (T05)" in "Built but OFF"; the row "T05 turned bodies | off | Still OFF"; "A head
+turn from behind (`yaw`) stays OFF"; and stage 5's "Free turned views (`yaw`) stay OFF, so no camera can go round a
+person more than about 15 degrees".
+
+What this stage did NOT solve, so nobody claims it. **The flat look is better, not solved.** The last word is the
+independent review (`docs/research/CHARACTERS_2026-12/07_verify.md`): fresh AI viewers picked the new drawing over the
+first turned body in 9 of 9 unnamed pairs, three of them narrowly, and read the direction right in 20 of 20 single
+stills (ten before the last small repairs, ten of the final drawing). But 0 of 20 single stills was free of a named
+fault. The shoulder, the sleeve or the arm was named in 18 of 20 ("the sleeve comes out of a flap like a puppet's arm",
+"the arm looks pinned on"): 10 of 10, then 8 of 10. The words doll or puppet fell in 8 of 20: 6 of 10, then 2 of 10 (both
+times about the legs). The two rounds did not show the same ten pictures, so the drop proves little.
+The owner's rule says no body part may look like that. So a turned person is for a medium or wide shot and a short time;
+a close, long look at a main person stays at the front.
+Still weak or missing: 40 to 70 and 105 to 135 degrees; a mantle over a shoulder can read as a stiff flap and a lifted far arm
+shows its shoulder on the chest; long hair seen from the side shows a step where it leaves the skull; a braid between about 40 and
+115 degrees (missing, a stub or a thread); there is no neck, so a head still sits on the shoulders; a head of short hair is
+one smooth round; the tassel of a robe hangs free (as in the front drawing); the clothes in the NOT YET row; a thing held in
+two hands; the small weight shift of a standing person while turned; a turn-round on a route in depth; the order eyes,
+head, chest, feet of a real turn. The fresh viewers were AI viewers who saw one still each. No real video has been built
+with a turned person yet: the first one will show what sheets cannot.
+
+**DECIDED 2026-12-26 (stage 7), under the owner's yes to turned views, for NEW videos only.** USE: two people who talk,
+each turned 34 degrees toward the other, hands low; a walker seen from the side; a walk away; a camera that goes beside
+a walker or straight behind him (`followWalker({turned: true})`); `turnedFor`. AVAILABLE, and looked at every time: a
+person who stands turned, `turnedHead`, the camera three quarters behind a walker, Christ at 0 to 30 degrees and from
+behind (His profile for a short look only). **OFF until the owner has seen a picture of it that he likes:** a thing held
+in one hand by a turned person, `turned="away"` together with `turnedHead=`, and a bald man with white hair first seen
+from behind. Always a medium or wide shot and a short time: a close, long look at a main person stays at the front. To
+take all of it back: leave `turned` out; nothing else depends on it. `CLAUDE.md`, section F, still lists turned views
+as OFF: that file is changed only on the owner's own word, and until then this page wins (section A, point 1).

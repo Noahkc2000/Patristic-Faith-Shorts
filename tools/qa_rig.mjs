@@ -28,6 +28,8 @@
 //   WARN THUMB-OUT       a hanging hand whose thumb points away from the body, MEASURED from the drawn thumb (front and back views;
 //                        needs true hands): a palm hanging toward the viewer, or a hanging hand left on `mirror`
 //   WARN POINT-FINGER    a pointing hand with folded fingers on BOTH sides of the raised one: it reads as the middle finger
+//   WARN WALK-WAY        (stage 7, turned views) a TURNED figure that moves across the picture AGAINST the way its body faces, for
+//                        half a second or more: it walks backwards. Look first: with a camera that travels, the picture can lie
 //   LOOK (no level, never counted) CUTS where the same person wears or holds something else than in the shot before
 // A finding must last a minimum time (per detector) before it is reported, and gives its peak frame.
 import fs from 'fs';
@@ -52,6 +54,8 @@ const KNEEL_VH = 0.8;    // the lower body's height scale over its width scale (
 const GRIP_PX = 60, GRIP_NEAR = 0.6, GRIP_OWN = 0.35, GRIP_KEEP = 8;   // px across the shoulders; then shoulder-widths
 const GRIPPING = new Set(['grip', 'hug', 'pinch']);
 // 2026-12-24 (later), after an independent look at every row of the first run (docs/research/TOPTIER_2026-12/merge/04_verify.md):
+const WAY_SIDE = 0.5, WAY_SPEED = 0.8, WAY_SECONDS = 0.5;   // WALK-WAY: the body is turned this much to the side (the sine of its angle);
+//                         it moves this many shoulder widths a second against its facing; for this long
 const LEG_SEEN = 0.6;   // BOARD-TILT: this share of the line from the feet to the hips must be inside the picture (the knees and up)
 const FLY = 2.5;        // ... and a body whose feet go DOWN the picture faster than this many shoulder widths a second is falling past
 //                         (a walk toward the lens is under 1.5; the bound man dropped into the furnace measured 5 to 7)
@@ -127,6 +131,7 @@ const framesSorted = Object.keys(D.frames).map(Number).sort((a, b) => a - b);
 const where = (x) => (x < VW * 0.36 ? 'left' : x > VW * 0.64 ? 'right' : 'centre');
 let figureCount = 0;
 const leans = {};   // person -> [{f, a: signed lean, hit}] (BOARD-TILT is decided after the loop: it needs the speed of the lean)
+const ways = {};    // person -> [{f, x, sh, side, hit}] (WALK-WAY is decided after the loop: it needs the speed across the picture)
 let recBeard = false, recMirror = false;   // does this probe carry the back-view fields at all?
 // what the rules cannot decide is COUNTED and said in a note (person -> frames), never reported as a row and never dropped in silence
 const flown = new Set(), pairs = {}, unsure = {};
@@ -287,6 +292,11 @@ for (const f of framesSorted) {
   for (const g of figs) {
     if (g.tiny || g.I.hang > 0 || own[g.rid]) continue;
     const parts = partsOf(g), S = g.S, I = g.I;
+    // (a0) WALK-WAY: where a TURNED figure stands, frame by frame (decided after the loop)
+    { const yw = I.byaw ?? I.yaw;
+      if (typeof yw === 'number' && I.layer !== 'arms' && I.layer !== 'body') { const sd = Math.sin((yw * Math.PI) / 180), to = sd > 0 ? 'right' : 'left';
+        (ways[person(g)] ??= []).push({f, x: S.foot ? S.foot[0] : g.cx, sh: g.shPx, side: sd,
+          hit: warn('WALK-WAY', g, '', Math.abs(yw), `the body is turned to the picture's ${to} but it moves to the ${to === 'right' ? 'left' : 'right'}: it walks backwards (give the walker the angle of his own way: locoRig(..., {turned: true}); if the camera travels with him, look first)`)}); } }
     // (a) BOARD-TILT. A body drawn in pieces (with an 'arms' or 'body' partner) already bends at the hips: not judged.
     if (I.layer !== 'arms' && I.layer !== 'body' && parts.length === 1 && S.foot) {
       const top = S.hipL && S.hipR ? mid(S.hipL, S.hipR) : mid(S.SL, S.SR), up = sub(top, S.foot);
@@ -439,6 +449,18 @@ for (const list of Object.values(leans)) {
   });
 }
 
+// WALK-WAY: a run of neighbouring frames in which a turned body moves against its facing
+for (const list of Object.values(ways)) {
+  let run = [];
+  const close = () => { if (run.length && (run[run.length - 1].f - run[0].f + every) / fps >= WAY_SECONDS) for (const x of run) hits.push(x.hit); run = []; };
+  list.forEach((x, i) => {
+    const y = list[i + 1], next = y && y.f - x.f <= every * 2 ? y : null;
+    const v = next ? (next.x - x.x) / ((next.f - x.f) / fps) / Math.max(1, x.sh) : 0;
+    if (next && Math.abs(x.side) >= WAY_SIDE && v * x.side < 0 && Math.abs(v) >= WAY_SPEED) run.push(x); else close();
+  });
+  close();
+}
+
 /* ---------- 1b. --jumps: an elbow or hand that moves much more than its target did in one step (needs --every 1) ---------- */
 if (args.includes('--jumps')) {
   const prev = {};
@@ -472,7 +494,7 @@ if (args.includes('--jumps')) {
 /* ---------- 2. join frames into findings that last ---------- */
 const MIN_S = {'ELBOW-IN-TORSO': 0.3, 'CHICKEN-WING': 0.3, 'FOREARM-CROSS': 0.2, 'FACE-CROSS': 0.15, 'TEXT-ON-FACE': 0.3, 'OWN-ARM-ON-FACE': 0.3,
   'FREE-ARM': 0.5, 'TWIN-ARMS': 0.8, 'OVER-REACH': 0.3, 'ELBOW-UP': 0.3, ROW: 1.0, 'TWIN-POSE': 1.0,
-  'BOARD-TILT': 0.4, 'KNEEL-BOX': 0.4, 'EMPTY-GRIP': 0.5, 'BACK-VIEW': 0.5, 'THUMB-OUT': 0.15, 'POINT-FINGER': 0.3};
+  'BOARD-TILT': 0.4, 'KNEEL-BOX': 0.4, 'EMPTY-GRIP': 0.5, 'BACK-VIEW': 0.5, 'THUMB-OUT': 0.15, 'POINT-FINGER': 0.3, 'WALK-WAY': 0.4};
 const byKey = {};
 for (const h of hits) (byKey[h.key] ??= []).push(h);
 const findings = [];
@@ -636,7 +658,8 @@ function selfTest() {
   const fold = {local: {EL: [-40, -310], HL: [-60, -200]}};   // the screen-left elbow 60 units inside the body line
   const crowd = (n) => probe(12 * n, (i) => (i % 12 > 8 ? [] : rig({...grip, info: {hsR: 'grip', robe: `#0000${10 + Math.floor(i / 12)}`}})));   // n different men, one after the other
   const old = {brear: undefined, mirL: undefined, mirR: undefined}, back = {back: true};
-  const NEW = ['BOARD-TILT', 'KNEEL-BOX', 'EMPTY-GRIP', 'BACK-VIEW', 'THUMB-OUT', 'POINT-FINGER'];
+  const NEW = ['BOARD-TILT', 'KNEEL-BOX', 'EMPTY-GRIP', 'BACK-VIEW', 'THUMB-OUT', 'POINT-FINGER', 'WALK-WAY'];
+  const side = (a) => ({info: {yaw: a, byaw: a}});   // a figure turned to the side (stage 7)
   // a figure with the probe's marks of its hand: `th` = the thumb's side in hand lengths (+ = away from the body), `u` = where the
   // fingers point (in the picture), `o` = as for rig(); more marks (`pts`, in hand lengths along / across the finger direction)
   const withHand = (sd, th, o = {}, h = {}) => {
@@ -733,6 +756,18 @@ function selfTest() {
     ['a staff in his hand, then a cut and empty hands (Goliath, 19.1 s)', later(10, () => rig({info: {holdR: true}}), () => rig({k: 2})), [], {cut: 'empty hands'}],
     ['... he lets go of it inside one shot', later(10, () => rig({info: {holdR: true}}), () => rig()), [], {cuts: 0}],
     ['... still holding it after the cut', later(10, () => rig({info: {holdR: true}}), () => rig({k: 2, info: {holdR: true}})), [], {cuts: 0}],
+  );
+  cases.push(   // stage 7 (turned views): a turned body must move the way it faces
+    ['a turned walker who goes the way he faces', probe(20, (i) => rig({...side(90), x: 100 + i * 45})), []],
+    ['... who moves AGAINST his facing (walks backwards)', probe(20, (i) => rig({...side(90), x: 960 - i * 45})), ['WALK-WAY'], {says: 'walks backwards'}],
+    ['... turned left and going left', probe(20, (i) => rig({...side(-90), x: 960 - i * 45})), []],
+    ['... turned left and going right', probe(20, (i) => rig({...side(-90), x: 100 + i * 45})), ['WALK-WAY']],
+    ['... at three quarters, against his facing', probe(20, (i) => rig({...side(45), x: 960 - i * 45})), ['WALK-WAY']],
+    ['... turned, standing still', probe(20, () => rig(side(90))), []],
+    ['... turned, a slow drift against his facing (a camera that eases)', probe(20, (i) => rig({...side(90), x: 600 - i * 8})), []],
+    ['... against his facing for 0.3 s only (a step back)', probe(20, (i) => rig({...side(90), x: 500 + (i > 6 && i < 10 ? -(i - 6) * 45 : i >= 10 ? -135 : 0)})), []],
+    ['... seen from the front or the back (10 and 170 degrees): not judged', probe(20, (i) => rig({...side(i % 2 ? 10 : 170), x: 960 - i * 45})), []],
+    ['a front-view figure that slides (no turned view): not judged here', probe(20, (i) => rig({x: 960 - i * 45})), []],
   );
   let bad = 0;
   for (const [name, P, want, o = {}] of cases) {

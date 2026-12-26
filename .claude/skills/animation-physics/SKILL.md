@@ -142,7 +142,7 @@ reminders. When two copies differ, the owner below wins; when you change a rule,
 ## HONEST LIMITS
 - A hand cannot get above the head or onto the crown. (references/07 section 0)
 - The arm solver does not choose the hand's target for you.
-- There is no true profile head in the 3/4 mode; a profile needs its own drawing.
+- A true profile comes with `turned="right"` or `"left"` on `<LampRig>` (stage 7, new videos). The older 3/4 mode (`turn`) has no profile.
 - Bowing past about 55 degrees in the library makes the far shoulder float: a deep bow is its own side-view drawing.
 - The library's sitting and kneeling times are quicker than real people. (references/08)
 - `tools/qa_pose.ts` checks only named poses; the rig audit reads the solved rig.

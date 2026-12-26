@@ -184,6 +184,9 @@ function build(): Record<Stage5Clip, Clip> {
   };
 }
 export const STAGE5_CLIPS = build();
+/** stage 7 (turned views, 2026-12-26) films two of these walks again with turned people: the parts it needs, as they are here.
+    Nothing above reads this. */
+export const STAGE5_PARTS = {SERVANT, MERCHANT, SIDE_STOP, DOWN, WAY_X, walkTo, subjectOf, shadeLight, sunLight, along, fromCourt};
 export const stage5Frames = (clip: Stage5Clip) => Math.round(STAGE5_CLIPS[clip].dur * STAGE5_FPS);
 /** every clip's recipe, checked by itself (numbers only): `npx tsx src/sheets/stage5/qa_stage5.ts` prints it */
 export const stage5Report = () => (Object.keys(STAGE5_CLIPS) as Stage5Clip[]).map((k) => ({clip: k, ...STAGE5_CLIPS[k].recipe.check(STAGE5_CLIPS[k].check), note: STAGE5_CLIPS[k].recipe.note}));

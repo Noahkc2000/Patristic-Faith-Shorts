@@ -26,6 +26,6 @@ Turn on with `arms: 'real'` in CharacterStyleContext (or `armsReal` on one Perso
    medium wide), 1.0 for close-ups where a hand is ≥ 60 px. The storybook head is big, so anatomical hands read small
    at a distance.
 
-Still open on the rig (work-arounds): no chest yaw (use `turn` + `lookTurn().chest` for a body x-shift / `widthK`);
+Still open on the rig (work-arounds): for a person drawn WITHOUT `turned=` no chest yaw (use `turn` + `lookTurn().chest` for a body x-shift / `widthK`); a new video turns the whole person with `turned=`;
 `embrace` near arm crosses the chest (draw the far arm behind the partner); `point` has little body behind it (add
 `Balance.reachLean` + a weight shift toward the target).

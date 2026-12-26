@@ -80,9 +80,10 @@ with fewer than four sizes and three angles) · hero sets (five saved angles per
 **The proof.** `tools/qa_acting.py` **A3 school-photo shots** (WARN over a third) and **A4 front-on share** (info), plus
 the camera plan row of `qa_all.py --comp`.
 
-**Honest note.** Until `yaw` (turned bodies) is approved by the owner, every BODY faces the lens; only heads turn. That is
-why about half of all screen time reads front-on whatever the camera does. The cure inside today's rig: over-the-shoulder
-shots, back views, inserts, and people placed at different depths.
+**Honest note.** In a NEW video a body can turn with `turned=` (stage 7, 2026-12-26): people who talk face each other, a
+walker faces the way he goes. In finished videos every BODY faces the lens and only heads turn. That is why about half of
+their screen time reads front-on. Over-the-shoulder shots, back views, inserts, and people placed at different depths
+still help in both.
 
 ---
 

@@ -28,7 +28,7 @@ sees:        A turned-view model exists (src/characters/Turnaround.ts, yaw on Pe
 measure:     Before any edit: a turnaround of seven different 2027 people at 0, 30, 60, 90, 120, 150 and 180 degrees, every picture read from head to both feet, every fault written down by angle and body part.
 same fault:  Every way a person is turned: standing, walking sideways, walking away, talking at three quarters, two people facing each other, a held thing, Christ at every angle, a crowd facing different ways.
 done when:   WAS / NOW sheets and clips show turned people that a stranger reads at phone size; an honest list says which angles are good and which are not; golden PASS with 0 changed; the pending list and the rules say turned views may be used.
-status:      NOT DONE
-proof:       
-told him:    
+status:      DONE
+proof:       out/characters/stage7/sheets/7_shoulder_was_now.png; saved to .claude/skills/apostolic-shorts/SKILL.md ("Turned views") and docs/RULES_CURRENT.md ("Added 2026-12-26 (stage 7)")
+told him:    Turned people are built for new videos. Good from the front to 38 degrees, from the side and from behind; weak in between. Better, not perfect: the shoulder still looks a little laid on, so close looks stay at the front. Finished videos unchanged.
 

@@ -66,7 +66,7 @@ arms that differ from behind, and the crowd kit in the new look. Tell the rig wh
 Per walk or per shot, never by the word: the longer step (`maxStep: LAMP_STEP_2027` = 172 on a leg of `planRoute`; a child, an old
 person or a heavy load steps shorter) · cloth (`cloth`, only where the cloth is the subject: wind, a run, a fall; never `feet` in
 its track) · ONE life plan a shot (`shotLife` -> `alive=`, skill apostolic-shorts, "People who are alive").
-Still OFF, do NOT switch on: turned bodies (`yaw`) · Pro Look shading · teeth · lashes · `proportion="adult"` / `"tall"` ·
+Still OFF, do NOT switch on: the FIRST turned body (`yaw`; a new video uses `turned=`, see "A TURNED person") · Pro Look shading · teeth · lashes · `proportion="adult"` / `"tall"` ·
 three hand habits until redrawn (touchChin, smoothRobe, handsBehindBack).
 One picture, one sentence and the reason for each: `docs/decisions/PENDING_SWITCHES.md`. Sheets: `out/characters/stage1/sheets/`.
 
@@ -87,3 +87,23 @@ After the walk from head to feet, watch each person for three seconds and ask, i
 8. From behind: do the two arms differ, are both thumbs toward the body?
 9. Too much is a fault too: a nod on every phrase, a gesture on every word, a new pose every second.
 The tool for 1, 3, 4, 5 and 9: `python tools/qa_life.py`. It warns; you look.
+
+---
+#### A TURNED person, head to feet (stage 7, 2026-12-26)
+Walk down every turned person at full size, as for any person, and also:
+1. HAIR: it ends in a hairline, never in a straight cut and never in a box. From behind it reaches the nape. Long
+   loose hair lies on the back, narrower than the shoulders.
+2. EAR: one ear on the side of the head at three quarters and in profile; two small ears at the edges from behind.
+3. FACE: up to 38 degrees both eyes are there, the far one narrower (on a girl with full hair a sliver at 34). From 40 to 70 one eye is left and the far side of
+   a veil or a beard is ragged: a person may pass through, a shot is not held there. No dark band down a side face.
+4. BEARD AND EYE PAST THE SIDE: the near eye stays to about 105 degrees. Under a veil or a head cloth it is cut from
+   about 95. Between 105 and 135 the face is a strip of cheek with no eye: do not hold the shot there.
+5. SHOULDER AND FAR ARM: no round cap of any colour on a turned shoulder. A sleeve runs up into the body and its lines
+   end there; a mantle over the shoulder hangs to a slanted hem and the sleeve comes out under it; no skin above a short
+   sleeve. The far arm is behind the body from about 14 degrees on. It never grows out of the chest. KNOWN WEAK, and
+   the fault viewers name most: the mantle reads as a stiff flap, the arm as laid on the body, and a far arm that is
+   LIFTED shows its shoulder on the chest. Keep such a person out of a close shot.
+6. HANDS: a hand that hangs has its thumb toward the body, at the front and from behind; in profile the thumb is forward.
+7. FEET: both point the way the body faces. From the side a shoe is long, from behind we see heels.
+8. A WALKER faces the way he goes (WALK-WAY in the rig audit) and his planted foot does not slide.
+Still OFF under a turn: the small weight shift of a standing person. Breath, blinks and the head's small life work.

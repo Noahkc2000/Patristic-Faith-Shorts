@@ -176,5 +176,15 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
 - `keepVisible` only knows the solid things you declare. It cannot see a set piece nobody listed.
 - The code check warns when a crowd is drawn over a 3D set with no occluder test. Only a still shows a man on a roof.
 - The self-test of the ready sets cannot see one person hiding another. Look at the picture.
-- The 2D people face the camera or turn their backs. Lying round a table at a meal is not built, and turned bodies wait for the owner's yes.
+- In a new video a person can face any way (`turned=`, stage 7). People in armour, vestments or modern clothes still face the camera or turn their backs. Lying round a table at a meal is not built.
 - The ready sets are empty stages with plain colour outside their doors and windows.
+
+---
+#### Which way people face (stage 7, 2026-12-26)
+In a NEW video a person can face any way: `turned=` on `<LampRig>` (apostolic-shorts, "Turned views").
+- People who talk face EACH OTHER, not the lens.
+- A walker faces the way he goes. The rig audit warns WALK-WAY when a turned body moves against its facing for half a
+  second: that is a man walking backwards. Look first: with a camera that travels the picture can lie.
+- A person who listens to someone behind him turns the head first (`turnedHead=`), then the body.
+- People in clothes the turn cannot draw yet (soldiers in armour, bishops, priests, modern clothes) still face the lens or
+  show their backs with the older drawing. Stage them so that this is natural: on guard at a door, at an altar, in a row.

@@ -249,7 +249,7 @@
 #   BODIES THAT BEND (Ultra T06 part 1, 2026-12-18, opt-in, waiting for the owner's yes): `<LampRig stance="idle">` or
 #   `stance={[{at, side}]}` / `spine={contrapposto(k, side)}` (src/engine/motion/Spine.ts, src/characters/SpineWarp.tsx):
 #   weight on one leg, side bend, chest turn; holy figures capped. QA comp `SpineBendTest`. Limits: 06b_BODY_BEND_BUILD.md.
-#   TRUE TURNAROUND (Ultra T05 part 1, 2026-12-18, opt-in, waiting for the owner's yes): `yaw` (degrees; 0 front, 90 profile,
+#   TRUE TURNAROUND (Ultra T05 part 1, 2026-12-18, stays OFF; since 2026-12-26 new videos use `turned=`, RULES_CURRENT "Added 2026-12-26 (stage 7)"): `yaw` (degrees; 0 front, 90 profile,
 #   180 back, every angle between, no swap frame) + `bodyYaw` on LampRig/Person (src/characters/Turnaround.ts); acted turns
 #   from `turnAt()` (src/engine/motion/Turn.ts: eyes, head, then body). QA comp `TurnaroundTest`. No walking near 90° yet;
 #   limits: docs/research/ULTRA_2026-12/07b_TURNAROUND_BUILD.md §4.
@@ -298,7 +298,7 @@
 #   src/engine/motion/Transitions.tsx (`floorPlan`, `FloorActor`, `DonkeyRide`). On every draft with a walker: probe `--every 1`
 #   over the walk, then `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (foot slide in the finished PICTURE; also in
 #   `qa_all.py --comp`); engine self-test `npx tsx tools/qa_locomotion.ts` (48 checks). QA comp `LocomotionTest` (pages 0–11).
-#   Guide + limits: docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md. Side and three-quarter walking needs the yes for `yaw`.
+#   Guide + limits: docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md. Side and three-quarter walking: `turned: true` (stage 7, 2026-12-26).
 #   HANDS THAT STAY ON THINGS (Ultra T15, 2026-12-19, opt-in): when a person touches a person or works a thing, the THING is
 #   placed first and the hand is solved onto it: `<TouchScene touch={giveCup} t x groundY k looks holy>` (src/engine/contact/
 #   TouchStage.tsx) with one of 16 interactions from src/engine/contact/Touch.ts (giveCup, giveJar, embrace, leadBlind, liftUp,
