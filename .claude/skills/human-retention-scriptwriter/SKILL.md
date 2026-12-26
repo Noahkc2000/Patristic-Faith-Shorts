@@ -347,3 +347,25 @@ prints `RESULT: PASS`: 127 spoken words, 49.2 s, sentence lengths 11 5 14 3 14 4
 - 2026-12-26: writing the example showed the trap of rule 5. The first draft said "the lead horses sank" over a
   picture of horses sinking. The fix every time: the voice gives the number, the reason or the cost ("the valley floor
   he remembered was four feet of black water"), and the picture does the action.
+
+## 16. THE OWNER'S STANDING WISH FOR EVERY SCRIPT (his words, 2026-12-26)
+
+> "I want all my videos scripts to have really good deep questions that really make the person wonder and want to stay for more and then to have great visuals as well as great commentary, explanations, and details as well as example, questions and answers that are well formulated. not all need to be in each video just saying to include this stuff"
+
+How it is carried out (Claude's reading; it adds to sections 1 to 9 and bends none of them):
+
+- **A deep question.** Every script is built on one question a thoughtful person has really asked and cannot answer in
+  his head ("Did God create sin?"). Smaller questions are stacked on the way (rule 2, open loops). Each is a real
+  question with a real answer in the video, never a tease.
+- **Answers that are well formed.** Each answer is one plain sentence a stranger can say back, with its WHY, and where
+  it helps one picture from daily life (a shadow is not a thing, it is where light is blocked).
+- **Commentary and detail.** A verse in its own words, a Church Father named with what he said, a word in its first
+  language with its plain meaning. Only what serves the payoff (rule 2), each in the claim ledger.
+- **Great visuals.** Every explanation gets a picture that carries it (the `[VISUAL]` line), not a talking figure.
+- "Not all need to be in each video": pick what the idea needs. Never stuff a script to tick this list.
+- **Length when he allows it.** For one video he may lift Mode A, as he did for the sin video: "make a video script for as long as you think it needs to be to explain my concepts and questions with full clarity. its a short so it cant be many minutes long but you can make a it a couple minutes at most if you need the time to explain all of this properly". Then the script
+  is as long as full clarity needs and no longer, 155 words a minute still holds, a reversal or a reveal still comes
+  every 7 to 9 seconds, and the hook, the prop, the silence and the loop still apply. Put `LENGTH:` in the header; the
+  checker then asks for that many seconds times 155 / 60 words, 4 percent either way. Without his word a Short stays
+  45 to 60 seconds.
+
