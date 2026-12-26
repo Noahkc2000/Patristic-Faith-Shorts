@@ -7,10 +7,15 @@
 set -uo pipefail
 COMP="${1:?composition}"; OUT="${2:?out.mp4}"; shift 2
 cd "$(dirname "$0")/.."
+# `python3` is a dead shortcut on the owner's PC: use whichever of the two really runs
+if python3 -c "" 2>/dev/null; then PY=python3; else PY=python; fi
+# Dead render copies of stopped runs fill the disk (owner 2026-12-26): clear them before this render makes its own.
+# Prints a line only when it removed one; never stops the render.
+$PY tools/clean_bundles.py --quiet || true
 npx remotion render "$COMP" "$OUT" "$@"
 rc=$?
 if [ $rc -ne 0 ]; then echo "RENDER FAILED (exit $rc) — no QA run"; exit $rc; fi
 QUICK=""
 case " $* " in *" --frames"*) QUICK="--quick";; esac
 echo; echo "================ AUTO-QA ================"
-python3 tools/qa_all.py "$OUT" $QUICK
+$PY tools/qa_all.py "$OUT" $QUICK

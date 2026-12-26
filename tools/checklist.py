@@ -349,6 +349,13 @@ def main():
         print(f'NEXT: {nxt[0]} {nxt[1]}  ->  {nxt[2].replace("{v}", a.video).replace("{c}", a.comp or "<Comp>")}')
     else:
         print('NEXT: nothing is missing up to this stage. Go through the LOOK steps by eye.')
+    # Dead render copies of stopped runs fill the disk (owner 2026-12-26). Every working session starts with this tool,
+    # so it clears them here. It prints a line only when it removed one, and it can never fail the checklist.
+    try:
+        sys.stdout.flush()      # so its line comes after ours, also when the output is piped
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'clean_bundles.py'), '--quiet'], timeout=900)
+    except Exception:
+        pass
     if a.strict and miss_req:
         sys.exit(1)
 
