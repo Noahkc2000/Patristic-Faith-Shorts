@@ -679,3 +679,16 @@ was out of order.
 - `.claude/commands/engage.md`: step 5a0 points to the skill before 5a and 5a2.
 - The script rule is closed. Still not done by choice: no row in `tools/checklist.py`. No script for a real video has
   been written under the skill yet. Nothing is running.
+
+## 2026-12-26, afternoon: THE SIN SCRIPT (the first script under the script rule); written, waiting for the owner's yes
+
+- The owner gave notes ("What is sin exactly? Did God just create sin and let humanity fall just to test us?"), allowed
+  "a couple minutes at most", then chose: his questions first, skeleton beat 6 (their eyes open) as the hinge, and part
+  of the paradox hook. His standing wish for every script is section 16 of the script skill.
+- `docs/sin/script_human.md`: 33 beats, 255 spoken words, 98.7 s. `qa_human_script.py` RESULT: PASS. Beat sheet
+  `docs/sin/beats.md` (20 beats, `script rule: human`): story 92. `qa_script.py --wpm 155 --length 99`: 92.
+  Claims 91 (31 rows). Question 100 (not logged with `--add`). Narration: `voiceover/scripts/sin.txt`.
+- `tools/qa_script.py` gained an opt-in `--length <seconds>` (the owner's planned length); its default is unchanged.
+- Not done: the rest of the script path (idea score, variation log, cold reader, hook lab, prediction, script gate);
+  four patristic sources in the ledger are marked "to be checked"; the verse cards must be read against a printed NKJV
+  before they are drawn. No voice, no scene code.

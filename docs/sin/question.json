@@ -1,0 +1,17 @@
+{
+ "video": "sin",
+ "ask": "WHERE DID SIN COME FROM?",
+ "hook": "God made everything good. So who made sin?",
+ "door": "clash",
+ "form": "spoken",
+ "guess": "God made it, to test us. (The voice says this guess out loud at about 3 s.) The other common one: the devil made it.",
+ "crack": "The card \"VERY GOOD\", GENESIS 1:31, from about 3 s (script beat 2): if God called everything He made very good, He did not make sin. It cracks the first guess only. The second one (the devil made it) is answered later, when the voice says that nothing new was made at all (about 56 s).",
+ "steps": [
+  "Was the tree a trap? (No. God said it plainly, Genesis 2:17, and love needs the room to say no: about 25 to 32 s.)",
+  "What changed when they ate? (No new thing was made. Something left: about 54 to 60 s.)",
+  "What is sin, then? (Like blindness or a shadow: a good creature turning its back on Him: about 60 to 79 s.)"
+ ],
+ "last": "God never made sin; He came looking for us.",
+ "loop_tail": "because (one word after the last line; it runs straight into line 1: \"... looking for us, because God made everything good.\")",
+ "stake": "Almost everyone who believes in a good God has asked where evil comes from. It touches the viewer's own life: we hide and we blame, as Adam did, and the answer is about who comes looking."
+}

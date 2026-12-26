@@ -26,6 +26,7 @@ ap.add_argument('--stickman', action='store_true')
 ap.add_argument('--jobs', action='store_true', help='Jobs channel: also count work/trade picture words (tools, loads, places of work)')
 ap.add_argument('--christian', action='store_true', help='Christian channel (2026-12-16): also count Bible-world / church / story picture words (bishop, manger, sleigh, robe…)')
 ap.add_argument('--answer', default=None, help='a phrase that answers the hook (checked to land after ~8 s)')
+ap.add_argument('--length', type=float, default=None, help='the planned length in seconds when the owner has set one for this video (2026-12-26, the script rule: a Short is 45 to 60 s, or longer on his word); S3 then asks for that length, 5 percent either way, instead of the default band')
 ap.add_argument('--json', default=None)
 a = ap.parse_args()
 
@@ -124,7 +125,9 @@ if rows:
     c, ab = concrete_score(h['s'])
     if c == 0: add('WARN', 'S2', 'line 1 has no name, number or drawable thing — the picture and the words must hook together')
 # S3 length
-if not (lo <= total <= hi): add('FAIL', 'S3', f'estimated {total:.1f} s at {wpm:.0f} wpm — outside {lo}–{hi} s; cut or add a beat')
+if a.length:
+    if abs(total - a.length) > 0.05 * a.length: add('FAIL', 'S3', f'estimated {total:.1f} s at {wpm:.0f} wpm — more than 5 % from the planned {a.length:g} s; cut or add a beat')
+elif not (lo <= total <= hi): add('FAIL', 'S3', f'estimated {total:.1f} s at {wpm:.0f} wpm — outside {lo}–{hi} s; cut or add a beat')
 # S4 long sentences / dumps
 streak = 0
 for i, r in enumerate(rows):
