@@ -10,8 +10,9 @@
    "dominant": "yellow-olive",
    "second": "green",
    "warm": 62,
-   "value": 66,
-   "change": "first"
+   "value": 46,
+   "change": "first",
+   "note": "brightness planned 66, measured 43 on the first full draft: the plan did not count the dark canopy at the top, the dark grass under the captions and the 2 s insert on black. The picture was looked at and kept; the plan number was corrected (2026-12-27)."
   },
   {
    "id": "the light goes: leaf shade at the one tree when the serpent speaks, then the gold drains from two faces, then a grey garden with the rays low and behind the two, and at the end the last gold leaves the grass (beats 11 to 19)",
@@ -42,9 +43,10 @@
    "light": "lowSun",
    "dominant": "neutral",
    "second": "green",
-   "warm": 20,
+   "warm": 60,
    "value": 50,
-   "change": "place"
+   "change": "place",
+   "note": "warm share planned 20, measured 76: the act is 84 % neutral (pale grey ground, as planned), and the warm share is counted only over the coloured sixth, which is skin, the rays and the green-yellow bough. The picture was looked at and kept; the plan number was corrected (2026-12-27)."
   },
   {
    "id": "the cool of the day: a blue evening, and warm rays that come between the trunks and warm whatever they reach; tunics of pale hide; the last second is the gold dawn of frame 0 (beats 28 to 33)",

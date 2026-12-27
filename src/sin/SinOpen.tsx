@@ -240,6 +240,7 @@ const BittenShot: React.FC<{t: number; t0: number}> = ({t, t0}) => {
   return (
     <AbsoluteFill style={{background: '#070605'}}>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+        <g transform={`translate(${cx} ${cy}) scale(${(1 + 0.1 * sm(-0.4, 2.6, u)).toFixed(4)}) translate(${-cx} ${-cy})`}>
         <defs>
           <radialGradient id="b3bg" gradientUnits="userSpaceOnUse" cx={cx + 40} cy={cy + 40} r={640}><stop offset="0" stopColor="#8E7048" /><stop offset="0.5" stopColor="#3E3122" /><stop offset="1" stopColor="#070605" /></radialGradient>
           <linearGradient id="b3ray" x1="1" y1="0" x2="0.3" y2="1"><stop offset="0" stopColor="#FFE7A2" stopOpacity={0.2} /><stop offset="1" stopColor="#FFE7A2" stopOpacity={0} /></linearGradient>
@@ -249,12 +250,13 @@ const BittenShot: React.FC<{t: number; t0: number}> = ({t, t0}) => {
         <rect width={1080} height={1920} fill="url(#b3bg)" />
         {/* the dark it lies on: a soft pool of shade under it */}
         <ellipse cx={cx + 14} cy={cy + r * 0.98} rx={r * 1.05} ry={r * 0.16} fill="#000" opacity={0.7} filter="url(#b3blur)" />
-        <Fruit x={cx} y={cy} r={r} rot={rock} bitten biteAt={20} lit={1.2} litFrom={-128} id="b3f" />
+        <Fruit x={cx} y={cy} r={r} rot={rock} bitten biteAt={20} lit={1.2} litFrom={-128 + 26 * sm(0.2, 2.4, u)} id="b3f" />
         {/* the one drop: pale juice */}
         {swell > 0.02 && by + dy < 1960 && <g transform={`translate(${bx.toFixed(1)} ${(by + dy).toFixed(1)})`}>
           <path d={`M 0 ${-dr * (1.5 + Math.min(1.2, fall * 5))} C ${dr * 0.9} ${-dr * 0.4}, ${dr} ${dr * 0.5}, 0 ${dr} C ${-dr} ${dr * 0.5}, ${-dr * 0.9} ${-dr * 0.4}, 0 ${-dr * (1.5 + Math.min(1.2, fall * 5))} Z`} fill="#EBD9A8" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
           <ellipse cx={-dr * 0.3} cy={dr * 0.1} rx={dr * 0.2} ry={dr * 0.32} fill="#FFF8E0" opacity={0.85} />
         </g>}
+        </g>
       </svg>
       <KeyWord text="SIN?" at={tSin} until={CUT[4]} x={700} y={520} size={150} motion="grow" />
     </AbsoluteFill>
@@ -262,6 +264,8 @@ const BittenShot: React.FC<{t: number; t0: number}> = ({t, t0}) => {
 };
 
 /* ------------------------------------------------------------------------------------------------ the opening */
+/** the cut-in of shot 1 (version D): just before "So" */
+const T_IN = at('So', 1.5) - 0.06;
 const VERY_GOOD = 'It was very good.';
 /** shots 1 to 3. `v` = the version of the first-second event. `sound`: the voice. `captions`: the word captions (they start
     at the first cut; line 1 is carried by the question on the picture). */
@@ -273,7 +277,9 @@ export const SinOpen: React.FC<{v?: OpenV; sound?: boolean; captions?: boolean}>
   if (v === 'D' && t < CUT[2]) {
     // FRAME 0: the hand is a third of the way up from below and moving; it stops an inch under the fruit at 0.85 s
     const kk = reachK(t, 'B'), heldK = sm(T_STOP + 0.25, T_STOP + 0.7, t);
-    shot = <HandShot t={t} dist={2.3} sy={-0.4} k={1} rise={(1 - kk) * 786} curl={1.6 * (1 - kk) + 0.4 * heldK} sway={swayAt(t)} swing={swingAt(t)} lightK={0.45 + 0.55 * sm(T_UP, T_UP + 0.6, t)} seed="open1d" />;
+    // THE CUT-IN (2.04 s, on "So who made sin?"): the same held hand from close, the inch of air between fingertips and fruit
+    const close = t >= T_IN;
+    shot = <HandShot t={t} dist={close ? 1.2 : 2.3} sy={close ? -0.13 : -0.4} k={1} rise={(1 - kk) * 786} curl={1.6 * (1 - kk) + 0.4 * heldK + (close ? 0.25 * sm(T_IN + 0.5, T_IN + 1.4, t) : 0)} sway={swayAt(t)} swing={swingAt(t)} lightK={0.45 + 0.55 * sm(T_UP, T_UP + 0.6, t)} seed="open1d" />;
   } else if (v === 'D' && t < cut2b) {
     // WHOSE HAND: her face, the hand held an inch from the fruit; on "God" her eyes go up to the light and come back
     shot = <OpenReach t={t - CUT[2] + 1.75} v="B" reach={1} cam={openCam(t - CUT[2] + 1.75, 690)} seed="open2f" />;

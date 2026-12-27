@@ -38,7 +38,7 @@ const Shot41: React.FC<{frame: number}> = ({frame}) => {
     own captions (SinOpen), so the assembly's captions start at CUT[4]. */
 /** every cut after the opening, and the cut inside shot 19 (Eve alone, then Adam alone) */
 const CLEAR = [...new Set([...CUT.slice(4), ...B_CUTS])].sort((a, b) => a - b);
-export const QUIET: [number, number][] = [[0, CUT[4]], /* shot 31: the word SIN lies on the ground while it is said */ [CUT[31], at('Not', 75.6) - 0.05], /* shots 17 and 21: the cards NOT DECEIVED and NOT ASHAMED say the voice's words */ ...B_QUIET, [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
+export const QUIET: [number, number][] = [[0, CUT[4]], /* shot 31: the word SIN lies on the ground while it is said */ [CUT[31], at('Not', 75.6) - 0.05], /* shots 17 and 21: the cards NOT DECEIVED and NOT ASHAMED say the voice's words */ ...B_QUIET, /* shot 26: the label ST BASIL THE GREAT is on screen while the voice says his name */ [CUT[26], at('explained', 63.4) - 0.05], [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
 
 export const SinVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({captions = true, sound = true}) => {
   const frame = useCurrentFrame(), open = frame < fr(CUT[4]);
