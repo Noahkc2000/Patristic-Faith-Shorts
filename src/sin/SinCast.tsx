@@ -117,6 +117,45 @@ const EveHair: React.FC<{part: 'back' | 'front' | 'rear'; hc: string; ink: numbe
     </g>
   );
 };
+const lerpH = (a: number, b: number, k: number) => a + (b - a) * k;
+/** THE BACK OF ADAM'S HEAD (fresh eyes of draft 4, F12). The rig's own back view of short hair ends in a point in the middle of
+    the skull, over a skin-coloured round with the jaw's outline: "a man facing us with a blank face and a cap pulled over his
+    eyes". Here the hair covers the whole back of the skull from the crown to the nape and ends there in uneven locks; the
+    rig's ears stay at the sides; a dark edge of his beard shows at each jaw corner under the ear; no jaw line is left. In the
+    units of BODY, a hair's breadth wider than the rig's head so nothing of that drawing shows round it. */
+const AdamRear: React.FC<{hc: string; bc: string; nape: string; ink: number}> = ({hc, bc, nape, ink}) => {
+  const lock = mixH(hc, '#8A6242', 0.15), hi = mixH(hc, '#C79A6C', 0.4), n1 = (v: number) => v.toFixed(1);
+  // the outline from ear to ear over the crown: soft waves of thick hair, no two the same (the front view has the same waved edge)
+  const top = Array.from({length: 61}, (_, i) => { const a = ((-101 + (i * 202) / 60) * Math.PI) / 180, k = 2.5 + 4.2 * Math.abs(Math.sin(a * 2.55 + 0.7 + 0.35 * Math.sin(a * 3))); return `${n1((108.5 + k) * Math.sin(a))} ${n1(-605 - (139.5 + k) * Math.cos(a))}`; }).join(' L ');
+  // ... and behind the ears down to the nape, where it ends in locks of uneven length
+  const edge = `M ${top} C 106 -558, 97 -536, 87 -516 C 85 -500, 78 -488, 66 -480 Q 60 -486 52 -487 Q 47 -470 34 -462 Q 29 -471 20 -473 Q 13 -460 -1 -455 Q -8 -467 -17 -470 Q -26 -460 -38 -462 Q -43 -473 -50 -483 Q -58 -478 -68 -482 C -80 -490, -87 -501, -88 -516 C -97 -536, -106 -558, -108 -578 Z`;
+  // short waved locks that fall away from the whorl at the crown, row under row, each a little different: short thick hair, not combed long hair
+  const cx = 12, cy = -692, locks: string[] = [], shine: string[] = [];
+  for (let r = 0; r < 5; r++) {
+    const R = 14 + r * 33, m = [6, 10, 12, 11, 9][r], wide = [165, 140, 104, 72, 52][r];
+    for (let q = 0; q < m; q++) {
+      const k = r * 17 + q * 5 + 3, a = ((((q + 0.5 + 0.5 * (r % 2 ? 0.5 : -0.5)) / m) * 2 - 1) * wide + (h1(k) - 0.5) * 9) * (Math.PI / 180), R0 = R + (h1(k + 1) - 0.5) * 12, L = 46 + 16 * h1(k + 2), b = a - 0.42 + 0.22 * h1(k + 4);
+      const x0 = cx + Math.sin(a) * R0, y0 = cy + Math.cos(a) * R0, x1 = x0 + Math.sin(b) * L, y1 = y0 + Math.cos(b) * L, w = 7.5 + 4 * h1(k + 3), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, nx = Math.cos(b), ny = -Math.sin(b);
+      if (Math.hypot(x1 / 104, (y1 + 605) / 131) > 1 || Math.hypot(x0 / 104, (y0 + 605) / 131) > 1) continue;
+      locks.push(`M ${n1(x0)} ${n1(y0)} Q ${n1(mx + nx * w * 1.5)} ${n1(my + ny * w * 1.5)} ${n1(x1)} ${n1(y1)} Q ${n1(mx - nx * w * 0.5)} ${n1(my - ny * w * 0.5)} ${n1(x0)} ${n1(y0)} Z`);
+      if (h1(k + 6) > 0.5) shine.push(`M ${n1(x0 + nx * 3)} ${n1(y0 + ny * 3 + 4)} Q ${n1(mx + nx * w * 0.95)} ${n1(my + ny * w * 0.95)} ${n1(lerpH(mx, x1, 0.55) + nx * 2)} ${n1(lerpH(my, y1, 0.55) + ny * 2)}`);
+    }
+  }
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      {/* the nape under the locks: it lies over the round's lower line, so no chin is left there */}
+      <path d="M -52 -502 L 52 -502 L 50 -468 Q 0 -454 -50 -468 Z" fill={nape} />
+      {/* a dark edge of the beard at each jaw corner, close under the ear */}
+      {[-1, 1].map((g) => <path key={g} d={`M ${g * 104} -574 C ${g * 115} -566, ${g * 109} -548, ${g * 92} -530 C ${g * 88} -516, ${g * 84} -502, ${g * 72} -494 L ${g * 78} -548 Z`} fill={bc} stroke={INK} strokeWidth={ink} />)}
+      <path d={edge} fill={hc} stroke={INK} strokeWidth={ink} />
+      <path d={locks.join(' ')} fill={lock} />
+      <path d={shine.join(' ')} fill="none" stroke={hi} strokeOpacity={0.42} strokeWidth={ink * 0.42} />
+      <path d="M -58 -722 C -42 -734, -26 -739, -12 -740 M 40 -734 C 56 -728, 68 -719, 78 -706" fill="none" stroke={hi} strokeOpacity={0.5} strokeWidth={ink * 0.75} />
+      {/* the partings between the locks at the nape */}
+      <path d="M 52 -487 C 57 -500, 59 -510, 59 -522 M 20 -473 C 24 -486, 25 -498, 23 -510 M -17 -470 C -20 -484, -20 -496, -18 -508 M -50 -483 C -56 -496, -58 -506, -58 -518" fill="none" stroke={INK} strokeWidth={ink * 0.6} />
+    </g>
+  );
+};
 /** THE BARE SHOULDER AS ONE SKIN. With bare arms the rig draws the arm's round end with a full outline on the chest: a doll's
     ball joint (its `shoulderLook: 'joined'` leaves bare sleeves out; a shared file). This covers the part of that outline that
     lies on the body with skin and a soft shade, in the rig's classic units. Drawn after the arms. */
@@ -146,7 +185,11 @@ const ShoulderJoin: React.FC<{skin: string; shade: string; build: number; uid: s
 type RigP = Omit<LampRigProps, 'look'> & {state?: SinState; /** 0..1: gold light on the picture-right lock of Eve's hair (the rays' side) */ hairRim?: number};
 const Person2: React.FC<RigP & {who: 'adam' | 'eve'}> = ({who, state = 'bare', hairRim = 0, ...p}) => {
   const fit = React.useContext(CharacterStyleContext).proportion?.fit ?? 1, body = who === 'adam' ? ADAM_BODY : EVE_BODY, eve = who === 'eve', front = !p.back;
-  const look0 = SIN_LOOKS[who][state], look = eve ? ({...look0, hairLen: 0.2} as Look) : look0, q = {...body, holy: true, shadow: false, autoPose: false, ...p} as LampRigProps & {build?: number};
+  // ADAM FROM BEHIND: the rig drops a `headOffset` (only its `headAdd` moves the head), and leans the whole figure over one foot. The shots draw
+  // a still neck and shoulders under him, so here the shift he is given really moves his head and the lean is off: head, hair and neck stay together.
+  const own = p as {headOffset?: [number, number]; headAdd?: [number, number]}, add: [number, number] = [(own.headAdd?.[0] ?? 0) + (own.headOffset?.[0] ?? 0), (own.headAdd?.[1] ?? 0) + (own.headOffset?.[1] ?? 0)];
+  const rearQ = !eve && !front ? ({headAdd: add, weight: false} as object) : {};
+  const look0 = SIN_LOOKS[who][state], look = eve ? ({...look0, hairLen: 0.2} as Look) : look0, q = {...body, holy: true, shadow: false, autoPose: false, ...p, ...rearQ} as LampRigProps & {build?: number};
   const x = p.x ?? 0, y = p.y ?? 0, sB = (p.scale ?? 1) * (q.heightK ?? 1), s = sB * fit, c = COVER[who], w = c.w * (q.build ?? 1);
   const tfB = `translate(${x} ${y}) scale(${p.flip ? -sB : sB} ${sB})`, tfC = `translate(${x} ${y}) scale(${p.flip ? -s : s} ${s})`, ink = sB > 1.7 ? 4.4 : 7.5, hc = look0.hair ?? '#241812', headRot = `rotate(${(p.tilt ?? 0).toFixed(2)} 0 -480)`;
   // THE DRAWN HAIR AND THE SHOULDER COVER FOLLOW THE RIG'S ACTING. Before each `acting` cue the rig dips the whole body for
@@ -156,6 +199,9 @@ const Person2: React.FC<RigP & {who: 'adam' | 'eve'}> = ({who, state = 'bare', h
   const act = p.acting ? actingAt(p.t ?? 0, fps, p.acting as Cue[], {holy: true, facing: sg, seed: p.seed ?? 0}).out : null;
   const follow = act ? `translate(${x} ${(y + act.bodyDy * s).toFixed(2)}) rotate(${act.bodyRot.toFixed(3)}) scale(${act.bodySx.toFixed(4)} ${act.bodySy.toFixed(4)}) translate(${-x} ${-y})` : undefined;
   const headShift = act ? `translate(${(act.headOffset[0] * sg * fit).toFixed(2)} ${(act.headOffset[1] * fit).toFixed(2)})` : '';
+  // the rig's own idle sway, head tilt and head shift, for the back of Adam's head (it is laid over the rig's head and has to sit on it exactly)
+  const tr = p.t ?? 0, sd = p.seed ?? 0, hx = ((act?.headOffset[0] ?? 0) + add[0]) * sg, hy = (act?.headOffset[1] ?? 0) + add[1];
+  const rearTf = `${tfB} rotate(${(Math.sin(tr * 0.35 + sd * 1.7) * 0.7).toFixed(3)}) rotate(${(Math.sin(tr * 0.27 + sd * 2.3) * 1.6 + (p.turn ?? 0) * 3 + (p.tilt ?? 0) + (act?.tilt ?? 0) * sg).toFixed(3)} 0 ${(-430 * fit).toFixed(1)}) translate(${(hx * fit).toFixed(2)} ${(hy * fit).toFixed(2)})`;
   // order: [the hair behind] the body, the leaves ON the body, the arms (an arm lies over the leaves), the shoulder as one skin, [the locks]
   const rig = state !== 'leaves' || p.layer === 'arms' ? <LampRig {...q} look={look} /> : (
     <>
@@ -169,6 +215,7 @@ const Person2: React.FC<RigP & {who: 'adam' | 'eve'}> = ({who, state = 'bare', h
       {eve && front && p.layer !== 'arms' && <g transform={follow}><g transform={`${tfB} translate(4 0) ${headShift} ${headRot}`}><EveHair part="back" hc={hc} ink={ink} t={p.t} /></g></g>}
       {rig}
       {state !== 'tunic' && p.layer !== 'body' && <g transform={follow}><g transform={tfC}><ShoulderJoin skin={look0.skin} shade={look0.skinShade ?? EVE_SKIN_SHADE} build={q.build ?? 1} uid={`${who}${state}`} /></g></g>}
+      {!eve && !front && p.layer !== 'arms' && <g transform={follow}><g transform={rearTf}><AdamRear hc={hc} bc={look0.beardColor ?? '#231914'} nape={ADAM_SKIN_SHADE} ink={ink} /></g></g>}
       {eve && p.layer !== 'body' && <g transform={follow}><g transform={`${tfB} translate(${front ? 4 : 0} 0) ${headShift} ${headRot}`}><EveHair part={front ? 'front' : 'rear'} hc={hc} ink={ink} t={p.t} rim={hairRim} /></g></g>}
     </g>
   );

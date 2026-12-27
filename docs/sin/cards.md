@@ -139,3 +139,22 @@ Faces: three different head shapes and three different hair lines; no shared tem
 - **The tunics of Genesis 3:21.** Tan dressed hide (#BD9C6A), not cream.
 - **The cover line.** Adam and Eve are shown from the upper chest up (Eve: shoulders and collarbones only); the close shot
   of Eve at 3.7 s keeps its cover just under her chin.
+
+## Changed on 2026-12-27, after the blind review of draft 4 (this beats the lines above where they differ)
+
+- **The tunics of Genesis 3:21 (shots 38 to 40).** The text says God made them and clothed them. It does not say how
+  they were handed over. Our likeliest choice, said plainly: in shot 38 each of the two holds a folded, stitched hide in
+  the light from above (God is shown only as light), and in shot 39 they wear it. The tunic is tan dressed hide to the
+  calf with short sleeves, an uneven raw edge and one thong-stitched seam. Their feet are bare, as in the whole garden.
+- **"Turning its back on him" (shot 32).** The rays come from the right; after the inner cut Adam stands in profile,
+  turned to the left, with the light behind his back and his shadow ahead of him.
+- **"No shame, no hiding" (shots 6 and 7).** An open meadow under a wide sky. The cover line is the same; the picture
+  says open through the far horizon, the lifted faces and the arms out in the light.
+- **Their arms at "they knew that they were naked" (shot 19).** Each hugs their own upper arms. Genesis 3:7 gives no
+  gesture; this is ours.
+- **The serpent after Eve takes the fruit (shot 15).** Still coiled on the branch, watching. The text does not say where
+  it went.
+- **The verse card in shot 33** ("You shall surely die") and the label ROMANS 5:12 are taken out of the picture. Romans
+  5:12 stays in the source list.
+- **St Basil (shot 26).** His eyes rest on his work while he writes. The dark on the page in shots 27 and 28 is the
+  shadow of his own arm and hand from the one lamp.

@@ -30,7 +30,7 @@ import {CUT, at, endOf, shotFrames} from './sinTimes';
 import {ADAM_BODY, Adam, BODY, EVE_BODY, Eve, FIT, collarY, rigToPx} from './SinCast';
 import {BRANCH_TIP, EVE_AT_TREE, FRUIT, FRUIT_D, Fruit, FruitBranch, Garden, GardenSky, INK, LeafCover, OvalLeaf, PP, Rays, SinP3, SinStage, branchPose, c01, ease, gardenLook, lerp, mixLook, place, type GardenLook} from './SinWorld';
 import {REACH_HAND, handCam} from './SinOpen';
-import {Arm, Beams, BittenFruit, Bush, CrownCap, D2R, FigRow, Fly, FootGrass, FrontPerson, GrassGround, HedgeRoots, HedgeShadow, LeafMass, LeafRow, LightPool, LimbArt, Pt, RootTufts, Shafts, TallGrass, Thicket, TrunkArt, bez2, cutBelow, drift, elbowIK, f1, fleshHand, handPose, hexMix, sm, snakeOn, spring, tipsOf, unit, wristFor, type Who} from './SinShotsBParts';
+import {Arm, Beams, BittenFruit, Bush, CrownCap, D2R, Fly, FootGrass, FrontPerson, GrassGround, HedgeRoots, HedgeShadow, HugHand, LeafMass, LightPool, LimbArt, Pt, RootTufts, Shafts, TallGrass, Thicket, TrunkArt, bez2, cutBelow, drift, elbowIK, f1, fleshHand, gripOf, handPose, hexMix, mixPt, sm, snakeOn, spring, tipsOf, unit, wristFor, type Who} from './SinShotsBParts';
 
 /* ============================================================================================================ times and constants */
 /** the spoken words the thirteen shots act on (seconds) */
@@ -70,12 +70,12 @@ const dipLift = (tRig: number, acting: unknown, pxPerUnit: number) => {
 /** the two of the cast with that lift applied: every person of these shots is drawn through these. Seen from the front, the neck and
     the shoulders are drawn by <FrontPerson> (one piece of skin, no ball joints, no straight black line under the jaw); `tense`
     0..1 draws them up and in. The rig's own bare arms are never in the picture here (each arm that is seen is drawn by hand). */
-type CastP = React.ComponentProps<typeof Eve> & {tense?: number};
-const liftRig = (C: typeof Eve, hk: number, who: Who): React.FC<CastP> => ({tense = 0, ...q}) => {
+type CastP = React.ComponentProps<typeof Eve> & {tense?: number; hairBack?: boolean; chest?: React.ReactNode};
+const liftRig = (C: typeof Eve, hk: number, who: Who): React.FC<CastP> => ({tense = 0, hairBack, chest, ...q}) => {
   const id = `fp${React.useId().replace(/:/g, '')}`, o = q as {acting?: unknown; y?: number; scale?: number; t?: number; back?: boolean}, r = {...q, y: (o.y ?? 0) - dipLift(o.t ?? 0, o.acting, (o.scale ?? 1) * FIT * hk)} as React.ComponentProps<typeof Eve>;
   if (o.back && who === 'eve') return <g><C {...r} /><CrownCap q={r as never} hk={hk} /></g>;
   const noArms = {layer: 'arms', armsBehind: {l: true, r: true}} as object;
-  return <FrontPerson id={id} who={who} hk={hk} q={r as never} tense={tense} back={!!o.back} body={<C {...r} layer="body" />} locks={who === 'eve' ? <C {...r} {...noArms} /> : undefined} />;
+  return <FrontPerson id={id} who={who} hk={hk} q={r as never} tense={tense} hairBack={hairBack} chest={chest} back={!!o.back} body={<C {...r} layer="body" />} locks={who === 'eve' ? <C {...r} {...noArms} /> : undefined} />;
 };
 const EveL = liftRig(Eve, EK, 'eve'), AdamL = liftRig(Adam, AK, 'adam');
 /** the tongue of the snake: out and in once for each time in `ats` (0.3 s each) */
@@ -84,6 +84,16 @@ const flick = (t: number, ats: number[]) => Math.max(0, ...ats.map((a) => { cons
 const neckBump = (d: number, un: number) => 22 * un * sm(38, 64, d);
 /** the leaf line in front of ONE of the two: solid from the collarbone, a little higher over each shoulder */
 const coverOf = (p: Pl, hk: number, lift = 0) => { const un = p.scale * hk, cy = collarY(p, hk) - lift * un; return (x: number) => cy - neckBump(Math.abs(x - p.x) / un, un); };
+/** THE SHOULDER AN ARM GROWS FROM (px): the middle of the round top of the arm, inside the outline <FrontPerson> draws; `g` -1 = the
+    picture's left. `NECK` = a point at the neck (it tells the arm which side is its outside). */
+const shoulderOf = (p: Pl, hk: number, who: Who, g: 1 | -1): Pt => [p.x + g * (who === 'eve' ? 98.5 : 121) * p.scale * hk, p.y - (who === 'eve' ? 410.5 : 410) * p.scale * hk];
+const neckOf = (p: Pl, hk: number): Pt => [p.x, p.y - 470 * p.scale * hk];
+/** half the width of an upper arm at the shoulder, in the units of BODY */
+const CAP: Record<Who, number> = {eve: 20.5, adam: 23};
+/** a point in the units of BODY, from the figure's own middle, in the picture */
+const bodyAt = (p: Pl, hk: number, x: number, y: number): Pt => [p.x + x * p.scale * hk, p.y + y * p.scale * hk];
+/** the leaf line where ONE shoulder and the top of its arm are seen: solid at the collarbone in the middle, lower beside the arm */
+const coverArm = (p: Pl, hk: number, g: 1 | -1, low = -366, lift = 0) => { const un = p.scale * hk, c = coverOf(p, hk, lift), cy = collarY(p, hk) - lift * un; return (x: number) => { const d = ((x - p.x) / un) * g, w = sm(60, 100, d); return d > 0 ? lerp(Math.min(cy, lerp(c(x), cy, sm(20, 40, d))), p.y + low * un, w) : c(x); }; };
 /** Adam's cover stands this much higher (rig units): under his beard a turned head showed a strip of neck and shoulder in a gap of the leaves */
 const A_LIFT = 10;
 /** A DRAWN ARM AND HAND THAT LIE OVER A LEAF COVER (the stage's `over` layer), in the light of the person they belong to: the
@@ -138,8 +148,8 @@ const Shot14: React.FC<{t: number}> = ({t}) => {
   const cam = frameExact(0, [EVE_AT_TREE[0], EVE_EYE, EVE_AT_TREE[2]], 2.7, 705, 0, 0, 34, lerp(694, 708, kd)) as Cam3;
   const back = sm(W.without + 0.04, W.god2 + 0.22, t), kR = sm(W.without + 0.26, CUT[15] - 0.02, t), eyesTo = sm(W.like - 0.1, W.like + 0.08, t), headTo = sm(W.like - 0.02, W.like + 0.5, t);
   const pose = branchPose(cam, 0.5 * Math.sin(t * 1.3) + 1.0 * (1 - back), 1.3 * Math.sin(t * 1.1 + 1)), rest = branchPose(cam, 0, 0);
-  const sn = snakeOn(pose, {id: 's14', t, drop: lerp(lerp(0.3, 0.37, sm(CUT[14] - 0.2, CUT[14] + 0.6, t)), 0.04, back), reach: lerp(0.0, 0.1, back) + 0.008 * Math.sin(t * 1.2) * (1 - back), headUp: lerp(6, -6, back) + 2.5 * Math.sin(t * 0.9) * (1 - back),
-    lit: 0.9 * (1 - back), tongue: flick(t, [W.you + 0.1, W.like + 0.22]), from: 0.5, gap: 0.1, slide: 0.3 * (1 - back), coils: 3});
+  const sn = snakeOn(pose, {id: 's14', t, drop: lerp(lerp(0.3, 0.37, sm(CUT[14] - 0.2, CUT[14] + 0.6, t)), 0.07, back), reach: lerp(0.0, -0.05, back) + 0.008 * Math.sin(t * 1.2) * (1 - back), headUp: lerp(6, 14, back) + 2.5 * Math.sin(t * 0.9) * (1 - back),
+    lit: 0.9 * (1 - back), tongue: flick(t, [W.you + 0.1, W.like + 0.22]), from: lerp(0.5, 0.42, back), gap: 0.1, slide: 0.3 * (1 - back), coils: 3});
   const glow = 1 - shade;
   const people: SinP3[] = [
     {id: 'branch', pos: [BRANCH_TIP[0], BRANCH_TIP[1], BRANCH_TIP[2] - 0.06], raw: true, draw: () => <g><FruitBranch pose={pose} look={look} t={t} lit={0.55 + 0.3 * glow} id="fb14" /><LimbArt id="lm14" cam={cam} look={look} pose={pose} />{sn.front}</g>},
@@ -148,21 +158,21 @@ const Shot14: React.FC<{t: number}> = ({t}) => {
       const k1 = p.scale * FIT * EK, Lh = 62 * k1 * 1.2, U = 111 * k1, F = 95 * k1, r = rest.r, gap = 44, fr: Pt = [pose.fruit[0], pose.fruit[1]], shut = 1 - sm(0.6, 0.97, kR);
       const hopts: HandOpts = {roll: H_REACH.roll, gripD: 2 * r * lerp(1.25, 1.08, kR), slender: true, curl: [3 + 14 * shut, 5 + 20 * shut, 7 + 27 * shut, 9 + 34 * shut]}, tips = tipsOf(handPose(H_REACH.kind, t, hopts, Lh), Lh, H_REACH.side), hr = tips.dist;
       const sh0 = rigToPx(p, [-84, -405], EK), d = unit(sh0[0] - fr[0], sh0[1] - fr[1]), far = r + gap + hr;
-      const S: Pt = [fr[0] + d[0] * (far + 0.99 * (U + F)), fr[1] + d[1] * (far + 0.99 * (U + F))], end: Pt = [fr[0] + d[0] * far, fr[1] + d[1] * far], st: Pt = [S[0] - 0.3 * Lh, S[1] + 1.15 * Lh], cc: Pt = [S[0] - 1.05 * Lh, S[1] - 0.7 * Lh];
-      const Wr = bez2(st, cc, end, kR), E = elbowIK(S, Wr, U, F, -1), fd = unit(Wr[0] - E[0], Wr[1] - E[1]), tf = unit(fr[0] - Wr[0], fr[1] - Wr[1]), q = 0.3 + 0.6 * kR, aim = unit(fd[0] * (1 - q) + tf[0] * q, fd[1] * (1 - q) + tf[1] * q);
+      const S = shoulderOf(p as Pl, EK, 'eve', -1), end: Pt = [fr[0] + d[0] * far, fr[1] + d[1] * far], st: Pt = [S[0] - 0.3 * Lh, S[1] + 1.15 * Lh], cc: Pt = [S[0] - 1.05 * Lh, S[1] - 0.7 * Lh];
+      const Wr = bez2(st, cc, end, kR), E = mixPt(bodyAt(p as Pl, EK, -108, -300), elbowIK(S, Wr, U, F, -1), sm(0.02, 0.3, kR)), fd = unit(Wr[0] - E[0], Wr[1] - E[1]), tf = unit(fr[0] - Wr[0], fr[1] - Wr[1]), q = 0.3 + 0.6 * kR, aim = unit(fd[0] * (1 - q) + tf[0] * q, fd[1] * (1 - q) + tf[1] * q);
       const ink = Math.max(5, Math.min(8.5, Lh * 0.062)), handAng = Math.atan2(aim[1], aim[0]) / D2R - tips.phi * (0.35 + 0.65 * kR);
       const hd = fleshHand({x: Wr[0], y: Wr[1], ang: handAng, side: H_REACH.side, kind: H_REACH.kind, t, L: Lh, ink, wristW: 0.158 * Lh, opts: hopts, uid: 'b14h', who: 'eve'});
       return (
         <g>
           <EveL state="bare" {...p} t={t} seed={12} turn={lerp(0.14, -0.36, headTo)} pitch={lerp(-0.3, lerp(-0.05, -0.22, back), headTo)} tilt={lerp(1.5, -4, headTo)} hairRim={0.6 * glow} hands={{l: [-98, -214], r: [98, -214]}}
             {...rig({aim: [lerp(0.6, -0.95, eyesTo), lerp(-0.9, lerp(0.02, -0.62, back), eyesTo)], acting: [[CUT[14] - 2, 'wonder', 0.35], [W.like + 0.04, 'wonder', 0.8], [W.without + 0.4, 'concern', 0.55]]})} />
-          {kR > 0.01 && <><Arm id="b14a" S={S} E={E} W={Wr} ws={0.25 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.4 + 0.4 * glow} hand={handAng} />{hd.back}{hd.front}</>}
+          {<><Arm id="b14a" S={S} E={E} W={Wr} ws={CAP.eve * p.scale * EK} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.4 + 0.4 * glow} hand={handAng} joint={0.36 * Lh} neck={neckOf(p as Pl, EK)} />{hd.back}{hd.front}</>}
         </g>
       );
     }},
   ];
   const pe = place(cam, EVE_AT_TREE), line = collarY(pe, EK), z = pe.ppm / 937;
-  const bushTop = (x: number) => line - c01((Math.abs(x - pe.x) - 250 * z) / (190 * z)) * (40 + 26 * Math.sin(x * 0.013 + 1)) * z;
+  const bushTop = (x: number) => line - c01((Math.abs(x - pe.x) - 250 * z) / (190 * z)) * (40 + 26 * Math.sin(x * 0.013 + 1)) * z + 32 * pe.scale * EK * sm(56, 96, (pe.x - x) / (pe.scale * EK)) * (1 - sm(150, 210, (pe.x - x) / (pe.scale * EK)));   // lower beside her right shoulder: the arm that rises is seen to grow from it
   const rx = pe.x - 170 * z + 760 * shade, ra = 27, lowX = rx - (1820 - (line + 120)) * Math.tan(ra * D2R);
   return (
     <SinStage t={t} cam={cam} look={look} seed="sB14" close people={people} clear={[[2.5, -6, 9]]} fruit={false}
@@ -187,7 +197,7 @@ const Shot14: React.FC<{t: number}> = ({t}) => {
     under them. */
 const Shot15: React.FC<{t: number}> = ({t}) => {
   const tau = t - CUT[15], look = lightOf(0.3), cam = handCam(1.6, 0.07, -0.11), rest = branchPose(cam, 0, 0), s = rest.s, r = rest.r;
-  const T_ON = 0.25, T_PULL = 0.36, T_SNAP = 0.62;
+  const T_ON = 0.25, T_PULL = 0.36, T_SNAP = 0.62, ROLL = lerp(H_TAKE.roll, 68, sm(0, 0.16, tau));
   const pull = sm(T_PULL, T_SNAP + 0.02, tau), free = tau >= T_SNAP, g = tau - T_SNAP;
   // the branch: it bows as she draws the fruit down, and springs back when the stem lets go (never still before the cut)
   const sway = 0.5 * Math.sin(t * 1.3) + (free ? 10.5 * spring(g, 14, 3.4) : 10.5 * pull * pull), swing = 1.2 * Math.sin(t * 1.1 + 1) * (free ? 1 : 1 - pull) + (free ? -16 * Math.exp(-g * 3) * Math.sin(g * 17) : 0);
@@ -195,7 +205,7 @@ const Shot15: React.FC<{t: number}> = ({t}) => {
   // the hand: open under the fruit at the cut (the opening's own place), then up round it
   const rise = sm(0, T_ON - 0.02, tau), grip = sm(0.02, T_ON, tau), press = sm(T_ON, T_ON + 0.1, tau), c0 = [9.4, 12.6, 15.8, 19];
   const curl = c0.map((c, i) => c * (1 - sm((3 - i) * 0.03, 0.14 + (3 - i) * 0.034, tau)) + 2.5 * press) as [number, number, number, number];
-  const hopts: HandOpts = {roll: H_TAKE.roll, gripD: 2 * r * lerp(lerp(1.3, 1.0, grip), 0.97, press), slender: true, curl};
+  const hopts: HandOpts = {roll: ROLL, gripD: 2 * r * lerp(lerp(1.3, 1.0, grip), 0.97, press), slender: true, curl};
   const fa = 28.1 + 5 * pull + (free ? 7 * sm(0, 0.4, g) : 0), fdir: Pt = [Math.cos(fa * D2R), Math.sin(fa * D2R)], hAng = fa - 180 + (free ? 6 * sm(0.05, 0.5, g) : 0);
   // where the fruit is: on its stem until the stem lets go, then in the hand, which carries it down and toward her
   const snapAt = branchPose(cam, 10.5, 0).fruit, carry = free ? sm(0, 0.55, g) : 0, drop: Pt = bez2([0, 0], [0.02 * s, 0.066 * s], [0.085 * s, 0.082 * s], carry);
@@ -205,6 +215,10 @@ const Shot15: React.FC<{t: number}> = ({t}) => {
   const Wr: Pt = [lerp(open[0], on[0], rise), lerp(open[1], on[1], rise)];
   const E: Pt = [Wr[0] + fdir[0] * 1.55 * Lh, Wr[1] + fdir[1] * 1.55 * Lh], ud = unit(fdir[0] * Math.cos(-0.24) - fdir[1] * Math.sin(-0.24), fdir[0] * Math.sin(-0.24) + fdir[1] * Math.cos(-0.24)), S: Pt = [E[0] + ud[0] * 3.3 * Lh, E[1] + ud[1] * 3.3 * Lh];
   const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.158 * Lh, uid: 'b15h', who: 'eve'});
+  // A REAL GRIP: the palm and the fingers lie behind the fruit (their first joints come over its top), the thumb on the near side
+  const gr = gripOf(hd, {id: 'b15', x: Wr[0], y: Wr[1], ang: hAng, side: H_TAKE.side, L: Lh, ink});
+  // THE SERPENT IS STILL THERE (it was on this branch one frame ago): its coils on the branch, the head drawn back at the picture's left, watching
+  const sn = snakeOn(pose, {id: 's15', t, drop: 0.07 + 0.012 * sm(T_SNAP, T_SNAP + 0.4, tau), reach: -0.05 - 0.02 * sm(0, 0.5, tau), headUp: 14 + 2 * Math.sin(t * 0.9), lit: 0.35, from: 0.42, gap: 0.1, slide: 0, coils: 3});
   const e0 = place(cam, [0.33, FRUIT[1], 0]).x + 12;
   // a leaf shaken loose when the branch springs back
   const lf = c01((g - 0.04) / 0.62), leafAt: Pt = [rest.tip[0] - 0.16 * s + Math.sin(lf * 8) * 22 * (0.4 + 0.6 * lf) + 30 * lf, lerp(rest.tip[1] - 0.04 * s, rest.tip[1] + 0.62 * s, lf * lf * 0.6 + lf * 0.4)];
@@ -214,14 +228,15 @@ const Shot15: React.FC<{t: number}> = ({t}) => {
       <g>
         <FruitBranch pose={pose} look={look} t={t} fruit={false} lit={0.8} id="fb15" />
         {free && lf > 0 && lf < 1 && <g transform={`translate(${f1(leafAt[0])} ${f1(leafAt[1])}) rotate(${(150 + Math.cos(lf * 8) * 50).toFixed(1)})`}><path d={`M 0 0 C ${0.04 * s} ${-0.024 * s}, ${0.04 * s} ${-0.08 * s}, 0 ${-0.1 * s} C ${-0.04 * s} ${-0.08 * s}, ${-0.04 * s} ${-0.024 * s}, 0 0 Z`} fill={look.cover[2]} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" /></g>}
+        {sn.front}
       </g>
     )},
     {id: 'hand', pos: [FRUIT[0] + 0.1, FRUIT[1] - 0.2, FRUIT[2] + 0.06], raw: true, draw: () => (
       <g>
         <Arm id="b15a" S={S} E={E} W={Wr} ws={0.25 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.85} hand={hAng} />
-        {hd.back}
+        {gr.behind}
         <Fruit x={fr[0]} y={fr[1]} r={r} rot={free ? 4 * carry : pose.swing} lit={0.8} litFrom={-38} stem={free} id="f15" />
-        {hd.front}
+        {gr.thumb}
       </g>
     )},
   ];
@@ -237,7 +252,9 @@ const Shot15: React.FC<{t: number}> = ({t}) => {
 const pair16 = (cam: Cam3, dip: number) => {
   const pe = place(cam, EVE_AT_TREE), pa = place(cam, A16), ce = coverOf(pe, EK), ca = coverOf(pa, AK, A_LIFT);
   const hairR = pe.x + 186 * pe.scale * EK, headL = pa.x - 0.345 * pa.ppm, gx = (hairR + headL) / 2;
-  const top = (x: number) => { const e = ce(x), a = ca(x), w = sm(hairR - 10, headL + 20, x), base = lerp(e, a, w), mid = Math.max(0, 1 - Math.abs(x - gx) / ((headL - hairR) * 0.5 + 6)); return base + dip * Math.pow(Math.sin((Math.PI / 2) * mid), 1.3) + 4 * Math.sin(x * 0.031 + 1); };
+  // `dip` px: the leaves are open between the two, so that each one's shoulder, arm and hand are seen whole
+  const ue = pe.scale * EK, ua = pa.scale * AK;
+  const top = (x: number) => { const e = ce(x), a = ca(x), w = sm(hairR - 10, headL + 20, x), base = lerp(e, a, w), gap = dip > 0 ? sm(pe.x + 58 * ue, pe.x + 96 * ue, x) * (1 - sm(pa.x - 100 * ua, pa.x - 60 * ua, x)) : 0; return lerp(base, Math.max(collarY(pe, EK), collarY(pa, AK)) + dip, gap) + 4 * Math.sin(x * 0.031 + 1); };
   return {pe, pa, top, gx, hairR, headL};
 };
 /** her bite, the same in shots 16 and 17: where it is on the fruit (degrees in the fruit's own frame) */
@@ -249,24 +266,25 @@ const EVES_BITE = {at: -146, size: 0.46};
     fingers reach it. Camera: a slow arc toward his side. */
 const Shot16: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[16]) / (CUT[17] - CUT[16])), kd = drift(u), look = lightOf(0.3);
-  const cam = frameExact(0, [1.65, 1.5, 1.55], 3.58, 800, lerp(-1, 2, kd), 0, 30, 552) as Cam3, {pe, pa, top, gx} = pair16(cam, 74);
+  const cam = frameExact(0, [1.65, 1.5, 1.55], 3.58, 742, lerp(-1, 2, kd), 0, 30, 552) as Cam3, {pe, pa, top} = pair16(cam, 82);
   const eyesUp = sm(W.didnt - 0.07, W.didnt + 0.1, t) * (1 - sm(W.scripture + 0.02, W.scripture + 0.2, t)), headUp = sm(W.didnt, W.didnt + 0.5, t) * (1 - sm(W.scripture + 0.08, W.scripture + 0.62, t));
   const take = sm(W.he1 - 0.14, CUT[17] + 0.1, t), offer = sm(CUT[16] - 0.3, CUT[16] + 0.45, t), set = sm(W.scripture + 0.2, W.says + 0.2, t);
-  const r = FRUIT_D * 0.5 * lerp(pe.ppm, pa.ppm, 0.5), line = Math.min(top(gx - 40), top(gx + 40));
+  const r = FRUIT_D * 0.5 * lerp(pe.ppm, pa.ppm, 0.5), line = collarY(pe as Pl, EK);
   // THE FRUIT is placed first (in the clear between the two, just over the leaves); her hand is under it, his comes to it
-  const fr: Pt = [gx - 30 + 10 * offer + Math.sin(t * 1.5) * 1.5, line - 78 - r - 6 * offer + Math.sin(t * 1.9 + 1) * 2];
+  const fr: Pt = [pe.x + 0.535 * (pa.x - pe.x) - 30 + 10 * offer + Math.sin(t * 1.5) * 1.5, line - 62 - r - 6 * offer + Math.sin(t * 1.9 + 1) * 2];
   const people: SinP3[] = [
     {id: 'eve', pos: EVE_AT_TREE, height: EVE_H, dim: 0.22, draw: (p) => {
       // HER LEFT ARM (the one on his side): the forearm comes up out of the leaves, the open hand UNDER the fruit, palm up
       const k1 = p.scale * FIT * EK, Lh = 62 * k1 * 1.2, ink = Math.max(4.2, Math.min(8, Lh * 0.062)), ang = -9 + 3 * Math.sin(t * 1.1), opts: HandOpts = {roll: H_OFFER.roll, gripD: 2 * r * 1.02, slender: true, curl: [0, 1, 3, 5]};
       const hw = {ang, side: H_OFFER.side, kind: H_OFFER.kind, t, L: Lh, opts, held: true};
-      const Wr = wristFor(fr, hw), E: Pt = [Wr[0] - 1.22 * Lh, Wr[1] + 0.62 * Lh], S: Pt = [E[0] - 0.4 * Lh, E[1] + 1.3 * Lh];
+      // the arm grows from HER shoulder: the upper arm hangs down beside her, the elbow is low, the forearm comes up to the fruit
+      const pl = p as Pl, Wr = wristFor(fr, hw), S = shoulderOf(pl, EK, 'eve', 1), E: Pt = [bodyAt(pl, EK, 128, 0)[0], bodyAt(pl, EK, 0, -335 - 3 * offer)[1]], CW = CAP.eve * p.scale * EK;
       const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.158 * Lh, uid: 'b16e', who: 'eve'});
       return (
         <g>
           <EveL state="bare" {...p} t={t} seed={12} turn={lerp(0.3, 0.22, take)} pitch={lerp(-0.12, 0.02, take)} tilt={2.5} hairRim={0.35} hands={{l: [-98, -214], r: [98, -214]}}
             {...rig({aim: [lerp(0.9, 0.75, take), lerp(-0.3, 0.45, take)], acting: [[CUT[16] - 2, 'wonder', 0.45], [W.scripture + 0.5, 'concern', 0.4]]})} />
-          <Arm id="b16ea" S={S} E={E} W={Wr} ws={0.24 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.5} hand={ang} />
+          <Arm id="b16ea" S={S} E={E} W={Wr} ws={CW} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.5} hand={ang} joint={0.36 * Lh} neck={neckOf(pl, EK)} />
           {hd.back}
           {/* she has eaten (Genesis 3:6, "she took of its fruit and ate, and she also gave to her husband"): HER ONE BITE is on it,
               cut into the outline of the fruit on her side, so it is read as a bite and not as a dot */}
@@ -280,14 +298,14 @@ const Shot16: React.FC<{t: number}> = ({t}) => {
       // open for it (the take is finished across the cut, in his hand). It stays left of his beard: never before his face.
       const k1 = p.scale * FIT * AK, Lh = 62 * 1.15 * k1, ink = Math.max(4.2, Math.min(8, Lh * 0.06)), ang = lerp(-98, -126, take), opts: HandOpts = {roll: H_ADAM_REACH.roll, gripD: 2 * r * lerp(1.5, 1.22, take), curl: [1, 3, 5, 7].map((cq) => cq + 9 * (1 - take)) as [number, number, number, number]};
       const hw = {ang, side: H_ADAM_REACH.side, kind: H_ADAM_REACH.kind, t, L: Lh, opts, held: false, seed: 3};
-      const reachTo: Pt = [fr[0] + r * 1.05, fr[1] + r * 0.95], start: Pt = [reachTo[0] + 0.3 * Lh, reachTo[1] + 1.3 * Lh], tgt = bez2(start, [start[0] - 0.05 * Lh, reachTo[1] + 0.45 * Lh], reachTo, take);
-      const Wr = wristFor(tgt, hw), fa = (ang + 180 + 22) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.45 * Lh, Wr[1] + Math.sin(fa) * 1.45 * Lh], S: Pt = [E[0] + 0.35 * Lh, E[1] + 1.2 * Lh];
+      // the arm grows from HIS shoulder and hangs at his side; the elbow stays low and the forearm swings up to the fruit
+      const pl = p as Pl, S = shoulderOf(pl, AK, 'adam', -1), CW = CAP.adam * p.scale * AK, reachTo: Pt = [fr[0] + r * 1.02, fr[1] + r * 0.72], W1 = wristFor(reachTo, hw), W0 = bodyAt(pl, AK, -138, -196), Wr = bez2(W0, bodyAt(pl, AK, -188, -268), W1, take), E = bez2(bodyAt(pl, AK, -134, -312), bodyAt(pl, AK, -150, -318), bodyAt(pl, AK, -152, -328), take);
       const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.165 * Lh, uid: 'b16a', who: 'adam'});
       return (
         <g>
-          <AdamL state="bare" {...p} t={t + 1.7} seed={3} turn={lerp(-0.2, 0.24, headUp)} pitch={lerp(0.2, -0.3, headUp) + 0.04 * set} tilt={lerp(-2.5, 2, headUp)} headOffset={[0, 3 * set]}
+          <AdamL state="bare" {...p} t={t + 1.7} seed={3} turn={lerp(-0.24, -0.15, headUp)} pitch={lerp(0.2, -0.3, headUp) + 0.04 * set} tilt={lerp(-2.5, 2, headUp)} headOffset={[0, 3 * set]}
             {...rig({aim: [lerp(-0.8, 0.85, eyesUp), lerp(0.62, -0.85, eyesUp)], acting: [[CUT[16] - 2 + 1.7, 'concern', 0.55], [W.scripture + 0.25 + 1.7, 'solemn', 0.85]]})} />
-          {take > 0.01 && <><Arm id="b16aa" S={S} E={E} W={Wr} ws={0.26 * Lh} we={0.21 * Lh} ww={0.165 * Lh} ink={ink} who="adam" lit={0.5} hand={ang} line={0.8} />{hd.back}{hd.front}</>}
+          {<><Arm id="b16aa" S={S} E={E} W={Wr} ws={CW} we={0.21 * Lh} ww={0.165 * Lh} ink={ink} who="adam" lit={0.5} hand={ang} joint={0.36 * Lh} neck={neckOf(pl, AK)} />{hd.back}{hd.front}</>}
         </g>
       );
     }},
@@ -318,30 +336,32 @@ const Shot16: React.FC<{t: number}> = ({t}) => {
     seen; a row of the cover's own dark leaves lies over the place where the arm comes out, above the caption band.
     NOT DECEIVED / 1 TIMOTHY 2:14 stands over his head while those words are heard and is gone before the hand moves.
     Camera: level; one slow push of three in a hundred that has arrived 3 frames before the bite; then it only breathes. */
-const HERO = {see: 0.1, head: 0.25, windup: 0.62, go: 1.0, contact: 1.52, settled: 1.82, camArrive: 1.42};
+const HERO = {see: 0.1, head: 0.25, windup: 0.62, go: 1.0, contact: 1.52, leave: 1.8, settled: 2.36, camArrive: 1.42};
 const Shot17: React.FC<{t: number}> = ({t}) => {
   const tau = t - CUT[17], push = sm(0, HERO.camArrive, tau), drain = sm(W.anyway - 0.02, CUT[18] + 0.3, t), look = lightOf(0.3 + 0.25 * drain);
-  const cam = frameExact(0, [A16[0], ADAM_EYE, A16[2]], lerp(2.16, 2.095, push) * (1 + 0.0015 * Math.sin(t * 1.7)), 780, -10, 0, 34, 560) as Cam3, pa = place(cam, A16) as Pl, un = pa.scale * AK, top = coverOf(pa, AK, A_LIFT), line = collarY(pa, AK);
+  const cam = frameExact(0, [A16[0], ADAM_EYE, A16[2]], lerp(2.7, 2.62, push) * (1 + 0.0015 * Math.sin(t * 1.7)), 682, -10, 0, 34, 566) as Cam3, pa = place(cam, A16) as Pl, un = pa.scale * AK, top = coverArm(pa, AK, -1, -372, A_LIFT), line = collarY(pa, AK);
   const eyesUp = sm(HERO.see, HERO.see + 0.14, tau) * (1 - sm(0.5, 0.64, tau)), headUp = sm(HERO.head, HERO.head + 0.3, tau) * (1 - sm(0.52, 0.98, tau));
-  const wind = sm(HERO.windup, 0.94, tau) * (1 - sm(HERO.go - 0.04, HERO.go + 0.14, tau)), go = sm(HERO.go, HERO.contact, tau), down = sm(HERO.contact + 0.12, HERO.settled + 0.42, tau), bitK = sm(0.42, 0.62, down), dim = 0.1 + 0.34 * drain;
+  const wind = sm(HERO.windup, 0.94, tau) * (1 - sm(HERO.go - 0.04, HERO.go + 0.14, tau)), go = sm(HERO.go, HERO.contact, tau), down = sm(HERO.leave, HERO.settled, tau), bitK = sm(HERO.contact + 0.05, HERO.contact + 0.2, tau), dim = 0.1 + 0.34 * drain;
   // THE HAND AND THE FRUIT (px; the same numbers the rig gets: pa is where the stage draws him)
   const k1 = pa.scale * FIT * AK, Lh = 62 * 1.15 * k1, ink = Math.max(5, Math.min(8.5, Lh * 0.058)), r = FRUIT_D * 0.5 * pa.ppm * 1.04;
   // the mouth (the rig's own face: 0.2 m under the eyes) and the two places of the fruit: held up beside his face, and at his mouth
-  const mouth: Pt = [pa.x - 6 * un, pa.y + (BODY.eyes + 80) * un], hold: Pt = [pa.x - 0.41 * pa.ppm, line - 0.18 * pa.ppm], atMouth: Pt = [mouth[0] - 0.008 * pa.ppm, mouth[1] + 0.024 * pa.ppm];
+  const mouth: Pt = [pa.x - 6 * un, pa.y + (BODY.eyes + 80) * un], hold: Pt = bodyAt(pa, AK, -161, -474), atMouth: Pt = [mouth[0] - 3 * un, mouth[1] + 25 * un];   // at the bite the TOP of the fruit is at the mouth: it covers the lower lip, never the moustache or the nose
   const road = bez2(hold, [lerp(hold[0], atMouth[0], 0.45), Math.max(hold[1], atMouth[1]) + 0.05 * pa.ppm], atMouth, go);
   // after the bite: down, then out to the side of his chin (his own right side), over the leaves
-  const aside: Pt = [pa.x - 0.395 * pa.ppm, line - 0.2 * pa.ppm], away = bez2(atMouth, [atMouth[0] - 0.06 * pa.ppm, aside[1] + 0.02 * pa.ppm], aside, down), rd = down > 0 ? away : road;
+  const aside: Pt = bodyAt(pa, AK, -160, -482), away = bez2(atMouth, [atMouth[0] - 0.06 * pa.ppm, aside[1] + 0.02 * pa.ppm], aside, down), rd = down > 0 ? away : road;
   const fr: Pt = [rd[0] - 3 * wind + Math.sin(t * 1.4) * 1.6 * (1 - go + down), rd[1] + 0.016 * pa.ppm * wind + Math.sin(t * 1.9 + 1) * 2 * (1 - go + down)];
-  const ang = lerp(lerp(-40, -58, go), -44, down), opts: HandOpts = {roll: H_HERO.roll, gripD: 2 * r * 1.0, curl: [1, 2, 3, 5]};
+  const ang = lerp(lerp(-64, -52, go), -64, down), opts: HandOpts = {roll: H_HERO.roll, gripD: 2 * r * 1.0, curl: [1, 2, 3, 5]};
   const hw = {ang, side: H_HERO.side, kind: H_HERO.kind, t, L: Lh, opts, held: true, seed: 3};
   // the forearm comes up from his own right side (the picture's left), steeper as the hand comes in
-  const Wr = wristFor(fr, hw), fa = lerp(lerp(118, 132, go), 112, down) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.5 * Lh, Wr[1] + Math.sin(fa) * 1.5 * Lh], S: Pt = [E[0] + 0.1 * Lh, E[1] + 1.2 * Lh];
+  // THE ARM GROWS FROM HIS OWN SHOULDER: down and out to the elbow at his side, and from there up to the hand (two straight parts)
+  const Wr = wristFor(fr, hw), S = shoulderOf(pa, AK, 'adam', -1), in1 = go * (1 - down), E = mixPt(bodyAt(pa, AK, -190, -347), bodyAt(pa, AK, -160, -362), in1);
+  // the mouth opens as the fruit comes, is round and open on it, and is shut again before the fruit leaves (no teeth)
+  const lips = tau < HERO.contact - 0.24 || tau > HERO.contact + 0.2 ? undefined : tau < HERO.contact - 0.15 || tau > HERO.contact + 0.13 ? 'P' : tau < HERO.contact - 0.08 || tau > HERO.contact + 0.07 ? 'B' : 'H';
   const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.165 * Lh, uid: 'b17h', who: 'adam'});
-  const ROW_Y = 1166, CLIP_Y = ROW_Y + 44;
   const people: SinP3[] = [
     {id: 'adam', pos: A16, height: ADAM_H, dim, draw: (p) => (
-      <AdamL state="bare" {...p} t={t + 1.7} seed={3} turn={lerp(lerp(-0.3, 0.15, headUp), -0.03, go)} pitch={lerp(lerp(0.2, -0.2, headUp), 0.24, go) - 0.05 * down} tilt={lerp(-2, 1.5, headUp) * (1 - go)} headOffset={[0, -3 * sm(HERO.windup, 1.0, tau) * (1 - go) + 3 * go]}
-        {...rig({aim: [lerp(lerp(-0.82, 0.72, eyesUp), -0.16, go), lerp(lerp(0.5, -0.85, eyesUp), 0.6, go) - 0.25 * down], acting: [[CUT[17] - 2 + 1.7, 'solemn', 0.85], [W.anyway + 0.12 + 1.7, 'sad', 0.5]]})} />
+      <AdamL state="bare" {...p} t={t + 1.7} seed={3} turn={lerp(lerp(-0.3, -0.16, headUp), -0.15, go)} pitch={lerp(lerp(0.2, -0.2, headUp), 0.24, go) - 0.05 * down} tilt={lerp(-2, 1.5, headUp) * (1 - go)} headOffset={[0, -3 * sm(HERO.windup, 1.0, tau) * (1 - go) + 3 * go]}
+        {...rig({viseme: lips, aim: [lerp(lerp(-0.82, 0.72, eyesUp), -0.16, go), lerp(lerp(0.5, -0.85, eyesUp), 0.6, go) - 0.25 * down], acting: [[CUT[17] - 2 + 1.7, 'solemn', 0.85], [W.anyway + 0.12 + 1.7, 'sad', 0.5]]})} />
     )},
   ];
   const rx = pa.x + 0.36 * pa.ppm, ry = line + 70;
@@ -350,14 +370,12 @@ const Shot17: React.FC<{t: number}> = ({t}) => {
       ground={<Beams id="r17" x={rx} y={ry} ang={25} w={780} n={5} k={0.8 * (1 - 0.72 * drain)} t={t} blur={22} tint="#FBC748" paint={0.45} />}
       over={<>
         <LeafCover id="lc17" top={top} look={look} t={t} leaf={0.2 * pa.ppm} rise={30 * pa.scale} calm={[1190, 1400]} seed={7} lit={0.75 * (1 - drain)} lift={0.7 * (1 - drain)} />
-        <defs><clipPath id="b17clip" clipPathUnits="userSpaceOnUse"><rect x={-200} y={-200} width={1500} height={CLIP_Y + 200} /></clipPath></defs>
         <LitOver t={t} cam={cam} look={look} pos={A16} height={ADAM_H} dim={dim}>
-          <g clipPath="url(#b17clip)"><Arm id="b17a" S={S} E={E} W={Wr} ws={0.27 * Lh} we={0.215 * Lh} ww={0.165 * Lh} ink={ink} who="adam" lit={0.6 * (1 - drain)} hand={ang} line={0.8} /></g>
+          <Arm id="b17a" S={S} E={E} W={Wr} ws={CAP.adam * un} we={0.215 * Lh} ww={0.165 * Lh} ink={ink} who="adam" lit={0.6 * (1 - drain)} hand={ang} joint={0.4 * Lh} neck={neckOf(pa, AK)} />
           {hd.back}
-          <BittenFruit x={fr[0]} y={fr[1]} r={r} rot={lerp(lerp(-12, -26, go), 0, down)} bites={[EVES_BITE, {at: -62, size: 0.46, k: bitK}]} lit={0.85 * (1 - 0.7 * drain)} litFrom={-10} id="f17" />
+          <BittenFruit x={fr[0]} y={fr[1]} r={r} rot={lerp(lerp(-12, -26, go), 6, down)} bites={[EVES_BITE, {at: -62, size: 0.46, k: bitK}]} lit={0.85 * (1 - 0.7 * drain)} litFrom={-10} id="f17" />
           {hd.front}
         </LitOver>
-        <LeafRow x0={-40} x1={800} y={ROW_Y} leaf={112} look={look} t={t} seed={7} lift={0.7 * (1 - drain)} />
         <Rays id="r17o" x={rx - 300} y={1900} ang={25} w={700} n={4} k={0.22 * (1 - drain)} t={t} look={look} clip={[-60, line + 40, 1140, 1980]} blur={30} />
       </>}>
       <Label text="NOT DECEIVED" at={W.not - 0.01} until={W.and - 0.08} x={540} y={292} t={t} g="card17" />
@@ -373,12 +391,14 @@ const Shot17: React.FC<{t: number}> = ({t}) => {
 const Shot18: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[18]) / (CUT[19] - CUT[18])), kd = drift(u), drain = sm(CUT[18] - 0.5, W.opened + 0.3, t), look = lightOf(0.55 + 0.45 * drain);
   const cam = frameExact(0, [1.65, 1.5, 1.55], 3.72, 846, lerp(-6, -4, kd), 0, 30, 548) as Cam3, {pe, pa, top} = pair16(cam, 0);
-  const open = sm(W.opened - 0.06, W.opened + 0.14, t), sink = sm(W.opened + 0.05, W.opened + 0.6, t);
+  const open = sm(W.opened - 0.03, W.opened + 0.13, t), sink = sm(W.opened + 0.2, W.opened + 0.72, t);
+  // "their eyes" are half shut, looking down at the fruit; ON "opened" they open wide and stay open. The rig's own blinks are off in this shot (one fell on the very word).
+  const OPEN = W.opened - 0.02, lids = {blinks: false, life: {blink: 0}, eyesClosed: 0}, wide = (tR: number, cue: number) => { const f = tR * 30, f0 = cue * 30; return f < f0 - 4 || f >= f0 + 3 ? 0 : -0.55 * Math.sin((c01(f < f0 ? (f - (f0 - 4)) / 4 : 1 - (f - f0) / 3) * Math.PI) / 2); };
   const people: SinP3[] = [
-    {id: 'eve', pos: EVE_AT_TREE, height: EVE_H, dim: 0.36 + 0.1 * drain, draw: (p) => <EveL state="bare" {...p} t={t} seed={12} turn={lerp(0.2, -0.16, sink)} pitch={lerp(-0.02, 0.2, sink)} tilt={lerp(2, -2.5, sink)} headOffset={[-3 * sink, 5 * sink]} hands={{l: [-98, -214], r: [98, -214]}}
-      {...rig({aim: [lerp(0.8, -0.2, sink), lerp(0.2, 0.75, sink)], acting: [[CUT[18] - 2, 'concern', 0.5], [W.opened, 'wonder', 0.9]]})} />},
-    {id: 'adam', pos: A16, height: ADAM_H, dim: 0.36 + 0.1 * drain, draw: (p) => <AdamL state="bare" {...p} t={t + 1.7} seed={3} turn={lerp(-0.08, 0.1, sink)} pitch={lerp(0.2, 0.06, open) + 0.16 * sink} tilt={-1.5 * sink} headOffset={[2 * sink, 7 * sink - 3 * open * (1 - sink)]}
-      {...rig({aim: [lerp(-0.5, 0.1, open), lerp(0.6, 0.1, open) + 0.6 * sink], acting: [[CUT[18] - 2 + 1.7, 'sad', 0.5], [W.opened + 1.7, 'wonder', 0.85]]})} />},
+    {id: 'eve', pos: EVE_AT_TREE, height: EVE_H, dim: 0.36 + 0.1 * drain, draw: (p) => <EveL state="bare" {...p} t={t} seed={12} turn={lerp(0.22, 0.15, sink)} pitch={lerp(0.12, 0.04, open) + 0.14 * sink} tilt={lerp(2, -2.5, sink)} headOffset={[-3 * sink, 5 * sink]} hands={{l: [-98, -214], r: [98, -214]}}
+      {...rig({...lids, aim: [lerp(lerp(0.5, 0.75, open), -0.1, sink), lerp(lerp(0.7, 0, open), 0.5, sink)], acting: [[CUT[18] - 2, 'ashamed', 0.8], [OPEN, 'wonder', 0.95]], eyesClosed: wide(t, OPEN)})} />},
+    {id: 'adam', pos: A16, height: ADAM_H, dim: 0.36 + 0.1 * drain, draw: (p) => <AdamL state="bare" {...p} t={t + 1.7} seed={3} turn={lerp(-0.2, -0.15, sink)} pitch={lerp(0.2, 0.06, open) + 0.16 * sink} tilt={-1.5 * sink} headOffset={[2 * sink, 7 * sink - 3 * open * (1 - sink)]}
+      {...rig({...lids, aim: [lerp(-0.5, 0, open), lerp(0.75, 0, open) + 0.5 * sink], acting: [[CUT[18] - 2 + 1.7, 'ashamed', 0.8], [OPEN + 1.7, 'wonder', 0.95]], eyesClosed: wide(t + 1.7, OPEN + 1.7)})} />},
   ];
   const rx = pa.x + 110, ry = Math.max(top(pa.x), top(pe.x)) + 60;
   return (
@@ -391,39 +411,28 @@ const Shot18: React.FC<{t: number}> = ({t}) => {
 /* ============================================================================================================ SHOT 19: they saw themselves */
 /** the second half of shot 19 (Adam alone) starts inside "themselves" */
 const CUT19B = W.themselvesEnd - 0.2;
-/** BOTH ARMS ACROSS THE CHEST (shot 19): each forearm comes up out of the leaves, crosses to the other side and its hand is
-    LAID ON THE FAR SHOULDER, back to us, the fingers over the top of the arm, the thumb toward the neck. Placed from the
-    shoulder: the palm is put on it. `k` [the person's right hand, the left hand] 0..1. Draw it over the person and UNDER the cover. */
-const crossArms = (o: {id: string; p: Pl; hk: number; who: Who; t: number; k: [number, number]; press: number}) => {
-  const {p, hk, who, t, id, press} = o, eve = who === 'eve', un = p.scale * hk, Lh = 62 * (eve ? 1.2 : 1.22) * FIT * un, ink = Math.max(4.6, Math.min(8, Lh * 0.056)), ww = (eve ? 0.155 : 0.165) * Lh;
-  return ([1, -1] as const).map((g) => {
-    const k = g === 1 ? o.k[0] : o.k[1]; if (k <= 0.01) return null;
-    const land: Pt = [p.x + g * (eve ? 66 : 78) * un, p.y + ((eve ? -435 : -439) + (g === 1 ? 0 : 5)) * un + 2.5 * Math.sin(t * 1.7 + g)], from: Pt = [land[0] - g * 1.15 * Lh, land[1] + 1.7 * Lh], at = bez2(from, [land[0] - g * 0.95 * Lh, land[1] + 0.05 * Lh], land, k);
-    const a0 = lerp(-60, g === 1 ? -5 : -9, k), ang = g === 1 ? a0 : 180 - a0, cq = 20 * press + 6 * (1 - k), opts: HandOpts = {roll: H_COVER.roll, slender: eve, curl: [8 + cq, 10 + cq, 12 + cq, 15 + cq]};
-    const hw = {ang, side: (g === 1 ? -1 : 1) as 1 | -1, kind: H_COVER.kind, t, L: Lh, opts, held: false, seed: eve ? 12 : 3}, Wr = wristFor(at, hw);
-    const fa = (90 + g * lerp(40, 69, k)) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.5 * Lh, Wr[1] + Math.sin(fa) * 1.5 * Lh], S: Pt = [E[0] - g * 0.5 * Lh, E[1] + 0.9 * Lh], hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: ww, uid: `${id}h${g}`, who});
-    return <g key={g}><Arm id={`${id}a${g}`} S={S} E={E} W={Wr} ws={0.27 * Lh} we={0.215 * Lh} ww={ww} ink={ink} who={who} lit={0.25} hand={ang} line={0.86} />{hd.back}{hd.front}</g>;
-  });
-};
 /** ONE OF THE TWO, ALONE IN THE FRAME FOR THE FIRST TIME, in the grey light, from the collarbone up in the leaves of the
-    tree (the same cover as shot 18). The eyes go down to the body; then both arms come across it, one a moment after the
-    other: they rise out of the leaves, cross, and each hand is laid on the far shoulder and holds it; the shoulders draw
-    up and in, the head goes down between them and turns away from the other. The hands are drawn on the body and under the
-    leaf cover, so nothing hangs in the air. Nothing below the collarbone is in the picture. `who` picks the person. */
+    tree (the same cover as shot 18). The eyes go down to the body; then THEY HUG THEMSELVES, as someone does who is cold: the
+    shoulders are seen and draw up; the upper arms come down at the sides; the forearms cross low, behind the leaves; each hand
+    comes up and HOLDS THE OTHER UPPER ARM just under the shoulder, four fingers round the outside of it, the thumb in front
+    (<HugHand>). Nothing sticks out past the body. The head goes down between the shoulders and turns away from the other. Nothing below the collarbone is in the picture. `who` picks the person. */
 const Solo19: React.FC<{t: number; who: Who; from: number; cover: number; turnAt: number; seed: string}> = ({t, who, from, cover, turnAt, seed}) => {
   const eve = who === 'eve', hk = eve ? EK : AK, pos = eve ? EVE_AT_TREE : A16, sgn = eve ? -1 : 1;
-  const u = c01((t - from) / 2.0), cam = frameExact(0, [pos[0], eve ? EVE_EYE : ADAM_EYE, pos[2]], lerp(eve ? 2.42 : 2.62, eve ? 2.34 : 2.54, drift(u)), eve ? 716 : 748, 0, 0, 34, eve ? 520 : 486) as Cam3;
-  const p0 = place(cam, pos) as Pl, top = coverOf(p0, hk, eve ? 0 : 4), dim = 0.46;
+  const u = c01((t - from) / 2.0), cam = frameExact(0, [pos[0], eve ? EVE_EYE : ADAM_EYE, pos[2]], lerp(eve ? 2.78 : 2.98, eve ? 2.7 : 2.9, drift(u)), eve ? 648 : 652, 0, 0, 34, eve ? 530 : 520) as Cam3;
+  const p0 = place(cam, pos) as Pl, un0 = p0.scale * hk, dim = 0.46;
+  // the leaves stand at the collarbone in the middle and lower at both sides, where the upper arms and the hands that hold them are
+  const top = (x: number) => { const d = Math.abs(x - p0.x) / un0; return lerp(collarY(p0, hk) - (eve ? 2 : 6) * un0, p0.y + (eve ? -340 : -336) * un0, sm(eve ? 54 : 66, eve ? 82 : 100, d) * (1 - 0.72 * sm(eve ? 128 : 152, eve ? 185 : 205, d))); };
   const lookDown = sm(W.themselves - 0.3, W.themselves - 0.1, t), headDown = sm(W.themselves - 0.22, W.themselves + 0.2, t), aR = sm(cover, cover + 0.36, t), aL = sm(cover + 0.09, cover + 0.46, t), press = sm(cover + 0.4, cover + 0.75, t), away = sm(turnAt, turnAt + 0.5, t), tense = sm(cover - 0.05, cover + 0.55, t);
   const leaf = 0.2 * p0.ppm;
   const people: SinP3[] = [{id: who, pos, height: eve ? EVE_H : ADAM_H, dim, draw: (p) => {
-    const props = {...p, t: eve ? t : t + 1.7, seed: eve ? 12 : 3, tense, turn: lerp(sgn * -0.18, sgn * -0.02, lookDown) + sgn * 0.3 * away, pitch: lerp(0.02, 0.34, headDown) + 0.08 * away, tilt: sgn * (2 + 3 * away), headOffset: [sgn * 3 * away, 5 * headDown + 2 * away] as [number, number], eyesClosed: 0.35 * away,
+    const props = {...p, t: eve ? t : t + 1.7, seed: eve ? 12 : 3, tense, turn: sgn * (0.16 + 0.2 * away), pitch: lerp(0.02, 0.34, headDown) + 0.08 * away, tilt: sgn * (2 + 3 * away), headOffset: [sgn * 3 * away, 5 * headDown + 2 * away] as [number, number], eyesClosed: 0.35 * away,
       ...rig({aim: [lerp(sgn * -0.85, 0, lookDown) + sgn * 0.5 * away, lerp(0.05, 0.9, lookDown)], acting: [[from - 2 + (eve ? 0 : 1.7), 'wonder', 0.75], [W.themselves - 0.05 + (eve ? 0 : 1.7), 'ashamed', 0.85]]})};
-    return <g>{eve ? <EveL state="bare" {...props} hands={{l: [-98, -214], r: [98, -214]}} /> : <AdamL state="bare" {...props} />}{crossArms({id: `b19${who}`, p: p as Pl, hk, who, t, k: [aR, aL], press})}</g>;
+    const edge = (eve ? 121 : 145.5) - 8 * tense, hy = eve ? -376 : -374, chest = <><HugHand who={who} g={-1} k={aL} press={press} edge={edge} y={hy + 6} t={t} /><HugHand who={who} g={1} k={aR} press={press} edge={edge} y={hy} t={t} /></>;
+    return eve ? <EveL state="bare" {...props} hairBack chest={chest} hands={{l: [-98, -214], r: [98, -214]}} /> : <AdamL state="bare" {...props} chest={chest} />;
   }}];
   return (
     <SinStage t={t} cam={cam} look={GREY} seed={seed} close people={people} clear={[[2.5, -6, 9]]} fruit={false}
-      over={<LeafCover id={`lc19${who}`} top={top} look={GREY} t={t} leaf={leaf} rise={8 * p0.scale} calm={[1190, 1400]} seed={eve ? 6 : 9} lit={0} lift={0} />} />
+      over={<LeafCover id={`lc19${who}`} top={top} look={GREY} t={t} leaf={leaf} rise={20 * p0.scale} calm={[1190, 1400]} seed={eve ? 6 : 9} lit={0} lift={0} />} />
   );
 };
 /** "BUT WHAT THEY SAW WAS THEMSELVES, NAKED". Eve, then (inside "themselves") Adam: each looks at the other for a moment, then
@@ -457,22 +466,22 @@ const bushOf = (cam: Cam3, A: V3, E: V3) => {
     fingers. The hand, the forearm and the leaf are drawn over the bush in her own light; leaves of the bush lie over the
     place where the forearm comes out. Her eyes never leave the leaf. Grey light. Camera: a small settle as she arrives. */
 const Shot20: React.FC<{t: number}> = ({t}) => {
-  const tau = t - CUT[20], arrive = 1 - sm(-0.25, 0.5, tau), E20: V3 = [E_HIDE[0] + 0.1 + 0.16 * arrive, -0.02 - 0.03 * Math.sin(Math.PI * c01(tau / 0.62)) ** 2, -0.6];   // sine squared: the small dip of her arrival starts and ends at rest (it used to stop at full speed)
-  const cam = frameExact(0, [E_HIDE[0] + 0.1, EVE_EYE, -0.6], lerp(2.78, 2.68, drift(c01(tau / 1.7))), 640, 0, 0, 34, 668) as Cam3, pe = place(cam, E20) as Pl, line = collarY(pe, EK), s = pe.ppm, un = pe.scale * EK;
-  const T_GRIP = W.ran - CUT[20] - 0.06, T_SNAP = W.leaves - CUT[20] - 0.06, reach = sm(-0.3, T_GRIP, tau), pull = sm(T_SNAP - 0.2, T_SNAP + 0.02, tau), free = tau >= T_SNAP, g = tau - T_SNAP, carry = free ? sm(0, 0.42, g) : 0;
+  const tau = t - CUT[20], arrive = Math.pow(1 - c01((tau + 0.05) / 0.5), 3), E20: V3 = [E_HIDE[0] + 0.1 + 1.1 * arrive, -0.02 + 0.045 * Math.sin((Math.PI * c01(tau / 0.45)) * 2) ** 2 * (1 - 0.6 * c01(tau / 0.45)), -0.6];   // SHE RUNS IN: from the picture's right, fast, slowing to a stop in the first 0.45 s; two footfalls lift and drop her on the way (sine squared: it starts and ends at rest)
+  const cam = frameExact(0, [E_HIDE[0] + 0.1, EVE_EYE, -0.6], lerp(2.98, 2.88, drift(c01(tau / 1.7))), 628, 0, 0, 34, 668) as Cam3, pe = place(cam, E20) as Pl, line = collarY(pe, EK), s = pe.ppm, un = pe.scale * EK;
+  const T_GRIP = 0.5, T_SNAP = W.leaves - CUT[20] - 0.06, reach = sm(0.06, T_GRIP, tau), pull = sm(T_SNAP - 0.2, T_SNAP + 0.02, tau), free = tau >= T_SNAP, g = tau - T_SNAP, carry = free ? sm(0, 0.42, g) : 0;
   // the fig branch: from the bush up beside her; it bends after the hand and whips back when the stalk tears
   const bend = free ? 0.13 * s * spring(g, 17, 3.6) : 0.13 * s * pull, B0: Pt = [208, line + 110], B2: Pt = [176 + bend * 1.7, line - 0.62 * s + bend * 0.5], B1: Pt = [150 + bend * 0.9, line - 0.24 * s];
   const BC: Pt = [2 * B1[0] - (B0[0] + B2[0]) / 2, 2 * B1[1] - (B0[1] + B2[1]) / 2], bAt = (q: number): Pt => bez2(B0, BC, B2, q), P = bAt(0.7), lsz = (0.2 * s) / 106, shake = free ? 16 * Math.exp(-g * 3) * Math.sin(g * 21) : 0;
   // THE LEAF is one thing: a stalk from the branch, 0.075 m long, and the blade at its end. The fingers hold the middle of the stalk.
   const ST = 0.075 * s, rot = free ? lerp(38, 74, carry) + 9 * Math.sin(g * 15) * Math.exp(-g * 2.6) : 34 + 6 * pull + Math.sin(t * 1.3) * 2 * (1 - pull), ld: Pt = [Math.sin(rot * D2R), -Math.cos(rot * D2R)];
   const held0: Pt = [P[0] + ld[0] * ST * 0.55, P[1] + ld[1] * ST * 0.55], snap0: Pt = [bez2(B0, [BC[0], BC[1]], B2, 0.7)[0], P[1]];
-  const chest: Pt = [pe.x - 74 * un, line + 6 + 2 * Math.sin(t * 2.6)], tear: Pt = [B1[0] + 0.05 * s, line - 0.33 * s];
+  const chest: Pt = [pe.x - 46 * un, line - 2 + 2 * Math.sin(t * 2.6)], tear: Pt = [B1[0] + 0.05 * s, line - 0.33 * s];
   const Q: Pt = free ? bez2([lerp(snap0[0] + 0.1 * s, tear[0] + 0.12 * s, 0.5), tear[1]], [pe.x - 150 * un, line - 0.16 * s], chest, carry) : held0;      // the point of the stalk between the pads
   const foot: Pt = [Q[0] - ld[0] * ST * 0.55, Q[1] - ld[1] * ST * 0.55], blade: Pt = [Q[0] + ld[0] * ST * 0.45, Q[1] + ld[1] * ST * 0.45];
   const lk = sm(T_SNAP - 0.2, T_SNAP + 0.3, tau), leafCss = 'saturate(0.5) brightness(0.95)', bd = `M ${f1(B0[0])} ${f1(B0[1])} Q ${f1(BC[0])} ${f1(BC[1])} ${f1(B2[0])} ${f1(B2[1])}`;
   const people: SinP3[] = [{id: 'eve', pos: E20, height: EVE_H, dim: 0.42, draw: (p) => (
     <g>
-      <EveL state="leaves" {...p} t={t} seed={12} tense={0.5 * lk} turn={lerp(-0.34, -0.14, lk)} pitch={lerp(-0.12, 0.3, lk)} tilt={lerp(-5, -2, lk) - 3 * arrive} headOffset={[-10 * arrive, 3 * lk]} hands={{l: [-98, -214], r: [98, -214]}}
+      <EveL state="bare" hairBack {...p} t={t} seed={12} tense={0.5 * lk} turn={lerp(-0.36, -0.2, lk)} pitch={lerp(-0.12, 0.3, lk)} tilt={lerp(-5, -2, lk) - 6 * arrive} headOffset={[-10 * arrive, 3 * lk]} hands={{l: [-98, -214], r: [98, -214]}}
         {...rig({aim: [lerp(-0.95, -0.35, lk), lerp(-0.35, 0.85, lk)], acting: [[CUT[20] - 2, 'worried', 0.7], [CUT[20] + T_SNAP + 0.1, 'ashamed', 0.6]]})} />
       {/* the fig branch and its leaves */}
       <path d={bd} fill="none" stroke={INK} strokeWidth={0.03 * s + 7} strokeLinecap="round" />
@@ -482,27 +491,28 @@ const Shot20: React.FC<{t: number}> = ({t}) => {
       </g>
     </g>
   )}];
-  // HER RIGHT HAND: the pads of the thumb and the first finger meet on the stalk; the forearm comes up out of the bush on her right side
+  // HER RIGHT ARM: from her own shoulder, bent at the elbow, to the leaf; the pads of the thumb and the first finger meet on the stalk
   const Lh = 62 * FIT * un * 1.2, ink = Math.max(4.6, Math.min(8, Lh * 0.06)), shut = sm(T_GRIP - 0.2, T_GRIP + 0.02, tau), ang = free ? lerp(-128, -34, carry) : lerp(-150, -138, reach) + 12 * pull;
   const hopts: HandOpts = {roll: lerp(H_TEAR.roll, 40, carry), slender: true, curl: [10, 12, 14, 16].map((q) => q * (1 - shut)) as [number, number, number, number]}, hw = {ang, side: H_TEAR.side, kind: H_TEAR.kind, t, L: Lh, opts: hopts, held: true};
-  const from0: Pt = [held0[0] + 1.3 * Lh, held0[1] + 2.0 * Lh], tgt: Pt = free ? Q : bez2(from0, [held0[0] + 1.1 * Lh, held0[1] + 0.2 * Lh], held0, reach), Wr = wristFor(tgt, hw);
-  const root: Pt = [pe.x - 150 * un, line + 210], back = unit(root[0] - Wr[0], root[1] - Wr[1]), fd0: Pt = [Math.cos((ang + 180) * D2R), Math.sin((ang + 180) * D2R)], fd = unit(fd0[0] * 0.35 + back[0] * 0.65, fd0[1] * 0.35 + back[1] * 0.65), E: Pt = [Wr[0] + fd[0] * 1.5 * Lh, Wr[1] + fd[1] * 1.5 * Lh], S: Pt = [E[0] + 0.15 * Lh, Math.max(E[1] + 1.3 * Lh, line + 360)];
+  // while she runs the forearm is held up before her; the hand goes out to the leaf as she arrives, and comes back to the chest with it
+  const S = shoulderOf(pe, EK, 'eve', -1), run: Pt = [S[0] - 62 * un, S[1] - 2 * un - 10 * un * Math.sin(tau * 15) * arrive], Wr = free ? wristFor(Q, hw) : mixPt(run, wristFor(held0, hw), reach);
+  const E1 = elbowIK(S, Wr, 104 * un, 104 * un, 1), E2 = elbowIK(S, Wr, 104 * un, 104 * un, -1), E0 = E1[1] > E2[1] ? E1 : E2, E = mixPt(E0, bodyAt(pe, EK, -176, -348), carry);
   const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.158 * Lh, uid: 'b20h', who: 'eve'});
   const stalk = <g><path d={`M ${f1(foot[0])} ${f1(foot[1])} L ${f1(blade[0] + ld[0] * 6)} ${f1(blade[1] + ld[1] * 6)}`} stroke={INK} strokeWidth={0.0125 * s + 4} strokeLinecap="round" /><path d={`M ${f1(foot[0])} ${f1(foot[1])} L ${f1(blade[0] + ld[0] * 6)} ${f1(blade[1] + ld[1] * 6)}`} stroke="#5F6B34" strokeWidth={0.0125 * s} strokeLinecap="round" /></g>;
-  const top = (x: number) => line - 4 + 5 * Math.sin(x * 0.017 + 1) + 4 * Math.sin(x * 0.041), ROW_Y = line + 112;
+  const top = (x: number) => line - 4 + 20 * un * (1 - sm(150, 230, Math.abs(x - stand.x) / un)) + 5 * Math.sin(x * 0.017 + 1) + 4 * Math.sin(x * 0.041) + 62 * un * sm(-12, -62, (x - stand.x) / un) * (1 - sm(-150, -210, (x - stand.x) / un)), stand = place(cam, [E_HIDE[0] + 0.1, -0.02, -0.6]);
   return (
     <SinStage t={t} cam={cam} look={GREY} seed="sB20" close people={people}
       ground={<Rays id="r20" x={pe.x + 40} y={line + 200} ang={15} w={1.9 * s} n={4} k={0.72} t={t} look={GREY} color="#FFE9B0" blur={22} />}
       over={<>
         <Bush id="b20b" top={top} x0={-200} x1={1280} bottom={1990} leaf={0.2 * s} look={GREY} t={t} grey={1} seed={5} />
-        <defs><clipPath id="b20clip" clipPathUnits="userSpaceOnUse"><rect x={-200} y={-200} width={1500} height={ROW_Y + 292} /></clipPath></defs>
+
         <LitOver t={t} cam={cam} look={GREY} pos={E20} height={EVE_H} dim={0.42}>
-          <g clipPath="url(#b20clip)"><Arm id="b20a" S={S} E={E} W={Wr} ws={0.25 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.25} hand={ang} /></g>
+          <Arm id="b20a" S={S} E={E} W={Wr} ws={CAP.eve * un} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.25} hand={ang} joint={0.36 * Lh} neck={neckOf(pe, EK)} />
           {hd.back}
           <g style={{filter: leafCss}}>{stalk}<FigLeaf x={blade[0]} y={blade[1]} s={lsz * 1.05} rot={rot} tone={3} outline={4.2} /></g>
           {hd.front}
         </LitOver>
-        <FigRow x0={pe.x - 420} n={7} y={ROW_Y} leaf={0.2 * s} t={t} seed={6} />
+
       </>} />
   );
 };
@@ -519,7 +529,7 @@ const EVENING: [string, string, string, string, string] = ['#A3A698', '#7D8276',
 const figBehind = (cam: Cam3, t: number, css: string) => { const m = place(cam, [HIDE_X, 0, -1.6]); return <LeafMass x={m.x} y={m.y - 0.98 * m.ppm} rx={6.04} ry={4.25} leaf={0.24 * m.ppm} t={t} seed={3} css={css} />; };
 /** the shadow of the hedge and of the two behind it, for a camera that stands on the shadows' own line: the ONE drawing of it.
     `end` = the y the heads reach (above the caption band), `k` 0..1 how far it has run out, `dark`, `spread` = how much the two part on the way */
-const twoShadows = (id: string, b: ReturnType<typeof bushOf>, end: number, k: number, dark: number, spread = 1.16) => { const mx = (b.pa.x + b.pe.x) / 2, to = (x: number) => mx + (x - mx) * spread, len = (end - b.foot) * lerp(0.42, 1, k); return <HedgeShadow id={id} x0={b.x0} x1={b.x1} foot={b.foot} len={len} band={0.34 * (end - b.foot) * lerp(0.6, 1, k)} adam={{from: b.pa.x, to: to(b.pa.x)}} eve={{from: b.pe.x, to: to(b.pe.x)}} w={0.9 * 217 * b.pa.scale} dark={dark} />; };
+const twoShadows = (id: string, b: ReturnType<typeof bushOf>, end: number, k: number, dark: number, spread = 1.16) => { const mx = (b.pa.x + b.pe.x) / 2, to = (x: number) => mx + (x - mx) * spread, len = (end - b.foot) * 0.68 * lerp(0.5, 1, k); return <HedgeShadow id={id} x0={b.x0} x1={b.x1} foot={b.foot} len={len} band={0.34 * (end - b.foot) * lerp(0.6, 1, k)} adam={{from: b.pa.x, to: to(b.pa.x)}} eve={{from: b.pe.x, to: to(b.pe.x)}} w={0.9 * 217 * b.pa.scale} dark={dark} />; };
 /** the hedge of the hiding place, rooted: its shade and stems, the leaves (they end above the ground), the grass at its foot */
 const Hedge: React.FC<{id: string; b: ReturnType<typeof bushOf>; look: GardenLook; t: number}> = ({id, b, look, t}) => { const s = b.leaf / 0.2; return (
   <g>
@@ -540,7 +550,7 @@ const Shot21: React.FC<{t: number}> = ({t}) => {
   const b = bushOf(cam, [A[0], SINK, A[2]], [E[0], SINK, E[2]]), backA = sm(CUT[21] + 0.5, CUT[21] + 0.8, t) * (1 - sm(W.notA - 0.1, W.notA + 0.2, t));
   const people = hidden(t, A, E, b.cutY,
     {turn: lerp(lerp(-0.22, 0.3, backA), -0.04, down), pitch: lerp(0.08, 0.34, down), tilt: -2 + 2 * step, headOffset: [0, 3 * step + 5 * down], eyesClosed: 0.25 * down, aim: [lerp(lerp(-0.5, 0.9, backA), 0, down), lerp(-0.05, 0.75, down)], acting: [[CUT[21] - 2 + 1.7, 'worried', 0.7], [W.ashamed + 1.7, 'ashamed', 0.8]]},
-    {turn: lerp(lerp(-0.3, -0.22, backA), 0.02, down), pitch: lerp(0.12, 0.36, down), tilt: 3 + 2 * step, headOffset: [0, -3 * step + 6 * down], eyesClosed: 0.35 * down, aim: [lerp(-0.75, 0, down), lerp(0, 0.75, down)], acting: [[CUT[21] - 2, 'worried', 0.6], [W.ashamed - 0.1, 'ashamed', 0.85]]});
+    {turn: lerp(lerp(-0.3, -0.22, backA), -0.17, down), pitch: lerp(0.12, 0.36, down), tilt: 3 + 2 * step, headOffset: [0, -3 * step + 6 * down], eyesClosed: 0.35 * down, aim: [lerp(-0.75, 0, down), lerp(0, 0.75, down)], acting: [[CUT[21] - 2, 'worried', 0.6], [W.ashamed - 0.1, 'ashamed', 0.85]]});
   const mid = place(cam, [HIDE_X + 0.2, 0, -2.6]);
   return (
     <SinStage t={t} cam={cam} look={GREY} seed="sB21" people={people}
@@ -555,7 +565,7 @@ const Shot21: React.FC<{t: number}> = ({t}) => {
         <Hedge id="b21" b={b} look={GREY} t={t} />
         <TallGrass id="g21" top={(x: number) => 1668 + 16 * Math.sin(x * 0.012 + 1) + 9 * Math.sin(x * 0.031)} rise={64} blade={140} dense={1.05} look={GREY} t={t} seed={3} wind={2} />
       </>}>
-      <Label text="NOT ASHAMED" at={W.notA - 0.01} until={CUT[22]} x={540} y={300} t={t} g="card21" />
+      <Label text="WERE NOT ASHAMED" at={W.notA - 0.01} until={CUT[22]} x={540} y={300} t={t} g="card21" />
       <Label text="GENESIS 2:25" at={W.notA - 0.01} until={CUT[22]} x={540} y={372} size={46} t={t} g="card21" />
     </SinStage>
   );
@@ -587,7 +597,7 @@ const HideWide: React.FC<{t: number; cam: Cam3; lay: Cam3; seed: string; gold: n
         <Rays id={`${seed}r`} x={mid.x + 20} y={mid.y + 40} ang={16} w={3.6 * mid.ppm} n={5} k={0.2 + 0.6 * burst} len={1500} t={t} look={GREY} color="#FFE9B0" blur={18} />
         <Rays id={`${seed}q`} x={mid.x + 90} y={mid.y + 30} ang={16} w={2.4 * mid.ppm} n={3} k={0.1 + 0.5 * burst} len={1500} t={t + 3} look={GREY} color="#FFE9B0" blur={30} />
         <GrassGround id={`${seed}gg`} cam={cam} lay={lay} o={[HIDE_X, 0, BUSH_Z]} dir={SH_DIR} look={look} t={t} tone={EVENING} seed={4} n={1250} />
-        {twoShadows(`${seed}hs`, b, 1174, burst, 0.22 + 0.44 * burst, spread)}
+        {twoShadows(`${seed}hs`, b, 1174, burst, 0.2 + 0.32 * burst, spread)}
       </>}
       over={before ? <>
         <defs><clipPath id={`${seed}gc`} clipPathUnits="userSpaceOnUse"><rect x={-100} y={-100} width={1300} height={b.foot + 0.2 * s + 100} /></clipPath></defs>
@@ -671,7 +681,7 @@ const Shot24: React.FC<{t: number}> = ({t}) => {
 
 /* ============================================================================================================ SHOT 25: something left */
 /** THE ONE SPECTACLE (docs/sin/hero.md; recipe `transformation`, no edge light, no flash, no shake; holy). The plan: */
-export const SPECTACLE_B: SpectaclePlan = {kind: 'transformation', at: W.left - 0.04, turn: 1.2, hold: 0.8, flash: 0, shake: 0, holy: true,
+export const SPECTACLE_B: SpectaclePlan = {kind: 'transformation', at: W.left + 0.46, turn: 0.52, hold: 0.8, flash: 0, shake: 0, holy: true,
   why: 'the script says "Something left": the gold light leaves the two and the grass round them, and nothing new arrives', layers: ['the travelling front (soft edge)', 'the rays lifting off their backs']};
 const T25 = spectacleTimes(SPECTACLE_B);
 /** the frame of the spectacle, from the side of the LIGHT, behind the two (LOCKED: both pictures of the turn use it) */
@@ -685,7 +695,7 @@ const CAM25 = frameExact(0, HIDE_MID, 4.2, 620, 180, 8, 34, 540) as Cam3;
 const Scene25: React.FC<{t: number; gold: number; lift: number; seed: string}> = ({t, gold, lift, seed}) => {
   const on = gold > 0.5, look = on ? lightOf(0.84) : GREY, pa = place(CAM25, A_HIDE) as Pl, pe = place(CAM25, E_HIDE) as Pl, ca = collarY(pa, AK), ce = collarY(pe, EK), g = gold * (1 - lift);
   // THEIR ONE REACTION, small and quiet: as the rays lift away, both heads turn and tilt after them (up to the picture's left, where the rays stand), then the shoulders sink
-  const follow = sm(T25.turn0 + 0.12, T25.turn0 + 0.72, t), sag = sm(T25.turn0 + 0.45, T25.turn0 + 1.15, t), nearL = place(CAM25, [HIDE_X - 1.7, 0, -1.9]), nearR = place(CAM25, [HIDE_X + 1.7, 0, -1.9]), x0 = Math.min(nearL.x, nearR.x) - 40, x1 = Math.max(nearL.x, nearR.x) + 40, foot = nearL.y + 20;
+  const follow = sm(T25.turn0 + 0.04, T25.turn0 + 0.5, t), sag = sm(T25.turn0 + 0.26, T25.turn0 + 0.8, t), nearL = place(CAM25, [HIDE_X - 1.7, 0, -1.9]), nearR = place(CAM25, [HIDE_X + 1.7, 0, -1.9]), x0 = Math.min(nearL.x, nearR.x) - 40, x1 = Math.max(nearL.x, nearR.x) + 40, foot = nearL.y + 20;
   const top = (x: number) => { const w = sm(pe.x + 70, pa.x - 70, x), base = lerp(ce, ca, w) - 8 + 4 * Math.sin(x * 0.02 + 1) + 3 * Math.sin(x * 0.011 + 2), e = c01(1 - Math.min(x - x0, x1 - x) / 150); return base + (foot - 50 - base) * (1 - Math.sqrt(1 - e * e)); };
   const people: SinP3[] = [
     {id: 'adam', pos: A_HIDE, height: ADAM_H, dim: on ? 0.1 + 0.3 * lift : 0.46, draw: (p) => cutBelow(`${seed}ca`, ca + 200, <AdamL state="leaves" back {...p} y={p.y + 19 * p.scale * sag} t={t + 1.7} seed={3} turn={lerp(0.06, -0.62, follow)} pitch={0.1 - 0.25 * follow + 0.2 * sag} tilt={lerp(1.5, -7, follow)} headOffset={[-7 * follow, 4 * sag]} />)},
@@ -721,7 +731,7 @@ const Scene25: React.FC<{t: number; gold: number; lift: number; seed: string}> =
     picture, from the far trees to the grass at our feet: gold before it, grey behind it. The last gold reaches the bottom
     of the picture as the voice says "left". Held 0.8 s: the same garden, grey; nothing has come, something has gone. */
 const Shot25: React.FC<{t: number}> = ({t}) => {
-  const s = spectacleAt(T25, t), lift = sm(T25.turn0 - 0.05, T25.turn0 + 0.8, t);
+  const s = spectacleAt(T25, t), lift = sm(T25.turn0 - 0.02, T25.turn0 + 0.5, t);
   // The kit's `Transformation` lays its quiet beat (12 % of black) over the picture only BEFORE the turn and drops it on the
   // first frame of the turn: the whole picture jumped 12 % brighter in one frame (measured: 95.7 to 107.7 of 255). The same
   // quiet beat is carried on here through the turn, on the kit's own curve (`s.hush`, gone by the peak), so nothing flashes.

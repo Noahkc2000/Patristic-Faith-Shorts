@@ -47,13 +47,21 @@ export const elbowIK = (S: Pt, W: Pt, U: number, F: number, side: 1 | -1): Pt =>
     the outline: nothing crosses the wrist, and the arm runs on a little way under the heel of the hand, so the hand (drawn
     after it, `hand` = the direction its fingers point, degrees) joins with no step and no gap.
     The same construction as the reaching arm of the opening (SinOpen's private ReachArm), for either of the two. */
-export const Arm: React.FC<{id: string; S: Pt; E: Pt; W: Pt; ws: number; we: number; ww: number; ink: number; who: Who; lit?: number; hand?: number; down?: Pt; line?: number}> =
-({S, E, W, ws, we, ww, ink, who, lit = 0.6, hand, down = FLESH_DOWN, line = 1}) => {
+export const Arm: React.FC<{id: string; S: Pt; E: Pt; W: Pt; ws: number; we: number; ww: number; ink: number; who: Who; lit?: number; hand?: number; down?: Pt; line?: number; /** px: TWO STRAIGHT PARTS with a soft corner of this size at the elbow E (never one long curve: that reads as a hose) */ joint?: number; /** the arm starts AT ITS SHOULDER, which is seen: the top of the arm is a round cap of skin round S; the value is a point at the neck, so the ink runs over the outside of the shoulder only */ neck?: Pt}> =
+({id, S, E, W, ws, we, ww, ink, who, lit = 0.6, hand, down = FLESH_DOWN, line = 1, joint, neck}) => {
   const C = SKIN[who], hA: Pt | null = hand === undefined ? null : [Math.cos(hand * D2R), Math.sin(hand * D2R)];
-  const Cc: Pt = [2 * E[0] - (S[0] + W[0]) / 2, 2 * E[1] - (S[1] + W[1]) / 2], N = 28, P: {x: number; y: number; nx: number; ny: number; hw: number; u: number}[] = [];
+  const Cc: Pt = [2 * E[0] - (S[0] + W[0]) / 2, 2 * E[1] - (S[1] + W[1]) / 2], N = joint ? 56 : 28, P: {x: number; y: number; nx: number; ny: number; hw: number; u: number}[] = [];
   for (let i = 0; i <= N; i++) {
-    const u = i / N, v = 1 - u, x = v * v * S[0] + 2 * u * v * Cc[0] + u * u * W[0], y = v * v * S[1] + 2 * u * v * Cc[1] + u * u * W[1];
-    const dx = 2 * v * (Cc[0] - S[0]) + 2 * u * (W[0] - Cc[0]), dy = 2 * v * (Cc[1] - S[1]) + 2 * u * (W[1] - Cc[1]), dl = Math.hypot(dx, dy) || 1, n0x = -dy / dl, n0y = dx / dl;
+    const u = i / N, v = 1 - u;
+    let x = v * v * S[0] + 2 * u * v * Cc[0] + u * u * W[0], y = v * v * S[1] + 2 * u * v * Cc[1] + u * u * W[1], dx = 2 * v * (Cc[0] - S[0]) + 2 * u * (W[0] - Cc[0]), dy = 2 * v * (Cc[1] - S[1]) + 2 * u * (W[1] - Cc[1]);
+    if (joint) {
+      // shoulder to elbow: straight; a corner of `joint` px; elbow to wrist: straight. u = 0.5 is the elbow itself.
+      const l1 = Math.hypot(E[0] - S[0], E[1] - S[1]) || 1, l2 = Math.hypot(W[0] - E[0], W[1] - E[1]) || 1, j = Math.min(joint, l1 * 0.6, l2 * 0.6), d1: Pt = [(E[0] - S[0]) / l1, (E[1] - S[1]) / l1], d2: Pt = [(W[0] - E[0]) / l2, (W[1] - E[1]) / l2], A: Pt = [E[0] - d1[0] * j, E[1] - d1[1] * j], B: Pt = [E[0] + d2[0] * j, E[1] + d2[1] * j];
+      if (u <= 0.36) { const q = u / 0.36; x = lerp(S[0], A[0], q); y = lerp(S[1], A[1], q); dx = d1[0]; dy = d1[1]; }
+      else if (u >= 0.64) { const q = (u - 0.64) / 0.36; x = lerp(B[0], W[0], q); y = lerp(B[1], W[1], q); dx = d2[0]; dy = d2[1]; }
+      else { const q = (u - 0.36) / 0.28, w = 1 - q; x = w * w * A[0] + 2 * w * q * E[0] + q * q * B[0]; y = w * w * A[1] + 2 * w * q * E[1] + q * q * B[1]; dx = w * d1[0] + q * d2[0]; dy = w * d1[1] + q * d2[1]; }
+    }
+    const dl = Math.hypot(dx, dy) || 1, n0x = -dy / dl, n0y = dx / dl;
     let nx = n0x, ny = n0y, mit = 1;
     if (i === N && hA) { const bx = n0x - hA[1], by = n0y + hA[0], bl = Math.hypot(bx, by) || 1; nx = bx / bl; ny = by / bl; mit = 1 / Math.max(0.8, nx * n0x + ny * n0y); }
     const hw = mit * ((u < 0.5 ? lerp(ws, we, ease(u / 0.5)) : lerp(we, ww, ease((u - 0.5) / 0.5))) + we * 0.1 * Math.sin(Math.PI * c01((u - 0.5) / 0.4)));
@@ -66,8 +74,35 @@ export const Arm: React.FC<{id: string; S: Pt; E: Pt; W: Pt; ws: number; we: num
   // the outline is a shape, not a stroke: as heavy as the body's line at the elbow, as fine as the hand's own line at the wrist
   const lw = (u: number) => ink * line * lerp(1, 0.44, sm(0.5, 1, u)), edge = (sd: 1 | -1) => `M ${P.map((q) => at(q, sd * (q.hw + lw(q.u) / 2))).join(' L ')} L ${P.slice().reverse().map((q) => at(q, sd * (q.hw - lw(q.u) / 2))).join(' L ')} Z`;
   // the shadow tone lies on the side away from the light and thins away to nothing before the wrist (the hand's heel is one flat tone)
-  const band = (deep: number) => `M ${P.map((q) => at(q, sg * q.hw)).join(' L ')} L ${P.slice().reverse().map((q) => at(q, sg * q.hw * (1 - deep * (1 - sm(0.5, 0.94, q.u))))).join(' L ')} Z`;
+  const band = (deep: number) => `M ${P.map((q) => at(q, sg * q.hw)).join(' L ')} L ${P.slice().reverse().map((q) => at(q, sg * q.hw * (1 - deep * (joint ? sm(0, 0.3, q.u) : 1) * (1 - sm(0.5, 0.94, q.u))))).join(' L ')} Z`;
+  // the seen shoulder: which side is the outside, and the ink over the round top of it
+  const outer = neck ? (P[0].nx * (S[0] - neck[0]) + P[0].ny * (S[1] - neck[1]) >= 0 ? 1 : -1) : 0, a0 = Math.atan2(P[0].ny * outer, P[0].nx * outer), turnTo = neck ? (S[0] < neck[0] ? 1 : -1) : 0;
+  const cap = neck ? Array.from({length: 11}, (_, i) => { const a = a0 + turnTo * (i / 10) * Math.max(0.05, Math.min(2.2, turnTo * Math.atan2(Math.sin(-Math.PI / 2 - turnTo * 0.35 - a0), Math.cos(-Math.PI / 2 - turnTo * 0.35 - a0)))); return `${f1(S[0] + Math.cos(a) * ws)} ${f1(S[1] + Math.sin(a) * ws)}`; }) : [];
+  if (neck) { const l = unit(E[0] - S[0], E[1] - S[1]); cap.unshift(`${f1(S[0] + Math.cos(a0) * ws + l[0] * ws * 0.45)} ${f1(S[1] + Math.sin(a0) * ws + l[1] * ws * 0.45)}`); }
   const rim = P.filter((q) => q.u > 0.1 && q.u < 0.86).map((q) => at(q, -sg * q.hw * 0.52));
+  if (joint) {
+    // THE BENT ARM: upper arm, elbow and forearm are three shapes that melt into one (first all their ink, then all their skin), so the
+    // outline never crosses itself in the bend; where the forearm lies before the upper arm its own edge is seen on it
+    const l1 = unit(E[0] - S[0], E[1] - S[1]), n1: Pt = [-l1[1], l1[0]], M = 14, re = we * 1.03, FQ = P.filter((q) => q.u >= 0.64);
+    const uh = (q: number) => lerp(ws, re, ease(q)), up = (d: number) => { const pt = (q: number, sd: number) => { const o = d > 0 && neck && sd !== outer ? d * sm(0.12, 0.4, q) : d, h = uh(q) + o; return `${f1(lerp(S[0], E[0], q) + n1[0] * sd * h)} ${f1(lerp(S[1], E[1], q) + n1[1] * sd * h)}`; }, U = Array.from({length: M + 1}, (_, i) => i / M); return `M ${U.map((q) => pt(q, 1)).join(' L ')} L ${U.slice().reverse().map((q) => pt(q, -1)).join(' L ')} Z`; };
+    const l2 = unit(W[0] - E[0], W[1] - E[1]), n2: Pt = [-l2[1], l2[0]], fore = (d: 1 | -1, from = 0) => { const V = FQ.map((q, i) => ({q, o: (i === FQ.length - 1 ? -1 : d) * (lw(q.u) * (from > 0 ? sm(from, from + 0.2, c01((q.u - 0.64) / 0.36)) : 1)) / 2})), b0 = (sd: number) => `${f1(E[0] + n2[0] * sd * (re + (from > 0 ? 0 : (d * ink * line) / 2)))} ${f1(E[1] + n2[1] * sd * (re + (from > 0 ? 0 : (d * ink * line) / 2)))}`; const k0 = from > 0 ? '' : ` L ${f1(E[0] - l2[0] * re * 0.5 - n2[0] * re * 0.6)} ${f1(E[1] - l2[1] * re * 0.5 - n2[1] * re * 0.6)} L ${f1(E[0] - l2[0] * re * 0.5 + n2[0] * re * 0.6)} ${f1(E[1] - l2[1] * re * 0.5 + n2[1] * re * 0.6)}`; return `M ${b0(1)} L ${V.map((v) => at(v.q, v.q.hw + v.o)).join(' L ')} L ${V.slice().reverse().map((v) => at(v.q, -v.q.hw - v.o)).join(' L ')} L ${b0(-1)}${k0} Z`; };
+    const h = (ink * line) / 2;
+    return (
+      <g>
+        <defs><clipPath id={`${id}jc`} clipPathUnits="userSpaceOnUse"><path d={up(-h)} /><path d={fore(-1)} /><circle cx={E[0]} cy={E[1]} r={re - h} />{neck && <circle cx={S[0]} cy={S[1]} r={ws} />}</clipPath></defs>
+        <path d={up(h)} fill={INK} /><circle cx={E[0]} cy={E[1]} r={re + h} fill={INK} /><path d={fore(1)} fill={INK} />
+        {neck && <circle cx={S[0]} cy={S[1]} r={ws} fill={C.skin} />}
+        {neck && <path d={`M ${cap.join(' L ')}`} fill="none" stroke={INK} strokeWidth={ink * line} strokeLinecap="round" strokeLinejoin="round" />}
+        <path d={up(-h)} fill={C.skin} /><circle cx={E[0]} cy={E[1]} r={re - h} fill={C.skin} />
+        <path d={fore(1, 0.12)} fill={INK} /><path d={fore(-1)} fill={C.skin} />
+        <g clipPath={`url(#${id}jc)`}>
+          <path d={band(0.5)} fill="#3A1A0A" opacity={0.1} />
+          <path d={band(0.34)} fill="#3A1A0A" opacity={0.11} />
+          {[[0.06, 0.3], [0.7, 0.86]].map(([a, b]) => <path key={a} d={`M ${P.filter((q) => q.u > a && q.u < b).map((q) => at(q, -sg * q.hw * 0.5)).join(' L ')}`} fill="none" stroke={C.lit} strokeWidth={ink * 0.9} strokeLinecap="round" strokeLinejoin="round" opacity={0.55 * lit} />)}
+        </g>
+      </g>
+    );
+  }
   return (
     <g>
       <path d={`M ${P.map((q) => at(q, q.hw)).join(' L ')} L ${P.slice().reverse().map((q) => at(q, -q.hw)).join(' L ')} Z`} fill={C.skin} />
@@ -99,6 +134,20 @@ export const fleshHand = (o: {x: number; y: number; ang: number; side: 1 | -1; k
   const d = drawTrueHand(pose, {skin: C.skin, shade: C.shade, ink: INK, L: o.L, inkW: o.ink, innerW: Math.max(1.6, o.ink * 0.4), uid: o.uid, flesh: {down, wrist: {back: 0, w: o.wristW, ink: o.ink * 0.5, at: [0, 0]}}}, !!o.held, 'h');
   const tf = `translate(${f1(o.x)} ${f1(o.y)}) rotate(${o.ang.toFixed(2)}) scale(1 ${o.side})`, ax = d.anchor[0], ay = d.anchor[1] * o.side;
   return {back: <g transform={tf}>{d.back}</g>, front: <g transform={tf}>{d.front}</g>, anchor: [o.x + Math.cos(a) * ax - Math.sin(a) * ay, o.y + Math.sin(a) * ax + Math.cos(a) * ay], pose};
+};
+/** A REAL GRIP: the whole hand lies BEHIND the held thing (so only the first joints of the fingers are seen over its far edge) and
+    the thumb alone is laid on the near side: cut out of the same drawing along its own bones. The same `o` the hand was drawn
+    with. Draw `behind`, then the thing, then `thumb`. */
+export const gripOf = (hd: HandDraw, o: {id: string; x: number; y: number; ang: number; side: 1 | -1; L: number; ink: number}): {behind: React.ReactNode; thumb: React.ReactNode} => {
+  const T = handGeometry(hd.pose).segs.filter((q) => q.finger === 4), all = <>{hd.back}{hd.front}</>;
+  return {behind: <g>{all}</g>, thumb: (
+    <g>
+      <defs><mask id={`${o.id}tm`} maskUnits="userSpaceOnUse" x={-400} y={-400} width={2000} height={2800}><g transform={`translate(${f1(o.x)} ${f1(o.y)}) rotate(${o.ang.toFixed(2)}) scale(1 ${o.side})`} stroke="#fff" strokeLinecap="round" fill="none">
+        {T.map((q) => <line key={q.j} x1={q.a[0] * o.L} y1={q.a[1] * o.L} x2={q.b[0] * o.L} y2={q.b[1] * o.L} strokeWidth={(q.ra + q.rb) * o.L + o.ink * 1.1} />)}
+      </g></mask></defs>
+      <g mask={`url(#${o.id}tm)`}>{all}</g>
+    </g>
+  )};
 };
 /** the wrist that puts a hand's anchor (the middle of the ball it grips) on the point `at`: the hand is placed FROM the thing */
 export const wristFor = (at: Pt, o: {ang: number; side: 1 | -1; kind: AnyHandKind; t: number; L: number; opts: HandOpts; seed?: number; held?: boolean}): Pt => {
@@ -436,7 +485,7 @@ type FrontQ = {x?: number; y?: number; scale?: number; t?: number; seed?: number
     the head on it and the two collarbones. The rig's own drawing of the SAME person is laid behind it (hair) and, cut to the
     head, over it. `tense` 0..1: the shoulders drawn up and in. Nothing here goes below the leaf line of the shot.
     `body` = the rig without its arms; `locks` = only the front hair (Eve). */
-export const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ; tense?: number; /** seen from behind: the nape, no collarbones */ back?: boolean; body: React.ReactNode; locks?: React.ReactNode; children?: React.ReactNode}> = ({id, who, hk, q, tense = 0, back, body, locks, children}) => {
+export const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ; tense?: number; /** seen from behind: the nape, no collarbones */ back?: boolean; body: React.ReactNode; locks?: React.ReactNode; /** Eve's long hair falls BEHIND her shoulders, so both shoulders are seen */ hairBack?: boolean; /** drawn on the body, under the chin, in the units of BODY (it moves with the body) */ chest?: React.ReactNode; children?: React.ReactNode}> = ({id, who, hk, q, tense = 0, back, body, locks, hairBack, chest, children}) => {
   const eve = who === 'eve', C = SKIN[who], x = q.x ?? 0, y = q.y ?? 0, sB = (q.scale ?? 1) * hk, s = sB * FIT, t = q.t ?? 0, seed = q.seed ?? 0;
   const act = q.acting ? actingAt(t, 30, q.acting as Cue[], {holy: true, facing: 1, seed}).out : null;
   const follow = act ? `translate(${x} ${f1(y + act.bodyDy * s)}) rotate(${act.bodyRot.toFixed(3)}) scale(${act.bodySx.toFixed(4)} ${act.bodySy.toFixed(4)}) translate(${-x} ${-y})` : undefined;
@@ -463,11 +512,15 @@ export const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ;
         <clipPath id={`${id}bl`} clipPathUnits="userSpaceOnUse"><path d="M -500 -1000 H 500 V -474 H 38 V -440 H -38 V -474 H -500 Z" transform={`${follow ?? ''} ${tf}`} /></clipPath>
         {/* the locks alone: SinCast's shoulder cover is laid with them, and over dark hair it paints a tab of skin: that part is left out */}
         <clipPath id={`${id}lk`} clipPathUnits="userSpaceOnUse"><path clipRule="evenodd" d="M -400 -900 H 400 V 100 H -400 Z M -109 -468 H 109 V -300 H -109 Z" transform={`${follow ?? ''} ${tf}`} /></clipPath>
+        <clipPath id={`${id}lu`} clipPathUnits="userSpaceOnUse"><path d="M -400 -900 H 400 V -462 H -400 Z" transform={`${follow ?? ''} ${tf}`} /></clipPath>
         <filter id={`${id}sf`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={3.2 * sB} /></filter>
       </defs>
       <g transform={follow}><g transform={tf}>
         {/* the hair behind the neck, plain and dark (Eve): nothing of the rig's own hair ends shows between the jaw and the locks */}
         {eve && <path d="M -148 -590 L 148 -590 C 154 -520, 146 -450, 140 -384 L -140 -384 C -146 -450, -154 -520, -148 -590 Z" fill="#1D130E" />}
+      </g></g>
+      {hairBack && locks && <g clipPath={`url(#${id}lk)`}>{locks}</g>}
+      <g transform={follow}><g transform={tf}>
         <path d={skin} fill={C.skin} />
         <g clipPath={`url(#${id}bs)`}>
           <path d={`M ${f1(xa - 20)} ${f1(ys - 12)} C ${f1(xa - 25)} ${f1(ys + 30)}, ${f1(xa - 23)} ${f1(ys + 60)}, ${f1(xa - 26)} -318 L ${xa + 20} -318 L ${xa + 20} ${f1(ys - 20)} Z`} fill={C.shade} opacity={0.62} />
@@ -476,13 +529,65 @@ export const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ;
           <path d={`M ${f1(-xs * 0.86)} ${f1(ys + 8)} C ${f1(-(xa - 10))} ${f1(ys + 14)}, ${f1(-(xa - 9))} ${f1(ys + 28)}, ${f1(-(xa - 8))} ${f1(ys + 46)}`} fill="none" stroke={C.lit} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
         </g>
         <path d={`${R} ${side(-1)}`} fill="none" stroke={INK} strokeWidth={eve ? 7 : 7.6} strokeLinecap="round" strokeLinejoin="round" />
+        {chest}
         {!eve && <path d={path(chin)} fill={back ? C.shade : '#231914'} stroke={INK} strokeWidth={back ? 7 : 3} strokeLinejoin="round" />}
       </g></g>
       <g clipPath={eve ? undefined : `url(#${id}bl)`}><g clipPath={`url(#${id}hd)`}>{body}</g></g>
       {/* one closed ink edge under the beard (or the nape), over the joint of the two drawings: no sliver of light between them */}
       {!eve && <g transform={follow}><g transform={tf}><path d={`M ${mir(back ? ov(107, 139, 108, 180) : [[82, -482], [78, -479], [58, -471.5], [24, -467], [0, -466.5]]).map((c) => H(c[0], c[1])).map((c) => `${f1(c[0])} ${f1(c[1])}`).join(' L ')}`} fill="none" stroke={INK} strokeWidth={back ? 11 : 10} strokeLinecap="round" strokeLinejoin="round" /></g></g>}
-      {locks && <g clipPath={`url(#${id}lk)`}>{locks}</g>}
+      {locks && (hairBack ? <g clipPath={`url(#${id}lu)`}><g clipPath={`url(#${id}lk)`}>{locks}</g></g> : <g clipPath={`url(#${id}lk)`}>{locks}</g>)}
       {children}
+    </g>
+  );
+};
+/** ONE HAND THAT HOLDS THE OTHER UPPER ARM (shot 19: a person hugs themself). In the units of BODY, drawn on the body (the
+    `chest` of <FrontPerson>). `g` +1 = the arm at the picture's right is held (by the hand that comes from the left).
+      the held upper arm: its outside edge is the edge of the body; here its inside line and the shade beside it
+      the hand: back to us, just under the shoulder; four fingers side by side go round the OUTSIDE of the arm, each ending in its
+      own small round where it turns out of sight; the thumb stays on the FRONT of the arm, pointing up; behind the hand its own
+      wrist and forearm run down to the middle, under the leaves.
+    `k` 0..1 the hand comes up from below and closes; `edge` = x of the arm's outside edge; `y` = the height of the hand's middle. */
+export const HugHand: React.FC<{who: Who; g: 1 | -1; k: number; press: number; edge: number; y: number; t: number}> = ({who, g, k, press, edge, y, t}) => {
+  const eve = who === 'eve', C = SKIN[who], z = eve ? 1 : 1.16, off = 1 - k, th = lerp(56, eve ? 21 : 19, k) * D2R, ox = edge - 33 * z - 40 * off * off, oy = y + 104 * off + 0.5 * Math.sin(t * 1.7 + g);
+  const c = Math.cos(th), s = Math.sin(th), at = (u: number, v: number): Pt => [ox + (u * c + v * s) * z, oy + (-u * s + v * c) * z], pt = (u: number, v: number) => { const q = at(u, v); return `${f1(q[0])} ${f1(q[1])}`; };
+  const over = 5.2 * lerp(0.6, 1, press), V = [-16.8, -5.7, 5.5, 15.8], H = [6.2, 6.4, 6.1, 5.3], U0 = [-3, 0, -1.5, -6];
+  // how far each finger goes: to the outside edge of the arm and a little round it (before it lands: its own length)
+  const U1 = V.map((v, i) => { const reach = ((edge + over - ox) / z - v * s) / c - H[i]; return lerp([33, 37, 34, 26][i], reach, sm(0.55, 0.98, k)); });
+  const finger = (i: number) => { const v = V[i], h = H[i], a = U0[i] - 6, b = U1[i], e = lerp(0, 1.6, press) * (i - 1.5) * 0.3; return `M ${pt(a, v - h * 0.94)} C ${pt(lerp(a, b, 0.35), v - h * 1.06)}, ${pt(lerp(a, b, 0.7), v + e - h)}, ${pt(b, v + e - h * 0.96)} C ${pt(b + h * 1.25, v + e - h * 0.9)}, ${pt(b + h * 1.25, v + e + h * 0.9)}, ${pt(b, v + e + h * 0.96)} C ${pt(lerp(a, b, 0.7), v + e + h)}, ${pt(lerp(a, b, 0.35), v + h * 1.06)}, ${pt(a, v + h * 0.94)} Z`; };
+  const back = `M ${pt(-50, -11.5)} C ${pt(-38, -12.5)}, ${pt(-28, -19)}, ${pt(-14, -22.6)} C ${pt(-8, -23.6)}, ${pt(-3, -22.8)}, ${pt(1, -20.6)} C ${pt(5, -12)}, ${pt(6, 2)}, ${pt(1, 12)} C ${pt(-1, 18)}, ${pt(-6, 21.4)}, ${pt(-12, 21)} C ${pt(-26, 19.4)}, ${pt(-38, 13.6)}, ${pt(-50, 12.2)} Z`;
+  const thumb = `M ${pt(-34, -12)} C ${pt(-29, -20)}, ${pt(-22, -27)}, ${pt(-12, -32)} C ${pt(-6, -35.4)}, ${pt(3, -39.6)}, ${pt(7.6, -38.4)} C ${pt(13.6, -36.6)}, ${pt(12.4, -29.6)}, ${pt(7, -27.6)} C ${pt(0, -25)}, ${pt(-6, -22)}, ${pt(-10, -17)} C ${pt(-16, -10)}, ${pt(-27, -7)}, ${pt(-34, -12)} Z`;
+  // the forearm: from the wrist down to the middle of the body, wider toward the elbow
+  const w0 = at(-46, 0), dir: Pt = unit(-0.86, 0.51), nn: Pt = [-dir[1], dir[0]], L = 96 * z, fa = (sd: number) => `C ${f1(w0[0] + dir[0] * L * 0.25 + sd * nn[0] * 12.4 * z)} ${f1(w0[1] + dir[1] * L * 0.25 + sd * nn[1] * 12.4 * z)}, ${f1(w0[0] + dir[0] * L * 0.55 + sd * nn[0] * 18 * z)} ${f1(w0[1] + dir[1] * L * 0.55 + sd * nn[1] * 18 * z)}, ${f1(w0[0] + dir[0] * L + sd * nn[0] * 18 * z)} ${f1(w0[1] + dir[1] * L + sd * nn[1] * 18 * z)}`;
+  const up = pt(-46, -11.6), lo = pt(-46, 12.2), end = (sd: number) => `${f1(w0[0] + dir[0] * L + sd * nn[0] * 18 * z)} ${f1(w0[1] + dir[1] * L + sd * nn[1] * 18 * z)}`, IW = eve ? 4.2 : 4.6, sh = '#3A1A0A';
+  return (
+    <g transform={g < 0 ? 'scale(-1 1)' : undefined} strokeLinejoin="round" strokeLinecap="round">
+      {/* the held arm: its inside line, from the armpit down */}
+      <path d={`M ${f1(edge - 41 * z)} -388 C ${f1(edge - 47 * z)} -368, ${f1(edge - 47 * z)} -345, ${f1(edge - 45 * z)} -316`} fill="none" stroke={C.shade} strokeWidth={6.5} opacity={0.5} />
+      <path d={`M ${f1(edge - 42 * z)} -384 C ${f1(edge - 47 * z)} -366, ${f1(edge - 47 * z)} -345, ${f1(edge - 45 * z)} -316`} fill="none" stroke={INK} strokeWidth={IW} />
+      {k > 0.01 && <g>
+        {/* the soft shade the hand lays on the arm */}
+        <g transform="translate(-2 6)" opacity={0.2 * k}><path d={back} fill={sh} />{[0, 1, 2, 3].map((i) => <path key={i} d={finger(i)} fill={sh} />)}</g>
+        <path d={`M ${up} ${fa(1)} L ${end(-1)} L ${lo} Z`} fill={C.skin} />
+        <path d={`M ${up} ${fa(1)} M ${lo} ${fa(-1)}`} fill="none" stroke={INK} strokeWidth={IW + 1.2} />
+        {/* joined fingers: one ink outline round all four, only thin lines of dark skin between them */}
+        {[0, 1, 2, 3].map((i) => <path key={i} d={finger(i)} fill={INK} stroke={INK} strokeWidth={IW} />)}
+        {[0, 1, 2, 3].map((i) => <path key={i} d={finger(i)} fill={C.skin} />)}
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${pt(U0[i] + 1, (V[i] + H[i] + V[i + 1] - H[i + 1]) / 2)} L ${pt(Math.min(U1[i], U1[i + 1]) + 2.4, (V[i] + H[i] + V[i + 1] - H[i + 1]) / 2)}`} stroke="#6A3F22" strokeWidth={2.1} fill="none" />)}
+        {/* each finger turns away from us at the outside of the arm: its end lies in shade; one soft crease at the middle joint */}
+        {[0, 1, 2, 3].map((i) => <g key={i}><path d={`M ${pt(U1[i] + 2.2, V[i] - H[i] * 0.55)} Q ${pt(U1[i] + 4.6, V[i])} ${pt(U1[i] + 2.2, V[i] + H[i] * 0.55)}`} fill="none" stroke={C.shade} strokeWidth={3.6} opacity={0.75} /><path d={`M ${pt(lerp(U0[i], U1[i], 0.56), V[i] - H[i] * 0.5)} Q ${pt(lerp(U0[i], U1[i], 0.56) + 1.6, V[i])} ${pt(lerp(U0[i], U1[i], 0.56), V[i] + H[i] * 0.5)}`} fill="none" stroke={C.shade} strokeWidth={2.2} opacity={0.9} /></g>)}
+        <path d={back} fill={C.skin} stroke="none" />
+        {/* the outline of the hand: its upper and lower edge only, never a line across the wrist or before the fingers */}
+        <path d={`M ${pt(-47, 12.4)} C ${pt(-38, 13.6)}, ${pt(-26, 19.4)}, ${pt(-12, 21)} C ${pt(-9, 21.3)}, ${pt(-7, 20.8)}, ${pt(-5, 20)}`} fill="none" stroke={INK} strokeWidth={IW} />
+        <path d={`M ${pt(-44, 9)} C ${pt(-32, 11)}, ${pt(-22, 15)}, ${pt(-10, 16.5)}`} fill="none" stroke={C.shade} strokeWidth={5} opacity={0.5} />
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${pt(U0[i] + 1, V[i] - 3.4)} Q ${pt(U0[i] + 4.4, V[i])} ${pt(U0[i] + 1, V[i] + 3.4)}`} fill="none" stroke={C.shade} strokeWidth={2.6} opacity={0.95} />)}
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${pt(U0[i] + 1, (V[i] + V[i + 1]) / 2)} L ${pt(U0[i] - 6, (V[i] + V[i + 1]) / 2 - 0.3)}`} fill="none" stroke={C.shade} strokeWidth={2.4} opacity={0.8} />)}
+        {/* the thumb, on the front of the arm */}
+        <path d={thumb} fill={C.skin} />
+        <path d={`M ${pt(-52, -11.6)} C ${pt(-42, -12)}, ${pt(-36, -13.4)}, ${pt(-31, -17)} C ${pt(-26, -22)}, ${pt(-20, -28)}, ${pt(-12, -32)} C ${pt(-6, -35.4)}, ${pt(3, -39.6)}, ${pt(7.6, -38.4)} C ${pt(13.6, -36.6)}, ${pt(12.4, -29.6)}, ${pt(7, -27.6)} C ${pt(1, -25.4)}, ${pt(-4, -23)}, ${pt(-8, -18.6)}`} fill="none" stroke={INK} strokeWidth={IW} />
+        <path d={`M ${pt(-8, -18.6)} C ${pt(-13, -13)}, ${pt(-20, -9.5)}, ${pt(-27, -8.5)}`} fill="none" stroke={C.shade} strokeWidth={2.6} />
+        <path d={`M ${pt(2.6, -35.4)} C ${pt(6, -37)}, ${pt(10.4, -36)}, ${pt(9.8, -32.8)} C ${pt(8.6, -30.2)}, ${pt(4, -30)}, ${pt(2.6, -35.4)} Z`} fill={C.lit} opacity={0.75} />
+        <path d={`M ${pt(-9.6, -31)} Q ${pt(-6.6, -27.6)} ${pt(-6.8, -24)}`} fill="none" stroke={C.shade} strokeWidth={2.2} />
+      </g>}
     </g>
   );
 };
@@ -598,12 +703,13 @@ export const HedgeShadow: React.FC<{id: string; x0: number; x1: number; foot: nu
     // a closed smooth line through the middle points
     const mid = (i: number): Pt => { const a = A[i % A.length], b = A[(i + 1) % A.length]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
     return `M ${f1(mid(0)[0])} ${f1(mid(0)[1])} ` + A.map((_, i) => { const c = A[(i + 1) % A.length], m = mid(i + 1); return `Q ${f1(c[0])} ${f1(c[1])} ${f1(m[0])} ${f1(m[1])}`; }).join(' ') + ' Z'; };
-  const AD: Pt[] = [[-0.03, 0.02], [-0.02, 0.2], [0.02, 0.33], [0.08, 0.44], [0.15, 0.5], [0.2, 0.5], [0.225, 0.6], [0.27, 0.6], [0.295, 0.5], [0.37, 0.43], [0.42, 0.31], [0.455, 0.25], [0.5, 0.27], [0.53, 0.55], [0.565, 0.98], [0.62, 1.2], [0.72, 1.28], [1, 1.3]];
-  const EV: Pt[] = [[-0.03, 0.02], [-0.02, 0.2], [0.02, 0.3], [0.08, 0.42], [0.16, 0.52], [0.25, 0.58], [0.33, 0.61], [0.41, 0.7], [0.475, 0.72], [0.505, 0.58], [0.525, 0.42], [0.545, 0.5], [0.575, 0.88], [0.64, 1.08], [0.74, 1.14], [1, 1.16]];
+  // the tops of two people's shadows and nothing finer: one round head that flows into broad shoulders and into the hedge's shadow (no neck, no waist, no ears: they read as a keyhole or a chess piece)
+  const AD: Pt[] = [[-0.05, 0.05], [-0.04, 0.4], [0.03, 0.6], [0.13, 0.7], [0.23, 0.76], [0.31, 0.94], [0.37, 1.3], [0.45, 1.66], [0.6, 1.9], [0.78, 2.02], [1, 2.1]];
+  const EV: Pt[] = [[-0.05, 0.05], [-0.04, 0.4], [0.03, 0.62], [0.13, 0.74], [0.23, 0.82], [0.31, 0.98], [0.37, 1.28], [0.45, 1.58], [0.6, 1.8], [0.78, 1.92], [1, 2.0]];
   return (
     <g opacity={dark} style={{mixBlendMode: 'multiply'}}>
       <defs>
-        <filter id={`${id}f`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={4.2} /></filter>
+        <filter id={`${id}f`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={11} /></filter>
       </defs>
       <g filter={`url(#${id}f)`}>
         {[`M ${x0 - 8} ${foot - 16} L ${edge.join(' L ')} L ${x1 + 8} ${foot - 16} Z`, fig(AD, adam), fig(EV, eve)].map((d, i) => <path key={i} d={d} fill={tone} />)}

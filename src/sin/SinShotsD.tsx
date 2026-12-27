@@ -8,8 +8,8 @@
          tips up to the rays and is held. His eyes stay down. Eve lowers hers.
      37  "The woman whom You gave to be with me" (Genesis 3:12): his own words, so HIS mouth moves on them (the phoneme
          track sin_phones_D.json), nobody else's. On "You gave" his face turns up to the rays. Eve draws back.
-     38  tunics of skin (Genesis 3:21): the first full-length sight of them. The rays lie on the cloth; her hand smooths a
-         sleeve, his lies flat on the hide over his chest.
+     38  God clothed them (Genesis 3:21): THE GIVING. Still behind the bush, bare shoulders, each with a folded tunic of skins on
+         the forearms, in the light from above; she draws the corner of hers up to her shoulder.
      39  the shadow: the light comes over Adam and round to his face. Trees, ground and his own long shadow all follow the
          ONE moving light: the shadow runs back to a small shape at his feet. It never fades.
      40  his face lifts into the light, where Eve's face sits in frame 0. Cut before "because".
@@ -215,7 +215,7 @@ const bladeD = (x: number, y: number, L: number, w: number, a: number) => {
 };
 type FrontQ = {x?: number; y?: number; scale?: number; t?: number; seed?: number; turn?: number; tilt?: number; headOffset?: [number, number]; eyesClosed?: number; acting?: unknown};
 const breathOf = (t: number, seed: number) => 1.1 * Math.sin((t + seed) * 1.75);
-const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ; tense?: number; /** seen from behind: the nape, no collarbones */ back?: boolean; body: React.ReactNode; locks?: React.ReactNode; /** the picture-right arm is raised and is drawn here, in the units of BODY, growing out of the shoulder */ arm?: ArmPose}> = ({id, who, hk, q, tense = 0, back, body, locks, arm}) => {
+const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ; tense?: number; /** seen from behind: the nape, no collarbones */ back?: boolean; body: React.ReactNode; locks?: React.ReactNode; /** the picture-right arm is raised and is drawn here, in the units of BODY, growing out of the shoulder */ arm?: ArmPose; /** clothes, in the units of BODY: over the shoulders, under the head and the locks */ wear?: React.ReactNode; /** what lies over the locks too: a hand at the shoulder */ front?: React.ReactNode; /** no dark line along the jaw (over a tunic nothing has to be covered there) */ plain?: boolean}> = ({id, who, hk, q, tense = 0, back, body, locks, arm, wear, front, plain}) => {
   const eve = who === 'eve', C = SKIN[who], x = q.x ?? 0, y = q.y ?? 0, sB = (q.scale ?? 1) * hk, s = sB * FIT, t = q.t ?? 0, seed = q.seed ?? 0;
   const act = q.acting ? actingAt(t, 30, q.acting as Cue[], {holy: true, facing: 1, seed}).out : null;
   const follow = act ? `translate(${x} ${f1(y + act.bodyDy * s)}) rotate(${act.bodyRot.toFixed(3)}) scale(${act.bodySx.toFixed(4)} ${act.bodySy.toFixed(4)}) translate(${-x} ${-y})` : undefined;
@@ -226,9 +226,9 @@ const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ; tense?
   // the outline of the head: Eve's long oval; Adam's beard with its two lower corners
   const ov = (rx: number, ry: number, a0: number, a1: number, n = 18): Pt[] => Array.from({length: n + 1}, (_, i) => { const a = lerp(a0, a1, i / n) * D2R; return [rx * Math.sin(a), -604.9 - ry * Math.cos(a)] as Pt; });
   const head = mir(back ? [[0, -840], [190, -840], [190, -526], [101, -526], ...ov(109, 141, 125, 180)] : eve ? [[0, -840], [210, -840], [210, -512], [98, -512], ...ov(105, 151.5, 128, 180)] : [[0, -840], [190, -840], [190, -520], [104, -500], [97, -479], [80, -476], [60, -474.5], [44, -471], [24, -467.5], [0, -467]]).map((c) => H(c[0], c[1]));
-  const chin = mir(eve ? ov(107, 152, 96, 180) : back ? ov(107, 139, 96, 180) : [[104, -560], [104, -500], [96, -481], [80, -478], [60, -471], [24, -466], [0, -465]]).map((c) => H(c[0], c[1]));
+  const chin = mir(eve ? ov(107, 152, 96, 180) : back ? ov(107, 139, 96, 180) : [[95, -560], [95, -500], [90, -481], [78, -478], [60, -471], [24, -466], [0, -465]]).map((c) => H(c[0], c[1]));
   // the shoulders: from the neck, over the slope, round the top of the arm and down it
-  const k = tense, n = eve ? 40 : 56, xs = (eve ? 104 : 122) - 7 * k, xa = (eve ? 119 : 143) - 8 * k, ys = (eve ? -440 : -443) - 11 * k + breathOf(t, seed);
+  const k = tense, n = eve ? 40 : 56, xs = plain ? (eve ? 76 : 88) : (eve ? 104 : 122) - 7 * k, xa = plain ? (eve ? 84 : 98) : (eve ? 119 : 143) - 8 * k, ys = (eve ? -440 : -443) - 11 * k + breathOf(t, seed);
   const side = (g: 1 | -1) => `M ${f1(g * n)} -482 C ${f1(g * (n + 3))} -462, ${f1(g * n * 1.45)} ${f1(ys - 7)}, ${f1(g * xs * 0.78)} ${f1(ys - 1.5)} C ${f1(g * xs * 0.95)} ${f1(ys + 1.5)}, ${f1(g * (xa - 1))} ${f1(ys + 10)}, ${f1(g * xa)} ${f1(ys + 34)} C ${f1(g * (xa + 2))} ${f1(ys + 60)}, ${f1(g * (xa + 3))} -350, ${f1(g * (xa + 1))} -318`;
   const R = side(1), Lr = `L ${f1(-(xa + 1))} -318 C ${f1(-(xa + 3))} -350, ${f1(-(xa + 2))} ${f1(ys + 60)}, ${f1(-xa)} ${f1(ys + 34)} C ${f1(-(xa - 1))} ${f1(ys + 10)}, ${f1(-xs * 0.95)} ${f1(ys + 1.5)}, ${f1(-xs * 0.78)} ${f1(ys - 1.5)} C ${f1(-n * 1.45)} ${f1(ys - 7)}, ${f1(-(n + 3))} -462, ${f1(-n)} -482 Z`, skin = `${R} ${Lr}`;
   // under a raised arm the outline runs off the shoulder straight into the arm's own upper edge, and the trunk's side line starts in the armpit, behind the arm
@@ -237,9 +237,10 @@ const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ; tense?
   const cb = (g: 1 | -1) => `M ${g * 15} ${f1(ys + 23)} C ${g * 34} ${f1(ys + 18)}, ${g * 58} ${f1(ys + 17 - 3 * k)}, ${f1(g * xs * 0.8)} ${f1(ys + 11 - 3 * k)}`;
   return (
     <g>
-      {eve && body}
+      {eve && (wear ? <g clipPath={`url(#${id}up)`}>{body}</g> : body)}
       <defs>
         <clipPath id={`${id}bs`} clipPathUnits="userSpaceOnUse"><path d={skinR} /></clipPath>
+        <clipPath id={`${id}up`} clipPathUnits="userSpaceOnUse"><path d="M -400 -900 H 400 V -290 H -400 Z M -122 -470 V -280 H 122 V -470 Z" clipRule="evenodd" transform={tf} /></clipPath>
         <clipPath id={`${id}hd`} clipPathUnits="userSpaceOnUse"><path d={path(head)} transform={`${follow ?? ''} ${tf}`} /></clipPath>
         {/* the rig's own chest line (it stands still while the head sinks) is never let through beside the chin */}
         <clipPath id={`${id}bl`} clipPathUnits="userSpaceOnUse"><path d="M -500 -1000 H 500 V -474 H 38 V -440 H -38 V -474 H -500 Z" transform={`${follow ?? ''} ${tf}`} /></clipPath>
@@ -260,11 +261,13 @@ const FrontPerson: React.FC<{id: string; who: Who; hk: number; q: FrontQ; tense?
         {aj && <path d={aj.side} fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />}
         {arm && bareArm(`${id}a`, who, t, arm)}
         <path d={`${aj ? aj.top : R} ${side(-1)}`} fill="none" stroke={INK} strokeWidth={eve ? 7 : 7.6} strokeLinecap="round" strokeLinejoin="round" />
+        {wear}
         {!eve && <path d={path(chin)} fill={back ? C.shade : '#231914'} stroke={INK} strokeWidth={back ? 7 : 3} strokeLinejoin="round" />}
       </g></g>
       <g clipPath={eve ? undefined : `url(#${id}bl)`}><g clipPath={`url(#${id}hd)`}>{body}</g></g>
       {locks && <g clipPath={`url(#${id}lk)`}>{locks}</g>}
-      {!eve && !back && <g transform={follow}><g transform={tf}><path d={([1, -1] as const).map((g) => `M ${[[103, -540], [96, -494], [72, -484], [44, -479]].map(([a, b]) => H(g * a, b).map(f1).join(' ')).join(' L ')}`).join(' ')} fill="none" stroke="#1F1511" strokeWidth={13} strokeLinejoin="round" strokeLinecap="round" /></g></g>}
+      {front && <g transform={follow}><g transform={tf}>{front}</g></g>}
+      {!eve && !back && !plain && <g transform={follow}><g transform={tf}><path d={([1, -1] as const).map((g) => `M ${[[93, -540], [87, -494], [68, -484], [44, -479]].map(([a, b]) => H(g * a, b).map(f1).join(' ')).join(' L ')}`).join(' ')} fill="none" stroke="#1F1511" strokeWidth={13} strokeLinejoin="round" strokeLinecap="round" /></g></g>}
     </g>
   );
 };
@@ -291,67 +294,106 @@ const LeafMass: React.FC<{x: number; y: number; rx: number; ry: number; leaf: nu
   return <g style={{filter: css}}>{out}</g>;
 };
 /** ONE ARM IN THE UNITS OF BODY: shoulder S, elbow E, wrist W, and the hand (`ang` = where its fingers point, degrees). */
-type ArmPose = {S: Pt; E: Pt; W: Pt; ang: number; side: 1 | -1; kind: AnyHandKind; opts: HandOpts};
+type ArmPose = {S: Pt; E: Pt; W: Pt; ang: number; side: 1 | -1; kind: AnyHandKind; opts: HandOpts; /** half the wrist (an upturned palm shows its broad side) */ ww?: number};
 const HAND_L = 80;
 const bareArm = (id: string, who: Who, t: number, a: ArmPose) => {
   const h = fleshHand({x: a.W[0], y: a.W[1], ang: a.ang, side: a.side, kind: a.kind, t, L: HAND_L, ink: 6.4, wristW: 13, opts: a.opts, uid: `${id}h`, who});
-  return <g><Arm id={id} S={a.S} E={a.E} W={a.W} ws={25} we={18.5} ww={12} ink={7.2} who={who} lit={0.4} hand={a.ang} line={0.95} />{h.back}{h.front}</g>;
+  return <g><Arm id={id} S={a.S} E={a.E} W={a.W} ws={25} we={18.5} ww={a.ww ?? 12} ink={7.2} who={who} lit={0.4} hand={a.ang} line={0.95} />{h.back}{h.front}</g>;
 };
 /** the acting's own body move and the idle sway of the rig, for art laid over it in the units of BODY */
 const bodyFrame = (q: FrontQ, hk: number) => {
   const x = q.x ?? 0, y = q.y ?? 0, sB = (q.scale ?? 1) * hk, s = sB * FIT, t = q.t ?? 0, seed = q.seed ?? 0, act = q.acting ? actingAt(t, 30, q.acting as Cue[], {holy: true, facing: 1, seed}).out : null;
   return `${act ? `translate(${x} ${f1(y + act.bodyDy * s)}) rotate(${act.bodyRot.toFixed(3)}) scale(${act.bodySx.toFixed(4)} ${act.bodySy.toFixed(4)}) translate(${-x} ${-y}) ` : ''}translate(${f1(x)} ${f1(y)}) scale(${sB.toFixed(4)}) rotate(${(Math.sin(t * 0.35 + seed * 1.7) * 0.7).toFixed(3)})`;
 };
-/** A SLEEVE OF THE HIDE TUNIC AND THE HAND IN IT: one soft tube that grows out of the body's own shoulder (no round cap, no square
-    elbow), a shade on the side away from the light, two folds at the bend, an open cuff with the wrist coming out of it. */
-const Sleeve: React.FC<{id: string; who: Who; t: number; a: ArmPose}> = ({id, who, t, a}) => {
-  const {S, E, W} = a, ink = 7.2, u0: Pt = [(W[0] - E[0]), (W[1] - E[1])], ul = Math.hypot(u0[0], u0[1]) || 1, u: Pt = [u0[0] / ul, u0[1] / ul], n: Pt = [-u[1], u[0]];
-  // the middle line: straight, a round bend at the elbow, straight
-  const p1: Pt = [lerp(E[0], S[0], 0.42), lerp(E[1], S[1], 0.42)], p2: Pt = [lerp(E[0], W[0], 0.42), lerp(E[1], W[1], 0.42)], end: Pt = [W[0] - u[0] * 15, W[1] - u[1] * 15], P: {p: Pt; w: number}[] = [];
-  for (let i = 0; i <= 8; i++) P.push({p: [lerp(S[0], p1[0], i / 8), lerp(S[1], p1[1], i / 8)], w: lerp(31, 27, i / 8)});
-  for (let i = 1; i <= 12; i++) P.push({p: bez2(p1, E, p2, i / 12), w: lerp(27, 24, i / 12)});
-  for (let i = 1; i <= 6; i++) P.push({p: [lerp(p2[0], end[0], i / 6), lerp(p2[1], end[1], i / 6)], w: lerp(24, 21, i / 6)});
-  const tube = (grow: number, col: string, off: Pt = [0, 0], k = 1) => P.slice(0, -1).map((q, i) => { const r = P[i + 1]; return <path key={i} d={`M ${f1(q.p[0] + off[0])} ${f1(q.p[1] + off[1])} L ${f1(r.p[0] + off[0])} ${f1(r.p[1] + off[1])}`} stroke={col} strokeWidth={2 * (q.w * k + grow)} strokeLinecap="round" fill="none" />; });
-  const sd = S[0] < 0 ? -1 : 1, h = fleshHand({x: W[0] + u[0] * 3, y: W[1] + u[1] * 3, ang: a.ang, side: a.side, kind: a.kind, t, L: HAND_L, ink: 6.2, wristW: 13, opts: a.opts, uid: `${id}h`, who});
-  const bent = c01((Math.hypot(S[0] - E[0], S[1] - E[1]) + ul - Math.hypot(S[0] - W[0], S[1] - W[1])) / 40), m = bez2(p1, E, p2, 0.5), inn: Pt = [(S[0] + W[0]) / 2 - E[0], (S[1] + W[1]) / 2 - E[1]], il = Math.hypot(inn[0], inn[1]) || 1, iu: Pt = [inn[0] / il, inn[1] / il];
-  const cu = (d: number, w: number): Pt => [W[0] + u[0] * d + n[0] * w, W[1] + u[1] * d + n[1] * w], c = [cu(-15, 24.4), cu(3, 25.6), cu(3, -25.6), cu(-15, -24.4)], mid = cu(9, 0), S1: Pt = [S[0] - sd * 34, S[1] + 14];
+/* ------------------------------------------------------------------------------------------------ the hide tunics (Genesis 3:21) */
+const crv = (p: Pt[]) => { let d = `M ${f1(p[0][0])} ${f1(p[0][1])}`; for (let i = 0; i < p.length - 1; i++) { const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], e = p[Math.min(p.length - 1, i + 2)]; d += ` C ${f1(b[0] + (c[0] - a[0]) / 6)} ${f1(b[1] + (c[1] - a[1]) / 6)}, ${f1(c[0] - (e[0] - b[0]) / 6)} ${f1(c[1] - (e[1] - b[1]) / 6)}, ${f1(c[0])} ${f1(c[1])}`; } return d; };
+const more = (d: string) => d.replace(/^M/, 'L');
+/** the tan of dressed hide, its shade, the darker line of a seam, the pale raw cut edge */
+const TAN = '#B8905C', TAN_SHADE = '#7E5C34', TAN_SEAM = '#6E4E2B', TAN_EDGE = '#DDBE8E';
+const TUN: Record<Who, {n: number; xs: number; xa: number; ys: number; hip: number; hem: number; hemY: number; leg: number; foot: number; arm: number}> = {
+  adam: {n: 56, xs: 122, xa: 143, ys: -443, hip: 131, hem: 146, hemY: -90, leg: 47, foot: 1, arm: 35}, eve: {n: 40, xs: 104, xa: 119, ys: -440, hip: 115, hem: 130, hemY: -84, leg: 41, foot: 0.88, arm: 31}};
+/** A SEAM SEWN WITH A THONG: the line where two hides meet and the short stitches over it */
+const Seam: React.FC<{p: Pt[]; step?: number}> = ({p, step = 25}) => { const marks: string[] = []; for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / step)), ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l; for (let j = 0; j < n; j++) { const u = (j + 0.5) / n, x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u); marks.push(`M ${f1(x - uy * 5 - ux * 3)} ${f1(y + ux * 5 - uy * 3)} L ${f1(x + uy * 5 + ux * 3)} ${f1(y - ux * 5 + uy * 3)}`); } } return <g fill="none" strokeLinecap="round"><path d={crv(p)} stroke={TAN_SEAM} strokeWidth={3} opacity={0.6} /><path d={marks.join(' ')} stroke={TAN_SEAM} strokeWidth={3.8} opacity={0.75} /></g>; };
+/** ONE BARE LEG FROM UNDER THE HEM, AND ITS FOOT: the shin, the ankle, the instep, five toes (the big one on the inner side).
+    `d` = the way the foot turns out (picture side), `x`, `y` = where the ankle comes down. */
+const BareLeg: React.FC<{who: Who; x: number; y: number; d: 1 | -1; k: number; turn?: number}> = ({who, x, y, d, k, turn = 0}) => {
+  const C = SKIN[who], T: [number, number, number, number][] = [[-18, 4, 12.5, 9.5], [0, 7, 9, 8], [13.5, 5.5, 8, 7.4], [25, 2.5, 7.2, 6.6], [35, -2, 6.2, 5.8]];
+  const leg = 'M -23 -132 C -23 -96, -14 -62, -13.5 -34 C -14 -20, -27 -12, -29 1 C -20 9, 26 9, 40 -5 C 38 -16, 20 -20, 14.5 -34 C 14 -62, 24 -96, 24 -132 Z';
   return (
-    <g strokeLinejoin="round">
-      <defs>
-        {/* no line between the shoulder and the chest: the ink fades out on the body's side of the shoulder */}
-        <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx={0} cy={0} r={1} gradientTransform={`translate(${f1(S1[0])} ${f1(S1[1])}) scale(34 50)`}><stop offset="0.55" stopColor="#000" /><stop offset="1" stopColor="#fff" /></radialGradient>
-        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x={-500} y={-900} width={1000} height={1000}><rect x={-500} y={-900} width={1000} height={1000} fill={`url(#${id}g)`} /></mask>
-        <mask id={`${id}k`} maskUnits="userSpaceOnUse" x={-500} y={-900} width={1000} height={1000}>{tube(0, '#fff')}</mask>
-      </defs>
-      <g mask={`url(#${id}m)`}>{tube(ink, INK)}</g>
-      {tube(0, HIDE_CLOTH)}
-      <g mask={`url(#${id}k)`}>
-        <g mask={`url(#${id}m)`}>{tube(0, HIDE_SHADE)}{tube(0, HIDE_CLOTH, [-13, -5])}</g>
-        {bent > 0.15 && <path d={`M ${f1(m[0] + iu[0] * 25)} ${f1(m[1] + iu[1] * 25)} Q ${f1(m[0] + iu[0] * 12 + iu[1] * 3)} ${f1(m[1] + iu[1] * 12 - iu[0] * 3)} ${f1(m[0] + iu[0] * 3 + iu[1] * 12)} ${f1(m[1] + iu[1] * 3 - iu[0] * 12)}`} fill="none" stroke="#8A6D41" strokeWidth={3.6} strokeLinecap="round" opacity={bent} />}
-      </g>
-      {/* the upper edge of the forearm, from the crook of the elbow to the cuff */}
-      {bent > 0.15 && <path d={`M ${P.slice(14).map((q) => { const g = n[0] * iu[0] + n[1] * iu[1] > 0 ? 1 : -1; return `${f1(q.p[0] + g * n[0] * (q.w + ink / 2))} ${f1(q.p[1] + g * n[1] * (q.w + ink / 2))}`; }).join(' L ')}`} fill="none" stroke={INK} strokeWidth={ink} strokeLinecap="round" opacity={bent} />}
-      {h.back}{h.front}
-      {/* the open cuff lies over the wrist */}
-      <path d={`M ${f1(c[0][0])} ${f1(c[0][1])} L ${f1(c[1][0])} ${f1(c[1][1])} Q ${f1(mid[0])} ${f1(mid[1])} ${f1(c[2][0])} ${f1(c[2][1])} L ${f1(c[3][0])} ${f1(c[3][1])}`} fill={HIDE_CLOTH} stroke={INK} strokeWidth={ink} />
-      <path d={`M ${f1(cu(-15, 20.4)[0])} ${f1(cu(-15, 20.4)[1])} L ${f1(cu(-15, -20.4)[0])} ${f1(cu(-15, -20.4)[1])}`} stroke={HIDE_CLOTH} strokeWidth={ink + 5} />
+    <g transform={`translate(${f1(x)} ${f1(y)}) scale(${(d * k).toFixed(3)} ${k.toFixed(3)}) rotate(${turn})`} strokeLinejoin="round" strokeLinecap="round">
+      <g fill={INK} stroke={INK} strokeWidth={12}><path d={leg} />{T.map(([a, b, rx, ry], i) => <ellipse key={i} cx={a} cy={b} rx={rx} ry={ry} />)}</g>
+      <path d={leg} fill={C.skin} />
+      <path d={d > 0 ? 'M 24 -132 C 24 -96, 14 -62, 14.5 -34 C 20 -20, 38 -16, 40 -5 C 28 -8, 12 -16, 5 -34 C 4 -62, 11 -96, 10 -132 Z' : 'M -23 -132 C -23 -96, -14 -62, -13.5 -34 C -14 -20, -27 -12, -29 1 C -18 -4, -6 -18, -4 -34 C -4 -62, -10 -96, -9 -132 Z'} fill={C.shade} opacity={0.55} />
+      {T.slice().reverse().map(([a, b, rx, ry], i) => <ellipse key={i} cx={a} cy={b} rx={rx} ry={ry} fill={C.skin} stroke={C.shade} strokeWidth={2.8} />)}
+      <path d="M -26 -3 C -14 -12, 14 -14, 34 -8 L 20 -20 L -12 -20 Z" fill={C.skin} />
+      {T.map(([a, b, rx, ry], i) => <path key={i} d={`M ${f1(a - rx * 0.42)} ${f1(b + ry * 0.12)} Q ${a} ${f1(b - ry * 0.3)} ${f1(a + rx * 0.42)} ${f1(b + ry * 0.12)}`} stroke={C.lit} strokeWidth={3} fill="none" opacity={0.9} />)}
+      <path d="M -7 -34 Q -10 -30 -7 -26 M 8 -35 Q 11 -31 8 -27" stroke={C.shade} strokeWidth={3} fill="none" />
     </g>
   );
 };
-/** the rig's own faint shade under the feet goes pale grey where the rays are laid over the figure: the shadow here is CastShade's */
-const NO_POOL = {life: {groundShadow: false}} as object;
-/** A PERSON IN THE HIDE TUNIC: the rig's body, the two sleeves drawn here, Eve's front locks over them. `cloth` = what lies on the
-    chest under the arms (the fold a hand has taken hold of). */
-const Robed: React.FC<{id: string; who: Who; hk: number; q: FrontQ; l: ArmPose; r: ArmPose; first?: 'l' | 'r'; cloth?: React.ReactNode}> = ({id, who, hk, q, l, r, first = 'l', cloth}) => {
-  const C = who === 'eve' ? Eve : Adam, tf = bodyFrame(q, hk), t = q.t ?? 0, L = <Sleeve key="l" id={`${id}l`} who={who} t={t} a={l} />, R = <Sleeve key="r" id={`${id}r`} who={who} t={t} a={r} />, noArms = {layer: 'arms', armsBehind: {l: true, r: true}} as object;
+/** A BARE ARM IN THE SHORT SLEEVE OF THE HIDE: one arm (skin, wrist, hand) out of a sleeve that is the shoulder of the tunic itself. The
+    sleeve has a line on its outer side, at its open edge, and on the inner side only below the armpit: none on the chest. */
+const HideArm: React.FC<{id: string; who: Who; t: number; a: ArmPose; seed?: number}> = ({id, who, t, a, seed = 0}) => {
+  const {S, E, W} = a, g = S[0] < 0 ? -1 : 1, T0 = TUN[who], w = T0.arm, uE = Math.hypot(S[0] - W[0], S[1] - W[1]) < 140 ? 0.4 : 0.46, Cc: Pt = [2 * E[0] - (S[0] + W[0]) / 2, 2 * E[1] - (S[1] + W[1]) / 2], N = 14;
+  const Q = Array.from({length: N + 1}, (_, i) => { const u = (i / N) * uE, v = 1 - u, x = v * v * S[0] + 2 * u * v * Cc[0] + u * u * W[0], y = v * v * S[1] + 2 * u * v * Cc[1] + u * u * W[1], dx = 2 * v * (Cc[0] - S[0]) + 2 * u * (W[0] - Cc[0]), dy = 2 * v * (Cc[1] - S[1]) + 2 * u * (W[1] - Cc[1]), l = Math.hypot(dx, dy) || 1; return {x, y, t: [dx / l, dy / l] as Pt, n: [(g * dy) / l, (-g * dx) / l] as Pt, w: w + 3 * (i / N)}; });
+  const bent = Math.hypot(S[0] - W[0], S[1] - W[1]) < 140, yb = T0.ys + breathOf(t, seed) - 3, up = [0.5, 0.64, 0.78].concat(bent ? [] : [0.9]).map((k): Pt => { const v = 1 - k, c = [v * v * v, 3 * v * v * k, 3 * v * k * k, k * k * k]; return [g * (c[0] * (T0.n + 15) + c[1] * T0.xs * 0.86 + c[2] * (T0.xa + 1) + c[3] * (T0.xa + 3)), c[0] * (yb - 5) + c[1] * (yb + 1) + c[2] * (yb + 8) + c[3] * (yb + 38)]; }), O = Q.map((q): Pt => [q.x + q.n[0] * q.w, q.y + q.n[1] * q.w]), I = Q.map((q): Pt => [q.x - q.n[0] * q.w, q.y - q.n[1] * q.w]), e = Q[N], cf = (k: number, d: number): Pt => [e.x + e.n[0] * e.w * k + e.t[0] * d, e.y + e.n[1] * e.w * k + e.t[1] * d];
+  const cuff: Pt[] = [O[N], cf(0.5, 4), cf(0.05, 2), cf(-0.35, 5), I[N]], outer: Pt[] = [...up, ...O.slice(3)], body = `${crv(outer)} ${more(crv(cuff))} L ${I.slice().reverse().map((p) => `${f1(p[0])} ${f1(p[1])}`).join(' L ')} L ${f1(I[0][0] - Q[0].t[0] * 12)} ${f1(I[0][1] - Q[0].t[1] * 12)} Z`;
+  // a bent arm: the forearm is its own straight piece from a round elbow (one ribbon round so sharp a bend folds over itself)
+  const elbow = Q[N], fore = (() => { const P0: Pt = [elbow.x + elbow.t[0] * 11, elbow.y + elbow.t[1] * 11], m: Pt = [(P0[0] + W[0]) / 2, (P0[1] + W[1]) / 2 + 3], h = fleshHand({x: W[0], y: W[1], ang: a.ang, side: a.side, kind: a.kind, t, L: HAND_L, ink: 6.4, wristW: 13, opts: a.opts, uid: `${id}h`, who}); return <g><circle cx={P0[0]} cy={P0[1]} r={21.6} fill={INK} /><circle cx={P0[0]} cy={P0[1]} r={14.8} fill={SKIN[who].skin} /><Arm id={`${id}f`} S={P0} E={m} W={W} ws={18} we={17} ww={13} ink={7.2} who={who} lit={0.4} hand={a.ang} line={0.95} />{h.back}{h.front}</g>; })();
   return (
-    <g>
-      <g transform={tf}>{who === 'eve' ? <path d="M -136 -590 L 136 -590 C 142 -520, 134 -460, 124 -414 L -124 -414 C -134 -460, -142 -520, -136 -590 Z" fill="#1D130E" /> : <path d="M -74 -520 L 74 -520 C 74 -480, 84 -462, 100 -446 L -100 -446 C -84 -462, -74 -480, -74 -520 Z" fill={ADAM_SKIN_SHADE} stroke={INK} strokeWidth={7} />}</g>
-      <C state="tunic" {...(q as object)} {...NO_POOL} t={t} layer="body" />
-      <g transform={tf}>{cloth}{first === 'l' ? [L, R] : [R, L]}</g>
-      {who === 'eve' && <g><defs><clipPath id={`${id}lk`} clipPathUnits="userSpaceOnUse"><path clipRule="evenodd" d="M -400 -900 H 400 V 100 H -400 Z M -127 -447 H 127 V -100 H -127 Z" transform={tf} /></clipPath></defs><g clipPath={`url(#${id}lk)`}><C state="tunic" {...(q as object)} t={t} {...noArms} /></g></g>}
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <defs><clipPath id={`${id}sc`}><path d={body} /></clipPath></defs>
+      {!bent && bareArm(id, who, t, a)}
+      <path d={body} fill={TAN} />
+      <g clipPath={`url(#${id}sc)`}>
+        {/* the sleeve's own shadow side: away from the middle of the body, soft, and under the open edge */}
+        <path d={crv((g > 0 ? O : I).slice(g > 0 ? 0 : 6))} fill="none" stroke={TAN_SHADE} strokeWidth={26} opacity={0.42} />
+        <path d={crv(cuff)} fill="none" stroke={TAN_EDGE} strokeWidth={15} opacity={0.75} />
+      </g>
+      <path d={`${crv(outer)} ${more(crv(cuff))} ${more(crv(I.slice(bent ? 14 : 7).reverse()))}`} fill="none" stroke={INK} strokeWidth={7} />
+      {/* a bent arm: the forearm comes back over the sleeve, in front of it */}
+      {bent && fore}
     </g>
   );
+};
+/** THE TUNIC OF SKINS: hides sewn together with thongs, down to the calf. The lower edge is the uneven edge of the hides, never a cut
+    hem. `hip` -1..1 = the side the weight is on: that hip goes out, the other knee bends and pushes the hide forward, its foot is
+    set out and a little nearer to us, so nobody stands like a post. */
+const HideTunic: React.FC<{id: string; who: Who; t: number; seed: number; hip: number}> = ({id, who, t, seed, hip}) => {
+  const T = TUN[who], b = breathOf(t, seed), ys = T.ys + b - 3, h = hip * 11, eve = who === 'eve', free = hip >= 0 ? -1 : 1, bend = Math.abs(hip);
+  const side = (g: 1 | -1): Pt[] => [[g * (T.xs - 4), -380], [g * (T.xs - 9) + h * 0.4, -310], [g * T.hip + h, -225], [g * (T.hip + 5) + h * 0.8 + (g === free ? free * 5 * bend : 0), -165], [g * T.hem + h * 0.35 + (g === free ? free * 8 * bend : 0), T.hemY - (g === free ? 6 * bend : 0)]];
+  const R = side(1), Lf = side(-1), a = R[4], z = Lf[4], ru = eve ? [0, 6, 9, 4, -3, 2, 11, 7, 0] : [0, 3, 10, 6, -4, -1, 7, 9, 0], hem: Pt[] = ru.map((d, i): Pt => { const u = i / (ru.length - 1); return [lerp(a[0], z[0], u), lerp(a[1], z[1], u) + d + 6 * Math.sin(Math.PI * u)]; });
+  const nk = T.n + 15, neck: Pt[] = [[-nk, ys - 5], [-nk * 0.72, ys + 9], [-nk * 0.2, ys + 25], [nk * 0.25, ys + 24], [nk * 0.74, ys + 8], [nk, ys - 5]];
+  const sh = (g: 1 | -1) => `C ${f1(g * T.xs * 0.86)} ${f1(ys + 1)}, ${f1(g * (T.xa + 1))} ${f1(ys + 8)}, ${f1(g * (T.xa + 3))} ${f1(ys + 38)}`;
+  const body = `M ${f1(neck[5][0])} ${f1(neck[5][1])} ${sh(1)} L ${f1(R[0][0])} ${f1(R[0][1])} ${more(crv(R))} ${more(crv(hem))} ${more(crv(Lf.slice().reverse()))} L ${f1(-(T.xa + 3))} ${f1(ys + 38)} C ${f1(-(T.xa + 1))} ${f1(ys + 8)}, ${f1(-T.xs * 0.86)} ${f1(ys + 1)}, ${f1(neck[0][0])} ${f1(neck[0][1])} ${more(crv(neck))} Z`;
+  const wx = -free * T.leg * 0.86 + h * 0.6, fx = free * (T.leg * 1.12) + h * 0.3, kx = free * T.leg * 1.05 + h * 0.5;
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <defs><clipPath id={`${id}bc`}><path d={body} /></clipPath><filter id={`${id}bf`} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={9} /></filter></defs>
+      {/* the shade where each foot presses the grass */}
+      <g filter={`url(#${id}bf)`} fill="#0B120E" opacity={0.5}><ellipse cx={wx - free * 6} cy={4} rx={50} ry={12} /><ellipse cx={fx + free * 6} cy={12} rx={52} ry={13} /></g>
+      <BareLeg who={who} x={wx} y={-8} d={-free as 1 | -1} k={T.foot} />
+      <BareLeg who={who} x={fx} y={-2 + 5 * bend} d={free as 1 | -1} k={T.foot * 1.03} turn={-3} />
+      <path d={body} fill={TAN} />
+      <g clipPath={`url(#${id}bc)`}>
+        {/* no two hides take the smoke alike: broad soft patches, no weave */}
+        <g filter={`url(#${id}bf)`}><ellipse cx={-T.hip * 0.55} cy={-250} rx={44} ry={62} fill="#CFA874" opacity={0.5} /><ellipse cx={T.hip * 0.35} cy={-150} rx={52} ry={40} fill="#94683A" opacity={0.3} /><ellipse cx={T.hip * 0.2} cy={-345} rx={50} ry={34} fill="#CFA874" opacity={0.4} /><ellipse cx={-T.hip * 0.45} cy={-120} rx={38} ry={26} fill="#94683A" opacity={0.26} /></g>
+        <path d={`${crv(R)} L ${f1(a[0] - 40)} ${f1(a[1] + 14)} C ${f1(a[0] - 36)} -190, ${f1(R[2][0] - 34)} -260, ${f1(R[0][0] - 22)} -384 Z`} fill={TAN_SHADE} opacity={0.42} />
+        {/* the knee under the hide, and the one long fold that falls from the hip to it */}
+        <path d={`M ${f1(-free * T.hip * 0.5 + h)} -236 C ${f1(kx - free * 40)} -205, ${f1(kx - free * 26)} -160, ${f1(kx - free * 24)} ${f1(T.hemY + 14)} L ${f1(kx - free * 44)} ${f1(T.hemY + 14)} C ${f1(kx - free * 44)} -150, ${f1(kx - free * 60)} -196, ${f1(-free * T.hip * 0.5 + h)} -236 Z`} fill={TAN_SHADE} opacity={0.4 * bend} />
+        <Seam p={([[0.46, ys + 14], [0.5, -330], [0.58, -230], [0.66, -150], [0.7, T.hemY + 12]] as Pt[]).map(([m, y], i): Pt => [(eve ? 1 : -1) * T.xs * m + h * [0, 0.4, 1, 0.6, 0.4][i], y])} />
+        <path d={crv(hem)} fill="none" stroke={TAN_EDGE} strokeWidth={15} opacity={0.8} />
+        <path d={crv(neck)} fill="none" stroke={TAN_EDGE} strokeWidth={15} opacity={0.8} />
+      </g>
+      <path d={`M ${f1(neck[5][0])} ${f1(neck[5][1])} ${sh(1)} M ${f1(R[0][0])} ${f1(R[0][1])} ${more(crv(R))} ${more(crv(hem))} ${more(crv(Lf.slice().reverse()))} M ${f1(neck[0][0])} ${f1(neck[0][1])} ${sh(-1).replace(/^C/, 'C')} M ${f1(neck[0][0])} ${f1(neck[0][1])} ${more(crv(neck))}`} fill="none" stroke={INK} strokeWidth={7.2} />
+    </g>
+  );
+};
+/** A PERSON IN THE TUNIC OF SKINS: the same neck, shoulders and head as behind the leaves (FrontPerson), the tunic over them, two bare arms in
+    their short sleeves, two bare feet on the ground, Eve's front locks over the hide. */
+const Robed: React.FC<{id: string; who: Who; hk: number; q: FrontQ; l: ArmPose; r: ArmPose; first?: 'l' | 'r'; cloth?: React.ReactNode; hip?: number}> = ({id, who, hk, q, l, r, first = 'l', cloth, hip = 0}) => {
+  const C = who === 'eve' ? Eve : Adam, t = q.t ?? 0, L = <HideArm key="l" id={`${id}l`} who={who} t={t} a={l} seed={q.seed} />, R = <HideArm key="r" id={`${id}r`} who={who} t={t} a={r} seed={q.seed} />, noArms = {layer: 'arms', armsBehind: {l: true, r: true}} as object;
+  return <FrontPerson plain id={id} who={who} hk={hk} q={q} body={<C state="leaves" {...(q as object)} t={t} layer="body" />} locks={who === 'eve' ? <C state="leaves" {...(q as object)} t={t} {...noArms} /> : undefined} wear={<g><HideTunic id={`${id}t`} who={who} t={t} seed={q.seed ?? 0} hip={hip} />{cloth}{first === 'l' ? [L, R] : [R, L]}</g>} />;
 };
 
 /* ------------------------------------------------------------------------------------------------ the evening's ground, and the shadows on it */
@@ -386,8 +428,8 @@ const Turf: React.FC<{id: string; cam: Cam3; t: number; x: Pt; z: Pt; tone: Tone
 /** half the outline of each of the two, crown to foot, in the units of BODY (y up is negative): hair and beard, neck, sloping
     shoulders (Adam as in SinShotsC's HALF); Eve with her long hair to the shoulders. `robe`: the hide tunic to the feet. */
 const OUT: Record<Who, {top: Pt[]; bare: Pt[]; robe: Pt[]}> = {
-  adam: {top: [[0, -757], [30, -754], [60, -741], [84, -717], [99, -684], [104, -650], [103, -622], [109, -600], [106, -574], [99, -556], [93, -530], [79, -506], [60, -490], [49, -474], [53, -460], [84, -449], [120, -436], [142, -412], [150, -372], [152, -322]], bare: [[150, -268], [148, -200], [140, -120], [90, -60], [0, -50]], robe: [[150, -262], [145, -210], [137, -150], [132, -80], [130, -8], [70, 2], [0, 2]]},
-  eve: {top: [[0, -757], [40, -753], [84, -738], [120, -706], [142, -660], [150, -610], [156, -560], [166, -510], [168, -478], [150, -456], [128, -446], [130, -432], [140, -410], [144, -372], [142, -322]], bare: [[140, -268], [138, -200], [130, -120], [90, -60], [0, -50]], robe: [[136, -262], [131, -210], [124, -150], [119, -80], [117, -8], [60, 2], [0, 2]]},
+  adam: {top: [[0, -757], [30, -754], [60, -741], [84, -717], [99, -684], [104, -650], [103, -622], [109, -600], [106, -574], [99, -556], [93, -530], [79, -506], [60, -490], [49, -474], [53, -460], [84, -449], [120, -436], [142, -412], [150, -372], [152, -322]], bare: [[150, -268], [148, -200], [140, -120], [90, -60], [0, -50]], robe: [[146, -262], [142, -210], [146, -150], [150, -92], [78, -86], [72, -40], [80, -4], [28, 2], [26, -40], [24, -84], [0, -86]]},
+  eve: {top: [[0, -757], [40, -753], [84, -738], [120, -706], [142, -660], [150, -610], [156, -560], [166, -510], [168, -478], [150, -456], [128, -446], [130, -432], [140, -410], [144, -372], [142, -322]], bare: [[140, -268], [138, -200], [130, -120], [90, -60], [0, -50]], robe: [[126, -262], [122, -210], [128, -150], [134, -86], [66, -80], [62, -40], [70, -4], [24, 2], [22, -40], [20, -78], [0, -80]]},
 };
 const ringOf = (who: Who, robe: boolean): Pt[] => {
   const half = [...OUT[who].top, ...(robe ? OUT[who].robe : OUT[who].bare)].map(([x, y]): Pt => (y < -474 ? [x * 0.87, -474 + (y + 474) * 0.87] : [x, y])), ring = [...half, ...half.slice(1, -1).reverse().map(([x, y]): Pt => [-x * (y > -430 ? 1.04 : 1), y + (y > -470 && y < -200 ? 6 : 0)])], n = ring.length, out: Pt[] = [];
@@ -406,7 +448,7 @@ const CastShade: React.FC<{id: string; cam: Cam3; dir: Pt; r: number; dark?: num
     <g>
       <defs>
         <filter id={`${id}f`} filterUnits="userSpaceOnUse" x={-300} y={-300} width={1680} height={2520}><feGaussianBlur stdDeviation={soft} /></filter>
-        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x={-300} y={-300} width={1680} height={2520}><g filter={`url(#${id}f)`}>{leafy && <path d={leafy} fill="#A8A8A8" />}{men.map((d, i) => d && <path key={i} d={d} fill="#FFF" />)}</g></mask>
+        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x={-300} y={-300} width={1680} height={2520}><g filter={`url(#${id}f)`}>{leafy && <path d={leafy} fill="#D8D8D8" />}{men.map((d, i) => d && <path key={i} d={d} fill="#FFF" />)}</g></mask>
       </defs>
       <rect x={-300} y={-300} width={1680} height={2520} fill="#0B120E" opacity={dark} mask={`url(#${id}m)`} />
     </g>
@@ -463,13 +505,13 @@ const dipLift = (t: number, acting: unknown, pxPerUnit: number) => {
 const liftOf = (p: PP, t: number, x: RigX, hk: number) => ((p as {y?: number}).y ?? 0) - dipLift(t, x.acting, ((p as {scale?: number}).scale ?? 1) * FIT * hk);
 /** THE TWO, drawn through this file's own bodies. 'leaves': FrontPerson (neck, shoulders and upper arms as one skin), `arm` = the
     raised picture-right arm. 'tunic': Robed with its two sleeves. */
-type Extra = {arm?: ArmPose; l?: ArmPose; r?: ArmPose; first?: 'l' | 'r'; cloth?: React.ReactNode; tense?: number};
+type Extra = {arm?: ArmPose; l?: ArmPose; r?: ArmPose; first?: 'l' | 'r'; cloth?: React.ReactNode; over?: React.ReactNode; front?: React.ReactNode; hip?: number; tense?: number};
 const bodyAt = (who: Who, seed: number) => (pos: V3, state: 'leaves' | 'tunic', t: number, props: (p: PP) => RigX, o: Partial<SinP3> = {}, wrap?: (p: PP, el: React.ReactNode) => React.ReactNode): SinP3 => {
   const B = who === 'adam' ? ADAM_BODY : EVE_BODY, C = who === 'adam' ? Adam : Eve;
   return {id: who, pos, height: 1.8 * B.heightK, ...o, draw: (p) => {
-    const {arm, l, r, first, cloth, tense, ...x} = eyesOf(props(p)) as RigX & Extra, q = {...p, y: liftOf(p, t, x, B.heightK), t, seed, ...x}, id = `d${who}${Math.round(pos[0] * 100)}${state}`.replace(/[^a-z0-9]/gi, '_'), noArms = {layer: 'arms', armsBehind: {l: true, r: true}} as object;
-    const el = state === 'tunic' ? <Robed id={id} who={who} hk={B.heightK} q={q} l={l ?? HANG(-1)} r={r ?? HANG(1)} first={first} cloth={cloth} />
-      : <FrontPerson id={id} who={who} hk={B.heightK} q={q} tense={tense} body={<C state="leaves" {...q} layer="body" />} locks={who === 'eve' ? <C state="leaves" {...q} {...noArms} /> : undefined} arm={arm} />;
+    const {arm, l, r, first, cloth, over, front, hip, tense, ...x} = eyesOf(props(p)) as RigX & Extra, q = {...p, y: liftOf(p, t, x, B.heightK), t, seed, ...x}, id = `d${who}${Math.round(pos[0] * 100)}${state}`.replace(/[^a-z0-9]/gi, '_'), noArms = {layer: 'arms', armsBehind: {l: true, r: true}} as object;
+    const el = state === 'tunic' ? <Robed id={id} who={who} hk={B.heightK} q={q} l={l ?? HANG(-1)} r={r ?? HANG(1)} first={first} cloth={cloth} hip={hip} />
+      : <FrontPerson id={id} who={who} hk={B.heightK} q={q} tense={tense} body={<C state="leaves" {...q} layer="body" />} locks={who === 'eve' ? <C state="leaves" {...q} {...noArms} /> : undefined} arm={arm} wear={over} front={front} />;
     return wrap ? wrap(p, el) : el;
   }};
 };
@@ -478,7 +520,7 @@ const adamAt = bodyAt('adam', 3), eveAt = bodyAt('eve', 12);
 const HANG = (sd: 1 | -1, out = 0): ArmPose => ({S: [sd * 97, -412], E: [sd * (121 + out), -318], W: [sd * (117 + out), -232], ang: 90 + sd * 4, side: sd, kind: 'relaxed', opts: {roll: sd > 0 ? 30 : 18, curl: [4, 8, 12, 18]}});
 const mixPt = (a: Pt, b: Pt, k: number): Pt => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
 /** from one arm pose to another: the elbow and the wrist go on their own bent ways, the hand turns late */
-const mixArm = (a: ArmPose, b: ArmPose, k: number, bow: Pt = [0, 0], turnAt = 0.45): ArmPose => { const m = (p: Pt, q: Pt): Pt => [(p[0] + q[0]) / 2 + bow[0], (p[1] + q[1]) / 2 + bow[1]], h = c01((k - 0.25) / 0.6); return {S: mixPt(a.S, b.S, k), E: mixPt(a.E, b.E, k), W: bez2(a.W, m(a.W, b.W), b.W, k), ang: lerp(a.ang, b.ang, h), side: b.side, kind: k < turnAt ? a.kind : b.kind, opts: k < turnAt ? {...a.opts, roll: lerp(a.opts.roll ?? 0, b.opts.roll ?? 0, h)} : {...b.opts, roll: lerp(a.opts.roll ?? 0, b.opts.roll ?? 0, h)}}; };
+const mixArm = (a: ArmPose, b: ArmPose, k: number, bow: Pt = [0, 0], turnAt = 0.45): ArmPose => { const m = (p: Pt, q: Pt): Pt => [(p[0] + q[0]) / 2 + bow[0], (p[1] + q[1]) / 2 + bow[1]], h = c01((k - 0.25) / 0.6); return {S: mixPt(a.S, b.S, k), E: mixPt(a.E, b.E, k), W: bez2(a.W, m(a.W, b.W), b.W, k), ang: lerp(a.ang, b.ang, h), ww: lerp(a.ww ?? 12, b.ww ?? 12, h), side: b.side, kind: k < turnAt ? a.kind : b.kind, opts: k < turnAt ? {...a.opts, roll: lerp(a.opts.roll ?? 0, b.opts.roll ?? 0, h)} : {...b.opts, roll: lerp(a.opts.roll ?? 0, b.opts.roll ?? 0, h)}}; };
 const bez2 = (a: Pt, c: Pt, b: Pt, k: number): Pt => { const v = 1 - k; return [v * v * a[0] + 2 * v * k * c[0] + k * k * b[0], v * v * a[1] + 2 * v * k * c[1] + k * k * b[1]]; };
 
 /** a crouching body is cut off inside the bush (its let-down legs must never show under the leaves) */
@@ -505,7 +547,7 @@ const Shot34: React.FC<{t: number}> = ({t}) => {
   return (
     <SinStage t={t} cam={cam} look={look} seed="d34" people={people}
       set={<><Garden t={t} look={look} /><WarmPool at={ray.at} r={[4.8, 4.4]} k={ray.k} /><Shafts3D cam={cam} at={ray.at} k={ray.k} t={t} lean={ray.lean} w={5.0} n={5} h={16} /></>}
-      ground={<><HideGround cam={cam} A={A} E={E} id="d34" t={t} x0={HIDE[0] - 1.72} x1={HIDE[0] + 1.72} /><FigBehind cam={cam} t={t} warm={0.05} /></>}
+      ground={<><HideGround cam={cam} id="d34" t={t} x0={HIDE[0] - 1.72} x1={HIDE[0] + 1.72} /><FigBehind cam={cam} t={t} warm={0.05} /></>}
       over={<g transform={H.tf}><BushFoot id="d34f" x0={bl.x} x1={br.x} foot={bm.y} m={bm.ppm} t={t} /><Bush id="d34b" top={H.top(top)} x0={bl.x} x1={br.x} bottom={bm.y - 0.15 * bm.ppm} leaf={0.2 * bm.ppm} look={look} t={t} warm={0.05} seed={4} /><BushFoot front id="d34g" x0={bl.x} x1={br.x} foot={bm.y} m={bm.ppm} t={t} /></g>} />
   );
 };
@@ -547,15 +589,16 @@ const Shot35: React.FC<{t: number}> = ({t}) => {
 /* ============================================================================================================ SHOTS 36, 37 */
 const A_UP: V3 = [A_HIDE[0] - 0.02, SINK + 0.05, A_HIDE[2]], E_UP: V3 = [E_HIDE[0] + 0.1, SINK + 0.2, E_HIDE[2]];
 /** ADAM'S LEFT ARM (the picture's right), in the units of BODY. It grows out of his shoulder. DOWN: under the leaves. AT_HER: level,
-    sideways, the index finger straight out at Eve and the other three folded under it. TO_GOD: the same hand open, its palm
-    up and toward us, lifted to the rays: "You gave". Hands chosen on a sheet (out/sin/fix/D/hands.png). */
+    sideways, the index finger straight out at Eve and the other three folded under it. TO_GOD: the forearm stays low and
+    forward, the same hand open, palm up and tipped to the rays, as if showing Him something: "You gave". Hands chosen on a sheet (out/sin/fix/D/hands.png). */
 const ARM_DOWN: ArmPose = {S: [99, -416], E: [160, -340], W: [168, -262], ang: 60, side: 1, kind: 'relaxed', opts: {roll: 120}};
 const AT_HER: ArmPose = {S: [99, -417], E: [188, -402], W: [264, -424], ang: -5, side: 1, kind: 'point', opts: {roll: 168}};
-const TO_GOD: ArmPose = {S: [99, -417], E: [181, -384], W: [226, -470], ang: -52, side: 1, kind: 'palmUp', opts: {roll: 208}};
-/** the hide shots share their ground: evening grass and worn earth, the bush's shadow and, out of it, the two long shadows */
-const HideGround: React.FC<{cam: Cam3; A: V3; E: V3; id: string; t: number; x0: number; x1: number}> = ({cam, A, E, id, t, x0, x1}) => { const dir: Pt = [-0.07, 1]; /* away from the rays, which stand behind them on the right */ return (<>
+const TO_GOD: ArmPose = {S: [99, -417], E: [178, -384], W: [246, -406], ang: -22, side: 1, kind: 'palmUp', opts: {roll: 234, curl: [6, 10, 14, 18]}, ww: 14.5};
+/** the hide shots share their ground: evening grass and worn earth, and the ONE long leafy shadow of the bush they stand in */
+const HideGround: React.FC<{cam: Cam3; id: string; t: number; x0: number; x1: number}> = ({cam, id, t, x0, x1}) => { const dir: Pt = [-0.07, 1]; /* away from the rays, which stand behind them on the right */ return (<>
   <Turf id={`${id}tf`} cam={cam} t={t} x={[HIDE[0] - 3.6, HIDE[0] + 3.6]} z={[HIDE[2] - 1.1, HIDE[2] + 6]} tone={T_EVE} seed={4} n={3000} h={0.13} lane={(x, z) => (z < BUSH_Z ? 0 : 0.55 * (1 - c01((Math.abs(x - HIDE[0]) - 1.1) / 0.9)))} />
-  <CastShade id={`${id}s`} cam={cam} dir={dir} r={2.4} dark={0.6} soft={5} who={[{who: 'adam', at: A}, {who: 'eve', at: E}]} bush={{x0, x1, z: BUSH_Z, h: 0.2}} />
+  {/* the big bush stands behind them and round them: its one leafy shadow swallows theirs, so no head stands out of it */}
+  <CastShade id={`${id}s`} cam={cam} dir={dir} r={2.4} dark={0.66} soft={5} who={[]} bush={{x0, x1, z: BUSH_Z, h: 0.56}} />
 </>); };
 /* the fingers open BEFORE the arm rises (the plans below): a single raised finger is never seen on the way up */
 /** the open hand has been held: from here the forearm swings back to Eve, and it points at her again when the cut comes */
@@ -570,7 +613,7 @@ const Shot36: React.FC<{t: number}> = ({t}) => {
   const seen = sm(W.blamed - 0.05, W.blamed + 0.25, t), low = sm(W.wife + 0.1, W.wifeEnd + 0.35, t), E: V3 = [E_UP[0] + 0.07 * sm(W.blamed, W.wife + 0.1, t), E_UP[1], E_UP[2]];
   const mid: V3 = [HIDE[0], 0, BUSH_Z + 0.12], look = eveningLook(0.3), {top, cutY} = hidePair(cam, A_UP, E, 88), foot = place(cam0, mid), H = hold(cam, cam0, mid);
   const out = sm(CUT[36] + 0.04, W.blamed + 0.2, t), up = sm(W.andGod - 0.14, W.god36 + 0.06, t), back = sm(SWING, CUT[37] - 0.03, t), jab = t > W.wife ? Math.exp(-(t - W.wife) * 7) * Math.sin((t - W.wife) * 16) : 0;
-  const a0 = up > 0 ? mixArm(AT_HER, TO_GOD, up - back, [16, -6], 0.4) : mixArm(ARM_DOWN, AT_HER, out, [22, 14], 0.5), arm: ArmPose = {...a0, W: [a0.W[0] + 4 * jab, a0.W[1] + jab], ...(up > 0 ? {opts: {...a0.opts, plan: [[0, 'point'], [W.andGod - 0.16, 'palmUp'], [SWING + 0.12, 'point']]}} : {})}, eyesUp = up - back;
+  const a0 = up > 0 ? mixArm(AT_HER, TO_GOD, up - back, [-6, 16], 0.4) : mixArm(ARM_DOWN, AT_HER, out, [22, 14], 0.5), arm: ArmPose = {...a0, W: [a0.W[0] + 4 * jab, a0.W[1] + jab], ...(up > 0 ? {opts: {...a0.opts, plan: [[0, 'point'], [W.andGod - 0.16, 'palmUp'], [SWING + 0.12, 'point']]}} : {})}, eyesUp = up - back;
   const people: SinP3[] = [
     adamAt(A_UP, 'leaves', t, () => ({arm, acting: [[-1, 'sad', 0.5], [W.andGod, 'worried', 0.65], [SWING + 0.1, 'sad', 0.5]], turn: lerp(-0.28, 0.12, eyesUp), pitch: lerp(0.3, -0.34, eyesUp), tilt: lerp(-3, 2, eyesUp), lookX: lerp(-0.5, 0.55, eyesUp), lookY: lerp(0.6, -0.8, eyesUp)}), {}, cutBelow('d36ca', cutY)),
     eveAt(E, 'leaves', t, () => ({acting: [[-1, 'afraid', 0.4], [W.blamed + 0.1, 'concern', 0.6], [W.wife + 0.15, 'sad', 0.6]], tense: 0.6 * seen, turn: lerp(lerp(-0.1, -0.34, seen), -0.08, low), pitch: lerp(0.06, 0.42, low), tilt: 2 + 3 * low,
@@ -579,10 +622,12 @@ const Shot36: React.FC<{t: number}> = ({t}) => {
   return (
     <SinStage t={t} cam={cam} look={look} seed="d36" people={people}
       set={<><Garden t={t} look={look} /><WarmPool at={RAY_STOP} r={[3.4, 3.4]} k={1} /><Shafts3D cam={cam} at={RAY_STOP} k={1} t={t} lean={15} w={3.0} h={16} /></>}
-      ground={<><HideGround cam={cam} A={A_UP} E={E} id="d36" t={t} x0={HIDE[0] - 1.8} x1={HIDE[0] + 1.9} /><FigBehind cam={cam} t={t} warm={0.3} /></>}
+      ground={<><HideGround cam={cam} id="d36" t={t} x0={HIDE[0] - 1.8} x1={HIDE[0] + 1.9} /><FigBehind cam={cam} t={t} warm={0.3} /></>}
       over={<g transform={H.tf}><BushFoot id="d36f" x0={-140} x1={1220} foot={foot.y} m={foot.ppm} t={t} /><Bush id="d36b" top={H.top(top)} x0={-140} x1={1220} bottom={foot.y - 0.15 * foot.ppm} leaf={0.2 * place(cam0, A_UP).ppm} look={look} t={t} warm={0.3} seed={6} /><BushFoot front id="d36g" x0={-140} x1={1220} foot={foot.y} m={foot.ppm} t={t} /></g>} />
   );
 };
+/** where she stands in his close shot, from him (x, z): only her hair and shoulder come into the picture, right of the finger */
+const E37: Pt = [1.36, 0.5];
 const phones = phonesJson as unknown as PhoneTrack;
 const ADAM_SAYS = makePhonemeMouth(phones, {from: W.the - 0.06, to: W.meEnd + 0.06});
 /** "THE WOMAN WHOM YOU GAVE TO BE WITH ME." His own words: his mouth moves on them, nobody else's. "The woman": his arm is level,
@@ -591,18 +636,21 @@ const ADAM_SAYS = makePhonemeMouth(phones, {from: W.the - 0.06, to: W.meEnd + 0.
 const Shot37: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[37]) / (CUT[38] - CUT[37])), hk = ADAM_BODY.heightK;
   // a single on the one who speaks: a real step in from the two-shot (4.5 m to 3.4 m), from 18 degrees further round. He stands left
-  // of the middle, so the arm that points at Eve (she stands beside him, out of the picture on the right) is whole.
-  const camAt = (k: number) => frameExact(0, [A_UP[0], EYE_A + A_UP[1], A_UP[2]], lerp(3.4, 3.3, k), 730, -30, 5, 34, 400) as Cam3, cam = camAt(ease(u)), H = hold(cam, camAt(0.5), A_UP);
+  // of the middle, so the arm that points at Eve (the edge of her is seen on the right) is whole.
+  const camAt = (k: number) => frameExact(0, [A_UP[0], EYE_A + A_UP[1], A_UP[2]], lerp(3.4, 3.3, k), 730, -30, 5, 34, 372) as Cam3, cam = camAt(ease(u)), H = hold(cam, camAt(0.5), A_UP);
   const look = eveningLook(0.3), pa = place(cam, A_UP), ca = collarY(pa, hk), un = pa.scale * hk;
   const open = sm(W.whom - 0.02, W.youGave + 0.06, t), sink = sm(W.toBe + 0.1, W.meEnd + 0.1, t), jab = t > W.woman ? Math.exp(-(t - W.woman) * 7) * Math.sin((t - W.woman) * 16) : 0;
-  const a0 = mixArm(AT_HER, TO_GOD, open, [16, -6], 0.4), // the shot opens on the very pose shot 36 ends on: the cut lies on a held gesture
+  const a0 = mixArm(AT_HER, TO_GOD, open, [-6, 16], 0.4), // the shot opens on the very pose shot 36 ends on: the cut lies on a held gesture
     a1 = sink > 0 ? mixArm(TO_GOD, ARM_DOWN, sink, [20, 10], 0.5) : a0, arm: ArmPose = {...a1, W: [a1.W[0] + 4 * jab, a1.W[1] + jab], opts: {...a1.opts, plan: [[0, 'point'], [W.whom - 0.04, 'palmUp'], [W.toBe + 0.35, 'relaxed']]}};
+  const E: V3 = [A_UP[0] + E37[0], E_UP[1], A_UP[2] + E37[1]], pe = place(cam, E), ce = collarY(pe, EVE_BODY.heightK);
   const upK = sm(W.whom + 0.04, W.gave, t) * (1 - sm(W.toBe + 0.05, W.withMe + 0.3, t));
   // the leaves are lower where his arm comes out over them
-  const armX = pa.x + 190 * un, top = (x: number) => ca - 6 + 9 * Math.sin(x * 0.016 + 1) + 6 * Math.sin(x * 0.041) + 66 * Math.exp(-(((x - armX) / (105 * un)) ** 4));
+  const armX = pa.x + 214 * un, top = (x: number) => lerp(ca, ce, sm(pe.x - 260, pe.x - 120, x)) - 6 + 9 * Math.sin(x * 0.016 + 1) + 6 * Math.sin(x * 0.041) + 92 * Math.exp(-(((x - armX) / (128 * un)) ** 4));
   const people: SinP3[] = [
     adamAt(A_UP, 'leaves', t, () => ({arm, says: ADAM_SAYS, acting: [[-1, 'sad', 0.5], [W.youGave - 0.1, 'worried', 0.7], [W.withMe, 'sad', 0.6]], turn: lerp(-0.28, 0.16, upK), pitch: lerp(0.3, -0.5, upK), tilt: lerp(-3, 3, upK),
       lookX: lerp(-0.5, 0.5, upK), lookY: lerp(0.6, -0.8, upK)}), {dim: 0.4 - 0.1 * upK}, cutBelow('d37ca', ca + 300)),
+    // the one his finger is meant for: only the edge of her, quiet and in the shade, her eyes down as shot 36 left them
+    eveAt(E, 'leaves', t, () => ({acting: [[-1, 'sad', 0.6]], turn: -0.08, pitch: 0.42, tilt: 5, lookX: 0, lookY: 0.9}), {dim: 0.62}, (p, el) => cutBelow('d37ce', ca + 300)(p, <g style={{filter: 'blur(2.2px)'}}>{el}</g>)),
   ];
   return (
     <SinStage t={t} cam={cam} look={look} seed="d37" people={people} close
@@ -618,19 +666,41 @@ const Shot37: React.FC<{t: number}> = ({t}) => {
 const NightWash: React.FC<{id: string; k?: number}> = ({id, k = 1}) => <g style={{mixBlendMode: 'multiply'}} opacity={k}><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5E7C96" /><stop offset="0.6" stopColor="#7C94A6" /><stop offset="1" stopColor="#6E8894" /></linearGradient></defs><rect width={1080} height={1920} fill={`url(#${id})`} /></g>;
 
 /* ============================================================================================================ SHOT 38 */
-/** HIS HAND HAS TAKEN A FOLD OF THE NEW GARMENT at the chest (the picture-left arm), as a person feels a new coat. */
-const FEEL: ArmPose = {S: [-97, -412], E: [-140, -332], W: [-70, -366], ang: -24, side: -1, kind: 'lateral', opts: {roll: -14}};
-/** the same hold, close: a little higher, so the hand and its cuff stand clear of the caption */
-const FEEL_UP: ArmPose = {...FEEL, E: [-142, -346], W: [-68, -392], ang: -28};
-/** HER HAND LIES ON HER OTHER SLEEVE, high on the arm (the picture-right arm across the breast, the thumb up). */
-const HUG: ArmPose = {S: [88, -410], E: [122, -326], W: [28, -340], ang: 200, side: 1, kind: 'rest', opts: {roll: 10}};
-const E_HANG = (sd: 1 | -1, out = 0): ArmPose => { const h = HANG(sd, out); return {...h, S: [sd * 88, -410], E: [sd * (108 + out), -318], W: [sd * (104 + out), -234]}; };
-/** the fold he holds: a small tent of cloth lifted off the chest at the hand, its creases running away from it (`k` 0..1) */
-const ClothFold: React.FC<{k: number; at: Pt}> = ({k, at: [x, y]}) => (k < 0.02 ? null : (
-  <g opacity={c01(k * 1.6)} fill="none" strokeLinecap="round">
-    <path d={`M ${x - 8} ${y} Q ${x + 14} ${y + 30 * k} ${x + 4} ${y + 84 * k} Q ${x + 24} ${y + 52 * k} ${x + 38} ${y + 40 * k} Q ${x + 16} ${y + 16} ${x - 8} ${y} Z`} fill={HIDE_SHADE} opacity={0.7} />
-    <path d={`M ${x - 8} ${y} Q ${x + 13} ${y + 30 * k} ${x + 4} ${y + 86 * k} M ${x - 6} ${y - 4} Q ${x + 18} ${y + 14 * k} ${x + 40} ${y + 42 * k} M ${x - 6} ${y - 10} Q ${x + 22} ${y - 12} ${x + 44} ${y - 24 * k}`} stroke="#8A6D41" strokeWidth={3.8} />
-  </g>));
+/** HIS HAND LIES OPEN ON THE HIDE at the chest (the picture-left arm): fingers together, the thumb up, as a man who has been given something. */
+const FEEL: ArmPose = {S: [-109, -408], E: [-146, -330], W: [-84, -360], ang: -14, side: -1, kind: 'rest', opts: {roll: 4}};
+/** the same, close: a little higher, so the hand stands clear of the caption */
+const FEEL_UP: ArmPose = {...FEEL, E: [-148, -342], W: [-84, -379], ang: -13};
+/** HER HAND LIES ON HER OTHER ARM (the picture-right arm across the breast, the thumb up). */
+const HUG: ArmPose = {S: [92, -406], E: [124, -326], W: [30, -338], ang: 200, side: 1, kind: 'rest', opts: {roll: 10}};
+const A_HANG = (out = 0): ArmPose => { const h = HANG(1, out); return {...h, S: [109, -408], E: [126 + out, -316], W: [122 + out, -232]}; };
+const E_HANG = (sd: 1 | -1, out = 0): ArmPose => { const h = HANG(sd, out); return {...h, S: [sd * 92, -406], E: [sd * (108 + out), -318], W: [sd * (104 + out), -234]}; };
+/** her hand come down: it rests low on the front of the hide, the elbow a little out */
+const E_REST: ArmPose = {S: [92, -406], E: [128, -308], W: [52, -284], ang: 193, side: 1, kind: 'rest', opts: {roll: 6}};
+/** two soft folds of the hide under the hand that lies on it */
+const SoftFolds: React.FC<{at: Pt}> = ({at: [x, y]}) => <g fill={TAN_SHADE} opacity={0.3}><path d={`M ${x - 6} ${y + 22} C ${x + 22} ${y + 44}, ${x + 34} ${y + 80}, ${x + 36} ${y + 128} C ${x + 22} ${y + 84}, ${x + 10} ${y + 52}, ${x - 6} ${y + 22} Z`} /><path d={`M ${x + 34} ${y + 6} C ${x + 66} ${y + 20}, ${x + 84} ${y + 50}, ${x + 92} ${y + 92} C ${x + 74} ${y + 56}, ${x + 56} ${y + 28}, ${x + 34} ${y + 6} Z`} /></g>;
+/** A TUNIC OF SKINS, FOLDED, LYING ON TWO FOREARMS (units of BODY; `w` half its width, `y` its lower side). `lift` 0..1: the corner on the picture's
+    right is drawn up out of the fold to the hand at `to`, at her shoulder, and the hide hangs from it. */
+const Folded: React.FC<{id: string; w: number; y: number; h: number; lift?: number; to?: Pt; seed?: number}> = ({id, w, y, h, lift = 0, to = [0, 0], seed = 0}) => {
+  const j = (i: number, a: number) => (h1(seed * 7 + i) - 0.5) * a, top = y - h, layer = (y0: number, y1: number, x0: number, x1: number, r: number) => `M ${x0 + r} ${f1(y0)} C ${x0 + r + 40} ${f1(y0 - 4)}, ${x1 - r - 40} ${f1(y0 + 3)}, ${x1 - r} ${f1(y0)} C ${f1(x1 + r * 0.5)} ${f1(y0)}, ${f1(x1 + r * 0.5)} ${f1(y1)}, ${x1 - r} ${f1(y1)} C ${x1 - r - 40} ${f1(y1 + 5)}, ${x0 + r + 40} ${f1(y1 + 4)}, ${x0 + r} ${f1(y1)} C ${f1(x0 - r * 0.5)} ${f1(y1)}, ${f1(x0 - r * 0.5)} ${f1(y0)}, ${x0 + r} ${f1(y0)} Z`;
+  const a = layer(y - h * 0.4, y, -w, w - 4, 14), b = layer(y - h * 0.72, y - h * 0.32, -w + 5, w, 14), c = layer(top, y - h * 0.62, -w + 2, w - 6, 12);
+  // the front flap: the hide's own uneven lower edge, folded over toward us, with the seam on it
+  const f0 = -w * 0.62, f1x = w * 0.3, fl: Pt[] = [[f0, top + 4], [f0 - 5, y - h * 0.4], [f0 + 6, y - h * 0.12 + j(1, 4)], [lerp(f0, f1x, 0.3), y - h * 0.2], [lerp(f0, f1x, 0.52), y - h * 0.06 + j(2, 4)], [lerp(f0, f1x, 0.78), y - h * 0.18], [f1x - 3, y - h * 0.1], [f1x + 3, y - h * 0.5], [f1x - 2, top + 4]];
+  const up: Pt = [lerp(w * 0.62, to[0], 1), to[1]], hang: Pt[] = [[-w * 0.3, top + 6], [lerp(0, up[0] * 0.35, 1), lerp(top, (top + up[1]) / 2 + 12, lift)], [up[0] - 26, up[1] + 6], [up[0], up[1] - 8], [up[0] + 18, up[1] + 10], [w + 2, lerp(top + 14, (top + up[1]) / 2 + 26, lift)], [w - 2, y - h * 0.2], [w * 0.62, y - h * 0.08 + 5], [w * 0.34, y - h * 0.22], [0, y - h * 0.3]];
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <defs><clipPath id={`${id}fc`}><path d={`${crv(fl)} Z`} /></clipPath><clipPath id={`${id}hc`}><path d={`${crv(hang)} Z`} /></clipPath></defs>
+      {[a, b, c].map((d, i) => <g key={i}><path d={d} fill={['#8E6B3E', '#A27C4B', '#C39C68'][i]} stroke={INK} strokeWidth={6.6} /></g>)}
+      <path d={`M ${-w + 20} ${f1(y - h * 0.12)} L ${w - 26} ${f1(y - h * 0.12)} M ${-w + 22} ${f1(y - h * 0.46)} L ${w - 22} ${f1(y - h * 0.46)}`} stroke={TAN_EDGE} strokeWidth={4} opacity={0.5} fill="none" />
+      {lift < 0.03 && <g><path d={`${crv(fl)} Z`} fill={TAN} stroke={INK} strokeWidth={6.6} /><g clipPath={`url(#${id}fc)`}><path d={crv(fl.slice(1, 8))} fill="none" stroke={TAN_EDGE} strokeWidth={14} opacity={0.85} /><Seam p={[[lerp(f0, f1x, 0.62), top], [lerp(f0, f1x, 0.6), y]]} step={15} /></g></g>}
+      {lift >= 0.03 && <g><path d={`${crv(hang)} Z`} fill={TAN} stroke={INK} strokeWidth={6.6} /><g clipPath={`url(#${id}hc)`}>
+        <path d={`M ${f1(up[0] - 6)} ${f1(up[1])} C ${f1(up[0] - 8)} ${f1(up[1] + 40)}, ${f1(w * 0.5)} ${f1(top + 20)}, ${f1(w * 0.4)} ${f1(y)} L ${f1(w * 0.62)} ${f1(y)} C ${f1(w * 0.7)} ${f1(top + 20)}, ${f1(up[0] + 2)} ${f1(up[1] + 40)}, ${f1(up[0] + 2)} ${f1(up[1])} Z`} fill={TAN_SHADE} opacity={0.4} />
+        <path d={crv(hang.slice(5))} fill="none" stroke={TAN_EDGE} strokeWidth={14} opacity={0.85} /><Seam p={[[up[0] * 0.5, up[1]], [w * 0.2, top + 10], [w * 0.16, y]]} step={15} /></g></g>}
+    </g>
+  );
+};
+/** the two forearms that carry it: out of the leaves, palms up under the hide, the thumbs toward us */
+const CARRY = (who: Who, sd: 1 | -1, y: number): ArmPose => { const k = who === 'eve' ? 0.86 : 1; return {S: [sd * 122 * k, y + 78], E: [sd * 120 * k, y + 34], W: [sd * 82 * k, y + 13], ang: sd > 0 ? 187 : -7, side: sd, kind: 'palmUp', opts: {roll: 104}, ww: 14}; };
+const EVE_LIFT0: ArmPose = {S: [134, -256], E: [126, -306], W: [88, -346], ang: 236, side: 1, kind: 'fist', opts: {roll: 14}}, EVE_LIFT1: ArmPose = {S: [134, -256], E: [136, -326], W: [106, -382], ang: 244, side: 1, kind: 'fist', opts: {roll: 14}};
 /** THE LIGHT COMES DOWN ON THEM: the drawing above the line `y` is lit, what is still below it lies in the evening's shade */
 const LightDown: React.FC<{id: string; y: number; from?: number; children: React.ReactNode}> = ({id, y, from = 0.6, children}) => (y > 2100 ? <>{children}</> : (
   <g>
@@ -640,42 +710,43 @@ const LightDown: React.FC<{id: string; y: number; from?: number; children: React
   </g>));
 /** the whole picture of the clothed two leans a little about the feet (no two people stand on the same plumb line) */
 const leanAt = (p: PP, deg: number, el: React.ReactNode) => <g transform={`rotate(${deg.toFixed(2)} ${f1(p.x)} ${f1(p.y)})`}>{el}</g>;
-/** TUNICS OF SKIN (Genesis 3:21). The first full-length sight of them, out in front of the bush. As the shot opens the broad rays
-    come DOWN on them, from the crown to the hem, and both look down at what they wear: his hand has closed on a fold of the
-    hide at his chest, hers goes over the sleeve of her other arm. Then she looks up into the light, and he after her. */
+/** GOD CLOTHED THEM (Genesis 3:21): THE GIVING. The two still stand behind the fig bush with bare shoulders. The broad rays come down on
+    them from above, and in that light each has a folded tunic of skins lying on both forearms: it has just been laid there. He
+    who gives is not drawn: only the light. They look down at it, then up into the light, she first; she draws the corner of
+    hers up to her shoulder, he lifts his to his chest. The next shot shows them wearing it. */
 const Shot38: React.FC<{t: number}> = ({t}) => {
-  const u = c01((t - CUT[38]) / (CUT[39] - CUT[38]));
-  const cam = frameExact(0, [(A_OUT[0] + E_OUT[0]) / 2 - 0.07, EYE_A, (A_OUT[2] + E_OUT[2]) / 2], lerp(4.16, 4.06, ease(u)), 560, 0, 2, 34, 500) as Cam3;
-  const fall = sm(CUT[38] - 0.12, CUT[38] + 0.62, t), yL = lerp(120, 1800, fall), k = 0.25 + 0.75 * fall;
-  const look = eveningLook(0.34 + 0.24 * fall), pa = place(cam, A_OUT), pe = place(cam, E_OUT), rp = place(cam, [RAY_NEAR[0], 0, RAY_NEAR[1]]);
-  // he rubs the fold between his fingers; her hand goes slowly up the sleeve
-  const rub = 0.5 - 0.5 * Math.cos((t - CUT[38]) * 5.2), go = sm(CUT[38] - 0.1, W.anyway + 0.2, t), upE = sm(W.them, W.anyway + 0.25, t), upA = sm(W.anyway + 0.05, CUT[39] + 0.1, t);
-  const feel: ArmPose = {...FEEL, W: [FEEL.W[0] + 3 * rub, FEEL.W[1] - 5 * rub]}, hug: ArmPose = {...HUG, W: [HUG.W[0] + 3 * go, lerp(-318, -346, go)], ang: lerp(192, 204, go)};
-  const sh = shadowOf(KEY_LOW, 1), lit = (0.5 + 0.25 * u) * fall;
+  const u = c01((t - CUT[38]) / (CUT[39] - CUT[38])), hkA = ADAM_BODY.heightK, hkE = EVE_BODY.heightK;
+  const mid: V3 = [HIDE[0], 0, BUSH_Z + 0.12], A: V3 = [HIDE[0] - 0.46, A_UP[1], A_UP[2]], E: V3 = [HIDE[0] + 0.46, E_UP[1] - 0.02, E_UP[2] + 0.1];
+  const camAt = (k: number) => frameExact(0, [(A[0] + E[0]) / 2, EYE_A + A[1], (A[2] + E[2]) / 2], lerp(3.5, 3.4, k), 566, 0, 4, 34, 500) as Cam3, cam = camAt(ease(u)), cam0 = camAt(0.5), foot = place(cam0, mid), H = hold(cam, cam0, mid);
+  const fall = sm(CUT[38] - 0.3, CUT[38] + 0.6, t), yL = lerp(300, 1500, fall), look = eveningLook(0.36 + 0.22 * fall), pa = place(cam, A), pe = place(cam, E), rp = place(cam, [HIDE[0] + 0.1, 0, HIDE[2] + 0.4]);
+  // her hand has the corner of the hide and draws it up; he lifts his a little nearer; the eyes go up before the heads
+  const draw = sm(W.clothed - 0.12, W.anyway + 0.06, t), hold38 = sm(W.anyway - 0.11, W.anyway + 0.34, t), upE = sm(W.them + 0.12, W.anyway + 0.3, t), upA = sm(W.anyway + 0.05, CUT[39] + 0.1, t);
+  const yA = -322 - 7 * hold38, yE = -318, corner = mixArm(EVE_LIFT0, EVE_LIFT1, draw, [10, 0], 0.5), grip: Pt = [corner.W[0] + 42 * Math.cos(corner.ang * D2R), corner.W[1] + 42 * Math.sin(corner.ang * D2R)];
+  const unA = pa.scale * hkA, unE = pe.scale * hkE, lit = (0.55 + 0.25 * u) * fall;
+  // the leaves stand up to the elbows and leave the hides and the hands free
+  const line = (x: number, p: PP, un: number, w: number) => p.y - (286 + 56 * ease((Math.abs(x - p.x) / un - w) / 46)) * un;
+  const top = (x: number) => lerp(line(x, pa, unA, 104), Math.min(line(x, pe, unE, 88), pe.y - (286 + 32 * ease(((x - pe.x) / unE - 4) / 40)) * unE), sm(pa.x + 150 * unA, pe.x - 140 * unE, x)) + 5 * Math.sin(x * 0.023 + 1) + 5 * Math.sin(x * 0.011 + 2);
+  const cutY = Math.max(collarY(pa, hkA), collarY(pe, hkE)) + 220;
+  const over = (who: Who, y: number, w: number, k: number, l: ArmPose, r: ArmPose | null) => <g><Folded id={`d38${who}`} w={w} y={y} h={who === 'eve' ? 76 : 82} seed={who === 'eve' ? 3 : 8} lift={k} to={grip} />{bareArm(`d38${who}l`, who, t, l)}{r && bareArm(`d38${who}r`, who, t, r)}</g>;
   const people: SinP3[] = [
-    adamAt(A_OUT, 'tunic', t, () => ({l: feel, r: HANG(1, 4), cloth: <ClothFold k={0.8 + 0.2 * rub} at={[feel.W[0] + 52, feel.W[1] - 18]} />, acting: [[-1, 'concern', 0.35], [W.anyway, 'wonder', 0.45]], turn: lerp(-0.14, 0.14, upA), pitch: lerp(0.5, -0.26, upA), tilt: lerp(-4, 2, upA), lookX: lerp(-0.15, 0.4, upA), lookY: lerp(1, -0.7, upA), eyesClosed: 0.34 * (1 - upA)}), {dim: 0.3},
-      (p, el) => leanAt(p, -0.8, <LightDown id="d38la" y={yL}><InRays id="d38ra" x={rp.x} y={pa.y} ang={18} w={3.4 * rp.ppm} k={lit} t={t}>{el}</InRays></LightDown>)),
-    eveAt(E_OUT, 'tunic', t, () => ({r: hug, l: E_HANG(-1, 2), hairRim: 0.7 * fall, acting: [[-1, 'concern', 0.3], [W.them, 'wonder', 0.4]], turn: lerp(-0.22, 0.2, upE), pitch: lerp(0.5, -0.34, upE), tilt: lerp(-5, 4, upE), lookX: lerp(-0.4, 0.4, upE), lookY: lerp(1, -0.75, upE), eyesClosed: 0.34 * (1 - upE)}), {dim: 0.3},
-      (p, el) => leanAt(p, 1.2, <LightDown id="d38le" y={yL - 60}><InRays id="d38re" x={rp.x} y={pe.y} ang={18} w={3.4 * rp.ppm} k={lit} t={t}>{el}</InRays></LightDown>)),
+    adamAt(A, 'leaves', t, () => ({over: over('adam', yA, 122, 0, CARRY('adam', -1, yA), CARRY('adam', 1, yA)), acting: [[-1, 'concern', 0.35], [W.anyway, 'wonder', 0.45]], turn: lerp(-0.06, 0.14, upA), pitch: lerp(0.5, -0.3, upA), tilt: lerp(-4, 2, upA), lookX: lerp(0, 0.35, upA), lookY: lerp(1, -0.75, upA), eyesClosed: 0.26 * (1 - upA)}), {dim: 0.24},
+      (p, el) => cutBelow('d38ca', cutY)(p, <LightDown id="d38la" y={yL}><InRays id="d38ra" x={rp.x} y={pa.y} ang={16} w={3.0 * rp.ppm} k={lit} t={t}>{el}</InRays></LightDown>)),
+    eveAt(E, 'leaves', t, () => ({over: over('eve', yE, 106, 0.04 + 0.96 * draw, CARRY('eve', -1, yE), null), front: bareArm('d38evec', 'eve', t, corner), hairRim: 0.7 * fall, acting: [[-1, 'concern', 0.3], [W.them, 'wonder', 0.4]], turn: lerp(-0.1, 0.14, upE), pitch: lerp(0.5, -0.36, upE), tilt: lerp(-4, 4, upE), lookX: lerp(0, 0.3, upE), lookY: lerp(1, -0.8, upE), eyesClosed: 0.26 * (1 - upE)}), {dim: 0.24},
+      (p, el) => cutBelow('d38ce', cutY)(p, <LightDown id="d38le" y={yL - 40}><InRays id="d38re" x={rp.x} y={pe.y} ang={16} w={3.0 * rp.ppm} k={lit} t={t}>{el}</InRays></LightDown>)),
   ];
   return (
     <SinStage t={t} cam={cam} look={look} seed="d38" people={people}
-      set={<><Garden t={t} look={look} /><Shafts3D cam={cam} at={RAY_NEAR} k={k} t={t} lean={16 + 2 * Math.sin(t * 0.9)} w={3.4} h={16} /></>}
-      ground={<>
-        <FigBehind cam={cam} t={t} warm={0.45} />
-        <Turf id="d38t" cam={cam} t={t} x={[HIDE[0] - 2.6, HIDE[0] + 2.8]} z={[HIDE[2] + 0.2, HIDE[2] + 6.2]} tone={toneMix(T_EVE, T_WARM, 0.35 + 0.65 * fall)} seed={6} n={1150} h={0.12} />
-        <Glow id="d38w" x={rp.x} y={rp.y + 40} rx={2.1 * rp.ppm} ry={0.36 * rp.ppm} k={0.55 * fall} />
-        <CastShade id="d38s" cam={cam} dir={sh.dir} r={sh.len} dark={0.26 + 0.26 * fall} soft={4} who={[{who: 'adam', at: A_OUT, robe: true}, {who: 'eve', at: E_OUT, robe: true}]} />
-      </>}
-      over={<HemGrass at={[pa, pe]} t={t} warm={0.3 + 0.7 * fall} />}>
+      set={<><Garden t={t} look={look} /><WarmPool at={RAY_STOP} r={[3.4, 3.4]} k={1} /><Shafts3D cam={cam} at={[HIDE[0] + 0.1, HIDE[2] - 0.9]} k={0.4 + 0.6 * fall} t={t} lean={16} w={3.2} h={16} /></>}
+      ground={<><HideGround cam={cam} id="d38" t={t} x0={HIDE[0] - 1.8} x1={HIDE[0] + 1.9} /><FigBehind cam={cam} t={t} warm={0.3 + 0.35 * fall} /></>}
+      over={<><g transform={H.tf}><BushFoot id="d38f" x0={-140} x1={1220} foot={foot.y} m={foot.ppm} t={t} /><Bush id="d38b" top={H.top(top)} x0={-140} x1={1220} bottom={foot.y - 0.15 * foot.ppm} leaf={0.17 * place(cam0, A).ppm} look={look} t={t} warm={0.6} seed={6} /><BushFoot front id="d38g" x0={-140} x1={1220} foot={foot.y} m={foot.ppm} t={t} /></g><Rays id="d38o" x={rp.x} y={rp.y} ang={16} w={3.0 * rp.ppm} n={4} k={0.2 * fall} t={t} look={look} blur={18} /></>}>
       <Label text="GENESIS 3:21" at={W.clothed - 0.05} until={CUT[39]} x={540} y={292} t={t} />
     </SinStage>
   );
 };
 /** the grass they stand IN: tufts in front of each hem and of the bare feet, rooted a little nearer to us than the feet are */
-const HemGrass: React.FC<{at: (PP & {ppm: number})[]; t: number; warm: number; gold?: number}> = ({at: ps, t, warm, gold = 0}) => { const c = toneMix(toneMix(T_EVE, T_WARM, warm), T_GOLD, gold); return <g>{ps.map((p, i) => <g key={i}>
-  <FootGrass x0={p.x - 0.44 * p.ppm} x1={p.x + 0.44 * p.ppm} y={p.y + 0.045 * p.ppm} h={0.2 * p.ppm} tone={[c[3], c[4]]} t={t} seed={11 + i * 7} dense={1.25} ink={p.ppm > 300 ? 1.4 : 0} />
-  <FootGrass x0={p.x - 0.62 * p.ppm} x1={p.x + 0.6 * p.ppm} y={p.y + 0.085 * p.ppm} h={0.13 * p.ppm} tone={[c[3], c[4]]} t={t} seed={23 + i * 5} dense={0.8} ink={p.ppm > 300 ? 1.2 : 0} />
+const HemGrass: React.FC<{at: (PP & {ppm: number})[]; t: number; warm: number; gold?: number}> = ({at: ps, t, warm, gold = 0}) => { const c0 = toneMix(toneMix(T_EVE, T_WARM, warm), T_GOLD, gold), c = [...c0.slice(0, 3), hexMix(c0[3], c0[4], 0.38), c0[4]]; return <g>{ps.map((p, i) => <g key={i}>
+  <FootGrass x0={p.x - 0.5 * p.ppm} x1={p.x + 0.5 * p.ppm} y={p.y + 0.05 * p.ppm} h={0.12 * p.ppm} tone={[c[3], c[4]]} t={t} seed={11 + i * 7} dense={0.5} ink={p.ppm > 300 ? 1.4 : 0} />
+  <FootGrass x0={p.x - 0.62 * p.ppm} x1={p.x + 0.6 * p.ppm} y={p.y + 0.1 * p.ppm} h={0.1 * p.ppm} tone={[c[3], c[4]]} t={t} seed={23 + i * 5} dense={0.5} ink={p.ppm > 300 ? 1.2 : 0} />
 </g>)}</g>; };
 
 /* ============================================================================================================ SHOT 39 */
@@ -690,17 +761,17 @@ const K_END: V3 = (() => { const v = [0.42, 0.8, 0.42], l = Math.hypot(v[0], v[1
 const keyAt = (g: number): V3 => { const a = KEY_LOW, b = K_END, la = Math.hypot(a[0], a[1], a[2]), d = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / la, om = Math.acos(Math.max(-1, Math.min(1, d))), s0 = Math.sin((1 - g) * om) / Math.sin(om), s1 = Math.sin(g * om) / Math.sin(om); return [s0 * a[0] / la + s1 * b[0], s0 * a[1] / la + s1 * b[1], s0 * a[2] / la + s1 * b[2]]; };
 const Shot39: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[39]) / (CUT[40] - CUT[39])), g = lightGo(t), key = keyAt(g);
-  const cam = frameExact(0, [A_OUT[0], 1.62, A_OUT[2]], lerp(9, 8.7, ease(u)), 440, 0, 14, 44, 540) as Cam3;
+  const cam = frameExact(0, [A_OUT[0], 1.62, A_OUT[2]], lerp(7.5, 7.2, ease(u)), 440, 0, 14, 44, 540) as Cam3;
   const look = toDawn(eveningLook(0.55 + 0.35 * g, key), key, 0.35 * g), pa = place(cam, A_OUT);
   const pe = place(cam, E_OUT), sh = shadowOf(key, 1, 3.4);
   // the rays walk over them: from behind the two to in front of them, on the side the light is on
   const rayAt: Pt = bez2(RAY_NEAR, [A_OUT[0] + 2.2, A_OUT[2] - 0.2], [A_OUT[0] + 1.5, A_OUT[2] + 2.0], g), pool: Pt = bez2([RAY_NEAR[0], RAY_NEAR[1] + 0.4], [A_OUT[0] + 0.8, A_OUT[2]], [A_OUT[0] + 0.3, A_OUT[2] + 0.9], g), rq = place(cam, [rayAt[0], 0, rayAt[1]]);
-  // his hand keeps the fold; hers comes down off the sleeve and hangs; his head comes up after hers
+  // his hand lies open on the hide; hers comes down off the other arm and rests on the front of the tunic; his head comes up after hers
   const dnE = sm(CUT[39] + 0.2, CUT[39] + 1.1, t), upA = sm(W.never - 0.2, W.sin, t);
   const people: SinP3[] = [
-    adamAt(A_OUT, 'tunic', t, () => ({l: FEEL, r: HANG(1, 4), cloth: <ClothFold k={0.9} at={[FEEL.W[0] + 52, FEEL.W[1] - 18]} />, acting: [[-1, 'concern', 0.35]], turn: lerp(0.14, 0.22, g), pitch: lerp(0.1, -0.2, upA), tilt: lerp(0, 2, upA), lookX: 0.4, lookY: lerp(0.1, -0.6, upA)}), {dim: 0.36 - 0.3 * g},
+    adamAt(A_OUT, 'tunic', t, () => ({l: FEEL, r: A_HANG(4), hip: -0.9, cloth: <SoftFolds at={FEEL.W} />, acting: [[-1, 'concern', 0.35]], turn: lerp(0.14, 0.22, g), pitch: lerp(0.1, -0.2, upA), tilt: lerp(0, 2, upA), lookX: 0.4, lookY: lerp(0.1, -0.6, upA)}), {dim: 0.36 - 0.3 * g},
       (p, el) => leanAt(p, -0.8, <InRays id="d39ra" x={rq.x} y={pa.y + 20} ang={lerp(16, 26, g)} w={3.2 * rq.ppm} k={0.5 + 0.4 * g} t={t} blur={12}>{el}</InRays>)),
-    eveAt(E_OUT, 'tunic', t, () => ({r: mixArm(HUG, E_HANG(1, 6), dnE, [22, 0], 0.5), l: E_HANG(-1, 2), hairRim: 0.6 + 0.4 * g, acting: [[-1, 'wonder', 0.3]], turn: lerp(0.2, -0.1, g), pitch: lerp(-0.3, -0.24, g), tilt: lerp(4, -4, g), lookX: lerp(0.4, 0.2, g), lookY: -0.5}), {dim: 0.36 - 0.3 * g},
+    eveAt(E_OUT, 'tunic', t, () => ({r: mixArm(HUG, E_REST, dnE, [14, 0], 0.5), l: E_HANG(-1, 2), hip: 0.75, hairRim: 0.6 + 0.4 * g, acting: [[-1, 'wonder', 0.3]], turn: lerp(0.2, -0.1, g), pitch: lerp(-0.3, -0.24, g), tilt: lerp(4, -4, g), lookX: lerp(0.4, 0.2, g), lookY: -0.5}), {dim: 0.36 - 0.3 * g},
       (p, el) => leanAt(p, 1.2, <InRays id="d39re" x={rq.x} y={pa.y + 20} ang={lerp(16, 26, g)} w={3.2 * rq.ppm} k={0.5 + 0.4 * g} t={t} blur={12}>{el}</InRays>)),
   ];
   const po = place(cam, [pool[0], 0, pool[1]]);
@@ -717,18 +788,26 @@ const Shot39: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+/** small white and gold flowers in the grass at his side: each at its own place in the world, a fixed number of them */
+const Meadow: React.FC<{id: string; cam: Cam3; t: number}> = ({cam, t}) => <g>{Array.from({length: 26}, (_, i) => { const sd = i % 2 ? 1 : -1, q = place(cam, [A_OUT[0] + sd * (0.42 + 0.5 * h1(i * 3.7)), 0, A_OUT[2] - 1.35 + 1.5 * (i / 26)]), r = q.ppm * (0.017 + 0.009 * h1(i * 5.3)), sw = Math.sin(t * 1.3 + i) * 3, top = q.y - q.ppm * (0.1 + 0.08 * h1(i * 2.1)); return (
+  <g key={i}><path d={`M ${f1(q.x)} ${f1(q.y)} Q ${f1(q.x + 4)} ${f1((q.y + top) / 2)} ${f1(q.x + sw)} ${f1(top)}`} stroke="#4A6A28" strokeWidth={3.4} fill="none" strokeLinecap="round" />
+    {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx={q.x + sw + Math.cos((a + i * 20) * D2R) * r * 0.75} cy={top + Math.sin((a + i * 20) * D2R) * r * 0.6} rx={r * 0.62} ry={r * 0.52} fill={i % 3 ? '#F6EFD8' : '#F2C94E'} stroke="#7A6A3A" strokeWidth={1.4} />)}
+    <circle cx={q.x + sw} cy={top} r={r * 0.36} fill={i % 3 ? '#E0A92E' : '#A8701E'} /></g>); })}</g>;
+/** a few grains of dust that drift in the rays, only where the rays are */
+const Motes: React.FC<{t: number; k: number; x: number; ang: number}> = ({t, k, x, ang}) => <g fill="#FFF0BE" opacity={0.75 * k}>{Array.from({length: 18}, (_, i) => { const y = 260 + 900 * h1(i * 7.1) + 26 * Math.sin(t * 0.5 + i), dx = (h1(i * 3.3) - 0.35) * 620; return <circle key={i} cx={x + Math.tan(ang * D2R) * (1500 - y) + dx + 12 * Math.sin(t * 0.7 + i * 2)} cy={y} r={2.4 + 3 * h1(i * 1.7)} opacity={0.35 + 0.5 * h1(i * 9.1)} />; })}</g>;
+
 /* ============================================================================================================ SHOT 40 */
 /** FOUND. Adam close, in the middle of the picture. The rays are a step away from him on the right; as "looking for us" is said they
     come the last way over the grass TO him and lie on him, from his shoulder to his face, and his face lifts to them: the eyes
-    first, then the head. His hand still holds the fold of the garment. He is still rising at the cut. */
+    first, then the head. His open hand still lies on the garment. He is still rising at the cut. */
 const Shot40: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[40]) / (CUT[41] - CUT[40])), key = keyAt(1);
   const cam = frameExact(0, [A_OUT[0], EYE_A, A_OUT[2]], lerp(2.2, 2.12, u), 618, 0, 0, 34, 518) as Cam3;
   const come = sm(CUT[40] - 0.12, W.us + 0.04, t), look = toDawn(eveningLook(0.9 + 0.1 * u, key), key, 0.35 + 0.35 * ease(u)), pa = place(cam, A_OUT);
   const eyes = sm(CUT[40] + 0.1, CUT[40] + 0.4, t), head = sm(CUT[40] + 0.22, CUT[41] + 0.2, t), rx = lerp(1360, pa.x + 30, come), ang = lerp(31, 24, come);
-  const people: SinP3[] = [adamAt(A_OUT, 'tunic', t, () => ({l: FEEL_UP, r: HANG(1, 2), cloth: <ClothFold k={0.9} at={[FEEL_UP.W[0] + 50, FEEL_UP.W[1] - 22]} />, acting: [[-1, 'wonder', 0.45]], turn: lerp(0.04, 0.24, head), pitch: lerp(0.45, -0.6, head), tilt: lerp(-2, 3, head),
+  const people: SinP3[] = [adamAt(A_OUT, 'tunic', t, () => ({l: FEEL_UP, r: A_HANG(2), hip: -0.9, cloth: <SoftFolds at={FEEL_UP.W} />, acting: [[-1, 'wonder', 0.45]], turn: lerp(0.04, 0.24, head), pitch: lerp(0.45, -0.6, head), tilt: lerp(-2, 3, head),
     lookX: lerp(0, 0.45, eyes), lookY: lerp(0.9, -0.9, eyes), headOffset: [2 * head, -5 * head]}), {dim: 0.2 - 0.18 * come},
-    (_p, el) => <g><g style={{filter: 'brightness(0.9)'}}><InRays id="d40r" x={rx - Math.tan(ang * D2R) * 420} y={1920} ang={ang} w={900} k={0.4 + 0.6 * come} t={t} blur={30}>{el}</InRays></g><defs><linearGradient id="d40lg" gradientUnits="userSpaceOnUse" x1={rx - 640} y1={0} x2={rx - 280} y2={140}><stop offset="0" stopColor="#000" /><stop offset="1" stopColor="#fff" /></linearGradient><mask id="d40lm" maskUnits="userSpaceOnUse" x={-200} y={-200} width={1480} height={2400}><rect x={-200} y={-200} width={1480} height={2400} fill="url(#d40lg)" /></mask></defs><g mask="url(#d40lm)"><InRays id="d40q" x={rx - Math.tan(ang * D2R) * 420} y={1920} ang={ang} w={900} k={0.4 + 0.6 * come} t={t} blur={30}>{el}</InRays></g></g>)];
+    (_p, el) => <g><g style={{filter: 'brightness(0.94)'}}><InRays id="d40r" x={rx - Math.tan(ang * D2R) * 420} y={1920} ang={ang} w={900} k={0.4 + 0.85 * come} t={t} blur={30}>{el}</InRays></g><defs><linearGradient id="d40lg" gradientUnits="userSpaceOnUse" x1={rx - 640} y1={0} x2={rx - 280} y2={140}><stop offset="0" stopColor="#000" /><stop offset="1" stopColor="#fff" /></linearGradient><mask id="d40lm" maskUnits="userSpaceOnUse" x={-200} y={-200} width={1480} height={2400}><rect x={-200} y={-200} width={1480} height={2400} fill="url(#d40lg)" /></mask></defs><g mask="url(#d40lm)"><InRays id="d40q" x={rx - Math.tan(ang * D2R) * 420} y={1920} ang={ang} w={900} k={0.4 + 0.85 * come} t={t} blur={30}>{el}</InRays></g></g>)];
   return (
     <AbsoluteFill>
       <SinStage t={t} cam={cam} look={look} seed="d40" people={people} close
@@ -736,9 +815,13 @@ const Shot40: React.FC<{t: number}> = ({t}) => {
         ground={<>
           <FigBehind cam={cam} t={t} warm={1} />
           <Turf id="d40t" cam={cam} t={t} x={[A_OUT[0] - 2.4, A_OUT[0] + 2.4]} z={[HIDE[2] + 0.2, A_OUT[2] + 1]} tone={T_GOLD} seed={6} n={420} h={0.13} />
-          <Rays id="d40g" x={rx + 40} y={1760} ang={ang} w={1050} n={5} k={0.95} t={t} color="#FFDC8C" />
+          <defs><linearGradient id="d40gg" x1="1" y1="0" x2="0.15" y2="0.75"><stop offset="0" stopColor="#FFC247" /><stop offset="0.55" stopColor="#D9A23A" stopOpacity={0.45} /><stop offset="1" stopColor="#D9A23A" stopOpacity={0} /></linearGradient></defs>
+          <rect x={-60} y={-60} width={1200} height={2040} fill="url(#d40gg)" opacity={0.2 + 0.3 * come} style={{mixBlendMode: 'soft-light'}} />
+          <Rays id="d40g" x={rx + 40} y={1760} ang={ang} w={1050} n={5} k={0.95} t={t} color="#FFD27A" />
+          <Meadow id="d40m" cam={cam} t={t} />
+          <Motes t={t} k={come} x={rx} ang={ang} />
         </>}
-        over={<Rays id="d40o" x={rx + 40} y={1760} ang={ang} w={1050} n={5} k={0.16 + 0.12 * come} t={t} color="#FFF2C4" />} />
+        over={<><Rays id="d40o" x={rx + 40} y={1760} ang={ang} w={1050} n={5} k={0.14 + 0.18 * come} t={t} color="#FFE3A2" /><LeafMass x={70} y={10} rx={330} ry={150} leaf={118} t={t} seed={9} css={`${leafCss(1, 0.62)} blur(4px)`} /></>} />
       {/* the stage darkens the bottom of every picture; here his hand hangs in it and went three shades darker than his face. This gives the brightness back (brightness only: the hue of the skin stays) */}
       <AbsoluteFill style={{mixBlendMode: 'color-dodge', background: 'linear-gradient(to bottom, #000 0%, #000 70%, #484848 80%, #626262 87%, #6A6A6A 100%)'}} />
     </AbsoluteFill>

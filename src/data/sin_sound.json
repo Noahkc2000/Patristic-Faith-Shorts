@@ -8,13 +8,25 @@
  "cues": [
   {
    "id": "leaf",
-   "at": 6.72,
-   "t": 6.76,
+   "at": 6.8,
+   "t": 6.8,
    "slot": "leafturn",
    "db": 11,
    "dur": 0.5,
    "fo": 0.2,
    "seen": "shot 2: one leaf by the still hand turns over"
+  },
+  {
+   "id": "drop",
+   "at": 9.2,
+   "t": 9.2,
+   "slot": "drop",
+   "db": 20,
+   "dur": 0.16,
+   "fi": 0.004,
+   "fo": 0.08,
+   "pan": 0.1,
+   "seen": "shot 3: the one drop of juice lands beside the bitten fruit, on the word \"exactly\""
   },
   {
    "id": "birdsUp",
@@ -105,8 +117,8 @@
   },
   {
    "id": "drawBack",
-   "at": 37.1,
-   "t": 37.1,
+   "at": 37.13333333333333,
+   "t": 37.13333333333333,
    "slot": "scales",
    "n": 2,
    "from": 0.2,
@@ -119,8 +131,8 @@
   },
   {
    "id": "handUp",
-   "at": 37.53333333333333,
-   "t": 37.53333333333333,
+   "at": 37.43333333333333,
+   "t": 37.43333333333333,
    "slot": "handleaf",
    "n": 1,
    "db": 13,
@@ -152,8 +164,8 @@
   },
   {
    "id": "adamHand",
-   "at": 41.36666666666667,
-   "t": 41.36666666666667,
+   "at": 41.43333333333333,
+   "t": 41.43333333333333,
    "slot": "handleaf",
    "n": 2,
    "db": 20,
@@ -184,7 +196,7 @@
    "fi": 0.04,
    "fo": 0.18,
    "pan": -0.1,
-   "seen": "shot 19: Eve's arms come up out of the leaves and cross over her chest"
+   "seen": "shot 19: Eve's arms come up out of the leaves and close round her (she holds herself)"
   },
   {
    "id": "armsAdam",
@@ -197,7 +209,33 @@
    "fi": 0.04,
    "fo": 0.18,
    "pan": 0.1,
-   "seen": "shot 19: Adam's arms come up out of the leaves and cross over his chest"
+   "seen": "shot 19: Adam's arms come up out of the leaves and close round him (he holds himself)"
+  },
+  {
+   "id": "runIn1",
+   "at": 49.166666666666664,
+   "t": 49.166666666666664,
+   "slot": "step.run",
+   "n": 1,
+   "db": 15,
+   "dur": 0.3,
+   "fi": 0.006,
+   "fo": 0.14,
+   "pan": 0.3,
+   "seen": "shot 20: Eve runs in from the right: her first step in the grass and leaves"
+  },
+  {
+   "id": "runIn2",
+   "at": 49.4,
+   "t": 49.4,
+   "slot": "step.run",
+   "n": 2,
+   "db": 16,
+   "dur": 0.3,
+   "fi": 0.006,
+   "fo": 0.14,
+   "pan": 0.1,
+   "seen": "shot 20: her second step; she stands at the fig tree"
   },
   {
    "id": "tear",
@@ -334,8 +372,8 @@
   },
   {
    "id": "sleeveBack",
-   "at": 69.13333333333334,
-   "t": 69.13333333333334,
+   "at": 69.03333333333333,
+   "t": 69.03333333333333,
    "slot": "sleeve",
    "from": 0.3,
    "db": 14,
@@ -350,8 +388,8 @@
   },
   {
    "id": "sleeveDown",
-   "at": 69.8,
-   "t": 69.8,
+   "at": 69.66666666666667,
+   "t": 69.66666666666667,
    "slot": "sleeve",
    "from": 0.55,
    "db": 14,
@@ -502,8 +540,8 @@
   },
   {
    "id": "armDown",
-   "at": 92.96666666666667,
-   "t": 92.96666666666667,
+   "at": 93,
+   "t": 93,
    "slot": "figleaf",
    "n": 1,
    "from": 0.3,
@@ -514,15 +552,29 @@
    "seen": "shot 37: the arm sinks into the leaves"
   },
   {
-   "id": "tunics",
-   "at": 94.06666666666666,
-   "t": 94.06666666666666,
+   "id": "hideEve",
+   "at": 94.23333333333333,
+   "t": 94.23333333333333,
    "slot": "hide",
-   "db": 11,
-   "dur": 1,
+   "db": 12,
+   "dur": 0.8,
    "fi": 0.04,
-   "fo": 0.4,
-   "seen": "shot 38: her hand moves up over the sleeve of the hide tunic, his feels a fold of it (both hands are on the cloth from the first frame)"
+   "fo": 0.35,
+   "pan": 0.2,
+   "seen": "shot 38: Eve draws the corner of the folded hide up to her shoulder"
+  },
+  {
+   "id": "hideAdam",
+   "at": 94.8,
+   "t": 94.8,
+   "slot": "hide",
+   "from": 0.75,
+   "db": 17,
+   "dur": 0.4,
+   "fi": 0.05,
+   "fo": 0.2,
+   "pan": -0.25,
+   "seen": "shot 38: Adam lifts his folded hide a little nearer"
   },
   {
    "id": "birdAgain",

@@ -17,12 +17,13 @@ import {frameExact} from '../engine/camera/CameraStd';
 import type {Cam3} from '../engine/camera/Lens';
 import {projectPoint} from '../engine/camera/Lens';
 import type {V3} from '../engine/Stylized3DEnvironment';
-import {Label} from '../engine/words/WordsKit';
+import {Label, WORD_COL} from '../engine/words/WordsKit';
+import {drawTrueHand, poseAt, type HandOpts} from '../characters/HandModel';
 import {CUT, at, shotFrames} from './sinTimes';
 import {LampRig} from '../engine/Lampstand';
 import type {Look} from '../characters/Person';
 import {ADAM_BODY, ADAM_SKIN, ADAM_SKIN_SHADE, Adam, BODY, EVE_BARE, EVE_BODY, EVE_SKIN, EVE_SKIN_SHADE, Eve, FIT, collarY} from './SinCast';
-import {BRANCH_TIP, EVE_AT_TREE, Fruit, FRUIT_D, FruitBranch, Garden, GardenLook, GardenTree, INK, LeafCover, OvalLeaf, PP, Rays, SinP3, SinStage, branchPose, c01, ease, gardenLook, groundH, lerp, mixCam, place} from './SinWorld';
+import {BRANCH_TIP, EVE_AT_TREE, Fruit, FRUIT_D, FruitBranch, Garden, GardenLook, GardenTree, INK, LeafCover, OvalLeaf, PP, Rays, SinP3, SinStage, branchPose, type BranchPose, c01, ease, gardenLook, groundH, lerp, mixCam, place} from './SinWorld';
 import {HandShot, handCam} from './SinOpen';
 
 /* ============================================================================================================ times and helpers */
@@ -30,7 +31,7 @@ import {HandShot, handCam} from './SinOpen';
 const W = {
   lose: at('lose'), life: at('life', 11.5), death: at('death', 12), walking: at('walking'), garden: at('garden', 14), very: at('very', 16), good: at('good', 17),
   shame: at('shame'), hiding: at('hiding'), shadow: at('shadow', 19.5), between: at('between'), warning: at('warning'), tree: at('tree', 23), you: at('you', 24),
-  surely: at('surely'), trap: at('trap'), no: at('No', 26.5), refuse: at('refuse'), isnt: at('isn\'t'), oneWay: at('one way', 31), say: at('say', 32),
+  surely: at('surely'), trap: at('trap'), no: at('No', 26.5), refuse: at('refuse'), isnt: at('isn\'t'), oneWay: at('one way', 31), so: at('so', 30.13), to: at('to', 31.7), say: at('say', 32),
 };
 export const A_FRAMES: [number, number] = [shotFrames(4)[0], shotFrames(12)[1]];
 type P2 = [number, number];
@@ -70,52 +71,100 @@ const BUST: Record<'adam' | 'eve', BustDims> = {
   adam: {n: 50, nb: -500, c1: [53, -472], c2: [84, -463], s: [126, -452], o: [170, -392], raise: 40},
   eve: {n: 30, nb: -492, c1: [32, -462], c2: [56, -455], s: [92, -446], o: [127, -388], raise: 50},
 };
-const bustD = (b: BustDims) => {
+const bustD = (b: BustDims, open: 0 | 1 | -1 = 0) => {
   const half = (k: 1 | -1) => ({neck: `${k * b.n} ${b.nb}`, trap: `${k * b.c1[0]} ${b.c1[1]}, ${k * b.c2[0]} ${b.c2[1]}, ${k * b.s[0]} ${b.s[1]}`, cap: `${k * (b.s[0] + 0.55 * (b.o[0] - b.s[0]))} ${b.s[1] + 6}, ${k * b.o[0]} ${b.o[1] - 32}, ${k * b.o[0]} ${b.o[1]}`,
     trapR: `${k * b.c2[0]} ${b.c2[1]}, ${k * b.c1[0]} ${b.c1[1]}, ${k * b.n} ${b.nb}`, capR: `${k * b.o[0]} ${b.o[1] - 32}, ${k * (b.s[0] + 0.55 * (b.o[0] - b.s[0]))} ${b.s[1] + 6}, ${k * b.s[0]} ${b.s[1]}`});
   const L = half(-1), R = half(1);
+  // the side whose arm is lifted ends at the ribs: that arm is drawn apart and the two are inked as ONE outline (Bust)
+  if (open === 1) return `M ${-b.n} ${b.nb - 60} L ${L.neck} C ${L.trap} C ${L.cap} L ${-b.o[0] - 3} -300 L ${b.o[0] - 44} -300 L ${b.o[0] - 36} -384 L ${b.s[0] - 4} ${b.s[1] + 2} C ${R.trapR} L ${b.n} ${b.nb - 60} Z`;
+  if (open === -1) return `M ${-b.n} ${b.nb - 60} L ${L.neck} C ${L.trap} L ${-b.o[0] + 36} -384 L ${-b.o[0] + 44} -300 L ${b.o[0] + 3} -300 L ${b.o[0]} ${b.o[1]} C ${R.capR} C ${R.trapR} L ${b.n} ${b.nb - 60} Z`;
   return `M ${-b.n} ${b.nb - 60} L ${L.neck} C ${L.trap} C ${L.cap} L ${-b.o[0] - 3} -300 L ${b.o[0] + 3} -300 L ${b.o[0]} ${b.o[1]} C ${R.capR} C ${R.trapR} L ${b.n} ${b.nb - 60} Z`;
+};
+/** AN ARM IN THE OPEN AIR, in the units of BODY. Angles in degrees: 0 = straight out to the side, 90 = up, -90 = hanging.
+    `side` 1 = the arm at the picture's right. `up` the upper arm, `fore` the forearm, `hand` where the fingers point. */
+export type ArmP = {side: 1 | -1; up: number; fore: number; hand: number; curl?: number; roll?: number; kind?: 'open' | 'palmUp' | 'cup' | 'relaxed'; opts?: HandOpts};
+const ARM = {adam: {J: [116, -416] as P2, U: 122, F: 112, ws: 37, we: 28, wf: 30, ww: 17.5, L: 84}, eve: {J: [87, -418] as P2, U: 108, F: 104, ws: 26, we: 20.5, wf: 21.5, ww: 13, L: 78}};
+/** the arm's middle line (two straight bones and a short soft corner at the elbow), its two edges and its shaded strip */
+const armShape = (who: 'adam' | 'eve', a: ArmP) => {
+  const A = ARM[who], dir = (g: number): P2 => [a.side * Math.cos((g * Math.PI) / 180), -Math.sin((g * Math.PI) / 180)], d1 = dir(a.up), d2 = dir(a.fore);
+  const J: P2 = [a.side * A.J[0], A.J[1]], E: P2 = [J[0] + d1[0] * A.U, J[1] + d1[1] * A.U], W: P2 = [E[0] + d2[0] * A.F, E[1] + d2[1] * A.F], rc = 11, pts: {p: P2; d: P2; s: number}[] = [];
+  for (let i = 0; i <= 8; i++) { const s = ((A.U - rc) * i) / 8; pts.push({p: [J[0] + d1[0] * s, J[1] + d1[1] * s], d: d1, s}); }
+  for (let i = 1; i < 8; i++) { const u = i / 8, v = 1 - u, dx = v * d1[0] + u * d2[0], dy = v * d1[1] + u * d2[1], l = Math.hypot(dx, dy) || 1; pts.push({p: [E[0] - v * v * d1[0] * rc + u * u * d2[0] * rc, E[1] - v * v * d1[1] * rc + u * u * d2[1] * rc], d: [dx / l, dy / l], s: A.U + (u - 0.5) * 2 * rc}); }
+  for (let i = 0; i <= 12; i++) { const s = rc + ((A.F - rc) * i) / 12; pts.push({p: [E[0] + d2[0] * s, E[1] + d2[1] * s], d: d2, s: A.U + s}); }
+  // the arm's end is turned half way to the hand's own line, so the two outlines meet at the wrist with no step
+  const dh = dir(a.hand), hx = d2[0] + dh[0], hy = d2[1] + dh[1], hl = Math.hypot(hx, hy) || 1, last = pts[pts.length - 1]; last.d = [hx / hl, hy / hl];
+  const wide = (s: number) => s < A.U ? lerp(A.ws, A.we, ease(s / A.U)) : s < A.U + 0.28 * A.F ? lerp(A.we, A.wf, ease((s - A.U) / (0.28 * A.F))) : lerp(A.wf, A.ww, ease((s - A.U - 0.28 * A.F) / (0.72 * A.F)));
+  const l: string[] = [], r: string[] = [], P = (x: number, y: number) => `${fx1(x)} ${fx1(y)}`, bend = d1[0] * d2[1] - d1[1] * d2[0];
+  // the outer side of the bend stands out a little: the point of a real elbow, never a hose's round curve
+  pts.forEach(({p, d, s}) => { const w = wide(s), k = 1 + 0.17 * Math.exp(-Math.pow((s - A.U) / 15, 2)) * Math.min(1, Math.abs(bend)), n: P2 = [-d[1], d[0]], wl = w * (bend < 0 ? k : 1), wr = w * (bend < 0 ? 1 : k);
+    l.push(P(p[0] + n[0] * wl, p[1] + n[1] * wl)); r.unshift(P(p[0] - n[0] * wr, p[1] - n[1] * wr)); });
+  // the shaded side of each bone (down and to the left: the rays come from the upper right), thin at the shoulder and full lower down
+  const shadeN = (d: P2): {n: P2; q: number; left: boolean} => { const q0 = d[1] * 0.5 + d[0] * 0.87; return {n: q0 >= 0 ? [-d[1], d[0]] : [d[1], -d[0]], q: Math.abs(q0), left: q0 >= 0}; }, same = shadeN(d1).left === shadeN(d2).left;
+  // on one side all the way: the two strips meet round the elbow's point; on two sides (her forearm): each runs out thin before the bend
+  const strip = (o: P2, d: P2, s0: number, s1: number, off: number, thin: (s: number) => number) => { const {n, q} = shadeN(d), out: string[] = [], inn: string[] = [];
+    for (let i = 0; i <= 14; i++) { const s = lerp(s0, s1, i / 14), w = wide(s), x = o[0] + d[0] * (s - off), y = o[1] + d[1] * (s - off), e = w * (1.06 - 0.76 * c01(q * 1.3) * thin(s)); out.push(P(x + n[0] * (same ? w + 10 : 1.08 * w), y + n[1] * (same ? w + 10 : 1.08 * w))); inn.unshift(P(x + n[0] * e, y + n[1] * e)); }
+    return `M ${out.join(' L ')} L ${inn.join(' L ')} Z`; };
+  const nr: P2 = [-d1[1], d1[0]], up = nr[1] > 0 ? -1 : 1, rm = (s: number) => P(J[0] + d1[0] * s + up * nr[0] * wide(s) * 0.62, J[1] + d1[1] * s + up * nr[1] * wide(s) * 0.62);
+  return {J, E, W, d1, d2, ws: A.ws, body: `M ${l.join(' L ')} L ${r.join(' L ')} Z`, shade: [strip(J, d1, 0, A.U + (same ? 34 : 6), 0, (s) => ease((s + 6) / 70) * (same ? 1 : ease((A.U + 6 - s) / 46))), strip(E, d2, A.U + (same ? -34 : 8), A.U + A.F + 6, A.U, (s) => (same ? 1 : ease((s - A.U - 8) / 60)))], rim: `M ${rm(14)} L ${rm(A.U * 0.62)}`};
+};
+/** the hand at the end of it: the rig's own hand model in the flesh look, joined to the forearm with no line across the wrist.
+    The palm lies open to the light; the thumb is on the side of the head. */
+const ArmHand: React.FC<{who: 'adam' | 'eve'; a: ArmP; W: P2; t: number; uid: string}> = ({who, a, W, t, uid}) => {
+  const A = ARM[who], ang = (Math.atan2(-Math.sin((a.hand * Math.PI) / 180), a.side * Math.cos((a.hand * Math.PI) / 180)) * 180) / Math.PI, g = (ang * Math.PI) / 180, sd = a.side, c = a.curl ?? 0;
+  const down: P2 = [-0.5 * Math.cos(g) + 0.87 * Math.sin(g), (0.5 * Math.sin(g) + 0.87 * Math.cos(g)) * sd];
+  const o: HandOpts = {...(a.opts ?? {}), roll: a.roll ?? -148, slender: who === 'eve', curl: [4 + 14 * c, 8 + 20 * c, 13 + 26 * c, 19 + 32 * c]}, pose = poseAt(a.kind ?? 'open', t, who === 'adam' ? 3 : 12, false, false, o, undefined, 1.16);
+  const d = drawTrueHand(pose, {skin: who === 'adam' ? ADAM_SKIN : EVE_SKIN, shade: who === 'adam' ? ADAM_SKIN_SHADE : EVE_SKIN_SHADE, ink: INK, L: A.L, inkW: 8, innerW: 3, uid, flesh: {down, wrist: {back: 0, w: A.ww, ink: 4, at: [0, 0]}}}, false, 'h');
+  return <g transform={`translate(${fx1(W[0])} ${fx1(W[1])}) rotate(${ang.toFixed(2)}) scale(1 ${sd})`}>{d.back}{d.front}</g>;
 };
 /** THE NECK AND THE SHOULDERS. The rig's bare body is a box under the head with two balls for shoulders; from the chest up that
     read as "a head on a lawn". Here the neck, the sloping shoulders and the tops of the arms are one flesh outline. The shaded
     side is the picture's LEFT (the rays come from the upper right); the shade is the rig's own shade tone of the same skin. */
-const Bust: React.FC<{who: 'adam' | 'eve'; x: number; y: number; u: number; uid: string; t: number; back?: boolean}> = ({who, x, y, u, uid, t, back}) => {
-  const b = BUST[who], d = bustD(b), skin = who === 'adam' ? ADAM_SKIN : EVE_SKIN, shade = who === 'adam' ? ADAM_SKIN_SHADE : EVE_SKIN_SHADE, lit = hexMix(skin, '#FFFFFF', 0.2), m = who === 'adam';
+export const Bust: React.FC<{who: 'adam' | 'eve'; x: number; y: number; u: number; uid: string; t: number; back?: boolean; arm?: ArmP}> = ({who, x, y, u, uid, t, back, arm}) => {
+  const b = BUST[who], d = bustD(b, arm?.side ?? 0), ar = arm ? armShape(who, arm) : null, crease = (k: 1 | -1) => (arm?.side === k ? `M ${k * (b.o[0] - 39)} -384 Q ${k * (b.o[0] - 50)} -398 ${k * (b.o[0] - 58)} -416` : `M ${k * (b.o[0] - 40)} -404 Q ${k * (b.o[0] - 47)} -370 ${k * (b.o[0] - 44)} -300`), skin = who === 'adam' ? ADAM_SKIN : EVE_SKIN, shade = who === 'adam' ? ADAM_SKIN_SHADE : EVE_SKIN_SHADE, lit = hexMix(skin, '#FFFFFF', 0.2), m = who === 'adam';
   const line = {fill: 'none', stroke: shade, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   return (
     <g transform={`translate(${fx1(x)} ${fx1(y - 10 * u + 1.1 * u * Math.sin(t * 1.5))}) scale(${u.toFixed(4)}) rotate(${m ? 0.8 : -0.9} 0 -440)`}>
-      <defs><clipPath id={`${uid}c`}><path d={d} /></clipPath></defs>
+      <defs><clipPath id={`${uid}c`}><path d={d} /></clipPath>{ar && <clipPath id={`${uid}ac`}><path d={ar.body} /><circle cx={ar.J[0]} cy={ar.J[1]} r={ar.ws} /></clipPath>}</defs>
+      {/* with a lifted arm: the ink first round body and arm together, then the skin over it, so no line runs across the shoulder */}
+      {ar && <g fill={INK} stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={d} /><path d={ar.body} /><circle cx={ar.J[0]} cy={ar.J[1]} r={ar.ws} /></g>}
       <path d={d} fill={skin} />
+      {ar && <><path d={ar.body} fill={skin} /><circle cx={ar.J[0]} cy={ar.J[1]} r={ar.ws} fill={skin} /></>}
       <g clipPath={`url(#${uid}c)`}>
         {/* the side away from the rays: down the neck, over the shoulder's edge and the arm */}
-        <path d={`M ${-b.n - 6} ${b.nb - 70} L ${-b.n * 0.42} ${b.nb - 70} Q ${-b.n * 0.5} ${b.nb + 14} ${-b.n * 0.95} ${b.nb + 40} Q ${-b.s[0]} ${b.s[1] + 10} ${-b.o[0] + 26} ${b.o[1] - 8} Q ${-b.o[0] + 20} ${b.o[1] + 40} ${-b.o[0] + 24} -290 L ${-b.o[0] - 20} -290 L ${-b.o[0] - 20} ${b.s[1] - 40} Z`} fill={shade} />
+        <path d={arm?.side === -1 ? `M ${-b.n - 6} ${b.nb - 70} L ${-b.n * 0.42} ${b.nb - 70} Q ${-b.n * 0.5} ${b.nb + 14} ${-b.n * 0.95} ${b.nb + 40} Q ${-b.s[0] * 0.8} ${b.s[1] + 9} ${-b.s[0] - 8} ${b.s[1] + 4} L ${-b.s[0]} ${b.s[1] - 40} Z` : `M ${-b.n - 6} ${b.nb - 70} L ${-b.n * 0.42} ${b.nb - 70} Q ${-b.n * 0.5} ${b.nb + 14} ${-b.n * 0.95} ${b.nb + 40} Q ${-b.s[0]} ${b.s[1] + 10} ${-b.o[0] + 26} ${b.o[1] - 8} Q ${-b.o[0] + 20} ${b.o[1] + 40} ${-b.o[0] + 24} -290 L ${-b.o[0] - 20} -290 L ${-b.o[0] - 20} ${b.s[1] - 40} Z`} fill={shade} />
         {/* the head's own shade on the neck */}
         <ellipse cx={m ? -8 : -6} cy={b.nb - 8} rx={b.n * 1.7} ry={m ? 26 : 23} fill={shade} />
         {/* where the arm leaves the chest: a soft crease on each side, never a round joint */}
-        <path d={`M ${-b.o[0] + 40} -404 Q ${-b.o[0] + 47} -370 ${-b.o[0] + 44} -300 M ${b.o[0] - 40} -404 Q ${b.o[0] - 47} -370 ${b.o[0] - 44} -300`} {...line} strokeWidth={5} />
+        <path d={`${crease(-1)} ${crease(1)}`} {...line} strokeWidth={5} />
         {back ? <path d={`M 0 ${b.nb + 34} Q 3 -420 0 -300`} {...line} strokeWidth={5} opacity={0.7} />
           : <path d={`M -11 -434 Q ${-b.s[0] * 0.42} -444 ${-b.s[0] * 0.86} -436 M 11 -434 Q ${b.s[0] * 0.42} -444 ${b.s[0] * 0.86} -436`} {...line} strokeWidth={m ? 5.5 : 4.5} opacity={0.85} />}
         {/* the light on the near edge of the other shoulder */}
-        <path d={`M ${b.c2[0] + 6} ${b.c2[1] + 11} Q ${b.s[0] + 14} ${b.s[1] + 10} ${b.o[0] - 13} ${b.o[1] - 14}`} fill="none" stroke={lit} strokeWidth={8} strokeLinecap="round" opacity={0.75} />
+        <path d={`M ${b.c2[0] + 6} ${b.c2[1] + 11} Q ${b.s[0] + 14} ${b.s[1] + 10} ${b.o[0] - 13} ${b.o[1] - 14}`} fill="none" stroke={arm?.side === 1 ? 'none' : lit} strokeWidth={8} strokeLinecap="round" opacity={0.75} />
       </g>
-      <path d={d} fill="none" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      {!ar && <path d={d} fill="none" stroke={INK} strokeWidth={8} strokeLinejoin="round" />}
+      {ar && arm && <>
+        <g clipPath={`url(#${uid}ac)`}>{ar.shade.map((q, i) => <path key={i} d={q} fill={shade} />)}<path d={ar.rim} fill="none" stroke={lit} strokeWidth={7} strokeLinecap="round" opacity={0.45} /></g>
+        {/* the bend of the elbow: one short soft fold on its inner side */}
+        <path d={`M ${fx1(ar.E[0] + (ar.d2[0] - ar.d1[0]) * 13)} ${fx1(ar.E[1] + (ar.d2[1] - ar.d1[1]) * 13)} L ${fx1(ar.E[0] + (ar.d2[0] - ar.d1[0]) * 3)} ${fx1(ar.E[1] + (ar.d2[1] - ar.d1[1]) * 3)}`} {...line} strokeWidth={4} opacity={0.8} />
+        <ArmHand who={who} a={arm} W={ar.W} t={t} uid={`${uid}h`} />
+      </>}
     </g>
   );
 };
 const EVE_HEAD = {...EVE_BARE, hairLen: 0.2} as Look;
 type StandP = {who: 'adam' | 'eve'; p: PP; t: number; seed: number; uid: string; /** picture frame: + = to the right */ turn?: number; pitch?: number; tilt?: number; /** Adam only: the head's own small shift, rig units (Eve's hair is drawn apart and would not follow) */ off?: P2; aim?: P2; acting?: unknown; eyesClosed?: number;
-  /** px the head is lifted against the rig's dip */ dip?: number; rim?: number; back?: boolean};
+  /** px the head is lifted against the rig's dip */ dip?: number; rim?: number; back?: boolean; /** one arm lifted into the open air */ arm?: ArmP};
 /** ADAM OR EVE FROM THE CHEST UP, standing upright: the rig's own head on a drawn neck and shoulders (`Bust`). The rig's body is let
     down under the cover (its head is lifted back by the same amount), so its box and its ball joints are never seen.
     The head is drawn MIRRORED: the rig paints the shaded strip of a face always on its own right side, and here the rays come
     from the picture's right, so the shade must lie on the left. All angles are given as they look in the PICTURE.
     `formLight` is off on the head: that filter shades the lower edge of whatever it is laid on, and on a head without its body it
     drew a dark band along the chin that read as stubble. */
-const Stand: React.FC<StandP> = ({who, p, t, seed, uid, turn: turn0 = 0, pitch = 0, tilt: tilt0 = 0, off = [0, 0], aim, acting, eyesClosed, dip = 0, rim = 0, back}) => {
+const Stand: React.FC<StandP> = ({who, p, t, seed, uid, turn: turn0 = 0, pitch = 0, tilt: tilt0 = 0, off = [0, 0], aim, acting, eyesClosed, dip = 0, rim = 0, back, arm}) => {
   const hk = who === 'adam' ? ADAM_BODY.heightK : EVE_BODY.heightK, u = p.scale * hk, D = 135, turn = turn0 + 0.02 * Math.sin(t * 0.9 + seed), tilt = tilt0 + 0.6 * Math.sin(t * 0.7 + seed * 2), a = (tilt * Math.PI) / 180, yh = p.y - BUST[who].raise * u - dip;
   const face = {flip: true, seed, turn: -turn, pitch, tilt: -tilt, back, ...(eyesClosed === undefined ? {} : {eyesClosed}), ...(aim ? {aim: [-aim[0], aim[1]]} : {}), acting, formLight: false, ...(who === 'eve' ? {rim: false} : {})} as never as object;
   const at0 = {x: p.x, y: yh, scale: p.scale}, low = {x: p.x, y: yh + D * FIT * u, scale: p.scale, headAdd: [(who === 'adam' ? off[0] : 0) - D * Math.sin(a), (who === 'adam' ? off[1] : 0) - D * Math.cos(a)] as P2};
-  const bust = <Bust who={who} x={p.x} y={p.y} u={u} uid={`${uid}b`} t={t} back={back} />;
+  const bust = <Bust who={who} x={p.x} y={p.y} u={u} uid={`${uid}b`} t={t} back={back} arm={arm} />;
   if (who === 'adam') return <g>{bust}<Adam state="bare" t={t} {...low} layer="body" {...face} /></g>;
   return (
     <g>
@@ -151,9 +200,9 @@ const Strays: React.FC<{at: {x: number; u: number}[]; top: (x: number) => number
 
 /* ============================================================================================================ 2D pieces of this file */
 /** one grass blade: a pointed leaf from its foot (x, y), `L` long, leaning `a` radians (positive = to the right) */
-const bladeD = (x: number, y: number, L: number, w: number, a: number) => {
+const bladeD = (x: number, y: number, L: number, w: number, a: number, /** true: the foot runs out to a point as well (no flat cut end on a light ground) */ foot = false) => {
   const tx = x + Math.sin(a) * L, ty = y - Math.cos(a) * L, mx = x + Math.sin(a * 0.4) * L * 0.5, my = y - L * 0.55;
-  return `M ${fx1(x - w)} ${fx1(y)} Q ${fx1(mx - w * 0.6)} ${fx1(my)} ${fx1(tx)} ${fx1(ty)} Q ${fx1(mx + w * 0.6)} ${fx1(my)} ${fx1(x + w)} ${fx1(y)} Z`;
+  return `M ${fx1(x - w)} ${fx1(y)} Q ${fx1(mx - w * 0.6)} ${fx1(my)} ${fx1(tx)} ${fx1(ty)} Q ${fx1(mx + w * 0.6)} ${fx1(my)} ${fx1(x + w)} ${fx1(y)} ${foot ? `Q ${fx1(x + w * 0.7)} ${fx1(y + L * 0.2)} ${fx1(x - Math.sin(a) * L * 0.3)} ${fx1(y + L * 0.34)} Q ${fx1(x - w * 0.7)} ${fx1(y + L * 0.2)} ${fx1(x - w)} ${fx1(y)} ` : ''}Z`;
 };
 /** TALL GRASS IN FRONT OF A BODY: a FRINGE of inked blades along its top, and a QUIET body under it. Everything from `top`
     down is SOLID. No tip rises more than `rise` px above `top` (a number, or a function of x: low under a chin, the grass's
@@ -162,12 +211,12 @@ const bladeD = (x: number, y: number, L: number, w: number, a: number) => {
     lie on it cleanly. `bow(x, y)` adds degrees of lean (the grass bows where the light or the wind passes). `shift` px slides
     the blades sideways, the near rows more (a camera that moves past them). Same blade and colours as SinWorld's GrassCover. */
 const TallGrass: React.FC<{id: string; top: Fx; rise?: Fx; bottom?: number; x0?: number; x1?: number; blade?: number; dense?: number; look: GardenLook; t: number; seed?: number;
-  wind?: number; bow?: (x: number, y: number) => number; tones?: [string, string, string]; shift?: number; glow?: number; count?: number; fringe?: number}> =
-({id, top, rise = 60, bottom = 1980, x0 = -60, x1 = 1140, blade: B = 150, dense = 1, look, t, seed = 1, wind = 3, bow, tones, shift = 0, glow = 0, count, fringe = 140}) => {
+  wind?: number; bow?: (x: number, y: number) => number; tones?: [string, string, string]; shift?: number; glow?: number; count?: number; fringe?: number; /** 0..1: how dark the grass gets toward the bottom of the picture (default 0.5; an open sunny meadow: about 0.1) */ deep?: number}> =
+({id, top, rise = 60, bottom = 1980, x0 = -60, x1 = 1140, blade: B = 150, dense = 1, look, t, seed = 1, wind = 3, bow, tones, shift = 0, glow = 0, count, fringe = 140, deep = 0.5}) => {
   // `count`: the blade size the NUMBER of blades is worked out from. A camera that moves changes `blade` a little every frame;
   // the number of blades in a row must not change with it, or the whole row jumps to new places in one frame.
   const Bc = count ?? B, tn = tones ?? look.blade, N = 36, span = x1 - x0, xs = Array.from({length: N + 1}, (_, i) => lerp(x0, x1, i / N));
-  const yMin = Math.min(...xs.map((x) => fxAt(top, x))), yQ = yMin + fringe * 0.7, cTop = hexMix(hexMix(tn[0], tn[1], 0.62), '#F4EDA8', glow * 0.1), cBot = hexMix(tn[0], '#10281A', 0.5);
+  const yMin = Math.min(...xs.map((x) => fxAt(top, x))), yQ = yMin + fringe * 0.7, cTop = hexMix(hexMix(tn[0], tn[1], 0.62), '#F4EDA8', glow * 0.1), cBot = hexMix(deep < 0.5 ? hexMix(tn[0], tn[1], 0.55 * (1 - 2 * deep)) : tn[0], '#10281A', deep);
   const colAt = (y: number) => hexMix(cTop, cBot, c01((y - yQ) / Math.max(200, bottom - yQ)));
   const ink = hexMix(INK, tn[0], 0.5), sw = Math.max(1.6, B * 0.016), wrap = (x: number) => x0 + ((((x - x0) % span) + span) % span);
   const leanAt = (x: number, y: number, k: number, r: number, wide: number) => ((wind + Math.sin(t * 1.2 + x * 0.008 + r) * 2.4 + (h1(k + 4) - 0.5) * wide + (bow ? bow(x, y) : 0)) * Math.PI) / 180;
@@ -180,7 +229,7 @@ const TallGrass: React.FC<{id: string; top: Fx; rise?: Fx; bottom?: number; x0?:
       const y0 = ty + fringe * (r === 0 ? 0.2 + 0.3 * h1(k + 1) : 0.58 + 0.4 * h1(k + 1)), a = leanAt(x, y0, k, r, 28), ca = Math.max(0.45, Math.cos(a));
       const L = r === 0 ? (y0 - ty + up * (0.55 + 0.45 * h1(k + 6))) / ca : Math.min(B * (0.7 + 0.75 * h1(k + 2)), (y0 - (ty - up * 0.9)) / ca);
       const tone = r === 0 ? (h1(k + 5) > 0.45 ? 2 : 1) : h1(k + 5) > 0.7 ? 2 : h1(k + 5) > 0.3 ? 1 : 0;
-      inked.push(<path key={`${r}-${i}`} d={bladeD(x, y0, L, B * (0.05 + 0.035 * h1(k + 3)), a)} fill={glow > 0 ? hexMix(tn[tone], '#F4EDA8', glow * (0.34 - r * 0.1)) : tn[tone]} stroke={ink} strokeWidth={sw} strokeLinejoin="round" />);
+      inked.push(<path key={`${r}-${i}`} d={bladeD(x, y0, L, B * (0.05 + 0.035 * h1(k + 3)), a, deep < 0.5)} fill={glow > 0 ? hexMix(tn[tone], '#F4EDA8', glow * (0.34 - r * 0.1)) : tn[tone]} stroke={ink} strokeWidth={sw} strokeLinejoin="round" />);
     }
   }
   // THE QUIET BODY: large blades with NO outline, each only a little lighter or darker than the green behind it
@@ -192,7 +241,7 @@ const TallGrass: React.FC<{id: string; top: Fx; rise?: Fx; bottom?: number; x0?:
       const k = seed * 71 + r * 97 + i * 5, x = wrap(lerp(x0, x1, (i + h1(k)) / per) + shift * (1.3 + r * 0.2)), ty = fxAt(top, x);
       const y0 = ty + fringe * 0.95 + r * rowQ + Br * (0.25 + 0.45 * h1(k + 1)), a = leanAt(x, y0, k, r + 2, 24), ca = Math.max(0.45, Math.cos(a));
       const L = Math.min(Br * (0.9 + 0.6 * h1(k + 2)), (y0 - (ty + fringe * 0.42)) / ca), c = colAt(y0 - L * 0.5);
-      quiet.push(<path key={`q${r}-${i}`} d={bladeD(x, y0, L, Br * (0.06 + 0.04 * h1(k + 3)), a)} fill={hexMix(c, h1(k + 5) > 0.5 ? tn[2] : '#0A1E10', 0.05 + 0.06 * h1(k + 7))} />);
+      quiet.push(<path key={`q${r}-${i}`} d={bladeD(x, y0, L, Br * (0.06 + 0.04 * h1(k + 3)), a, deep < 0.5)} fill={hexMix(c, h1(k + 5) > 0.5 ? tn[2] : '#0A1E10', 0.05 + 0.06 * h1(k + 7))} />);
     }
   }
   const body = `M ${xs.map((x) => `${fx1(x)} ${fx1(fxAt(top, x) + B * 0.05)}`).join(' L ')} L ${x1} ${bottom} L ${x0} ${bottom} Z`;
@@ -269,12 +318,12 @@ const wayD = (cam: Cam3, pts: P2[], half: number, rough = 0.16) => {
     worn patch in front of its trunk; the other runs into the place where the rays stand. */
 const Ways: React.FC<{id: string; cam: Cam3; look: GardenLook; t: number; half?: number; lit?: number}> = ({id, cam, look, t, half = 0.62, lit = 0}) => {
   const ALL = [WAY_IN, WAY_TREE, WAY_RAYS], earth = hexMix('#A88758', look.path, 0.22 + 0.1 * lit), dark = hexMix(earth, '#5A4226', 0.3), pale = hexMix(earth, '#F0DDAE', 0.5), foot = place(cam, [0.12, 0, 0.55]);
-  const edge: {x: number; y: number; ppm: number; d: number; k: number; kind: 'tuft' | 'stone' | 'patch'; s: number}[] = [];
+  const edge: {x: number; y: number; ppm: number; d: number; k: number; kind: 'tuft' | 'stone' | 'patch'; s: number; key: string}[] = [];   // `key` = way, step, side, number: never the seed `k`, which two tufts can share (then a running render leaves copies of them behind, frame after frame)
   ALL.forEach((w, wi) => w.forEach((q, i) => {
     if (i === 0) return;
     const a = w[i - 1], dx = q[0] - a[0], dz = q[1] - a[1], dl = Math.hypot(dx, dz) || 1, nx = -dz / dl, nz = dx / dl, hw = wayHalf(w, half, i);
     const put = (kind: 'tuft' | 'stone' | 'patch', side: number, k: number, along: number, s: number) => { const wx = q[0] - dx * along + nx * side, wz = q[1] - dz * along + nz * side; if (kind === 'tuft' && (Math.hypot(wx - 0.12, wz - 0.4) < 0.75 || ALL.some((o) => o !== w && o.some((c, n) => Math.hypot(c[0] - wx, c[1] - wz) < wayHalf(o, half, n) * 1.02)))) return;
-      const g = place(cam, [wx, 0, wz]); if (g.depth > 1.2 && g.x > -60 && g.x < 1140 && g.y > -40 && g.y < 2000) edge.push({x: g.x, y: g.y, ppm: g.ppm, d: g.depth, k, kind, s}); };
+      const g = place(cam, [wx, 0, wz]); if (g.depth > 1.2 && g.x > -60 && g.x < 1140 && g.y > -40 && g.y < 2000) edge.push({x: g.x, y: g.y, ppm: g.ppm, d: g.depth, k, kind, s, key: `${kind}-${wi}-${i}-${k}`}); };
     for (const sd of [-1, 1]) for (let j = 0; j < 2; j++) { const k = wi * 191 + i * 17 + j * 7 + (sd + 1) * 3; if (h1(k) > 0.5) put('tuft', sd * hw * (0.92 + 0.7 * h1(k + 1) * h1(k + 6)), k, h1(k + 2), 0.55 + 0.95 * h1(k + 3)); }
     const k2 = wi * 311 + i * 29; if (h1(k2) > 0.6) put('stone', (h1(k2 + 1) > 0.5 ? 1 : -1) * hw * (0.62 + 0.4 * h1(k2 + 2)), k2, h1(k2 + 3), 0.06 + 0.07 * h1(k2 + 4));
     if (h1(k2 + 5) > 0.35) put('patch', (h1(k2 + 6) - 0.5) * hw * 1.1, k2 + 9, h1(k2 + 7), 0.16 + 0.2 * h1(k2 + 8));
@@ -291,11 +340,11 @@ const Ways: React.FC<{id: string; cam: Cam3; look: GardenLook; t: number; half?:
       </g>
       {/* the worn ground at the foot of the one tree: a soft patch with no edge (never a ring) */}
       <ellipse cx={foot.x} cy={foot.y} rx={0.6 * foot.ppm} ry={0.6 * foot.ppm * Math.min(0.5, Math.max(0.2, (cam.pos[1] - cam.target[1]) / 32))} fill={earth} opacity={0.85} filter={`url(#${id}b)`} />
-      <g filter={`url(#${id}a)`}>{edge.filter((e) => e.kind === 'patch').map((e) => <ellipse key={e.k} cx={e.x} cy={e.y} rx={e.s * 1.5 * e.ppm} ry={e.s * 0.42 * e.ppm} fill={h1(e.k + 3) > 0.45 ? pale : dark} opacity={0.42} />)}</g>
+      <g filter={`url(#${id}a)`}>{edge.filter((e) => e.kind === 'patch').map((e) => <ellipse key={e.key} cx={e.x} cy={e.y} rx={e.s * 1.5 * e.ppm} ry={e.s * 0.42 * e.ppm} fill={h1(e.k + 3) > 0.45 ? pale : dark} opacity={0.42} />)}</g>
       {edge.filter((e) => e.kind !== 'patch').map((e) => {
-        if (e.kind === 'stone') { const r = e.s * e.ppm, ry = r * 0.62; return <g key={`s${e.k}`}><ellipse cx={e.x - r * 0.25} cy={e.y + ry * 0.35} rx={r * 1.15} ry={ry * 0.6} fill="#2A2A16" opacity={0.35} /><path d={`M ${fx1(e.x - r)} ${fx1(e.y + ry * 0.2)} Q ${fx1(e.x - r * 0.9)} ${fx1(e.y - ry * 0.8)} ${fx1(e.x - r * 0.1)} ${fx1(e.y - ry)} Q ${fx1(e.x + r * 0.9)} ${fx1(e.y - ry * 0.9)} ${fx1(e.x + r)} ${fx1(e.y + ry * 0.15)} Q ${fx1(e.x + r * 0.5)} ${fx1(e.y + ry * 0.6)} ${fx1(e.x - r)} ${fx1(e.y + ry * 0.2)} Z`} fill="#A9A08A" stroke={hexMix(INK, '#8A8068', 0.3)} strokeWidth={Math.max(1.4, r * 0.12)} strokeLinejoin="round" /><path d={`M ${fx1(e.x)} ${fx1(e.y - ry * 0.72)} Q ${fx1(e.x + r * 0.6)} ${fx1(e.y - ry * 0.66)} ${fx1(e.x + r * 0.74)} ${fx1(e.y - ry * 0.1)}`} fill="none" stroke="#DCD3B6" strokeWidth={Math.max(1.4, r * 0.2)} strokeLinecap="round" /></g>; }
+        if (e.kind === 'stone') { const r = e.s * e.ppm, ry = r * 0.62; return <g key={e.key}><ellipse cx={e.x - r * 0.25} cy={e.y + ry * 0.35} rx={r * 1.15} ry={ry * 0.6} fill="#2A2A16" opacity={0.35} /><path d={`M ${fx1(e.x - r)} ${fx1(e.y + ry * 0.2)} Q ${fx1(e.x - r * 0.9)} ${fx1(e.y - ry * 0.8)} ${fx1(e.x - r * 0.1)} ${fx1(e.y - ry)} Q ${fx1(e.x + r * 0.9)} ${fx1(e.y - ry * 0.9)} ${fx1(e.x + r)} ${fx1(e.y + ry * 0.15)} Q ${fx1(e.x + r * 0.5)} ${fx1(e.y + ry * 0.6)} ${fx1(e.x - r)} ${fx1(e.y + ry * 0.2)} Z`} fill="#A9A08A" stroke={hexMix(INK, '#8A8068', 0.3)} strokeWidth={Math.max(1.4, r * 0.12)} strokeLinejoin="round" /><path d={`M ${fx1(e.x)} ${fx1(e.y - ry * 0.72)} Q ${fx1(e.x + r * 0.6)} ${fx1(e.y - ry * 0.66)} ${fx1(e.x + r * 0.74)} ${fx1(e.y - ry * 0.1)}`} fill="none" stroke="#DCD3B6" strokeWidth={Math.max(1.4, r * 0.2)} strokeLinecap="round" /></g>; }
         const ink = hexMix(INK, look.blade[0], 0.62), L = 0.3 * e.s * e.ppm;
-        return <g key={`t${e.k}`}>{[0, 1, 2, 3, 4].map((b) => { const a = (((b / 4 - 0.5) * 64 + (h1(e.k + b) - 0.5) * 16 + 3 + Math.sin(t * 1.2 + e.k + b) * 2.4) * Math.PI) / 180;
+        return <g key={e.key}>{[0, 1, 2, 3, 4].map((b) => { const a = (((b / 4 - 0.5) * 64 + (h1(e.k + b) - 0.5) * 16 + 3 + Math.sin(t * 1.2 + e.k + b) * 2.4) * Math.PI) / 180;
           return <path key={b} d={bladeD(e.x + (b - 2) * 0.028 * e.ppm, e.y, L * (0.62 + 0.5 * h1(e.k + b * 3)), 0.022 * e.ppm, a)} fill={look.blade[h1(e.k + b * 5) > 0.55 ? 2 : 1]} stroke={ink} strokeWidth={Math.max(0.9, e.ppm * 0.005)} strokeLinejoin="round" />; })}</g>; })}
     </g>
   );
@@ -564,71 +613,125 @@ const Shot5: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-/* ============================================================================================================ shots 6 and 7: the two faces */
+/* ============================================================================================================ shots 6 and 7: in the open */
+/** NOTHING TO HIDE FROM (fresh eyes F24, 2026-12-27: "sunk behind a wall of grass, they look exactly like people hiding"). The
+    cover cannot go lower than the upper chest, so everything else says OPEN, and the opposite of the hiding shots (53 s: a dark
+    bush over them, hunched, eyes down): a low camera, so the two stand up against a wide clear sky; far distance on both
+    sides; faces lifted; an arm of each in the open air with the palm open to the light; and the grass is a sunny flower
+    meadow that falls away beside them, light to the bottom of the picture, never a wall. */
 const RAY_ANG = 24, rayTan = Math.tan((RAY_ANG * Math.PI) / 180);
+/** the clear morning sky of the two open shots */
+const openLook = (): GardenLook => { const l = gardenLook('morning'); return {...l, sky: ['#BBDCE0', '#DEEACF', '#FBF1CB'], blade: ['#5E8434', '#83A440', '#BFC862']} as GardenLook; };
+/** the trees that would stand close behind them are left out: only far ones, small, along the hills */
+const OPEN_CLEAR: [number, number, number][] = [[6, -8, 17], [7, -22, 9]];
+/** the two far trees that stay in the view stand IN grass: a tuft at the foot of each (their trunks ended in a bare flat edge) */
+const TreeFeet: React.FC<{cam: Cam3; look: GardenLook; t: number}> = ({cam, look, t}) => <g>{([[0.79, -33.84], [10.28, -39.58]] as P2[]).map(([x, z], i) => { const q = place(cam, [x, groundH(x, z), z]), far = hexMix(look.blade[2], look.sky[2], 0.35);
+  return <g key={i}>{Array.from({length: 15}, (_, b) => { const u = b / 14 - 0.5, k = i * 31 + b * 3, a = ((u * 50 + (h1(k) - 0.5) * 18 + 2 * Math.sin(t * 1.1 + b)) * Math.PI) / 180; return <path key={b} d={bladeD(q.x + u * 1.5 * q.ppm, q.y + 0.1 * q.ppm, (0.42 + 0.5 * h1(k + 1)) * q.ppm, 0.05 * q.ppm, a, true)} fill={hexMix(far, look.blade[1], 0.3 * h1(k + 2))} />; })}</g>; })}</g>;
+/** the cover of the two open shots: on each body exactly the cover line (`collarY`), and beside the bodies it falls away at once,
+    so a lifted arm and its elbow stand in clear air and the far meadow shows on both sides */
+const openCover = (ps: {p: PP & {ppm: number}; hk: number}[]) => {
+  const q = [...ps].sort((a, b) => a.p.x - b.p.x).map((s) => ({x: s.p.x, u: s.p.scale * s.hk, y: collarY(s.p, s.hk), ppm: s.p.ppm})), l = q[0], r = q[q.length - 1];
+  const line = (x: number) => (l === r ? l.y : lerp(l.y, r.y, ease((x - l.x - 60) / (r.x - l.x - 120)))), far = (x: number) => Math.min(...q.map((s) => Math.abs(x - s.x) / s.u));
+  return {top: (x: number) => line(x) - l.u * (3 + 2 * Math.sin(x * 0.021 + 1) + Math.sin(x * 0.05)) + l.u * (64 * sm(140, 226, far(x)) + sm(215, 320, far(x)) * (44 + 26 * Math.sin(x * 0.024 + 1) + 15 * Math.sin(x * 0.055 + 2)) - 78 * sm(955, 1075, x)),
+    rise: (x: number) => lerp(12 * l.u, 0.17 * l.ppm, sm(150, 260, far(x)))};
+};
+/** THE MEADOW BETWEEN THEM AND THE LENS, so the green in front of them is ground that comes toward us and not a wall: loose tufts and
+    flowers that grow larger from the far edge down to the lens, then a near row of tall sunlit grass with flowers standing in it. Every
+    place is laid ONCE (seeds only) and slides with the camera (`shift`). The caption band keeps only a few small ones. */
+const Flower: React.FC<{x: number; y: number; r: number; stem: number; t: number; i: number; c: number}> = ({x, y, r, stem, t, i, c}) => {
+  const sx = r * 0.4 * Math.sin(t * 1.1 + i * 1.9), hx = x + sx, pet = c > 0.72 ? '#F4D050' : c > 0.56 ? '#EBCBD8' : '#FBF4DE', ink = hexMix(INK, '#4E6A2C', 0.45);
+  return <g><path d={`M ${fx1(x)} ${fx1(y + stem)} Q ${fx1(x + 2)} ${fx1(y + stem * 0.5)} ${fx1(hx)} ${fx1(y)}`} fill="none" stroke="#4C6E2A" strokeWidth={Math.max(2, r * 0.22)} strokeLinecap="round" />
+    {[0, 1, 2, 3, 4].map((b) => <ellipse key={b} cx={hx} cy={y - r * 0.56} rx={r * 0.38} ry={r * 0.56} transform={`rotate(${b * 72 + i * 23} ${fx1(hx)} ${fx1(y)})`} fill={pet} stroke={ink} strokeWidth={Math.max(1.2, r * 0.1)} />)}
+    <circle cx={hx} cy={y} r={r * 0.3} fill={c > 0.72 ? '#B9762A' : '#E6B53A'} stroke={ink} strokeWidth={Math.max(1, r * 0.08)} /></g>;
+};
+const NearMeadow: React.FC<{id: string; top: (x: number) => number; seed: number; t: number; look: GardenLook; tones: [string, string, string]; shift?: number}> = ({id, top, seed, t, look, tones, shift = 0}) => {
+  const N0 = 1500, tufts = Array.from({length: 74}, (_, i) => { const v = (i + 0.5) / 74, x = -70 + 1220 * ((h1(seed + i * 1.7) + i * 0.618) % 1); return {i, v, x: x + shift * (0.6 + 0.8 * v)}; });
+  const nearTop = (x: number) => N0 + 34 * Math.sin(x * 0.0062 + seed) + 14 * Math.sin(x * 0.019 + 1), ink = hexMix(INK, tones[0], 0.62);
+  return (
+    <g>
+      {tufts.map(({i, v, x}) => { const y = lerp(top(x) + 92, N0 + 60, Math.pow(v, 0.85)), cap = y > 1180 && y < 1400; if (cap && h1(seed + i * 3.3) > 0.4) return null;
+        const m = lerp(0.55, 1.25, v) * (0.8 + 0.4 * h1(seed + i * 2.3)), fl = h1(seed + i * 4.9);
+        return <g key={i} opacity={cap ? 0.7 : 1}>{[0, 1, 2, 3, 4, 5].map((b) => { const k = seed * 9 + i * 13 + b * 5, a = (((b / 5 - 0.5) * 62 + (h1(k) - 0.5) * 16 + 3 + Math.sin(t * 1.2 + i + b) * 2.6) * Math.PI) / 180;
+          return <path key={b} d={bladeD(x + (b - 2.5) * 6 * m, y, 74 * m * (0.6 + 0.55 * h1(k + 1)), 5.4 * m, a, true)} fill={tones[h1(k + 2) > 0.5 ? 2 : 1]} stroke={ink} strokeWidth={1.7} strokeLinejoin="round" />; })}
+          {fl > 0.42 && <Flower x={x + 16 * m * (h1(i) - 0.5)} y={y - 84 * m * (0.8 + 0.4 * fl)} r={12.5 * m} stem={76 * m} t={t} i={i} c={h1(seed + i * 7.7)} />}
+          {fl > 0.74 && <Flower x={x + 24 * m} y={y - 56 * m} r={11 * m} stem={50 * m} t={t} i={i + 200} c={h1(seed + i * 9.1)} />}</g>; })}
+      <TallGrass id={id} top={nearTop} rise={150} blade={215} count={215} look={look} t={t} seed={seed + 3} glow={0.5} fringe={190} deep={0.16} tones={tones} shift={shift * 1.6} />
+      {Array.from({length: 26}, (_, i) => { const x = -60 + 1200 * ((h1(seed + i * 2.9) + i * 0.618) % 1) + shift * 1.6, d = h1(seed + i * 5.3); return {i, x, d}; }).sort((a, b) => a.d - b.d).map(({i, x, d}) => <Flower key={i} x={x} y={nearTop(x) - 95 + 400 * d * d} r={21 + 13 * d} stem={150} t={t} i={i} c={h1(seed + i * 6.7)} />)}
+    </g>
+  );
+};
+/** an arm on its way from "just lifted" (k 0: the elbow low, the hand curled beside the shoulder) to open (k 1); the fingers open last */
+const armBetween = (side: 1 | -1, a: [number, number, number], b: [number, number, number], k: number, t: number): ArmP => { const f = c01(k * 1.35 - 0.35), w = 1.3 * Math.sin(t * 1.25 + side);
+  return {side, up: lerp(a[0], b[0], k) + w * 0.6, fore: lerp(a[1], b[1], k) + w, hand: lerp(a[2], b[2], f) + w * 1.7, curl: 0.9 * (1 - f) + 0.1 + 0.06 * Math.sin(t * 1.7)}; };
+const EVE_LOW: [number, number, number] = [-50, 86, 82], EVE_FEEL: [number, number, number] = [-17, 60, 28], EVE_HALF: [number, number, number] = [-32, 86, 68], EVE_OPEN: [number, number, number] = [-6, 78, 42];
+const ADAM_LOW: [number, number, number] = [-52, 86, 80], ADAM_OPEN: [number, number, number] = [-14, 78, 42];
 const E6: V3 = [6.0, 0, 6.0];
-/** EVE ALONE, LIT AND AT REST (the face of frame 0, with nothing to fear): she stands upright in the open meadow, neck and
-    shoulders clear of the tall grass, turned to the
-    light, her eyes raised into the glow. The rays come down beside her from the upper right. On "very" her eyes close for
-    one breath in the warmth and open again. (Adam is in the next shot.)
-    Camera: a slow drift round her (the garden slides behind her); no push. */
-const FL6: [number, number, number][] = [[96, 150, 0], [178, 96, 1], [846, 120, 1], [930, 176, 0], [1010, 104, 0]];
+/** EVE ALONE, LIT AND AT REST (the face of frame 0, with nothing to fear): she stands in the open under a wide sky, her face
+    lifted into the glow, and on "very good" her hand comes up into the ray to feel its warmth. Her eyes narrow for one breath.
+    Camera: low, a slow drift round her (the hills slide behind her); no push. */
+const FL6: [number, number, number][] = [[70, 150, 0], [150, 96, 1], [930, 120, 1], [1010, 150, 0]];
 const Shot6: React.FC<{t: number}> = ({t}) => {
-  const u = c01((t - CUT[6]) / (CUT[7] - CUT[6])), look = gardenLook('morning'), k = drift(u);
-  const camAt = (kk: number) => frameExact(0, [E6[0], EVE_EYE, E6[2]], lerp(3.36, 3.24, kk), 806, lerp(-3, -1.4, kk), 0, 30, 500) as Cam3, cam = camAt(k), cam0 = camAt(0);
+  const u = c01((t - CUT[6]) / (CUT[7] - CUT[6])), look = openLook(), k = drift(u);
+  const camAt = (kk: number) => frameExact(0, [E6[0], EVE_EYE, E6[2]], lerp(4.2, 4.08, kk), 770, lerp(-3, -1.4, kk), 0, 30, 452) as Cam3, cam = camAt(k), cam0 = camAt(0);
   const shut = sm(W.very - 0.14, W.very + 0.1, t) * (1 - sm(W.good + 0.12, W.good + 0.42, t)), warm = sm(W.very - 0.2, W.good + 0.3, t);
   const gold: [string, string, string] = [hexMix(look.blade[0], '#C9A63A', 0.42), hexMix(look.blade[1], '#E2BE48', 0.46), hexMix(look.blade[2], '#F6DC6E', 0.5)];
-  const pe = place(cam, E6), cv = standCover([{p: pe, hk: EVE_BODY.heightK}]), line = collarY(pe, EVE_BODY.heightK);
+  const pe = place(cam, E6), cv = openCover([{p: pe, hk: EVE_BODY.heightK}]), line = collarY(pe, EVE_BODY.heightK), sh = (pe.x - place(cam0, E6).x);
+  const lift = sm(CUT[6] - 0.5, W.good - 0.02, t);
   const people: SinP3[] = [
-    {id: 'eve', pos: E6, height: EVE_H, dim: 0.28 - 0.26 * warm, draw: (p) => <Stand who="eve" uid="e6" p={p} t={t} seed={12} turn={0.2} pitch={-0.28 - 0.08 * shut} tilt={2 + 1.5 * shut} eyesClosed={0.3 * shut /* softly narrowed, never shut: the rig has no closed lid, a HELD close leaves two white slits */} rim={0.5 + 0.5 * warm} aim={[0.55, -0.85]} {...calm} />},
+    {id: 'eve', pos: E6, height: EVE_H, dim: 0.28 - 0.26 * warm, draw: (p) => <Stand who="eve" uid="e6" p={p} t={t} seed={12} arm={armBetween(1, EVE_LOW, EVE_FEEL, lift, t)} turn={0.2} pitch={-0.28 - 0.08 * shut} tilt={2 + 1.5 * shut} eyesClosed={0.3 * shut /* softly narrowed, never shut: the rig has no closed lid, a HELD close leaves two white slits */} rim={0.5 + 0.5 * warm} aim={[0.55, -0.85]} {...calm} />},
   ];
   return (
-    <SinStage t={t} cam={cam} look={look} seed="sA6" close people={people}
+    <SinStage t={t} cam={cam} look={look} seed="sA6" close people={people} clear={OPEN_CLEAR}
       ground={<>
         {/* she stands IN the light that shot 5 ended on: the garden behind her is still gold (under the people, so her skin
-            keeps its colour). Shot 7 is the plain green morning again, so the cut to the two of them is a change of colour too */}
-        <rect x={-40} y={-40} width={1160} height={2000} fill="#F5AA2E" opacity={0.74} style={{mixBlendMode: 'soft-light'}} />
+            keeps its colour). Shot 7 is the clear morning, so the cut to the two of them is a change of colour too */}
+        <TreeFeet cam={cam} look={look} t={t} />
+        <rect x={-40} y={-40} width={1160} height={2000} fill="#F5AA2E" opacity={0.6} style={{mixBlendMode: 'soft-light'}} />
         <rect x={-40} y={-40} width={1160} height={2000} fill="#F2B43C" opacity={0.1} />
-        <Blossoms cam={cam} n={70} x={[-1, 13]} z={[-24, -6]} seed={6} t={t} />
-        <Beams id="r6" x={pe.x + 250} y={line + 40} ang={RAY_ANG} w={860} n={6} k={0.8 + 0.2 * warm} t={t} blur={22} tint="#FBC748" />
+        <Blossoms cam={cam} n={120} x={[-3, 15]} z={[-24, 3]} seed={6} t={t} />
+        <Beams id="r6" x={pe.x + 250} y={line + 90} ang={RAY_ANG} w={860} n={6} k={0.8 + 0.2 * warm} t={t} blur={22} tint="#FBC748" />
       </>}
       over={<>
         <NearFlowers at={FL6} top={cv.top} t={t} />
-        <TallGrass id="g6" top={cv.top} rise={cv.rise} blade={0.36 * pe.ppm} count={0.36 * place(cam0, E6).ppm} look={look} t={t} seed={6} glow={1} fringe={150} tones={gold} />
+        <TallGrass id="g6" top={cv.top} rise={cv.rise} blade={0.36 * pe.ppm} count={0.36 * place(cam0, E6).ppm} look={look} t={t} seed={6} glow={1} fringe={150} tones={gold} deep={0.1} />
         <Strays at={[{x: pe.x, u: pe.scale * EVE_BODY.heightK}]} top={cv.top} look={look} t={t} seed={6} tones={gold} />
-        <Rays id="r6o" x={pe.x + 220} y={1980} ang={RAY_ANG} w={1000} n={4} k={0.62 + 0.2 * warm} t={t} look={look} clip={[-60, line + 60, 1140, 1980]} blur={40} />
+        <NearMeadow id="g6n" top={cv.top} seed={6} t={t} look={look} tones={gold} shift={sh} />
+        <Rays id="r6o" x={pe.x + 220} y={1980} ang={RAY_ANG} w={1000} n={4} k={0.5 + 0.16 * warm} t={t} look={look} clip={[-60, line + 60, 1140, 1980]} blur={40} />
       </>} />
   );
 };
-const A7: V3 = [5.59, 0, 6.28], E7: V3 = [6.44, 0, 5.7];
-/** BOTH FACES IN FULL LIGHT. "No shame": Adam turns his head to Eve, his face open. "No hiding": she turns and meets his eyes;
-    neither looks away. "No shadow between them": the rays come down INTO the gap between their heads and the grass there
-    is as bright as their faces. Nothing dark anywhere in the picture.
-    Camera: a slow arc to the side that opens the gap between them; no push, no tilt. */
+const A7: V3 = [5.55, 0, 6.28], E7: V3 = [6.47, 0, 5.7];
+/** THE TWO OF THEM IN THE OPEN, under the whole sky. "No shame": Adam's arm opens into the light. "No hiding": Eve's opens on the other
+    side; both faces are lifted to the rays, nothing is held in front of them. "No shadow between them": they turn to each other,
+    and the rays come down INTO the gap between their heads.
+    Camera: low (about chest high), wide, a slow arc to the side that opens the gap between them; no push, no tilt. */
 const Shot7: React.FC<{t: number}> = ({t}) => {
-  const u = c01((t - CUT[7]) / (CUT[8] - CUT[7])), look = gardenLook('morning'), k = drift(u);
-  const camAt = (kk: number) => frameExact(0, [6.0, 1.52, 6.0], 3.62, 806, lerp(-3, 3.5, kk), 0, 30, 528) as Cam3, cam = camAt(k), cam0 = camAt(0);
-  // eyes lead, the head follows
-  const aEye = sm(W.shame - 0.1, W.shame + 0.16, t), aHead = sm(W.shame, W.shame + 0.55, t), eEye = sm(W.hiding - 0.1, W.hiding + 0.16, t), eHead = sm(W.hiding, W.hiding + 0.55, t), gap = sm(W.shadow - 0.15, W.shadow + 0.7, t);
-  const pe = place(cam, E7), pa = place(cam, A7), cv = standCover([{p: pa, hk: ADAM_BODY.heightK}, {p: pe, hk: EVE_BODY.heightK}]), gx = (pa.x + 118 * pa.scale + pe.x - 135 * pe.scale) / 2, landY = Math.max(cv.top(pa.x), cv.top(pe.x)) + 40;
+  const u = c01((t - CUT[7]) / (CUT[8] - CUT[7])), look = openLook(), k = drift(u);
+  const camAt = (kk: number) => frameExact(0, [6.0, 1.52, 6.0], 6.15, 730, lerp(-3, 3.5, kk), 0, 30, 506) as Cam3, cam = camAt(k), cam0 = camAt(0);
+  // the arms: his is already opening at the cut and is open on "shame"; hers opens on "hiding". Then the eyes lead and the heads follow
+  const aArm = lerp(0.22, 1, 1 - Math.pow(1 - c01((t - CUT[7]) / (W.shame + 0.42 - CUT[7])), 2.2)), eArm = sm(W.hiding - 0.3, W.hiding + 0.34, t);
+  const gap = sm(W.shadow - 0.15, W.shadow + 0.7, t), aEye = sm(W.shadow - 0.1, W.shadow + 0.16, t), aHead = sm(W.shadow, W.shadow + 0.5, t), eEye = sm(W.between - 0.16, W.between + 0.08, t), eHead = sm(W.between - 0.06, W.between + 0.44, t);
+  const pe = place(cam, E7), pa = place(cam, A7), cv = openCover([{p: pa, hk: ADAM_BODY.heightK}, {p: pe, hk: EVE_BODY.heightK}]), gx = (pa.x + 118 * pa.scale + pe.x - 135 * pe.scale) / 2, landY = Math.max(cv.top(pa.x), cv.top(pe.x)) + 60;
   const people: SinP3[] = [
-    {id: 'eve', pos: E7, height: EVE_H, dim: 0.26 - 0.24 * gap, draw: (p) => <Stand who="eve" uid="e7" p={p} dip={dipLift(t, W.hiding + 0.3, p.scale * FIT * EVE_BODY.heightK)} t={t} seed={12} turn={lerp(0.2, -0.62, eHead)} pitch={lerp(-0.28, -0.04, eHead)} tilt={lerp(2, -4, eHead)} rim={0.7} aim={[lerp(0.55, -0.9, eEye), lerp(-0.85, -0.05, eEye)]}
-      acting={[[0, 'peaceful', 0.9], [W.hiding + 0.3, 'smile', 0.55]]} />},
-    {id: 'adam', pos: A7, height: ADAM_H, dim: 0.26 - 0.24 * gap, draw: (p) => <Stand who="adam" uid="a7" p={p} dip={dipLift(t + 1.7, W.shame + 1.7 + 0.3, p.scale * FIT * ADAM_BODY.heightK)} t={t + 1.7} seed={3} turn={lerp(0.16, 0.225, aHead)} pitch={lerp(-0.3, -0.03, aHead)} tilt={lerp(-1, 4.5, aHead)} off={[0, 2 * aHead]} aim={[lerp(0.5, 1, aEye), lerp(-0.85, 0.04, aEye)]}
-      acting={[[0, 'peaceful', 0.9], [W.shame + 1.7 + 0.3, 'smile', 0.5]]} />},
+    {id: 'eve', pos: E7, height: EVE_H, dim: 0.2 - 0.18 * gap, draw: (p) => <Stand who="eve" uid="e7" p={p} arm={armBetween(1, EVE_HALF, EVE_OPEN, eArm, t)} dip={dipLift(t, W.between + 0.2, p.scale * FIT * EVE_BODY.heightK)} t={t} seed={12} turn={lerp(0.2, -0.5, eHead)} pitch={lerp(-0.3, -0.06, eHead)} tilt={lerp(2, -4, eHead)} rim={0.7} aim={[lerp(0.55, -0.9, eEye), lerp(-0.85, -0.05, eEye)]}
+      acting={[[0, 'peaceful', 0.9], [W.between + 0.2, 'smile', 0.55]]} />},
+    {id: 'adam', pos: A7, height: ADAM_H, dim: 0.2 - 0.18 * gap, draw: (p) => <Stand who="adam" uid="a7" p={p} arm={armBetween(-1, ADAM_LOW, ADAM_OPEN, aArm, t + 0.8)} dip={dipLift(t + 1.7, W.shadow + 1.7 + 0.3, p.scale * FIT * ADAM_BODY.heightK)} t={t + 1.7} seed={3} turn={lerp(0.16, 0.225, aHead)} pitch={lerp(-0.32, -0.03, aHead)} tilt={lerp(-1, 4.5, aHead)} off={[0, 2 * aHead]} aim={[lerp(0.5, 1, aEye), lerp(-0.85, 0.04, aEye)]}
+      acting={[[0, 'smile', 0.6], [W.shadow + 1.7 + 0.3, 'smile', 0.85]]} />},
   ];
   return (
-    <SinStage t={t} cam={cam} look={look} seed="sA7" close people={people}
+    <SinStage t={t} cam={cam} look={look} seed="sA7" close people={people} clear={OPEN_CLEAR}
       ground={<>
-        <Blossoms cam={cam} n={70} x={[-1, 13]} z={[-24, -6]} seed={7} t={t} />
-        <Beams id="r7" x={lerp(pe.x - 120, gx - rayTan * 330, gap)} y={landY} ang={RAY_ANG} w={lerp(900, 560, gap)} n={6} k={0.85} t={t} blur={22} tint="#FBC748" />
-        <Beams id="r7g" x={gx - rayTan * 330} y={landY} ang={RAY_ANG} w={230} n={2} k={0.9 * gap} t={t} blur={16} paint={0.55} />
+        <TreeFeet cam={cam} look={look} t={t} />
+        <Blossoms cam={cam} n={150} x={[-3, 15]} z={[-24, 3]} seed={7} t={t} />
+        <Beams id="r7" x={lerp(pe.x - 60, gx - rayTan * 330, gap)} y={landY} ang={RAY_ANG} w={lerp(900, 560, gap)} n={6} k={0.85} t={t} blur={22} tint="#FBC748" />
+        <Beams id="r7g" x={gx - rayTan * 330} y={landY} ang={RAY_ANG} w={210} n={2} k={0.9 * gap} t={t} blur={16} paint={0.55} />
       </>}
       over={<>
-        <NearFlowers at={[[1012, 150, 0], [1056, 96, 1]]} top={cv.top} t={t} />
-        <TallGrass id="g7" top={cv.top} rise={cv.rise} blade={0.36 * pe.ppm} count={0.36 * place(cam0, E7).ppm} look={look} t={t} seed={8} glow={0.8 + 0.2 * gap} fringe={150} />
+        <NearFlowers at={[[948, 120, 0], [1012, 150, 1], [1056, 90, 0]]} top={cv.top} t={t} />
+        <TallGrass id="g7" top={cv.top} rise={cv.rise} blade={0.36 * pe.ppm} count={0.36 * place(cam0, E7).ppm} look={look} t={t} seed={8} glow={0.8 + 0.2 * gap} fringe={130} deep={0.08} />
         <Strays at={[{x: pa.x, u: pa.scale * ADAM_BODY.heightK}, {x: pe.x, u: pe.scale * EVE_BODY.heightK}]} top={cv.top} look={look} t={t} seed={8} />
-        <Rays id="r7o" x={lerp(pe.x, gx - rayTan * 330 + 60, gap)} y={1980} ang={RAY_ANG} w={lerp(1000, 640, gap)} n={4} k={0.34 + 0.3 * gap} t={t} look={look} clip={[-60, Math.min(cv.top(pa.x), cv.top(pe.x)) + 60, 1140, 1980]} blur={40} />
+        <NearMeadow id="g7n" top={cv.top} seed={8} t={t} look={look} tones={look.blade} shift={pe.x - place(cam0, E7).x} />
+        <Rays id="r7o" x={lerp(pe.x, gx - rayTan * 330 + 60, gap)} y={1980} ang={RAY_ANG} w={lerp(1000, 640, gap)} n={4} k={0.3 + 0.2 * gap} t={t} look={look} clip={[-60, Math.min(cv.top(pa.x), cv.top(pe.x)) + 60, 1140, 1980]} blur={40} />
       </>} />
   );
 };
@@ -637,13 +740,27 @@ const Shot7: React.FC<{t: number}> = ({t}) => {
 /** the low branch of the one tree as flat art (the same piece as in frame 0) */
 const branchOf = (cam: Cam3, look: GardenLook, t: number, o: {sway?: number; swing?: number; root?: boolean; id?: string; extra?: React.ReactNode} = {}): SinP3 => ({id: 'branch', pos: [BRANCH_TIP[0], BRANCH_TIP[1], BRANCH_TIP[2] - 0.06], raw: true,
   draw: () => <g><FruitBranch pose={branchPose(cam, o.sway ?? 0, o.swing ?? 0)} look={look} t={t} id={o.id ?? 'fbA'} root={o.root ? [place(cam, [-0.06, 1.66, 0]).x, place(cam, [-0.06, 1.66, 0]).y] : undefined} rootColor={hexMix(look.bark, '#8A6A40', 0.4)} />{o.extra}</g>});
+/** THE SAME LOW BOUGH IN A WIDE VIEW (fresh eyes F38: "the branch the story turns on is missing"). At its true size the fruit is 7 to 12 px in
+    a wide view and nobody sees it, so the spray is drawn `K` times larger about the place where it leaves the trunk: the same leaves, the
+    one dark fruit under them, at a standing person's chest to face height, on the same side (the picture's right) as in the close shots. */
+const lowBough = (cam: Cam3, look: GardenLook, t: number, K: number, id: string): SinP3 => ({id: 'branch', pos: [BRANCH_TIP[0], BRANCH_TIP[1], BRANCH_TIP[2] - 0.06], raw: true, draw: () => {
+  const b = branchPose(cam, 0.7 * Math.sin(t * 0.9), 2.5 * Math.sin(t * 1.3)), o = b.pts[0], z = (q: P2): P2 => [o[0] + (q[0] - o[0]) * K, o[1] + (q[1] - o[1]) * K], root = place(cam, [0.03, 1.3, 0.26]), s = b.s * K;
+  const pose: BranchPose = {pts: b.pts.map(z), tip: z(b.tip), stem: z(b.stem), fruit: z(b.fruit), r: b.r * K, s, swing: b.swing}, ink = Math.max(3.5, s * 0.0055), bark = hexMix(look.bark, '#2E2620', 0.55);
+  // the thick lower part of the bough: it grows out of the trunk (its foot has no line across it) and runs into the spray
+  const m = pose.pts[1], c: P2 = [2 * m[0] - (o[0] + pose.tip[0]) / 2, 2 * m[1] - (o[1] + pose.tip[1]) / 2], dl = Math.hypot(c[0] - o[0], c[1] - o[1]) || 1, e: P2 = [o[0] + ((c[0] - o[0]) / dl) * 0.05 * s, o[1] + ((c[1] - o[1]) / dl) * 0.05 * s];
+  const q: P2 = [o[0] - ((c[0] - o[0]) / dl) * 0.09 * s, o[1] - ((c[1] - o[1]) / dl) * 0.09 * s], up: string[] = [], dn: string[] = [];
+  for (let i = 0; i <= 10; i++) { const u = i / 10, v = 1 - u, x = v * v * root.x + 2 * u * v * q[0] + u * u * e[0], y = v * v * root.y + 2 * u * v * q[1] + u * u * e[1], dx = 2 * v * (q[0] - root.x) + 2 * u * (e[0] - q[0]), dy = 2 * v * (q[1] - root.y) + 2 * u * (e[1] - q[1]), d = Math.hypot(dx, dy) || 1, w = lerp(0.056, 0.0295, 1 - Math.pow(1 - u, 1.6)) * s; up.push(`${fx1(x - (dy / d) * w)} ${fx1(y + (dx / d) * w)}`); dn.unshift(`${fx1(x + (dy / d) * w)} ${fx1(y - (dx / d) * w)}`); }
+  return <g><FruitBranch pose={pose} look={look} t={t} id={id} lit={0} fruit={false} />
+    <defs>{([['a', bark, 0.08, 0.4], ['b', INK, 0.2, 0.5]] as const).map(([n, col, a, z1]) => <linearGradient key={n} id={`${id}r${n}`} gradientUnits="userSpaceOnUse" x1={root.x} y1={root.y} x2={o[0]} y2={o[1]}><stop offset={a} stopColor={col} stopOpacity={0} /><stop offset={z1} stopColor={col} stopOpacity={1} /></linearGradient>)}</defs>
+    <path d={`M ${up.join(' L ')} L ${dn.join(' L ')} Z`} fill={`url(#${id}ra)`} /><path d={`M ${up.join(' L ')} M ${dn.join(' L ')}`} fill="none" stroke={`url(#${id}rb)`} strokeWidth={ink} />
+    <Fruit id={`${id}f`} x={pose.fruit[0]} y={pose.fruit[1]} r={pose.r} rot={pose.swing} lit={0.9} litFrom={-38} stem={false} /></g>; }});
 /** ONE TREE, APART FROM ALL THE OTHERS, its crown and its fruit darker than theirs. The rays stand far off behind it to the
     right: this tree is not in them. Camera: a drift past the tall grass that comes to rest on the tree with the word "warning". */
 const Shot8: React.FC<{t: number}> = ({t}) => {
   const look = gardenLook('morning'), k = 1 - Math.pow(1 - c01((t - CUT[8]) / (W.warning + 0.3 - CUT[8])), 2.4), settle = 0.2 * sm(W.warning + 0.3, CUT[9] + 0.4, t);
   const cam = frameExact(0, [0.15, 2.75, 0], 9.4, 700, lerp(9.5, 6, k) - settle, 3.5, 38, lerp(556, 540, k)) as Cam3, pr = place(cam, [3.2, 0, -9]);
   return (
-    <SinStage t={t} cam={cam} look={look} seed="sA8" fruit={false} people={[branchOf(cam, look, t, {swing: 2 * Math.sin(t * 1.3)})]}
+    <SinStage t={t} cam={cam} look={look} seed="sA8" fruit={false} people={[lowBough(cam, look, t, 1.75, 'fb8')]}
       ground={<><LightPool id="lp8" x={pr.x} y={pr.y} rx={3 * pr.ppm} ry={0.5 * pr.ppm} k={0.7} /><Beams id="r8" x={pr.x + 26 * Math.sin((t - CUT[8]) * 1.3)} y={pr.y} ang={12} w={3.4 * pr.ppm} n={5} k={0.9} t={t} blur={12} tint="#FBC748" /><CrownFruit id="cf8" cam={cam} look={look} t={t} /></>}
       over={<TallGrass id="g8" top={(x) => 1610 + 60 * Math.sin(x * 0.004 + 1)} rise={170} blade={190} look={look} t={t} seed={3} shift={lerp(-112, 0, k) - 8 * settle} glow={0.9} tones={['#57823A', '#7EA244', '#B4C45E']} />} />
   );
@@ -708,6 +825,7 @@ const Shot11: React.FC<{t: number}> = ({t}) => {
   const tip = sm(W.refuse - 0.1, W.refuse + 0.45, t) * (1 - sm(W.refuse + 0.6, W.refuse + 1.25, t)), lookL = sm(W.isnt - 0.08, W.isnt + 0.32, t) * (1 - sm(W.isnt + 0.55, W.isnt + 0.98, t));
   const pe = place(cam, E11), pa = place(cam, A11), ge = bladesY(pe, EVE_BODY.heightK), ga = bladesY(pa, ADAM_BODY.heightK), topLine = (x: number) => lerp(ge, ga, c01((x - pe.x) / (pa.x - pe.x)));
   const people: SinP3[] = [
+    lowBough(cam, look, t, 2.1, 'fb11'),
     {id: 'adam', pos: A11, height: ADAM_H, dim: 0.5, draw: (p) => <Stand who="adam" uid="a11" back p={p} t={t + 1.7} seed={3} tilt={-9 * lookL} off={[-9 * lookL, 2 * lookL]} turn={-0.5 * lookL} {...calm} />},
     {id: 'eve', pos: E11, height: EVE_H, dim: 0.5, draw: (p) => <g transform={`rotate(${fx1(-4.5 * tip)} ${fx1(p.x)} ${fx1(p.y - 150 * p.scale)})`}><Eve state="bare" back {...p} t={t} seed={12} tilt={3.5 * tip} headOffset={[-3 * tip, 0]} {...calm} /></g>},
   ];
@@ -726,6 +844,14 @@ const Shot11: React.FC<{t: number}> = ({t}) => {
       </>} />
   );
 };
+/** no running caption while shot 12 writes its own line. (It showed SO GOD LEFT alone, which without sound reads as "God went away".) */
+export const A_QUIET: [number, number][] = [[CUT[12] - 0.5 / FPS, CUT[13]]];   // half a frame early: the shot's first frame (911) lies 3 ms before the cut's time, and SO GOD LEFT flashed on it
+/** THE LINE OF SHOT 12, kept whole: GOD LEFT ONE WAY / TO SAY NO, in the caption band. The first line on "so", the second on "to". */
+const OneWay: React.FC<{t: number}> = ({t}) => {
+  const a = W.so, b = W.to, end = CUT[13], g = 'oneway';
+  return <><Label text="GOD LEFT ONE WAY" at={a} until={end} x={492} y={1208} size={70} t={t} g={g} />
+    <Label text="TO SAY" at={b} until={end} x={556} y={1304} size={84} anchor="end" t={t} g={g} /><Label text="NO" at={b} until={end} x={584} y={1304} size={84} anchor="start" color={WORD_COL.yellow} t={t} g={g} /></>;
+};
 /** THE CAMERA RISES over the place where they stand: every tree of the garden glows gold, and by "one way" the ONE tree has
     come into plain view among them, darker, at the end of its open way. The other way runs into the rays.
     Camera: one rise that turns a little to the left (it shows the whole gift, and the one "no" inside it). */
@@ -733,7 +859,7 @@ const Shot12: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[12]) / (CUT[13] - CUT[12])), k = 1 - Math.pow(1 - u * u * (3 - 2 * u), 1.5), look = wideLook(0.3 + 0.7 * k);   // the rise starts from rest and comes to rest
   const cam = mixCam({pos: [4.4, 6.0, 20.5], target: [7.6, 1.6, 0], fov: 44}, {pos: [2.9, 15.5, 27.5], target: [3.2, 0.2, 5.2], fov: 44}, k), pr = place(cam, RAYS11);
   return (
-    <SinStage t={t} cam={cam} look={look} seed="sA12" fruit={false} people={[]}
+    <AbsoluteFill><SinStage t={t} cam={cam} look={look} seed="sA12" fruit={false} people={[lowBough(cam, look, t, 2.3, 'fb12')]}
       ground={<>
         <Ways id="w12" cam={cam} look={look} t={t} lit={k} />
         <CrownFruit id="cf12" cam={cam} look={look} t={t} />
@@ -741,6 +867,8 @@ const Shot12: React.FC<{t: number}> = ({t}) => {
         <Beams id="r12" x={pr.x} y={pr.y + 10} ang={10} w={4.2 * pr.ppm} n={6} k={1} t={t} blur={14} paint={0.7} />
         <Rays id="r12w" x={760} y={2100} ang={14} w={1500} n={4} k={0.2 + 0.16 * k} t={t} look={look} blur={70} len={2800} />
       </>} />
+      <OneWay t={t} />
+    </AbsoluteFill>
   );
 };
 

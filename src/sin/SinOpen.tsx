@@ -106,9 +106,25 @@ const tipsOf = (pose: HandPose3, L: number, side: 1 | -1): {phi: number; dist: n
   const tp = handGeometry(pose).tips.slice(0, 4), mx = tp.reduce((q, v) => q + v[0], 0) / 4, my = (tp.reduce((q, v) => q + v[1], 0) / 4) * side;
   return {phi: (Math.atan2(my, mx) * 180) / Math.PI, dist: Math.hypot(mx, my) * L};
 };
-const FleshHand: React.FC<{x: number; y: number; ang: number; side: 1 | -1; kind: AnyHandKind; t: number; L: number; ink: number; wristW: number; opts: HandOpts; uid: string; seed?: number}> = ({x, y, ang, side, kind, t, L, ink, wristW, opts, uid, seed = 12}) => {
+/** what the hand DOES on top of its held shape: `dx`, `dy` (hand lengths, px of the picture: + = right, + = down) move the wrist,
+    `ang` turns the hand in the wrist (degrees, + = the fingertips lift), `roll` turns the forearm, `fing` curls each finger
+    (degrees, index to little), `thumb` closes the thumb, `puff` = degrees the fruit swings from the air the hand moves. */
+export type HandAct = {dx: number; dy: number; ang: number; roll: number; fing: [number, number, number, number]; thumb: number; puff: number};
+/** THE WANTING AND THE DOUBT (fresh eyes of draft 4, F23). `want` and `shy`: 0..1 by time. Wanting, the hand creeps up and the
+    fingers come in round the fruit, an inch off it and never on it; in doubt it sinks and the fingers draw in, the little finger
+    first, each a little late and a different amount. `puffs`: [when, degrees], each one dies away.
+    `drop`: how far it sinks (hand lengths). */
+const handAct = (t: number, want: (t: number) => number, shy: (t: number) => number, puffs: [number, number][], drop = 0.13): HandAct => {
+  const w = want(t), y = shy(t), late = [0.1, 0.06, 0.03, 0], open = [0, 0.05, 0.09, 0.15];
+  return {
+    dx: -0.006 * w + 0.045 * y, dy: -0.06 * w + drop * y, ang: 1.4 * want(t - 0.05) - 7 * shy(t + 0.03), roll: 9 * want(t - 0.08) - 11 * y,
+    fing: [8, 7, 11, 15].map((a, i) => a * want(t - open[i]) + [52, 60, 70, 80][i] * shy(t - late[i]) + 1.6 * Math.sin(t * (1.9 + i * 0.35) + i * 1.9)) as HandAct['fing'],
+    thumb: 7 * want(t - 0.12) + 20 * shy(t - 0.07), puff: puffs.reduce((q, [t0, a]) => q + (t > t0 ? a * Math.exp(-(t - t0) / 0.75) * Math.sin(5.6 * (t - t0)) : 0), 0),
+  };
+};
+const FleshHand: React.FC<{thumb?: number; x: number; y: number; ang: number; side: 1 | -1; kind: AnyHandKind; t: number; L: number; ink: number; wristW: number; opts: HandOpts; uid: string; seed?: number}> = ({x, y, ang, side, kind, t, L, ink, wristW, opts, uid, seed = 12, thumb = 0}) => {
   const a = (ang * Math.PI) / 180, down: Pt = [FLESH_DOWN[0] * Math.cos(a) + FLESH_DOWN[1] * Math.sin(a), (-FLESH_DOWN[0] * Math.sin(a) + FLESH_DOWN[1] * Math.cos(a)) * side];
-  const pose = reachPose(kind, t, opts, L, seed);
+  const pose0 = reachPose(kind, t, opts, L, seed), pose: HandPose3 = thumb ? {...pose0, th: {...pose0.th, mcp: pose0.th.mcp + 0.6 * thumb, ip: pose0.th.ip + thumb}} : pose0;
   const d = drawTrueHand(pose, {skin: EVE_SKIN, shade: EVE_SKIN_SHADE, ink: INK, L, inkW: ink, innerW: Math.max(1.6, ink * 0.4), uid, flesh: {down, wrist: {back: 0, w: wristW, ink: ink * 0.5, at: [0, 0]}}}, false, 'h');
   return <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(2)}) scale(1 ${side})`}>{d.back}{d.front}</g>;
 };
@@ -149,9 +165,10 @@ export const OpenReach: React.FC<{t: number; v?: OpenV; reach?: number; eyes?: '
       const tr = held * 0.012 * Lh, W: Pt = [v * v * st[0] + 2 * k * v * cc[0] + k * k * end[0] + float[0] + Math.sin(t * 23) * tr * 0.5, v * v * st[1] + 2 * k * v * cc[1] + k * k * end[1] + float[1] + Math.sin(t * 29 + 1) * tr];
       const E = elbowIK(S, W, U, F, -1), fd = unit(W[0] - E[0], W[1] - E[1]), tf = unit(fr[0] - W[0], fr[1] - W[1]), q = 0.3 + 0.6 * k, aim = unit(fd[0] * (1 - q) + tf[0] * q, fd[1] * (1 - q) + tf[1] * q);
       const ink = Math.max(5, Math.min(8.5, Lh * 0.062)), handAng = (Math.atan2(aim[1], aim[0]) * 180) / Math.PI - tips.phi * (0.35 + 0.65 * k);
+      // (her head stays on ONE side of the front: nearer than 0.12 the rig changes her nose from a line to a dot, F6; the EYES go to the rays)
       return (
         <g>
-          <Eve state="bare" {...p} t={t + 3} seed={12} turn={lerp(-0.36, 0.12, headUp)} pitch={lerp(-0.18, -0.34, headUp) + 0.1 * doubt} eyesClosed={0.12 * doubt} headOffset={[5 * doubt, 3 * doubt]} tilt={lerp(-4, 1.5, headUp)} aim={[-lx, ly]}
+          <Eve state="bare" {...p} t={t + 3} seed={12} turn={lerp(-0.36, -0.2, headUp)} pitch={lerp(-0.18, -0.34, headUp) + 0.1 * doubt} eyesClosed={0.12 * doubt} headOffset={[5 * doubt, 3 * doubt]} tilt={lerp(-4, 1.5, headUp)} aim={[-lx, ly]}
             acting={[[0, 'wonder', 0.5], [T_STOP + 2.8, 'concern', 0.7], [T_UP + 2.85, 'wonder', 0.6], [T_BACK + 2.85, 'concern', 0.7]]} hairRim={0.55 + 0.45 * glow} hands={{l: [-98, -214], r: [98, -214]}} />
           <ReachArm id="ora" S={S} E={E} W={W} ws={0.25 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} lit={0.55 + 0.45 * glow} hand={handAng} />
           <FleshHand x={W[0]} y={W[1]} ang={handAng} side={-1} kind={REACH_HAND.kind} t={t} L={Lh} ink={ink} wristW={0.158 * Lh} uid="orh" opts={hopts} />
@@ -189,15 +206,15 @@ export const handCam = (dist: number, sx = 0.07, sy = -0.2): Cam3 => ({pos: [FRU
 /** CLOSE ON THE SAME HAND AND THE FRUIT, no face (shot 2; version A's frame 0). The hand is drawn here with the rig's own
     hand model in Eve's skin, the forearm coming up from the lower right as her arm does in the wide picture.
     `k` 0..1 the reach (1 = an inch short); `back` px the fingers have drawn back; `curl` 0..1; `turnLeaf` 0..1. */
-export const HandShot: React.FC<{t: number; k?: number; /** px the hand is still BELOW its place under the fruit (it rises; the forearm lies flatter while it is low) */ rise?: number; /** metres the camera looks below the fruit (the fruit sits higher in the picture when this is more negative) */ sy?: number; back?: number; curl?: number; turnLeaf?: number; dist?: number; sway?: number; swing?: number; lightK?: number; fruit?: boolean; seed?: string; children?: React.ReactNode; top?: React.ReactNode}> =
-({t, k = 1, rise = 0, sy = -0.2, back = 0, curl = 0, turnLeaf = 0, dist = 2.05, sway = 0, swing = 0, lightK = 0.6, fruit = true, seed = 'open2', children, top}) => {
-  const look = gardenLook('dawn'), cam = handCam(dist, 0.07, sy), pose = branchPose(cam, sway, swing), rest = branchPose(cam, 0, 0), s = rest.s;
-  const Lh = ((62 * FIT * EVE_BODY.heightK) / 400) * s * 1.2, r = rest.r, fr: Pt = [lerp(rest.fruit[0], pose.fruit[0], 0.8), lerp(rest.fruit[1], pose.fruit[1], 0.8)];   // the hand keeps its inch from the fruit where it IS
+export const HandShot: React.FC<{t: number; /** the hand's own acting on top of all this (none = the held hand) */ act?: HandAct; k?: number; /** px the hand is still BELOW its place under the fruit (it rises; the forearm lies flatter while it is low) */ rise?: number; /** metres the camera looks below the fruit (the fruit sits higher in the picture when this is more negative) */ sy?: number; back?: number; curl?: number; turnLeaf?: number; dist?: number; sway?: number; swing?: number; lightK?: number; fruit?: boolean; seed?: string; children?: React.ReactNode; top?: React.ReactNode}> =
+({t, k = 1, rise = 0, sy = -0.2, back = 0, curl = 0, turnLeaf = 0, dist = 2.05, sway = 0, swing = 0, lightK = 0.6, fruit = true, seed = 'open2', act, children, top}) => {
+  const look = gardenLook('dawn'), cam = handCam(dist, 0.07, sy), hold = branchPose(cam, sway, swing), pose = act ? branchPose(cam, sway, swing + act.puff) : hold, rest = branchPose(cam, 0, 0), s = rest.s;
+  const Lh = ((62 * FIT * EVE_BODY.heightK) / 400) * s * 1.2, r = rest.r, fr: Pt = [lerp(rest.fruit[0], hold.fruit[0], 0.8), lerp(rest.fruit[1], hold.fruit[1], 0.8)];   // the hand keeps its inch from the fruit where it IS
   // THE SAME HAND, closer: it has come from below and beside; the fingers lie under the fruit's lower half and curl up round
   // it without touching, the thumb on the near side. The forearm comes up from the lower right, as her arm does in the wide
   // picture. A small tremble: she has not decided.
-  const fa = lerp(28.1, 9, c01(rise / 520)), fdir: Pt = [Math.cos((fa * Math.PI) / 180), Math.sin((fa * Math.PI) / 180)], hAng = fa - 180, travel = (1 - k) * 0.42 * s + back, tr = 0.011 * Lh;
-  const W: Pt = [fr[0] + 0.21 * Lh + fdir[0] * travel + 0.3 * rise + Math.sin(t * 1.7) * 2.5 + Math.sin(t * 23) * tr * 0.5, fr[1] + r + 0.77 * Lh + fdir[1] * travel + 0.954 * rise + Math.sin(t * 2.3 + 1) * 3 + Math.sin(t * 29 + 1) * tr];
+  const fa = lerp(28.1, 9, c01(rise / 520)), fdir: Pt = [Math.cos((fa * Math.PI) / 180), Math.sin((fa * Math.PI) / 180)], hAng = fa - 180 + (act?.ang ?? 0), travel = (1 - k) * 0.42 * s + back, tr = 0.011 * Lh;
+  const W: Pt = [fr[0] + 0.21 * Lh + fdir[0] * travel + 0.3 * rise + Math.sin(t * 1.7) * 2.5 + Math.sin(t * 23) * tr * 0.5 + (act?.dx ?? 0) * Lh, fr[1] + r + 0.77 * Lh + fdir[1] * travel + 0.954 * rise + Math.sin(t * 2.3 + 1) * 3 + Math.sin(t * 29 + 1) * tr + (act?.dy ?? 0) * Lh];
   const E: Pt = [W[0] + fdir[0] * 1.55 * Lh, W[1] + fdir[1] * 1.55 * Lh], ud = unit(fdir[0] * Math.cos(-0.24) - fdir[1] * Math.sin(-0.24), fdir[0] * Math.sin(-0.24) + fdir[1] * Math.cos(-0.24)), S: Pt = [E[0] + ud[0] * 3.3 * Lh, E[1] + ud[1] * 3.3 * Lh];
   const ink = Math.max(5, Math.min(8.5, Lh * 0.062));
   // the trunk as flat art over the 3D trunk (a box at this distance): dark bark, its lit edge toward the rays, long bark lines
@@ -221,8 +238,8 @@ export const HandShot: React.FC<{t: number; k?: number; /** px the hand is still
     {id: 'hand', pos: [FRUIT[0] + 0.1, FRUIT[1] - 0.2, FRUIT[2] + 0.06], raw: true, draw: () => (
       <g>
         <ReachArm id="hsa" S={S} E={E} W={W} ws={0.25 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} lit={0.55 + 0.45 * lightK} hand={hAng} />
-        <FleshHand x={W[0]} y={W[1]} ang={hAng} side={1} kind={REACH_HAND.kind} t={t} L={Lh} ink={ink} wristW={0.158 * Lh} uid="hs"
-          opts={{roll: REACH_HAND.roll, gripD: 2 * r * 1.3, slender: true, curl: [3 + 16 * curl, 5 + 19 * curl, 7 + 22 * curl, 9 + 25 * curl]}} />
+        <FleshHand x={W[0]} y={W[1]} ang={hAng} side={1} kind={REACH_HAND.kind} t={t} L={Lh} ink={ink} wristW={0.158 * Lh} uid="hs" thumb={act?.thumb}
+          opts={{roll: REACH_HAND.roll + (act?.roll ?? 0), gripD: 2 * r * 1.3, slender: true, curl: [3 + 16 * curl, 5 + 19 * curl, 7 + 22 * curl, 9 + 25 * curl].map((q, i) => q + (act?.fing[i] ?? 0)) as [number, number, number, number]}} />
       </g>
     )},
   ];
@@ -236,8 +253,9 @@ export const HandShot: React.FC<{t: number; k?: number; /** px the hand is still
 /** ON BLACK: the fruit with a bite missing. SIN? lands beside it on "sin"; one drop falls from the bite on "exactly". */
 const BittenShot: React.FC<{t: number; t0: number}> = ({t, t0}) => {
   const u = t - t0, cx = 420, cy = 880, r = 190, rock = 5 * Math.exp(-u / 0.5) * Math.cos(u * 9), tSin = at('sin', 8), tDrop = at('exactly');
-  // the drop: it swells at the lower lip of the bite, lets go on "exactly", falls faster and faster
-  const a = (20 * Math.PI) / 180, bx = cx + Math.cos(a) * r * 0.86, by = cy + Math.sin(a) * r * 0.86 + r * 0.42, swell = sm(tSin - 0.2, tDrop, t), fall = Math.max(0, t - tDrop), dy = 0.5 * 2600 * fall * fall, dr = 7 + 9 * swell;
+  // the drop: it swells at the lower lip of the bite, lets go on "exactly", falls faster and faster, and LANDS on the dark ground the
+  // fruit lies on, beside the fruit's own shadow and a little nearer to us; the small wet mark stays
+  const a = (20 * Math.PI) / 180, bx = cx + Math.cos(a) * r * 0.86, by = cy + Math.sin(a) * r * 0.86 + r * 0.42, swell = sm(tSin - 0.2, tDrop, t), fall = Math.max(0, t - tDrop), dr = 7 + 9 * swell, gy = cy + r * 1.1, hFall = gy - (by + dr), G = 2600, tHit = Math.sqrt((2 * hFall) / G), dy = 0.5 * G * fall * fall, wet = Math.max(0, fall - tHit), spread = 1.12 * (1 - 0.55 * Math.exp(-wet / 0.07));
   return (
     <AbsoluteFill style={{background: '#070605'}}>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
@@ -252,8 +270,15 @@ const BittenShot: React.FC<{t: number; t0: number}> = ({t, t0}) => {
         {/* the dark it lies on: a soft pool of shade under it */}
         <ellipse cx={cx + 14} cy={cy + r * 0.98} rx={r * 1.05} ry={r * 0.16} fill="#000" opacity={0.7} filter="url(#b3blur)" />
         <Fruit x={cx} y={cy} r={r} rot={rock} bitten biteAt={20} lit={1.2} litFrom={-128 + 26 * sm(0.2, 2.4, u)} id="b3f" />
+        {/* where it lands: a small flat wet mark, and three beads that hop out and lie still */}
+        {wet > 0 && <g transform={`translate(${bx.toFixed(1)} ${gy.toFixed(1)})`}>
+          <ellipse cx={3} cy={4} rx={32 * spread} ry={8.5 * spread} fill="#000" opacity={0.45} />
+          <path d={`M ${-27 * spread} 1 C ${-25 * spread} ${-7 * spread}, ${-8 * spread} ${-6 * spread}, ${3 * spread} ${-7 * spread} C ${16 * spread} ${-8 * spread}, ${30 * spread} ${-4 * spread}, ${28 * spread} 1 C ${26 * spread} ${7 * spread}, ${10 * spread} ${5 * spread}, 0 ${7 * spread} C ${-13 * spread} ${8 * spread}, ${-28 * spread} ${7 * spread}, ${-27 * spread} 1 Z`} fill="#CDB987" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <path d={`M ${-14 * spread} ${-2 * spread} q ${10 * spread} ${-3 * spread} ${22 * spread} ${-1 * spread}`} fill="none" stroke="#FFF8E0" strokeWidth={2.6} strokeLinecap="round" opacity={0.85} />
+          {([[-46, 5, 24, 3.6], [43, 7, 32, 4.2], [20, 13, 16, 2.8]] as const).map(([x1, y1, h, q], i) => { const v = c01(wet / (0.2 + 0.04 * i)); return <ellipse key={i} cx={x1 * (1 - (1 - v) * (1 - v))} cy={y1 * v - 4 * h * v * (1 - v)} rx={q * (v < 1 ? 1 : 1.35)} ry={q * (v < 1 ? 1 : 0.6)} fill="#CDB987" stroke={INK} strokeWidth={1.6} />; })}
+        </g>}
         {/* the one drop: pale juice */}
-        {swell > 0.02 && by + dy < 1960 && <g transform={`translate(${bx.toFixed(1)} ${(by + dy).toFixed(1)})`}>
+        {swell > 0.02 && wet <= 0 && <g transform={`translate(${bx.toFixed(1)} ${(by + dy).toFixed(1)})`}>
           <path d={`M 0 ${-dr * (1.5 + Math.min(1.2, fall * 5))} C ${dr * 0.9} ${-dr * 0.4}, ${dr} ${dr * 0.5}, 0 ${dr} C ${-dr} ${dr * 0.5}, ${-dr * 0.9} ${-dr * 0.4}, 0 ${-dr * (1.5 + Math.min(1.2, fall * 5))} Z`} fill="#EBD9A8" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
           <ellipse cx={-dr * 0.3} cy={dr * 0.1} rx={dr * 0.2} ry={dr * 0.32} fill="#FFF8E0" opacity={0.85} />
         </g>}
@@ -267,6 +292,14 @@ const BittenShot: React.FC<{t: number; t0: number}> = ({t, t0}) => {
 /* ------------------------------------------------------------------------------------------------ the opening */
 /** the cut-in of shot 1 (version D): just before "So" */
 const T_IN = at('So', 1.5) - 0.06;
+/** the close hand of shot 1: over "So who made" it opens and creeps up to the fruit and halts once on the way; on "sin?" it shrinks back and
+    curls; before the cut it is coming forward again */
+const tWho = at('who', 2.4), tSinQ = at('sin', 2.9), tFallW = at('fall', 5.7), tJust = at('just', 6.2), tUs = at('us', 7);
+const actIn = (t: number) => handAct(t, (x) => (0.5 * sm(T_IN - 0.25, tWho - 0.02, x) + 0.5 * sm(tWho + 0.06, tSinQ - 0.06, x)) * (1 - sm(tSinQ, tSinQ + 0.3, x)) + 0.6 * sm(tSinQ + 0.34, tSinQ + 0.95, x),
+  (x) => 0.34 * (1 - sm(T_IN - 0.12, tWho + 0.12, x)) + sm(tSinQ - 0.02, tSinQ + 0.27, x) * (1 - sm(tSinQ + 0.3, tSinQ + 0.8, x)), [[T_IN - 0.05, 1.7], [tSinQ + 0.05, 3.2]]);
+/** the hand of "humanity fall just to test us?": forward on "humanity", back and curled on "fall", then slowly up to the fruit again until the cut */
+const actFall = (t: number) => handAct(t, (x) => (0.35 + 0.65 * sm(at('humanity') - 0.1, tFallW - 0.08, x)) * (1 - sm(tFallW, tFallW + 0.32, x)) + 0.55 * sm(tJust + 0.04, tUs - 0.3, x) + 0.45 * sm(tUs - 0.22, tUs + 0.42, x),
+  (x) => 0.3 * (1 - sm(at('humanity') - 0.12, tFallW - 0.2, x)) + sm(tFallW - 0.02, tFallW + 0.3, x) * (1 - sm(tJust - 0.02, tJust + 0.62, x)), [[at('humanity'), 1.8], [tFallW + 0.06, 3.4], [tJust + 0.3, 1.4]], 0.075);   // (a smaller drop: the hand stays above the caption)
 const VERY_GOOD = 'It was very good.';
 /** shots 1 to 3. `v` = the version of the first-second event. `sound`: the voice. `captions`: the word captions (they start
     at the first cut; line 1 is carried by the question on the picture). */
@@ -280,13 +313,13 @@ export const SinOpen: React.FC<{v?: OpenV; sound?: boolean; captions?: boolean}>
     const kk = reachK(t, 'B'), heldK = sm(T_STOP + 0.25, T_STOP + 0.7, t);
     // THE CUT-IN (2.04 s, on "So who made sin?"): the same held hand from close, the inch of air between fingertips and fruit
     const close = t >= T_IN;
-    shot = <HandShot t={t} dist={close ? 1.2 : 2.3} sy={close ? -0.13 : -0.4} k={1} rise={(1 - kk) * 786} curl={1.6 * (1 - kk) + 0.4 * heldK + (close ? 0.25 * sm(T_IN + 0.5, T_IN + 1.4, t) : 0)} sway={swayAt(t)} swing={swingAt(t)} lightK={0.45 + 0.55 * sm(T_UP, T_UP + 0.6, t)} seed="open1d" />;
+    shot = <HandShot t={t} dist={close ? 1.2 : 2.3} sy={close ? -0.13 : -0.4} k={1} rise={(1 - kk) * 786} curl={1.6 * (1 - kk) + 0.4 * heldK } act={close ? actIn(t) : undefined} sway={swayAt(t)} swing={swingAt(t)} lightK={0.45 + 0.55 * sm(T_UP, T_UP + 0.6, t)} seed="open1d" />;
   } else if (v === 'D' && t < cut2b) {
     // WHOSE HAND: her face, the hand held an inch from the fruit; on "God" her eyes go up to the light and come back
     shot = <OpenReach t={t - CUT[2] + 1.75} v="B" reach={1} cam={openCam(t - CUT[2] + 1.75, 690)} seed="open2f" />;
   } else if (v === 'D' && t < CUT[3]) {
     const u = t - cut2b;
-    shot = <HandShot t={t} dist={1.6} sy={-0.11} k={1} back={30 * sm(tHum, tHum + 0.28, t)} curl={0.4 + 0.6 * sm(tHum, tHum + 0.3, t)} turnLeaf={sm(tTest, tTest + 0.4, t)} sway={swayAt(t)} swing={swingAt(t) + 1.2 * Math.sin(u * 2.2)} lightK={0.75} />;
+    shot = <HandShot t={t} dist={1.6} sy={-0.11} k={1} curl={0.4} act={actFall(t)} turnLeaf={sm(tTest, tTest + 0.4, t)} sway={swayAt(t)} swing={swingAt(t) + 1.2 * Math.sin(u * 2.2)} lightK={0.75} />;
   } else if (t < CUT[2]) {
     shot = v === 'A'
       ? <HandShot t={t} dist={2.75} k={reachK(t, 'B')} curl={0.4 * sm(T_STOP + 0.25, T_STOP + 0.7, t)} sway={swayAt(t)} swing={swingAt(t)} lightK={0.45 + 0.55 * sm(T_UP, T_UP + 0.6, t)} seed="open1a" />
