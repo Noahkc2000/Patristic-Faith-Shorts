@@ -104,15 +104,22 @@ def box_change(f0, f1, b):
     return float(np.abs(a - c).mean())
 
 
-def box_look(f, b):
-    """what a box LOOKS like, whatever way the thing in it is turned: a histogram of its greys and of how coloured it is"""
+def box_look(f, b, hue=False):
+    """what a box LOOKS like, whatever way the thing in it is turned: a histogram of its greys and of how coloured it is.
+    `hue` (opt-in, the verdict's "mover_look": "colour", 2026-12-26): also WHICH colour. For a mover that differs from what
+    is behind it by colour and not by brightness (a tan hand in front of pale green trees): greys and colourfulness alone
+    cannot tell the two apart, so a true move was failed as "not proven"."""
     hh, ww = f.shape[:2]
     sx, sy = ww / 1080.0, hh / 1920.0
     x0, y0, x1, y1 = int(max(0, b[0] * sx)), int(max(0, b[1] * sy)), int(min(ww, b[2] * sx)), int(min(hh, b[3] * sy))
     if x1 - x0 < 4 or y1 - y0 < 4:
         return None
     hsv = cv2.cvtColor(f[y0:y1, x0:x1], cv2.COLOR_BGR2HSV)
-    h = np.concatenate([np.histogram(hsv[..., 2], bins=12, range=(0, 256))[0], np.histogram(hsv[..., 1], bins=8, range=(0, 256))[0]]).astype(np.float32)
+    parts = [np.histogram(hsv[..., 2], bins=12, range=(0, 256))[0], np.histogram(hsv[..., 1], bins=8, range=(0, 256))[0]]
+    if hue:
+        col = hsv[..., 1] > 40   # only pixels that HAVE a colour
+        parts = [np.histogram(hsv[..., 0][col], bins=18, range=(0, 180))[0] * 2, parts[0], parts[1]]
+    h = np.concatenate(parts).astype(np.float32)
     return h / max(1.0, h.sum())
 
 
@@ -160,10 +167,11 @@ def measure(frames, v):
                  'let it cross a third of the frame, or come from the lens; a thing that is already where it ends is a still picture'))
     if travel >= 0.15:
         # THE SAME THING is in the first box on frame 0 and in the second box at 1 s, and in neither box at the other moment
-        a0, a1, b0, b1 = box_look(f0, A), box_look(f1, A), box_look(f0, B), box_look(f1, B)
+        hue = str((v or {}).get('mover_look') or '').strip().lower() in ('colour', 'color')
+        a0, a1, b0, b1 = box_look(f0, A, hue), box_look(f1, A, hue), box_look(f0, B, hue), box_look(f1, B, hue)
         moved_to, stayed_a, stayed_b = alike(a0, b1), alike(a0, a1), alike(b0, b1)
         ok = min(da, db) >= 14 and moved_to >= stayed_a + 0.04 and moved_to >= stayed_b + 0.04
-        rows.append(('M3', 'PASS' if ok else 'FAIL', f'proof: what is in the first box on frame 0 is in the second box at 1 s (alike {moved_to:.2f}); the first box emptied (alike to itself {stayed_a:.2f}) and the second filled (alike to itself {stayed_b:.2f}); change {da:.0f} and {db:.0f} of 255',
+        rows.append(('M3', 'PASS' if ok else 'FAIL', f'proof{" (by colour too)" if hue else ""}: what is in the first box on frame 0 is in the second box at 1 s (alike {moved_to:.2f}); the first box emptied (alike to itself {stayed_a:.2f}) and the second filled (alike to itself {stayed_b:.2f}); change {da:.0f} and {db:.0f} of 255',
                      'the picture does not show what the verdict says: the thing is not where the boxes say, or it does not really move from one to the other'))
     else:
         ok = max(da, db) >= 4
