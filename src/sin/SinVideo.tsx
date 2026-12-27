@@ -13,10 +13,11 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {LampCaptions} from '../engine/words/WordsKit';
-import {CUT, SIN_FRAMES, endOf, fr, shotFrames, tlS} from './sinTimes';
+import {CUT, SIN_FRAMES, at, endOf, fr, shotFrames, tlS} from './sinTimes';
 import {HandShot, SinOpen, reachK, swayAt, swingAt} from './SinOpen';
 import {SinShotsA} from './SinShotsA';
 import {SinShotsBasil} from './SinBasil';
+import {SinShotsC} from './SinShotsC';
 import {SinShotsD} from './SinShotsD';
 
 const FPS = 30;
@@ -40,18 +41,18 @@ const Shot41: React.FC<{frame: number}> = ({frame}) => {
 
 /** seconds with no caption: a card, a key word or the headline already shows the words being said. The opening lays its
     own captions (SinOpen), so the assembly's captions start at CUT[4]. */
-export const QUIET: [number, number][] = [[0, CUT[4]], [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
+export const QUIET: [number, number][] = [[0, CUT[4]], /* shot 31: the word SIN lies on the ground while it is said */ [CUT[31], at('Not', 75.6) - 0.05], [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
 
 export const SinVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({captions = true, sound = true}) => {
   const frame = useCurrentFrame(), open = frame < fr(CUT[4]);
-  const B = shotFrames(13)[0], B1 = shotFrames(25)[1], C = shotFrames(29)[0], C1 = shotFrames(33)[1];
+  const B = shotFrames(13)[0], B1 = shotFrames(25)[1];
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {open && <SinOpen v="D" sound={false} captions={captions} />}
       <SinShotsA frame={frame} />
       <NotYet frame={frame} from={B} to={B1} name="shots 13 to 25" />
       <SinShotsBasil frame={frame} />
-      <NotYet frame={frame} from={C} to={C1} name="shots 29 to 33" />
+      <SinShotsC frame={frame} />
       <SinShotsD frame={frame} />
       <Shot41 frame={frame} />
       {captions && !open && <LampCaptions tl={tlS} quiet={QUIET} maxChars={9} fitWidth={760} clearAt={CUT.slice(4)} />}
