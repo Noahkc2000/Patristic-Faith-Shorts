@@ -50,7 +50,7 @@ NOT BUILT YET (the thumbnail lab runs on the finished video). Three words at mos
 
 ## Upload checklist (the owner ticks these himself; docs/channel/UPLOAD_CHECKLIST.md)
 - [ ] Audience: **No, it's not made for kids**
-- [ ] Altered or synthetic content: **Yes** (the narrator is an ElevenLabs voice; the score, if one is added, is ElevenLabs Music)
+- [ ] Altered or synthetic content: **Yes** (the score is ElevenLabs Music, AI music; the narrator is an ElevenLabs voice)
 - [ ] Includes paid promotion: **No**
 - [ ] Category: Education · Language: English · Comments on, hold potentially inappropriate comments
 - [ ] Subtitles: upload the `.srt` named in the last section

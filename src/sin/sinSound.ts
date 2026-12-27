@@ -159,14 +159,15 @@ export const beds: Bed[] = [
 export const bedShape: [number, number][] = [[0, 0], [T_BITE - 0.5, 0], [T_BITE - 0.05, -3], [T_BITE + 0.25, -3], [T_BITE + 0.8, 0], [DUR, 0]];
 
 /* ------------------------------------------------------------------ the score
-   NOT MADE YET: on 2026-12-26 the music service answered "insufficient credits". The mix ships without music. When the file below
-   exists, tools/sfx_sin.py lays it in with this gain ride; `onset` (the file) and `lands` (the video) are then set by measuring. */
+   Made 2026-12-26 (docs/sin/score_pick.md): the third take, a kalimba that never stops with a viola and a bass clarinet over it.
+   The file's own clock is the video's clock (onset 0, lands 0): its long notes enter at 13.4 s, on the cut to "God walking", and
+   leave at 88.5 s, on the cut to the pointing finger; the kalimba alone carries the end into the kalimba alone of the start. */
 export const score = {
-  file: 'public/sfx_lib/scores/sin_score_v1.mp3',
+  file: 'public/sfx_lib/scores/sin_score2_v1.mp3',
   onset: 0, lands: 0,
   /** dB over the video's clock */
   shape: [
-    [0, -34], [HOOK_END, -34], [CUT[2] + 0.9, -4], [CUT[4], 0], [CUT[9], -3], [CUT[13], 0], [T_BITE - 0.6, 0], [T_BITE - 0.08, -9], [T_BITE + 0.4, -9], [CUT[18] + 0.4, -3], [CUT[23], -3],
-    [hush[0] - 0.02, -5], [hush[0] + 0.04, -80], [hush[1], -80], [CUT[27], -5], [CUT[29], -3], [CUT[34], -1], [W.where - 0.1, -10], [CUT[36] - 0.2, -10], [CUT[37], -3], [CUT[38], 0], [DUR, 0],
+    [0, -34], [HOOK_END, -34], [CUT[2] + 0.9, 1], [CUT[4], 3], [CUT[5], 3], [CUT[5] + 1.5, 0], [CUT[9], -3], [CUT[13], 0], [T_BITE - 0.6, 0], [T_BITE - 0.08, -9], [T_BITE + 0.4, -9], [CUT[18] + 0.4, -3], [CUT[23], -3],
+    [hush[0] - 0.02, -5], [hush[0] + 0.04, -80], [hush[1], -80], [CUT[27], -5], [CUT[29], -3], [CUT[34], -3], [W.where - 0.1, -10], [CUT[36] - 0.2, -10], [CUT[36] + 0.6, 3], [DUR, 3],
   ] as [number, number][],
 };
