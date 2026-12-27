@@ -21,9 +21,13 @@ The boxes marked [YOU] are clicked by the owner in YouTube Studio; only he can.
 
 ## In Studio: the disclosure boxes (under "Show more")
 
-- [YOU] **Altered or synthetic content: YES**, for every video whose music was made with an AI tool (all of ours since
-  2026-12-05). The animation is drawn in code and the narration is a licensed voice, which need no label; the score does,
-  and ticking it is the safe choice. It puts a small note in the description. It does not hurt reach.
+- [YOU] **Altered or synthetic content (YouTube now calls it "AI use"): it follows the music.** A video whose music was
+  made with an AI tool (all of ours from 2026-12-05 to the sin video) is what YouTube asks a YES for. A video with
+  people-made music (every new one since 2026-12-27, `docs/RULES_CURRENT.md`, last section) needs no yes for its music.
+  The animation is drawn in code and needs no label. YouTube says the label does not limit reach or earnings.
+- [YOU] **The music credit**, when `docs/<video>/music.md` gives one: paste that line into the description, word for
+  word, BEFORE you publish. With a paid library: the channel is safelisted there before the upload. A Short over one
+  minute with a copyright claim is blocked, so this line is not optional.
 - [YOU] **Paid promotion: tick "includes paid promotion" ONLY when a sponsor paid or gave something.** Then the sponsor
   is also named in words in the video and in the description. Never in the hook, never in the last line.
 - [YOU] **Category**: Education. **Language**: English. **Captions certification**: none.

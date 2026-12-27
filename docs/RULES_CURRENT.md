@@ -8,7 +8,7 @@ included) has to work it out again. Christian channel unless marked. If the owne
 |---|---|---|
 | Captions: position | top ≈ 560 px (Ep 1), top ≈ 350 hand-lettered (11-29), ≈ 150 px, top ≈ 1180 (Jonah), top ≈ 430 (12-01) | **y 62–72 %** (`CAPTION_LOCK`, viral-polish 12-08); the HOOK caption may sit at 38–45 % for the first ~1.5 s (HOOK_MASTER 12-08) |
 | Captions: style | Patrick Hand phrases, red spoken word (11-29); 2 words max (Jonah edit) | **bold white ALL-CAPS Montserrat ExtraBold, thick black outline, yellow #FFD93B spoken word, ≤ 3 words / 12 letters, hard swap + 3-frame pop, 2–4 emphasis words** (12-01, kept by v2 standards) |
-| Music | none (12-01); quiet code-made ambient (11-30); score 20 dB under the voice (12-05) | **STORY SCORE** (ElevenLabs, piano + strings, unresolved ending) played through `MusicBed` at **−28 dB ducking to −38 dB** under the voice (viral-polish 12-08) |
+| Music | none (12-01); quiet code-made ambient (11-30); score 20 dB under the voice (12-05); an ElevenLabs (AI) score (12-08 to 12-27) | **PEOPLE-MADE STORY SCORE** (no AI-made music in a new video since 2026-12-27: the last section of this page; unresolved ending) played through `MusicBed` at **−28 dB ducking to −38 dB** under the voice (viral-polish 12-08) |
 | Sound effects | only visible actions, 8–12/min, no whooshes/risers on cuts (v2 §10) | **SoundEngine**: whoosh 2 frames before every cut/whip, pops on labels, thuds on impacts, 1–2 risers into twists, ambience; effects −14…−22 dB (viral-polish 12-08); cinematic preset adds the Silence Rule. **CHRISTIAN CHANNEL (owner 2026-12-12, Forgive): NO thuds and NO sub-bass hits (`impacts: []`, `reveals: []`) — the "bass boost" on zooms doesn't fit; risers already off (v4). Frame 0 still gets a sound (cloth/real action + ambience); heavy real actions keep their REAL recording (stone roll).** |
 | Transitions | 0.5–1 s crossfades / fades through black (Style Bible §8) | **No crossfades** (v2 §4): hard cut, match cut, whip pan, light flash, smash to black, shatter |
 | Camera energy | slow pans only, no whip pans or shaky cam (Style Bible §8) | **Always moving**: drift, punch-ins on key words, whips, impact shake, handheld drift (v2 §2, cinematic 12-08). **NEW videos with a camera plan (stage 5, 2026-12-25): never dead, and never moving without a reason.** A held frame breathes; a push, follow, pull-out or crane is spent where the story gives a reason; one kind of move on more than 40 % of the shots is warned by the draft check. Punch-ins, whips and shake: never on a holy figure. See the stage 5 section at the end |
@@ -45,7 +45,7 @@ The one list from idea to upload is `docs/BUILD_CHECKLIST.md` (`python tools/che
 | Deep hits | thuds on impacts, sub hits on reveals (viral-polish table) | **Never on the Christian channel** (12-12). `Foley.ts` refuses them (`FOLEY_DENY`) |
 | How many effect sounds | 8 to 12 a minute (v2 §10) | Steps and hooves are texture and do not count; **action sounds: `perMin: 12` in a calm video**, four a second at most (T30) |
 | When an action sound plays | a time typed by hand | **Read from the picture's data** (planned feet, touch, baked hits): `src/engine/sound/Foley.ts` (T30) |
-| Score | one piano + strings score for every video (12-05) | **Its own small ensemble written for each video's world** (`--prompt-file docs/<video>/score_prompt.txt`, 12-11), unresolved ending |
+| Score | one piano + strings score for every video (12-05); its own generated ensemble for each video's world (12-11) | **A people-made track chosen for each video's world and cut to its story** (2026-12-27, the last section of this page), unresolved ending |
 | Walk timing | "24-frame walk" (biomechanical-acting) | **A calm walk is 16 to 19 frames a step**; 12 frames a step is hurried; walks are planned journeys (`planRoute`, T13) |
 | Held and touching hands | named poses `staff`, `spear`, `praying`, `iconBlessing`; hand targets by eye | **A plan from `src/engine/hands/TwoHands.ts`** (T10); those named poses fold the elbow inward and are not used in new scenes |
 | Hand size | "about 1/3 of the head width" (v2 §5) | **Sized to the forearm**: `handSize 1.15` full body, 1.0 close; `hands: 'defined'` (12-18) |
@@ -144,7 +144,7 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | The re-hook | early, mid or late slot | **Somewhere at 35 to 60 % (the owner's rule).** Which slot is best is untested |
 | Eye contact, a push-in, the key word by 1.2 s, extra brightness | rules | **Optional.** Our own numbers support none of them. The floors stay (55 mean, 120 range) |
 | Posting hour, weekday, frequency, first-hour replies | a fixed plan | **No fixed plan.** YouTube says the hour does not matter in the long run; we have no data for the rest. Post when the video is ready |
-| The upload box for AI | "Altered or synthetic content" | **YouTube now calls it "AI use".** Tick yes for the score |
+| The upload box for AI | "Altered or synthetic content" | **YouTube now calls it "AI use".** It follows the music: yes for an AI-made score, no yes needed for a people-made one (2026-12-27, the last section of this page) |
 
 > **CHANGED 2026-12-25 (look stage 1).** Most of the twelve looks below are now decided. Read the section
 > "Added 2026-12-25" at the end of this page FIRST: it wins over the list below. The list is kept as the record.
@@ -490,3 +490,23 @@ What does NOT change: section C of `CLAUDE.md`, the opening gate (only VERY ENGA
 fixed and never just listed, the six proofs, the phone check, `qa_all.py --final`.
 Honest size: measured on ONE video. The 5 to 8 hours is a plain guess (6 to 9 hours for a 50 s video in a known place
 with clothed people); no video has been built on this path yet. The first one will show what the real number is.
+
+## Added 2026-12-27: people-made music (the owner: "i dont want all of my video to say made with ai on the screen ... lets change this and find an equally if not better way")
+
+Why: YouTube lists "AI generated music" as something to disclose, and for it "a label in the video player may also
+appear" (Help 14328491, read 2026-12-27). Every score from 2026-12-05 to the sin video was made with ElevenLabs Music.
+From now on a NEW Christian video carries music that people wrote and played, and we fit it to the story ourselves.
+
+| Topic | Before | Now |
+|---|---|---|
+| Where the music comes from | ElevenLabs Music (AI) | **Music written and played by people, with rights that are clear for a monetised channel.** No AI music tool for a new video: not `make_score_plan.py --compose`, `make_score.py` or `make_music.py`, and not a library's own AI "adapt" or "generate" tool |
+| The sources, in this order | none | 1. A paid library that says in its own words that its music is human-made and that gives stems (researched pick: Epidemic Sound, Creator plan; ONLY after the owner subscribes; the channel is safelisted BEFORE the upload). 2. Scott Buckley, CC BY 4.0, free. 3. YouTube Audio Library, free, never claimed (his sign-in; "human-made" is not stated there, so each track's artist is looked up). NOT used: Pixabay ("AI content is welcome"), a track with no named artist, a track marked AI |
+| How it is fitted to the story | one generated phrase per act | We cut and layer it: a cut on a beat at each story turn, layers (stems or the track's alternate mixes) brought in and out, the last phrase ends on the last word and stays unresolved, the voice pocket is carved (`music_carve.py`), the levels of the Music row stay. Cutting and mixing people's recordings is editing, not AI music |
+| Not generic | a prompt for each video's world | One track chosen for each video's world (lightly suspenseful, distinctive; memory "music: intriguing, not generic"). The same track is not used twice within ten videos |
+| The credit | none | Where the licence asks for one, the credit line stands in the description, word for word from the source's own page, BEFORE the upload. A Short over one minute with a copyright claim is blocked (Help 15424877): no credit, no upload |
+| The record | none | `docs/<video>/music.md`: track, artist, page address, licence, the day it was downloaded, the credit line. It is the proof if a claim comes |
+| The upload box for AI | yes for the score | It follows the music. A people-made score needs no yes for the music. The narrator voice is not named either way on YouTube's list (read 2026-12-27); if YouTube names it, this row changes. A video with an AI-made score still needs the yes |
+
+What does NOT change: finished videos keep their music; the sound rules of section C of `CLAUDE.md`; the mix levels.
+Honest size: no video has been scored this way yet. Whether a cut track fits a story as well as a generated one is not
+known until the first one is heard. "Human-made" is each library's own claim; we cannot prove it.
