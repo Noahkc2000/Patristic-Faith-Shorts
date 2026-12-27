@@ -1,0 +1,973 @@
+{
+ "dur": 100,
+ "hookEnd": 3.38,
+ "hush": [
+  60.44,
+  62.33
+ ],
+ "cues": [
+  {
+   "id": "leaf",
+   "at": 6.72,
+   "t": 6.76,
+   "slot": "leafturn",
+   "db": 11,
+   "dur": 0.5,
+   "fo": 0.2,
+   "seen": "shot 2: one leaf by the still hand turns over"
+  },
+  {
+   "id": "birdsUp",
+   "at": 9.820000000000002,
+   "t": 9.830000000000002,
+   "slot": "grassup",
+   "db": 13,
+   "dur": 0.55,
+   "fo": 0.25,
+   "pan": 0.15,
+   "seen": "shot 4: two birds go up out of the grass"
+  },
+  {
+   "id": "oneBird",
+   "at": 22.5,
+   "t": 22.53,
+   "slot": "birdcall",
+   "db": 15,
+   "dur": 0.44,
+   "fo": 0.08,
+   "pan": -0.25,
+   "seen": "shot 8: the tree stands apart; one bird, outside the picture"
+  },
+  {
+   "id": "spray",
+   "at": 23.46,
+   "t": 23.48,
+   "slot": "spray",
+   "db": 11,
+   "dur": 0.88,
+   "fo": 0.4,
+   "seen": "shot 9: the hand lets the leafy spray go and it swings back"
+  },
+  {
+   "id": "bee",
+   "at": 26.34,
+   "t": 26.36,
+   "slot": "bee",
+   "db": 13,
+   "dur": 1.1,
+   "fi": 0.2,
+   "fo": 0.3,
+   "pan": [
+    0.5,
+    -0.5
+   ],
+   "seen": "shot 10: a bee crosses in front of the fruit, right to left"
+  },
+  {
+   "id": "shift1",
+   "at": 28.709,
+   "t": 28.709,
+   "slot": "step.grass",
+   "n": 3,
+   "db": 16,
+   "dur": 0.3,
+   "fi": 0.008,
+   "fo": 0.15,
+   "pan": -0.2,
+   "seen": "shot 11: Eve's weight moves in the grass; nobody walks"
+  },
+  {
+   "id": "shift2",
+   "at": 29.54,
+   "t": 29.54,
+   "slot": "step.grass",
+   "n": 4,
+   "db": 16,
+   "dur": 0.3,
+   "fi": 0.008,
+   "fo": 0.15,
+   "pan": 0.2,
+   "seen": "shot 11: Adam leans (his weight moves in the grass)"
+  },
+  {
+   "id": "coils",
+   "at": 33.22,
+   "t": 33.36,
+   "slot": "scales",
+   "n": 1,
+   "db": 13,
+   "dur": 0.36,
+   "fi": 0.05,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 13: the coils draw together round the branch (scales on bark)"
+  },
+  {
+   "id": "slide",
+   "at": 33.88,
+   "t": 34.04,
+   "slot": "scales",
+   "n": 3,
+   "db": 13,
+   "dur": 0.64,
+   "fi": 0.08,
+   "fo": 0.2,
+   "confirm": true,
+   "seen": "shot 13: the head comes down along the bark"
+  },
+  {
+   "id": "drawBack",
+   "at": 36.98,
+   "t": 37.019999999999996,
+   "slot": "scales",
+   "n": 2,
+   "from": 0.2,
+   "db": 15,
+   "dur": 0.55,
+   "fi": 0.05,
+   "fo": 0.2,
+   "pan": 0.2,
+   "confirm": true,
+   "seen": "shot 14: the serpent draws back"
+  },
+  {
+   "id": "handUp",
+   "at": 37.199999999999996,
+   "t": 37.559999999999995,
+   "slot": "handleaf",
+   "n": 1,
+   "db": 13,
+   "dur": 0.6,
+   "fi": 0.05,
+   "fo": 0.25,
+   "confirm": true,
+   "seen": "shot 14: Eve's hand rises out of the leaves"
+  },
+  {
+   "id": "stem",
+   "at": 38.65,
+   "t": 38.65,
+   "slot": "snap",
+   "db": 10,
+   "dur": 0.15,
+   "fi": 0.003,
+   "fo": 0.06,
+   "confirm": true,
+   "seen": "shot 15: the stem of the fruit gives"
+  },
+  {
+   "id": "springs",
+   "at": 38.65,
+   "t": 38.699999999999996,
+   "slot": "spring",
+   "db": 13,
+   "dur": 0.6,
+   "fo": 0.3,
+   "confirm": true,
+   "seen": "shot 15: the branch springs back"
+  },
+  {
+   "id": "adamHand",
+   "at": 41.14,
+   "t": 41.18,
+   "slot": "handleaf",
+   "n": 2,
+   "db": 15,
+   "dur": 0.6,
+   "fo": 0.25,
+   "confirm": true,
+   "seen": "shot 16: Adam's hand comes up out of the leaves"
+  },
+  {
+   "id": "breathIn",
+   "at": 42.24999999999999,
+   "t": 42.26,
+   "slot": "inhale",
+   "db": 14,
+   "dur": 0.46,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 17: Adam breathes in, his mouth opens"
+  },
+  {
+   "id": "bite",
+   "at": 43.15,
+   "t": 43.16,
+   "slot": "bite",
+   "db": 9,
+   "dur": 0.18,
+   "fi": 0.004,
+   "fo": 0.08,
+   "confirm": true,
+   "seen": "shot 17: one soft bite, on the word \"ate\""
+  },
+  {
+   "id": "run1",
+   "at": 48.96,
+   "t": 48.96,
+   "slot": "step.run",
+   "n": 1,
+   "db": 13,
+   "dur": 0.3,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 20: Eve arrives at the fig tree, two quick steps in the grass"
+  },
+  {
+   "id": "run2",
+   "at": 49.23,
+   "t": 49.23,
+   "slot": "step.run",
+   "n": 2,
+   "db": 13,
+   "dur": 0.3,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 20: Eve arrives at the fig tree, two quick steps in the grass"
+  },
+  {
+   "id": "tear",
+   "at": 49.82,
+   "t": 49.82,
+   "slot": "tear",
+   "db": 10,
+   "dur": 0.42,
+   "fi": 0.006,
+   "fo": 0.2,
+   "confirm": true,
+   "seen": "shot 20: the fig leaf tears off its branch"
+  },
+  {
+   "id": "breathEve",
+   "at": 50.24,
+   "t": 50.27,
+   "slot": "breathf",
+   "n": 1,
+   "db": 14,
+   "dur": 0.38,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 20: Eve takes a quick breath"
+  },
+  {
+   "id": "halt1",
+   "at": 50.800000000000004,
+   "t": 50.800000000000004,
+   "slot": "step.run",
+   "n": 2,
+   "db": 13,
+   "dur": 0.3,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 21: a step among the trees"
+  },
+  {
+   "id": "halt2",
+   "at": 51.150000000000006,
+   "t": 51.150000000000006,
+   "slot": "step.run",
+   "n": 1,
+   "db": 14,
+   "dur": 0.3,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 21: the last step among the trees; then they stop dead"
+  },
+  {
+   "id": "sinkDown",
+   "at": 51.88,
+   "t": 51.980000000000004,
+   "slot": "duck",
+   "db": 13,
+   "dur": 0.55,
+   "fo": 0.25,
+   "confirm": true,
+   "seen": "shot 21: the two sink down behind the leaves"
+  },
+  {
+   "id": "flyIn",
+   "at": 58.36,
+   "t": 58.36,
+   "slot": "fly",
+   "from": 0.42,
+   "db": 13,
+   "dur": 0.38000000000000256,
+   "fi": 0.12,
+   "fo": 0.02,
+   "pan": [
+    0.5,
+    0
+   ],
+   "confirm": true,
+   "seen": "shot 24: a fly comes in and settles on the bitten fruit (its hum stops as it lands)"
+  },
+  {
+   "id": "flyOff",
+   "at": 59.519,
+   "t": 59.519,
+   "slot": "fly",
+   "from": 0.55,
+   "db": 14,
+   "dur": 0.42,
+   "fi": 0.02,
+   "fo": 0.25,
+   "pan": [
+    0,
+    -0.5
+   ],
+   "confirm": true,
+   "seen": "shot 24: the fly leaves"
+  },
+  {
+   "id": "writes",
+   "at": 63.52,
+   "t": 63.53,
+   "slot": "penwrite",
+   "db": 11,
+   "dur": 0.7700000000000031,
+   "fo": 0.05,
+   "seen": "shot 26: his reed pen writes the last letters of a line"
+  },
+  {
+   "id": "lidUp",
+   "at": 64.56,
+   "t": 64.57000000000001,
+   "slot": "penline",
+   "n": 1,
+   "db": 11.5,
+   "dur": 0.4,
+   "fo": 0.05,
+   "seen": "shot 26: the pen draws the upper lid of an eye"
+  },
+  {
+   "id": "lidLow",
+   "at": 65.22,
+   "t": 65.23,
+   "slot": "penline",
+   "n": 2,
+   "db": 11,
+   "dur": 0.38,
+   "fo": 0.05,
+   "seen": "shot 26: the pen draws the lower lid"
+  },
+  {
+   "id": "iris",
+   "at": 65.74000000000001,
+   "t": 65.76,
+   "slot": "penline",
+   "n": 3,
+   "db": 11,
+   "dur": 0.26,
+   "fo": 0.05,
+   "seen": "shot 27: the pen draws the round of the eye"
+  },
+  {
+   "id": "sleeve",
+   "at": 66.48,
+   "t": 66.51,
+   "slot": "sleeve",
+   "db": 12,
+   "dur": 0.75,
+   "fi": 0.1,
+   "fo": 0.3,
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "seen": "shot 27: his sleeve comes across the lamp light"
+  },
+  {
+   "id": "flutter",
+   "at": 69.06,
+   "t": 69.08,
+   "slot": "flutter",
+   "db": 12,
+   "dur": 0.8,
+   "fi": 0.03,
+   "fo": 0.35,
+   "seen": "shot 28: the lamp flame flutters on \"sight\""
+  },
+  {
+   "id": "dryLeaf",
+   "at": 73.89999999999999,
+   "t": 73.91,
+   "slot": "dryleaf",
+   "db": 13,
+   "dur": 0.19,
+   "fi": 0.004,
+   "fo": 0.08,
+   "confirm": true,
+   "seen": "shot 30: a dry leaf comes to rest on the ground"
+  },
+  {
+   "id": "breathOut",
+   "at": 80.04,
+   "t": 80.06,
+   "slot": "exhale",
+   "db": 15,
+   "dur": 0.38,
+   "fi": 0.05,
+   "fo": 0.18,
+   "confirm": true,
+   "seen": "shot 32: Adam, his head turned away, breathes out slowly"
+  },
+  {
+   "id": "crow",
+   "at": 80.96,
+   "t": 80.99,
+   "slot": "crow",
+   "db": 17,
+   "dur": 0.44,
+   "fo": 0.15,
+   "lp": 2600,
+   "pan": 0.45,
+   "confirm": true,
+   "seen": "shot 33: one far crow, outside the picture"
+  },
+  {
+   "id": "wither1",
+   "at": 80.81,
+   "t": 82.65,
+   "slot": "wither",
+   "n": 1,
+   "db": 15,
+   "dur": 0.42,
+   "fi": 0.04,
+   "fo": 0.2,
+   "confirm": true,
+   "seen": "shot 33: the cut bough withers; its leaves dry and curl"
+  },
+  {
+   "id": "wither2",
+   "at": 80.81,
+   "t": 84.11999999999999,
+   "slot": "wither",
+   "n": 2,
+   "from": 0.42,
+   "db": 13,
+   "dur": 0.35000000000000453,
+   "fi": 0.04,
+   "fo": 0.12,
+   "confirm": true,
+   "seen": "shot 33: the last leaves of the cut bough curl"
+  },
+  {
+   "id": "coming1",
+   "at": 84.74777777777777,
+   "t": 84.74777777777777,
+   "slot": "step.grass",
+   "n": 1,
+   "db": 16,
+   "dur": 0.45,
+   "fi": 0.006,
+   "fo": 0.2,
+   "lp": 2600,
+   "seen": "shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops"
+  },
+  {
+   "id": "coming2",
+   "at": 85.30333333333333,
+   "t": 85.30333333333333,
+   "slot": "step.grass",
+   "n": 2,
+   "db": 15,
+   "dur": 0.45,
+   "fi": 0.006,
+   "fo": 0.2,
+   "lp": 3300,
+   "seen": "shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops"
+  },
+  {
+   "id": "coming3",
+   "at": 85.85888888888888,
+   "t": 85.85888888888888,
+   "slot": "step.grass",
+   "n": 3,
+   "db": 14,
+   "dur": 0.45,
+   "fi": 0.006,
+   "fo": 0.2,
+   "lp": 4000,
+   "seen": "shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops"
+  },
+  {
+   "id": "coming4",
+   "at": 86.41444444444444,
+   "t": 86.41444444444444,
+   "slot": "step.grass",
+   "n": 4,
+   "db": 13,
+   "dur": 0.45,
+   "fi": 0.006,
+   "fo": 0.2,
+   "lp": 4700,
+   "seen": "shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops"
+  },
+  {
+   "id": "coming5",
+   "at": 86.97,
+   "t": 86.97,
+   "slot": "step.grass",
+   "n": 5,
+   "db": 12,
+   "dur": 0.45,
+   "fi": 0.006,
+   "fo": 0.2,
+   "lp": 5400,
+   "seen": "shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops"
+  },
+  {
+   "id": "armOut",
+   "at": 88.67,
+   "t": 88.71,
+   "slot": "figleaf",
+   "n": 1,
+   "db": 12,
+   "dur": 0.65,
+   "fo": 0.3,
+   "seen": "shot 36: Adam's arm comes out of the fig leaves"
+  },
+  {
+   "id": "fingerUp",
+   "at": 90.10000000000001,
+   "t": 90.14,
+   "slot": "figleaf",
+   "n": 2,
+   "db": 14,
+   "dur": 0.55,
+   "fo": 0.25,
+   "seen": "shot 36: the arm swings on, the finger goes up; the leaves on him move"
+  },
+  {
+   "id": "armDown",
+   "at": 91.32999999999998,
+   "t": 91.57999999999998,
+   "slot": "figleaf",
+   "n": 1,
+   "from": 0.3,
+   "db": 16,
+   "dur": 0.6,
+   "fi": 0.05,
+   "fo": 0.3,
+   "seen": "shot 37: the arm comes down"
+  },
+  {
+   "id": "breathShort",
+   "at": 93.42,
+   "t": 93.44,
+   "slot": "breathf",
+   "n": 2,
+   "db": 17,
+   "dur": 0.33,
+   "fo": 0.12,
+   "pan": -0.45,
+   "seen": "shot 37: Eve, outside the picture beside him, catches her breath"
+  },
+  {
+   "id": "tunics",
+   "at": 93.85,
+   "t": 93.92,
+   "slot": "hide",
+   "db": 11,
+   "dur": 1,
+   "fi": 0.04,
+   "fo": 0.4,
+   "seen": "shot 38: their hands lift on to the heavy hide tunics"
+  },
+  {
+   "id": "birdAgain",
+   "at": 96.98,
+   "t": 97.01,
+   "slot": "birdcall",
+   "db": 13,
+   "dur": 0.42,
+   "fo": 0.08,
+   "pan": 0.25,
+   "seen": "shot 39: the dark draws back; one bird sings again, outside the picture"
+  }
+ ],
+ "beds": [
+  {
+   "slot": "bed.breeze",
+   "from": 3.4,
+   "to": 45.08,
+   "db": 22,
+   "xf": 0.06,
+   "what": "a light breeze in the grass; it drops while she is warned and swells once in shot 12. The recording has far meadow birds in it, so it stops with the birds",
+   "shape": [
+    [
+     3.4,
+     -15
+    ],
+    [
+     3.67,
+     0
+    ],
+    [
+     7.4799999999999995,
+     0
+    ],
+    [
+     7.68,
+     -5
+    ],
+    [
+     9.72,
+     -5
+    ],
+    [
+     9.870000000000001,
+     0
+    ],
+    [
+     22.669999999999998,
+     0
+    ],
+    [
+     23.269999999999996,
+     -6
+    ],
+    [
+     27.569999999999997,
+     -4
+    ],
+    [
+     30.369999999999997,
+     1
+    ],
+    [
+     31.669999999999998,
+     3
+    ],
+    [
+     32.97,
+     -1
+    ],
+    [
+     41.629999999999995,
+     -4
+    ],
+    [
+     45.08,
+     -4
+    ]
+   ]
+  },
+  {
+   "slot": "bed.birds",
+   "from": 3.4,
+   "to": 45.08,
+   "db": 25,
+   "xf": 0.03,
+   "start": 2.6,
+   "what": "the birds of the first morning; thinner from the tree on, far off once the serpent speaks, and ALL of them stop at once on \"opened\"",
+   "shape": [
+    [
+     3.4,
+     -20
+    ],
+    [
+     3.65,
+     -2
+    ],
+    [
+     7.4799999999999995,
+     -2
+    ],
+    [
+     7.68,
+     -9
+    ],
+    [
+     9.72,
+     -9
+    ],
+    [
+     9.870000000000001,
+     1
+    ],
+    [
+     21.169999999999998,
+     1
+    ],
+    [
+     21.669999999999998,
+     -9
+    ],
+    [
+     27.269999999999996,
+     -9
+    ],
+    [
+     30.369999999999997,
+     -3
+    ],
+    [
+     32.97,
+     -3
+    ],
+    [
+     33.88,
+     -8
+    ],
+    [
+     41.629999999999995,
+     -8
+    ],
+    [
+     43.529999999999994,
+     -6
+    ],
+    [
+     44.06999999999999,
+     3
+    ],
+    [
+     45.08,
+     3
+    ]
+   ]
+  },
+  {
+   "slot": "bed.stream",
+   "from": 9.770000000000001,
+   "to": 21.369999999999997,
+   "db": 25,
+   "xf": 0.2,
+   "pan": 0.2,
+   "what": "the small stream in the meadow"
+  },
+  {
+   "slot": "bed.bees",
+   "from": 22.869999999999997,
+   "to": 27.569999999999997,
+   "db": 25,
+   "xf": 0.4,
+   "what": "a low hum of bees in the leaves"
+  },
+  {
+   "slot": "bed.wind",
+   "from": 44.98,
+   "to": 60.54,
+   "db": 24,
+   "xf": 0.7,
+   "what": "wind in the trees (no bird in this recording): it comes up as the colour goes, moves the leaves they hide in, and is cut off with the word \"thing\"",
+   "shape": [
+    [
+     45.08,
+     -4
+    ],
+    [
+     50.63,
+     0
+    ],
+    [
+     53.22,
+     2
+    ],
+    [
+     54.72,
+     0
+    ],
+    [
+     55.099999999999994,
+     -3
+    ],
+    [
+     60.44,
+     -3
+    ]
+   ]
+  },
+  {
+   "slot": "bed.flame",
+   "from": 62.33,
+   "to": 70.53,
+   "db": 23,
+   "xf": 0.3,
+   "what": "the small sounds of a lamp flame in a quiet room"
+  },
+  {
+   "slot": "bed.wind",
+   "from": 70.53,
+   "to": 84.47,
+   "db": 25,
+   "xf": 0.4,
+   "start": 26,
+   "what": "low wind over the grey garden"
+  },
+  {
+   "slot": "bed.evening",
+   "from": 84.47,
+   "to": 100,
+   "db": 22,
+   "xf": 0.5,
+   "start": 14,
+   "what": "the cool of the day: evening wind in grass and leaves; it holds its breath while the question is asked, and comes back lighter",
+   "shape": [
+    [
+     84.47,
+     0
+    ],
+    [
+     86.94,
+     0
+    ],
+    [
+     87.44,
+     -8
+    ],
+    [
+     88.47999999999999,
+     -8
+    ],
+    [
+     89.13,
+     -2
+    ],
+    [
+     93.8,
+     -2
+    ],
+    [
+     95.63,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ]
+  },
+  {
+   "slot": "bed.birds",
+   "from": 97.92999999999999,
+   "to": 100,
+   "db": 26,
+   "xf": 1,
+   "start": 22,
+   "what": "a few birds, far off, as the shadow shrinks; the end runs into the first frame"
+  }
+ ],
+ "bedShape": [
+  [
+   0,
+   0
+  ],
+  [
+   42.66,
+   0
+  ],
+  [
+   43.11,
+   -3
+  ],
+  [
+   43.41,
+   -3
+  ],
+  [
+   43.959999999999994,
+   0
+  ],
+  [
+   100,
+   0
+  ]
+ ],
+ "score": {
+  "file": "public/sfx_lib/scores/sin_score_v1.mp3",
+  "onset": 0,
+  "lands": 0,
+  "shape": [
+   [
+    0,
+    -34
+   ],
+   [
+    3.38,
+    -34
+   ],
+   [
+    4.57,
+    -4
+   ],
+   [
+    9.770000000000001,
+    0
+   ],
+   [
+    22.869999999999997,
+    -3
+   ],
+   [
+    32.97,
+    0
+   ],
+   [
+    42.559999999999995,
+    0
+   ],
+   [
+    43.08,
+    -9
+   ],
+   [
+    43.559999999999995,
+    -9
+   ],
+   [
+    44.669999999999995,
+    -3
+   ],
+   [
+    55.099999999999994,
+    -3
+   ],
+   [
+    60.419999999999995,
+    -5
+   ],
+   [
+    60.48,
+    -80
+   ],
+   [
+    62.33,
+    -80
+   ],
+   [
+    65.77,
+    -5
+   ],
+   [
+    70.53,
+    -3
+   ],
+   [
+    84.47,
+    -1
+   ],
+   [
+    86.84,
+    -10
+   ],
+   [
+    88.42999999999999,
+    -10
+   ],
+   [
+    91.22999999999999,
+    -3
+   ],
+   [
+    93.8,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ }
+}

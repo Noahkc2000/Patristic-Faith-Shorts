@@ -1,0 +1,172 @@
+/* "Where did sin come from?" (sin): THE SOUND PLAN, keyed to the picture's own times (word times, CUT[n], the shots' constants).
+   Nothing here is a typed second. A small number added to a word or a cut is the shot file's own offset, or the short way a sound
+   takes after its action. Three things carry the film:
+     - line 1 is the voice ALONE (nothing starts before HOOK_END);
+     - every bird stops at once on "opened";
+     - THE HARD SILENCE: from the end of "a new thing" to the cut to St Basil there is no bed, no effect and no music, only the
+       quiet of a room under "Something left." (`hush`; tools/sfx_sin.py closes a gate over everything but the voice).
+   Export for the mix:  npx tsx tools/sin_sound_export.ts  ->  src/data/sin_sound.json, read by tools/sfx_sin.py.
+
+   `db` of a spot = how far its loudest 50 ms sits UNDER the voice's speech level as heard (10 to 14 = clear); the mix takes it 4 dB lower when
+   it lands on a word. `db` of a bed = its average under the voice, before the 4 dB duck under every spoken word.
+   `confirm: true` = the shot was still being changed when this was written: compare the time with the finished picture. */
+import {foleyActions, type FoleyAction} from '../engine/sound/Foley';
+import {CUT, SIN_FRAMES, at, endOf} from './sinTimes';
+
+export const DUR = SIN_FRAMES / 30;
+/** the hook sentence ends here: before it only the voice */
+export const HOOK_END = endOf('sin', 2.5);
+/** THE HARD SILENCE [from, to] */
+export const hush: [number, number] = [endOf('thing', 60), CUT[26]];
+
+/** the word times the shot files use (same names as in their W tables) */
+const W = {
+  test: at('test', 6), exactly: at('exactly'), warningEnd: endOf('warning', 21), tree: at('tree', 23), no: at('no', 26.8), refuse: at('refuse', 28), isnt: at("isn't", 29),
+  serpent: at('serpent', 33), offered: at('offered', 33), without: at('without', 36), he1: at('he', 41), ate: at('ate', 43), opened: at('opened', 45),
+  ran: at('ran', 49), leaves: at('leaves', 49), leavesEnd: endOf('leaves', 49), ashamed: at('ashamed', 51), hid: at('hid', 53), hidEnd: endOf('them', 54), bite: at('bite', 58), didnt2: at("didn't", 58), create: at('create', 59),
+  explained: at('explained', 63), eyeA: at('eye', 64), not: at('not', 66), sight: at('sight', 69), goneEnd: endOf('gone', 69), blocks: at('blocks', 73),
+  him: endOf('him', 79), death: at('death', 80), deathEnd: endOf('death', 80), treeEnd: endOf('tree', 82), itEnd: endOf('it', 83.5),
+  where: at('Where', 86), andGod: at('and', 90), meEnd: endOf('me', 93), clothed: at('clothed', 94), sinEnd: endOf('sin', 96),
+};
+
+/** The lines of the shot files these times repeat (checked by tools/sin_sound_export.ts). `soft` files were still being changed:
+ *  there a changed line is a warning, not a stop. */
+export const MIRRORS: {file: string; line: string; soft?: boolean}[] = [
+  {file: 'src/sin/SinOpen.tsx', line: 'turnLeaf={sm(tTest, tTest + 0.4, t)}'},
+  {file: 'src/sin/SinOpen.tsx', line: "tDrop = at('exactly')"},
+  {file: 'src/sin/SinOpen.tsx', line: 'dy = 0.5 * 2600 * fall * fal'},
+  {file: 'src/sin/SinShotsA.tsx', line: 'const tGo = W.tree - 0.04'},
+  {file: 'src/sin/SinShotsA.tsx', line: 'c01((t - (W.no - 0.62)) / 1.25)'},
+  {file: 'src/sin/SinShotsA.tsx', line: 'const tip = sm(W.refuse - 0.1, W.refuse + 0.45, t)'},
+  {file: 'src/sin/SinShotsB.tsx', line: 'const stir = sm(W.serpent - 0.1, W.serpent + 0.5, t), down = sm(W.serpent + 0.12, W.shortcut + 0.42, t)', soft: true},
+  {file: 'src/sin/SinShotsB.tsx', line: 'const back = sm(W.without + 0.04, W.god2 + 0.22, t), kR = sm(W.without + 0.26, CUT[15] - 0.02, t)', soft: true},
+  {file: 'src/sin/SinShotsB.tsx', line: 'const T_ON = 0.25, T_PULL = 0.36, T_SNAP = 0.62;', soft: true},
+  {file: 'src/sin/SinShotsB.tsx', line: 'const take = sm(W.he1 - 0.14, CUT[17] + 0.1, t)', soft: true},
+  {file: 'src/sin/SinShotsB.tsx', line: 'windup: 0.62, go: 1.1, contact: 1.52,', soft: true},
+  {file: 'src/sin/SinShotsB.tsx', line: 'T_SNAP = W.leaves - CUT[20] + 0.02', soft: true},
+  {file: 'src/sin/SinShotsB.tsx', line: 'const come = 1 - sm(CUT[21] - 0.3, CUT[21] + 0.8, t), down = sm(W.ashamed - 0.08, W.ashamed + 0.5, t), step = Math.sin((t - CUT[21]) * 9) * come', soft: true},
+  {file: 'src/sin/SinShotsB.tsx', line: 'const tIn = W.bite + 0.1, tOn = W.didnt2 + 0.02, tOff = W.create + 0.5, tOut = tOff + 0.5;', soft: true},
+  {file: 'src/sin/SinBasil.tsx', line: 'land = WD.explained - 0.04, writeEnd = WD.eyeA - 0.27;'},
+  {file: 'src/sin/SinBasil.tsx', line: 'const up0 = WD.eyeA, up1 = up0 + 0.46, lo0 = up1 + 0.2, lo1 = lo0 + 0.4, ir0 = lo1 + 0.12, ir1 = ir0 + 0.3'},
+  {file: 'src/sin/SinBasil.tsx', line: 'const up = seg(t, WD.sight - 0.1, WD.sight + 0.1)'},
+  {file: 'src/sin/SinShotsC.tsx', line: 'const t0 = W.something - 0.3, t1 = W.blocks + 0.3', soft: true},
+  {file: 'src/sin/SinShotsC.tsx', line: 'sm(W.death + 0.15, CUT[34] - 0.1, t)', soft: true},
+  {file: 'src/sin/SinShotsD.tsx', line: 'const T_STOP = W.where + 0.5;'},
+  {file: 'src/sin/SinShotsD.tsx', line: '0.011 * Math.sin((t - CUT[34]) * 2 * Math.PI * 1.8) * going'},
+  {file: 'src/sin/SinShotsD.tsx', line: 'const out = sm(CUT[36] + 0.04, W.blamed + 0.2, t), up = sm(W.andGod - 0.16, W.god36 + 0.02, t)'},
+  {file: 'src/sin/SinShotsD.tsx', line: 'const down = sm(CUT[37] + 0.1, W.whom + 0.25, t)'},
+  {file: 'src/sin/SinShotsD.tsx', line: 'const liftA = sm(CUT[38] + 0.05, W.clothed + 0.12, t)'},
+];
+
+/* ------------------------------------------------------------------ the feet in the grass */
+const act = (ts: number[], slot: string, id: string): FoleyAction[] => ts.map((t) => ({t, slot, id} as unknown as FoleyAction));
+/** the light walks between the trees (shots 34 and 35): 1.8 steps a second, and it stops on "Where are you?" */
+export const T_STOP = W.where + 0.5;
+const PACE = 1.8;
+const godSteps = Array.from({length: 12}, (_, n) => CUT[34] + (n + 0.5) / PACE).filter((t) => t < T_STOP - 0.3);
+export const steps = {
+  shift: [W.refuse + 0.15, W.isnt + 0.2],
+  run: [CUT[20] + 0.03, CUT[20] + 0.3],
+  halt: [CUT[21] + 0.17, CUT[21] + 0.52],
+  god: godSteps,
+};
+const kept = foleyActions([act(steps.shift, 'step.shift', 'shift'), act(steps.run, 'step.run', 'run'), act(steps.halt, 'step.run', 'halt'), act(steps.god, 'step.grass', 'god')], {hookEnd: HOOK_END, dur: DUR});
+export const foleyReport = kept.report;
+const heard = (id: string) => kept.actions.filter((a) => a.id === id).map((a) => a.t);
+
+/* ------------------------------------------------------------------ what is seen */
+export type Cue = {id: string; /** when the thing happens in the picture */ at: number; /** when it is heard (never before `at`) */ t: number; slot: string; n?: number; db: number; /** seconds into the clip to start */ from?: number; dur?: number; fi?: number; fo?: number;
+  lp?: number; /** -1 left to 1 right, or [at its start, at its end] */ pan?: number | [number, number]; confirm?: true; seen: string};
+const T_DROP = W.exactly + 0.72, T_GO = W.tree - 0.04, T_BEE = W.no - 0.62, T_STEM = CUT[15] + 0.62, T_BITE = Math.max(CUT[17] + 1.52, W.ate), T_LEAF = W.leaves + 0.02;
+const FLY = {in: W.bite + 0.1, on: W.didnt2 + 0.02, off: W.create + 0.5};
+const PEN = {land: W.explained - 0.04, stop: W.eyeA - 0.27, up: W.eyeA, lo: W.eyeA + 0.66, iris: W.eyeA + 1.18};
+const CUES: Cue[] = [
+  // shots 2 to 10: the garden at ease
+  {id: 'leaf', at: W.test, t: W.test + 0.04, slot: 'leafturn', db: 11, dur: 0.5, fo: 0.2, seen: 'shot 2: one leaf by the still hand turns over'},
+  // (coordinator) no sound for the drop of shot 3: it leaves the bottom of the picture at the cut and never lands in view, and a sound with no picture is not allowed
+  {id: 'birdsUp', at: CUT[4] + 0.05, t: CUT[4] + 0.06, slot: 'grassup', db: 13, dur: 0.55, fo: 0.25, pan: 0.15, seen: 'shot 4: two birds go up out of the grass'},
+  {id: 'oneBird', at: W.warningEnd, t: W.warningEnd + 0.03, slot: 'birdcall', db: 15, dur: 0.44, fo: 0.08, pan: -0.25, seen: 'shot 8: the tree stands apart; one bird, outside the picture'},
+  {id: 'spray', at: T_GO, t: T_GO + 0.02, slot: 'spray', db: 11, dur: 0.88, fo: 0.4, seen: 'shot 9: the hand lets the leafy spray go and it swings back'},
+  {id: 'bee', at: T_BEE, t: T_BEE + 0.02, slot: 'bee', db: 13, dur: 1.1, fi: 0.2, fo: 0.3, pan: [0.5, -0.5], seen: 'shot 10: a bee crosses in front of the fruit, right to left'},
+  // shot 11
+  ...heard('shift').map((t, i): Cue => ({id: `shift${i + 1}`, at: t, t, slot: 'step.grass', n: 3 + i, db: 16, dur: 0.3, fi: 0.008, fo: 0.15, pan: i ? 0.2 : -0.2, seen: i ? 'shot 11: Adam leans (his weight moves in the grass)' : "shot 11: Eve's weight moves in the grass; nobody walks"})),
+  // shots 13 to 17
+  {id: 'coils', at: W.serpent - 0.1, t: W.serpent + 0.04, slot: 'scales', n: 1, db: 13, dur: 0.36, fi: 0.05, fo: 0.12, confirm: true, seen: 'shot 13: the coils draw together round the branch (scales on bark)'},
+  {id: 'slide', at: W.offered, t: W.offered + 0.16, slot: 'scales', n: 3, db: 13, dur: 0.64, fi: 0.08, fo: 0.2, confirm: true, seen: 'shot 13: the head comes down along the bark'},
+  {id: 'drawBack', at: W.without + 0.04, t: W.without + 0.08, slot: 'scales', n: 2, from: 0.2, db: 15, dur: 0.55, fi: 0.05, fo: 0.2, pan: 0.2, confirm: true, seen: 'shot 14: the serpent draws back'},
+  {id: 'handUp', at: W.without + 0.26, t: W.without + 0.62, slot: 'handleaf', n: 1, db: 13, dur: 0.6, fi: 0.05, fo: 0.25, confirm: true, seen: "shot 14: Eve's hand rises out of the leaves"},
+  {id: 'stem', at: T_STEM, t: T_STEM, slot: 'snap', db: 10, dur: 0.15, fi: 0.003, fo: 0.06, confirm: true, seen: 'shot 15: the stem of the fruit gives'},
+  {id: 'springs', at: T_STEM, t: T_STEM + 0.05, slot: 'spring', db: 13, dur: 0.6, fo: 0.3, confirm: true, seen: 'shot 15: the branch springs back'},
+  {id: 'adamHand', at: W.he1 - 0.14, t: W.he1 - 0.1, slot: 'handleaf', n: 2, db: 15, dur: 0.6, fo: 0.25, confirm: true, seen: "shot 16: Adam's hand comes up out of the leaves"},
+  {id: 'breathIn', at: CUT[17] + 0.62, t: CUT[17] + 0.63, slot: 'inhale', db: 14, dur: 0.46, fo: 0.12, confirm: true, seen: 'shot 17: Adam breathes in, his mouth opens'},
+  {id: 'bite', at: CUT[17] + 1.52, t: T_BITE, slot: 'bite', db: 9, dur: 0.18, fi: 0.004, fo: 0.08, confirm: true, seen: 'shot 17: one soft bite, on the word "ate"'},
+  // shots 20, 21, 24
+  ...heard('run').map((t, i): Cue => ({id: `run${i + 1}`, at: t, t, slot: 'step.run', n: 1 + i, db: 13, dur: 0.3, fo: 0.12, confirm: true, seen: 'shot 20: Eve arrives at the fig tree, two quick steps in the grass'})),
+  {id: 'tear', at: T_LEAF, t: T_LEAF, slot: 'tear', db: 10, dur: 0.42, fi: 0.006, fo: 0.2, confirm: true, seen: 'shot 20: the fig leaf tears off its branch'},
+  {id: 'breathEve', at: W.leavesEnd, t: W.leavesEnd + 0.03, slot: 'breathf', n: 1, db: 14, dur: 0.38, fo: 0.12, confirm: true, seen: 'shot 20: Eve takes a quick breath'},
+  ...heard('halt').map((t, i): Cue => ({id: `halt${i + 1}`, at: t, t, slot: 'step.run', n: 2 - i, db: 13 + i, dur: 0.3, fo: 0.12, confirm: true, seen: i ? 'shot 21: the last step among the trees; then they stop dead' : 'shot 21: a step among the trees'})),
+  {id: 'sinkDown', at: W.ashamed - 0.08, t: W.ashamed + 0.02, slot: 'duck', db: 13, dur: 0.55, fo: 0.25, confirm: true, seen: 'shot 21: the two sink down behind the leaves'},
+  {id: 'flyIn', at: FLY.in, t: FLY.in, slot: 'fly', from: 0.42, db: 13, dur: FLY.on - FLY.in, fi: 0.12, fo: 0.02, pan: [0.5, 0], confirm: true, seen: 'shot 24: a fly comes in and settles on the bitten fruit (its hum stops as it lands)'},
+  {id: 'flyOff', at: FLY.off, t: FLY.off, slot: 'fly', from: 0.55, db: 14, dur: 0.42, fi: 0.02, fo: 0.25, pan: [0, -0.5], confirm: true, seen: 'shot 24: the fly leaves'},
+  // shots 26 to 28: St Basil's table
+  {id: 'writes', at: PEN.land, t: PEN.land + 0.01, slot: 'penwrite', db: 11, dur: PEN.stop - PEN.land, fo: 0.05, seen: 'shot 26: his reed pen writes the last letters of a line'},
+  {id: 'lidUp', at: PEN.up, t: PEN.up + 0.01, slot: 'penline', n: 1, db: 11.5, dur: 0.4, fo: 0.05, seen: 'shot 26: the pen draws the upper lid of an eye'},
+  {id: 'lidLow', at: PEN.lo, t: PEN.lo + 0.01, slot: 'penline', n: 2, db: 11, dur: 0.38, fo: 0.05, seen: 'shot 26: the pen draws the lower lid'},
+  {id: 'iris', at: PEN.iris, t: PEN.iris + 0.02, slot: 'penline', n: 3, db: 11, dur: 0.26, fo: 0.05, seen: 'shot 27: the pen draws the round of the eye'},
+  {id: 'sleeve', at: W.not - 0.2, t: W.not - 0.17, slot: 'sleeve', db: 12, dur: 0.75, fi: 0.1, fo: 0.3, pan: [-0.2, 0.2], seen: 'shot 27: his sleeve comes across the lamp light'},
+  {id: 'flutter', at: W.sight - 0.1, t: W.sight - 0.08, slot: 'flutter', db: 12, dur: 0.8, fi: 0.03, fo: 0.35, seen: 'shot 28: the lamp flame flutters on "sight"'},
+  // shots 29 to 33: the grey garden
+  {id: 'dryLeaf', at: W.blocks + 0.3, t: W.blocks + 0.31, slot: 'dryleaf', db: 13, dur: 0.19, fi: 0.004, fo: 0.08, confirm: true, seen: 'shot 30: a dry leaf comes to rest on the ground'},
+  {id: 'breathOut', at: W.him, t: W.him + 0.02, slot: 'exhale', db: 15, dur: 0.38, fi: 0.05, fo: 0.18, confirm: true, seen: 'shot 32: Adam, his head turned away, breathes out slowly'},
+  {id: 'crow', at: W.deathEnd, t: W.deathEnd + 0.03, slot: 'crow', db: 17, dur: 0.44, fo: 0.15, lp: 2600, pan: 0.45, confirm: true, seen: 'shot 33: one far crow, outside the picture'},
+  {id: 'wither1', at: W.death + 0.15, t: W.treeEnd + 0.03, slot: 'wither', n: 1, db: 15, dur: 0.42, fi: 0.04, fo: 0.2, confirm: true, seen: 'shot 33: the cut bough withers; its leaves dry and curl'},
+  {id: 'wither2', at: W.death + 0.15, t: W.itEnd + 0.02, slot: 'wither', n: 2, from: 0.42, db: 13, dur: CUT[34] - W.itEnd - 0.02, fi: 0.04, fo: 0.12, confirm: true, seen: 'shot 33: the last leaves of the cut bough curl'},
+  // shots 34 to 41: the evening
+  ...heard('god').map((t, i): Cue => ({id: `coming${i + 1}`, at: t, t, slot: 'step.grass', n: 1 + (i % 5), db: 16 - i, dur: 0.45, fi: 0.006, fo: 0.2, lp: 2600 + 700 * i, seen: 'shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops'})),
+  {id: 'armOut', at: CUT[36] + 0.04, t: CUT[36] + 0.08, slot: 'figleaf', n: 1, db: 12, dur: 0.65, fo: 0.3, seen: "shot 36: Adam's arm comes out of the fig leaves"},
+  {id: 'fingerUp', at: W.andGod - 0.16, t: W.andGod - 0.12, slot: 'figleaf', n: 2, db: 14, dur: 0.55, fo: 0.25, seen: 'shot 36: the arm swings on, the finger goes up; the leaves on him move'},
+  {id: 'armDown', at: CUT[37] + 0.1, t: CUT[37] + 0.35, slot: 'figleaf', n: 1, from: 0.3, db: 16, dur: 0.6, fi: 0.05, fo: 0.3, seen: 'shot 37: the arm comes down'},
+  {id: 'breathShort', at: W.meEnd, t: W.meEnd + 0.02, slot: 'breathf', n: 2, db: 17, dur: 0.33, fo: 0.12, pan: -0.45, seen: 'shot 37: Eve, outside the picture beside him, catches her breath'},
+  {id: 'tunics', at: CUT[38] + 0.05, t: CUT[38] + 0.12, slot: 'hide', db: 11, dur: 1.0, fi: 0.04, fo: 0.4, seen: 'shot 38: their hands lift on to the heavy hide tunics'},
+  {id: 'birdAgain', at: W.sinEnd, t: W.sinEnd + 0.03, slot: 'birdcall', db: 13, dur: 0.42, fo: 0.08, pan: 0.25, seen: 'shot 39: the dark draws back; one bird sings again, outside the picture'},
+];
+export const cues: Cue[] = CUES.sort((a, b) => a.t - b.t);
+
+/* ------------------------------------------------------------------ the places */
+export type Bed = {slot: string; from: number; to: number; db: number; xf: number; /** seconds into the recording to start */ start?: number; lp?: number; pan?: number; /** extra dB over the video's clock, straight lines */ shape?: [number, number][]; what: string};
+const AIR = HOOK_END + 0.02;
+export const beds: Bed[] = [
+  // the morning
+  {slot: 'bed.breeze', from: AIR, to: W.opened, db: 22, xf: 0.06, what: 'a light breeze in the grass; it drops while she is warned and swells once in shot 12. The recording has far meadow birds in it, so it stops with the birds',
+    shape: [[AIR, -15], [AIR + 0.27, 0], [CUT[3] - 0.05, 0], [CUT[3] + 0.15, -5], [CUT[4] - 0.05, -5], [CUT[4] + 0.1, 0], [CUT[9] - 0.2, 0], [CUT[9] + 0.4, -6], [CUT[11], -4], [CUT[12], 1], [CUT[12] + 1.3, 3], [CUT[13], -1], [CUT[17], -4], [W.opened, -4]]},
+  {slot: 'bed.birds', from: AIR, to: W.opened, db: 25, xf: 0.03, start: 2.6, what: 'the birds of the first morning; thinner from the tree on, far off once the serpent speaks, and ALL of them stop at once on "opened"',
+    shape: [[AIR, -20], [AIR + 0.25, -2], [CUT[3] - 0.05, -2], [CUT[3] + 0.15, -9], [CUT[4] - 0.05, -9], [CUT[4] + 0.1, 1], [CUT[8] - 0.2, 1], [CUT[8] + 0.3, -9], [CUT[11] - 0.3, -9], [CUT[12], -3], [CUT[13], -3], [W.offered, -8], [CUT[17], -8], [CUT[17] + 1.9, -6], [CUT[18] - 0.2, 3], [W.opened, 3]]},
+  {slot: 'bed.stream', from: CUT[4], to: CUT[8], db: 25, xf: 0.2, pan: 0.2, what: 'the small stream in the meadow'},
+  {slot: 'bed.bees', from: CUT[9], to: CUT[11], db: 25, xf: 0.4, what: 'a low hum of bees in the leaves'},
+  // the grey garden
+  {slot: 'bed.wind', from: W.opened - 0.1, to: hush[0] + 0.1, db: 24, xf: 0.7, what: 'wind in the trees (no bird in this recording): it comes up as the colour goes, moves the leaves they hide in, and is cut off with the word "thing"',
+    shape: [[W.opened, -4], [CUT[21], 0], [W.hid, 2], [W.hidEnd, 0], [CUT[23], -3], [hush[0], -3]]},
+  // St Basil's room
+  {slot: 'bed.flame', from: CUT[26], to: CUT[29], db: 23, xf: 0.3, what: "the small sounds of a lamp flame in a quiet room"},
+  // the grey garden again
+  {slot: 'bed.wind', from: CUT[29], to: CUT[34], db: 25, xf: 0.4, start: 26, what: 'low wind over the grey garden'},
+  // the evening
+  {slot: 'bed.evening', from: CUT[34], to: DUR, db: 22, xf: 0.5, start: 14, what: 'the cool of the day: evening wind in grass and leaves; it holds its breath while the question is asked, and comes back lighter',
+    shape: [[CUT[34], 0], [W.where, 0], [T_STOP, -8], [CUT[36] - 0.15, -8], [CUT[36] + 0.5, -2], [CUT[38], -2], [CUT[39], 0], [DUR, 0]]},
+  {slot: 'bed.birds', from: CUT[40], to: DUR, db: 26, xf: 1, start: 22, what: 'a few birds, far off, as the shadow shrinks; the end runs into the first frame'},
+];
+/** extra dB on all beds, straight lines between the points */
+export const bedShape: [number, number][] = [[0, 0], [T_BITE - 0.5, 0], [T_BITE - 0.05, -3], [T_BITE + 0.25, -3], [T_BITE + 0.8, 0], [DUR, 0]];
+
+/* ------------------------------------------------------------------ the score
+   NOT MADE YET: on 2026-12-26 the music service answered "insufficient credits". The mix ships without music. When the file below
+   exists, tools/sfx_sin.py lays it in with this gain ride; `onset` (the file) and `lands` (the video) are then set by measuring. */
+export const score = {
+  file: 'public/sfx_lib/scores/sin_score_v1.mp3',
+  onset: 0, lands: 0,
+  /** dB over the video's clock */
+  shape: [
+    [0, -34], [HOOK_END, -34], [CUT[2] + 0.9, -4], [CUT[4], 0], [CUT[9], -3], [CUT[13], 0], [T_BITE - 0.6, 0], [T_BITE - 0.08, -9], [T_BITE + 0.4, -9], [CUT[18] + 0.4, -3], [CUT[23], -3],
+    [hush[0] - 0.02, -5], [hush[0] + 0.04, -80], [hush[1], -80], [CUT[27], -5], [CUT[29], -3], [CUT[34], -1], [W.where - 0.1, -10], [CUT[36] - 0.2, -10], [CUT[37], -3], [CUT[38], 0], [DUR, 0],
+  ] as [number, number][],
+};
