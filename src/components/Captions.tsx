@@ -25,6 +25,9 @@ export type CaptionOptions = {
    *  centred on x 490, so 760 ends every line at x 870, clear of YouTube's button column on every phone. Pair it with
    *  maxChars 9 or the longest lines shrink under 60 px capitals. Default unchanged: finished videos render as they did. */
   fitWidth?: number;
+  /** opt-in (sin, 2026-12-27; default unchanged): a spoken question keeps its question mark in the caption ("AND DEATH?"), so a
+   *  viewer with the sound off can tell a question from a statement */
+  questionMarks?: boolean;
 };
 
 const ABBR = /^(st|sts|mt|dr)\.$/i;
@@ -201,9 +204,10 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
   }
 
   // auto-fit: shrink the font if the caption would be wider than the safe area (so letters are never cut off)
+  const qm = (w: string) => (options.questionMarks && /\?[”"')]*$/.test(w) ? '?' : '');
   const want = chunk.emphasis ? Math.round(baseSize * 1.2) : baseSize;
   const avail = options.fitWidth ?? 1080 - 50 - 150 - 20;
-  const width = (ws: typeof chunk.words, sz: number) => ws.reduce((n, w) => n + clean(w.word).length, 0) * sz * 0.8 + (ws.length - 1) * 22 + sz * 0.35;
+  const width = (ws: typeof chunk.words, sz: number) => ws.reduce((n, w) => n + clean(w.word).length + (qm(w.word) ? 1 : 0), 0) * sz * 0.8 + (ws.length - 1) * 22 + sz * 0.35;
   // long names go on two lines instead of shrinking too far
   let lines = [chunk.words];
   if (chunk.words.length > 1 && width(chunk.words, want) > avail * 1.25) {
@@ -227,7 +231,7 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
             const k = chunk.words.indexOf(w);
             return (
               <span key={w.i} style={textStyle(size, chunk.emphasis || k === activeIdx ? highlight : base)}>
-                {clean(w.word)}
+                {clean(w.word)}{qm(w.word)}
               </span>
             );
           })}

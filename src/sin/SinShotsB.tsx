@@ -28,9 +28,9 @@ import {spectacleAt, spectacleTimes, type SpectaclePlan} from '../fx/spectacle/S
 import {FigLeaf} from '../figtree/FigProps';
 import {CUT, at, endOf, shotFrames} from './sinTimes';
 import {ADAM_BODY, Adam, BODY, EVE_BODY, Eve, FIT, collarY, rigToPx} from './SinCast';
-import {BRANCH_TIP, EVE_AT_TREE, FRUIT, FRUIT_D, Fruit, FruitBranch, Garden, GardenSky, GroundShadow, INK, LeafCover, PP, Rays, SinP3, SinStage, branchPose, c01, ease, gardenLook, lerp, mixLook, place, type GardenLook} from './SinWorld';
+import {BRANCH_TIP, EVE_AT_TREE, FRUIT, FRUIT_D, Fruit, FruitBranch, Garden, GardenSky, INK, LeafCover, OvalLeaf, PP, Rays, SinP3, SinStage, branchPose, c01, ease, gardenLook, lerp, mixLook, place, type GardenLook} from './SinWorld';
 import {REACH_HAND, handCam} from './SinOpen';
-import {Arm, Beams, Bush, BushShadow, D2R, Fly, LeafRow, LightPool, LimbArt, PaleGround, Pt, Shafts, TallGrass, TrunkArt, Tufts, bez2, cutBelow, drift, elbowIK, f1, fleshHand, handPose, hexMix, sm, snakeOn, spring, tipsOf, unit, wristFor, type Who} from './SinShotsBParts';
+import {Arm, Beams, BittenFruit, Bush, CrownCap, D2R, FigRow, Fly, FootGrass, FrontPerson, GrassGround, HedgeRoots, HedgeShadow, LeafMass, LeafRow, LightPool, LimbArt, Pt, RootTufts, Shafts, TallGrass, Thicket, TrunkArt, bez2, cutBelow, drift, elbowIK, f1, fleshHand, handPose, hexMix, sm, snakeOn, spring, tipsOf, unit, wristFor, type Who} from './SinShotsBParts';
 
 /* ============================================================================================================ times and constants */
 /** the spoken words the thirteen shots act on (seconds) */
@@ -67,9 +67,17 @@ const dipLift = (tRig: number, acting: unknown, pxPerUnit: number) => {
   for (let i = 1; i < list.length; i++) { const f = tRig * 30, f0 = list[i][0] * 30; if (f >= f0 - 4 && f < f0 + 3) lift = Math.max(lift, 0.8 * 25 * pxPerUnit * Math.sin((c01(f < f0 ? (f - (f0 - 4)) / 4 : 1 - (f - f0) / 3) * Math.PI) / 2)); }
   return lift;
 };
-/** the two of the cast with that lift applied: every person of these shots is drawn through these */
-const liftRig = (C: typeof Eve, hk: number): typeof Eve => (q) => { const o = q as {acting?: unknown; y?: number; scale?: number; t?: number}; return <C {...q} y={(o.y ?? 0) - dipLift(o.t ?? 0, o.acting, (o.scale ?? 1) * FIT * hk)} />; };
-const EveL = liftRig(Eve, EK), AdamL = liftRig(Adam, AK);
+/** the two of the cast with that lift applied: every person of these shots is drawn through these. Seen from the front, the neck and
+    the shoulders are drawn by <FrontPerson> (one piece of skin, no ball joints, no straight black line under the jaw); `tense`
+    0..1 draws them up and in. The rig's own bare arms are never in the picture here (each arm that is seen is drawn by hand). */
+type CastP = React.ComponentProps<typeof Eve> & {tense?: number};
+const liftRig = (C: typeof Eve, hk: number, who: Who): React.FC<CastP> => ({tense = 0, ...q}) => {
+  const id = `fp${React.useId().replace(/:/g, '')}`, o = q as {acting?: unknown; y?: number; scale?: number; t?: number; back?: boolean}, r = {...q, y: (o.y ?? 0) - dipLift(o.t ?? 0, o.acting, (o.scale ?? 1) * FIT * hk)} as React.ComponentProps<typeof Eve>;
+  if (o.back && who === 'eve') return <g><C {...r} /><CrownCap q={r as never} hk={hk} /></g>;
+  const noArms = {layer: 'arms', armsBehind: {l: true, r: true}} as object;
+  return <FrontPerson id={id} who={who} hk={hk} q={r as never} tense={tense} back={!!o.back} body={<C {...r} layer="body" />} locks={who === 'eve' ? <C {...r} {...noArms} /> : undefined} />;
+};
+const EveL = liftRig(Eve, EK, 'eve'), AdamL = liftRig(Adam, AK, 'adam');
 /** the tongue of the snake: out and in once for each time in `ats` (0.3 s each) */
 const flick = (t: number, ats: number[]) => Math.max(0, ...ats.map((a) => { const x = (t - a) / 0.3; return x <= 0 || x >= 1 ? 0 : Math.pow(Math.sin(Math.PI * x), 0.7); }));
 /** beside a neck the solid edge of a cover stands a little higher than the collarbone, so the top of a bare shoulder is never seen */
@@ -86,13 +94,12 @@ const LitOver: React.FC<{t: number; cam: Cam3; look: GardenLook; pos: V3; height
 /** THE HANDS OF THESE SHOTS (the rig's own hand model; chosen on the hands sheet, out/sin/B/hands). `side` -1 = a right hand. */
 type HandDef = {kind: AnyHandKind; side: 1 | -1; roll: number};
 const H_REACH: HandDef = {kind: REACH_HAND.kind, side: -1, roll: REACH_HAND.roll};          // her right hand, rising: the frame-0 hand
-const H_TAKE: HandDef = {kind: 'ball', side: -1, roll: -34};                                 // her right hand closed round the fruit from below
+const H_TAKE: HandDef = {kind: 'ball', side: -1, roll: REACH_HAND.roll};                     // THE SAME right hand, closed: the four fingers over the near side of the fruit, the thumb under them on the same near side
 const H_OFFER: HandDef = {kind: 'ball', side: 1, roll: -100};                                // her left hand, palm up under the fruit
 const H_ADAM_REACH: HandDef = {kind: 'ball', side: -1, roll: 40};                            // his right hand coming to the fruit, its back to us, the thumb under
 const H_HERO: HandDef = {kind: 'ball', side: -1, roll: 82};                                  // his right hand: the fruit held from below, the thumb in front
-const H_SHOULDER_E: HandDef = {kind: 'relaxed', side: 1, roll: 20};                              // her left hand laid on her own right shoulder
-const H_SHOULDER_A: HandDef = {kind: 'relaxed', side: -1, roll: 20};                             // his right hand laid on his own left shoulder
-const H_TEAR: HandDef = {kind: 'ball', side: -1, roll: -34};                                 // her right hand closing round the foot of a fig leaf (the hand of shot 15; a two-finger pinch showed one long thumb)
+const H_COVER: Omit<HandDef, 'side'> = {kind: 'rest', roll: 8};                              // a hand laid on the far shoulder, its back to us, the thumb toward the neck
+const H_TEAR: HandDef = {kind: 'pinch', side: -1, roll: 46};                                 // her right hand: a leaf's stalk between the thumb and the first finger, the thumb on the near side
 
 /* ============================================================================================================ SHOT 13: the serpent */
 /** THE LOW BRANCH OF THE ONE TREE, CLOSE, and on it a real snake, half in the tree's shade. No person is in this picture: it is
@@ -175,8 +182,9 @@ const Shot14: React.FC<{t: number}> = ({t}) => {
     the fruit's own size); on "believed" she draws it down: the branch bows after it, the stem lets go, the branch springs
     back and one leaf comes loose; the hand carries the fruit down and toward her. Whose hand it is was shown one frame
     earlier: the last picture of shot 14 is her face with this hand an inch from the fruit.
-    It is her RIGHT hand (the picture-left arm of a woman who faces the lens), drawn as a right hand: the backs of the four
-    fingers lie over the fruit's near side, the thumb is round its far side. */
+    It is her RIGHT hand (the picture-left arm of a woman who faces the lens), the very hand of shot 14 (the same model, the
+    same turn of the wrist): the four fingers come round the near side of the fruit, in front of it, and the thumb is seen
+    under them. */
 const Shot15: React.FC<{t: number}> = ({t}) => {
   const tau = t - CUT[15], look = lightOf(0.3), cam = handCam(1.6, 0.07, -0.11), rest = branchPose(cam, 0, 0), s = rest.s, r = rest.r;
   const T_ON = 0.25, T_PULL = 0.36, T_SNAP = 0.62;
@@ -190,7 +198,7 @@ const Shot15: React.FC<{t: number}> = ({t}) => {
   const hopts: HandOpts = {roll: H_TAKE.roll, gripD: 2 * r * lerp(lerp(1.3, 1.0, grip), 0.97, press), slender: true, curl};
   const fa = 28.1 + 5 * pull + (free ? 7 * sm(0, 0.4, g) : 0), fdir: Pt = [Math.cos(fa * D2R), Math.sin(fa * D2R)], hAng = fa - 180 + (free ? 6 * sm(0.05, 0.5, g) : 0);
   // where the fruit is: on its stem until the stem lets go, then in the hand, which carries it down and toward her
-  const snapAt = branchPose(cam, 10.5, 0).fruit, carry = free ? sm(0, 0.55, g) : 0, drop: Pt = bez2([0, 0], [0.02 * s, 0.1 * s], [0.085 * s, 0.135 * s], carry);
+  const snapAt = branchPose(cam, 10.5, 0).fruit, carry = free ? sm(0, 0.55, g) : 0, drop: Pt = bez2([0, 0], [0.02 * s, 0.066 * s], [0.085 * s, 0.082 * s], carry);
   const fr: Pt = free ? [snapAt[0] + drop[0] + Math.sin(t * 2.1) * 2 * carry, snapAt[1] + drop[1] + Math.sin(t * 2.7 + 1) * 2.5 * carry] : [pose.fruit[0], pose.fruit[1]];
   const hw = {ang: hAng, side: H_TAKE.side, kind: H_TAKE.kind, t, L: Lh, opts: hopts, held: true};
   const on = wristFor(fr, hw), open: Pt = [on[0] + 0.02 * Lh + Math.sin(t * 1.7) * 2.5, on[1] + 0.62 * Lh + Math.sin(t * 2.3 + 1) * 3];
@@ -232,6 +240,8 @@ const pair16 = (cam: Cam3, dip: number) => {
   const top = (x: number) => { const e = ce(x), a = ca(x), w = sm(hairR - 10, headL + 20, x), base = lerp(e, a, w), mid = Math.max(0, 1 - Math.abs(x - gx) / ((headL - hairR) * 0.5 + 6)); return base + dip * Math.pow(Math.sin((Math.PI / 2) * mid), 1.3) + 4 * Math.sin(x * 0.031 + 1); };
   return {pe, pa, top, gx, hairR, headL};
 };
+/** her bite, the same in shots 16 and 17: where it is on the fruit (degrees in the fruit's own frame) */
+const EVES_BITE = {at: -146, size: 0.46};
 /** ADAM KNOWS. Both from the collarbone up in the leaves under the tree; Adam nearer the lens and larger. Eve holds the fruit
     out to him on her open left hand, in the clear between them. His eyes are on it. On "didn't" they go UP to the light (the
     rays stand at the upper right, behind his shoulder) and his head follows; on "Scripture" they come back down to the fruit
@@ -258,8 +268,9 @@ const Shot16: React.FC<{t: number}> = ({t}) => {
             {...rig({aim: [lerp(0.9, 0.75, take), lerp(-0.3, 0.45, take)], acting: [[CUT[16] - 2, 'wonder', 0.45], [W.scripture + 0.5, 'concern', 0.4]]})} />
           <Arm id="b16ea" S={S} E={E} W={Wr} ws={0.24 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.5} hand={ang} />
           {hd.back}
-          {/* she has eaten (Genesis 3:6): her bite is on the side turned from the lens. On a fruit this small the kit's bite read as a white dot, like an eye. */}
-          <Fruit x={fr[0]} y={fr[1]} r={r} rot={3} lit={0.75} litFrom={-38} id="f16" />
+          {/* she has eaten (Genesis 3:6, "she took of its fruit and ate, and she also gave to her husband"): HER ONE BITE is on it,
+              cut into the outline of the fruit on her side, so it is read as a bite and not as a dot */}
+          <BittenFruit x={fr[0]} y={fr[1]} r={r} rot={3} bites={[EVES_BITE]} lit={0.75} litFrom={-10} id="f16" />
           {hd.front}
         </g>
       );
@@ -298,7 +309,8 @@ const Shot16: React.FC<{t: number}> = ({t}) => {
       0.10  his EYES go up to the rays one last time; 0.25 the head follows a little; then the eyes come down to the fruit
       0.62  one slow breath in; the hand sinks a finger's width before it moves
       1.00  the hand brings the fruit across to his mouth; 1.52 (the word "ate") the fruit COVERS the mouth: no teeth, no open jaw
-      1.82  the hand comes down an inch: a clean round bite is gone from the top of the fruit. No chewing, no juice.
+      1.66  the hand carries the fruit down and to the side of his chin, and only there his bite is seen, the second one, beside
+            hers: on a fruit held clear of his mouth, never under his moustache. No chewing, no juice.
       from "anyway" the gold begins to leave the LIGHT on him (never his skin's hue).
     The hand was placed FROM the fruit: a ball grip solved round a ball of the fruit's size, held from below, the thumb on
     the near side of the fruit, the fingers round its far side; the forearm comes up out of the leaves as one tapering piece
@@ -311,17 +323,19 @@ const Shot17: React.FC<{t: number}> = ({t}) => {
   const tau = t - CUT[17], push = sm(0, HERO.camArrive, tau), drain = sm(W.anyway - 0.02, CUT[18] + 0.3, t), look = lightOf(0.3 + 0.25 * drain);
   const cam = frameExact(0, [A16[0], ADAM_EYE, A16[2]], lerp(2.16, 2.095, push) * (1 + 0.0015 * Math.sin(t * 1.7)), 780, -10, 0, 34, 560) as Cam3, pa = place(cam, A16) as Pl, un = pa.scale * AK, top = coverOf(pa, AK, A_LIFT), line = collarY(pa, AK);
   const eyesUp = sm(HERO.see, HERO.see + 0.14, tau) * (1 - sm(0.5, 0.64, tau)), headUp = sm(HERO.head, HERO.head + 0.3, tau) * (1 - sm(0.52, 0.98, tau));
-  const wind = sm(HERO.windup, 0.94, tau) * (1 - sm(HERO.go - 0.04, HERO.go + 0.14, tau)), go = sm(HERO.go, HERO.contact, tau), bit = tau >= HERO.contact + 0.05, down = sm(HERO.contact + 0.1, HERO.settled + 0.12, tau), dim = 0.1 + 0.34 * drain;
+  const wind = sm(HERO.windup, 0.94, tau) * (1 - sm(HERO.go - 0.04, HERO.go + 0.14, tau)), go = sm(HERO.go, HERO.contact, tau), down = sm(HERO.contact + 0.12, HERO.settled + 0.42, tau), bitK = sm(0.42, 0.62, down), dim = 0.1 + 0.34 * drain;
   // THE HAND AND THE FRUIT (px; the same numbers the rig gets: pa is where the stage draws him)
   const k1 = pa.scale * FIT * AK, Lh = 62 * 1.15 * k1, ink = Math.max(5, Math.min(8.5, Lh * 0.058)), r = FRUIT_D * 0.5 * pa.ppm * 1.04;
   // the mouth (the rig's own face: 0.2 m under the eyes) and the two places of the fruit: held up beside his face, and at his mouth
   const mouth: Pt = [pa.x - 6 * un, pa.y + (BODY.eyes + 80) * un], hold: Pt = [pa.x - 0.41 * pa.ppm, line - 0.18 * pa.ppm], atMouth: Pt = [mouth[0] - 0.008 * pa.ppm, mouth[1] + 0.024 * pa.ppm];
   const road = bez2(hold, [lerp(hold[0], atMouth[0], 0.45), Math.max(hold[1], atMouth[1]) + 0.05 * pa.ppm], atMouth, go);
-  const fr: Pt = [road[0] - 3 * wind - 0.016 * pa.ppm * down + Math.sin(t * 1.4) * 1.6 * (1 - go), road[1] + 0.016 * pa.ppm * wind + 0.062 * pa.ppm * down + Math.sin(t * 1.9 + 1) * 2 * (1 - go)];
-  const ang = lerp(-40, -58, go) + 4 * down, opts: HandOpts = {roll: H_HERO.roll, gripD: 2 * r * 1.0, curl: [1, 2, 3, 5]};
+  // after the bite: down, then out to the side of his chin (his own right side), over the leaves
+  const aside: Pt = [pa.x - 0.395 * pa.ppm, line - 0.2 * pa.ppm], away = bez2(atMouth, [atMouth[0] - 0.06 * pa.ppm, aside[1] + 0.02 * pa.ppm], aside, down), rd = down > 0 ? away : road;
+  const fr: Pt = [rd[0] - 3 * wind + Math.sin(t * 1.4) * 1.6 * (1 - go + down), rd[1] + 0.016 * pa.ppm * wind + Math.sin(t * 1.9 + 1) * 2 * (1 - go + down)];
+  const ang = lerp(lerp(-40, -58, go), -44, down), opts: HandOpts = {roll: H_HERO.roll, gripD: 2 * r * 1.0, curl: [1, 2, 3, 5]};
   const hw = {ang, side: H_HERO.side, kind: H_HERO.kind, t, L: Lh, opts, held: true, seed: 3};
   // the forearm comes up from his own right side (the picture's left), steeper as the hand comes in
-  const Wr = wristFor(fr, hw), fa = (lerp(118, 132, go) - 3 * down) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.5 * Lh, Wr[1] + Math.sin(fa) * 1.5 * Lh], S: Pt = [E[0] + 0.1 * Lh, E[1] + 1.2 * Lh];
+  const Wr = wristFor(fr, hw), fa = lerp(lerp(118, 132, go), 112, down) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.5 * Lh, Wr[1] + Math.sin(fa) * 1.5 * Lh], S: Pt = [E[0] + 0.1 * Lh, E[1] + 1.2 * Lh];
   const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.165 * Lh, uid: 'b17h', who: 'adam'});
   const ROW_Y = 1166, CLIP_Y = ROW_Y + 44;
   const people: SinP3[] = [
@@ -340,7 +354,7 @@ const Shot17: React.FC<{t: number}> = ({t}) => {
         <LitOver t={t} cam={cam} look={look} pos={A16} height={ADAM_H} dim={dim}>
           <g clipPath="url(#b17clip)"><Arm id="b17a" S={S} E={E} W={Wr} ws={0.27 * Lh} we={0.215 * Lh} ww={0.165 * Lh} ink={ink} who="adam" lit={0.6 * (1 - drain)} hand={ang} line={0.8} /></g>
           {hd.back}
-          <Fruit x={fr[0]} y={fr[1]} r={r} rot={lerp(-24, -40, go)} bitten={bit} biteAt={-35} lit={0.85 * (1 - 0.7 * drain)} litFrom={-38} id="f17" />
+          <BittenFruit x={fr[0]} y={fr[1]} r={r} rot={lerp(lerp(-12, -26, go), 0, down)} bites={[EVES_BITE, {at: -62, size: 0.46, k: bitK}]} lit={0.85 * (1 - 0.7 * drain)} litFrom={-10} id="f17" />
           {hd.front}
         </LitOver>
         <LeafRow x0={-40} x1={800} y={ROW_Y} leaf={112} look={look} t={t} seed={7} lift={0.7 * (1 - drain)} />
@@ -377,46 +391,39 @@ const Shot18: React.FC<{t: number}> = ({t}) => {
 /* ============================================================================================================ SHOT 19: they saw themselves */
 /** the second half of shot 19 (Adam alone) starts inside "themselves" */
 const CUT19B = W.themselvesEnd - 0.2;
+/** BOTH ARMS ACROSS THE CHEST (shot 19): each forearm comes up out of the leaves, crosses to the other side and its hand is
+    LAID ON THE FAR SHOULDER, back to us, the fingers over the top of the arm, the thumb toward the neck. Placed from the
+    shoulder: the palm is put on it. `k` [the person's right hand, the left hand] 0..1. Draw it over the person and UNDER the cover. */
+const crossArms = (o: {id: string; p: Pl; hk: number; who: Who; t: number; k: [number, number]; press: number}) => {
+  const {p, hk, who, t, id, press} = o, eve = who === 'eve', un = p.scale * hk, Lh = 62 * (eve ? 1.2 : 1.22) * FIT * un, ink = Math.max(4.6, Math.min(8, Lh * 0.056)), ww = (eve ? 0.155 : 0.165) * Lh;
+  return ([1, -1] as const).map((g) => {
+    const k = g === 1 ? o.k[0] : o.k[1]; if (k <= 0.01) return null;
+    const land: Pt = [p.x + g * (eve ? 66 : 78) * un, p.y + ((eve ? -435 : -439) + (g === 1 ? 0 : 5)) * un + 2.5 * Math.sin(t * 1.7 + g)], from: Pt = [land[0] - g * 1.15 * Lh, land[1] + 1.7 * Lh], at = bez2(from, [land[0] - g * 0.95 * Lh, land[1] + 0.05 * Lh], land, k);
+    const a0 = lerp(-60, g === 1 ? -5 : -9, k), ang = g === 1 ? a0 : 180 - a0, cq = 20 * press + 6 * (1 - k), opts: HandOpts = {roll: H_COVER.roll, slender: eve, curl: [8 + cq, 10 + cq, 12 + cq, 15 + cq]};
+    const hw = {ang, side: (g === 1 ? -1 : 1) as 1 | -1, kind: H_COVER.kind, t, L: Lh, opts, held: false, seed: eve ? 12 : 3}, Wr = wristFor(at, hw);
+    const fa = (90 + g * lerp(40, 69, k)) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.5 * Lh, Wr[1] + Math.sin(fa) * 1.5 * Lh], S: Pt = [E[0] - g * 0.5 * Lh, E[1] + 0.9 * Lh], hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: ww, uid: `${id}h${g}`, who});
+    return <g key={g}><Arm id={`${id}a${g}`} S={S} E={E} W={Wr} ws={0.27 * Lh} we={0.215 * Lh} ww={ww} ink={ink} who={who} lit={0.25} hand={ang} line={0.86} />{hd.back}{hd.front}</g>;
+  });
+};
 /** ONE OF THE TWO, ALONE IN THE FRAME FOR THE FIRST TIME, in the grey light, from the collarbone up in the leaves of the
-    tree (the same cover as shot 18). The eyes go down to the body; then one arm comes across it: its hand comes up out of
-    the leaves and is laid on the far shoulder, beside the neck, and the head turns away from the other and down toward that
-    hand. The rig's head is large and its neck short: a hand laid ON the shoulder would lie under the leaf line, and one laid
-    higher lay on the jaw. So the hand is drawn OVER the cover (in the person's own light), on the leaves at the shoulder,
-    clear of the face: each hand lies level on the far shoulder, half in the leaves, the forearm crossing the chest under
-    them; a row of the cover's own leaves lies over the place where it comes out. Nothing below the collarbone
-    is in the picture. `who` picks the person. */
+    tree (the same cover as shot 18). The eyes go down to the body; then both arms come across it, one a moment after the
+    other: they rise out of the leaves, cross, and each hand is laid on the far shoulder and holds it; the shoulders draw
+    up and in, the head goes down between them and turns away from the other. The hands are drawn on the body and under the
+    leaf cover, so nothing hangs in the air. Nothing below the collarbone is in the picture. `who` picks the person. */
 const Solo19: React.FC<{t: number; who: Who; from: number; cover: number; turnAt: number; seed: string}> = ({t, who, from, cover, turnAt, seed}) => {
-  const eve = who === 'eve', hk = eve ? EK : AK, pos = eve ? EVE_AT_TREE : A16, sgn = eve ? -1 : 1, H = eve ? H_SHOULDER_E : H_SHOULDER_A;
-  const u = c01((t - from) / 2.0), cam = frameExact(0, [pos[0], eve ? EVE_EYE : ADAM_EYE, pos[2]], lerp(eve ? 2.42 : 2.62, eve ? 2.34 : 2.54, drift(u)), eve ? 730 : 790, 0, 0, 34, eve ? 520 : 486) as Cam3;
-  const p0 = place(cam, pos) as Pl, un = p0.scale * hk, top = coverOf(p0, hk, eve ? 0 : A_LIFT), line = collarY(p0, hk) - (eve ? 0 : A_LIFT * un), dim = 0.46;
-  const lookDown = sm(W.themselves - 0.3, W.themselves - 0.1, t), headDown = sm(W.themselves - 0.22, W.themselves + 0.2, t), arm = sm(cover, cover + 0.4, t), away = sm(turnAt, turnAt + 0.5, t);
-  // THE HAND (px): it comes to rest ON the far shoulder, at the leaf line, the fingers lying level along it (higher, it
-  // read as a hand at the cheek or a hand in the air); the forearm crosses the chest under the leaves
-  const k1 = p0.scale * FIT * hk, Lh = (eve ? 62 * 1.2 : 62 * 1.15) * k1, ink = Math.max(4.6, Math.min(8, Lh * 0.058)), ang = 90 - sgn * (82 - 4 * away) * lerp(1.25, 1, arm), dir: Pt = [Math.cos(ang * D2R), Math.sin(ang * D2R)];
-  const restAt = rigToPx(p0, [sgn * (eve ? 122 : 118), eve ? -457 : -453], hk), from0: Pt = [restAt[0] - sgn * 0.5 * Lh, restAt[1] + 1.3 * Lh], knuck = bez2(from0, [restAt[0] - sgn * 0.55 * Lh, restAt[1] + 0.25 * Lh], [restAt[0], restAt[1] + 3 * Math.sin(t * 1.6)], arm);
-  const opts: HandOpts = {roll: H.roll + 8 * (1 - arm), slender: eve}, hw = {ang, side: H.side, kind: H.kind, t, L: Lh, opts, held: false, seed: eve ? 12 : 3};
-  // a relaxed hand has no grip to place it by: its knuckles lie on the shoulder, the wrist 0.45 of a hand back along it
-  const Wr: Pt = [knuck[0] - dir[0] * 0.45 * Lh, knuck[1] - dir[1] * 0.45 * Lh], fa = (90 + sgn * 55) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.5 * Lh, Wr[1] + Math.sin(fa) * 1.5 * Lh], S: Pt = [E[0] - sgn * 0.6 * Lh, E[1] + 0.9 * Lh];
-  const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: (eve ? 0.158 : 0.165) * Lh, uid: `b19${who}`, who});
-  const leaf = 0.2 * p0.ppm, ROW_Y = line - 8, CLIP_Y = ROW_Y + 0.72 * leaf * 0.36 + 8;
+  const eve = who === 'eve', hk = eve ? EK : AK, pos = eve ? EVE_AT_TREE : A16, sgn = eve ? -1 : 1;
+  const u = c01((t - from) / 2.0), cam = frameExact(0, [pos[0], eve ? EVE_EYE : ADAM_EYE, pos[2]], lerp(eve ? 2.42 : 2.62, eve ? 2.34 : 2.54, drift(u)), eve ? 716 : 748, 0, 0, 34, eve ? 520 : 486) as Cam3;
+  const p0 = place(cam, pos) as Pl, top = coverOf(p0, hk, eve ? 0 : 4), dim = 0.46;
+  const lookDown = sm(W.themselves - 0.3, W.themselves - 0.1, t), headDown = sm(W.themselves - 0.22, W.themselves + 0.2, t), aR = sm(cover, cover + 0.36, t), aL = sm(cover + 0.09, cover + 0.46, t), press = sm(cover + 0.4, cover + 0.75, t), away = sm(turnAt, turnAt + 0.5, t), tense = sm(cover - 0.05, cover + 0.55, t);
+  const leaf = 0.2 * p0.ppm;
   const people: SinP3[] = [{id: who, pos, height: eve ? EVE_H : ADAM_H, dim, draw: (p) => {
-    const props = {...p, t: eve ? t : t + 1.7, seed: eve ? 12 : 3, turn: lerp(sgn * -0.18, sgn * -0.02, lookDown) + sgn * 0.34 * away, pitch: lerp(0.02, 0.34, headDown) + 0.08 * away, tilt: sgn * (2 + 4 * away), headOffset: [sgn * 4 * away, 6 * headDown + 4 * away] as [number, number], eyesClosed: 0.35 * away,
+    const props = {...p, t: eve ? t : t + 1.7, seed: eve ? 12 : 3, tense, turn: lerp(sgn * -0.18, sgn * -0.02, lookDown) + sgn * 0.3 * away, pitch: lerp(0.02, 0.34, headDown) + 0.08 * away, tilt: sgn * (2 + 3 * away), headOffset: [sgn * 3 * away, 5 * headDown + 2 * away] as [number, number], eyesClosed: 0.35 * away,
       ...rig({aim: [lerp(sgn * -0.85, 0, lookDown) + sgn * 0.5 * away, lerp(0.05, 0.9, lookDown)], acting: [[from - 2 + (eve ? 0 : 1.7), 'wonder', 0.75], [W.themselves - 0.05 + (eve ? 0 : 1.7), 'ashamed', 0.85]]})};
-    return eve ? <EveL state="bare" {...props} hands={{l: [-98, -214], r: [98, -214]}} /> : <AdamL state="bare" {...props} />;
+    return <g>{eve ? <EveL state="bare" {...props} hands={{l: [-98, -214], r: [98, -214]}} /> : <AdamL state="bare" {...props} />}{crossArms({id: `b19${who}`, p: p as Pl, hk, who, t, k: [aR, aL], press})}</g>;
   }}];
   return (
     <SinStage t={t} cam={cam} look={GREY} seed={seed} close people={people} clear={[[2.5, -6, 9]]} fruit={false}
-      over={<>
-        <LeafCover id={`lc19${who}`} top={top} look={GREY} t={t} leaf={leaf} rise={28 * p0.scale} calm={[1190, 1400]} seed={eve ? 6 : 9} lit={0} lift={0} />
-        {arm > 0.01 && <>
-          <defs><clipPath id={`b19c${who}`} clipPathUnits="userSpaceOnUse"><rect x={-200} y={-200} width={1500} height={CLIP_Y + 200} /></clipPath></defs>
-          <LitOver t={t} cam={cam} look={GREY} pos={pos} height={eve ? EVE_H : ADAM_H} dim={dim}>
-            <g clipPath={`url(#b19c${who})`}><Arm id={`b19a${who}`} S={S} E={E} W={Wr} ws={0.26 * Lh} we={0.21 * Lh} ww={(eve ? 0.158 : 0.165) * Lh} ink={ink} who={who} lit={0.25} hand={ang} line={eve ? 1 : 0.8} />{hd.back}{hd.front}</g>
-          </LitOver>
-        </>}
-        {/* there from the first frame: the hand comes up behind these leaves */}
-        <LeafRow x0={restAt[0] - 330} x1={restAt[0] + 330} y={ROW_Y} leaf={0.72 * leaf} look={GREY} t={t} seed={eve ? 3 : 8} front />
-      </>} />
+      over={<LeafCover id={`lc19${who}`} top={top} look={GREY} t={t} leaf={leaf} rise={8 * p0.scale} calm={[1190, 1400]} seed={eve ? 6 : 9} lit={0} lift={0} />} />
   );
 };
 /** "BUT WHAT THEY SAW WAS THEMSELVES, NAKED". Eve, then (inside "themselves") Adam: each looks at the other for a moment, then
@@ -438,57 +445,65 @@ const SH_DIR: Pt = [-KEYG[0] / KFL, -KEYG[2] / KFL], SH_AXIS = Math.atan2(SH_DIR
 const bushOf = (cam: Cam3, A: V3, E: V3) => {
   const pa = place(cam, A) as Pl, pe = place(cam, E) as Pl, ca = collarY(pa, AK), ce = collarY(pe, EK);
   const bl = place(cam, [HIDE_X - 1.72, 0, BUSH_Z]), br = place(cam, [HIDE_X + 1.72, 0, BUSH_Z]), bm = place(cam, [HIDE_X, 0, BUSH_Z + 0.12]), x0 = Math.min(bl.x, br.x), x1 = Math.max(bl.x, br.x), flip = pa.x > pe.x;
-  const top = (x: number) => { const w = flip ? 1 - sm(pe.x + 60, pa.x - 60, x) : sm(pa.x + 60, pe.x - 60, x), base = lerp(ca, ce, w) - 16 + 4 * Math.sin(x * 0.023 + 1) + 3 * Math.sin(x * 0.011 + 2), e = c01(1 - Math.min(x - x0, x1 - x) / (0.3 * bm.ppm)); return base + (bm.y - 40 - base) * (1 - Math.sqrt(1 - e * e)); };
-  return {pa, pe, ca, ce, top, x0, x1, foot: bm.y, leaf: 0.2 * bm.ppm, cutY: Math.max(ca, ce) + 0.55 * bm.ppm};
+  const top = (x: number) => { const w = flip ? 1 - sm(pe.x + 60, pa.x - 60, x) : sm(pa.x + 60, pe.x - 60, x), X = ((x - bm.x) / bm.ppm) * 300 + 540, base = lerp(ca, ce, w) - 3 + 4 * Math.sin(X * 0.023 + 1) + 3 * Math.sin(X * 0.011 + 2), e = c01(1 - Math.min(x - x0, x1 - x) / (0.3 * bm.ppm)); return base + (bm.y - 40 - base) * (1 - Math.sqrt(1 - e * e)); };
+  return {pa, pe, ca, ce, top, x0, x1, cx: bm.x, foot: bm.y, leaf: 0.2 * bm.ppm, cutY: Math.max(ca, ce) + 0.55 * bm.ppm};
 };
 
 /* ============================================================================================================ SHOT 20: they ran for leaves */
 /** HANDS TEAR FIG LEAVES, and the face they belong to is in the same frame: Eve has reached the fig bush (the leaf here is
-    lobed, as big as a hand: not the one tree's oval leaf). Her right hand closes on the stalk of a broad leaf of a fig
-    branch that stands up out of the bush; on "ran" she pulls: the branch bends after her hand; on "leaves" the stalk tears,
-    the branch whips back and its other leaves shake; the hand carries the leaf down against herself, behind the bush.
-    Her eyes never leave the leaf. Grey light. Camera: a small settle as she arrives. */
+    lobed, as big as a hand: not the one tree's oval leaf). Her right hand takes a broad leaf by its STALK, between the thumb
+    and the first finger; on "ran" she has it, on "leaves" it comes off in one fast tear: the branch whips back, its other leaves
+    shake, and the hand brings the leaf in against her upper chest and HOLDS it there to the cut, the stalk still between her
+    fingers. The hand, the forearm and the leaf are drawn over the bush in her own light; leaves of the bush lie over the
+    place where the forearm comes out. Her eyes never leave the leaf. Grey light. Camera: a small settle as she arrives. */
 const Shot20: React.FC<{t: number}> = ({t}) => {
-  const tau = t - CUT[20], arrive = 1 - sm(-0.25, 0.5, tau), E20: V3 = [E_HIDE[0] + 0.1 + 0.16 * arrive, -0.02 - 0.03 * Math.sin(Math.PI * c01(tau / 0.5)), -0.6];
-  const cam = frameExact(0, [E_HIDE[0] + 0.1, EVE_EYE, -0.6], lerp(2.78, 2.68, drift(c01(tau / 1.7))), 640, 0, 0, 34, 668) as Cam3, pe = place(cam, E20) as Pl, line = collarY(pe, EK), s = pe.ppm;
-  const T_GRIP = W.ran - CUT[20] - 0.04, T_SNAP = W.leaves - CUT[20] + 0.02, reach = sm(-0.2, T_GRIP, tau), pull = sm(T_GRIP + 0.05, T_SNAP, tau), free = tau >= T_SNAP, g = tau - T_SNAP, carry = free ? sm(0, 0.55, g) : 0;
+  const tau = t - CUT[20], arrive = 1 - sm(-0.25, 0.5, tau), E20: V3 = [E_HIDE[0] + 0.1 + 0.16 * arrive, -0.02 - 0.03 * Math.sin(Math.PI * c01(tau / 0.62)) ** 2, -0.6];   // sine squared: the small dip of her arrival starts and ends at rest (it used to stop at full speed)
+  const cam = frameExact(0, [E_HIDE[0] + 0.1, EVE_EYE, -0.6], lerp(2.78, 2.68, drift(c01(tau / 1.7))), 640, 0, 0, 34, 668) as Cam3, pe = place(cam, E20) as Pl, line = collarY(pe, EK), s = pe.ppm, un = pe.scale * EK;
+  const T_GRIP = W.ran - CUT[20] - 0.06, T_SNAP = W.leaves - CUT[20] - 0.06, reach = sm(-0.3, T_GRIP, tau), pull = sm(T_SNAP - 0.2, T_SNAP + 0.02, tau), free = tau >= T_SNAP, g = tau - T_SNAP, carry = free ? sm(0, 0.42, g) : 0;
   // the fig branch: from the bush up beside her; it bends after the hand and whips back when the stalk tears
-  const bend = free ? 0.09 * s * spring(g, 17, 3.6) : 0.09 * s * pull * pull, B0: Pt = [208, line + 110], B2: Pt = [176 + bend * 1.7, line - 0.62 * s + bend * 0.5], B1: Pt = [150 + bend * 0.9, line - 0.24 * s];
+  const bend = free ? 0.13 * s * spring(g, 17, 3.6) : 0.13 * s * pull, B0: Pt = [208, line + 110], B2: Pt = [176 + bend * 1.7, line - 0.62 * s + bend * 0.5], B1: Pt = [150 + bend * 0.9, line - 0.24 * s];
   const BC: Pt = [2 * B1[0] - (B0[0] + B2[0]) / 2, 2 * B1[1] - (B0[1] + B2[1]) / 2], bAt = (q: number): Pt => bez2(B0, BC, B2, q), P = bAt(0.7), lsz = (0.2 * s) / 106, shake = free ? 16 * Math.exp(-g * 3) * Math.sin(g * 21) : 0;
-  // the leaf she takes: on the branch until the stalk tears, then in her hand
-  const pinch0: Pt = [P[0] + 0.03 * s, P[1] - 0.005 * s], gone: Pt = [P[0] + 0.09 * s + 0.2 * s * carry, P[1] + 0.06 * s + 0.36 * s * carry * carry + 0.1 * s * carry];
-  const people: SinP3[] = [{id: 'eve', pos: E20, height: EVE_H, dim: 0.42, draw: (p) => {
-    const k1 = p.scale * FIT * EK, Lh = 62 * k1 * 1.2, ink = Math.max(4.6, Math.min(8, Lh * 0.06)), ang = -140 + 10 * pull + (free ? 26 * carry : 0);
-    const shut = sm(T_GRIP - 0.2, T_GRIP + 0.02, tau), c0 = [9.4, 12.6, 15.8, 19], curl = c0.map((c) => c * (1 - shut) + 2.5 * pull) as [number, number, number, number];
-    const opts: HandOpts = {roll: H_TEAR.roll, slender: true, gripD: Lh * lerp(0.86, 0.5, shut), curl};
-    const hw = {ang, side: H_TEAR.side, kind: H_TEAR.kind, t, L: Lh, opts, held: true};
-    const from0: Pt = [pinch0[0] + 1.5 * Lh, pinch0[1] + 2.3 * Lh], tgt: Pt = free ? gone : bez2(from0, [pinch0[0] + 1.1 * Lh, pinch0[1] + 0.2 * Lh], pinch0, reach);
-    const Wr = wristFor(tgt, hw), fa = (ang + 180 + 4) * D2R, E: Pt = [Wr[0] + Math.cos(fa) * 1.5 * Lh, Wr[1] + Math.sin(fa) * 1.5 * Lh], S: Pt = [E[0] + 0.25 * Lh, E[1] + 1.3 * Lh];
-    const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.158 * Lh, uid: 'b20h', who: 'eve'});
-    const leafRot = free ? 38 + 30 * carry + 9 * Math.sin(g * 15) * Math.exp(-g * 2.4) : 34 - 16 * pull + Math.sin(t * 1.3) * 2 * (1 - pull), leafAt: Pt = free ? hd.anchor : [P[0], P[1]];
-    const lk = sm(T_SNAP - 0.25, T_SNAP + 0.4, tau), bd = `M ${f1(B0[0])} ${f1(B0[1])} Q ${f1(BC[0])} ${f1(BC[1])} ${f1(B2[0])} ${f1(B2[1])}`;
-    return (
-      <g>
-        <EveL state="leaves" {...p} t={t} seed={12} turn={lerp(-0.34, -0.2, lk)} pitch={lerp(-0.12, 0.3, lk)} tilt={lerp(-5, -2, lk) - 3 * arrive} headOffset={[-10 * arrive, 5 * lk]} hands={{l: [-98, -214], r: [98, -214]}}
-          {...rig({aim: [lerp(-0.95, -0.55, lk), lerp(-0.35, 0.8, lk)], acting: [[CUT[20] - 2, 'worried', 0.7], [CUT[20] + T_SNAP + 0.1, 'ashamed', 0.6]]})} />
-        {/* the fig branch and its leaves */}
-        <path d={bd} fill="none" stroke={INK} strokeWidth={0.03 * s + 7} strokeLinecap="round" />
-        <path d={bd} fill="none" stroke="#7E7A66" strokeWidth={0.03 * s} strokeLinecap="round" />
-        <g style={{filter: 'saturate(0.5) brightness(0.95)'}}>
-          {([[0.34, -74, 1.0, 1], [0.52, 62, 0.92, 2], [0.86, -52, 0.95, 2], [1.0, 6, 1.05, 3]] as number[][]).map(([q, rot, k, tone], i) => { const at0 = bAt(q); return <FigLeaf key={i} x={at0[0]} y={at0[1]} s={lsz * k} rot={rot + shake * (0.5 + 0.3 * i) + Math.sin(t * 1.4 + i * 2) * 2} tone={tone as 1 | 2 | 3} outline={4.2} flipX={i % 2 === 1} />; })}
-        </g>
-        <Arm id="b20a" S={S} E={E} W={Wr} ws={0.25 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.25} hand={ang} />
-        {hd.back}
-        <g style={{filter: 'saturate(0.5) brightness(0.95)'}}><FigLeaf x={leafAt[0]} y={leafAt[1]} s={lsz * 1.05} rot={leafRot} tone={3} outline={4.2} /></g>
-        {hd.front}
+  // THE LEAF is one thing: a stalk from the branch, 0.075 m long, and the blade at its end. The fingers hold the middle of the stalk.
+  const ST = 0.075 * s, rot = free ? lerp(38, 74, carry) + 9 * Math.sin(g * 15) * Math.exp(-g * 2.6) : 34 + 6 * pull + Math.sin(t * 1.3) * 2 * (1 - pull), ld: Pt = [Math.sin(rot * D2R), -Math.cos(rot * D2R)];
+  const held0: Pt = [P[0] + ld[0] * ST * 0.55, P[1] + ld[1] * ST * 0.55], snap0: Pt = [bez2(B0, [BC[0], BC[1]], B2, 0.7)[0], P[1]];
+  const chest: Pt = [pe.x - 74 * un, line + 6 + 2 * Math.sin(t * 2.6)], tear: Pt = [B1[0] + 0.05 * s, line - 0.33 * s];
+  const Q: Pt = free ? bez2([lerp(snap0[0] + 0.1 * s, tear[0] + 0.12 * s, 0.5), tear[1]], [pe.x - 150 * un, line - 0.16 * s], chest, carry) : held0;      // the point of the stalk between the pads
+  const foot: Pt = [Q[0] - ld[0] * ST * 0.55, Q[1] - ld[1] * ST * 0.55], blade: Pt = [Q[0] + ld[0] * ST * 0.45, Q[1] + ld[1] * ST * 0.45];
+  const lk = sm(T_SNAP - 0.2, T_SNAP + 0.3, tau), leafCss = 'saturate(0.5) brightness(0.95)', bd = `M ${f1(B0[0])} ${f1(B0[1])} Q ${f1(BC[0])} ${f1(BC[1])} ${f1(B2[0])} ${f1(B2[1])}`;
+  const people: SinP3[] = [{id: 'eve', pos: E20, height: EVE_H, dim: 0.42, draw: (p) => (
+    <g>
+      <EveL state="leaves" {...p} t={t} seed={12} tense={0.5 * lk} turn={lerp(-0.34, -0.14, lk)} pitch={lerp(-0.12, 0.3, lk)} tilt={lerp(-5, -2, lk) - 3 * arrive} headOffset={[-10 * arrive, 3 * lk]} hands={{l: [-98, -214], r: [98, -214]}}
+        {...rig({aim: [lerp(-0.95, -0.35, lk), lerp(-0.35, 0.85, lk)], acting: [[CUT[20] - 2, 'worried', 0.7], [CUT[20] + T_SNAP + 0.1, 'ashamed', 0.6]]})} />
+      {/* the fig branch and its leaves */}
+      <path d={bd} fill="none" stroke={INK} strokeWidth={0.03 * s + 7} strokeLinecap="round" />
+      <path d={bd} fill="none" stroke="#7E7A66" strokeWidth={0.03 * s} strokeLinecap="round" />
+      <g style={{filter: leafCss}}>
+        {([[0.34, -74, 1.0, 1], [0.52, 62, 0.92, 2], [0.86, -52, 0.95, 2], [1.0, 6, 1.05, 3]] as number[][]).map(([q, r0, k, tone], i) => { const at0 = bAt(q); return <FigLeaf key={i} x={at0[0]} y={at0[1]} s={lsz * k} rot={r0 + shake * (0.5 + 0.3 * i) + Math.sin(t * 1.4 + i * 2) * 2} tone={tone as 1 | 2 | 3} outline={4.2} flipX={i % 2 === 1} />; })}
       </g>
-    );
-  }}];
-  const top = (x: number) => line - 4 + 5 * Math.sin(x * 0.017 + 1) + 4 * Math.sin(x * 0.041);
+    </g>
+  )}];
+  // HER RIGHT HAND: the pads of the thumb and the first finger meet on the stalk; the forearm comes up out of the bush on her right side
+  const Lh = 62 * FIT * un * 1.2, ink = Math.max(4.6, Math.min(8, Lh * 0.06)), shut = sm(T_GRIP - 0.2, T_GRIP + 0.02, tau), ang = free ? lerp(-128, -34, carry) : lerp(-150, -138, reach) + 12 * pull;
+  const hopts: HandOpts = {roll: lerp(H_TEAR.roll, 40, carry), slender: true, curl: [10, 12, 14, 16].map((q) => q * (1 - shut)) as [number, number, number, number]}, hw = {ang, side: H_TEAR.side, kind: H_TEAR.kind, t, L: Lh, opts: hopts, held: true};
+  const from0: Pt = [held0[0] + 1.3 * Lh, held0[1] + 2.0 * Lh], tgt: Pt = free ? Q : bez2(from0, [held0[0] + 1.1 * Lh, held0[1] + 0.2 * Lh], held0, reach), Wr = wristFor(tgt, hw);
+  const root: Pt = [pe.x - 150 * un, line + 210], back = unit(root[0] - Wr[0], root[1] - Wr[1]), fd0: Pt = [Math.cos((ang + 180) * D2R), Math.sin((ang + 180) * D2R)], fd = unit(fd0[0] * 0.35 + back[0] * 0.65, fd0[1] * 0.35 + back[1] * 0.65), E: Pt = [Wr[0] + fd[0] * 1.5 * Lh, Wr[1] + fd[1] * 1.5 * Lh], S: Pt = [E[0] + 0.15 * Lh, Math.max(E[1] + 1.3 * Lh, line + 360)];
+  const hd = fleshHand({...hw, x: Wr[0], y: Wr[1], ink, wristW: 0.158 * Lh, uid: 'b20h', who: 'eve'});
+  const stalk = <g><path d={`M ${f1(foot[0])} ${f1(foot[1])} L ${f1(blade[0] + ld[0] * 6)} ${f1(blade[1] + ld[1] * 6)}`} stroke={INK} strokeWidth={0.0125 * s + 4} strokeLinecap="round" /><path d={`M ${f1(foot[0])} ${f1(foot[1])} L ${f1(blade[0] + ld[0] * 6)} ${f1(blade[1] + ld[1] * 6)}`} stroke="#5F6B34" strokeWidth={0.0125 * s} strokeLinecap="round" /></g>;
+  const top = (x: number) => line - 4 + 5 * Math.sin(x * 0.017 + 1) + 4 * Math.sin(x * 0.041), ROW_Y = line + 112;
   return (
     <SinStage t={t} cam={cam} look={GREY} seed="sB20" close people={people}
       ground={<Rays id="r20" x={pe.x + 40} y={line + 200} ang={15} w={1.9 * s} n={4} k={0.72} t={t} look={GREY} color="#FFE9B0" blur={22} />}
-      over={<Bush id="b20b" top={top} x0={-200} x1={1280} bottom={1990} leaf={0.2 * s} look={GREY} t={t} grey={1} seed={5} />} />
+      over={<>
+        <Bush id="b20b" top={top} x0={-200} x1={1280} bottom={1990} leaf={0.2 * s} look={GREY} t={t} grey={1} seed={5} />
+        <defs><clipPath id="b20clip" clipPathUnits="userSpaceOnUse"><rect x={-200} y={-200} width={1500} height={ROW_Y + 292} /></clipPath></defs>
+        <LitOver t={t} cam={cam} look={GREY} pos={E20} height={EVE_H} dim={0.42}>
+          <g clipPath="url(#b20clip)"><Arm id="b20a" S={S} E={E} W={Wr} ws={0.25 * Lh} we={0.2 * Lh} ww={0.158 * Lh} ink={ink} who="eve" lit={0.25} hand={ang} /></g>
+          {hd.back}
+          <g style={{filter: leafCss}}>{stalk}<FigLeaf x={blade[0]} y={blade[1]} s={lsz * 1.05} rot={rot} tone={3} outline={4.2} /></g>
+          {hd.front}
+        </LitOver>
+        <FigRow x0={pe.x - 420} n={7} y={ROW_Y} leaf={0.2 * s} t={t} seed={6} />
+      </>} />
   );
 };
 
@@ -498,13 +513,30 @@ const hidden = (t: number, A: V3, E: V3, cutY: number, a: Record<string, unknown
   {id: 'adam', pos: A, height: ADAM_H, dim, draw: (p) => cutBelow('hca', cutY, <AdamL state="leaves" {...p} t={t + 1.7} seed={3} {...rig(a)} />)},
   {id: 'eve', pos: E, height: EVE_H, dim, draw: (p) => cutBelow('hce', cutY, <EveL state="leaves" {...p} t={t} seed={12} hands={{l: [-98, -214], r: [98, -214]}} {...rig(e)} />)},
 ];
+/** the ground of the hiding place, the same grass and earth in every shot: [far, near, earth, blade dark, blade light] */
+const EVENING: [string, string, string, string, string] = ['#A3A698', '#7D8276', '#968D7B', '#5C6455', '#8B9380'], GOLDEN: [string, string, string, string, string] = ['#B4B75E', '#7F9440', '#BDA967', '#54742D', '#AFBD58'];
+/** the leaves over the smooth 3D fig behind the two (it stood round their heads like a pale stone) */
+const figBehind = (cam: Cam3, t: number, css: string) => { const m = place(cam, [HIDE_X, 0, -1.6]); return <LeafMass x={m.x} y={m.y - 0.98 * m.ppm} rx={6.04} ry={4.25} leaf={0.24 * m.ppm} t={t} seed={3} css={css} />; };
+/** the shadow of the hedge and of the two behind it, for a camera that stands on the shadows' own line: the ONE drawing of it.
+    `end` = the y the heads reach (above the caption band), `k` 0..1 how far it has run out, `dark`, `spread` = how much the two part on the way */
+const twoShadows = (id: string, b: ReturnType<typeof bushOf>, end: number, k: number, dark: number, spread = 1.16) => { const mx = (b.pa.x + b.pe.x) / 2, to = (x: number) => mx + (x - mx) * spread, len = (end - b.foot) * lerp(0.42, 1, k); return <HedgeShadow id={id} x0={b.x0} x1={b.x1} foot={b.foot} len={len} band={0.34 * (end - b.foot) * lerp(0.6, 1, k)} adam={{from: b.pa.x, to: to(b.pa.x)}} eve={{from: b.pe.x, to: to(b.pe.x)}} w={0.9 * 217 * b.pa.scale} dark={dark} />; };
+/** the hedge of the hiding place, rooted: its shade and stems, the leaves (they end above the ground), the grass at its foot */
+const Hedge: React.FC<{id: string; b: ReturnType<typeof bushOf>; look: GardenLook; t: number}> = ({id, b, look, t}) => { const s = b.leaf / 0.2; return (
+  <g>
+    <HedgeRoots id={`${id}r`} x0={b.x0} x1={b.x1} foot={b.foot} s={s} />
+    <Bush id={id} top={b.top} x0={b.x0} x1={b.x1} bottom={b.foot - 0.34 * b.leaf} leaf={(0.168 * (b.x1 - b.x0)) / 3.44} look={look} t={t} grey={1} seed={4} />
+    <FootGrass x0={b.x0 - 0.1 * s} x1={b.x1 + 0.1 * s} y={b.foot + 0.03 * s} h={0.15 * s} tone={['#4C5447', '#7C8571']} t={t} seed={7} n={121} ink={1.2} />
+  </g>
+); };
 /** "THE TWO WHO WERE NOT ASHAMED": they come in between the trunks, low behind the fig bush, and look back the way they came
     (toward the tree, the picture's right); on "ashamed" both heads go down and they sink a little lower. NOT ASHAMED /
     GENESIS 2:25 stands over them from "not" to the cut. The low rays are behind them. Camera: one slow sideways move. */
 const Shot21: React.FC<{t: number}> = ({t}) => {
-  const u = c01((t - CUT[21]) / (CUT[22] - CUT[21])), kd = drift(u), cam = frameExact(0, [HIDE_X + 0.05, ADAM_EYE + SINK, -0.85], 4.0, 790, lerp(-7, -1, kd), 3, 34, 540) as Cam3;
+  const u = c01((t - CUT[21]) / (CUT[22] - CUT[21])), kd = drift(u), cam21 = (k: number) => frameExact(0, [HIDE_X + 0.05, ADAM_EYE + SINK, -0.85], 4.0, 790, lerp(-7, -1, k), 3, 34, 540) as Cam3, cam = cam21(kd);
   const come = 1 - sm(CUT[21] - 0.3, CUT[21] + 0.8, t), down = sm(W.ashamed - 0.08, W.ashamed + 0.5, t), step = Math.sin((t - CUT[21]) * 9) * come;
-  const A: V3 = [A_HIDE[0] + 0.42 * come, SINK - 0.05 * down, A_HIDE[2]], E: V3 = [E_HIDE[0] + 0.5 * come, SINK - 0.05 * down, E_HIDE[2]];
+  // the walk-in has a walker's bob (the rig drops `headOffset` here, so the bob is in the body's height): lowest where a foot lands (the two steps heard at 0.20 and 0.54 s), dying out as they stop
+  const bob = (ph: number) => -0.02 * come * Math.cos((Math.PI * (t - CUT[21] - ph)) / 0.34) ** 2;
+  const A: V3 = [A_HIDE[0] + 0.42 * come, SINK - 0.05 * down + bob(0.2), A_HIDE[2]], E: V3 = [E_HIDE[0] + 0.5 * come, SINK - 0.05 * down + bob(0.27), E_HIDE[2]];
   const b = bushOf(cam, [A[0], SINK, A[2]], [E[0], SINK, E[2]]), backA = sm(CUT[21] + 0.5, CUT[21] + 0.8, t) * (1 - sm(W.notA - 0.1, W.notA + 0.2, t));
   const people = hidden(t, A, E, b.cutY,
     {turn: lerp(lerp(-0.22, 0.3, backA), -0.04, down), pitch: lerp(0.08, 0.34, down), tilt: -2 + 2 * step, headOffset: [0, 3 * step + 5 * down], eyesClosed: 0.25 * down, aim: [lerp(lerp(-0.5, 0.9, backA), 0, down), lerp(-0.05, 0.75, down)], acting: [[CUT[21] - 2 + 1.7, 'worried', 0.7], [W.ashamed + 1.7, 'ashamed', 0.8]]},
@@ -513,12 +545,14 @@ const Shot21: React.FC<{t: number}> = ({t}) => {
   return (
     <SinStage t={t} cam={cam} look={GREY} seed="sB21" people={people}
       ground={<>
-        <PaleGround id="pg21" cam={cam} o={[HIDE_MID[0], 0, -0.4]} dir={SH_DIR} from={-0.4} to={10} half={2.3} light={0.14} />
+        <Thicket id="th21" foot={place(cam, [HIDE_X, 0, -4.6]).y} look={GREY} t={t} seed={2} top={470} gap={[230, 850]} />
+        <GrassGround id="gg21" cam={cam} lay={cam21(0.5)} o={[HIDE_X, 0, BUSH_Z]} dir={SH_DIR} far={-4.4} look={GREY} t={t} tone={EVENING} seed={4} n={590} />
         <Rays id="r21" x={mid.x} y={mid.y + 30} ang={15} w={2.6 * mid.ppm} n={4} k={0.34} len={1500} t={t} look={GREY} color="#FFE9B0" blur={20} />
-        <BushShadow cam={cam} x0={HIDE_X - 1.75} x1={HIDE_X + 1.7} z={BUSH_Z} dir={SH_DIR} len={2.2} dark={0.2} />
+        {figBehind(cam, t, 'saturate(0.3) brightness(0.9) blur(1.2px)')}
+        {twoShadows('hs21', b, b.foot + 300, 0.6, 0.3)}
       </>}
       over={<>
-        <Bush id="b21" top={b.top} x0={b.x0} x1={b.x1} bottom={b.foot} leaf={b.leaf} look={GREY} t={t} grey={1} seed={4} />
+        <Hedge id="b21" b={b} look={GREY} t={t} />
         <TallGrass id="g21" top={(x: number) => 1668 + 16 * Math.sin(x * 0.012 + 1) + 9 * Math.sin(x * 0.031)} rise={64} blade={140} dense={1.05} look={GREY} t={t} seed={3} wind={2} />
       </>}>
       <Label text="NOT ASHAMED" at={W.notA - 0.01} until={CUT[22]} x={540} y={300} t={t} g="card21" />
@@ -526,61 +560,66 @@ const Shot21: React.FC<{t: number}> = ({t}) => {
     </SinStage>
   );
 };
-/** THE PLACE OF SHOTS 22 AND 23, for one camera: the two behind the fig bush, the pale ground before it, the light behind it.
-    `gold` 1 = BEFORE (the gold morning: the two turned to the light, their backs to us, no long shadow); 0 = AFTER (grey: the
-    two hidden, backs to the low rays, and `burst` 0..1 of the low rays breaking through: the two long hard shadows run out
-    toward the lens as that light comes). Nothing else differs between the two: the same bush, trunks, ground. */
-const HideWide: React.FC<{t: number; cam: Cam3; seed: string; gold: number; burst: number; sunk: number; clear?: [number, number, number][]; shLen?: number}> = ({t, cam, seed, gold, burst, sunk, clear, shLen = 4.9}) => {
+/** THE PLACE OF SHOTS 22 AND 23, for one camera: the same two, at the same place and size, FROM THE FRONT in both.
+    `gold` 1 = BEFORE (the gold morning of shot 7: they stand in tall sunlit grass to the upper chest, faces open, eyes up to
+    the light, no long shadow on the ground); 0 = AFTER (grey: behind the fig hedge, eyes down, and `burst` 0..1 of the low rays
+    breaking through behind them: their long shadows run out toward the lens). What a viewer can count as different: the
+    light, the leaves, the faces, the shadows. The ground is the same grass and earth in both. */
+const HideWide: React.FC<{t: number; cam: Cam3; lay: Cam3; seed: string; gold: number; burst: number; sunk: number; clear?: [number, number, number][]; spread?: number}> = ({t, cam, lay, seed, gold, burst, sunk, clear, spread}) => {
   const before = gold > 0.5, look = before ? MORNING : GREY, A: V3 = [A_HIDE[0], SINK - 0.05 * sunk, A_HIDE[2]], E: V3 = [E_HIDE[0], SINK - 0.05 * sunk, E_HIDE[2]], b = bushOf(cam, A_HIDE, E_HIDE);
   const people: SinP3[] = before ? [
-    {id: 'adam', pos: A_HIDE, height: ADAM_H, dim: 0.1, draw: (p) => cutBelow(`${seed}ca`, b.cutY, <AdamL state="bare" back {...p} t={t + 1.7} seed={3} turn={0.1} pitch={-0.12} tilt={1.5} />)},
-    {id: 'eve', pos: E_HIDE, height: EVE_H, dim: 0.1, draw: (p) => cutBelow(`${seed}ce`, b.cutY, <EveL state="bare" back {...p} t={t} seed={12} turn={0.06} pitch={-0.12} tilt={-2} hands={{l: [-98, -214], r: [98, -214]}} />)},
+    {id: 'adam', pos: A_HIDE, height: ADAM_H, dim: 0.05, draw: (p) => cutBelow(`${seed}ca`, b.cutY, <AdamL state="bare" {...p} t={t + 1.7} seed={3} turn={0.18} pitch={-0.24} tilt={-1} {...rig({aim: [0.5, -0.85], acting: [[-1, 'smile', 0.5]]})} />)},
+    {id: 'eve', pos: E_HIDE, height: EVE_H, dim: 0.05, draw: (p) => cutBelow(`${seed}ce`, b.cutY, <EveL state="bare" {...p} t={t} seed={12} turn={0.16} pitch={-0.24} tilt={2} hairRim={0.8} hands={{l: [-98, -214], r: [98, -214]}} {...rig({aim: [0.5, -0.85], acting: [[-1, 'peaceful', 0.8]]})} />)},
   ] : hidden(t, A, E, b.cutY,
-    {turn: -0.05, pitch: lerp(0.22, 0.38, sunk), tilt: -2, headOffset: [0, 4 * sunk], aim: [-0.1, 0.8], eyesClosed: 0.2 * sunk, acting: [[-1, 'ashamed', 0.75]]},
-    {turn: 0.04, pitch: lerp(0.26, 0.4, sunk), tilt: 3, headOffset: [0, 5 * sunk], aim: [0.1, 0.8], eyesClosed: 0.3 * sunk, acting: [[-1, 'ashamed', 0.8]]}, 0.36 + 0.1 * burst);
-  const mid = place(cam, [HIDE_X + 0.25, 0, -2.8]), o: V3 = [HIDE_MID[0], 0, -0.4], pour = lerp(0.42, 1, sm(0, 1, burst));
+    {turn: -0.05, pitch: lerp(0.2, 0.3, sunk), tilt: -2, tense: 0.5 * sunk, headOffset: [0, 3 * sunk], aim: [-0.1, 0.85], eyesClosed: 0.15 * sunk, acting: [[-1, 'ashamed', 0.8]]},
+    {turn: 0.04, pitch: lerp(0.2, 0.3, sunk), tilt: 3, tense: 0.5 * sunk, headOffset: [0, 3 * sunk], aim: [0.1, 0.85], eyesClosed: 0.2 * sunk, acting: [[-1, 'ashamed', 0.85]]}, 0.36 + 0.1 * burst);
+  const mid = place(cam, [HIDE_X + 0.25, 0, -2.8]), s = b.leaf / 0.2, gx0 = b.cx - 3 * s, gx1 = b.cx + 3 * s, line = (x: number) => { const X = ((x - b.cx) / s) * 300 + 540; return lerp(b.ca, b.ce, sm(b.pa.x, b.pe.x, x)) - 2 + 5 * Math.sin(X * 0.027 + 1) + 3 * Math.sin(X * 0.061); };
   return (
     <SinStage t={t} cam={cam} look={look} seed={seed} people={people} set={<Garden t={t} look={look} clear={clear} />}
       ground={before ? <>
-        <PaleGround id={`${seed}pg`} cam={cam} o={o} dir={SH_DIR} from={-0.4} to={10} half={2.3} light={0.4} tone={['#D2C79A', '#DDD3A8']} />
-        <LightPool id={`${seed}lp`} x={mid.x + 30} y={mid.y + 0.1 * mid.ppm} rx={2.4 * mid.ppm} ry={0.5 * mid.ppm} k={0.8} />
+        <LightPool id={`${seed}lp`} x={mid.x + 30} y={mid.y + 0.1 * mid.ppm} rx={2.4 * mid.ppm} ry={0.5 * mid.ppm} k={0.6} />
+        {figBehind(cam, t, 'saturate(0.8) brightness(1.0) blur(1.2px)')}
         <Beams id={`${seed}bm`} x={mid.x + 40} y={mid.y + 20} ang={24} w={3.3 * mid.ppm} n={5} k={0.95} t={t} blur={16} tint="#FFD45C" paint={0.5} />
-        <BushShadow cam={cam} x0={HIDE_X - 1.7} x1={HIDE_X + 1.7} z={BUSH_Z} dir={SH_DIR} len={0.55} dark={0.16} />
+        <GrassGround id={`${seed}gg`} cam={cam} lay={lay} o={[HIDE_X, 0, BUSH_Z]} dir={SH_DIR} look={look} t={t} tone={GOLDEN} seed={4} n={1700} />
+        <ellipse cx={(b.x0 + b.x1) / 2} cy={b.foot + 0.24 * s} rx={2.4 * s} ry={0.13 * s} fill="#3E5A20" opacity={0.42} style={{filter: 'blur(14px)'}} />
       </> : <>
-        <PaleGround id={`${seed}pg`} cam={cam} o={o} dir={SH_DIR} from={-0.4} to={10} half={2.3} light={0.12 + 0.3 * burst} />
-        <Rays id={`${seed}r`} x={mid.x + 20} y={mid.y + 40} ang={16} w={3.6 * mid.ppm} n={5} k={0.25 + 0.75 * burst} len={1500} t={t} look={GREY} color="#FFE9B0" blur={18} />
-        <Rays id={`${seed}q`} x={mid.x + 90} y={mid.y + 30} ang={16} w={2.4 * mid.ppm} n={3} k={0.1 + 0.6 * burst} len={1500} t={t + 3} look={GREY} color="#FFE9B0" blur={30} />
-        <BushShadow cam={cam} x0={HIDE_X - 1.75} x1={HIDE_X + 1.7} z={BUSH_Z} dir={SH_DIR} len={lerp(0.9, 2.3, pour)} dark={0.14 + 0.24 * burst} />
-        <GroundShadow id={`${seed}sa`} cam={cam} at={[A[0], 0, A[2]]} dir={SH_DIR} len={shLen * pour} h={ADAM_H} dark={0.16 + 0.44 * burst} wide={1.5} from={0.3} />
-        <GroundShadow id={`${seed}se`} cam={cam} at={[E[0], 0, E[2]]} dir={SH_DIR} len={(shLen + 0.1) * pour} h={EVE_H} dark={0.16 + 0.44 * burst} wide={1.85} from={0.32} />
+        {figBehind(cam, t, 'saturate(0.3) brightness(0.98) blur(1.2px)')}
+        <Rays id={`${seed}r`} x={mid.x + 20} y={mid.y + 40} ang={16} w={3.6 * mid.ppm} n={5} k={0.2 + 0.6 * burst} len={1500} t={t} look={GREY} color="#FFE9B0" blur={18} />
+        <Rays id={`${seed}q`} x={mid.x + 90} y={mid.y + 30} ang={16} w={2.4 * mid.ppm} n={3} k={0.1 + 0.5 * burst} len={1500} t={t + 3} look={GREY} color="#FFE9B0" blur={30} />
+        <GrassGround id={`${seed}gg`} cam={cam} lay={lay} o={[HIDE_X, 0, BUSH_Z]} dir={SH_DIR} look={look} t={t} tone={EVENING} seed={4} n={1250} />
+        {twoShadows(`${seed}hs`, b, 1174, burst, 0.22 + 0.44 * burst, spread)}
       </>}
-      over={<Bush id={`${seed}b`} top={b.top} x0={b.x0} x1={b.x1} bottom={b.foot} leaf={b.leaf} look={look} t={t} grey={before ? 0 : 1} seed={4} />} />
+      over={before ? <>
+        <defs><clipPath id={`${seed}gc`} clipPathUnits="userSpaceOnUse"><rect x={-100} y={-100} width={1300} height={b.foot + 0.2 * s + 100} /></clipPath></defs>
+        <g clipPath={`url(#${seed}gc)`}><TallGrass id={`${seed}tg`} x0={gx0} x1={gx1} fixed={{wide: 15, rows: 3}} top={line} rise={0.045 * s} fringe={0.3 * s} bottom={b.foot + 10} blade={0.4 * s} dense={1.1} look={look} t={t} seed={6} glow={0.9} wind={3} /></g>
+        <FootGrass x0={gx0} x1={gx1} n={271} wave={1800} y={b.foot + 0.15 * s} h={0.36 * s} tone={['#3F6128', '#6E9038']} t={t} seed={9} />
+        <FootGrass x0={gx0} x1={gx1} n={234} wave={1800} y={b.foot + 0.23 * s} h={0.24 * s} tone={['#5C7E33', '#A9B955']} t={t} seed={19} ink={1.2} />
+      </> : <Hedge id={`${seed}b`} b={b} look={look} t={t} />} />
   );
 };
 /** "NOW HID FROM THE ONE WHO MADE THEM": the same place, wide, from a little above, the lens on the shadows' own line. On "hid"
-    the low rays break through between the trunks behind the two, and two long hard shadows run out in front of them down
-    the pale ground, toward us, each ending in a plain head and shoulders above the caption band. They look into them. Locked,
+    the low rays break through between the trunks behind the two, and the shadow of the hedge runs out over the grass toward
+    us, their own two heads and shoulders standing out of it, all above the caption band. They look into them. Locked,
     apart from a breath of a push. */
 const CAM22 = (k: number) => frameExact(0, HIDE_MID, 7.2 - 0.12 * k, 420, SH_AXIS, 15, 42, 540) as Cam3;
 const Shot22: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[22]) / (CUT[23] - CUT[22])), burst = sm(W.now + 0.12, W.hid + 0.22, t), sunk = sm(W.oneWho - 0.1, W.made + 0.2, t);
-  return <HideWide t={t} cam={CAM22(drift(u))} seed="sB22" gold={0} burst={burst} sunk={sunk} />;
+  return <HideWide t={t} cam={CAM22(drift(u))} lay={CAM22(0.5)} seed="sB22" gold={0} burst={burst} sunk={sunk} />;
 };
-/** BEFORE / AFTER: the same spot twice, side by side, seen by one long lens from the same place (so both of the after's
-    shadows stand inside its half). Left, the gold morning: the two turned to the light. Right, the grey garden: the two
-    hidden, their backs to the low rays, their shadows before them. The same bush, the same trunks, the same ground: nothing
-    has been added. A thin frame runs round each half in turn on "changed"; on "Look closely" both hold. The camera of both
+/** BEFORE / AFTER: the same two at the same spot, side by side, from the front in both, seen by one long lens from the same
+    place (so both of the after's shadows stand inside its half). Left, the gold morning: open faces, eyes up to the light, the
+    tall grass. Right, the grey garden: the same two behind the fig leaves, eyes down, their shadows before them. A thin frame runs round each half in turn on "changed"; on "Look closely" both hold. The camera of both
     halves creeps in together. */
 const Shot23: React.FC<{t: number}> = ({t}) => {
-  const u = c01((t - CUT[23]) / (CUT[24] - CUT[23])), cam = frameExact(0, HIDE_MID, 7.7 - 0.16 * drift(u), 470, SH_AXIS, 15, 25, 540) as Cam3, clear: [number, number, number][] = [[-7.6, 6, 4.6], [-8.1, 12, 4.6], [-8.4, 17, 4]];
+  const u = c01((t - CUT[23]) / (CUT[24] - CUT[23])), cam23 = (k: number) => frameExact(0, HIDE_MID, 7.7 - 0.16 * k, 470, SH_AXIS, 15, 25, 540) as Cam3, cam = cam23(drift(u)), lay = cam23(0.5), clear: [number, number, number][] = [[-7.6, 6, 4.6], [-8.1, 12, 4.6], [-8.4, 17, 4]];
   // PHONE: a tall iPhone cuts about 50 px off each side. Each half's picture is moved toward the middle (`dx`) so that the
   // two outer heads stand 60 px or more inside the frame, and the thin frames run from x 58 to 522 and from 558 to 1022.
   const half = (left: number, dx: number, el: React.ReactNode) => <div style={{position: 'absolute', left, top: 0, width: 540, height: 1920, overflow: 'hidden'}}><div style={{position: 'absolute', left: -270 + dx, top: 0, width: 1080, height: 1920}}>{el}</div></div>;
   const fr = (x: number, from: number) => { const k = sm(from, from + 0.42, t), L = 2 * (464 + 1010); return k <= 0.01 ? null : <rect x={x} y={236} width={464} height={1010} rx={10} fill="none" stroke="#F6F1DE" strokeWidth={6} strokeDasharray={`${f1(L * k)} ${L}`} opacity={0.92} />; };
   return (
     <AbsoluteFill style={{background: '#0F140F'}}>
-      {half(0, 13, <HideWide t={t} cam={cam} seed="sB23b" gold={1} burst={0} sunk={0} clear={clear} />)}
-      {half(540, -31, <HideWide t={t} cam={cam} seed="sB23a" gold={0} burst={1} sunk={1} clear={clear} shLen={4.4} />)}
+      {half(0, 13, <HideWide t={t} cam={cam} lay={lay} seed="sB23b" gold={1} burst={0} sunk={0} clear={clear} />)}
+      {half(540, -31, <HideWide t={t} cam={cam} lay={lay} seed="sB23a" gold={0} burst={1} sunk={1} clear={clear} spread={1.0} />)}
       <AbsoluteFill><svg viewBox="0 0 1080 1920" width={1080} height={1920}>
         <rect x={534} y={0} width={12} height={1920} fill={INK} />
         {fr(58, W.changed - 0.05)}{fr(558, W.changed + 0.38)}
@@ -601,7 +640,7 @@ const FAR24: GardenLook = {...GREY, blade: ['#343733', '#3A3D39', '#41453F']};
 /** the ground of shot 24: the grey garden's ground a hair cooler, so that in this close view it is grey and not olive */
 const GROUND24: GardenLook = {...GREY, grass: '#A0A4A4', path: '#B4B6B6'};
 const Shot24: React.FC<{t: number}> = ({t}) => {
-  const u = c01((t - CUT[24]) / (CUT[25] - CUT[24])), cam = frameExact(0, [FALLEN[0], 0.085, FALLEN[2]], lerp(0.8, 0.72, drift(u)), 800, 4, 9, 30, 540) as Cam3;
+  const u = c01((t - CUT[24]) / (CUT[25] - CUT[24])), cam24 = (k: number) => frameExact(0, [FALLEN[0], 0.085, FALLEN[2]], lerp(0.8, 0.72, k), 800, 4, 9, 30, 540) as Cam3, cam = cam24(drift(u));
   const pf = place(cam, [FALLEN[0], 0.075, FALLEN[2]]), pg = place(cam, FALLEN), r = FRUIT_D * 0.5 * pf.ppm;
   // the fly: in from the upper right, down on the dark skin beside the bite, a step along it, and away to the upper left
   const tIn = W.didnt2 - 0.08, tOn = W.create, tOff = W.create + 0.46, tOut = Math.max(tOff + 0.3, CUT[25] - 0.02);
@@ -609,13 +648,21 @@ const Shot24: React.FC<{t: number}> = ({t}) => {
   const kin = sm(tIn, tOn, t), kout = c01((t - tOff) / (tOut - tOff)), flying = t < tOn ? 1 : t < tOff ? 0 : 1;
   const fly: Pt = t < tOn ? bez2([1180, 250], [760 + 60 * Math.sin(t * 9), landAt[1] - 330], landAt, kin) : t < tOff ? on : bez2(on, [on[0] - 60 + 50 * Math.sin(t * 11), on[1] - 420], [-120, 330], kout * kout * 0.6 + kout * 0.4);
   const flyRot = t < tOn ? lerp(150, 195, kin) : t < tOff ? 196 + 6 * Math.sin(t * 7) * (1 - walk) : lerp(200, 230, kout);
+  const FX = FALLEN[0], FZ = FALLEN[2], lf = place(cam, [FX - 0.02, 0, FZ + 0.2]);
+  // the size of the thing: a plum-sized fruit in grass that stands over it, a leaf of its own tree lying beside it
   const people: SinP3[] = [{id: 'fruit', pos: [FALLEN[0], 0.075, FALLEN[2]], raw: true, draw: () => (
     <g>
-      <Tufts cam={cam} look={FAR24} t={t} seed={5} n={150} x={[FALLEN[0] - 1.5, FALLEN[0] + 1.5]} z={[FALLEN[2] - 3.4, FALLEN[2] - 1.5]} h={0.34} />
-      <Tufts cam={cam} look={GREY} t={t} seed={3} n={46} x={[FALLEN[0] - 0.55, FALLEN[0] + 0.55]} z={[FALLEN[2] - 0.75, FALLEN[2] - 0.12]} h={0.085} />
-      <ellipse cx={pg.x + 0.1 * r} cy={pg.y + 0.02 * r} rx={1.18 * r} ry={0.2 * r} fill="#0E120C" opacity={0.34} />
-      <Fruit x={pf.x} y={pf.y} r={r} rot={-66} bitten biteAt={28} lit={0.22} litFrom={30} id="f24" />
-      <Tufts cam={cam} look={GREY} t={t} seed={8} n={30} x={[FALLEN[0] - 0.55, FALLEN[0] + 0.55]} z={[FALLEN[2] + 0.06, FALLEN[2] + 0.34]} h={0.06} skip={(x) => Math.abs(x - FALLEN[0]) < 0.085} />
+      <GrassGround id="gg24" cam={cam} lay={cam24(0.5)} o={[FX, 0, FZ - 0.6]} dir={[0, 1]} far={-2.6} look={GREY} t={t} tone={['#6E746C', '#5E645C', '#857D6E', '#4A5148', '#79826F']} seed={7} n={0} />
+      <RootTufts cam={cam} look={FAR24} t={t} seed={5} n={120} x={[FX - 1.3, FX + 1.3]} z={[FZ - 3.0, FZ - 1.1]} h={0.36} haze="#7C827C" hazeK={0.3} b={9} />
+      <RootTufts cam={cam} look={GREY} t={t} seed={3} n={64} x={[FX - 0.72, FX + 0.72]} z={[FZ - 1.1, FZ - 0.35]} h={0.24} haze="#6E746E" hazeK={0.22} b={11} />
+      <RootTufts cam={cam} look={GREY} t={t} seed={13} n={26} x={[FX - 0.42, FX + 0.42]} z={[FZ - 0.3, FZ - 0.1]} h={0.2} b={11} />
+      <ellipse cx={pg.x + 0.1 * r} cy={pg.y + 0.02 * r} rx={1.22 * r} ry={0.22 * r} fill="#0E120C" opacity={0.5} />
+      <BittenFruit x={pf.x} y={pf.y} r={r} rot={-66} bites={[{at: 20, size: 0.46}, {at: 104, size: 0.46}]} lit={0.22} litFrom={30} id="f24" />
+      <RootTufts cam={cam} look={GREY} t={t} seed={8} n={22} x={[FX - 0.36, FX + 0.36]} z={[FZ - 0.02, FZ + 0.1]} h={0.2} skip={(x) => Math.abs(x - FX) < 0.14} b={11} />
+      <RootTufts cam={cam} look={GREY} t={t} seed={33} n={9} x={[FX - 0.11, FX + 0.11]} z={[FZ + 0.09, FZ + 0.12]} h={0.028} b={7} />
+      <g transform={`translate(${f1(lf.x)} ${f1(lf.y)}) scale(1 0.42) rotate(-74)`}><ellipse cx={0.012 * lf.ppm} cy={-0.05 * lf.ppm} rx={0.036 * lf.ppm} ry={0.066 * lf.ppm} fill="#0E120C" opacity={0.35} /><OvalLeaf x={0} y={0} L={0.12 * lf.ppm} rot={0} fill="#56695A" vein="#8A9A86" ink={5} /></g>
+      <RootTufts cam={cam} look={GREY} t={t} seed={21} n={24} x={[FX - 0.32, FX + 0.32]} z={[FZ + 0.12, FZ + 0.3]} h={0.06} skip={(x) => x > FX - 0.17 && x < FX + 0.07} b={9} />
+      <RootTufts cam={cam} look={GREY} t={t} seed={27} n={16} x={[FX - 0.24, FX + 0.24]} z={[FZ + 0.4, FZ + 0.62]} h={0.045} b={8} />
       {t > tIn && t < tOut && <Fly x={fly[0]} y={fly[1]} s={46} rot={flyRot} flying={flying} f={t * 70} />}
     </g>
   )}];
@@ -637,18 +684,19 @@ const CAM25 = frameExact(0, HIDE_MID, 4.2, 620, 180, 8, 34, 540) as Cam3;
     over the leaves and the grass only: no paint of light ever lies on skin. */
 const Scene25: React.FC<{t: number; gold: number; lift: number; seed: string}> = ({t, gold, lift, seed}) => {
   const on = gold > 0.5, look = on ? lightOf(0.84) : GREY, pa = place(CAM25, A_HIDE) as Pl, pe = place(CAM25, E_HIDE) as Pl, ca = collarY(pa, AK), ce = collarY(pe, EK), g = gold * (1 - lift);
-  const sag = sm(T25.turn0 + 0.5, T25.peak + 0.3, t), nearL = place(CAM25, [HIDE_X - 1.7, 0, -1.9]), nearR = place(CAM25, [HIDE_X + 1.7, 0, -1.9]), x0 = Math.min(nearL.x, nearR.x) - 40, x1 = Math.max(nearL.x, nearR.x) + 40, foot = nearL.y + 20;
+  // THEIR ONE REACTION, small and quiet: as the rays lift away, both heads turn and tilt after them (up to the picture's left, where the rays stand), then the shoulders sink
+  const follow = sm(T25.turn0 + 0.12, T25.turn0 + 0.72, t), sag = sm(T25.turn0 + 0.45, T25.turn0 + 1.15, t), nearL = place(CAM25, [HIDE_X - 1.7, 0, -1.9]), nearR = place(CAM25, [HIDE_X + 1.7, 0, -1.9]), x0 = Math.min(nearL.x, nearR.x) - 40, x1 = Math.max(nearL.x, nearR.x) + 40, foot = nearL.y + 20;
   const top = (x: number) => { const w = sm(pe.x + 70, pa.x - 70, x), base = lerp(ce, ca, w) - 8 + 4 * Math.sin(x * 0.02 + 1) + 3 * Math.sin(x * 0.011 + 2), e = c01(1 - Math.min(x - x0, x1 - x) / 150); return base + (foot - 50 - base) * (1 - Math.sqrt(1 - e * e)); };
   const people: SinP3[] = [
-    {id: 'adam', pos: A_HIDE, height: ADAM_H, dim: on ? 0.1 + 0.3 * lift : 0.46, draw: (p) => cutBelow(`${seed}ca`, ca + 200, <AdamL state="leaves" back {...p} t={t + 1.7} seed={3} turn={0.06} pitch={0.1 + 0.2 * sag} tilt={1.5} headOffset={[0, 6 * sag]} />)},
-    {id: 'eve', pos: E_HIDE, height: EVE_H, dim: on ? 0.1 + 0.3 * lift : 0.46, draw: (p) => cutBelow(`${seed}ce`, ce + 200, <EveL state="leaves" back {...p} t={t} seed={12} turn={-0.05} pitch={0.12 + 0.16 * sag} tilt={-2.5 - 1.5 * sag} headOffset={[-3 * sag, 5 * sag]} hands={{l: [-98, -214], r: [98, -214]}} />)},
+    {id: 'adam', pos: A_HIDE, height: ADAM_H, dim: on ? 0.1 + 0.3 * lift : 0.46, draw: (p) => cutBelow(`${seed}ca`, ca + 200, <AdamL state="leaves" back {...p} y={p.y + 19 * p.scale * sag} t={t + 1.7} seed={3} turn={lerp(0.06, -0.62, follow)} pitch={0.1 - 0.25 * follow + 0.2 * sag} tilt={lerp(1.5, -7, follow)} headOffset={[-7 * follow, 4 * sag]} />)},
+    {id: 'eve', pos: E_HIDE, height: EVE_H, dim: on ? 0.1 + 0.3 * lift : 0.46, draw: (p) => cutBelow(`${seed}ce`, ce + 200, <EveL state="leaves" back {...p} y={p.y + 19 * p.scale * sag} t={t} seed={12} turn={lerp(-0.05, -0.6, follow)} pitch={0.12 - 0.25 * follow + 0.16 * sag} tilt={lerp(-2.5, -8, follow)} hands={{l: [-98, -214], r: [98, -214]}} />)},
   ];
   // the shafts: each of the two stands whole inside one of them; they stand on the grass before us and lift back up their own line
   const ANG = -11, up = 760 * lift, sy = foot + 250 - up * Math.cos(ANG * D2R), sx = up * Math.sin(ANG * D2R), fx = (x: number) => x + sx + (foot + 250 - ca) * Math.tan(-ANG * D2R);
   // TWO broad rays, one on each of the two, the grey garden between them (so they read as rays, not as a haze), and the edge of a third at each side
   const items = [{x: fx(pa.x) + 6, hw: 158}, {x: fx(pe.x) - 6, hw: 172}, {x: fx(1075), hw: 84, o: 0.6}, {x: fx(-30), hw: 70, o: 0.5}];
-  const shafts = (id: string, k: number, paint: number) => <Shafts id={id} y={sy} ang={ANG} items={items} k={k * (1 - lift) * gold} t={t} blur={17} paint={paint} tint="#FFBE3C" />;
-  const below = `M -40 ${f1(top(-40))} ${Array.from({length: 39}, (_, i) => `L ${i * 30 - 30} ${f1(top(i * 30 - 30))}`).join(' ')} L 1120 1960 L -40 1960 Z`;
+  const shafts = (id: string, k: number, paint: number) => <Shafts id={id} y={sy} ang={ANG} items={items} k={k * (1 - lift) * gold} t={t} blur={32} paint={paint} tint="#FFBE3C" />;
+  const below = `M -40 ${f1(top(-40))} ${Array.from({length: 39}, (_, i) => `L ${i * 30 - 30} ${f1(top(i * 30 - 30))}`).join(' ')} L 1400 1300 L 1400 2300 L -340 2300 L -340 1300 Z`;
   return (
     // ONE stage seed for both pictures of the turn: the stage's slow drift is keyed by its seed, and with two seeds the grey
     // picture stood 10 px beside the gold one inside the travelling front (every leaf drawn twice). The sky keeps its own id.
@@ -658,8 +706,9 @@ const Scene25: React.FC<{t: number; gold: number; lift: number; seed: string}> =
         <Bush id={`${seed}b`} top={top} x0={x0} x1={x1} bottom={foot} leaf={0.2 * nearL.ppm} look={GREY} t={t} grey={1 - 0.5 * g} bright={1 + 0.12 * g} seed={4} />
         <TallGrass id={`${seed}g`} top={(x: number) => foot + 86 + 16 * Math.sin(x * 0.011 + 1) + 10 * Math.sin(x * 0.027)} rise={74} blade={150} dense={1.05} look={GREY} t={t} seed={5} glow={0.85 * g} wind={-3} />
         {on && <>
-          <defs><clipPath id={`${seed}cb`} clipPathUnits="userSpaceOnUse"><path d={below} /></clipPath></defs>
-          <g clipPath={`url(#${seed}cb)`}>
+          {/* the light comes up on the leaves over a wide soft edge (no line through the leaves), and fades out before the skin over them */}
+          <defs><filter id={`${seed}cf`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={46} /></filter><mask id={`${seed}cb`} maskUnits="userSpaceOnUse" x={-300} y={0} width={1700} height={2000}><g transform="translate(0 62)" filter={`url(#${seed}cf)`}><path d={below} fill="#fff" /></g></mask></defs>
+          <g mask={`url(#${seed}cb)`}>
             {shafts(`${seed}s1`, 0.85, 0.36)}
             <LightPool id={`${seed}lq`} x={560 + sx} y={foot + 150 - up * 0.5} rx={600} ry={150} k={0.5 * g} />
           </g>
@@ -718,12 +767,23 @@ export const HandSheetB: React.FC<{page?: number}> = ({page = 0}) => {
     [30, 40, 50].forEach((roll, i) => cell(9 + i, `A REACH r${roll} a-120`, 'adam', {...H_ADAM_REACH, roll}, -120, false, {curl: [4, 6, 8, 10], fore: 22, d: 1.3}));
   }
   if (page === 1) {
-    [10, 20, 32].forEach((roll, i) => cell(i, `SH E relaxed r${roll} a-142`, 'eve', {...H_SHOULDER_E, roll}, -142, false, {fore: -20}));
-    [10, 20, 32].forEach((roll, i) => cell(3 + i, `SH A relaxed r${roll} a-38`, 'adam', {...H_SHOULDER_A, roll}, -38, false, {fore: 20}));
+    [0, 6, 14].forEach((roll, i) => cell(i, `COVER E hug r${roll} a-154`, 'eve', {...H_COVER, side: 1, roll}, -154, false, {fore: -20}));
+    [0, 6, 14].forEach((roll, i) => cell(3 + i, `COVER A hug r${roll} a-20`, 'adam', {...H_COVER, side: -1, roll}, -20, false, {fore: 20}));
     [40, 52, 70].forEach((roll, i) => cell(6 + i, `TEAR E pinch r${roll} a-132`, 'eve', {...H_TEAR, roll}, -132, false, {fore: 4}));
     cell(9, 'SH E relaxed r20', 'eve', {kind: 'relaxed', side: 1, roll: 20}, -142, false, {fore: -20});
     cell(10, 'SH E cup r20', 'eve', {kind: 'cup', side: 1, roll: 20}, -142, false, {fore: -20});
     cell(11, 'REACH E r44 a-140', 'eve', H_REACH, -140, false, {curl: [3, 5, 7, 9]});
+  }
+  if (page === 2) {
+    [30, 44, 56, 68, 80, 95].forEach((roll, i) => cell(i, `TAKE R r${roll} a-140`, 'eve', {kind: 'ball', side: -1, roll}, -140, true, {curl: [2, 2, 2, 2], fore: 6}));
+    [0, 14, 30].forEach((roll, i) => cell(6 + i, `HUG E left hand r${roll}`, 'eve', {kind: 'hug', side: 1, roll}, -146, false, {fore: -16}));
+    [0, 14, 30].forEach((roll, i) => cell(9 + i, `REST E left hand r${roll}`, 'eve', {kind: 'rest', side: 1, roll}, -146, false, {fore: -16}));
+  }
+  if (page === 3) {
+    [20, 50, 80].forEach((roll, i) => cell(i, `PINCH R r${roll}`, 'eve', {kind: 'pinch', side: -1, roll}, -140, false, {fore: 6}));
+    [20, 50, 80].forEach((roll, i) => cell(3 + i, `LATERAL R r${roll}`, 'eve', {kind: 'lateral', side: -1, roll}, -140, false, {fore: 6}));
+    [20, 50, 80].forEach((roll, i) => cell(6 + i, `TRIPOD R r${roll}`, 'eve', {kind: 'tripod', side: -1, roll}, -140, false, {fore: 6}));
+    [110, 130, 150].forEach((roll, i) => cell(9 + i, `TAKE R r${roll} a-140`, 'eve', {kind: 'ball', side: -1, roll}, -140, true, {curl: [2, 2, 2, 2], fore: 6}));
   }
   return <AbsoluteFill style={{background: '#C9D2B8'}}><svg viewBox="0 0 1080 1920" width={1080} height={1920}>{cells}</svg></AbsoluteFill>;
 };

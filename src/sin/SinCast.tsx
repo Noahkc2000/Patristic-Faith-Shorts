@@ -28,7 +28,7 @@ export type SinState = 'bare' | 'leaves' | 'tunic';
 export const ADAM_SKIN = '#A9744A', ADAM_SKIN_SHADE = '#855634';
 export const EVE_SKIN = '#B98558', EVE_SKIN_SHADE = '#94643E';
 /** pale tan dressed hide (Genesis 3:21): heavy, plain, no fur, no pattern */
-export const HIDE = '#C9B08A', HIDE_SHADE = '#A48B66';
+export const HIDE = '#BD9C6A', HIDE_SHADE = '#96784C';
 
 /* ---------------------------------------------------------------- the looks */
 const adamBase: Look = {skin: ADAM_SKIN, skinShade: ADAM_SKIN_SHADE, robe: HIDE, robeShade: HIDE_SHADE, hair: '#1E1611', hairStyle: 'short', hairLine: 'high',
@@ -50,7 +50,7 @@ export const ADAM_BODY = {build: 1.06, heightK: 1.03}, EVE_BODY = {build: 0.9, h
 /* ---------------------------------------------------------------- the rig's own points (use these, never the eye) */
 /** How the grown body of 2027 is laid out, in the units of the `scale` a shot passes to the rig (px per unit; a 3D stage gives
     scale = px per metre / 400). Measured on the cast sheet (out/sin/cast): feet at 0, y grows downward. */
-export const BODY = {top: -752, eyes: -612, chin: -484, shoulderTop: -458, collar: -446, shoulder: -438, chest: -380, waist: -300, knee: -120, headW: 217};
+export const BODY = {top: -752, eyes: -612, chin: -484, shoulderTop: -458, collar: -402, shoulder: -438, chest: -380, waist: -300, knee: -120, headW: 217};
 type PP = {x: number; y: number; scale: number};
 /** px: the line of the collarbone of a figure placed at p. A front view before the tunics is cut HERE. `heightK` of the person. */
 export const collarY = (p: PP, heightK = 1) => p.y + BODY.collar * p.scale * heightK;

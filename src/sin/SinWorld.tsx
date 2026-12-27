@@ -210,15 +210,21 @@ export const GardenTree: React.FC<{pos: V3; kind?: 'round' | 'broad' | 'tall' | 
 export const OneTree: React.FC<{t: number; look: GardenLook; fruit?: boolean}> = ({t, look, fruit = true}) => {
   const g = useMemo(() => {
     const b = limb([V(0.05, 1.45, 0.08), V(0.11, 1.66, 0.25), V(...BRANCH_BACK)], 0.066, 0.042, 8, 7, 31);
-    const fr: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 16; i++) { const a = i * 2.39996, r = 1.25 + 1.05 * hash(i, 1, 7), y = 2.5 + 0.55 * hash(i, 2, 7) + 0.9 * (1 - r / 2.3); const s = new THREE.IcosahedronGeometry(FRUIT_D * 0.5, 2); s.translate(Math.cos(a) * r, y, Math.sin(a) * r * 0.95); fr.push(s); }
-    return {branch: b, fruit: merge(fr)};
+    // every fruit HANGS from the crown on its own stem (fresh eyes, 2026-12-27: without stems they read as balls floating in the air)
+    const fr: THREE.BufferGeometry[] = [], st: THREE.BufferGeometry[] = [];
+    for (let i = 0; i < 16; i++) {
+      const a = i * 2.39996, r = 1.1 + 0.95 * hash(i, 1, 7), y = 2.72 + 0.5 * hash(i, 2, 7) + 0.9 * (1 - r / 2.05), x = Math.cos(a) * r, z = Math.sin(a) * r * 0.95, len = 0.62;
+      const s = new THREE.IcosahedronGeometry(FRUIT_D * 0.5, 2); s.translate(x, y, z); fr.push(s);
+      const stem = new THREE.CylinderGeometry(0.011, 0.014, len, 5); stem.translate(x, y + FRUIT_D * 0.45 + len / 2, z); st.push(stem);
+    }
+    return {branch: b, fruit: merge(fr), stems: merge(st)};
   }, []);
   return (
     <group position={TREE}>
       <GardenTree pos={[0, 0, 0]} kind="one" seed={5} t={t} look={look} />
       <mesh geometry={g.branch} castShadow><PaintedMat color={look.bark} premuted vertexColors tex="wood" texMetres={0.9} texAmt={0.7} groundAO={0} /></mesh>
       {fruit && <mesh geometry={g.fruit}><PaintedMat color="#2A1830" premuted groundAO={0} rim={0.5} /></mesh>}
+      {fruit && <mesh geometry={g.stems}><PaintedMat color="#3A2A1A" premuted groundAO={0} /></mesh>}
     </group>
   );
 };

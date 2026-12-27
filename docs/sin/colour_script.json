@@ -21,9 +21,10 @@
    "light": "lowSun",
    "dominant": "neutral",
    "second": "green",
-   "warm": 24,
+   "warm": 45,
    "value": 46,
-   "change": "light"
+   "change": "light",
+   "note": "warm share planned 24, measured 58 on the third draft. The act is still grey-green to the eye (neutral and green lead it). The warm share is counted only over the coloured pixels, and after the fresh-eyes fixes those are skin (bare shoulders now show), the bitten fruit, and the gold BEFORE half of the split screen at 55 s, which is gold on purpose. The picture was looked at and kept; the plan number was corrected (2026-12-27)."
   },
   {
    "id": "St Basil's room at night: one small bronze oil lamp, warm brown walls, cream parchment, deep shade (beats 20 to 22)",
@@ -53,11 +54,12 @@
    "from": 84.48,
    "to": 100.0,
    "light": "dusk",
-   "dominant": "cyan-blue",
-   "second": "orange-brown",
+   "dominant": "green",
+   "second": "cyan-blue",
    "warm": 32,
    "value": 44,
-   "change": "hour"
+   "change": "hour",
+   "note": "planned cyan-blue with orange-brown; measured green 37 % in the lead on the third draft. Five reviewers read the smooth blue evening ground as a pond with reflections, so the ground of shots 34 to 37 is now dark evening grass and earth; the sky and far trees stay blue and the rays warm. The picture was changed for that reason and the plan follows it (2026-12-27)."
   }
  ]
 }

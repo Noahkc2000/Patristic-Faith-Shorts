@@ -25,7 +25,7 @@
    "dur": 0.55,
    "fo": 0.25,
    "pan": 0.15,
-   "seen": "shot 4: two birds go up out of the grass"
+   "seen": "shot 4: two birds go up out of the far meadow"
   },
   {
    "id": "oneBird",
@@ -39,22 +39,12 @@
    "seen": "shot 8: the tree stands apart; one bird, outside the picture"
   },
   {
-   "id": "spray",
-   "at": 23.46,
-   "t": 23.48,
-   "slot": "spray",
-   "db": 11,
-   "dur": 0.88,
-   "fo": 0.4,
-   "seen": "shot 9: the hand lets the leafy spray go and it swings back"
-  },
-  {
    "id": "bee",
-   "at": 26.34,
-   "t": 26.36,
+   "at": 26.4,
+   "t": 26.4,
    "slot": "bee",
    "db": 13,
-   "dur": 1.1,
+   "dur": 1,
    "fi": 0.2,
    "fo": 0.3,
    "pan": [
@@ -141,8 +131,8 @@
   },
   {
    "id": "stem",
-   "at": 38.666666666666664,
-   "t": 38.666666666666664,
+   "at": 38.7,
+   "t": 38.7,
    "slot": "snap",
    "db": 10,
    "dur": 0.15,
@@ -152,8 +142,8 @@
   },
   {
    "id": "springs",
-   "at": 38.699999999999996,
-   "t": 38.699999999999996,
+   "at": 38.733333333333334,
+   "t": 38.733333333333334,
    "slot": "spring",
    "db": 13,
    "dur": 0.6,
@@ -183,9 +173,36 @@
    "seen": "shot 17: one soft bite, on the word \"ate\""
   },
   {
+   "id": "armsEve",
+   "at": 47.166666666666664,
+   "t": 47.166666666666664,
+   "slot": "handleaf",
+   "n": 1,
+   "from": 0.1,
+   "db": 16,
+   "dur": 0.38,
+   "fi": 0.04,
+   "fo": 0.18,
+   "pan": -0.1,
+   "seen": "shot 19: Eve's arms come up out of the leaves and cross over her chest"
+  },
+  {
+   "id": "armsAdam",
+   "at": 48.1,
+   "t": 48.1,
+   "slot": "handleaf",
+   "n": 2,
+   "db": 16,
+   "dur": 0.38,
+   "fi": 0.04,
+   "fo": 0.18,
+   "pan": 0.1,
+   "seen": "shot 19: Adam's arms come up out of the leaves and cross over his chest"
+  },
+  {
    "id": "tear",
-   "at": 49.833333333333336,
-   "t": 49.833333333333336,
+   "at": 49.8,
+   "t": 49.8,
    "slot": "tear",
    "db": 10,
    "dur": 0.42,
@@ -227,12 +244,12 @@
   },
   {
    "id": "flyIn",
-   "at": 58.766666666666666,
-   "t": 58.766666666666666,
+   "at": 58.8,
+   "t": 58.8,
    "slot": "fly",
    "from": 0.42,
    "db": 13,
-   "dur": 0.2666666666666657,
+   "dur": 0.23333333333333428,
    "fi": 0.12,
    "fo": 0.02,
    "pan": [
@@ -243,8 +260,8 @@
   },
   {
    "id": "flyOff",
-   "at": 59.5,
-   "t": 59.5,
+   "at": 59.53333333333333,
+   "t": 59.53333333333333,
    "slot": "fly",
    "from": 0.55,
    "db": 14,
@@ -302,29 +319,50 @@
   },
   {
    "id": "sleeve",
-   "at": 66.48,
-   "t": 66.51,
+   "at": 66.8,
+   "t": 66.8,
    "slot": "sleeve",
    "db": 12,
-   "dur": 0.75,
-   "fi": 0.1,
-   "fo": 0.3,
+   "dur": 0.5,
+   "fi": 0.06,
+   "fo": 0.2,
    "pan": [
-    -0.2,
-    0.2
+    -0.4,
+    -0.1
    ],
-   "seen": "shot 27: his sleeve comes across the lamp light"
+   "seen": "shot 27: his left arm and its sleeve come in over the page and take the lamp light away"
   },
   {
-   "id": "flutter",
-   "at": 69.06,
-   "t": 69.08,
-   "slot": "flutter",
-   "db": 12,
-   "dur": 0.8,
-   "fi": 0.03,
-   "fo": 0.35,
-   "seen": "shot 28: the lamp flame flutters on \"sight\""
+   "id": "sleeveBack",
+   "at": 69.13333333333334,
+   "t": 69.13333333333334,
+   "slot": "sleeve",
+   "from": 0.3,
+   "db": 14,
+   "dur": 0.24,
+   "fi": 0.04,
+   "fo": 0.12,
+   "pan": [
+    -0.1,
+    -0.4
+   ],
+   "seen": "shot 28: his arm draws back on \"sight\"; the light comes on the eye"
+  },
+  {
+   "id": "sleeveDown",
+   "at": 69.8,
+   "t": 69.8,
+   "slot": "sleeve",
+   "from": 0.55,
+   "db": 14,
+   "dur": 0.26,
+   "fi": 0.04,
+   "fo": 0.12,
+   "pan": [
+    -0.4,
+    -0.1
+   ],
+   "seen": "shot 28: his arm comes over the page again on \"gone\""
   },
   {
    "id": "dryLeaf",
@@ -429,49 +467,62 @@
   },
   {
    "id": "armOut",
-   "at": 88.67,
-   "t": 88.71,
+   "at": 89,
+   "t": 89,
    "slot": "figleaf",
    "n": 1,
    "db": 12,
-   "dur": 0.65,
-   "fo": 0.3,
-   "seen": "shot 36: Adam's arm comes out of the fig leaves"
+   "dur": 0.5,
+   "fo": 0.25,
+   "seen": "shot 36: Adam's arm comes out of the fig leaves and points at Eve"
   },
   {
-   "id": "fingerUp",
-   "at": 90.10000000000001,
-   "t": 90.14,
+   "id": "armUp",
+   "at": 90.2,
+   "t": 90.2,
    "slot": "figleaf",
    "n": 2,
    "db": 14,
-   "dur": 0.55,
-   "fo": 0.25,
-   "seen": "shot 36: the arm swings on, the finger goes up; the leaves on him move"
+   "dur": 0.45,
+   "fo": 0.22,
+   "seen": "shot 36: the arm swings away from her and opens upward, palm up, to God; the leaves under it move"
+  },
+  {
+   "id": "armOpen",
+   "at": 91.96666666666667,
+   "t": 91.96666666666667,
+   "slot": "figleaf",
+   "n": 2,
+   "from": 0.4,
+   "db": 16,
+   "dur": 0.42,
+   "fi": 0.04,
+   "fo": 0.22,
+   "seen": "shot 37: the pointing arm opens upward again on \"whom You gave\""
   },
   {
    "id": "armDown",
-   "at": 91.32999999999998,
-   "t": 91.57999999999998,
+   "at": 92.96666666666667,
+   "t": 92.96666666666667,
    "slot": "figleaf",
    "n": 1,
    "from": 0.3,
    "db": 16,
-   "dur": 0.6,
+   "dur": 0.45,
    "fi": 0.05,
-   "fo": 0.3,
-   "seen": "shot 37: the arm comes down"
+   "fo": 0.2,
+   "seen": "shot 37: the arm sinks into the leaves"
   },
   {
    "id": "tunics",
-   "at": 93.85,
-   "t": 93.92,
+   "at": 94.06666666666666,
+   "t": 94.06666666666666,
    "slot": "hide",
    "db": 11,
    "dur": 1,
    "fi": 0.04,
    "fo": 0.4,
-   "seen": "shot 38: their hands lift on to the heavy hide tunics"
+   "seen": "shot 38: her hand moves up over the sleeve of the hide tunic, his feels a fold of it (both hands are on the cloth from the first frame)"
   },
   {
    "id": "birdAgain",

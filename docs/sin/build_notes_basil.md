@@ -93,3 +93,7 @@ Warnings left, word for word, and what was seen when they were looked at:
 - `WARN  FILE     colour labels are pc, bt470bg, unknown, unknown, not what YouTube asks for`: a test clip, not an upload file.
 
 Not run, and why: `qa_six.py`, `qa_firstcut.py`, `qa_opening.py`, `qa_hue.py --script docs/sin/colour_script.json` and fresh eyes judge the whole video against its own times; the clip starts at 62.33 s. `qa_golden.mjs` was not needed: no shared file was edited.
+
+## Changed on 2026-12-27 (after the blind review)
+
+The lines above describe draft 2. Draft 3 on: he sits on a wooden bench in one cream garment, the lamp is a small clay lamp on a low block, the shade over the page is his own left arm, the big writing hand is redrawn (thumb from the ball of the hand, a pinch behind the nib), and the words SIGHT and GONE. are drawn by the shot while the caption band is quiet (`BASIL_QUIET`). The full list: `docs/sin/cards.md`, last section; the file before the change: `out/sin/fix/S/SinBasil.before.txt`.

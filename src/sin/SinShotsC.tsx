@@ -5,12 +5,14 @@
      30  light, man, shadow: one picture, top to bottom. Broad low rays behind him, the man who blocks them, his shadow
          coming toward the lens and ending in a plain head and shoulders above the caption band. On "something" a dry leaf
          blows out of the light over his shoulder and goes dark where it comes down inside the shadow.
-     31  that is sin: the head and shoulders of the same shadow, close. On "sin" the word SIN lies inside it, on the ground.
-         While the voice says "Not a thing God created" the letters empty one by one to an outline.
-     32  a good creature, turned: Adam close, in the leaves to the collarbone. The rays are still there, warm, behind his
-         far shoulder. On "turning" his head turns away from them and down.
-     33  the cut branch: a cut bough on the ground, its leaves greying and curling from the tip; the trunk it came from
-         lit and green beside it; Adam's turned back small beyond it, in that tree's shade. One slow come-down of the camera.
+     31  that is sin: the head, shoulders and arms of the same shadow, close. On "sin" the word SIN lies across its chest, and it
+         is gone before "Not": while the voice says "Not a thing God created" there is only the shadow, and the light round it.
+     32  a good creature, turning its back: 32a Adam close from in front, his face to the warm rays; on "turning" a hard cut to
+         32b, from behind: the rays on his back, his head going down, his long shadow ahead of him (C_CUTS).
+     33  the cut branch: a cut bough on the earth at the foot of its tree, its leaves greying and curling from the tip; the wound
+         in the lit living trunk above it; Adam's turned back small beyond. One slow come-down of the camera.
+   HE STANDS BEHIND A FIG BUSH (FigPlant) that is a plant of its own; above it the rig draws his head and Torso his neck and
+   shoulders.
    God is never a figure: only broad rays (never a ring, a disc or a glow round a head). The shadow never moves by itself.
    Skin never changes colour: light on Adam is the stage's light plan, plus brightness only. Every hand is under the
    leaves. No captions and no sound here (the assembly adds them); the verse card, the reference and the word SIN are here. */
@@ -21,8 +23,8 @@ import {projectPoint, type Cam3} from '../engine/camera/Lens';
 import type {V3} from '../engine/Stylized3DEnvironment';
 import {FONT} from '../theme';
 import {CUT, at, shotFrames, wordsS} from './sinTimes';
-import {ADAM_BODY, Adam, BODY, FIT, collarY} from './SinCast';
-import {CutScar, FigBushCover, Garden, GardenTree, GroundShadow, INK, OvalLeaf, Rays, SinStage, c01, ease, gardenLook, lerp, mixCam, place, type PP, type SinP3} from './SinWorld';
+import {ADAM_BODY, ADAM_SKIN, ADAM_SKIN_SHADE, Adam, BODY, FIT, collarY} from './SinCast';
+import {FigBushCover, Garden, INK, OvalLeaf, Rays, SinStage, c01, ease, gardenLook, lerp, mixCam, place, type PP, type SinP3} from './SinWorld';
 
 export const C_FRAMES: [number, number] = [shotFrames(29)[0], shotFrames(33)[1]];
 type Pt = [number, number];
@@ -53,14 +55,13 @@ const DIR: Pt = [-KEY[0] / KFL, -KEY[2] / KFL], AXIS = Math.atan2(DIR[0], DIR[1]
 const ACR: Pt = [DIR[1], -DIR[0]];
 const A: V3 = [-0.6, 0, 3.2];
 const HK = ADAM_BODY.heightK, ADAM_H = 1.88 * HK, EYE = (-BODY.eyes / 400) * HK;
-/** the shadow: 3.6 times his height (the light stands 15.6 degrees up); `wide` so that its head is as wide as the rig's own */
-const SH_LEN = 3.6 * ADAM_H, SH_WIDE = 1.5;
+/** the shadow: 3.6 times his height (the light stands 15.6 degrees up), as wide as he is */
+const SH_LEN = 3.6 * ADAM_H;
 /** a point of the ground: `u` of the way along the shadow (0 his feet, 1 the top of its head), `s` metres across it */
 const G = (u: number, s = 0, y = 0.02): V3 => [A[0] + DIR[0] * u * SH_LEN + ACR[0] * s, y, A[2] + DIR[1] * u * SH_LEN + ACR[1] * s];
 const px = (cam: Cam3, p: V3): Pt => { const q = projectPoint(cam, p); return [q.x, q.y]; };
-/** the line a back view is covered to: the shoulder blades */
-const bladesY = (p: PP) => p.y + (BODY.shoulder + 26) * p.scale * HK;
-const garden = (t: number) => <Garden t={t} look={LOOK} oneTree={false} fruit={false} />;
+/** `noTrees`: no far trees (a shot that looks down at the ground sees none of them, only the blue pools of their shadows) */
+const garden = (t: number, noTrees = false) => <Garden t={t} look={LOOK} oneTree={false} fruit={false} clear={noTrees ? [[0, 0, 90]] : undefined} />;
 
 /* ------------------------------------------------------------------------------------------------ 2D pieces of this file */
 /** THE LIGHT ON THE GROUND: a long lane of lit ground along the light's own direction, round the man. It is laid UNDER the
@@ -72,82 +73,124 @@ const Lane: React.FC<{id: string; cam: Cam3; k: number; half?: number; from?: nu
   if (L.length < 2) return null;
   return <g style={{mixBlendMode: 'screen'}} opacity={k}><defs><filter id={`${id}f`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={34} /></filter></defs><path d={`M ${L.join(' L ')} L ${R.join(' L ')} Z`} fill={LOOK.ray} filter={`url(#${id}f)`} /></g>;
 };
-/** BARE PALE GROUND where he stands and where his shadow lies: a long patch of earth along the light's own line, soft at its
-    edge. It is flat 2D art laid over the 3D ground, so no grass tuft stands inside it: the shadow is read on clean ground. */
-const Bare: React.FC<{id: string; cam: Cam3; from?: number; to?: number; half?: number}> = ({id, cam, from = -0.8, to = 1.5, half = 1.85}) => {
-  const N = 30, L: string[] = [], R: string[] = [];
+/** one soft blade, narrow at its foot, widest a third of the way up */
+const leafBlade = (x: number, y: number, L: number, w: number, a: number) => { const tx = x + Math.sin(a) * L, ty = y - Math.cos(a) * L, mx = x + Math.sin(a * 0.4) * L * 0.42, my = y - L * 0.45; return `M ${f1(x)} ${f1(y + w)} Q ${f1(mx - w * 1.1)} ${f1(my)} ${f1(tx)} ${f1(ty)} Q ${f1(mx + w * 1.1)} ${f1(my)} ${f1(x)} ${f1(y + w)} Z`; };
+/** a tuft of grass that stands in the ground at (x, y); `h` px high. No ink: it matches the 3D grass behind it. */
+const Tuft: React.FC<{x: number; y: number; h: number; k: number; t: number; tone?: number}> = ({x, y, h, k, t, tone = 0}) => (
+  <g>{Array.from({length: 7}, (_, i) => { const a = ((i / 6 - 0.5) * 78 + (h1(k + i) - 0.5) * 18 + Math.sin(t * 1.2 + k) * 2.5) * D2R, L = h * (0.55 + 0.5 * h1(k + i * 3.1)); return <path key={i} d={leafBlade(x + (i / 6 - 0.5) * h * 0.24, y + h * 0.05 * Math.sin(i * 2), L, h * 0.062, a)} fill={hexMix(LOOK.blade[(i + Math.round(k)) % 3 === 0 ? 2 : (i % 2)], '#B4B7A6', 0.18 + tone)} />; })}</g>
+);
+/** THE BARE GROUND where he stands and where his shadow lies: trodden earth along the light's own line. It is solid (nothing
+    shows through it), a little uneven in tone, and grass stands along its edge, rooted, near tufts bigger than far ones. */
+const Bare: React.FC<{id: string; cam: Cam3; t: number; from?: number; to?: number; half?: number}> = ({id, cam, t, from = -0.8, to = 1.5, half = 1.85}) => {
+  const N = 40, L: string[] = [], R: string[] = [], edge: {p: PP & {ppm: number; depth: number}; k: number}[] = [];
   for (let i = 0; i <= N; i++) {
-    const q = i / N, u = lerp(from, to, q), w = half * (0.25 + 0.75 * Math.pow(Math.sin(Math.PI * c01(0.04 + 0.92 * q)), 0.35)), a = projectPoint(cam, G(u, -w * (1 + 0.08 * Math.sin(i * 1.7 + 1)))), b = projectPoint(cam, G(u, w * (1 + 0.08 * Math.sin(i * 2.3 + 2))));
+    const q = i / N, u = lerp(from, to, q), w = half * (0.25 + 0.75 * Math.pow(Math.sin(Math.PI * c01(0.04 + 0.92 * q)), 0.35)), wl = -w * (1 + 0.08 * Math.sin(i * 1.7 + 1)), wr = w * (1 + 0.08 * Math.sin(i * 2.3 + 2)), a = projectPoint(cam, G(u, wl)), b = projectPoint(cam, G(u, wr));
     if (a.depth < 0.6 || b.depth < 0.6) continue;
     L.push(`${f1(a.x)} ${f1(a.y)}`); R.unshift(`${f1(b.x)} ${f1(b.y)}`);
+    [wl, wr].forEach((e, j) => { for (let m = 0; m < 3; m++) { const pt = place(cam, G(u + (h1(i * 7 + m + j * 50) - 0.5) * 0.05, e * (0.97 + 0.16 * h1(i * 5 + m * 3 + j * 31)))); if (pt.depth > 1.2 && pt.y < 2050) edge.push({p: pt, k: i * 13 + j * 5 + m * 3}); } });
   }
+  for (let i = 0; i < 34; i++) { const pt = place(cam, G(to + 0.02 * h1(i * 3.7), half * 0.5 * ((i / 33) * 2 - 1))); if (pt.depth > 1.2 && pt.y < 2050) edge.push({p: pt, k: i * 17 + 3}); }
   if (L.length < 2) return null;
+  edge.sort((a, b) => b.p.depth - a.p.depth);
   const n0 = px(cam, G(Math.min(to, 1.2))), n1 = px(cam, G(-0.6));
+  // the earth's own unevenness: low flat patches, a shade darker or lighter than the ground round them
+  const patches = Array.from({length: 34}, (_, i) => { const u = lerp(-0.3, Math.min(to, 1.6), h1(i * 3.3 + 2)), sd = (h1(i * 5.7 + 1) - 0.5) * 2.9, r = 0.1 + 0.3 * h1(i * 9.1), pts: string[] = [];
+    for (let j = 0; j < 14; j++) { const a = (j / 14) * Math.PI * 2, rr = r * (0.75 + 0.4 * h1(i * 17 + j)), g = projectPoint(cam, G(u + (Math.cos(a) * rr * 1.2) / SH_LEN, sd + Math.sin(a) * rr)); if (g.depth < 0.6) return null; pts.push(`${f1(g.x)} ${f1(g.y)}`); }
+    return <path key={i} d={`M ${pts.join(' L ')} Z`} fill={h1(i * 2.9) > 0.45 ? '#7E7C68' : '#E2DFCB'} opacity={0.2} />; });
   return (
     <g>
       <defs>
-        <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1={n0[0]} y1={n0[1]} x2={n1[0]} y2={n1[1]}><stop offset="0" stopColor="#BDBCAB" /><stop offset="1" stopColor="#C6C6BA" /></linearGradient>
-        <filter id={`${id}f`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={13} /></filter>
+        <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1={n0[0]} y1={n0[1]} x2={n1[0]} y2={n1[1]}><stop offset="0" stopColor="#B7B3A0" /><stop offset="1" stopColor="#C2C0B0" /></linearGradient>
+        <filter id={`${id}f`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={7} /></filter>
+        <filter id={`${id}p`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={5} /></filter>
       </defs>
-      <path d={`M ${L.join(' L ')} L ${R.join(' L ')} Z`} fill={`url(#${id}g)`} filter={`url(#${id}f)`} opacity={0.96} />
+      <path d={`M ${L.join(' L ')} L ${R.join(' L ')} Z`} fill={`url(#${id}g)`} filter={`url(#${id}f)`} />
+      <g filter={`url(#${id}p)`}>{patches}</g>
+      {edge.map((e, i) => <Tuft key={i} x={e.p.x} y={e.p.y} h={e.p.ppm * (0.2 + 0.24 * h1(e.k + 0.5))} k={e.k} t={t} tone={0.12 * c01(e.p.depth / 20)} />)}
     </g>
   );
 };
-/** the flat shadow of the fig bush he stands in: lighter than his own (leaves let light through), with a leafy far edge */
-const BushShadow: React.FC<{cam: Cam3; half?: number; len?: number; dark?: number}> = ({cam, half = 0.6, len = 2.3, dark = 0.34}) => {
-  const N = 22, near: string[] = [], far: string[] = [];
-  for (let i = 0; i <= N; i++) {
-    const q = i / N, s = lerp(-half, half, q), l = len * (0.45 + 0.55 * Math.sqrt(Math.sin(Math.PI * q))) * (1 + 0.08 * Math.sin(i * 2.3) + 0.06 * Math.sin(i * 5.1 + 1));
-    const a = projectPoint(cam, G(-0.04, s)), c = projectPoint(cam, G(l / SH_LEN, s * 1.08));
-    if (a.depth < 0.2 || c.depth < 0.2) return null;
-    near.push(`${f1(a.x)} ${f1(a.y)}`); far.unshift(`${f1(c.x)} ${f1(c.y)}`);
-  }
-  return <path d={`M ${near.join(' L ')} L ${far.join(' L ')} Z`} fill="#0E120C" opacity={dark} />;
+/* ---------------- HIS OUTLINE, for the shadow: the rig's own measures (BODY), half of it from the crown down to the foot.
+   The hair mass with its waves, the ear, the beard, the neck, sloping shoulders, an arm that hangs a little apart from the
+   trunk down to the hand, the trunk, a leg. [x, y] in rig units, y up is negative. */
+const HALF: Pt[] = [[0, -757], [30, -754], [60, -741], [84, -717], [99, -684], [104, -650], [103, -622], [109, -600], [106, -574], [99, -556], [93, -530], [79, -506], [60, -490], [49, -474], [53, -460], [84, -449], [120, -436], [142, -412], [150, -372], [152, -322], [150, -268], [146, -238], [151, -212], [150, -184], [141, -160], [130, -170], [126, -204], [126, -240], [121, -290], [113, -338], [103, -366], [95, -330], [86, -280], [81, -230], [81, -170], [71, -90], [54, -10], [28, 0]];
+/** the whole outline, closed and smooth; the head a little smaller than the rig's big one, so that it reads as a grown man's; the two sides are not the same (a man never stands like a chess piece) */
+const outlineOf = (half: Pt[]): Pt[] => {
+  const side = (sd: 1 | -1): Pt[] => half.map(([x0, y0]) => { const hd = y0 < -474 ? 0.87 : 1, x = x0 * hd * (y0 > -446 && y0 < -170 && x0 > 100 ? 1.05 : 1), y = -474 + (y0 + 474) * hd; const arm = y > -430 && y < -170 && x > 100; return [sd * (x + (arm && sd < 0 ? 7 * c01((y + 420) / 160) : 0)), y + (sd < 0 ? 7 * c01((y + 470) / 40) * (y < -170 ? 1 : 0) : 0)] as Pt; });
+  const ring = [...side(1), ...side(-1).slice(1).reverse()], n = ring.length, out: Pt[] = [];
+  for (let i = 0; i < n; i++) { const [a, b, c, d] = [ring[(i + n - 1) % n], ring[i], ring[(i + 1) % n], ring[(i + 2) % n]]; for (let j = 0; j < 6; j++) { const u = j / 6, f = (k: 0 | 1) => 0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u * u * u); out.push([f(0), f(1)]); } }
+  return out;
 };
-/** everything that lies on the ground under the man: the light, the bush's shade, his shadow (it never moves by itself) */
-/** a few small stones on the bare ground, each with its own short hard shadow that falls the same way as his: the ground is
-    a place, and the one light is read from them too. The same stones in the same places in shots 29, 30 and 31. */
-const STONES: [number, number, number][] = [[0.1, -1.0, 0.034], [0.22, 0.95, 0.03], [0.36, -0.7, 0.024], [0.47, 0.62, 0.02], [0.55, -0.6, 0.03], [0.7, -0.68, 0.022], [0.86, 0.5, 0.028], [0.97, 0.66, 0.02],
-  [1.07, -0.2, 0.024], [1.2, -0.62, 0.032], [1.3, 0.1, 0.02], [1.42, 0.55, 0.026]];
-const Stones: React.FC<{cam: Cam3}> = ({cam}) => {
-  const lit = (cam.target[0] - cam.pos[0]) * DIR[0] + (cam.target[2] - cam.pos[2]) * DIR[1] > 0; // the lens is on the light's side: it sees their lit faces
+const OUTLINE = outlineOf(HALF);
+/** THE FIG BUSH: its rounded masses [across, up, half width, half height] in metres, seen from in front of him. Not the same on
+    the two sides of him, not the same height. `h` = where its top stands at his body (metres above the ground). */
+type Mass = [number, number, number, number];
+const MASSES = (h: number): Mass[] => [[-0.98, 0.62, 0.44, 0.44], [0.92, 0.42, 0.32, 0.29], [-0.78, h - 0.1, 0.17, 0.2], [-0.44, h - 0.42, 0.54, 0.41], [0.34, h - 0.45, 0.5, 0.42], [-1.34, 0.33, 0.24, 0.21], [-0.84, 0.46, 0.4, 0.32], [1.16, 0.25, 0.22, 0.14], [0.66, 0.31, 0.38, 0.2], [-0.1, 0.36, 0.46, 0.24]];
+const FRONT_H = (-BODY.collar / 400) * HK;
+const inMass = (a: number, [cx, cy, rx, ry]: Mass, k = 1): Pt => { const c = Math.cos(a), s = Math.sin(a), q = Math.pow(Math.pow(Math.abs(c), 2.5) + Math.pow(Math.abs(s), 2.5), -1 / 2.5); return [cx + c * q * rx * k, cy + s * q * ry * k]; };
+/** THE SHADOW OF THIS MAN AND OF HIS BUSH on the ground: his own outline (solid), and round its lower part the bush's (lighter:
+    leaves let light through). Soft at the edge. It never moves by itself. */
+const ManShadow: React.FC<{id: string; cam: Cam3; dark?: number; soft?: number; /** the bush's height in the shadow (0 = the close view, above the bush) and how dark it is, 0..1 */ bush?: number; leafy?: number}> = ({id, cam, dark = 0.64, soft = 5, bush: bk = 0.74, leafy = 0.55}) => {
+  const path = (pts: Pt[]) => { const out: string[] = []; for (const [s, hgt] of pts) { const q = projectPoint(cam, G(hgt / (752 / 400 * HK), s)); if (q.depth < 0.35) continue; out.push(`${f1(q.x)} ${f1(q.y)}`); } return out.length > 3 ? `M ${out.join(' L ')} Z` : ''; };
+  const man = path(OUTLINE.map(([x, y]) => [(x / 400) * HK, (-y / 400) * HK] as Pt));
+  const bush = bk <= 0 ? [] : MASSES(FRONT_H).map((m, i) => path(Array.from({length: 60}, (_, j) => { const [x, y] = inMass((j / 60) * Math.PI * 2, m, 1.02 + 0.07 * Math.abs(Math.sin(j * 0.42 + i)) + 0.02 * Math.sin(j * 2.1 + i * 2)); return [x, Math.max(0, y * bk)] as Pt; })));
   return (
     <g>
-      {STONES.map(([u, sd, r], i) => { const g = G(u, sd), q = place(cam, g); if (q.depth < 0.6) return null; const e = px(cam, [g[0] + DIR[0] * r * 1.7, g[1], g[2] + DIR[1] * r * 1.7]), rx = r * q.ppm * (1 + 0.25 * h1(i * 3.7)), ry = r * q.ppm * 0.5; return (
-        <g key={i}>
-          <ellipse cx={(q.x + e[0]) / 2} cy={(q.y + e[1]) / 2} rx={Math.hypot(e[0] - q.x, e[1] - q.y) / 2 + ry * 0.45} ry={rx * 0.92} transform={`rotate(${f1(Math.atan2(e[1] - q.y, e[0] - q.x) / D2R)} ${f1((q.x + e[0]) / 2)} ${f1((q.y + e[1]) / 2)})`} fill="#0E120C" opacity={0.5} />
-          <path d={`M ${f1(q.x - rx)} ${f1(q.y)} C ${f1(q.x - rx)} ${f1(q.y - ry * 1.5)}, ${f1(q.x + rx * 0.9)} ${f1(q.y - ry * 1.7)}, ${f1(q.x + rx)} ${f1(q.y)} C ${f1(q.x + rx)} ${f1(q.y + ry * 0.3)}, ${f1(q.x - rx)} ${f1(q.y + ry * 0.3)}, ${f1(q.x - rx)} ${f1(q.y)} Z`}
-            fill={lit ? '#B3B2A0' : '#85867A'} stroke={INK} strokeWidth={Math.max(1.5, rx * 0.1)} strokeLinejoin="round" />
-        </g>); })}
+      <defs>
+        <filter id={`${id}f`} filterUnits="userSpaceOnUse" x={-300} y={-300} width={1680} height={2520}><feGaussianBlur stdDeviation={soft} /></filter>
+        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x={-300} y={-300} width={1680} height={2520}><g filter={`url(#${id}f)`}>{bush.map((d, i) => d && <path key={i} d={d} fill={hexMix("#000000", "#FFFFFF", leafy)} />)}<path d={man} fill="#FFFFFF" /></g></mask>
+      </defs>
+      <rect x={-300} y={-300} width={1680} height={2520} fill="#0E120C" opacity={dark} mask={`url(#${id}m)`} />
     </g>
   );
 };
-const OnGround: React.FC<{id: string; cam: Cam3; light: number; bush?: boolean; from?: number; to?: number}> = ({id, cam, light, bush = true, from = 0.1, to}) => (
+/** everything that lies on the ground under the man: the earth, the light on it, his shadow (it never moves by itself) */
+const OnGround: React.FC<{id: string; cam: Cam3; t: number; light: number; from?: number; to?: number; soft?: number; half?: number; bush?: number; leafy?: number}> = ({id, cam, t, light, from, to, soft, half, bush, leafy}) => (
   <g>
-    <Bare id={`${id}b`} cam={cam} to={to} />
+    <Bare id={`${id}b`} cam={cam} t={t} from={from} to={to} half={half} />
     <Lane id={`${id}l`} cam={cam} k={light} />
-    <Stones cam={cam} />
-    {bush && <BushShadow cam={cam} />}
-    <GroundShadow id={`${id}s`} cam={cam} at={A} dir={DIR} len={SH_LEN} h={ADAM_H} dark={0.63} wide={SH_WIDE} from={from} />
+    <ManShadow id={`${id}s`} cam={cam} soft={soft} bush={bush} leafy={leafy} />
   </g>
 );
-/** one grass blade from its foot (x, y) */
-const bladeD = (x: number, y: number, L: number, w: number, a: number) => { const tx = x + Math.sin(a) * L, ty = y - Math.cos(a) * L, mx = x + Math.sin(a * 0.4) * L * 0.5, my = y - L * 0.55; return `M ${f1(x - w)} ${f1(y)} Q ${f1(mx - w * 0.6)} ${f1(my)} ${f1(tx)} ${f1(ty)} Q ${f1(mx + w * 0.6)} ${f1(my)} ${f1(x + w)} ${f1(y)} Z`; };
-/** THE FIG BUSH HE STANDS IN, whole (a wide shot sees its sides and its foot): a middle mass up to the line `top` and a lower
-    clump on each side, grass at its foot. `p` = Adam's place in the picture; solid from `top` down. Grey by the look itself. */
-const FigBush: React.FC<{id: string; p: PP & {ppm: number}; top: (x: number) => number; t: number; seed?: number; bright?: number}> = ({id, p, top, t, seed = 5, bright = 1}) => {
-  const m = p.ppm, leaf = 0.2 * m, foot = p.y + 0.1 * m, x0 = p.x - 0.64 * m, x1 = p.x + 0.64 * m, lowL = (x: number) => foot - 0.78 * m + 0.05 * m * Math.sin(x * 0.03 + seed), lowR = (x: number) => foot - 0.66 * m + 0.05 * m * Math.sin(x * 0.027 + seed * 2);
-  const blades: React.ReactNode[] = [], n = 26, ink = hexMix(INK, LOOK.blade[0], 0.5);
-  for (let i = 0; i < n; i++) { const k = seed * 31 + i * 7, x = lerp(p.x - 0.9 * m, p.x + 0.92 * m, (i + h1(k)) / n), a = ((h1(k + 1) - 0.5) * 60 + Math.sin(t * 1.2 + i) * 3) * D2R; blades.push(<path key={i} d={bladeD(x, foot + (h1(k + 2) - 0.2) * 0.06 * m, m * (0.14 + 0.2 * h1(k + 3)), m * 0.016, a)} fill={LOOK.blade[h1(k + 4) > 0.6 ? 2 : 1]} stroke={ink} strokeWidth={Math.max(1.4, m * 0.006)} strokeLinejoin="round" />); }
+const LEAF_D = 'M 0 -6 C -8 -4 -22 -6 -34 -14 C -46 -20 -56 -30 -51 -37 C -44 -40 -36 -37 -30 -39 C -43 -49 -55 -63 -50 -77 C -40 -80 -28 -71 -18 -63 C -21 -77 -14 -95 0 -107 C 14 -95 21 -77 18 -63 C 28 -71 40 -80 50 -77 C 55 -63 43 -49 30 -39 C 36 -37 44 -40 51 -37 C 56 -30 46 -20 34 -14 C 22 -6 8 -4 0 -6 Z';
+/** THE FIG BUSH, a plant of its own, 2.5 m wide: he stands behind it. Several stems rise out of the earth, and each rounded mass
+    of leaves has its own light top and dark underside. (x, y) = its foot in the picture, `m` px a metre, `line` = the px line
+    it hides him from (its middle masses stand there), `flip` -1 = seen from behind him, `lit` 0..1 = how much light falls on
+    the side we see. */
+const FigPlant: React.FC<{id: string; x: number; y: number; m: number; line: number; t: number; flip?: 1 | -1; lit?: number; seed?: number; warm?: number}> = ({id, x, y, m, line, t, flip = 1, lit = 0, seed = 5, warm = 0}) => {
+  const h = (y - line) / m, ms = MASSES(h), L = 0.165 * m, P = (a: number, b: number): Pt => [x + flip * a * m, y - b * m], ink = Math.max(1.6, m * 0.0085);
+  const tone = (k: number) => { const c = k < 0.5 ? hexMix('#1D261D', '#46543F', k * 2) : hexMix('#46543F', '#93A67E', (k - 0.5) * 2); return warm > 0 ? hexMix(c, '#B7AE62', warm * 0.5 * k) : c; };
+  const poly = (pts: Pt[]) => `M ${pts.map(([a, b]) => { const q = P(a, b); return `${f1(q[0])} ${f1(q[1])}`; }).join(' L ')} Z`;
+  const stems: [number, number, number, number][] = [[-0.5, -1.18, 0.4, 0.035], [-0.42, -0.86, 0.5, 0.04], [-0.24, -0.5, 0.6, 0.05], [-0.1, -0.1, 0.6, 0.045], [0.08, 0.22, 0.6, 0.05], [0.24, 0.56, 0.5, 0.042], [0.36, 0.92, 0.42, 0.036]];
   return (
-    <g style={bright !== 1 ? {filter: `brightness(${bright.toFixed(3)})`} : undefined}>
-      <FigBushCover id={`${id}l`} top={lowL} x0={p.x - 0.94 * m} x1={p.x - 0.2 * m} bottom={foot} leaf={leaf * 0.92} look={LOOK} t={t} seed={seed + 2} />
-      <FigBushCover id={`${id}r`} top={lowR} x0={p.x + 0.22 * m} x1={p.x + 0.96 * m} bottom={foot} leaf={leaf * 0.92} look={LOOK} t={t} seed={seed + 4} />
-      <FigBushCover id={`${id}m`} top={top} x0={x0} x1={x1} bottom={foot} leaf={leaf} look={LOOK} t={t} seed={seed} />
-      {blades}
+    <g>
+      <defs><filter id={`${id}c`} x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={m * 0.03} /></filter></defs>
+      {/* where it meets the earth: a dark soft shade */}
+      <ellipse cx={P(-0.12, 0)[0]} cy={y + 0.01 * m} rx={1.2 * m} ry={0.085 * m} fill="#0E120C" opacity={0.6} filter={`url(#${id}c)`} />
+      {/* the dark inside of the bush, and behind it nothing of him is seen */}
+      <path d={poly([[-0.62, 0.02], [-1.12, 0.3], [-0.95, 0.5], [-0.4, h - 0.05], [0.4, h - 0.05], [0.8, 0.46], [0.94, 0.3], [0.5, 0.02]])} fill="#141A13" />
+      {stems.map(([a, b, c, w], i) => { const p0 = P(a, -0.015), p1 = P(lerp(a, b, 0.35), c * 0.45), p2 = P(b, c); return <g key={i} fill="none" strokeLinecap="round"><path d={`M ${f1(p0[0])} ${f1(p0[1])} Q ${f1(p1[0])} ${f1(p1[1])} ${f1(p2[0])} ${f1(p2[1])}`} stroke={INK} strokeWidth={w * m + ink * 2} /><path d={`M ${f1(p0[0])} ${f1(p0[1])} Q ${f1(p1[0])} ${f1(p1[1])} ${f1(p2[0])} ${f1(p2[1])}`} stroke="#8D8674" strokeWidth={w * m} /></g>; })}
+      {ms.map((ma, i) => {
+        const [cx, cy, rx, ry] = ma, lv: {p: Pt; r: number; ny: number; nx: number; k: number}[] = [], sp = 0.098;
+        for (let r = -6; r <= 6; r++) for (let c = -8; c <= 8; c++) { const k = seed * 41 + i * 211 + r * 17 + c * 5, a = c * sp + (r % 2 ? sp / 2 : 0) + (h1(k) - 0.5) * 0.045, b = r * sp * 0.86 + (h1(k + 1) - 0.5) * 0.045, nx = a / rx, ny = b / ry, d = Math.pow(Math.pow(Math.abs(nx), 2.5) + Math.pow(Math.abs(ny), 2.5), 1 / 2.5); if (d <= 0.94) lv.push({p: [cx + a, cy + b], r: d, nx, ny, k}); }
+        lv.sort((a, b) => b.r - a.r);
+        return (
+          <g key={i}>
+            <path d={poly(Array.from({length: 44}, (_, j) => inMass((j / 44) * Math.PI * 2, ma, 0.97 + 0.05 * Math.sin(j * 1.9 + i))))} fill="#141A13" stroke={INK} strokeWidth={ink * 1.6} strokeLinejoin="round" />
+            {lv.map((v, j) => { const q = P(v.p[0], v.p[1] - 0.035), up = v.ny > 0.3 && v.r > 0.62, kk = c01(0.36 + 0.34 * v.ny + 0.16 * lit + (up ? 0.26 : 0) - (i < 3 ? 0.1 : 0) + (h1(v.k + 2) - 0.5) * 0.2), rot = flip * Math.atan2(v.nx * 0.9, v.ny + 0.75) / D2R + (h1(v.k + 3) - 0.5) * 44 + Math.sin(t * 1.05 + v.k) * 1.5, s = (L / 106) * (0.82 + 0.4 * h1(v.k + 4)); return (
+              <g key={j} transform={`translate(${f1(q[0])} ${f1(q[1])}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})`}>
+                <path d={LEAF_D} fill={tone(kk)} stroke={INK} strokeWidth={ink / s} strokeLinejoin="round" />
+                <path d="M 0 -6 L 0 -94 M 0 -16 L -38 -66 M 0 -16 L 38 -66" stroke={hexMix(tone(kk), '#C9D3B0', 0.3)} strokeWidth={(ink * 0.6) / s} fill="none" strokeLinecap="round" opacity={0.75} />
+              </g>); })}
+          </g>);
+      })}
+      {/* grass at its foot */}
+      {[-1.02, -0.72, -0.34, 0.12, 0.5, 0.8].map((a, i) => { const q = P(a, -0.03 - 0.03 * h1(i)); return <Tuft key={i} x={q[0]} y={q[1]} h={m * (0.13 + 0.09 * h1(i + 4))} k={i * 7 + 1} t={t} />; })}
     </g>
   );
 };
+/** the bush in the picture for a camera: 0.42 m on the lens's side of him */
+const bushAt = (cam: Cam3, a: V3) => { const dx = cam.pos[0] - a[0], dz = cam.pos[2] - a[2], l = Math.hypot(dx, dz), q = place(cam, [a[0] + (dx / l) * 0.42, 0, a[2] + (dz / l) * 0.42]); return {x: q.x, y: q.y, m: q.ppm}; };
 /** the hands hang at his sides, under the leaves (no hand is seen in these five shots) */
 const HANGING = {hands: {l: [-100, -214] as Pt, r: [105, -221] as Pt}, trueHand: {l: {kind: 'relaxed', roll: 30}, r: {kind: 'relaxed', roll: 18, curl: [4, 8, 12, 18]}}} as never as object;
 /** THE RIG'S OWN DIP BEFORE A CHANGE OF FACE (the same lift as in SinShotsA and SinShotsD). Before every LATER `acting` cue the
@@ -161,14 +204,52 @@ const dipLift = (tRig: number, cueAt: number, pxPerUnit: number) => {
 /** `laterCues` = the times of every acting cue after the first one (each gets the lift above) */
 const adam = (t: number, props: object, o: Partial<SinP3> = {}, wrap?: (p: PP, el: React.ReactNode) => React.ReactNode, laterCues: number[] = []): SinP3 =>
   ({id: 'adam', pos: A, height: 1.8 * HK, ...o, draw: (p) => { const lift = laterCues.reduce((a, c) => a + dipLift(t, c, p.scale * FIT * HK), 0), el = <Adam state="leaves" {...p} y={p.y - lift} t={t} seed={3} {...HANGING} {...props} />; return wrap ? wrap(p, el) : el; }});
-/** the body is cut off inside the bush (nothing of it may ever show under or beside the leaves) */
-const cutBelow = (id: string, yMax: number) => (_p: PP, el: React.ReactNode) => <g><defs><clipPath id={id}><rect x={-400} y={-400} width={1880} height={yMax + 400} /></clipPath></defs><g clipPath={`url(#${id})`}>{el}</g></g>;
+/** how far the head is lifted off the rig's trunk (rig units, for `headOffset`) */
+const NECK = -20;
+/** HIS NECK, SHOULDERS AND UPPER ARMS, drawn here as one piece of flesh. The rig's bare trunk is a straight slab with no neck and a
+    doll's joint at each shoulder; above the leaves that is all one sees of him. So the rig draws his HEAD and this draws what
+    carries it: a neck, the slope of the muscle down to a round shoulder, the arm that grows out of it. In the units of BODY;
+    the same two skin tones as the rig, the shade on the same side. It ends under the leaves. */
+const Torso: React.FC<{id: string; p: PP; back?: boolean}> = ({id, p, back}) => {
+  const S = p.scale * HK, ink = S > 1.7 ? 4.6 : 7.5;
+  const shape = 'M -47 -520 L -48 -482 C -50 -466, -66 -458, -92 -450 C -122 -441, -146 -428, -154 -396 C -160 -366, -158 -330, -156 -270 L 156 -270 C 158 -330, 160 -366, 154 -396 C 146 -428, 122 -441, 92 -450 C 66 -458, 50 -466, 48 -482 L 47 -520 Z';
+  const soft = {fill: 'none', stroke: ADAM_SKIN_SHADE, strokeLinecap: 'round' as const};
+  return (
+    <g transform={`translate(${p.x} ${p.y}) scale(${S})`} strokeLinejoin="round">
+      <defs><clipPath id={id}><path d={shape} /></clipPath></defs>
+      <path d={shape} fill={ADAM_SKIN} />
+      <g clipPath={`url(#${id})`}>
+        {/* the side away from the light, and the shade of the head on the neck */}
+        <path d="M 60 -540 C 50 -470, 78 -440, 96 -400 C 104 -360, 92 -320, 96 -260 L 180 -260 L 180 -540 Z" fill={ADAM_SKIN_SHADE} />
+        <path d={back ? 'M -60 -540 L 60 -540 L 56 -478 Q 0 -458 -56 -478 Z' : 'M -80 -540 L 80 -540 L 74 -466 Q 0 -436 -74 -466 Z'} fill={ADAM_SKIN_SHADE} />
+        {back
+          ? <g {...soft} strokeWidth={6}><path d="M 0 -448 C 3 -400, -2 -340, 0 -270" /><path d="M -84 -408 C -58 -396, -46 -366, -50 -330" /><path d="M 84 -408 C 58 -396, 46 -366, 50 -330" /></g>
+          : <g {...soft} strokeWidth={6}><path d="M -16 -428 C -46 -436, -78 -438, -106 -430" /><path d="M 16 -428 C 46 -436, 78 -438, 106 -430" /><path d="M -10 -434 Q 0 -422 10 -434" /></g>}
+      </g>
+      <path d="M -108 -270 C -106 -312, -108 -344, -116 -372 M 108 -270 C 106 -312, 108 -344, 116 -372" fill="none" stroke={INK} strokeWidth={ink * 0.8} strokeLinecap="round" />
+      <path d={shape} fill="none" stroke={INK} strokeWidth={ink} />
+    </g>
+  );
+};
+/** the rig's head on that body, both cut off inside the bush at `yMax` (nothing of him may ever show under or beside the leaves).
+    `chin`: the rig is kept down to this line (its own trunk starts at BODY.shoulderTop); NECK lifts the
+    head clear of it, which also gives him the neck a man has */
+const bust = (id: string, yMax: number, back = false, turn = 0, chin = -476) => (p: PP, el: React.ReactNode) => (
+  <g>
+    <defs>
+      <clipPath id={id}><rect x={-400} y={-400} width={1880} height={yMax + 400} /></clipPath>
+      {/* from in front the cut under the beard is round, as a beard is */}
+      <clipPath id={`${id}h`}><rect x={-400} y={-400} width={1880} height={p.y + (back ? chin : -536) * p.scale * HK + 400} />{!back && <ellipse cx={p.x + 78 * turn * p.scale * HK} cy={p.y - 542 * p.scale * HK} rx={126 * p.scale * HK} ry={72 * p.scale * HK} />}</clipPath>
+    </defs>
+    <g clipPath={`url(#${id})`}><Torso id={`${id}t`} p={p} back={back} /></g>
+    <g clipPath={`url(#${id}h)`}>{el}</g>
+  </g>
+);
 
-/** the line the leaves are solid from in a BACK view: the base of his neck across the whole back (this rig's bare shoulders
-    are a straight slab with a joint at each end, so they stay under the leaves), then the bush rounds off at its sides */
-const backTop = (p: PP & {ppm: number}) => { const sy = p.y + BODY.shoulderTop * p.scale * HK; return (x: number) => sy - 7 - 0.02 * p.ppm + 4 * Math.sin(x * 0.05 + 1) + 3 * Math.sin(x * 0.11 + 2) + 0.6 * p.ppm * Math.pow(c01((Math.abs(x - p.x) - 0.36 * p.ppm) / (0.4 * p.ppm)), 2); };
-/** ... and in a FRONT view: the collarbone under his chin, a little higher over each shoulder */
-const frontTop = (p: PP & {ppm: number}, wave = 1) => { const ca = collarY(p, HK); return (x: number) => { const dx = Math.abs(x - p.x); return ca - 0.012 * p.ppm - 0.05 * p.ppm * sm(0.1 * p.ppm, 0.26 * p.ppm, dx) + wave * (4 * Math.sin(x * 0.05 + 1) + 3 * Math.sin(x * 0.11 + 2)) + 0.6 * p.ppm * Math.pow(c01((dx - 0.36 * p.ppm) / (0.4 * p.ppm)), 2); }; };
+/** the line the bush hides him from in a BACK view: under the shoulder blades, so his neck, his shoulders and the tops of his arms
+    show. (A FRONT view: collarY, never lower.) */
+const backY = (p: PP) => p.y + BACK_LINE * p.scale * HK;
+const BACK_LINE = -372;
 
 /* ============================================================================================================ SHOT 29 */
 /** HIS BACK TO THE LIGHT, seen from the light's side and a little above. The lens stands 14 degrees off the light's own line,
@@ -176,13 +257,13 @@ const frontTop = (p: PP & {ppm: number}, wave = 1) => { const ca = collarY(p, HK
 const Shot29: React.FC<{t: number}> = ({t}) => {
   const cam = frameExact(0, [A[0], EYE, A[2]], 4.8, 920, 187, 28, 38, 400) as Cam3;
   const grow = sm(CUT[29] - 0.05, W.shadow + 0.4, t), sink = sm(W.either - 0.1, W.either + 0.7, t);
-  const pa = place(cam, A), by = bladesY(pa), top = backTop(pa);
-  const people: SinP3[] = [adam(t, {back: true, tilt: -2 - 2 * sink, headOffset: [-2 * sink, 7 * sink]}, {dim: 0.25},
-    (p, el) => cutBelow('c29c', by + 0.45 * pa.ppm)(p, <g style={{filter: `brightness(${(1.02 + 0.14 * grow).toFixed(3)})`}}>{el}</g>))];
+  const pa = place(cam, A), by = backY(pa), b = bushAt(cam, A);
+  const people: SinP3[] = [adam(t, {back: true, tilt: -2 - 2 * sink, headOffset: [-2 * sink, NECK + 7 * sink]}, {dim: 0.25},
+    (p, el) => bust('c29c', by + 0.1 * pa.ppm, true)(p, <g style={{filter: `brightness(${(1.02 + 0.14 * grow).toFixed(3)})`}}>{el}</g>))];
   return (
-    <SinStage t={t} cam={cam} look={LOOK} seed="c29" people={people} set={garden(t)}
-      ground={<OnGround id="c29" cam={cam} light={0.2 + 0.42 * grow} />}
-      over={<FigBush id="c29b" p={pa} top={top} t={t} seed={5} bright={1 + 0.12 * grow} />} />
+    <SinStage t={t} cam={cam} look={LOOK} seed="c29" people={people} set={garden(t, true)}
+      ground={<OnGround id="c29" cam={cam} t={t} light={0.12 + 0.36 * grow} soft={3.5} />}
+      over={<FigPlant id="c29b" {...b} line={by} t={t} flip={-1} lit={0.5 + 0.5 * grow} />} />
   );
 };
 
@@ -190,7 +271,7 @@ const Shot29: React.FC<{t: number}> = ({t}) => {
 /** a dry leaf: it comes out of the light over his shoulder, turning, and lies down inside the shadow, where it is dark */
 const BlownLeaf: React.FC<{cam: Cam3; pa: PP & {ppm: number}; t: number}> = ({cam, pa, t}) => {
   const t0 = W.something - 0.3, t1 = W.blocks + 0.3; if (t < t0) return null;
-  const q = c01((t - t0) / (t1 - t0)), fall = q * q * (3 - 2 * q) * 0.55 + q * q * 0.45, land = px(cam, G(0.52, 0.06)), m1 = place(cam, G(0.52)).ppm;
+  const q = c01((t - t0) / (t1 - t0)), fall = q * q * (3 - 2 * q) * 0.55 + q * q * 0.45, land = px(cam, G(0.475, 0.02)), m1 = place(cam, G(0.475)).ppm;
   const P0: Pt = [pa.x + 400, pa.y - 2.75 * pa.ppm], P1: Pt = [pa.x + 150, pa.y - 2.05 * pa.ppm], v = 1 - fall;
   const x = v * v * P0[0] + 2 * v * fall * P1[0] + fall * fall * land[0] + Math.sin(q * 9.5) * 26 * (1 - q), y = v * v * P0[1] + 2 * v * fall * P1[1] + fall * fall * land[1];
   const dark = sm(0.8, 0.93, q), L = lerp(0.2 * pa.ppm, 0.2 * m1, fall), rot = lerp(-40, 74, q) + Math.sin(q * 11) * 34 * (1 - q), flat = lerp(1, 0.55, sm(0.86, 1, q));
@@ -199,19 +280,19 @@ const BlownLeaf: React.FC<{cam: Cam3; pa: PP & {ppm: number}; t: number}> = ({ca
 /** LIGHT, MAN, SHADOW in one picture, top to bottom. The lens is low in front of him, on the shadow's own line: the shadow comes
     toward it, widens and ends in a plain head and shoulders at y 1165, above the caption band. Locked. */
 const Shot30: React.FC<{t: number}> = ({t}) => {
-  const cam = frameExact(0, [A[0], EYE, A[2]], 8.5, 400, AXIS, 11, 42, 540) as Cam3;
+  const cam = frameExact(0, [A[0], EYE, A[2]], 8.5, 400, AXIS, 12.9, 30, 540) as Cam3;
   const flare = sm(W.blocks - 0.1, W.blocks + 0.32, t), seen = sm(W.something + 0.1, W.blocks + 0.3, t);
-  const pa = place(cam, A), ca = collarY(pa, HK), top = frontTop(pa);
+  const pa = place(cam, A), ca = collarY(pa, HK), b = bushAt(cam, A);
   // he looks down at the ground before him, where his shadow lies; the leaf passing takes his eyes for a moment
-  const people: SinP3[] = [adam(t, {acting: [[-1, 'sad', 0.45]], turn: -0.1 - 0.06 * seen, pitch: 0.3 + 0.08 * seen, tilt: -2, aim: [-0.25 - 0.2 * seen, 0.7]}, {dim: 0.4}, cutBelow('c30c', ca + 0.5 * pa.ppm))];
+  const people: SinP3[] = [adam(t, {acting: [[-1, 'sad', 0.45]], turn: -0.1 - 0.06 * seen, pitch: 0.3 + 0.08 * seen, tilt: -2, headOffset: [0, NECK], aim: [-0.25 - 0.2 * seen, 0.7]}, {dim: 0.4}, bust('c30c', ca + 0.1 * pa.ppm))];
   return (
     <SinStage t={t} cam={cam} look={LOOK} seed="c30" people={people} set={garden(t)}
       ground={<>
-        <OnGround id="c30" cam={cam} light={0.2 + 0.3 * flare} to={1.62} />
+        <OnGround id="c30" cam={cam} t={t} light={0.12 + 0.26 * flare} to={3} half={2.1} soft={5} bush={0.66} leafy={0.8} />
         <Rays id="c30r" x={pa.x + 90} y={pa.y + 40} ang={16} w={3.8 * pa.ppm} n={5} k={0.7 + 0.3 * flare} len={1500} t={t} look={LOOK} color="#FFE9B0" blur={18} />
         <Rays id="c30q" x={pa.x + 150} y={pa.y + 30} ang={16} w={2.6 * pa.ppm} n={3} k={0.45 + 0.4 * flare} len={1500} t={t + 3} look={LOOK} color="#FFE9B0" blur={30} />
       </>}
-      over={<><FigBush id="c30b" p={pa} top={top} t={t} seed={5} /><BlownLeaf cam={cam} pa={pa} t={t} /></>} />
+      over={<><FigPlant id="c30b" {...b} line={ca} t={t} /><BlownLeaf cam={cam} pa={pa} t={t} /></>} />
   );
 };
 
@@ -223,42 +304,33 @@ const quadCss = (w: number, h: number, q: [Pt, Pt, Pt, Pt]) => {
   return `matrix3d(${[a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => v.toFixed(7)).join(',')})`;
 };
 const SIN_YELLOW = WORD_COL.yellow;
-/** THE WORD SIN, LYING ON THE GROUND INSIDE THE SHADOW (bold capitals, as "SIN?" was in shot 3). `drain` 0..1 for each letter:
-    its fill runs out behind a moving edge, far side first, and only the outline is left: a name with nothing in it. */
-const GroundWord: React.FC<{cam: Cam3; t: number; from: number; drain: [number, number, number]}> = ({cam, t, from, drain}) => {
-  if (t < from) return <TextScan />;
-  const Wd = 600, Hd = 300, FS = 300, SWK = 9, pop = 0.55 + 0.45 * outBack(((t - from) * FPS) / 6);
+/** THE WORD SIN, LYING ON THE GROUND ACROSS THE CHEST OF THE SHADOW (bold capitals, as "SIN?" was in shot 3). It pops in on "sin"
+    and it is GONE before "Not" is spoken, so no caption is ever read together with it (never "SIN GOD", never "SIN CREATED"). */
+const GroundWord: React.FC<{cam: Cam3; t: number; from: number; until: number}> = ({cam, t, from, until}) => {
+  if (t < from || t >= until) return <TextScan />;
+  const Wd = 600, Hd = 300, SWK = 9, out = c01((until - t) * FPS / 3), pop = (0.55 + 0.45 * outBack(((t - from) * FPS) / 6)) * (0.25 + 0.75 * out);
   // the lens looks along the shadow from his side: the far edge of the word is its top, and +ACR is the picture's left
-  const quad: [Pt, Pt, Pt, Pt] = [px(cam, G(0.735, 0.3)), px(cam, G(0.735, -0.3)), px(cam, G(0.575, -0.3)), px(cam, G(0.575, 0.3))];
-  const row: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: Wd, height: Hd, display: 'flex', justifyContent: 'center', alignItems: 'center', fontFamily: FONT.caption, fontWeight: 900, fontSize: FS, lineHeight: 1, letterSpacing: 10, whiteSpace: 'nowrap'};
+  const quad: [Pt, Pt, Pt, Pt] = [px(cam, G(0.565, 0.26)), px(cam, G(0.565, -0.26)), px(cam, G(0.462, -0.26)), px(cam, G(0.462, 0.26))];
+  const row: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: Wd, height: Hd, display: 'flex', justifyContent: 'center', alignItems: 'center', fontFamily: FONT.caption, fontWeight: 900, fontSize: 290, lineHeight: 1, letterSpacing: 10, whiteSpace: 'nowrap'};
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: Wd, height: Hd, transformOrigin: '0 0', transform: quadCss(Wd, Hd, quad)}}>
       <TextScan />
       <div style={{position: 'absolute', left: 0, top: 0, width: Wd, height: Hd, transform: `scale(${pop.toFixed(4)})`, transformOrigin: '50% 60%'}}>
-        {/* THE OUTLINE: the whole fat letter minus the same letter worn down from its edge. (A stroke on see-through letters
-            shows the lines where a letter's own parts overlap: the N had a triangle in it.) A thin dark line round the yellow. */}
-        <svg width={0} height={0} style={{position: 'absolute'}} aria-hidden>
-          <defs>
-            <filter id="c31hy" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius={SWK / 2 + 5} result="e" /><feComposite in="SourceGraphic" in2="e" operator="out" /></filter>
-            <filter id="c31hk" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius={SWK / 2 + 4 + 5 + 4} result="e" /><feComposite in="SourceGraphic" in2="e" operator="out" /></filter>
-          </defs>
-        </svg>
-        <div style={{...row, filter: 'url(#c31hk)'}} aria-hidden><span style={{color: '#14160F', WebkitTextStroke: `${SWK + 8}px #14160F`}}>SIN</span></div>
-        <div style={{...row, filter: 'url(#c31hy)'}}><span data-txt="key" data-cap="0.7" data-g="sin-word" data-live="1" style={{color: SIN_YELLOW, WebkitTextStroke: `${SWK}px ${SIN_YELLOW}`}}>SIN</span></div>
-        <div style={row} aria-hidden>{['S', 'I', 'N'].map((ch, i) => <span key={i} style={{display: 'inline-block', color: SIN_YELLOW, WebkitTextStroke: `${SWK}px ${SIN_YELLOW}`, clipPath: `inset(${(c01(drain[i]) * 100).toFixed(2)}% -20px -20px -20px)`}}>{ch}</span>)}</div>
+        <div style={row} aria-hidden><span style={{color: '#14160F', WebkitTextStroke: `${SWK + 10}px #14160F`}}>SIN</span></div>
+        <div style={row}><span data-txt="key" data-cap="0.7" data-g="sin-word" data-live="1" style={{color: SIN_YELLOW, WebkitTextStroke: `${SWK}px ${SIN_YELLOW}`}}>SIN</span></div>
       </div>
     </div>
   );
 };
-/** THAT IS SIN. The head and shoulders of the same shadow, seen from where he stands (the side of the light, as in shot 29),
-    so the shadow is an upright head and shoulders; no person in the picture. The word lies across its chest. Locked. */
+/** THAT IS SIN. The head, the shoulders and the arms of the same shadow, seen from where he stands (the side of the light, as in
+    shot 29), so the shadow is upright; no person in the picture. The word lies across its chest while it is said. Then only the
+    shadow is left: nobody made a thing there. The light round it grows; the lens comes a little nearer, once. */
 const Shot31: React.FC<{t: number}> = ({t}) => {
-  const cam = frameExact(0, G(0.8), 2.9, 640, AXIS + 180, 24, 20, 540) as Cam3;
-  const d = (a: number) => sm(a, a + 0.34, t);
+  const near = sm(CUT[31] - 0.6, CUT[32] + 0.5, t), cam = frameExact(0, G(0.8), lerp(3.0, 2.76, near), 575, AXIS + 180, 18, 20, 540) as Cam3;
   return (
-    <SinStage t={t} cam={cam} look={LOOK} seed="c31" people={[]} set={garden(t)}
-      ground={<OnGround id="c31" cam={cam} light={0.5} />}>
-      <GroundWord cam={cam} t={t} from={W.sin} drain={[d(W.not), d(W.thing), d(W.god + 0.12)]} />
+    <SinStage t={t} cam={cam} look={LOOK} seed="c31" people={[]} set={garden(t, true)}
+      ground={<OnGround id="c31" cam={cam} t={t} light={0.22 + 0.24 * sm(W.not - 0.1, W.god + 0.3, t)} to={2.4} half={2.2} soft={6} bush={0} />}>
+      <GroundWord cam={cam} t={t} from={W.sin} until={W.not - 0.07} />
     </SinStage>
   );
 };
@@ -279,26 +351,97 @@ const Shafts: React.FC<{id: string; x: number; y: number; ang?: number; w?: numb
     </g>
   );
 };
-/** A GOOD CREATURE, TURNING ITS BACK. Adam close, the leaves to his collarbone. The rays stand behind his far shoulder (never
-    round his head). He half hears them; on "turning" his head turns away and down. His mouth stays shut. Locked. */
-const Shot32: React.FC<{t: number}> = ({t}) => {
-  const cam = frameExact(0, [A[0], EYE, A[2]], 2.45, 790, AXIS + 5, 1.5, 34, 470) as Cam3;
-  const warm = sm(W.creature - 0.1, W.creature + 0.5, t), away = sm(W.turning - 0.05, W.back + 0.25, t), set2 = sm(W.back + 0.1, W.him + 0.3, t);
+/** A GOOD CREATURE, TURNING ITS BACK, in two pictures. 32a: Adam close, from in front, the leaves to his collarbone; the warm rays
+    stand behind his shoulder (never round his head), his face is turned to them and open; then his head begins to turn from
+    them. On "turning", a hard cut: 32b, from behind. The rays fall on his back; he looks the other way, his head goes down,
+    and his long shadow runs ahead of him into the grey. His mouth stays shut. Both locked. */
+const Shot32a: React.FC<{t: number}> = ({t}) => {
+  const cam = frameExact(0, [A[0], EYE, A[2]], 2.6, 775, AXIS + 5, 1.5, 34, 470) as Cam3;
+  const warm = sm(CUT[32] - 0.2, W.creature + 0.2, t), away = sm(W.creature + 0.22, W.turning + 0.4, t);
   const pa = place(cam, A), ca = collarY(pa, HK);
-  const top = (x: number) => ca - 28 - 0.05 * pa.ppm * sm(0.1 * pa.ppm, 0.26 * pa.ppm, Math.abs(x - pa.x)) + 9 * Math.sin(x * 0.016 + 1) + 6 * Math.sin(x * 0.041);
-  const people: SinP3[] = [adam(t, {acting: [[-1, 'sad', 0.4], [W.turning - 0.1, 'concern', 0.55]], turn: lerp(0.24, -0.3, away), pitch: lerp(0.06, 0.34, away) + 0.05 * set2, tilt: lerp(2, -4, away),
-    aim: [lerp(0.55, -0.45, away), lerp(0.05, 0.75, away)], headOffset: [0, 3 * set2]}, {dim: 0.4}, cutBelow('c32c', ca + 300), [W.turning - 0.1])];
+  const top = (x: number) => { const d = (x - pa.x) / pa.ppm; return ca + 0.02 * pa.ppm - 0.1 * pa.ppm * sm(0.42, 0.62, -d) + 0.07 * pa.ppm * sm(0.44, 0.7, d) + 8 * Math.sin(x * 0.016 + 1) + 6 * Math.sin(x * 0.041); };
+  const people: SinP3[] = [adam(t, {acting: [[-1, 'neutral', 0.4]], turn: lerp(0.34, -0.12, away), pitch: lerp(-0.12, 0.1, away), tilt: lerp(3, -2, away), headOffset: [0, NECK - 16], aim: [lerp(0.7, -0.4, sm(W.creature + 0.12, W.turning, t)), lerp(-0.3, 0.15, away)]}, {dim: 0.3}, bust('c32c', ca + 200, false, lerp(0.34, -0.12, away)))];
   return (
     <SinStage t={t} cam={cam} look={LOOK} seed="c32" people={people} set={garden(t)} close
       ground={<><Rays id="c32r" x={pa.x + 380} y={1500} ang={17} w={640} n={4} k={0.66 + 0.34 * warm} t={t} look={LOOK} color="#FBE7AE" /><Shafts id="c32s" x={pa.x + 350} y={1500} ang={17} w={680} n={5} k={0.5 + 0.5 * warm} t={t} /></>}
-      over={<FigBushCover id="c32b" top={top} x0={-120} x1={1200} bottom={2000} leaf={0.2 * pa.ppm} look={LOOK} t={t} seed={5} />} />
+      over={<FigBushCover id="c32b" top={top} x0={-120} x1={1200} bottom={2000} leaf={0.17 * pa.ppm} look={LOOK} t={t} seed={5} />} />
   );
 };
+const Shot32b: React.FC<{t: number}> = ({t}) => {
+  const cam = frameExact(0, [A[0], EYE, A[2]], 3.7, 760, 165, 23, 34, 640) as Cam3;
+  const away = sm(W.turning - 0.15, W.back + 0.2, t), sink = sm(W.back - 0.1, W.him + 0.35, t), pa = place(cam, A), by = backY(pa), b = bushAt(cam, A);
+  const people: SinP3[] = [adam(t, {back: true, turn: lerp(0.3, -0.12, away), tilt: lerp(3, -3, away) - sink, headOffset: [lerp(4, -3, away), NECK + 8 * sink]}, {dim: 0.2},
+    (p, el) => bust('c32d', by + 0.1 * pa.ppm, true)(p, <g style={{filter: 'brightness(1.13)'}}>{el}</g>))];
+  return (
+    <SinStage t={t} cam={cam} look={LOOK} seed="c32b" people={people} set={garden(t, true)}
+      ground={<><OnGround id="c32g" cam={cam} t={t} light={0.34} soft={4} half={5} to={2.4} /><Shafts id="c32t" x={pa.x + 60} y={b.y + 40} ang={24} w={760} n={5} k={0.95} t={t} /></>}
+      over={<FigPlant id="c32p" {...b} line={by} t={t} flip={-1} lit={1} warm={0.6} />} />
+  );
+};
+const Shot32: React.FC<{t: number}> = ({t}) => (t < C_CUTS[0] ? <Shot32a t={t} /> : <Shot32b t={t} />);
+/** the hard cut INSIDE shot 32 (seconds): the word "turning" */
+export const C_CUTS: number[] = [Math.round((W.turning - 0.02) * FPS) / FPS];
 
 /* ============================================================================================================ SHOT 33 */
 const OVAL = (L: number, w = 0.44) => `M 0 0 C ${w * L} ${-0.22 * L}, ${w * L} ${-0.78 * L}, 0 ${-L} C ${-w * L} ${-0.78 * L}, ${-w * L} ${-0.22 * L}, 0 0 Z`;
+/** the bark of the living tree and of its cut bough: one colour */
+const BARK33 = '#94876C';
 const GREEN = hexMix(LOOK.leaf, '#5E8A3A', 0.72), DRY = '#8E8A78';
-/** A CUT BOUGH on the ground: 1.5 m, cut clean across (the pale face is its near end, at (x, y) px), lying toward `dir` (1 =
+/** CUT WOOD, seen a little from the side: pale wood inside an uneven dark bark edge, growth rings out of the middle, one crack */
+const Wood: React.FC<{x: number; y: number; rx: number; ry: number; seed: number}> = ({x, y, rx, ry, seed}) => {
+  const ring = (k: number, w: number, ox = 0, oy = 0) => `M ${Array.from({length: 30}, (_, i) => { const a = (i / 30) * Math.PI * 2, q = k * (1 + w * Math.sin(a * 3 + seed) + w * 0.8 * Math.sin(a * 7 + seed * 2)); return `${f1(x + ox + Math.cos(a) * rx * q)} ${f1(y + oy + Math.sin(a) * ry * q)}`; }).join(' L ')} Z`, w = Math.max(1.4, rx * 0.055);
+  return (
+    <g strokeLinejoin="round">
+      <path d={ring(1.1, 0.045)} fill="#4A4034" />
+      <path d={ring(0.93, 0.03)} fill="#CDB588" />
+      <path d={ring(0.8, 0.025, rx * 0.05, ry * 0.05)} fill="#DDC99D" />
+      {[0.62, 0.43, 0.25].map((k) => <path key={k} d={ring(k, 0.04, rx * 0.1, ry * 0.1)} fill="none" stroke="#9C8054" strokeWidth={w} opacity={0.8} />)}
+      <path d={`M ${f1(x + rx * 0.1)} ${f1(y + ry * 0.1)} L ${f1(x - rx * 0.3)} ${f1(y - ry * 0.3)} L ${f1(x - rx * 0.42)} ${f1(y - ry * 0.62)}`} fill="none" stroke="#6E5638" strokeWidth={w * 1.2} strokeLinecap="round" />
+    </g>
+  );
+};
+/** THE TREE THE BOUGH CAME FROM: a trunk that stands in the earth on its own roots. (x, y) = its foot, `m` px a metre.
+    THE WOUND is set into the bark on the side the bough lies: a swollen torn lip of bark, the shade of that lip on the
+    wood, the pale wood with its rings, and splinters where the last of it tore. */
+const Trunk: React.FC<{id: string; x: number; y: number; m: number}> = ({id, x, y, m}) => {
+  const half = (h: number) => 0.2 + 0.05 * Math.exp(-h / 0.5) + 0.07 * Math.exp(-h / 0.13) + 0.006 * Math.sin(h * 7), ax = (h: number) => 0.05 * h + 0.03 * Math.sin(h * 1.4), P = (a: number, h: number) => `${f1(x + a * m)} ${f1(y - h * m)}`, H = 4.6, n = 26, L: string[] = [], R: string[] = [];
+  for (let i = 0; i <= n; i++) { const h = lerp(H, 0.16, i / n); L.push(P(ax(h) - half(h), h)); R.unshift(P(ax(h) + half(h), h)); }
+  const body = `M ${L.join(' L ')} C ${P(-0.31, 0.1)}, ${P(-0.38, 0.05)}, ${P(-0.52, -0.01)} C ${P(-0.42, -0.05)}, ${P(-0.32, -0.02)}, ${P(-0.24, -0.02)} C ${P(-0.2, -0.05)}, ${P(-0.18, -0.09)}, ${P(-0.12, -0.14)} C ${P(-0.02, -0.13)}, ${P(0.0, -0.06)}, ${P(0.08, -0.04)} C ${P(0.2, -0.03)}, ${P(0.3, -0.07)}, ${P(0.5, -0.05)} C ${P(0.42, 0.03)}, ${P(0.34, 0.08)}, ${R[0]} L ${R.join(' L ')} Z`;
+  const wh = 1.2, wx = x + (ax(wh) - 0.06) * m, wy = y - wh * m, rx = 0.1 * m, ry = 0.13 * m, ink = Math.max(3, 0.012 * m);
+  const lip = (k: number, w: number, dy = 0) => `M ${Array.from({length: 26}, (_, i) => { const a = (i / 26) * Math.PI * 2, q = k * (1 + w * Math.sin(a * 5 + 1) + w * Math.sin(a * 9 + 2)); return `${f1(wx + Math.cos(a) * rx * q)} ${f1(wy + dy + Math.sin(a) * ry * q)}`; }).join(' L ')} Z`;
+  return (
+    <g strokeLinejoin="round">
+      <defs>
+        <linearGradient id={`${id}b`} gradientUnits="userSpaceOnUse" x1={x - 0.3 * m} y1={0} x2={x + 0.42 * m} y2={0}><stop offset="0" stopColor="#8F8268" /><stop offset="0.36" stopColor="#A6987A" /><stop offset="0.62" stopColor="#85785F" /><stop offset="1" stopColor="#5F5646" /></linearGradient>
+        <filter id={`${id}f`} x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation={0.03 * m} /></filter>
+        <clipPath id={`${id}c`}><path d={lip(1, 0.02)} /></clipPath>
+      </defs>
+      <ellipse cx={x + 0.02 * m} cy={y + 0.05 * m} rx={0.66 * m} ry={0.11 * m} fill="#0E120C" opacity={0.5} filter={`url(#${id}f)`} />
+      <path d={body} fill={`url(#${id}b)`} stroke={INK} strokeWidth={ink} />
+      {/* the bark: long broken furrows that follow the trunk, and run out into the roots */}
+      {Array.from({length: 22}, (_, i) => { const u = -0.8 + 1.6 * h1(i * 3.3 + 1), h0 = 0.12 + 3.6 * h1(i * 5.9 + 2), l = 0.2 + 0.4 * h1(i * 2.7), q = (h: number, d = 0) => P(ax(h) + half(h) * u + d, h); if (Math.abs(ax(h0) + half(h0) * u + 0.07 - ax(wh)) < 0.17 && h0 < wh + 0.2 && h0 + l > wh - 0.22) return null; return <path key={i} d={`M ${q(h0)} Q ${q(h0 + l * 0.5, 0.012 * (i % 2 ? 1 : -1))} ${q(h0 + l)}`} fill="none" stroke={i % 3 ? '#5B5141' : '#BDAF90'} strokeWidth={0.012 * m} strokeLinecap="round" opacity={0.75} />; })}
+      {[`M ${P(-0.2, 0.22)} Q ${P(-0.25, 0.08)} ${P(-0.4, 0.02)}`, `M ${P(-0.06, 0.24)} Q ${P(-0.08, 0.06)} ${P(-0.12, -0.07)}`, `M ${P(0.14, 0.24)} Q ${P(0.18, 0.08)} ${P(0.36, -0.01)}`].map((d, i) => <path key={i} d={d} fill="none" stroke="#5B5141" strokeWidth={0.013 * m} strokeLinecap="round" opacity={0.8} />)}
+      {/* the wound */}
+      <path d={lip(1.42, 0.05, 0.01 * m)} fill="#7A6E57" stroke="#4A4034" strokeWidth={ink * 0.7} />
+      <path d={lip(1.24, 0.045)} fill="#B3A485" />
+      <Wood x={wx} y={wy} rx={rx} ry={ry} seed={4} />
+      <g clipPath={`url(#${id}c)`}><path d={`M ${f1(wx - rx * 1.3)} ${f1(wy - ry * 1.3)} H ${f1(wx + rx * 1.3)} V ${f1(wy - ry * 0.3)} Q ${f1(wx + rx * 0.2)} ${f1(wy - ry * 0.95)} ${f1(wx - rx * 0.62)} ${f1(wy + ry * 0.2)} L ${f1(wx - rx * 1.3)} ${f1(wy + ry * 0.5)} Z`} fill="#2A2216" opacity={0.26} /></g>
+    </g>
+  );
+};
+/** the green crown of that tree hanging in at the top of the picture, lower at the right: it is alive */
+const Hanging: React.FC<{t: number; dy: number}> = ({t, dy}) => {
+  const lv: {x: number; y: number; k: number; i: number}[] = [];
+  for (let c = 0; c < 17; c++) for (let r = 0; r < 14; r++) { const i = c * 14 + r, x = 470 + c * 42 + (h1(i * 3.1) - 0.5) * 40 + (r % 2) * 20, y = dy - 60 + r * 46 + (h1(i * 7.3) - 0.5) * 34, low = dy + 40 + 60 * Math.sin(c * 0.9) + 560 * Math.pow(c01((x - 900) / 130), 0.6); if (y < low) lv.push({x, y, k: h1(i * 5.1), i}); }
+  return <g>{lv.sort((a, b) => b.y - a.y).map(({x, y, k, i}) => <OvalLeaf key={i} x={x} y={y - 40} L={78 + 30 * k} rot={180 + (k - 0.5) * 96 + Math.sin(t * 1.2 + i) * 3} fill={hexMix(GREEN, i % 3 ? '#34502A' : '#7E9A46', 0.2 + 0.3 * k)} vein={hexMix(GREEN, '#FFFFFF', 0.25)} ink={3.6} />)}</g>;
+};
+/** the near grass, down to the bottom of the picture: tufts that stand in dark ground, bigger as they come nearer */
+const NearGrass: React.FC<{y0: number; t: number}> = ({y0, t}) => {
+  const rows: React.ReactNode[] = []; let y = y0;
+  for (let r = 0; r < 12 && y < 2080; r++) { const h = 74 + r * 17, sp = h * 0.42, n = Math.ceil(1200 / sp) + 1; for (let i = 0; i < n; i++) { const k = r * 101 + i * 7; rows.push(<Tuft key={k} x={-60 + (i + (h1(k) - 0.5) * 0.7 + (r % 2) * 0.5) * sp} y={y + (h1(k + 2) - 0.5) * h * 0.3} h={h * (0.8 + 0.5 * h1(k + 5))} k={k} t={t} tone={-0.1 - 0.008 * r} />); } y += h * 0.5; }
+  return <g><defs><linearGradient id="c33n" gradientUnits="userSpaceOnUse" x1={0} y1={y0 - 30} x2={0} y2={y0 + 130}><stop offset="0" stopColor="#5F675B" stopOpacity={0} /><stop offset="0.5" stopColor="#5F675B" /><stop offset="1" stopColor="#4E564C" /></linearGradient></defs><rect x={-10} y={y0 - 30} width={1100} height={2000} fill="url(#c33n)" />{rows}</g>;
+};
+/** A CUT BOUGH on the ground: cut clean across (the pale face is its near end, at (x, y) px), lying toward `dir` (1 =
     picture right, -1 = left). `s` px per metre. `wither` 0..1: the leaves go from green to a dry grey and curl, from the TIP
     inward. No blade and nobody cutting is ever in the picture. */
 const Bough: React.FC<{x: number; y: number; s: number; wither: number; dir?: 1 | -1; rot?: number; squash?: number; len?: number; thick?: number}> = ({x, y, s, wither, dir = 1, rot = -5, squash = 1, len = 1.5, thick = 1}) => {
@@ -316,19 +459,16 @@ const Bough: React.FC<{x: number; y: number; s: number; wither: number; dir?: 1 
   return (
     <g transform={`translate(${f1(x)} ${f1(y)}) scale(${dir} ${squash.toFixed(3)}) rotate(${rot})`}>
       <ellipse cx={0.5 * LEN * s} cy={0.1 * s} rx={0.57 * LEN * s} ry={0.11 * s} fill="#0E120C" opacity={0.3} />
-      {twigs.map((w, i) => <g key={i}><path d={`M ${f1(w.b[0])} ${f1(w.b[1])} L ${f1(w.e[0])} ${f1(w.e[1])}`} stroke={INK} strokeWidth={0.03 * s} strokeLinecap="round" /><path d={`M ${f1(w.b[0])} ${f1(w.b[1])} L ${f1(w.e[0])} ${f1(w.e[1])}`} stroke={LOOK.bark} strokeWidth={0.016 * s} strokeLinecap="round" /></g>)}
-      <path d={`M ${upS.join(' L ')} L ${dnS.join(' L ')} Z`} fill={LOOK.bark} stroke={INK} strokeWidth={Math.max(3.5, 0.012 * s)} strokeLinejoin="round" />
-      <path d={`M ${f1(0.08 * LEN * s)} ${f1(-0.022 * s)} Q ${f1(0.47 * LEN * s)} ${f1(-0.16 * s)} ${f1(0.87 * LEN * s)} ${f1(-0.085 * s)}`} fill="none" stroke={hexMix(LOOK.bark, '#FFFFFF', 0.3)} strokeWidth={0.008 * s} strokeLinecap="round" opacity={0.7} />
+      {twigs.map((w, i) => <g key={i}><path d={`M ${f1(w.b[0])} ${f1(w.b[1])} L ${f1(w.e[0])} ${f1(w.e[1])}`} stroke={INK} strokeWidth={0.03 * s} strokeLinecap="round" /><path d={`M ${f1(w.b[0])} ${f1(w.b[1])} L ${f1(w.e[0])} ${f1(w.e[1])}`} stroke={BARK33} strokeWidth={0.016 * s} strokeLinecap="round" /></g>)}
+      <path d={`M ${upS.join(' L ')} L ${dnS.join(' L ')} Z`} fill={BARK33} stroke={INK} strokeWidth={Math.max(3.5, 0.012 * s)} strokeLinejoin="round" />
+      <path d={`M ${f1(0.08 * LEN * s)} ${f1(-0.022 * s)} Q ${f1(0.47 * LEN * s)} ${f1(-0.16 * s)} ${f1(0.87 * LEN * s)} ${f1(-0.085 * s)}`} fill="none" stroke={hexMix(BARK33, '#FFFFFF', 0.3)} strokeWidth={0.008 * s} strokeLinecap="round" opacity={0.7} />
       {leaves.map((lf, i) => { const k = c01((wither - (1 - lf.u) * 0.78) / 0.3), col = hexMix(GREEN, DRY, k), sg = lf.th < 0 ? -1 : 1; return (
         <g key={i} transform={`translate(${f1(lf.p[0])} ${f1(lf.p[1])}) rotate(${(lf.th + 90 + sg * 30 * k).toFixed(1)}) scale(${(1 - 0.46 * k).toFixed(3)} ${(1 - 0.14 * k).toFixed(3)})`}>
           <path d={OVAL(L * (0.85 + 0.3 * h1(lf.k)))} fill={col} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
           <path d={`M 0 ${f1(-0.08 * L)} L 0 ${f1(-0.8 * L)}`} stroke={hexMix(col, '#FFFFFF', 0.28)} strokeWidth={2.5} strokeLinecap="round" opacity={0.7} />
         </g>); })}
-      {/* the clean pale cut: the near end, turned a little to the lens */}
-      <g transform={`scale(1 ${(1 / squash).toFixed(3)})`}>
-        <ellipse cx={-0.012 * s} cy={0} rx={0.04 * s * thick} ry={0.062 * s * thick} fill="#EFE3C2" stroke={INK} strokeWidth={Math.max(3.5, 0.012 * s)} />
-        <ellipse cx={-0.012 * s} cy={0} rx={0.02 * s * thick} ry={0.033 * s * thick} fill="none" stroke="#C9B68E" strokeWidth={Math.max(2, 0.006 * s)} />
-      </g>
+      {/* the cut end, the pair of the wound on the trunk: the same pale wood, the same rings, the bark round it */}
+      <g transform={`scale(1 ${(1 / squash).toFixed(3)})`}><Wood x={-0.006 * s} y={0} rx={0.045 * s * thick} ry={0.064 * s * thick} seed={4} /></g>
     </g>
   );
 };
@@ -344,33 +484,41 @@ const Sprig: React.FC<{x: number; y: number; s: number; t: number; dir?: 1 | -1}
     </g>
   );
 };
-/** SHOT 33 stands a few steps from the other four, where a tall tree stands in the lit strip of the garden. A33 = Adam there;
-    TREE33 = the tree the bough was cut from, between the light and him. */
-const TREE33: V3 = [-0.2, 0, -3.4], A33: V3 = [1.6, 0, 6];
-/** THE CUT BRANCH. From the light's side. The bough lies across the foreground, its pale cut toward the trunk; the trunk
-    stands lit on the right with a green shoot still on it; Adam's turned back is small beyond, in grey. The lens comes
+/** SHOT 33 stands a few steps from the other four, in the lit strip of the garden. A33 = Adam there; TREE33 = the foot of the
+    tree the bough was cut from, between the light and him; BOUGH33 = the bough's cut end, under the wound. */
+const TREE33: V3 = [-0.66, 0, -1.05], A33: V3 = [1.6, 0, 6], BOUGH33: V3 = [-0.13, 0.02, -0.9];
+/** THE CUT BRANCH. From the light's side. The bough lies on the bare earth at the foot of its tree, its pale cut under the wound
+    it left; the trunk stands lit on the right with green on it; Adam's turned back is small beyond, in grey. The lens comes
     down slowly, once (his head keeps its place under the verse card; the ground and the trunk move). */
 const Shot33: React.FC<{t: number}> = ({t}) => {
   const u = c01((t - CUT[33]) / (CUT[34] - CUT[33])), down = 0.5 * u + 0.5 * ease(u);
   const camOf = (el: number) => frameExact(0, [A33[0], -BODY.top / 400 * HK, A33[2]], 12, 592, AXIS + 180 + 1.5, el, 46, 250) as Cam3;
   const cam = mixCam(camOf(7.6), camOf(5.8), down);
-  const pa = place(cam, A33), top = backTop(pa), sy = pa.y + BODY.shoulderTop * pa.scale * HK;
+  const pa = place(cam, A33), by = backY(pa), b = bushAt(cam, A33);
   const wither = lerp(0.06, 1.12, sm(W.death + 0.15, CUT[34] - 0.1, t));
-  const pb = place(cam, [-0.29, 0.02, -0.32]), scar = place(cam, [TREE33[0], 1.05, TREE33[2]]), base = place(cam, TREE33);
+  const pb = place(cam, BOUGH33), base = place(cam, TREE33), m = base.ppm, grassY = base.y + 0.36 * m;
   const people: SinP3[] = [{id: 'adam', pos: A33, height: 1.8 * HK, dim: 0.55, shade: true,
-    draw: (p) => cutBelow('c33c', sy + 0.6 * pa.ppm)(p, <Adam state="leaves" back {...p} t={t} seed={3} {...HANGING} tilt={-3} headOffset={[-2, 6]} />)}];
+    draw: (p) => bust('c33c', by + 0.1 * pa.ppm, true)(p, <Adam state="leaves" back {...p} t={t} seed={3} {...HANGING} tilt={-3} headOffset={[-2, NECK + 5]} />)}];
+  // the bare earth round the foot of the tree: an uneven edge, solid, with grass standing along its far side
+  const earthY = (x: number) => base.y - 0.26 * m + 9 * Math.sin(x * 0.011 + 1) + 6 * Math.sin(x * 0.027), far = Array.from({length: 30}, (_, i) => { const x = -60 + i * 41; return [x, earthY(x)] as Pt; });
   return (
-    <SinStage t={t} cam={cam} look={LOOK} seed="c33" people={people}
-      set={<>{garden(t)}<GardenTree pos={TREE33} kind="tall" seed={64} s={1.08} rotY={0.7} t={t} look={LOOK} leaf={hexMix(LOOK.leaf, '#5E8A3A', 0.72)} bark={hexMix(LOOK.bark, '#7A6A50', 0.5)} /></>}
+    <SinStage t={t} cam={cam} look={LOOK} seed="c33" people={people} set={garden(t)}
       ground={<>
-        {/* ground mist over the nearest grass: the lens is low here and the nearest tufts would stand as tall as the man */}
-        <defs><linearGradient id="c33m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#BFC1B4" stopOpacity={0} /><stop offset="0.42" stopColor="#BFC1B4" stopOpacity={0.9} /><stop offset="1" stopColor="#A9ABA0" stopOpacity={0.97} /></linearGradient></defs>
-        <rect x={-10} y={1215} width={1100} height={720} fill="url(#c33m)" />
-        <Rays id="c33r" x={base.x - 10} y={base.y + 20} ang={-12} w={430} n={3} k={0.8} len={1700} t={t} look={LOOK} color="#FBE7AE" />
-        <CutScar x={scar.x + 0.11 * scar.ppm} y={scar.y} s={scar.ppm * 1.5} />
-        <Sprig x={scar.x - 0.06 * scar.ppm} y={scar.y - 0.05 * scar.ppm} s={scar.ppm * 0.9} t={t} dir={-1} />
+        <Rays id="c33r" x={base.x - 60} y={base.y + 20} ang={-12} w={430} n={3} k={0.8} len={1700} t={t} look={LOOK} color="#FBE7AE" />
       </>}
-      over={<><FigBush id="c33b" p={pa} top={top} t={t} seed={5} bright={0.92} /><Bough x={pb.x} y={pb.y} s={pb.ppm} wither={wither} dir={-1} rot={-3} len={1.8} squash={0.74} thick={1.4} /></>}>
+      over={<>
+        <FigPlant id="c33b" {...b} line={by} t={t} flip={-1} lit={0.3} />
+        <defs><linearGradient id="c33e" gradientUnits="userSpaceOnUse" x1={0} y1={base.y - 0.3 * m} x2={0} y2={base.y + 0.5 * m}><stop offset="0" stopColor="#A9A693" /><stop offset="1" stopColor="#8E8A76" /></linearGradient></defs>
+        <path d={`M ${far.map(([x, y]) => `${f1(x)} ${f1(y)}`).join(' L ')} L 1140 1980 L -60 1980 Z`} fill="url(#c33e)" />
+        {Array.from({length: 26}, (_, i) => { const x = -20 + 1120 * h1(i * 4.7), y = base.y + (-0.16 + 0.5 * h1(i * 8.3)) * m; return <ellipse key={i} cx={x} cy={y} rx={24 + 60 * h1(i * 2.1)} ry={3 + 6 * h1(i * 6.1)} fill={i % 2 ? '#6F6B59' : '#C2BEA8'} opacity={0.28} />; })}
+        {far.filter((_, i) => i % 1 === 0).map(([x, y], i) => <Tuft key={i} x={x + 20 * h1(i)} y={y + 6 + 8 * h1(i * 3)} h={m * (0.12 + 0.14 * h1(i * 5.3))} k={i * 3 + 2} t={t} />)}
+        <Hanging t={t} dy={(base.y - 1131) * 0.4} />
+        <Trunk id="c33t" x={base.x} y={base.y} m={m} />
+        <Sprig x={base.x - 0.13 * m} y={base.y - 1.66 * m} s={m * 0.95} t={t} dir={-1} />
+        <Bough x={pb.x} y={pb.y} s={pb.ppm} wither={wither} dir={-1} rot={-3} len={1.6} squash={0.74} thick={1.4} />
+        {[-0.44, -0.26, 0.02, 0.24, 0.47].map((a, i) => <Tuft key={`r${i}`} x={base.x + a * m} y={base.y + (0.09 + 0.06 * h1(i * 3)) * m} h={m * (0.14 + 0.07 * h1(i))} k={i * 11 + 4} t={t} />)}
+        <NearGrass y0={grassY + 30} t={t} />
+      </>}>
       <VerseCard refText="Genesis 2:17" text="You shall surely die." words={wordsS} allLit at={W.death} until={W.nobody} y={392} t={t} />
       <Label text="ROMANS 5:12" at={W.nobody} until={CUT[34]} x={540} y={318} t={t} />
     </SinStage>

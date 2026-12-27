@@ -17,8 +17,8 @@ import {CUT, SIN_FRAMES, at, endOf, fr, shotFrames, tlS} from './sinTimes';
 import {HandShot, SinOpen, reachK, swayAt, swingAt} from './SinOpen';
 import {SinShotsA} from './SinShotsA';
 import {B_CUTS, B_QUIET, SinShotsB} from './SinShotsB';
-import {SinShotsBasil} from './SinBasil';
-import {SinShotsC} from './SinShotsC';
+import {BASIL_QUIET, SinShotsBasil} from './SinBasil';
+import {C_CUTS, SinShotsC} from './SinShotsC';
 import {SinShotsD} from './SinShotsD';
 
 const FPS = 30;
@@ -37,8 +37,8 @@ const Shot41: React.FC<{frame: number}> = ({frame}) => {
 /** seconds with no caption: a card, a key word or the headline already shows the words being said. The opening lays its
     own captions (SinOpen), so the assembly's captions start at CUT[4]. */
 /** every cut after the opening, and the cut inside shot 19 (Eve alone, then Adam alone) */
-const CLEAR = [...new Set([...CUT.slice(4), ...B_CUTS])].sort((a, b) => a - b);
-export const QUIET: [number, number][] = [[0, CUT[4]], /* shot 31: the word SIN lies on the ground while it is said */ [CUT[31], at('Not', 75.6) - 0.05], /* shots 17 and 21: the cards NOT DECEIVED and NOT ASHAMED say the voice's words */ ...B_QUIET, /* shot 26: the label ST BASIL THE GREAT is on screen while the voice says his name */ [CUT[26], at('explained', 63.4) - 0.05], [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
+const CLEAR = [...new Set([...CUT.slice(4), ...B_CUTS, ...C_CUTS])].sort((a, b) => a - b);
+export const QUIET: [number, number][] = [[0, CUT[4]], /* shot 31: the word SIN lies on the ground while it is said */ [CUT[31], at('Not', 75.6) - 0.05], /* shots 17 and 21: the cards NOT DECEIVED and NOT ASHAMED say the voice's words */ ...B_QUIET, ...BASIL_QUIET, /* shot 26: the label ST BASIL THE GREAT is on screen while the voice says his name */ [CUT[26], at('explained', 63.4) - 0.05], [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
 
 export const SinVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({captions = true, sound = true}) => {
   const frame = useCurrentFrame(), open = frame < fr(CUT[4]);
@@ -51,7 +51,7 @@ export const SinVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({capti
       <SinShotsC frame={frame} />
       <SinShotsD frame={frame} />
       <Shot41 frame={frame} />
-      {captions && !open && <LampCaptions tl={tlS} quiet={QUIET} maxChars={9} fitWidth={760} clearAt={CLEAR} />}
+      {captions && !open && <LampCaptions tl={tlS} quiet={QUIET} maxChars={9} fitWidth={760} clearAt={CLEAR} questionMarks />}
       {sound && <Audio src={staticFile('audio/sin.mp3')} />}
     </AbsoluteFill>
   );

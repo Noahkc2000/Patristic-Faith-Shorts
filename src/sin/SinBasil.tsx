@@ -3,20 +3,21 @@
    Blindness is only sight, gone."  His lips stay closed in all three shots: the eye lines are our paraphrase of his homily
    "That God is not the cause of evils" (dated 369); the picture of the eye and blindness is his own.
 
-   26 StBasilWrites  a small plastered room in Caesarea of Cappadocia, night, ONE bronze oil lamp. He sits at a plain flat table:
+   26 StBasilWrites  a small plastered room in Caesarea of Cappadocia, night, ONE small clay oil lamp. He sits on a bench at a plain flat table:
                      dips the reed pen, writes the end of a line, then draws one curved line on "eye". Level, locked camera.
-   27 TheEye         his page, seen as he sees it: the drawn eye, whole and bright. On "not blindness" his left arm reaches
-                     across toward the lamp and the SHADE OF HIS OWN SLEEVE comes down over the eye like a lid. No ink is added.
-   28 SightGone      the same page, closer, in that shade: the outline is still there. The cloth has stirred the flame: it
-                     flutters once on "sight" (the shade jumps up, the eye shows), and on "gone" the shade drops back. Held.
+   27 TheEye         his page, seen as he sees it: the drawn eye, whole and bright. On "not blindness" his left arm comes in
+                     from the left, his hand rests on the head of the page, and the SHADE OF HIS OWN SLEEVE comes down over the eye
+                     like a lid. No ink is added.
+   28 SightGone      the same page, closer, in that shade: the outline is still there. The arm draws back a little on "sight"
+                     (the shade jumps up, the eye shows), and on "gone" it comes back and the shade drops again. Held.
 
    WHAT IS WHERE (metres; y = 0 is the floor; he faces +z, toward the camera of shot 26; his LEFT is +x = the picture's right):
-     the table 1.32 x 0.74, its top at 0.62 m (the card's 70 cm table a little lowered, so the top is at the height of this
+     the table 1.32 x 0.74, its top at 0.56 m (the card's 70 cm table lowered, so the top is at the height of this
      figure's elbows: skill tool-handling, "lower the work surface"); he sits behind it; the leaf in front of him, a little
-     to his right; the inkwell at his right hand; the bronze lamp on its stand (35 cm together, era card
-     constantine_fathers, section 6) on the table at his left, beyond the top of the leaf.
-   2D people are painted OVER the 3D set: his body is drawn, then the table and what stands on it (a second 3D layer), then his
-   arms, the pen and the flame (flat art placed through the shot's own camera).
+     to his right; the inkwell at his right hand; a small clay lamp on a low wooden block on the table at his left, beyond the top of the leaf.
+   2D people are painted OVER the 3D set: his seated body is drawn, then the table and what stands on it (a second 3D layer), then
+   his sleeves, his head (the ONLY part that comes from the rig), his hands, the pen and the lamp (flat art placed through the shot's
+   own camera). The body, sleeves and hands are drawn here (fix round 2026-12-27).
 
    EXPORT: <SinShotsBasil frame={absoluteFrameOfTheVideo} /> draws nothing outside shots 26 to 28. Every time is a word time
    from sinTimes.ts. No Math.random. Mounted by the video file once, over the whole video (see docs/sin/build_notes_basil.md). */
@@ -32,15 +33,12 @@ import {at3, charKey3, lampPlans3} from '../engine/light/LightPlan3';
 import type {Cam3} from '../engine/camera/Lens';
 import {projectPoint} from '../engine/camera/Lens';
 import {frameExact} from '../engine/camera/CameraStd';
-import {Chest, Ground, Lathe, LightPool, Stool, Wall} from '../engine/sets/Kit';
+import {Chest, Ground, LightPool, Wall} from '../engine/sets/Kit';
 import {LampFlame} from '../engine/world/WorldFx';
-import {Label} from '../engine/words/WordsKit';
-import {oneHand, rigProps} from '../engine/hands/TwoHands';
-import {ReedPenHeld} from '../props/Period1st';
+import {KeyWord, Label} from '../engine/words/WordsKit';
 import {BASIL} from '../characters/cast';
 import type {Look} from '../characters/Person';
 import {proportionOf} from '../characters/Proportions';
-import {TRUE_HANDS, drawTrueHand, prep} from '../characters/HandModel';
 import {FPS} from '../theme';
 import {CUT, at, shotFrames} from './sinTimes';
 
@@ -68,15 +66,19 @@ export const BASIL_FRAMES: [number, number] = [shotFrames(26)[0], shotFrames(28)
 /* ============================================================================================================ his look
    From his icon (CLAUDE.md section 11): FULL DARK HAIR, a long dark POINTED beard, a thin grave face. The cast's BASIL is the
    start; `halo` is off (no ring, disc or glow at his head, ever), the cloak is plain (the crossed pattern is a later icon
-   convention), the cheeks a little hollow. Holy figures keep their icon hair and beard: no `hairLine`, no `beardCut`. */
-export const ST_BASIL: Look = lampLook({...BASIL, halo: false, bishopPattern: 'plain', face: {...BASIL.face, hollow: true, hollowSoft: true}});
-const SKIN = ST_BASIL.skin, SKIN_SH = ST_BASIL.skinShade ?? '#C08F66', CLOAK = ST_BASIL.phelonion ?? '#E9DFC8';
+   convention), the cheeks a little hollow. The beard: the cast's 'pointed' beard is so long that
+   the table hid its POINT and it read as a block in front of him (fix round, 2026-12-27): 'medium' + 'wisp' ends in a real point on
+   his chest, long and thin as in the icon. */
+export const ST_BASIL: Look = lampLook({...BASIL, halo: false, bishopPattern: 'plain', face: {...BASIL.face, hollow: true, hollowSoft: true}, beard: 'medium', beardCut: 'wisp'});
+/** the same man for the shot where only his HEAD comes from the rig: a plain cream robe, so nothing else shows round the beard */
+const BASIL_HEAD: Look = {...ST_BASIL, bishop: false, phelonion: undefined, belt: undefined, robe: '#E9DFC8', robeShade: '#E9DFC8'};
+const SKIN = ST_BASIL.skin, SKIN_SH = ST_BASIL.skinShade ?? '#C08F66', CLOAK = ST_BASIL.phelonion ?? '#E9DFC8', CLOAK_SH = '#B9AB8C';
 
 /* ============================================================================================================ the pen's path
    ONE path for both views (the room and the page), in the LEAF's own centimetres: u = from his left to his right, v = down the
    page toward him; the leaf is 20 wide and 25 tall, its middle is (0, 0). `lift` = centimetres above the leaf. */
 const EYE = {u: 0, v: 1.5, w: 3.1, up: 2.75, down: 2.06, iris: 1.0, irisV: 1.32};
-const INKWELL = {u: 13, v: -4};
+const INKWELL = {u: 14.5, v: -2};
 const REST = {u: 6.3, v: 5.6};
 const PT = (() => {
   const lift = S26 + 0.34, go = S26 + 0.58, land = WD.explained - 0.04, writeEnd = WD.eyeA - 0.27;
@@ -116,11 +118,132 @@ const penAt = (t: number): Pen => {
 const inkAt = (t: number) => ({up: stroke(t, PT.up0, PT.up1), lo: stroke(t, PT.lo0, PT.lo1), iris: stroke(t, PT.ir0, PT.ir1), dot: c01((t - PT.dot0) / (PT.dot1 - PT.dot0)),
   /** the letters of the last line he writes in shot 26 */ line: stroke(t, PT.land, PT.writeEnd)});
 
+/* ============================================================================================================ REAL HANDS AND SLEEVES
+   (fix round 2026-12-27: "a wooden sausage", "a jointed paper puppet"). A finger, a thumb and a sleeve are all one kind of
+   shape: a soft limb round a bent middle line. Its BASE IS OPEN, so it grows out of the palm (or the shoulder) and never has a
+   round cap or a line of its own there. A hand = one ink silhouette under everything, then the skin, then thin skin-dark lines. */
+type Limb = {fill: string; /** its edge, open at the base; `trim` leaves the first part of each side out */ edge: string; /** a soft band along one side (the shade) */ band: string; tip: Pt; dir: number};
+const limb = (pts: Pt[], r: number[], o: {trim?: [number, number]; shadeSide?: 1 | -1; band?: number; flat?: boolean; /** leaves the last part of the edge out */ tail?: number} = {}): Limb => {
+  const n = pts.length - 1, N = 18, P: Pt[] = [], R: number[] = [];
+  const g = (i: number): Pt => (i < 0 ? [2 * pts[0][0] - pts[1][0], 2 * pts[0][1] - pts[1][1]] : i > n ? [2 * pts[n][0] - pts[n - 1][0], 2 * pts[n][1] - pts[n - 1][1]] : pts[i]);
+  for (let i = 0; i < n; i++) for (let j = i ? 1 : 0; j <= N; j++) {
+    const u = j / N, a = g(i - 1), b = g(i), c = g(i + 1), d = g(i + 2);
+    const cr = (k: 0 | 1) => 0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u * u * u);
+    P.push([cr(0), cr(1)]); R.push(mix(r[i], r[i + 1], u * u * (3 - 2 * u)));
+  }
+  const m = P.length, A: Pt[] = [], B: Pt[] = [], BI: Pt[] = [], ss = o.shadeSide ?? 1, bk = o.band ?? 0.42;
+  let ang = 0;
+  P.forEach((p, i) => {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(m - 1, i + 1)]; ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const nx = -Math.sin(ang), ny = Math.cos(ang);
+    A.push([p[0] - nx * R[i], p[1] - ny * R[i]]); B.push([p[0] + nx * R[i], p[1] + ny * R[i]]);
+    const bw = 1 - bk * 2 * Math.min(1, (m - 1 - i) / 9, i / 34); BI.push([p[0] + ss * nx * R[i] * bw, p[1] + ss * ny * R[i] * bw]);
+  });
+  const rt = R[m - 1], tp = P[m - 1], cap: Pt[] = o.flat ? [] : [-75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75].map((d) => [tp[0] + rt * Math.cos(ang + (d * Math.PI) / 180), tp[1] + rt * Math.sin(ang + (d * Math.PI) / 180)] as Pt);
+  const L = (q: Pt[]) => q.map((p) => `${f1(p[0])} ${f1(p[1])}`).join(' L ');
+  const [ta, tb] = o.trim ?? [0, 0], e = m - Math.round((o.tail ?? 0) * m), A2 = A.slice(Math.min(e - 1, Math.round(ta * (m - 1))), e), B2 = B.slice(Math.min(e - 1, Math.round(tb * (m - 1))), e);
+  const S = ss === 1 ? B : A;
+  return {fill: `M ${L([...A, ...cap, ...[...B].reverse()])} Z`, edge: o.flat ? `M ${L(A2)} M ${L(B2)}` : `M ${L([...A2, ...cap, ...[...B2].reverse()])}`, band: `M ${L([...S, ...[...BI].reverse()])} Z`, tip: tp, dir: (ang * 180) / Math.PI};
+};
+const CREASE = '#9C6844', NAIL = '#EBC7A6';
+
+/** HIS RIGHT HAND HOLDING THE REED PEN, seen from above, in the PEN'S OWN FRAME: the nib is at (0, 0), the pen runs along +x,
+    the thumb lies on the +y side, the finger knuckles on the -y side. Used big on the page (shot 27) and, turned round, small in
+    the room (shot 26). The thumb grows out of the ball of the hand and is as long as the index finger's first two joints; thumb
+    and index PINCH the pen just behind the nib; the pen lies in the web between them and its end points back over the wrist.
+    `ink` = the outline's width in this frame; `detail` off = the small one (no creases, no nails). */
+const PEN_LEN = 600, PINCH = 112;
+/** a pen that stands up out of the hand turns about the PINCH; the whole hand is moved so that its nib is still at (0, 0) */
+const penShift = (lean: number): Pt => { const a = (lean * Math.PI) / 180; return [-(PINCH - PINCH * Math.cos(a)), PINCH * Math.sin(a)]; };
+const WritingHand: React.FC<{ink: number; detail?: boolean; penInk?: number; penW?: number; /** degrees the pen stands up out of the hand (the room's low view) */ lean?: number; /** where the sleeve's mouth cuts the forearm off */ end?: number; id: string}> = ({ink, detail = true, penInk, penW = 15, lean = 0, end = 860, id}) => {
+  const sm = !detail, pi = penInk ?? ink;
+  const index = limb([[352, -88], [215, -112], [134, -70], [90, -20]], [40, 33, 28, 23], {trim: [0.12, 0.2], shadeSide: -1});
+  const middle = limb([[385, -140], [235, -170], [146, -122], [104, -58]], [42, 35, 30, 24], {trim: [0.1, 0.2], shadeSide: -1});
+  const ring = limb([[430, -172], [285, -218], [196, -182], [150, -122]], [42, 35, 30, 25], {trim: [0.1, 0.2], shadeSide: -1});
+  const little = limb([[470, -186], [350, -246], [268, -222], [222, -172]], [40, 32, 27, 23], {trim: [0.12, 0.3], shadeSide: -1});
+  const thumb = limb([[500, 62], [368, 84], [236, 66], [140, 22]], [66, 46, 36, 27], {trim: [0.34, 0.42], shadeSide: -1});
+  // the back of the hand, the ball of the thumb, the wrist and the forearm: ONE outline that runs on into the sleeve
+  const body = 'M 340 -56 C 372 -30, 372 14, 352 44 L 372 131 C 440 143, 540 130, 600 100 C 660 80, 740 86, 860 96 L 860 -112 C 760 -108, 690 -108, 630 -126 C 580 -146, 540 -204, 480 -236 C 452 -251, 424 -259, 394 -258 C 372 -200, 348 -140, 340 -56 Z';
+  const all = [little.fill, ring.fill, middle.fill, body, thumb.fill, index.fill];
+  const line = {fill: 'none', stroke: CREASE, strokeWidth: sm ? ink * 0.42 : ink * 0.62, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+  const finger = (L: Limb, k: string) => <g key={k}><path d={L.fill} fill={SKIN} /><path d={L.band} fill={SKIN_SH} opacity={0.55} /><path d={L.edge} {...line} /></g>;
+  const pw = penW;
+  const off = penShift(lean);
+  return (
+    <g strokeLinejoin="round" transform={lean ? `translate(${f1(off[0])} ${f1(off[1])})` : undefined}>
+      <clipPath id={id}><rect x={-60} y={-400} width={60 + end} height={800} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+      {all.map((d, i) => <path key={i} d={d} fill={INK} stroke={INK} strokeWidth={ink * 2} />)}
+      {/* inside the pinch: the side of the middle finger that carries the pen from below, in shade */}
+      <path d="M 372 -60 L 210 -96 L 118 -40 L 140 26 L 250 60 L 372 50 Z" fill={SKIN_SH} stroke={INK} strokeWidth={ink * 0.6} />
+      {finger(little, 'l')}{finger(ring, 'r')}{finger(middle, 'm')}
+      <path d={body} fill={SKIN} />
+      {/* the shade under the knuckles and along the outer edge of the hand */}
+      <path d="M 860 -112 C 760 -108, 690 -108, 630 -126 C 580 -146, 540 -204, 480 -236 C 505 -180, 560 -112, 640 -84 C 710 -66, 780 -66, 860 -68 Z" fill={SKIN_SH} opacity={0.6} />
+      <path d="M 350 -48 C 374 -26, 374 12, 356 40" {...line} />
+      {!sm && <path d="M 600 96 C 604 74, 600 54, 590 40 M 628 -122 C 622 -104, 622 -92, 628 -78" {...line} opacity={0.55} />}
+      {!sm && [[430, -176], [388, -132]].map(([x, y], i) => <path key={i} d={`M ${x + 6} ${y - 22} Q ${x + 34} ${y + 2} ${x + 22} ${y + 28}`} {...line} opacity={0.5} />)}
+      <path d="M 372 131 C 440 143, 540 130, 600 100 C 660 80, 740 86, 860 96 M 394 -258 C 424 -259, 452 -251, 480 -236 C 540 -204, 580 -146, 630 -126 C 690 -108, 760 -108, 860 -112" {...line} stroke={INK} strokeWidth={sm ? ink * 0.4 : ink * 0.85} />
+      <path d={thumb.fill} fill={SKIN} /><path d={thumb.edge} {...line} stroke={INK} strokeWidth={sm ? ink * 0.5 : ink * 0.85} />
+      </g>
+      <g transform={lean ? `rotate(${lean} ${PINCH} 0)` : undefined}>
+      {/* THE PEN: a cut reed. Under the finger tips, over the web of the thumb, its end back over the wrist */}
+      <path d={`M 0 0 L 62 ${-pw} L ${PEN_LEN} ${-pw} Q ${PEN_LEN + 8} 0 ${PEN_LEN} ${pw} L 62 ${pw} Z`} fill="#D8C08A" stroke={INK} strokeWidth={pi} />
+      <path d={`M 0 0 L 62 ${-pw} L 74 ${-pw} Q 66 0 74 ${pw} L 62 ${pw} Z`} fill="#2A1C12" />
+      {!sm && <><path d={`M 470 ${-pw} Q 478 0 470 ${pw}`} fill="none" stroke="#9C8250" strokeWidth={6} /><path d={`M 90 ${pw * 0.35} H ${PEN_LEN - 12}`} stroke="#B2965C" strokeWidth={5} opacity={0.8} /></>}
+      </g>
+      <clipPath id={`${id}t`}><rect x={60} y={-60} width={sm ? 130 : 160} height={200} /></clipPath>
+      {/* the thumb and the index finger close on it */}
+      <g clipPath={`url(#${id}t)`}><path d={thumb.fill} fill={SKIN} /><path d={thumb.edge} {...line} stroke={INK} strokeWidth={sm ? ink * 0.5 : ink * 0.85} /></g>
+      <path d={index.fill} fill={SKIN} /><path d={index.band} fill={SKIN_SH} opacity={0.35} />
+      <path d={index.edge} {...line} stroke={INK} strokeWidth={sm ? ink * 0.5 : ink * 0.85} />
+      {!sm && <>
+        {/* the thumb's nail and joint, the index finger's nail and joints */}
+        <g transform="translate(166 30) rotate(25)"><ellipse cx={0} cy={0} rx={21} ry={14} fill={NAIL} stroke={CREASE} strokeWidth={3.5} /></g>
+        <path d="M 246 44 Q 256 62 250 84 M 262 48 Q 270 62 266 78" {...line} opacity={0.6} />
+        <path d="M 214 -132 Q 204 -116 210 -96 M 230 -134 Q 222 -118 226 -102" {...line} opacity={0.6} />
+        <path d="M 146 -88 Q 142 -74 150 -60" {...line} opacity={0.5} />
+      </>}
+    </g>
+  );
+};
+
+/** HIS LEFT HAND LYING FLAT, seen from above: the wrist at (0, 0), the fingers along +x, the thumb on the +y side. */
+const FlatHand: React.FC<{ink: number; detail?: boolean; /** where the sleeve's mouth cuts the forearm off */ end?: number; id: string}> = ({ink, detail = true, end = -260, id}) => {
+  const sm = !detail;
+  const F = [
+    limb([[190, -84], [262, -108], [322, -124], [368, -132]], [27, 25, 22, 18], {trim: [0.3, 0.3], shadeSide: 1}),
+    limb([[200, -38], [300, -54], [378, -62], [432, -62]], [30, 28, 25, 20], {trim: [0.25, 0.25], shadeSide: 1}),
+    limb([[205, 12], [312, 8], [396, 8], [456, 14]], [31, 29, 26, 21], {trim: [0.25, 0.25], shadeSide: 1}),
+    limb([[195, 62], [298, 70], [376, 78], [428, 90]], [30, 28, 25, 20], {trim: [0.25, 0.3], shadeSide: 1}),
+  ];
+  const thumb = limb([[62, 62], [132, 124], [206, 158], [268, 166]], [48, 37, 29, 22], {trim: [0.42, 0.22], shadeSide: 1});
+  const body = 'M -260 -74 L -20 -66 C 30 -66, 80 -100, 150 -112 C 190 -118, 216 -108, 226 -80 L 236 70 C 226 98, 190 104, 160 100 L 96 124 C 40 114, 14 78, -20 66 L -260 74 Z';
+  const line = {fill: 'none', stroke: CREASE, strokeWidth: sm ? ink * 0.42 : ink * 0.62, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+  return (
+    <g strokeLinejoin="round" clipPath={`url(#${id})`}>
+      <clipPath id={id}><rect x={end} y={-400} width={1000} height={800} /></clipPath>
+      {[body, thumb.fill, ...F.map((q) => q.fill)].map((d, i) => <path key={i} d={d} fill={INK} stroke={INK} strokeWidth={ink * 2} />)}
+      <path d={thumb.fill} fill={SKIN} /><path d={thumb.band} fill={SKIN_SH} opacity={0.6} />
+      {F.map((q, i) => <g key={i}><path d={q.fill} fill={SKIN} /><path d={q.band} fill={SKIN_SH} opacity={0.6} /></g>)}
+      <path d={body} fill={SKIN} />
+      <path d="M -260 74 L -20 66 C 10 72, 40 104, 96 118 C 70 80, 30 44, -20 34 L -260 40 Z" fill={SKIN_SH} opacity={0.5} />
+      {F.map((q, i) => <path key={i} d={q.edge} {...line} />)}<path d={thumb.edge} {...line} />
+      {!sm && <>
+        {[[214, -82], [226, -36], [230, 12], [222, 60]].map(([x, y], i) => <path key={i} d={`M ${x - 10} ${y - 14} Q ${x + 6} ${y} ${x - 10} ${y + 14}`} {...line} opacity={0.5} />)}
+        {[[270, -110], [308, -55], [320, 8], [306, 70]].map(([x, y], i) => <path key={i} d={`M ${x} ${y - 14} Q ${x + 7} ${y} ${x} ${y + 14} M ${x + 14} ${y - 12} Q ${x + 20} ${y} ${x + 14} ${y + 12}`} {...line} opacity={0.5} />)}
+        {([[366, -132, 12], [430, -62, 0], [454, 13, 6], [426, 89, 14]] as const).map(([x, y, a], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${a})`}><ellipse cx={0} cy={0} rx={15} ry={11} fill={NAIL} stroke={CREASE} strokeWidth={3} /></g>)}
+        <g transform="translate(262 164) rotate(8)"><ellipse cx={0} cy={0} rx={18} ry={12} fill={NAIL} stroke={CREASE} strokeWidth={3} /></g>
+      </>}
+    </g>
+  );
+};
+
 /* ============================================================================================================ the room (3D) */
-const TB = {x0: -0.66, x1: 0.66, z0: -0.33, z1: 0.41, y: 0.62, th: 0.05};
-const SEAT: V3 = [0, 0, -0.58], SIT = 0.22;
+const TB = {x0: -0.66, x1: 0.66, z0: -0.33, z1: 0.41, y: 0.56, th: 0.045};
+const SEAT: V3 = [0, 0, -0.58], SIT = 0.185, BENCH_H = 0.34;
 /** the leaf's middle on the table, in front of him */
-const LEAF_C: V3 = [-0.15, TB.y + 0.004, 0];
+const LEAF_C: V3 = [-0.06, TB.y + 0.004, 0];
 /** In the room the leaf and what is on it are drawn 1.3 times life size (26 x 32 cm for the card's 20 x 25): this figure's
     head and hands are large, and a true-size leaf under them is a sliver (skill tool-handling, "size it to the hands"). */
 const ROOM_K = 1.3;
@@ -128,11 +251,12 @@ const ROOM_K = 1.3;
 const leafW = (u: number, v: number, lift = 0): V3 => [LEAF_C[0] - (u * ROOM_K) / 100, LEAF_C[1] + lift / 100, LEAF_C[2] - (v * ROOM_K) / 100];
 const INKWELL_W: V3 = [leafW(INKWELL.u, INKWELL.v)[0], TB.y, leafW(INKWELL.u, INKWELL.v)[2]];
 /** the lamp stands at his left, beyond the top of the leaf (for him: up and to the left of the page) */
-const LAMP_W: V3 = [0.42, TB.y, 0.25];
+const LAMP_W: V3 = [0.565, TB.y, 0.1];
 /** the wick's tip: the lamp's nozzle points toward the leaf */
-const FLAME_W: V3 = [LAMP_W[0] - 0.14, LAMP_W[1] + 0.302, LAMP_W[2]];
+const LAMP_STAND = 0.085;
+const FLAME_W: V3 = [LAMP_W[0] - 0.093, LAMP_W[1] + LAMP_STAND + 0.053, LAMP_W[2]];
 const ROOM = {zBack: -1.85, xSide: 1.95, h: 3.5};
-const WOOD = '#6B4A2A', WOOD_D = '#4E3620', BRONZE = '#A07A3C', BRONZE_D = '#6E4E24', PARCH = '#E9DAB2';
+const WOOD = '#6B4A2A', WOOD_D = '#4E3620', BRONZE_D = '#6E4E24', PARCH = '#E9DAB2', CLAY = '#A8704A', CLAY_D = '#7C4E32';
 
 /** the room by ONE lamp: a warm small key from the lamp's side, a low cool fill (the night in the room) */
 const ROOM_NIGHT: PaintedPreset = {...PAINTED_PRESETS.lamp, keyDir: [0.62, 0.36, 0.7], keyI: 1.75, hemiSky: '#4C5478', hemiGround: '#2E2118', bg: '#17110C'};
@@ -151,29 +275,9 @@ const Codex: React.FC<{pos: V3; rotY?: number; size?: V3; board?: string}> = ({p
   );
 };
 
-/** THE LAMP (object card in docs/sin/cards.md; era card A: "a bronze oil lamp ... on its own tall stand, 35 cm high together").
-    The stand: three small feet, a spreading foot, a turned stem with two knops, a dish with a spike the lamp sits on.
-    The lamp: a low boat-shaped body on a foot ring, ONE long nozzle (toward -x; the flame burns at its tip, never in the
-    middle), a small lid with a knob over the filling hole, a ring handle at the back. Plain: no cross, no griffin. */
-const BronzeLamp: React.FC<{pos: V3}> = ({pos}) => (
-  <group position={pos}>
-    {[0.4, 2.5, 4.6].map((a) => <InkBox key={a} pos={[Math.cos(a) * 0.06, 0.011, Math.sin(a) * 0.06]} rot={[0, -a, 0]} size={[0.04, 0.022, 0.022]} color={BRONZE_D} kind="toon" edge={2} shadow={false} />)}
-    <Lathe pos={[0, 0.018, 0]} color={BRONZE} tex="wood" seg={14} hull={0.006}
-      profile={[[0, 0], [0.072, 0], [0.074, 0.008], [0.034, 0.03], [0.013, 0.046], [0.012, 0.084], [0.024, 0.095], [0.012, 0.107], [0.011, 0.158], [0.021, 0.17], [0.011, 0.183], [0.013, 0.202], [0.054, 0.216], [0.057, 0.225], [0.008, 0.226], [0.007, 0.236]]} />
-    <group position={[0, 0.25, 0]}>
-      <group scale={[1.7, 1, 1.05]}>
-        <Lathe color={BRONZE} tex="wood" seg={16} hull={0.005} profile={[[0, 0], [0.02, 0], [0.025, 0.006], [0.04, 0.022], [0.042, 0.036], [0.033, 0.05], [0.014, 0.057], [0, 0.057]]} />
-      </group>
-      {/* the long nozzle, a little raised toward its tip, with a flared lip; the wick hole at the end */}
-      <Lathe pos={[-0.05, 0.03, 0]} rot={[0, 0, Math.PI / 2 - 0.16]} color={BRONZE} tex="wood" seg={10} hull={0.005} profile={[[0, 0], [0.019, 0], [0.014, 0.045], [0.013, 0.07], [0.018, 0.082], [0.013, 0.088], [0, 0.088]]} />
-      <mesh position={[-0.138, 0.046, 0]}><sphereGeometry args={[0.007, 8, 8]} /><meshBasicMaterial color="#1A1410" toneMapped={false} /></mesh>
-      {/* the lid over the filling hole: a low dome with a small knob */}
-      <Lathe pos={[0.012, 0.055, 0]} color={BRONZE_D} tex="wood" seg={10} hull={0.004} profile={[[0, 0], [0.017, 0], [0.015, 0.006], [0.005, 0.01], [0.004, 0.015], [0.008, 0.019], [0.006, 0.025], [0, 0.026]]} />
-      {/* the ring handle at the back */}
-      <mesh position={[0.086, 0.036, 0]}><torusGeometry args={[0.02, 0.0055, 8, 18]} /><meshBasicMaterial color={BRONZE_D} toneMapped={false} /></mesh>
-    </group>
-  </group>
-);
+/** THE LAMP'S STAND: a plain low wooden block on the table, so the small light falls down on the page. The lamp on it is flat art
+    (<ClayLamp2D>), like the inkwell. */
+const LampBlock: React.FC<{pos: V3}> = ({pos}) => <InkBox pos={[pos[0], pos[1] + LAMP_STAND / 2, pos[2]]} size={[0.15, LAMP_STAND, 0.13]} color={WOOD_D} kind="painted" tex="wood" edge={2} shadow={false} />;
 
 /** what the lamp lights round it: a pool on the table, on the wall behind it and on the side wall */
 const LampPools: React.FC<{k: number}> = ({k}) => (
@@ -205,8 +309,9 @@ const BasilRoom: React.FC<{t: number}> = ({t}) => {
       <InkBox pos={[-0.8, 1.42, ROOM.zBack + 0.095]} size={[0.5, 0.05, 0.025]} color={WOOD_D} kind="painted" tex="wood" edge={2} shadow={false} />
       {/* a chest against the wall under it */}
       <Chest pos={[-1.08, 0, ROOM.zBack + 0.36]} size={[0.8, 0.46, 0.44]} rotY={0.06} />
-      {/* the stool he sits on */}
-      <Stool pos={[SEAT[0], 0, SEAT[2]]} h={0.42} />
+      {/* the plain wooden bench he sits on: wider than he is, so it can be SEEN on both sides of him under the table */}
+      <InkBox pos={[SEAT[0], BENCH_H - 0.025, SEAT[2]]} size={[0.92, 0.05, 0.3]} color="#7A5632" kind="painted" tex="wood" edge={3} shadow={false} />
+      {[-0.37, 0.37].map((x) => <InkBox key={x} pos={[SEAT[0] + x, (BENCH_H - 0.05) / 2, SEAT[2]]} size={[0.06, BENCH_H - 0.05, 0.24]} color={WOOD_D} kind="painted" tex="wood" edge={2} shadow={false} />)}
       <LampPools k={flick} />
     </group>
   );
@@ -221,23 +326,23 @@ const LeafFlat: React.FC<{pos: V3; rotY: number; color: string}> = ({pos, rotY, 
 );
 
 /** THE TABLE and what stands on it: drawn OVER his body (he sits behind it), under his arms. A plain flat table (never a
-    sloping desk): a top, four legs, a rail under the top. On it: the leaf he writes on, two loose leaves, a closed book with
-    wooden boards, the lamp on its stand. (The inkwell is flat art in the shot: the pen has to go INTO it.) */
+    sloping desk): a top and four legs (no rail under
+    the front edge: it hid his knees). On it: the leaf he writes on, two loose leaves, a closed book with
+    wooden boards, the block the lamp stands on. (The lamp and the inkwell are flat art; the inkwell is flat art in the shot: the pen has to go INTO it.) */
 const WriteTable: React.FC = () => {
   const cx = (TB.x0 + TB.x1) / 2, cz = (TB.z0 + TB.z1) / 2, w = TB.x1 - TB.x0, d = TB.z1 - TB.z0, lh = TB.y - TB.th;
   return (
     <group>
       <InkBox pos={[cx, TB.y - TB.th / 2, cz]} size={[w, TB.th, d]} color="#7A5632" kind="painted" tex="wood" edge={3} shadow={false} />
       {[[TB.x0 + 0.07, TB.z0 + 0.06], [TB.x1 - 0.07, TB.z0 + 0.06], [TB.x0 + 0.07, TB.z1 - 0.06], [TB.x1 - 0.07, TB.z1 - 0.06]].map(([x, z], i) => <InkBox key={i} pos={[x, lh / 2, z]} size={[0.065, lh, 0.065]} color={WOOD_D} kind="painted" tex="wood" edge={2} shadow={false} />)}
-      <InkBox pos={[cx, lh - 0.045, TB.z1 - 0.06]} size={[w - 0.2, 0.07, 0.025]} color={WOOD_D} kind="painted" tex="wood" edge={2} shadow={false} />
       {/* the lamp's light lying on the table top */}
       <LightPool pos={[FLAME_W[0] - 0.14, TB.y + 0.006, FLAME_W[2] - 0.12]} r={0.6} color="#FFC070" amt={0.42} />
       {/* the leaf he writes on, and two more under the book's edge */}
       <LeafFlat pos={[-0.5, TB.y + 0.002, 0.24]} rotY={-0.26} color="#CDBB8E" />
       <LeafFlat pos={[-0.49, TB.y + 0.004, 0.22]} rotY={0.1} color="#D8C89C" />
       <LeafFlat pos={[LEAF_C[0], TB.y + 0.003, LEAF_C[2]]} rotY={0} color={PARCH} />
-      <Codex pos={[-0.5, TB.y, -0.17]} rotY={0.22} />
-      <BronzeLamp pos={LAMP_W} />
+      <Codex pos={[-0.54, TB.y, -0.18]} rotY={0.14} />
+      <LampBlock pos={LAMP_W} />
     </group>
   );
 };
@@ -270,6 +375,25 @@ const Inkwell2D: React.FC<{cam: Cam3; part: 'back' | 'front'}> = ({cam, part}) =
   );
 };
 
+/** THE LAMP: a small plain CLAY oil lamp, the kind on every table of the 4th century (fix round 2026-12-27: the tall bronze lamp
+    with its long spout and ring handle read as Aladdin's magic lamp). Seen from the side: a low closed bowl on a small foot, one
+    filling hole in its flat top, ONE short blunt nozzle toward the leaf with the wick in it, a small lug to hold it by. */
+const ClayLamp2D: React.FC<{cam: Cam3}> = ({cam}) => {
+  const s = scr(cam, [LAMP_W[0], LAMP_W[1] + LAMP_STAND, LAMP_W[2]]), k = s.ppm / 100;
+  return (
+    <g transform={`translate(${f1(s.x)} ${f1(s.y)}) scale(${k.toFixed(3)})`} strokeLinejoin="round" strokeLinecap="round">
+      <ellipse cx={0} cy={0.1} rx={6.4} ry={0.9} fill="#000" opacity={0.4} />
+      <path d="M 5.6 -4.2 C 7.6 -5.4, 9.2 -4.4, 8.6 -2.9 C 8.1 -1.9, 6.9 -1.9, 5.8 -2.4 Z" fill={CLAY_D} stroke={INK} strokeWidth={0.5} />
+      <path d="M -10.4 -5 C -9.9 -5.7, -8.7 -5.7, -8.2 -5 C -7.2 -4.7, -6.2 -4.9, -5 -5.2 C -2.4 -6, 2.4 -6, 5 -5.2 C 7.2 -4.4, 6.9 -2.3, 4.6 -1 C 3.6 -0.3, 3.2 0, 2.8 0.2 L -2.8 0.2 C -3.4 -0.1, -4.4 -0.7, -5.6 -1.5 C -7.4 -2, -9.4 -2.7, -10.4 -5 Z" fill={CLAY} stroke={INK} strokeWidth={0.55} />
+      <path d="M 5.8 -3.4 C 5.4 -2.3, 4 -1.3, 2.8 -0.5 L -2.4 -0.5 C 1.4 -1, 4.4 -2, 5.8 -3.4 Z" fill={CLAY_D} opacity={0.8} />
+      <ellipse cx={0} cy={-5.25} rx={3.9} ry={0.72} fill="#8F5C3A" stroke={INK} strokeWidth={0.3} />
+      <ellipse cx={0} cy={-5.2} rx={1.3} ry={0.32} fill="#1A1410" />
+      <ellipse cx={-9.3} cy={-5.15} rx={0.95} ry={0.3} fill="#1A1410" />
+      <path d="M -7.8 -4.1 C -5 -3.8, -2 -4, 1 -4.3" fill="none" stroke="#CF9468" strokeWidth={0.5} opacity={0.9} />
+    </g>
+  );
+};
+
 /** what is written on the leaf, seen in the room (very small there: grey strokes, never letters) */
 const LeafMarks: React.FC<{cam: Cam3; t: number}> = ({cam, t}) => {
   const K = inkAt(t), rows = [-9.5, -7.5, -5.5];
@@ -287,66 +411,83 @@ const LeafMarks: React.FC<{cam: Cam3; t: number}> = ({cam, t}) => {
   );
 };
 
-/** the rig's shoulder and arm bones (rig units), and the elbow of a plain two-bone arm that bends OUT at the figure's side */
-const SHOULDER: Pt = [86, -405], BONE: Pt = [98, 92];
-const elbowFor = (side: -1 | 1, H: Pt): Pt => {
-  const S: Pt = [side * SHOULDER[0], SHOULDER[1]], dx = H[0] - S[0], dy = H[1] - S[1], d = Math.max(1, Math.hypot(dx, dy));
-  const k = d > (BONE[0] + BONE[1]) * 0.97 ? d / ((BONE[0] + BONE[1]) * 0.97) : 1, a = BONE[0] * k, b = BONE[1] * k;
-  const x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x));
-  const E1: Pt = [S[0] + (dx / d) * x - (dy / d) * h, S[1] + (dy / d) * x + (dx / d) * h], E2: Pt = [S[0] + (dx / d) * x + (dy / d) * h, S[1] + (dy / d) * x - (dx / d) * h];
-  return side * E1[0] > side * E2[0] ? E1 : E2;
-};
-
 /* ============================================================================================================ SHOT 26
    Level, locked camera (a holy figure: no push, no tilt, no high angle). His eyes stay on his work; his lips are closed. */
 const EYES_W: V3 = [SEAT[0], 1.27, SEAT[2]];
 const CAM26 = frameExact(0, EYES_W, 3.65, 692, -11, 6, 30, 505) as Cam3;
-/** The rig draws a held thing at the hand's holding point, never turned or mirrored, and ReedPenHeld leans the way a pen
-    leans in the hand on the picture's RIGHT. His writing hand is on the picture's left, so the pen is mirrored; its nib then
-    lies 12 units right of and 23 below the holding point. */
-const NIB_OFF: Pt = [-12.2, -23];
+/** HIS HAIRLINE. The rig's fringe is a row of even zigzag teeth ("a cartoon wig"). In the head's own numbers: the skin is
+    painted over the teeth and the same dark hair comes down again with a soft, uneven edge, parted a little off the middle and
+    falling to the temples. Full dark hair, as in his icon. It moves with the head (the rig's own head transform). */
+const Hairline: React.FC = () => {
+  const P = proportionOf('grown'), hs = P?.headScale ?? 1, st = P?.headStretch ?? [0.9, 1.1], nk = P?.neck ?? 24, hc = ST_BASIL.hair ?? '#2E2018';
+  const edge = 'M -106 -566 C -103 -590, -92 -606, -76 -616 C -58 -627, -40 -626, -22 -634 C -8 -640, 4 -642, 14 -640 C 30 -634, 44 -622, 62 -617 C 82 -611, 98 -592, 106 -566';
+  return (
+    <g transform={`translate(0 ${-nk}) translate(0 -420) scale(${hs}) translate(0 420) translate(0 -545) scale(${st[0]} ${st[1]}) translate(0 545)`}>
+      <path d="M -101 -572 C -98 -600, -80 -632, -40 -644 L 40 -644 C 80 -632, 98 -600, 101 -572 C 92 -590, 84 -598, 74 -602 L -74 -602 C -84 -598, -92 -590, -101 -572 Z M -84 -640 H 84 V -598 H -84 Z" fill={SKIN} />
+      <path d={`${edge} C 112 -600, 104 -640, 70 -660 L -70 -660 C -104 -640, -112 -600, -106 -566 Z`} fill={hc} />
+      <path d={edge} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      {/* a few strands that follow the fall of the hair */}
+      <path d="M 12 -642 C -20 -646, -60 -634, -88 -600 M 8 -652 C -30 -660, -76 -646, -100 -606 M 18 -642 C 46 -640, 74 -626, 92 -598 M 22 -652 C 56 -654, 88 -634, 104 -602" fill="none" stroke="#5A4632" strokeWidth={3.4} strokeLinecap="round" opacity={0.55} />
+    </g>
+  );
+};
 const StBasilWrites: React.FC<{t: number}> = ({t}) => {
   const cam = CAM26, PL = paintedRig(ROOM_NIGHT);
-  const p0 = place(cam, SEAT), q: PP = {x: p0.x, y: p0.y + SIT * 400 * p0.scale, scale: p0.scale}, floorY = p0.y + 2;
+  const p0 = place(cam, SEAT), q: PP = {x: p0.x, y: p0.y + SIT * 400 * p0.scale, scale: p0.scale};
   const plans = lampPlans3({cam, lamps: [{kind: 'lamp', at: FLAME_W, n: 2}], t}), AT = at3(cam, SEAT, 1.75), plan = pickPlan(plans, AT);
   // ---- the hands, from the things they are on
-  const pen = penAt(t), nib = toRig(cam, q, leafW(pen.u, pen.v, pen.lift)), look = penAt(t + 0.12), lookR = toRig(cam, q, leafW(look.u, look.v, 0));
-  const press = 1.2 * Math.sin(t * 1.9);
-  // his left hand lies flat on the table with its fingers on the leaf's edge, holding the leaf still
-  const r0 = toRig(cam, q, [0.12, TB.y + 0.012, -0.05]), restAt: Pt = [r0[0] - 3 * seg(t, PT.writeEnd, PT.up0), r0[1] + press * 0.3];
-  const penAtRig: Pt = [nib[0] + NIB_OFF[0], nib[1] + NIB_OFF[1]];
-  const hp0 = oneHand('l', penAtRig, {kind: 'tripod'}, {at: restAt, th: {kind: 'rest', palm: [90, -70], point: 172}});
-  // The elbows are given, so each hand lands EXACTLY on its thing (the rig's own solve keeps a hand back at the body line).
-  // Pen arm: a plain two-bone bend, the elbow out at his side. Left arm: the elbow out and above the table, the forearm
-  // coming down across the table's edge, the wrist bent so the hand lies flat ALONG the table and not over its front edge.
-  const hp = {...hp0, elbows: {l: elbowFor(-1, penAtRig), r: [restAt[0] + 72, restAt[1] - 57] as Pt}};
-  // ---- the head: the eyes lead the pen from the inkwell to the leaf, the head follows a little later
+  const pen = penAt(t), /* over the inkwell the nib works at the height of its mouth, 5 cm up, not at the table */ well = 5.2 * c01((pen.u - 8) / (INKWELL.u - 9)), nib = toRig(cam, q, leafW(pen.u, pen.v, pen.lift + well)), look = penAt(t + 0.12), lookR = toRig(cam, q, leafW(look.u, look.v, 0));
+  const press = 1.2 * Math.sin(t * 1.9), breath = 0.9 * Math.sin(t * 1.55);
+  // ---- the head: the eyes lead the pen from the inkwell to the leaf, the head follows a little later. The head is drawn MIRRORED
+  //      (`flip`): the rig always paints the shaded side of a face on its own right, and the lamp stands on the picture's right
   const headTo = c01((penAt(t - 0.1).u - 2) / (INKWELL.u - 2));
-  const rig = {...q, look: ST_BASIL, t, seed: 26, holy: true, build: 0.92, shadow: false, autoPose: false, alive: 'breath' as const,
-    acting: never([[-1, 'serious']]), aim: [Math.max(-0.6, Math.min(0.3, lookR[0] / 240)), 0.86] as Pt, turn: -0.12 * headTo, pitch: 0.34 + 0.03 * headTo,
-    ...rigProps(hp), hold: {l: <g transform="scale(-1 1)"><ReedPenHeld s={1} ink={pen.wet} /></g>}};
+  const rig = {...q, look: BASIL_HEAD, t, seed: 26, holy: true, build: 0.92, shadow: false, autoPose: false, alive: 'breath' as const, flip: true,
+    acting: never([[-1, 'serious']]), aim: [-Math.max(-0.6, Math.min(0.3, lookR[0] / 240)), 0.86] as Pt, turn: 0.12 * headTo, pitch: 0.34 + 0.03 * headTo};
   const lit = (node: React.ReactNode) => <LampstandStyle close><Lit plan={plan} at={AT} shadow={false} dim={0.45} edge={2}>{node}</Lit></LampstandStyle>;
-  // where the robe meets the floor, behind the table: the hem spread on the flags, the toes of two plain closed shoes
-  const F = (-SIT * 400) / FIT, hem = (
-    <g transform={`translate(${f1(q.x)} ${f1(q.y)}) scale(${(q.scale * FIT).toFixed(4)})`}>
-      {/* The cast's bishop band ends in a red cross at knee height, and the rig has no switch for it. The cards say NO crosses
-          (none are found this early), so the band's end is painted over with the cloak's own cloth: under the table the
-          cloak is plain. Higher up the band lies behind his beard and the table. */}
-      <rect x={-46} y={-232} width={92} height={112} fill={CLOAK} />
-      <ellipse cx={0} cy={F + 6} rx={190} ry={24} fill="#000" opacity={0.34} />
-      {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 30} ${F + 2} C ${sd * 30} ${F - 20}, ${sd * 76} ${F - 24}, ${sd * 90} ${F - 8} C ${sd * 96} ${F + 4}, ${sd * 80} ${F + 13}, ${sd * 58} ${F + 13} C ${sd * 40} ${F + 13}, ${sd * 30} ${F + 10}, ${sd * 30} ${F + 2} Z`} fill={ST_BASIL.feet ?? '#3a2a1e'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />)}
-      <path d={`M -120 ${F - 74} C -126 ${F - 38}, -138 ${F - 18}, -152 ${F - 4} C -118 ${F + 6}, -62 ${F - 2}, -40 ${F - 8} C -14 ${F - 14}, 14 ${F - 14}, 40 ${F - 8} C 62 ${F - 2}, 118 ${F + 6}, 152 ${F - 4} C 138 ${F - 18}, 126 ${F - 38}, 120 ${F - 74} Z`}
-        fill={ST_BASIL.robe} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-      <path d={`M 28 ${F - 64} C 58 ${F - 42}, 106 ${F - 20}, 136 ${F - 6}`} fill="none" stroke={ST_BASIL.robeShade} strokeWidth={14} strokeLinecap="round" opacity={0.7} />
+  const K = q.scale * FIT, own = `translate(${f1(q.x)} ${f1(q.y)}) scale(${K.toFixed(4)})`;
+  const R = (w: V3) => toRig(cam, q, w);
+  // ---- THE ARMS. Each sleeve grows out of the shoulder (open at the top, no cap), the elbow is held in near the body, the forearm
+  //      comes down onto the table, and a soft cuff lets out a wrist and a hand
+  const HS = 0.142, PEN_A = 206, PEN_LEAN = 24;   // the writing hand: its size, and the way the pen leans (from the nib up and back to his shoulder)
+  const pa = (PEN_A * Math.PI) / 180, atHand = (x: number, y: number): Pt => [nib[0] + HS * (x * Math.cos(pa) - y * Math.sin(pa)), nib[1] + HS * (x * Math.sin(pa) + y * Math.cos(pa))];
+  const sh = penShift(PEN_LEAN), cuffR = atHand(665 + sh[0], -14 + sh[1]);
+  const rest0 = R([0.205, TB.y + 0.012, -0.02]), rest: Pt = [rest0[0] - 3 * seg(t, PT.writeEnd, PT.up0), rest0[1] + press * 0.3];
+  const LS = 0.172, LA = 188, la = (LA * Math.PI) / 180, atL = (x: number, y: number): Pt => [rest[0] + LS * (x * Math.cos(la) - y * Math.sin(la)), rest[1] + LS * 0.8 * (x * Math.sin(la) + y * Math.cos(la))];
+  const cuffL = atL(-70, 0), lean = (h: Pt, a: number, d: number): Pt => [h[0] + d * Math.cos((a * Math.PI) / 180), h[1] + d * Math.sin((a * Math.PI) / 180)];
+  const elR: Pt = [Math.min(-120, cuffR[0] - 30), -270], elL: Pt = [Math.max(112, cuffL[0] + 27), Math.min(-270, cuffL[1] - 40)];
+  const slR = limb([[-60, -391 + breath], [-110, -346 + breath], [elR[0] - 2, elR[1] - 26], [elR[0] + 13, elR[1] + 6], lean(cuffR, PEN_A, 11), cuffR], [42, 44, 40, 37, 31, 29], {flat: true, shadeSide: 1, trim: [1, 0], band: 0.3, tail: 0.15});
+  const slL = limb([[60, -391 + breath], [110, -346 + breath], [elL[0] + 2, elL[1] - 26], [elL[0] - 2, elL[1] + 14], lean(cuffL, LA, -14), cuffL], [42, 44, 40, 37, 31, 29], {flat: true, trim: [0, 1], tail: 0.14});
+  // the inner edge of each sleeve: from the armpit to the top of the cuff, with the cloth's shade beside it
+  const inR = lean(cuffR, PEN_A + 90, 29), inL = lean(cuffL, LA + 90, 29);
+  const outR = lean(cuffR, PEN_A - 90, 28), outL = lean(cuffL, LA - 90, 28);
+  const innerR = `M -58 ${f1(-332 + breath)} Q ${f1((inR[0] - 58) / 2 - 3)} ${f1((inR[1] - 330) / 2 + 9)} ${f1(inR[0])} ${f1(inR[1])}`, innerL = `M 64 ${f1(-330 + breath)} Q 76 -296 ${f1(inL[0])} ${f1(inL[1])}`;
+  const cuff = (c: Pt, a: number, r: number) => <g transform={`translate(${f1(c[0])} ${f1(c[1])}) rotate(${a})`}><ellipse cx={0} cy={0} rx={r * 0.42} ry={r} fill="#5B4F3C" stroke={INK} strokeWidth={6.5} /></g>;
+  const sleeve = (L: Limb, inner: string, out: Pt, sd: number) => <g strokeLinecap="round" strokeLinejoin="round"><path d={L.fill} fill={CLOAK} stroke={CLOAK} strokeWidth={3} />{sd < 0 && <path d={L.band} fill={CLOAK_SH} opacity={0.75} />}
+    <path d={inner} transform={`translate(${sd > 0 ? 10 : -4} ${sd > 0 ? 4 : 0})`} fill="none" stroke={CLOAK_SH} strokeWidth={sd > 0 ? 18 : 8} opacity={0.8} />
+    <path d={sd < 0 ? `${L.edge} L ${f1(out[0])} ${f1(out[1])}` : L.edge.replace(' M ', ` L ${f1(out[0])} ${f1(out[1])} M `)} fill="none" stroke={INK} strokeWidth={7.5} /><path d={inner} fill="none" stroke={INK} strokeWidth={6} /></g>;
+  // ---- THE BODY, seated: one long cream tunic from the shoulders over the lap and the bent knees to the shins
+  const kn = R([0.15, 0.37, -0.2]), hemP = R([0.17, 0.13, -0.2]), ft = R([0.12, 0, -0.14]), hipY = -((SIT + BENCH_H) * 400) / FIT;
+  const kx = kn[0], ky = kn[1], hx = hemP[0], hy = hemP[1];
+  const robe = `M -30 -446 C -56 -438, -78 -430, -94 -418 C -106 -408, -112 -400, -114 -390 L -116 -300 C -118 ${hipY}, -128 ${ky - 30}, ${-kx - 46} ${ky + 4} C ${-kx - 50} ${ky + 40}, ${-hx - 34} ${hy - 30}, ${-hx - 40} ${hy + 2}`
+    + ` C ${-hx - 10} ${hy + 14}, -34 ${hy + 12}, 0 ${hy + 4} C 34 ${hy + 12}, ${hx + 10} ${hy + 14}, ${hx + 40} ${hy + 2} C ${hx + 34} ${hy - 30}, ${kx + 50} ${ky + 40}, ${kx + 46} ${ky + 4} C 128 ${ky - 30}, 118 ${hipY}, 116 -300 L 114 -390 C 112 -400, 106 -408, 94 -418 C 78 -430, 56 -438, 30 -446 Z`;
+  const bodyArt = (
+    <g transform={own} strokeLinejoin="round" strokeLinecap="round">
+      <ellipse cx={0} cy={ft[1] + 6} rx={150} ry={16} fill="#000" opacity={0.34} />
+      {/* shins and plain closed shoes, flat on the floor under the table */}
+      {[-1, 1].map((sd) => <g key={sd}>
+        <path d={`M ${sd * (ft[0] - 18)} ${hy - 6} L ${sd * (ft[0] - 16)} ${ft[1] - 20} L ${sd * (ft[0] + 18)} ${ft[1] - 20} L ${sd * (ft[0] + 20)} ${hy - 6} Z`} fill={SKIN_SH} stroke={INK} strokeWidth={6} />
+        <path d={`M ${sd * (ft[0] - 24)} ${ft[1] + 4} C ${sd * (ft[0] - 28)} ${ft[1] - 26}, ${sd * (ft[0] + 28)} ${ft[1] - 28}, ${sd * (ft[0] + 34)} ${ft[1] - 2} C ${sd * (ft[0] + 34)} ${ft[1] + 14}, ${sd * (ft[0] - 22)} ${ft[1] + 14}, ${sd * (ft[0] - 24)} ${ft[1] + 4} Z`} fill={ST_BASIL.feet ?? '#3a2a1e'} stroke={INK} strokeWidth={6} />
+      </g>)}
+      <path d={robe} fill={CLOAK} stroke={INK} strokeWidth={8} />
+      {/* the lap runs away from us under the table: darker; the two knees catch the light; the cloth hangs in a fold between them */}
+      <path d={`M -112 ${ky - 6} C -90 ${ky - 34}, -40 ${ky - 34}, -14 ${ky + 6} C -6 ${ky + 20}, 6 ${ky + 20}, 14 ${ky + 6} C 40 ${ky - 34}, 90 ${ky - 34}, 112 ${ky - 6} L 112 ${hipY - 40} L -112 ${hipY - 40} Z`} fill={CLOAK_SH} opacity={0.75} />
+      <path d={`M -20 ${ky + 8} C -8 ${ky + 26}, 8 ${ky + 26}, 20 ${ky + 8} C 14 ${ky + 60}, 20 ${hy - 20}, 24 ${hy + 6} L -24 ${hy + 6} C -20 ${hy - 20}, -14 ${ky + 60}, -20 ${ky + 8} Z`} fill={CLOAK_SH} opacity={0.9} />
+      <path d={`M ${-kx - 38} ${ky + 2} C ${-kx - 24} ${ky - 30}, ${-kx + 28} ${ky - 32}, -16 ${ky + 8} M ${kx + 38} ${ky + 2} C ${kx + 24} ${ky - 30}, ${kx - 28} ${ky - 32}, 16 ${ky + 8}`} fill="none" stroke="#6E6149" strokeWidth={5.5} />
+      <path d={`M ${-kx - 14} ${ky + 20} C ${-kx - 20} ${ky + 50}, ${-hx - 14} ${hy - 30}, ${-hx - 16} ${hy - 4} M ${kx - 6} ${ky + 18} C ${kx - 14} ${ky + 50}, ${hx - 14} ${hy - 30}, ${hx - 12} ${hy} M ${kx + 26} ${ky + 26} C ${kx + 28} ${ky + 54}, ${hx + 20} ${hy - 26}, ${hx + 22} ${hy - 4}`} fill="none" stroke="#8E8064" strokeWidth={5} opacity={0.8} />
     </g>
   );
   const chars: Char3[] = [
-    {id: 'basil', pos: SEAT, noShadow: true, keyDir: charKey3(plan, SEAT, cam, ROOM_NIGHT.keyDir), render: () => lit(
-      <g>
-        <defs><clipPath id="sb26floor"><rect x={-200} y={-200} width={1480} height={floorY + 200} /></clipPath></defs>
-        <g clipPath="url(#sb26floor)"><LampRig {...(rig as unknown as React.ComponentProps<typeof LampRig>)} layer="body" /></g>
-        {hem}
-      </g>)},
+    {id: 'basil', pos: SEAT, noShadow: true, keyDir: charKey3(plan, SEAT, cam, ROOM_NIGHT.keyDir), render: () => lit(bodyArt)},
   ];
   const fl = scr(cam, FLAME_W), tEdge = scr(cam, [0, TB.y, TB.z1]);
   return (
@@ -361,8 +502,27 @@ const StBasilWrites: React.FC<{t: number}> = ({t}) => {
             <Over>
               <LeafMarks cam={cam} t={t} />
               <Inkwell2D cam={cam} part="back" />
-              {lit(<LampRig {...(rig as unknown as React.ComponentProps<typeof LampRig>)} layer="arms" feetHidden />)}
-              <Inkwell2D cam={cam} part="front" />
+              {/* the pot is in front of the pen only while the nib is IN it; after that the writing hand passes in front of the pot */}
+              {t >= PT.go && <Inkwell2D cam={cam} part="front" />}
+              {lit(<g>
+                <g transform={own}>
+                  {/* the cloth of the chest runs on behind the left cuff: no body line in the small gap under the arm */}
+                  <path d={`M 40 -330 L ${f1(inL[0])} ${f1(inL[1] - 6)} L ${f1(inL[0])} -265 L 40 -262 Z`} fill={CLOAK} />
+                  {sleeve(slR, innerR, outR, -1)}{sleeve(slL, innerL, outL, 1)}
+                  {/* the beard's shadow on the chest, and two long folds from the shoulders */}
+                  <path d="M -70 -424 C -62 -386, -38 -330, 2 -316 C 40 -330, 60 -386, 70 -424 Z" fill={CLOAK_SH} opacity={0.7} />
+                  <path d="M -40 -330 C -36 -310, -34 -290, -36 -262 M 40 -326 C 34 -306, 34 -290, 38 -262" fill="none" stroke="#8E8064" strokeWidth={5} strokeLinecap="round" opacity={0.7} /></g>
+                <defs><clipPath id="sb26head"><rect x={0} y={0} width={1080} height={q.y - 464 * K} /><path transform={own} d="M -100 -468 L 100 -468 L 76 -441 C 72 -424, 66 -414, 58 -400 L 38 -370 Q 12 -336 0 -336 Q -12 -336 -38 -370 L -58 -400 C -66 -414, -72 -424, -76 -441 Z" /></clipPath></defs>
+                <g clipPath="url(#sb26head)"><LampRig {...(rig as unknown as React.ComponentProps<typeof LampRig>)} layer="body" /></g>
+                <g transform={`${own} scale(-1 1)`}><Hairline /></g>
+                <g transform={own}>
+                  {cuff(cuffR, PEN_A, 29)}{cuff(cuffL, LA, 29)}
+                  <g transform={`translate(${f1(rest[0])} ${f1(rest[1])}) scale(1 0.8) rotate(${LA}) scale(${LS})`}><FlatHand ink={28} detail={false} end={-70} id="sb26fh" /></g>
+                  <g transform={`translate(${f1(nib[0])} ${f1(nib[1])}) rotate(${PEN_A}) scale(${HS})`}><WritingHand ink={34} detail={false} penInk={26} penW={20} lean={PEN_LEAN} end={665} id="sb26wh" /></g>
+                </g>
+              </g>)}
+              {t < PT.go && <Inkwell2D cam={cam} part="front" />}
+              <ClayLamp2D cam={cam} />
               <LampFlame x={fl.x} y={fl.y} k={(fl.ppm * 0.032) / 10} t={t} seed={3} glow={1.6} id="sb26f" />
               {/* under the table the room is dark: the lamp stands above the top */}
               <defs><linearGradient id="sb26under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0C0806" stopOpacity="0" /><stop offset="1" stopColor="#0C0806" stopOpacity="0.62" /></linearGradient></defs>
@@ -458,50 +618,32 @@ const TableTop: React.FC = () => (
   </g>
 );
 
-/** HIS RIGHT HAND WITH THE PEN, seen from his own side (skill real-hands: the same hand model the rig uses, the flesh look,
-    the hand one piece of skin with the wrist). The pen is placed first; the hand's pinch is put ON it; the cream sleeve of
-    his cloak covers the forearm. `nib` = where the pen's point is in the picture. */
-const HAND_L = 760, HAND_ANG = -128;
+/** HIS RIGHT HAND WITH THE PEN, seen from his own side: <WritingHand> with its nib on `nib`; the cream sleeve of his tunic comes in
+    from the lower right (his right arm) and lets out the wrist. `lift` = centimetres the nib is above the leaf. */
+const PEN_ANG = 48, HAND_K = 0.86;
+const SleeveCloth: React.FC<{d: string; mouth: React.ReactNode; folds: string; shade: string}> = ({d, mouth, folds, shade}) => (
+  <g strokeLinejoin="round" strokeLinecap="round">
+    <path d={d} fill={CLOAK} stroke={INK} strokeWidth={9} />
+    <path d={shade} fill={CLOAK_SH} opacity={0.75} />
+    <path d={folds} fill="none" stroke="#8E8064" strokeWidth={8} opacity={0.75} />
+    {mouth}
+  </g>
+);
 const PenHand: React.FC<{nib: Pt; lift: number}> = ({nib, lift}) => {
-  const L = HAND_L, a = (HAND_ANG * Math.PI) / 180;
-  const pose = prep({...TRUE_HANDS.tripod, stock: 1.0, slender: true, prepared: false});
-  // where shadows fall (down and to the right: the lamp is beyond the upper left) in the hand's own frame, mirrored for a right hand
-  const dn: Pt = [0.6 * Math.cos(a) + 0.8 * Math.sin(a), -(-0.6 * Math.sin(a) + 0.8 * Math.cos(a))];
-  const h = drawTrueHand(pose, {skin: SKIN, shade: SKIN_SH, ink: INK, inkW: 7, innerW: 3, L, uid: 'sb27r', flesh: {down: dn, wrist: {back: 0, w: L * 0.17, ink: 7, at: [0, 0]}}}, true, 'r');
-  const A = h.anchor as Pt, web = [h.geo.web[0] * L, h.geo.web[1] * L] as Pt;
-  // the pen lies in the pinch and back over the web of the thumb: its line in the hand's frame
-  const dl = Math.hypot(A[0] - web[0], A[1] - web[1]) || 1, d: Pt = [(A[0] - web[0]) / dl, (A[1] - web[1]) / dl];
-  const NIB = 0.2 * L, TOP = 1.2 * L, nibH: Pt = [A[0] + d[0] * NIB, A[1] + d[1] * NIB], topH: Pt = [A[0] - d[0] * TOP, A[1] - d[1] * TOP];
-  // hand frame -> picture: mirror (a RIGHT hand), turn, then put the nib on its point
-  const M = (p: Pt): Pt => [p[0] * Math.cos(a) + p[1] * Math.sin(a), p[0] * Math.sin(a) - p[1] * Math.cos(a)];
-  const nm = M(nibH), Wr: Pt = [nib[0] - nm[0], nib[1] - nm[1] - lift * PX * 0.5];
-  const pw = 0.034 * L, nx = -d[1], ny = d[0];
-  const pen = (
-    <g>
-      <path d={`M ${f1(topH[0] + nx * pw)} ${f1(topH[1] + ny * pw)} L ${f1(A[0] + d[0] * NIB * 0.35 + nx * pw)} ${f1(A[1] + d[1] * NIB * 0.35 + ny * pw)} L ${f1(nibH[0] + nx * pw * 0.18)} ${f1(nibH[1] + ny * pw * 0.18)} L ${f1(nibH[0] - nx * pw * 0.18)} ${f1(nibH[1] - ny * pw * 0.18)} L ${f1(A[0] + d[0] * NIB * 0.35 - nx * pw)} ${f1(A[1] + d[1] * NIB * 0.35 - ny * pw)} L ${f1(topH[0] - nx * pw)} ${f1(topH[1] - ny * pw)} Z`}
-        fill="#D8C08A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      <path d={`M ${f1(A[0] + d[0] * NIB * 0.45 + nx * pw * 0.8)} ${f1(A[1] + d[1] * NIB * 0.45 + ny * pw * 0.8)} L ${f1(nibH[0] + nx * pw * 0.18)} ${f1(nibH[1] + ny * pw * 0.18)} L ${f1(nibH[0] - nx * pw * 0.18)} ${f1(nibH[1] - ny * pw * 0.18)} L ${f1(A[0] + d[0] * NIB * 0.45 - nx * pw * 0.8)} ${f1(A[1] + d[1] * NIB * 0.45 - ny * pw * 0.8)} Z`} fill="#2A1C12" opacity={0.92} />
-      <path d={`M ${f1(topH[0] + d[0] * TOP * 0.3 + nx * pw)} ${f1(topH[1] + d[1] * TOP * 0.3 + ny * pw)} L ${f1(topH[0] + d[0] * TOP * 0.3 - nx * pw)} ${f1(topH[1] + d[1] * TOP * 0.3 - ny * pw)}`} stroke="#9C8250" strokeWidth={5} strokeLinecap="round" />
-      <path d={`M ${f1(topH[0] + nx * pw * 0.3)} ${f1(topH[1] + ny * pw * 0.3)} L ${f1(A[0] + nx * pw * 0.3)} ${f1(A[1] + ny * pw * 0.3)}`} stroke="#B89E66" strokeWidth={2.5} opacity={0.8} />
-    </g>
-  );
-  const sw = L * 0.34, c0 = -L * 0.2;
+  const y = nib[1] - lift * PX * 0.5;
   return (
     <g>
       {/* the hand's soft shadow on the leaf, away from the lamp; it closes up as the hand comes down */}
-      <g transform={`translate(${f1(Wr[0] + 26 + lift * 16)} ${f1(Wr[1] + 34 + lift * 20)}) rotate(${HAND_ANG}) scale(1 -1)`} opacity={0.3} style={{filter: 'blur(14px)'}}>
-        <path d={`M ${-L * 2.2} ${-sw * 1.2} L ${c0} ${-sw} L ${L * 0.72} ${-L * 0.2} L ${L * 0.8} ${L * 0.17} L ${c0} ${sw} L ${-L * 2.2} ${sw * 1.2} Z`} fill="#000" />
+      <g transform={`translate(${f1(nib[0] + 26 + lift * 16)} ${f1(y + 34 + lift * 20)}) rotate(${PEN_ANG}) scale(${HAND_K})`} opacity={0.3} style={{filter: 'blur(14px)'}}>
+        <path d="M 40 0 L 220 -190 L 470 -220 L 640 -120 L 1700 -260 L 1700 260 L 640 110 L 420 130 L 150 50 Z" fill="#000" />
       </g>
-      <g transform={`translate(${f1(Wr[0])} ${f1(Wr[1])}) rotate(${HAND_ANG}) scale(1 -1)`}>
-        {/* the wide sleeve of his cream cloak comes down to the wrist (the same sleeve as in the room) */}
-        <path d={`M ${c0 - 40} ${-L * 0.15} L ${L * 0.02} ${-L * 0.15} L ${L * 0.02} ${L * 0.15} L ${c0 - 40} ${L * 0.15} Z`} fill={SKIN} />
-        <path d={`M ${-L * 2.4} ${-sw * 1.2} L ${c0} ${-sw} Q ${c0 + L * 0.1} 0 ${c0} ${sw} L ${-L * 2.4} ${sw * 1.2} Z`} fill={CLOAK} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-        <path d={`M ${-L * 2.4} ${sw * 0.45} L ${c0 + L * 0.04} ${sw * 0.4} Q ${c0 + L * 0.03} ${sw * 0.7} ${c0} ${sw} L ${-L * 2.4} ${sw * 1.2} Z`} fill="#B9AB8C" opacity={0.7} />
-        <path d={`M ${c0 - 16} ${-sw * 0.94} Q ${c0 + L * 0.075} 0 ${c0 - 16} ${sw * 0.94}`} fill="none" stroke="#8E8064" strokeWidth={12} strokeLinecap="round" opacity={0.55} />
-        <path d={`M ${-L * 1.9} ${-sw * 0.5} C ${-L * 1.2} ${-sw * 0.42}, ${-L * 0.8} ${-sw * 0.5}, ${c0 - L * 0.1} ${-sw * 0.6} M ${-L * 1.9} ${sw * 0.1} C ${-L * 1.3} ${sw * 0.02}, ${-L * 0.9} ${sw * 0.1}, ${c0 - L * 0.08} ${sw * 0.05}`} fill="none" stroke="#A89A7C" strokeWidth={7} strokeLinecap="round" opacity={0.7} />
-        {h.back}
-        {pen}
-        {h.front}
+      <g transform={`translate(${f1(nib[0])} ${f1(y)}) rotate(${PEN_ANG}) scale(${HAND_K})`}>
+        {/* the inside of the wide sleeve behind the wrist, the hand, then the front of the sleeve over the forearm */}
+        <path d="M 742 -176 C 700 -120, 700 100, 742 172 L 860 160 L 860 -160 Z" fill="#5B4F3C" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        <WritingHand ink={8} id="sb27wh" />
+        <SleeveCloth d="M 742 -176 C 800 -110, 806 104, 742 172 C 900 214, 1300 262, 1800 280 L 1800 -300 C 1300 -280, 900 -226, 742 -176 Z"
+          shade="M 742 172 C 900 214, 1300 262, 1800 280 L 1800 130 C 1300 120, 960 90, 790 60 C 780 110, 764 148, 742 172 Z"
+          folds="M 812 -96 C 960 -130, 1200 -120, 1500 -150 M 822 -10 C 980 -30, 1160 0, 1420 -20 M 800 86 C 900 100, 1040 120, 1240 128" mouth={null} />
       </g>
     </g>
   );
@@ -515,21 +657,32 @@ const LID_END = 1200;
 /** the flame is never still, so the edge of a shade it casts is never still: a few pixels, slow */
 const lidWaver = (t: number) => 5 * Math.sin(t * 5.3) + 3 * Math.sin(t * 8.9 + 1);
 const shadePath = (y: number) => `M -400 -600 L 1480 -600 L 1480 ${f1(y - 190)} C 1100 ${f1(y - 40)}, 800 ${f1(y + 26)}, 520 ${f1(y)} C 260 ${f1(y - 22)}, -60 ${f1(y - 110)}, -400 ${f1(y - 300)} Z`;
-/** HIS LEFT SLEEVE, crossing between the lamp and the page: near the eye, so it is soft; the cream cloth is dim on the side
-    that faces away from the flame. It comes in from the upper left, where the lamp stands. `k` 0 to 1 = how far it has come. */
-const SleeveOver: React.FC<{k: number}> = ({k}) => {
-  const dx = mix(-640, 0, k), dy = mix(-600, 0, k);
+/** HIS LEFT ARM (fix round 2026-12-27: a grey shape sliding in from the corner had no name). He sits at the foot of the picture, so
+    his left arm comes in from the LEFT edge: the wide cream sleeve with its cuff and folds, and his own hand at its end, which
+    comes to rest on the head of the page. The arm is now between the lamp (beyond the upper left) and the eye: the shade under it
+    is the sleeve's shade. `k` 0 to 1 = how far the arm has come; `up` = the arm lifted back a little (shot 28, "sight"). */
+const ARM = {x: 372, y: 372, a: -17, s: 0.95};
+const SleeveArm: React.FC<{k: number; up?: number}> = ({k, up = 0}) => {
+  const a = (ARM.a * Math.PI) / 180, back = mix(1150, 0, k) + 150 * up;
+  const x = ARM.x - back * Math.cos(a), y = ARM.y - back * Math.sin(a) - 46 * up;
   return (
-    <g transform={`translate(${f1(dx)} ${f1(dy)})`} style={{filter: 'blur(1.6px)'}}>
-      <path d="M -80 110 L 500 -80 L 930 -80 C 900 60, 760 170, 600 260 C 460 340, 330 430, 240 540 C 160 640, 40 680, -80 650 Z" fill="#948468" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-      <path d="M 880 20 C 760 170, 600 260, 600 260 C 460 340, 330 430, 240 540 C 160 640, 40 680, -80 650 L -80 520 C 60 520, 150 470, 230 390 C 360 270, 560 180, 760 60 Z" fill="#74654E" opacity={0.85} />
-      <path d="M -80 300 C 80 250, 300 130, 520 -20 M -80 440 C 60 420, 200 330, 330 220" fill="none" stroke="#655741" strokeWidth={11} strokeLinecap="round" opacity={0.7} />
+    <g>
+      <g transform={`translate(${f1(x + 18 + 40 * (1 - k + up))} ${f1(y + 34 + 50 * (1 - k + up))}) rotate(${ARM.a}) scale(${ARM.s})`} opacity={0.4} style={{filter: 'blur(12px)'}}>
+        <path d="M -900 -240 L -60 -170 L 60 -80 L 220 -120 L 440 -70 L 460 100 L 270 190 L 60 110 L -60 190 L -900 300 Z" fill="#000" />
+      </g>
+      <g transform={`translate(${f1(x)} ${f1(y)}) rotate(${ARM.a}) scale(${ARM.s})`}>
+        <path d="M -46 -168 C -8 -110, -8 130, -46 196 L -190 180 L -190 -150 Z" fill="#5B4F3C" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        <FlatHand ink={8} id="sbfh" />
+        <SleeveCloth d="M -46 -168 C -112 -104, -118 124, -46 196 C -190 262, -560 330, -1500 380 L -1500 -330 C -700 -300, -230 -226, -46 -168 Z"
+          shade="M -46 196 C -190 262, -560 330, -1500 380 L -1500 170 C -700 160, -300 110, -100 70 C -92 120, -74 166, -46 196 Z"
+          folds="M -122 -80 C -260 -120, -470 -130, -800 -160 M -130 10 C -300 -20, -520 10, -860 -20 M -116 96 C -230 120, -380 150, -640 176 M -330 -60 C -420 -70, -520 -56, -640 -70" mouth={<path d="M -72 -140 C -126 -84, -130 104, -72 172" fill="none" stroke="#A3946F" strokeWidth={9} opacity={0.9} />} />
+      </g>
     </g>
   );
 };
 
 /** the page in the lamp's light and in the sleeve's shade. `zoom` = shot 28 (the same page, closer). */
-const PageView: React.FC<{t: number; zoom: number; /** 0 = the full lamp light .. 1 = the sleeve's shade over the whole page */ shade: number; /** where the shade's edge is (px) */ edge: number; /** 0 to 1: how deep the dark is once the page is in the shade (shot 28) */ dark?: number; sleeve: number; hand: boolean; seed: string}> = ({t, zoom, shade, edge, dark = 0, sleeve, hand, seed}) => {
+const PageView: React.FC<{t: number; zoom: number; /** 0 = the full lamp light .. 1 = the sleeve's shade over the whole page */ shade: number; /** where the shade's edge is (px) */ edge: number; /** 0 to 1: how deep the dark is once the page is in the shade (shot 28) */ dark?: number; sleeve: number; /** 0 to 1: the arm lifted back a little (shot 28) */ armUp?: number; hand: boolean; seed: string}> = ({t, zoom, shade, edge, dark = 0, sleeve, armUp = 0, hand, seed}) => {
   const pen = penAt(t), nib = pageXY(pen.u, pen.v);
   const breathe = 1 + 0.012 * Math.sin(t * 6.1) + 0.008 * Math.sin(t * 10.3);   // the flame is never quite still
   // the hand takes the shade as brightness only (skin keeps its colour in any light)
@@ -558,7 +711,7 @@ const PageView: React.FC<{t: number; zoom: number; /** 0 = the full lamp light .
           {/* the same shade, deeper (shot 28). It has the same edge: below it the lamp still lights the foot of the page */}
           {dark > 0.001 && <g opacity={0.62 * dark} transform={`translate(${PC[0]} ${PC[1]}) scale(${zoom}) translate(${-PC[0]} ${-PC[1]})`}><path d={shadePath(edge)} fill="#0F0B08" filter={`url(#${seed}soft)`} /></g>}
           {hand && <g style={{filter: handDim < 0.995 ? `brightness(${handDim.toFixed(3)})` : undefined}}><PenHand nib={nib} lift={pen.lift} /></g>}
-          {sleeve > 0.001 && <SleeveOver k={sleeve} />}
+          {sleeve > 0.001 && <g transform={`translate(${PC[0]} ${PC[1]}) scale(${zoom}) translate(${-PC[0]} ${-PC[1]})`} style={{filter: `brightness(${(0.86 - 0.14 * dark).toFixed(3)})`}}><SleeveArm k={sleeve} up={armUp} /></g>}
           {/* an oil flame is never steady: all the light in the picture breathes with it, slowly (about one beat a second) */}
           <rect x={0} y={0} width={1080} height={1920} fill="#0A0705" opacity={0.03 + 0.1 * (0.5 + 0.3 * Math.sin(t * 6.1) + 0.2 * Math.sin(t * 10.3 + 1))} />
         </Over>
@@ -572,7 +725,7 @@ const TheEye: React.FC<{t: number}> = ({t}) => {
   const k = seg(t, WD.not - 0.08, WD.blindness + 0.5);
   return <PageView t={t} zoom={1} shade={k > 0 ? 0.9 : 0} edge={mix(-340, LID_END, k) + lidWaver(t) * k} sleeve={ease((t - (WD.not - 0.2)) / 0.75)} hand seed="sb27" />;
 };
-/** SHOT 28: the same page, closer, in the shade. On "sight" the flame flutters (the cloth stirred it): for a moment its
+/** SHOT 28: the same page, closer, in the shade. On "sight" his arm draws back a little: for a moment the lamp's
     light gets past the sleeve, the edge of the shade jumps up and the eye shows; on "gone" the shade drops back over it,
     the way a lid shuts. The shade MOVES, the picture never dissolves. Nothing was added to the page: the light is what is
     missing. The camera is held to the cut; the lamp's light keeps breathing. */
@@ -581,8 +734,18 @@ const SightGone: React.FC<{t: number}> = ({t}) => {
   const up = seg(t, WD.sight - 0.1, WD.sight + 0.1), dn = seg(t, WD.gone - 0.08, WD.gone + 0.16);
   const pulse = 0.5 + 0.5 * Math.cos((t - WD.sight - 0.1) * 15) * Math.exp(-Math.max(0, t - WD.sight) * 1.4);
   const open = up * (1 - dn) * (0.8 + 0.2 * pulse);
-  return <PageView t={t} zoom={1.5} shade={0.93} edge={mix(LID_END, LID_OPEN, open) + lidWaver(t)} dark={0.16 + 0.08 * dn} sleeve={0} hand={false} seed="sb28" />;
+  // THE TWO WORDS ARE READ ONE AT A TIME, each on its own picture (fresh eyes, 2026-12-27: the caption SIGHT GONE stood over the
+  // lit eye and said the opposite): SIGHT while the eye is lit, GONE only once the shade has dropped. The caption band is quiet here.
+  return (
+    <AbsoluteFill>
+      <PageView t={t} zoom={1.5} shade={0.93} edge={mix(LID_END, LID_OPEN, open) + lidWaver(t)} dark={0.16 + 0.08 * dn} sleeve={1} armUp={up * (1 - dn)} hand={false} seed="sb28" />
+      <KeyWord text="SIGHT" at={WD.sight} until={WD.gone - 0.04} x={490} y={1286} size={96} motion="grow" t={t} />
+      <KeyWord text="GONE." at={WD.gone + 0.1} until={BASIL_FRAMES[1] / FPS} x={490} y={1286} size={96} color="#FFFFFF" motion="slam" t={t} />
+    </AbsoluteFill>
+  );
 };
+/** seconds with no caption: the two words are drawn by the shot itself */
+export const BASIL_QUIET: [number, number][] = [[WD.sight - 0.08, BASIL_FRAMES[1] / FPS]];
 
 /* ============================================================================================================ the export */
 /** Shots 26, 27 and 28 on their own times. `frame` = the frame of the whole video (0 to 2999). Outside 62.33 to 70.53 s it draws nothing. */

@@ -126,3 +126,16 @@ Faces: three different head shapes and three different hair lines; no shared tem
   century, wrong for 369), `lowTable` (a 32 cm dining table), `scroll` (Scripture is a book by now).
 - There is no prop card for a fruit, a branch, a parchment leaf, a writing table or a fourth-century lamp, and no set
   card for a garden or a study: the object cards above stand in for them.
+
+## Changed on 2026-12-27, after the blind review of draft 2 (this beats the lines above where they differ)
+
+- **St Basil's seat.** A plain wooden bench, not a stool: on the stool he read as standing in a nightgown behind a high
+  table. He sits with bent knees, one long cream garment to the shins, shoes flat on the floor. The table top is 0.56 m.
+- **St Basil's lamp.** A small plain CLAY oil lamp on a low block, not the bronze lamp on a stand. Our likeliest choice:
+  the mould-made clay lamp is the everyday lamp of the 4th century East; a bronze lamp on a stand is also true to the
+  period but drew the eye from his face. One flame, at the nozzle.
+- **The shade over the page (shots 27 and 28).** His own left arm with sleeve and hand, not an unseen thing: it draws back
+  on "sight" and returns on "gone".
+- **The tunics of Genesis 3:21.** Tan dressed hide (#BD9C6A), not cream.
+- **The cover line.** Adam and Eve are shown from the upper chest up (Eve: shoulders and collarbones only); the close shot
+  of Eve at 3.7 s keeps its cover just under her chin.

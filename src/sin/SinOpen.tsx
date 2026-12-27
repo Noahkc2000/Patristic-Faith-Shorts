@@ -16,7 +16,7 @@ import {frameExact} from '../engine/camera/CameraStd';
 import type {Cam3} from '../engine/camera/Lens';
 import {drawTrueHand, handGeometry, poseAt, type AnyHandKind, type HandOpts, type HandPose3} from '../characters/HandModel';
 import {CUT, at, tlS, wordsS} from './sinTimes';
-import {BODY, EVE_BODY, EVE_SKIN, EVE_SKIN_SHADE, Eve, FIT, collarY, handAt, rigToPx} from './SinCast';
+import {BODY, EVE_BODY, EVE_SKIN, EVE_SKIN_SHADE, Eve, FIT, handAt, rigToPx} from './SinCast';
 import {BRANCH_TIP, EVE_AT_TREE, FRUIT, Fruit, FruitBranch, INK, LeafCover, OvalLeaf, Rays, SinP3, SinStage, branchPose, c01, ease, gardenLook, lerp, place} from './SinWorld';
 
 /** D (the pick since the coordinator's look of 2026-12-26): frame 0 is the hand and the fruit alone (A's picture, the hand
@@ -159,7 +159,8 @@ export const OpenReach: React.FC<{t: number; v?: OpenV; reach?: number; eyes?: '
       );
     }},
   ];
-  const pe = place(cam, EVE_AT_TREE), line = collarY(pe, EVE_BODY.heightK);
+  // this close shot keeps its cover just under her chin (the draft 2 line): with the lower line of the other shots the rig's own shoulders showed here as ball joints with skin over her hair
+  const pe = place(cam, EVE_AT_TREE), line = pe.y - 446 * pe.scale * EVE_BODY.heightK;
   // the bush: level under her chin, higher and uneven away from her
   const bushTop = (x: number) => line - c01((Math.abs(x - pe.x) - 250) / 190) * (40 + 26 * Math.sin(x * 0.013 + 1));
   // one leaf shaken loose by the branch she brushed: it lets go at 0.95 s and rocks down into the leaves (life between 1 and 2.4 s)
@@ -298,8 +299,7 @@ export const SinOpen: React.FC<{v?: OpenV; sound?: boolean; captions?: boolean}>
     <AbsoluteFill style={{background: '#000'}}>
       {shot}
       <HookHeadline tl={tlS} lines={['WHERE DID SIN', 'COME FROM?']} keyWords={['SIN']} until={CUT[2]} from={90} top={v === 'D' ? 1240 : v === 'A' ? 1290 : 1104} size={80} />
-      {t >= CUT[2] && t < CUT[3] && <VerseCard refText="Genesis 1:31" text={VERY_GOOD} words={wordsS} allLit at={tFall} until={CUT[3]} y={365} />}
-      {captions && <LampCaptions tl={tlS} quiet={[[0, CUT[2] - 0.02], [tFall - 0.12, CUT[3]], [at('sin', 8) - 0.06, at('exactly') - 0.04]]} maxChars={9} fitWidth={760} clearAt={v === 'D' ? [CUT[2], cut2b, CUT[3], CUT[4]] : [CUT[2], CUT[3], CUT[4]]} />}
+      {captions && <LampCaptions tl={tlS} quiet={[[0, CUT[2] - 0.02], [at('sin', 8) - 0.06, at('exactly') - 0.04]]} maxChars={9} fitWidth={760} questionMarks clearAt={v === 'D' ? [CUT[2], cut2b, CUT[3], CUT[4]] : [CUT[2], CUT[3], CUT[4]]} />}
       {sound && <Audio src={staticFile('audio/sin.mp3')} />}
     </AbsoluteFill>
   );
