@@ -5,7 +5,7 @@ Made from `src/data/sin_sound.json` (plan: `src/sin/sinSound.ts`). Remake the so
 
 Level = planned dB under the voice's speech level at the clip's loudest moment, as heard; 4 dB lower when that moment lands on a word. Nobody has listened yet.
 
-**No music yet.** The music service answered "insufficient credits" on 2026-12-26. The brief for it is `docs/sin/score_prompt.txt`.
+**The music** is the third take, `public/sfx_lib/scores/sin_score2_v1.mp3`, laid from 0 (`docs/sin/score_pick.md`). The prompt that made it is `docs/sin/score_prompt_v2.txt`.
 
 ## What carries the film
 
@@ -20,42 +20,35 @@ Level = planned dB under the voice's speech level at the clip's loudest moment, 
 | Heard (s) | Sound | Source recording | Level | Visible action | Action at (s) | Check |
 |---|---|---|---|---|---|---|
 | 6.76 | leaf | leaves rustle 5.wav | -11 | shot 2: one leaf by the still hand turns over | 6.72 |  |
-| 9.70 | drop | splash small 9.wav | -12 | shot 3: the drop let go on "exactly" leaves the bottom of the picture (it never lands in view) | 9.70 | confirm |
 | 9.83 | birdsUp | bushes 12.wav | -13 | shot 4: two birds go up out of the grass | 9.82 |  |
 | 22.53 | oneBird | Pycnonotus_sinensis_call.flac | -15 | shot 8: the tree stands apart; one bird, outside the picture | 22.50 |  |
 | 23.48 | spray | branch moved 5.wav | -11 | shot 9: the hand lets the leafy spray go and it swings back | 23.46 |  |
 | 26.36 | bee | Just Sound Effects, Highlands of Norway: Meadow Pipits, Insects, Wind through Grass.flac | -13 | shot 10: a bee crosses in front of the fruit, right to left | 26.34 |  |
 | 28.71 | shift1 | footstep_grass_002.ogg | -16 | shot 11: Eve's weight moves in the grass; nobody walks | 28.71 |  |
 | 29.54 | shift2 | footstep_grass_003.ogg | -16 | shot 11: Adam leans (his weight moves in the grass) | 29.54 |  |
-| 33.36 | coils | wood bark friction 28.wav | -13 | shot 13: the coils draw together round the branch (scales on bark) | 33.22 | confirm |
-| 34.04 | slide | wood bark friction 15.wav | -13 | shot 13: the head comes down along the bark | 33.88 | confirm |
-| 37.02 | drawBack | wood bark friction 22.wav | -15 | shot 14: the serpent draws back | 36.98 | confirm |
-| 37.56 | handUp | leaves rustle 4.wav | -13 | shot 14: Eve's hand rises out of the leaves | 37.20 | confirm |
-| 38.65 | stem | footstep on branch light.wav | -10 | shot 15: the stem of the fruit gives | 38.65 | confirm |
-| 38.70 | springs | branch moved 3.wav | -13 | shot 15: the branch springs back | 38.65 | confirm |
-| 41.18 | adamHand | leaves rustle 2.wav | -15 | shot 16: Adam's hand comes up out of the leaves | 41.14 | confirm |
-| 42.26 | breathIn | SoundBits_-_Vox_Hominis_-_Human_Effort_V__HMNBrth_Panting_Male_02_04_SNDBTS_VH.flac | -14 | shot 17: Adam breathes in, his mouth opens | 42.25 | confirm |
-| 43.16 | bite | cat eating.wav | -9 | shot 17: one soft bite, on the word "ate" | 43.15 | confirm |
-| 48.96 | run1 | footstep grass and leaves 4.wav | -13 | shot 20: Eve arrives at the fig tree, two quick steps in the grass | 48.96 | confirm |
-| 49.23 | run2 | footstep grass and leaves 5.wav | -13 | shot 20: Eve arrives at the fig tree, two quick steps in the grass | 49.23 | confirm |
-| 49.82 | tear | bushes 13.wav | -10 | shot 20: the fig leaf tears off its branch | 49.82 | confirm |
-| 50.27 | breathEve | SoundBits_-_Vox_Hominis_-_Human_Effort_V__VOXCry_Crying_Female_04_05_SNDBTS_VH.flac | -14 | shot 20: Eve takes a quick breath | 50.24 | confirm |
-| 50.80 | halt1 | footstep grass and leaves 5.wav | -13 | shot 21: a step among the trees | 50.80 | confirm |
-| 51.15 | halt2 | footstep grass and leaves 4.wav | -14 | shot 21: the last step among the trees; then they stop dead | 51.15 | confirm |
-| 51.98 | sinkDown | bushes 9.wav | -13 | shot 21: the two sink down behind the leaves | 51.88 | confirm |
-| 58.36 | flyIn | Just Sound Effects, Highlands of Norway: Meadow Pipits, Insects, Wind through Grass.flac | -13 | shot 24: a fly comes in and settles on the bitten fruit (its hum stops as it lands) | 58.36 | confirm |
-| 59.52 | flyOff | Just Sound Effects, Highlands of Norway: Meadow Pipits, Insects, Wind through Grass.flac | -14 | shot 24: the fly leaves | 59.52 | confirm |
+| 33.37 | coils | wood bark friction 28.wav | -13 | shot 13: the coils draw together round the branch (scales on bark) | 33.37 |  |
+| 33.70 | slide | wood bark friction 15.wav | -13 | shot 13: the head comes down along the bark | 33.70 |  |
+| 37.10 | drawBack | wood bark friction 22.wav | -15 | shot 14: the serpent draws back | 37.10 |  |
+| 37.53 | handUp | leaves rustle 4.wav | -13 | shot 14: Eve's hand rises out of the leaves | 37.53 |  |
+| 38.67 | stem | footstep on branch light.wav | -10 | shot 15: the stem of the fruit gives | 38.67 |  |
+| 38.70 | springs | branch moved 3.wav | -13 | shot 15: the branch springs back | 38.70 |  |
+| 41.37 | adamHand | leaves rustle 2.wav | -15 | shot 16: Adam's hand comes up out of the leaves | 41.37 |  |
+| 43.17 | bite | cat eating.wav | -9 | shot 17: one soft bite, on the word "ate" | 43.17 |  |
+| 49.83 | tear | bushes 13.wav | -10 | shot 20: the fig leaf tears off its branch | 49.83 |  |
+| 50.83 | halt1 | footstep grass and leaves 5.wav | -13 | shot 21: a step among the trees | 50.83 |  |
+| 51.17 | halt2 | footstep grass and leaves 4.wav | -14 | shot 21: the last step among the trees; then they stop dead | 51.17 |  |
+| 52.00 | sinkDown | bushes 9.wav | -13 | shot 21: the two sink down behind the leaves | 52.00 |  |
+| 58.77 | flyIn | Just Sound Effects, Highlands of Norway: Meadow Pipits, Insects, Wind through Grass.flac | -13 | shot 24: a fly comes in and settles on the bitten fruit (its hum stops as it lands) | 58.77 |  |
+| 59.50 | flyOff | Just Sound Effects, Highlands of Norway: Meadow Pipits, Insects, Wind through Grass.flac | -14 | shot 24: the fly leaves | 59.50 |  |
 | 63.53 | writes | Pen Writing 3.wav | -11 | shot 26: his reed pen writes the last letters of a line | 63.52 |  |
 | 64.57 | lidUp | Pen Cap Lines 1.wav | -11.5 | shot 26: the pen draws the upper lid of an eye | 64.56 |  |
 | 65.23 | lidLow | Pen Cap Lines 2.wav | -11 | shot 26: the pen draws the lower lid | 65.22 |  |
 | 65.76 | iris | Pen Cap Lines 1.wav | -11 | shot 27: the pen draws the round of the eye | 65.74 |  |
 | 66.51 | sleeve | clothes ruffle 1.wav | -12 | shot 27: his sleeve comes across the lamp light | 66.48 |  |
 | 69.08 | flutter | match 2.wav | -12 | shot 28: the lamp flame flutters on "sight" | 69.06 |  |
-| 73.91 | dryLeaf | footstep grass and leaves small 3.wav | -13 | shot 30: a dry leaf comes to rest on the ground | 73.90 | confirm |
-| 80.06 | breathOut | SoundBits_-_Vox_Hominis_-_Human_Effort_V__HMNBrth_Panting_Male_02_04_SNDBTS_VH.flac | -15 | shot 32: Adam, his head turned away, breathes out slowly | 80.04 | confirm |
-| 80.99 | crow | Yellowstone_sound_library_-_Common_Raven_-_001.flac | -17 | shot 33: one far crow, outside the picture | 80.96 | confirm |
-| 82.65 | wither1 | fiber bundle moved 2.wav | -15 | shot 33: the cut bough withers; its leaves dry and curl | 80.81 | confirm |
-| 84.12 | wither2 | fiber bundle moved 1.wav | -13 | shot 33: the last leaves of the cut bough curl | 80.81 | confirm |
+| 73.91 | dryLeaf | footstep grass and leaves small 3.wav | -13 | shot 30: a dry leaf comes to rest on the ground | 73.90 |  |
+| 82.10 | wither1 | fiber bundle moved 2.wav | -15 | shot 33: the cut bough withers; its leaves dry and curl | 82.10 |  |
+| 82.90 | wither2 | fiber bundle moved 1.wav | -13 | shot 33: the last leaves of the cut bough curl | 82.90 |  |
 | 84.75 | coming1 | footstep_grass_000.ogg | -16 | shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops | 84.75 |  |
 | 85.30 | coming2 | footstep_grass_001.ogg | -15 | shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops | 85.30 |  |
 | 85.86 | coming3 | footstep_grass_002.ogg | -14 | shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops | 85.86 |  |
@@ -64,11 +57,12 @@ Level = planned dB under the voice's speech level at the clip's loudest moment, 
 | 88.71 | armOut | fronds wiggling around 2.wav | -12 | shot 36: Adam's arm comes out of the fig leaves | 88.67 |  |
 | 90.14 | fingerUp | fronds wiggling around 3.wav | -14 | shot 36: the arm swings on, the finger goes up; the leaves on him move | 90.10 |  |
 | 91.58 | armDown | fronds wiggling around 2.wav | -16 | shot 37: the arm comes down | 91.33 |  |
-| 93.44 | breathShort | SoundBits_-_Vox_Hominis_-_Human_Effort_V__VOXCry_Crying_Female_04_05_SNDBTS_VH.flac | -17 | shot 37: Eve, outside the picture beside him, catches her breath | 93.42 |  |
 | 93.92 | tunics | clothes ruffle 3.wav | -11 | shot 38: their hands lift on to the heavy hide tunics | 93.85 |  |
 | 97.01 | birdAgain | Pycnonotus_sinensis_call.flac | -13 | shot 39: the dark draws back; one bird sings again, outside the picture | 96.98 |  |
 
-"confirm" = the shot was still being changed (or the picture does not show the end of the action): compare the time with the finished picture.
+"confirm" = the shot was still being changed: compare the time with the finished picture. None is left: on 2026-12-26 the cues of shots 13 to 25 and 29 to 33 were set to the finished scene code.
+
+Taken out on 2026-12-26, because the picture does not show them: breathIn (shot 17), run1 and run2 and breathEve (shot 20), breathOut (shot 32), crow (shot 33). The drop of shot 3 was already out.
 
 ## Places (beds)
 
@@ -100,13 +94,13 @@ A room tone made from filtered noise (about -64 dBFS in the premix) runs under e
 | bee-1 | Just Sound Effects, Highlands of Norway: Meadow Pipits, Insects, Wind through Grass.flac | 8.27 | Sonniss: one insect flying past, only its wing tone and overtones kept, slowed to 0.72 |
 | birdcall-1 | Pycnonotus_sinensis_call.flac | 8.74 | CC0 (The Nature Box): one bulbul, one call |
 | bite-1 | cat eating.wav | 13.625 | FilmCow: one real crunch of teeth (stand-in for a man's bite) |
-| breathf-1 | SoundBits_-_Vox_Hominis_-_Human_Effort_V__VOXCry_Crying_Female_04_05_SNDBTS_VH.flac | 0.03 | Sonniss: a woman's quick breath (no voice in it) |
+| breathf-1 | SoundBits_-_Vox_Hominis_-_Human_Effort_V__VOXCry_Crying_Female_04_05_SNDBTS_VH.flac | 0.03 | Sonniss: a woman's quick breath (no voice in it) (not used now) |
 | breathf-2 | SoundBits_-_Vox_Hominis_-_Human_Effort_V__VOXCry_Crying_Female_04_05_SNDBTS_VH.flac | 1.42 | Sonniss: a woman's short breath in |
-| crow-1 | Yellowstone_sound_library_-_Common_Raven_-_001.flac | 7.38 | public domain (US National Park Service): a raven |
-| drop-1 | splash small 9.wav | 0.02 | FilmCow: a very small wet splash on a hard surface |
+| crow-1 | Yellowstone_sound_library_-_Common_Raven_-_001.flac | 7.38 | public domain (US National Park Service): a raven (not used now) |
+| drop-1 | splash small 9.wav | 0.02 | FilmCow: a very small wet splash on a hard surface (not used now) |
 | dryleaf-1 | footstep grass and leaves small 3.wav | 0.035 | FilmCow: one light touch on dry leaves |
 | duck-1 | bushes 9.wav | 0.10 | FilmCow: a body going down into a bush |
-| exhale-1 | SoundBits_-_Vox_Hominis_-_Human_Effort_V__HMNBrth_Panting_Male_02_04_SNDBTS_VH.flac | 5.40 | Sonniss: a man's breath out |
+| exhale-1 | SoundBits_-_Vox_Hominis_-_Human_Effort_V__HMNBrth_Panting_Male_02_04_SNDBTS_VH.flac | 5.40 | Sonniss: a man's breath out (not used now) |
 | figleaf-1 | fronds wiggling around 2.wav | 0.12 | FilmCow: broad leaves moved |
 | figleaf-2 | fronds wiggling around 3.wav | 0.10 | FilmCow |
 | flutter-1 | match 2.wav | 0.78 | FilmCow: a small flame burning |
@@ -115,7 +109,7 @@ A room tone made from filtered noise (about -64 dBFS in the premix) runs under e
 | handleaf-1 | leaves rustle 4.wav | 0.12 | FilmCow |
 | handleaf-2 | leaves rustle 2.wav | 0.12 | FilmCow |
 | hide-1 | clothes ruffle 3.wav | 0.08 | FilmCow: heavy cloth settling |
-| inhale-1 | SoundBits_-_Vox_Hominis_-_Human_Effort_V__HMNBrth_Panting_Male_02_04_SNDBTS_VH.flac | 4.56 | Sonniss: a man's breath in |
+| inhale-1 | SoundBits_-_Vox_Hominis_-_Human_Effort_V__HMNBrth_Panting_Male_02_04_SNDBTS_VH.flac | 4.56 | Sonniss: a man's breath in (not used now) |
 | leafturn-1 | leaves rustle 5.wav | 0.03 | FilmCow: a few leaves moved by hand |
 | penline-1 | Pen Cap Lines 1.wav | 1.23 | CC0 (bb): a dry hard point drawn over paper |
 | penline-2 | Pen Cap Lines 2.wav | 0.74 | CC0 (bb) |
@@ -146,11 +140,9 @@ FilmCow: royalty-free, no credit. Mixkit: free licence, no credit. Sonniss: GDC 
 - **Bee and fly:** the only free insect pass is in a Norwegian meadow recording. Its wing tone was isolated and slowed. The kind of insect is unknown.
 - **The bite:** one crunch of a cat eating, 0.2 s, softened. Not a man biting a fruit.
 - **The serpent:** something dry rubbed on bark. Not a snake.
-- **The far crow:** a raven.
 - **The one bird:** a light-vented bulbul from China, not a bird of the Near East.
 - **The reed pen:** a pen cap drawn over paper, and a modern pen writing.
 - **The lamp flame:** tiny campfire crackles, very quiet; the flutter is a burning match.
 - **The hide tunics:** thick clothes being ruffled.
-- **The drop:** a very small splash on a hard surface.
 - **The withering bough:** a bundle of dry fibres being moved.
 - **The leaf coming to rest:** a light foot on dry leaves.
