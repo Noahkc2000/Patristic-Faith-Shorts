@@ -2212,3 +2212,39 @@ are still alike. Outline needs a pose, a prop and a height, which the look alone
 - A check that names a frame is not yet a fault: the acting engine dips the body 0.1 s before a face change, and the
   walk plan shifts the figure at its first step. Both were in the OLD clip too. Compare with the old clip before repairing.
 - The head row of a child must be framed for a child. A sheet that cuts a chin proves nothing.
+
+## The fast path, and what the sin video taught (2026-12-27)
+
+The owner asked how a video can be done and rendered in 5 to 8 hours; sin took about 19.5 from his recording. His answer
+to the list: "yes write that into the rules". The rule is in `docs/RULES_CURRENT.md`, "Added 2026-12-27: the fast path".
+In short, for every new Christian Short:
+
+- 45 to 60 s, about 18 to 24 shots. Longer only when he asks, and he hears the extra hours first.
+- Say at the idea step what the idea costs to build. Clothed people in a researched place are fast. Unclothed or
+  hand-drawn bodies and new places are slow (sin: most review findings were hand-drawn arms).
+- Look at every shot's still from head to feet BEFORE the first full render.
+- One blind review a video, one fix round, then deliver and name what is left. A second review only when he asks.
+- During fixes render and check only the changed shots as clips. One full render for the file that is delivered.
+- Write the real hours in `docs/<video>/youtube.md`. 5 to 8 hours is the aim, never a promise.
+
+What the sin build taught, each one cost a fix round:
+
+- A cover that ends at the chin reads as a head cut off. Show neck, shoulders and upper chest above the cover line.
+- An arm that is drawn by hand must start at a drawn shoulder and have an elbow (two straight parts, a soft corner).
+  A hand seen alone above a hedge reads as a loose claw; a curved forearm reads as a hose.
+- Every hand rests ON something or does something. Crossed arms with hands in the air failed twice; a self-hug with
+  each hand holding the other upper arm passed.
+- A leaf or grass layer whose count comes from a number that changes with the camera flips by one on some frames, and
+  the whole layer jumps (shimmer). Give it a fixed count, lay it out once a shot, then move it with the camera.
+- After shots are redrawn, check every sound cue against the new picture frame by frame. Sixteen were out of step.
+- A caption page can reverse the meaning: the lone word GOD landed on the shadow labelled SIN, and SO GOD LEFT stood
+  alone. Read every caption page against its picture with the sound off; where a page misleads, quiet the captions
+  there and draw the whole phrase in the shot.
+- Words must agree with the picture's geometry: "turning its back on him" needs the light BEHIND the person.
+- "No hiding" cannot be shown by people sunk in grass. Open sky, a far horizon, lifted faces and arms out in the light.
+- From behind, short hair on the shared rig reads as a blank face under a cap. A named person seen from behind needs
+  hair down to the nape and no jaw line.
+- A shade on skin is the same skin a little darker (hue within 5 degrees). A darkening filter on one hand made it
+  another man's hand.
+- A second blind review after a big fix round found 26 new shared or serious points. Fix rounds make new faults: look
+  at every redrawn shot yourself at full size before a render is spent.
