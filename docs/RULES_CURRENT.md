@@ -106,7 +106,7 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | Topic | Before | Now (this wins) |
 |---|---|---|
 | The owner's notes on a video | read once, worked through from memory; asks were lost or done twice | **Skill owner-brief first**: `python tools/asks.py new <video> --note <file> --final <mp4>` numbers every ask and cuts a strip of frames at each time he names; each ask is closed with a picture as proof; `asks.py check` must PASS; the reply follows `asks.py say` |
-| Who looks at a draft before the owner | the maker, who knows what it is meant to show | **Skill fresh-eyes**: five reviewers who have seen nothing else (`python tools/review_pack.py build / merge / check`, command `/fresh-eyes`); every shared or "must" finding gets a verdict after LOOKING at its picture. Measured on Nicholas: 12 of the 15 faults the owner named were found blind |
+| Who looks at a draft before the owner | the maker, who knows what it is meant to show | **Skill fresh-eyes**: five reviewers who have seen nothing else (`python tools/review_pack.py build / merge / check`, command `/fresh-eyes`); every shared or "must" finding gets a verdict after LOOKING at its picture. Measured on Nicholas: 12 of the 15 faults the owner named were found blind. **One blind review a video** since 2026-12-27 (the fast path, at the end of this page); a second one only when the owner asks |
 | The final gate | the automatic rows | `qa_all.py --final` adds two rows: **asks** (an open ask fails) and **fresh eyes** (an open finding fails; no review at all warns) |
 | Questions to the owner in the middle of work | allowed | **Decide, do it, report the choice.** Still his alone: deleting for good, spending money, posting, accounts, passwords |
 | The automatic hooks on this PC | did not run before 2026-12-24 (they called `python3`) | **They run since 2026-12-24** (the owner's yes; `.claude/settings.json` falls back to `python`). A chat started before that day still has none: there, load skills and run `qa_all.py` by hand |
@@ -468,3 +468,25 @@ Stickman channels the skill loads and its writing rules apply; that channel's ow
 stay until the owner says the new budgets replace them there.
 Honest size: no script has been written under this rule yet. The checker reads 18 kinds of fault; open loops, subtext,
 the reset clock, the mood swings and the loop are read by eye and aloud.
+
+## Added 2026-12-27: the fast path (the owner's yes: "yes write that into the rules")
+
+Why: the sin video took about 19.5 hours from his recording to draft 5 (100 s, 41 shots, unclothed people who needed
+hand-drawn covers and arms, two blind reviews, five full renders). He asked how a video can be done and rendered in 5 to
+8 hours. This is the standing way of working for every NEW Christian Short. 5 to 8 hours from the recording to the
+delivered draft is the AIM, never a promise.
+
+| Topic | Before | Now |
+|---|---|---|
+| Size of a video | whatever the script came to (sin: 100 s, 41 shots) | **45 to 60 s and about 18 to 24 shots.** A longer video only when the owner asks for it, and he is told FIRST about how many hours it adds (roughly: twice the length, twice the time) |
+| Choosing the idea | by the idea lists alone | At the idea step say what the idea costs to BUILD. Fast: clothed people in one of the researched places (house, cave, upper room, shore, synagogue, street, Temple, Golgotha, tomb). Slow: unclothed or hand-drawn bodies, a new place, a new creature. A slow idea is still allowed; the owner is told before the script |
+| Looking before the first full render | the first full draft was the first look | Every shot's STILL is looked at from head to feet (people card, real hands) before the first full render, so body faults are fixed before a render is spent on them |
+| How many blind reviews | one on every draft that goes to him (sin had two) | **ONE blind review a video** (skill fresh-eyes), on the first full draft. Then one fix round on every "must" and every shared finding, then delivery, with what is left open named in the message. A second blind review only when the owner asks. Truth and reverence faults are never left open |
+| Renders during fixes | a full render for every draft | Only the changed shots are rendered again as clips and checked as clips (`qa_flicker.py`, `qa_motion.py`); the whole video is rendered once more only for the file that is delivered. The full check chain runs on that file |
+| The owner's notes | several messages | All notes for a draft in ONE message where he can; the PC stays on, and no other video renders at the same time |
+| Learning the real hours | not written down | The hours from recording to delivery go in the "State of the files" part of `docs/<video>/youtube.md`, so the aim can be checked against what happened |
+
+What does NOT change: section C of `CLAUDE.md`, the opening gate (only VERY ENGAGING is delivered), a failing check is
+fixed and never just listed, the six proofs, the phone check, `qa_all.py --final`.
+Honest size: measured on ONE video. The 5 to 8 hours is a plain guess (6 to 9 hours for a 50 s video in a known place
+with clothed people); no video has been built on this path yet. The first one will show what the real number is.
