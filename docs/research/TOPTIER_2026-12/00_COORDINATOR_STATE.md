@@ -719,3 +719,10 @@ was out of order.
   `docs/sin/build_notes_basil.md`. Nothing of `src/sin/` is committed yet. AFTER THEM: shots 4 to 12 (SinShotsA),
   13 to 25 (SinShotsB, hero and spectacle), 29 to 33 (SinShotsC), 34 to 41 (SinShotsD), SinVideo, sinSound,
   `docs/sin/camera_card.json`, then the draft and every check.
+
+### Sin build: state at the second hand-over of 2026-12-26
+
+- St Basil's room (shots 26 to 28) is DONE and committed: `src/sin/SinBasil.tsx`, export `SinShotsBasil` (takes the video's absolute frame). The coordinator changed the page's writing to thin pen lines and made shot 28's shade lighter (`dark={0.16 + ...}`); shot 28 at the new value has NOT been looked at yet: look at it in the first full draft.
+- The opening (shots 1 to 3) did NOT pass the coordinator's look. Sent back to the main builder with: the hand reads as a wave, a block of hair (owner: never), a blank face, no rays at frame 0, the lower half a dark leaf wall, the branch reading as a second arm, shoulder seams on the bare look.
+- Running now (three helpers, the most allowed): the main builder (cast, world, opening), the builder of `SinShotsA.tsx` (shots 4 to 12), the builder of `SinShotsD.tsx` (shots 34 to 40). Registration holders exist for A, B, C, D (`src/sin/SinRoot<L>.tsx`, included from `src/Root.tsx`).
+- NOT started: `SinShotsB.tsx` (13 to 25: waits for the opening, since shot 15 finishes its reach; holds the hero moment and the one spectacle), `SinShotsC.tsx` (29 to 33), shot 41 (frame 0 again, from the opening), `SinVideo.tsx` (assembly, headline, captions, cards), `sinSound.ts`, `docs/sin/camera_card.json`, the draft, every check, fresh eyes, master, packaging, `docs/sin/asks_v2.md`.
