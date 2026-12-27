@@ -1,7 +1,7 @@
 # Upload pack — sin ("God Made Everything Good. So Who Made Sin?")
 
-File to upload: `out/sin/sin_v1_final_upload.mp4` (written by `python tools/phone_view.py out/sin/sin_v1_final.mp4 --upload`;
-1080×1920, 30 fps, 100.0 s). STATE: filled in when the final exists (see the last section of this page).
+File to upload: `out/sin/sin_v4_final_upload.mp4` (written by `python tools/phone_view.py out/sin/sin_v4_final.mp4 --upload`;
+1080×1920, 30 fps, 100.0 s). STATE: made and checked on 2026-12-27 (see the last section of this page).
 
 ## Title (use the first one)
 1. **God Made Everything Good. So Who Made Sin?** (42 letters) — use this
@@ -43,10 +43,14 @@ It does: "the man has become like one of Us, to know good and evil." Our line is
 The last sentence is a common reading, not a verse; drop it if in doubt.
 
 ## Thumbnail (channel grid / search; the swipe feed shows frame 0)
-NOT BUILT YET (the thumbnail lab runs on the finished video). Three words at most, no Orthodox cross.
-1. **WHO MADE SIN?** the dark fruit on its branch, a hand an inch under it. (the pick: it is the video's own first second)
-2. **GOD MADE THIS?** the long shadow on the pale ground with the word SIN inside it.
-3. **NOT A THING** St. Basil's hand drawing the eye by one lamp.
+BUILT: `out/sin/sin_thumbnail.jpg` (2160 × 3840, under 2 MB; drawn from scene code, `src/sin/SinThumb.tsx`).
+**A TRAP?** over the video's own first second: her hand an inch under the one dark fruit. Two words, no cross.
+`python tools/thumb_lab.py --check` prints PASS (`docs/sin/thumb_check.json`).
+Why not the three ideas planned before the build: the lab failed WHO MADE SIN? and GOD MADE THIS? (they add no word
+the title does not already have, and the second gives the answer away); NOT A THING is the answer itself. A TRAP? is said
+in the video at 26 s and the video answers it ("No.").
+Its warnings, looked at: an object thumbnail has no face (the lab's face moments were weaker pictures); a little busy at
+grid size (the leaves).
 
 ## Upload checklist (the owner ticks these himself; docs/channel/UPLOAD_CHECKLIST.md)
 - [ ] Audience: **No, it's not made for kids**
@@ -62,9 +66,18 @@ Three questions in the first ten seconds, and a length of 100 seconds, about twi
 and the curve at 30 s, 60 s and 90 s with Baptism (35 s, one question).
 
 ## Before the upload, to be read by a person
-- Every verse on screen against a printed NKJV ("It was very good." is a fragment of Genesis 1:31; "You shall surely die."
-  of 2:17).
+- Every verse on screen against a printed NKJV ("You shall surely die." is a fragment of Genesis 2:17; the card "It was
+  very good." was taken off the screen on 2026-12-27, the captions say VERY GOOD under GENESIS).
 - The four Fathers of the ledger's "TO BE CHECKED" list are NOT in the pinned comment, because nobody has read them.
 
-## State of the files
-Filled in when the final exists.
+## State of the files (2026-12-27, draft 4)
+- Final: `out/sin/sin_v4_final.mp4` (100.0 s). Upload this one: `out/sin/sin_v4_final_upload.mp4` (the same picture and sound
+  with the colour labels YouTube asks for; upload check PASS).
+- Subtitles: `out/sin/sin.en.srt` (58 cues).
+- Thumbnail: `out/sin/sin_thumbnail.jpg`.
+- Checks on draft 4: `qa_all.py --final` PASS (warnings only), opening gate PASS (VERY ENGAGING; weakest point: no face
+  until 3.67 s), phone check PASS (0 to fix), six proofs 5 of 6 (hands have a job: WARN, the tool reads the rig's hidden
+  hands), audio PASS (-14.0 LUFS, true peak -1.85 dBTP), phone speaker PASS with one warning (the word "was" at 41.4 s
+  stands 6.9 dB over the effects), blind review: 34 shared findings, each with a verdict (`docs/sin/fresh_eyes_v2.md`).
+- NOT done: nobody has LISTENED to the mix or the music; one voice take, not three; the four Fathers of the ledger's
+  "TO BE CHECKED" list are unread; the verse cards are not yet read against a printed Bible.

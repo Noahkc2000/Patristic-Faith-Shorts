@@ -1,0 +1,73 @@
+{
+ "file": "docs/sin/sin_thumbnail.png",
+ "sha1": "00d61ed0bbf68e695f9180749d0d04e3674f41f2",
+ "bytes": 6163938,
+ "size": [
+  2160,
+  3840
+ ],
+ "time": "2026-12-27T05:14:36",
+ "words": "A TRAP?",
+ "keep": [],
+ "accepted": {},
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 3,
+ "rows": [
+  {
+   "level": "PASS",
+   "code": "K0",
+   "message": "2160 x 3840, 9:16, 5.9 MB"
+  },
+  {
+   "level": "WARN",
+   "code": "K1",
+   "message": "the words given have 5 letters but 3 outlined letters were found in the picture (1 words): is --words right, or is there other lettering in the picture?"
+  },
+  {
+   "level": "PASS",
+   "code": "K1",
+   "message": "2 word(s): A TRAP?"
+  },
+  {
+   "level": "PASS",
+   "code": "K2",
+   "message": "the words add to the title, give no answer and no ending away, no bait (title: \"God Made Everything Good. So Who Made Sin?\")"
+  },
+  {
+   "level": "WARN",
+   "code": "K4",
+   "message": "no face with two open eyes was found (shut eyes, a profile, a back view, or an object thumbnail): the standard asks for one big face with its eyes on the viewer; judge by eye"
+  },
+  {
+   "level": "PASS",
+   "code": "K6a",
+   "message": "face and words are inside YouTube's safe middle (on 1080 x 1920: x 0 to 1080, y 150 to 1770)"
+  },
+  {
+   "level": "PASS",
+   "code": "K6",
+   "message": "nothing is cut or covered on any surface"
+  },
+  {
+   "level": "PASS",
+   "code": "K8",
+   "message": "the words read at a glance on every surface"
+  },
+  {
+   "level": "PASS",
+   "code": "K9",
+   "message": "light: luma 88, range 199"
+  },
+  {
+   "level": "WARN",
+   "code": "K10",
+   "message": "busy: 29 % of the picture is edge at channel-grid size (over 26 %)"
+  },
+  {
+   "level": "PASS",
+   "code": "K12",
+   "message": "no three-bar cross found (one that is shaded, half covered or under about 60 px tall can be missed: look)"
+  }
+ ]
+}
