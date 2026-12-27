@@ -464,7 +464,7 @@ const TableTop: React.FC = () => (
 const HAND_L = 760, HAND_ANG = -128;
 const PenHand: React.FC<{nib: Pt; lift: number}> = ({nib, lift}) => {
   const L = HAND_L, a = (HAND_ANG * Math.PI) / 180;
-  const pose = prep({...TRUE_HANDS.tripod, stock: 1.16, prepared: false});
+  const pose = prep({...TRUE_HANDS.tripod, stock: 1.0, slender: true, prepared: false});
   // where shadows fall (down and to the right: the lamp is beyond the upper left) in the hand's own frame, mirrored for a right hand
   const dn: Pt = [0.6 * Math.cos(a) + 0.8 * Math.sin(a), -(-0.6 * Math.sin(a) + 0.8 * Math.cos(a))];
   const h = drawTrueHand(pose, {skin: SKIN, shade: SKIN_SH, ink: INK, inkW: 7, innerW: 3, L, uid: 'sb27r', flesh: {down: dn, wrist: {back: 0, w: L * 0.17, ink: 7, at: [0, 0]}}}, true, 'r');
