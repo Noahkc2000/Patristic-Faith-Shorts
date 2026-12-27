@@ -510,3 +510,21 @@ From now on a NEW Christian video carries music that people wrote and played, an
 What does NOT change: finished videos keep their music; the sound rules of section C of `CLAUDE.md`; the mix levels.
 Honest size: no video has been scored this way yet. Whether a cut track fits a story as well as a generated one is not
 known until the first one is heard. "Human-made" is each library's own claim; we cannot prove it.
+
+## Added 2026-12-27: the length follows the kind of video, and plain words (the owner)
+
+His words: "i feel like a minute and a half really helps to get the point across and lets you have more time to explain
+things clearly rather than rushing which can confuse viewers" and "dont add to many sayings or try to be fancy in your
+wording that would risk confusing people ... you have an audience of any age and intelligence ... consider making
+scripts this long or even longer in the future it all depends on the type of video, its topic and what you think."
+
+| Topic | Before | Now |
+|---|---|---|
+| Length of a Short | 45 to 60 s for every new video (the script rule of 12-26, the fast path of 12-27) | **The kind of video decides.** A STORY video (a famous story with a hidden detail): 45 to 60 s. An ARGUMENT video (a hard question, a doctrine, a "why"): 75 to 90 s, longer when the topic truly needs it. Never padded, never rushed. The length and its reason are said to him with the script |
+| Words a minute | 155 | 155, unchanged. A longer script is counted the same way (`LENGTH:` in the script header; the checker warns that it is past 60 s, and that warning is expected) |
+| Wording | the script skill's rules | **Plain first.** One idea a sentence. No stacked sayings, no clever turns that need a second hearing. A big word only when it is the exact word, and then the picture or the next sentence makes it clear. A viewer of any age follows it in one hearing |
+| The fast path's hours | 5 to 8 hours as the aim | For a 45 to 60 s video. A 75 to 90 s video is about one and a half times the work: he is told the plain guess with the script |
+
+Honest size: all six measured videos ran 45 to 55 s. Nothing of ours shows yet how a 90 s Short holds; the sin video
+(100 s) and the faith video (about 89 s) are the first two. A longer Short over one minute is blocked by any copyright
+claim, so its music and pictures must have clear rights.
