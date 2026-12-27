@@ -1,6 +1,6 @@
 # Upload pack — sin ("God Made Everything Good. So Who Made Sin?")
 
-File to upload: `out/sin/sin_v4_final_upload.mp4` (written by `python tools/phone_view.py out/sin/sin_v4_final.mp4 --upload`;
+File to upload: `out/sin/sin_v5_final_upload.mp4` (written by `python tools/phone_view.py out/sin/sin_v5_final.mp4 --upload`;
 1080×1920, 30 fps, 100.0 s). STATE: made and checked on 2026-12-27 (see the last section of this page).
 
 ## Title (use the first one)
@@ -70,14 +70,19 @@ and the curve at 30 s, 60 s and 90 s with Baptism (35 s, one question).
   very good." was taken off the screen on 2026-12-27, the captions say VERY GOOD under GENESIS).
 - The four Fathers of the ledger's "TO BE CHECKED" list are NOT in the pinned comment, because nobody has read them.
 
-## State of the files (2026-12-27, draft 4)
-- Final: `out/sin/sin_v4_final.mp4` (100.0 s). Upload this one: `out/sin/sin_v4_final_upload.mp4` (the same picture and sound
+## State of the files (2026-12-27, draft 5: this is the one to upload)
+- Final: `out/sin/sin_v5_final.mp4` (100.0 s). Upload this one: `out/sin/sin_v5_final_upload.mp4` (the same picture and sound
   with the colour labels YouTube asks for; upload check PASS).
-- Subtitles: `out/sin/sin.en.srt` (58 cues).
-- Thumbnail: `out/sin/sin_thumbnail.jpg`.
-- Checks on draft 4: `qa_all.py --final` PASS (warnings only), opening gate PASS (VERY ENGAGING; weakest point: no face
-  until 3.67 s), phone check PASS (0 to fix), six proofs 5 of 6 (hands have a job: WARN, the tool reads the rig's hidden
-  hands), audio PASS (-14.0 LUFS, true peak -1.85 dBTP), phone speaker PASS with one warning (the word "was" at 41.4 s
-  stands 6.9 dB over the effects), blind review: 34 shared findings, each with a verdict (`docs/sin/fresh_eyes_v2.md`).
+- Subtitles: `out/sin/sin.en.srt` (58 cues; the voice did not change). Thumbnail: `out/sin/sin_thumbnail.jpg` (check FRESH).
+- Checks on draft 5: `qa_all.py --final` PASS (no failing row, warnings looked at), opening gate PASS (VERY ENGAGING;
+  weakest point: no face until 3.67 s; one blind viewer of draft 4 called the opening "good", not "very engaging"),
+  phone check PASS (0 to fix), six proofs 5 of 6 (hands have a job: WARN, the tool reads the rig's hidden hands), audio
+  PASS (-14.0 LUFS, true peak -1.85 dBTP), phone speaker PASS with a warning, colour arc PASS, flicker PASS.
+- Blind reviews: draft 2 (34 shared findings, `docs/sin/fresh_eyes_v2.md`) and draft 4 (26 shared or serious findings,
+  `docs/sin/fresh_eyes_v4.md`); every one has a verdict. No blind viewer has seen draft 5.
+- Hours: about 19.5 from the recording (2026-12-26 13:40) to draft 5 (2026-12-27 09:10). Draft 1 came after about 10.
 - NOT done: nobody has LISTENED to the mix or the music; one voice take, not three; the four Fathers of the ledger's
   "TO BE CHECKED" list are unread; the verse cards are not yet read against a printed Bible.
+- Left open on purpose: Adam does not run in behind Eve at 49 s (no room in the frame); St Basil's left forearm is a
+  little short in the wide shot; the two head shadows at 53 to 58 s are soft lobes; Eve's nose changes from a dot to a
+  line once in shot 14 (a full head turn on the shared rig).

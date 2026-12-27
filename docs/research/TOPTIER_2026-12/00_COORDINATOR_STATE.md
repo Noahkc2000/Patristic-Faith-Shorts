@@ -774,3 +774,12 @@ was out of order.
   stills; have the sound cues checked against the new pictures (`src/sin/sinSound.ts`, export, `tools/sfx_sin.py`);
   render draft 5; all checks; verdicts in `fresh_eyes_v4.md`; commit; upload file; update `docs/sin/youtube.md`.
 - Still true: nobody has listened to the mix; one voice take; four Fathers unread; verse cards unread against print.
+
+## Sin build: state on 2026-12-27, about 09:30 (draft 5 done)
+
+- Draft 5 is rendered, checked and sent to the owner as a phone copy: `out/sin/sin_v5_final.mp4`, upload file
+  `out/sin/sin_v5_final_upload.mp4`. Final gate PASS, no failing row. All fixes of round 3 and the re-timed sound are
+  committed and pushed. Every finding of the second blind review has a verdict (`review_pack.py check sin --tag v4` PASS).
+- The owner's yes to the FAST PATH (5 to 8 hours a video as the aim): `docs/RULES_CURRENT.md` (last section),
+  `docs/rules/CORRECTIONS_LOG.md`, `.claude/skills/apostolic-shorts/LESSONS.md` (he approved that file by name).
+- Open for the owner: listen to the mix; upload; numbers after the upload into `docs/sin/stats.json`.
