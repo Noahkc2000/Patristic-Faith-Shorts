@@ -726,3 +726,14 @@ was out of order.
 - The opening (shots 1 to 3) did NOT pass the coordinator's look. Sent back to the main builder with: the hand reads as a wave, a block of hair (owner: never), a blank face, no rays at frame 0, the lower half a dark leaf wall, the branch reading as a second arm, shoulder seams on the bare look.
 - Running now (three helpers, the most allowed): the main builder (cast, world, opening), the builder of `SinShotsA.tsx` (shots 4 to 12), the builder of `SinShotsD.tsx` (shots 34 to 40). Registration holders exist for A, B, C, D (`src/sin/SinRoot<L>.tsx`, included from `src/Root.tsx`).
 - NOT started: `SinShotsB.tsx` (13 to 25: waits for the opening, since shot 15 finishes its reach; holds the hero moment and the one spectacle), `SinShotsC.tsx` (29 to 33), shot 41 (frame 0 again, from the opening), `SinVideo.tsx` (assembly, headline, captions, cards), `sinSound.ts`, `docs/sin/camera_card.json`, the draft, every check, fresh eyes, master, packaging, `docs/sin/asks_v2.md`.
+
+## Sin build: state at the third hand-over of 2026-12-26 (late evening)
+- SAVED: cast, garden, opening as version D (`95d1992`); shots 34 to 40 and `src/data/sin_phones.json` (`e9b88a9`).
+- NOT SAVED YET, on disk: `src/sin/SinVideo.tsx` (the assembly: composition `Sin`, shot 41 = the loop shot, captions from
+  CUT[4]; B and C are `NotYet` slates until their files exist), `SinRootMain.tsx` (registers `Sin`), `SinOpen.tsx`
+  (`swayAt`, `swingAt` exported). They go in together with `SinShotsA.tsx`, because the assembly imports it.
+- The loop join was checked by eye (`out/sin/asm/loop_sheet2.jpg`): the caption "BECAUSE" clears, then the hand comes up.
+- IN WORK by helpers: A second pass (shots 4 to 12, stills to `out/sin/A/v2/`), B (13 to 25, xhigh), C (29 to 33).
+- NEXT: the sound (an Opus-high helper: `src/sin/sinSound.ts`, `tools/sin_sound_export.ts`, `tools/prep_sfx_sin.sh`,
+  `tools/sfx_sin.py`, pattern = baptism; the score by `tools/make_score.py` under the owner's 2026-12-05 standard), then
+  the full draft, every check, the hands sweep, fresh eyes, master, asks v2 and v3, the delivery.
