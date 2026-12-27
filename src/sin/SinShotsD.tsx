@@ -27,7 +27,7 @@ import type {V3} from '../engine/Stylized3DEnvironment';
 import {makePhonemeMouth, type PhoneTrack} from '../engine/face/PhonemeMouth';
 import phonesJson from './sin_phones_D.json';
 import {CUT, at, endOf, shotFrames} from './sinTimes';
-import {ADAM_BODY, Adam, BODY, EVE_BODY, Eve, collarY, eyesY, rigToPx} from './SinCast';
+import {ADAM_BODY, Adam, BODY, EVE_BODY, Eve, FIT, collarY, eyesY, rigToPx} from './SinCast';
 import {FigBushCover, Garden, GroundShadow, HIDE, Rays, SinP3, SinStage, c01, ease, gardenLook, groundH, lerp, mixLook, place, type GardenLook} from './SinWorld';
 
 const FPS = 30;
@@ -175,10 +175,20 @@ const rayWalk = (t: number): {at: Pt; lean: number; k: number; going: number} =>
 type RigX = Record<string, unknown>;
 /** `lookX` / `lookY` in a shot = where the eyes look (the rig's `aim`: x positive = picture right, y negative = up) */
 const eyesOf = (o: RigX): RigX => { const {lookX, lookY, ...r} = o; return lookX !== undefined || lookY !== undefined ? {...r, aim: [lookX ?? 0, lookY ?? 0]} : r; };
+/** THE RIG'S OWN DIP BEFORE A CHANGE OF FACE (coordinator, after builder A measured it): before every later `acting` cue the
+    rig squashes the whole body 2.5 % for 4 frames and lets go in 3. On a whole figure that is nothing; on shot 40's close
+    head it measured 62 px down and back in a quarter of a second, a hiccup exactly where his face is meant to lift. This
+    is the lift in px that takes four fifths of it back, for every later cue in the list. */
+const dipLift = (t: number, acting: unknown, pxPerUnit: number) => {
+  let lift = 0; const list = (Array.isArray(acting) ? acting : []) as [number, string, number?][];
+  for (let i = 1; i < list.length; i++) { const f = t * 30, f0 = list[i][0] * 30; if (f >= f0 - 4 && f < f0 + 3) lift = Math.max(lift, 0.8 * 25 * pxPerUnit * Math.sin((c01(f < f0 ? (f - (f0 - 4)) / 4 : 1 - (f - f0) / 3) * Math.PI) / 2)); }
+  return lift;
+};
+const liftOf = (p: PP, t: number, x: RigX, hk: number) => ((p as {y?: number}).y ?? 0) - dipLift(t, x.acting, ((p as {scale?: number}).scale ?? 1) * FIT * hk);
 const adamAt = (pos: V3, state: 'leaves' | 'tunic', t: number, props: (p: PP) => RigX, o: Partial<SinP3> = {}, wrap?: (p: PP, el: React.ReactNode) => React.ReactNode): SinP3 =>
-  ({id: 'adam', pos, height: 1.8 * ADAM_BODY.heightK, ...o, draw: (p) => { const el = <Adam state={state} {...p} t={t} seed={3} {...eyesOf(props(p))} />; return wrap ? wrap(p, el) : el; }});
+  ({id: 'adam', pos, height: 1.8 * ADAM_BODY.heightK, ...o, draw: (p) => { const x = eyesOf(props(p)), el = <Adam state={state} {...p} y={liftOf(p, t, x, ADAM_BODY.heightK)} t={t} seed={3} {...x} />; return wrap ? wrap(p, el) : el; }});
 const eveAt = (pos: V3, state: 'leaves' | 'tunic', t: number, props: (p: PP) => RigX, o: Partial<SinP3> = {}, wrap?: (p: PP, el: React.ReactNode) => React.ReactNode): SinP3 =>
-  ({id: 'eve', pos, height: 1.8 * EVE_BODY.heightK, ...o, draw: (p) => { const el = <Eve state={state} {...p} t={t} seed={12} {...eyesOf(props(p))} />; return wrap ? wrap(p, el) : el; }});
+  ({id: 'eve', pos, height: 1.8 * EVE_BODY.heightK, ...o, draw: (p) => { const x = eyesOf(props(p)), el = <Eve state={state} {...p} y={liftOf(p, t, x, EVE_BODY.heightK)} t={t} seed={12} {...x} />; return wrap ? wrap(p, el) : el; }});
 /** px per classic rig unit of a figure placed at p */
 const HANG_L: Pt = [-100, -214], HANG_R: Pt = [105, -221];
 const RELAX_L: TH = {kind: 'relaxed', roll: 30}, RELAX_R: TH = {kind: 'relaxed', roll: 18, curl: [4, 8, 12, 18]};

@@ -175,3 +175,6 @@ The other 23 warnings are `WARN COVERED ... a resting hand is out of sight ... i
   In motion it reads as the dark leaving; kept.
 - Still open for the hands sweep on the full draft: Adam's flat hand on the tunic (38) is a little stiff; the elbow of the
   pointing arm (36) is a sharp corner at 90 px.
+- THE RIG'S DIP (found by measuring the clip): at the second `acting` cue of shot 40 the top of Adam's hair went 62 px down
+  in 4 frames and back in 3 (the "M3 camera jitter at 13.5 s" of qa_all). `dipLift` / `liftOf` in `adamAt` and `eveAt` now
+  take four fifths of it back for every later cue of every shot in this file. Measured again on shot 40: 12 px.
