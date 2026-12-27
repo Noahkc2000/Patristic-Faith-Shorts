@@ -16,17 +16,12 @@ import {LampCaptions} from '../engine/words/WordsKit';
 import {CUT, SIN_FRAMES, at, endOf, fr, shotFrames, tlS} from './sinTimes';
 import {HandShot, SinOpen, reachK, swayAt, swingAt} from './SinOpen';
 import {SinShotsA} from './SinShotsA';
+import {B_CUTS, B_QUIET, SinShotsB} from './SinShotsB';
 import {SinShotsBasil} from './SinBasil';
 import {SinShotsC} from './SinShotsC';
 import {SinShotsD} from './SinShotsD';
 
 const FPS = 30;
-/** a group that is not built yet: a plain dark slate that names it (drafts only; the finished video has none) */
-const NotYet: React.FC<{frame: number; from: number; to: number; name: string}> = ({frame, from, to, name}) =>
-  frame >= from && frame < to ? (
-    <AbsoluteFill style={{background: '#14110E', alignItems: 'center', justifyContent: 'center', color: '#8A7A62', fontFamily: 'sans-serif', fontSize: 44}}>{name}: not built yet</AbsoluteFill>
-  ) : null;
-
 /** SHOT 41: the frame-0 picture, 0.97 s before frame 0. The same HandShot with the same numbers as shot 1 in SinOpen.tsx
     (dist 2.3, sy -0.4, rise from reachK): at frame 3000 it IS frame 0. */
 const Shot41: React.FC<{frame: number}> = ({frame}) => {
@@ -41,21 +36,22 @@ const Shot41: React.FC<{frame: number}> = ({frame}) => {
 
 /** seconds with no caption: a card, a key word or the headline already shows the words being said. The opening lays its
     own captions (SinOpen), so the assembly's captions start at CUT[4]. */
-export const QUIET: [number, number][] = [[0, CUT[4]], /* shot 31: the word SIN lies on the ground while it is said */ [CUT[31], at('Not', 75.6) - 0.05], [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
+/** every cut after the opening, and the cut inside shot 19 (Eve alone, then Adam alone) */
+const CLEAR = [...new Set([...CUT.slice(4), ...B_CUTS])].sort((a, b) => a - b);
+export const QUIET: [number, number][] = [[0, CUT[4]], /* shot 31: the word SIN lies on the ground while it is said */ [CUT[31], at('Not', 75.6) - 0.05], /* shots 17 and 21: the cards NOT DECEIVED and NOT ASHAMED say the voice's words */ ...B_QUIET, [endOf('because...', 98.87) - 0.08, SIN_FRAMES / FPS + 1]];
 
 export const SinVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({captions = true, sound = true}) => {
   const frame = useCurrentFrame(), open = frame < fr(CUT[4]);
-  const B = shotFrames(13)[0], B1 = shotFrames(25)[1];
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {open && <SinOpen v="D" sound={false} captions={captions} />}
       <SinShotsA frame={frame} />
-      <NotYet frame={frame} from={B} to={B1} name="shots 13 to 25" />
+      <SinShotsB frame={frame} />
       <SinShotsBasil frame={frame} />
       <SinShotsC frame={frame} />
       <SinShotsD frame={frame} />
       <Shot41 frame={frame} />
-      {captions && !open && <LampCaptions tl={tlS} quiet={QUIET} maxChars={9} fitWidth={760} clearAt={CUT.slice(4)} />}
+      {captions && !open && <LampCaptions tl={tlS} quiet={QUIET} maxChars={9} fitWidth={760} clearAt={CLEAR} />}
       {sound && <Audio src={staticFile('audio/sin.mp3')} />}
     </AbsoluteFill>
   );
