@@ -166,7 +166,7 @@
    "t": 41.36666666666667,
    "slot": "handleaf",
    "n": 2,
-   "db": 15,
+   "db": 20,
    "dur": 0.6,
    "fo": 0.25,
    "seen": "shot 16: Adam's hand comes up out of the leaves"
@@ -356,7 +356,7 @@
    "slot": "wither",
    "n": 2,
    "from": 0.42,
-   "db": 13,
+   "db": 18,
    "dur": 0.35,
    "fi": 0.04,
    "fo": 0.12,

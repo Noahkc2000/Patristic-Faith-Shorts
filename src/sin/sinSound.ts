@@ -111,7 +111,7 @@ const CUES: Cue[] = [
   {id: 'handUp', at: T_HAND_E, t: T_HAND_E, slot: 'handleaf', n: 1, db: 13, dur: 0.6, fi: 0.05, fo: 0.25, seen: "shot 14: Eve's hand rises out of the leaves"},
   {id: 'stem', at: T_STEM, t: T_STEM, slot: 'snap', db: 10, dur: 0.15, fi: 0.003, fo: 0.06, seen: 'shot 15: the stem of the fruit gives'},
   {id: 'springs', at: T_STEM + 1 / 30, t: T_STEM + 1 / 30, slot: 'spring', db: 13, dur: 0.6, fo: 0.3, seen: 'shot 15: the branch springs back'},
-  {id: 'adamHand', at: T_HAND_A, t: T_HAND_A, slot: 'handleaf', n: 2, db: 15, dur: 0.6, fo: 0.25, seen: "shot 16: Adam's hand comes up out of the leaves"},
+  {id: 'adamHand', at: T_HAND_A, t: T_HAND_A, slot: 'handleaf', n: 2, db: 20, dur: 0.6, fo: 0.25, seen: "shot 16: Adam's hand comes up out of the leaves"},
   // no breath in shot 17: Adam's mouth stays shut, his shoulders are under the leaves, and at the wind-up only the fruit sinks and his head turns; nothing in the picture reads as a breath
   {id: 'bite', at: frame(CUT[17] + 1.52), t: frame(T_BITE), slot: 'bite', db: 9, dur: 0.18, fi: 0.004, fo: 0.08, seen: 'shot 17: one soft bite, on the word "ate"'},
   // shots 20, 21, 24
@@ -134,7 +134,7 @@ const CUES: Cue[] = [
   // no breath in shot 32: Adam's mouth stays shut, his shoulders are under the leaves and his head has already come to rest; nothing in the picture reads as a breath
   // no crow in shot 33: no bird is in the picture, and the birds that stopped on "opened" must stay silent until one sings again in shot 39
   {id: 'wither1', at: T_CURL, t: T_CURL, slot: 'wither', n: 1, db: 15, dur: 0.42, fi: 0.04, fo: 0.2, seen: 'shot 33: the cut bough withers; its leaves dry and curl'},
-  {id: 'wither2', at: T_LAST, t: T_LAST, slot: 'wither', n: 2, from: 0.42, db: 13, dur: 0.35, fi: 0.04, fo: 0.12, seen: 'shot 33: the last leaves of the cut bough curl'},
+  {id: 'wither2', at: T_LAST, t: T_LAST, slot: 'wither', n: 2, from: 0.42, db: 18, dur: 0.35, fi: 0.04, fo: 0.12, seen: 'shot 33: the last leaves of the cut bough curl'},
   // shots 34 to 41: the evening
   ...heard('god').map((t, i): Cue => ({id: `coming${i + 1}`, at: t, t, slot: 'step.grass', n: 1 + (i % 5), db: 16 - i, dur: 0.45, fi: 0.006, fo: 0.2, lp: 2600 + 700 * i, seen: 'shots 34 and 35: the light walks nearer between the trees: unhurried steps in the grass, a little closer each time, until it stops'})),
   {id: 'armOut', at: CUT[36] + 0.04, t: CUT[36] + 0.08, slot: 'figleaf', n: 1, db: 12, dur: 0.65, fo: 0.3, seen: "shot 36: Adam's arm comes out of the fig leaves"},
