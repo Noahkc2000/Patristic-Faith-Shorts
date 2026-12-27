@@ -752,3 +752,25 @@ was out of order.
   in the hard silence. Nobody has listened. `qa_audio.py` and `qa_phone_mix.py` are to be run again on the full draft.
 - Next: review B (hands first), put `SinShotsB` into `SinVideo.tsx`, confirm the cues marked `confirm: true` (the export warns that
   two timing lines of B changed), re-export and re-mix, full draft render, every check, fresh eyes, master under the picture, deliver.
+
+## Sin build: state on 2026-12-27, about 06:00 (after draft 4)
+
+- Draft 4 is rendered, checked and sent to the owner (a phone copy and the thumbnail): `out/sin/sin_v4_final.mp4`,
+  upload file `out/sin/sin_v4_final_upload.mp4`, subtitles `out/sin/sin.en.srt`, thumbnail `out/sin/sin_thumbnail.jpg`
+  (A TRAP?, `src/sin/SinThumb.tsx`). Final gate PASS, opening gate PASS, phone PASS, audio PASS, six proofs 5 of 6.
+  Committed and pushed (the fix round after the first blind review, then the packaging).
+- The first blind review (draft 2): 34 shared findings, every one with a verdict, `docs/sin/fresh_eyes_v2.md`, check PASS.
+- A SECOND blind review ran on draft 4: `docs/sin/fresh_eyes_v4.md`, 123 findings, 26 shared or serious, NO verdict
+  written yet (`python tools/review_pack.py check sin --tag v4` must PASS before the next delivery).
+- Round 3 of fixes is running, one helper a file: B (shots 13 to 25: self-hug in place of crossed arms, Adam's bite and
+  arm, Eve's leaf arm, the serpent after the cut, a real grip, eyes open on "opened", light out on "left", softer
+  shadows), D (34 to 40: open hand in the last shot, the garments GIVEN in shot 38, feet, one bush shadow, low open
+  palm, Eve's edge in shot 37), S (St Basil: skin hue of the shading hand, narrow sleeves, eyes on the page, the shade
+  is the arm's shadow), C (29 to 33: light BEHIND Adam on "turning its back", the phrase NOT A THING / GOD CREATED
+  drawn whole with `C_QUIET`, his own shadow, the verse card out of shot 33), A (4 to 12: NO HIDING in the open with
+  arms in the air, GOD LEFT ONE WAY / TO SAY NO with `A_QUIET`, the low bough on the wide tree), O (`SinCast.tsx`:
+  Adam's back of the head as hair; `SinOpen.tsx`: more life in the hand after 2.0 s, the nose switch, the drop lands).
+- When they report: wire `A_QUIET` and `C_QUIET` into `QUIET` in `src/sin/SinVideo.tsx`; look at every helper's
+  stills; have the sound cues checked against the new pictures (`src/sin/sinSound.ts`, export, `tools/sfx_sin.py`);
+  render draft 5; all checks; verdicts in `fresh_eyes_v4.md`; commit; upload file; update `docs/sin/youtube.md`.
+- Still true: nobody has listened to the mix; one voice take; four Fathers unread; verse cards unread against print.
