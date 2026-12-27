@@ -5,13 +5,13 @@
  "door": "really",
  "form": "claim",
  "guess": "But the Bible teaches faith alone: believing is all that is needed.",
- "crack": "The verse card JAMES 2:24 (ESV) at about 4.3 s, with the whole sentence lit word by word: \"by works and not by faith alone\".",
+ "crack": "The verse card JAMES 2:24 (ESV) at about 4.3 s, with the whole sentence lit word by word: \"justified by works and not by faith alone\".",
  "steps": [
-  "Where did the word \"alone\" in Romans come from? (Luther wrote it into Romans 3:28 in 1522, and he said himself that the Greek does not have it: about 18 to 26 s.)",
-  "Then does Paul disagree with James? (No. Grace is a gift nobody earns, and we are made for good works, Ephesians 2:8-10: about 26 to 33 s.)",
-  "What is wrong with a faith that only believes? (The hungry man is still outside the door, and even the demons believe, James 2:15-19: about 33 to 41 s.)"
+  "Where did \"faith alone\" come from? (Luther wrote the word \"alone\" into Romans 3:28 in 1522, and he said himself that the Greek there does not have it: about 14 to 37 s.)",
+  "Was Paul against James, then? (No. Nobody earns the gift, and God made us for good works, Ephesians 2:8-10: about 37 to 49 s.)",
+  "What is wrong with a faith that only believes? (The hungry man is still outside the shut door, and even the demons believe, James 2:15-19: about 49 to 63 s.)"
  ],
  "last": "Faith that does nothing is a body that doesn't breathe.",
  "loop_tail": "Which is why (three words after the last line; they run straight into line 1: \"Which is why 'faith alone' is in the Bible once.\")",
- "stake": "Millions of Christians were taught that believing is all that is needed, and many of them carry the fear of never being good enough. If James is right, a faith that does nothing is dead, and a hungry man stays out in the rain."
+ "stake": "Many Christians hear that believing is all that is needed, and many of them carry the fear of never being good enough. If James is right, a faith that does nothing is dead, and a hungry man stays out in the rain."
 }

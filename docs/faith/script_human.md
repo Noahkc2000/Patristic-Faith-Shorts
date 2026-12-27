@@ -24,17 +24,17 @@ AUDIO: So where did "faith alone" come from?
 
 [VISUAL: EVIDENCE CARD, the real 1528 portrait of Luther by Cranach, pinned to a dark wooden wall, candle to one side. Label: MARTIN LUTHER, PAINTED 1528.]
 [SFX: Pin pressed into wood, candle hiss]
-AUDIO: In 1522, a monk named Martin Luther was translating the Bible into German.
+AUDIO: In 1522, a monk named Martin Luther was translating the New Testament into German.
 
 [VISUAL: The Wartburg room, winter. A bearded man in a plain dark doublet (he is in hiding, dressed as a knight), seen from behind at a narrow desk, shoulders hunched, one hand pressed flat on his chest. Cold window light, one candle.]
 [SFX: A slow breath, wind at the shutter]
-AUDIO: He'd long carried "an extremely troubled conscience".
+AUDIO: He'd once carried "an extremely troubled conscience".
 
 [VISUAL: His other hand grips the desk edge, knuckles pale. On the wall behind him his own shadow stands taller than he does.]
 [SFX: Wood creaks under the grip]
-AUDIO: He feared he could never do enough to be right with God.
+AUDIO: He was never sure he'd done enough to be right with God.
 
-[VISUAL: Over his shoulder, the Greek page. His finger stops under one line. Label: ROMANS 3:28.]
+[VISUAL: Over his shoulder, the Greek page. His finger stops under one line, and the whole verse shows in English beside it: "justified by faith apart from the deeds of the law". Label: ROMANS 3:28.]
 [SFX: Finger taps paper once]
 AUDIO: Then he reached Paul's line: we're "justified by faith".
 
@@ -44,13 +44,13 @@ AUDIO: He wrote in one extra word. (pause 0.4s) *Alone*.
 
 [VISUAL: EVIDENCE CARD, the real printed page of 1522, Romans 3. A ring of light finds "alleyn durch den glawben". Beside it Paul's Greek line, with no such word.]
 [SFX: Heavy paper laid down]
-AUDIO: Paul's Greek doesn't have that word, and Luther said so himself.
+AUDIO: Paul's Greek doesn't have it there, and Luther said so himself.
 
 [VISUAL: Two old letters side by side on a table, PAUL and JAMES, a hand's width apart.]
 [SFX: Two sheets set down]
 AUDIO: Was Paul against James, then? (pause 0.3s) No.
 
-[VISUAL: Open hands receive a wrapped gift from light above. Label: EPHESIANS 2:8.]
+[VISUAL: Open hands receive a wrapped gift from light above. Label: EPHESIANS 2:8-9.]
 [SFX: Cloth unwraps]
 AUDIO: Paul's point is that nobody earns God's gift.
 
@@ -70,7 +70,7 @@ AUDIO: A hungry man knocks at your door on a cold, wet night.
 [SFX: Door thuds shut, rain muffled]
 AUDIO: You wish him well, and shut the door.
 
-[VISUAL: The shut door from outside. The wet man lowers his hand. Label: JAMES 2:16.]
+[VISUAL: The shut door from outside. The wet man lowers his hand. Label: JAMES 2:16 (ESV wording).]
 [SFX: Rain]
 AUDIO: "What good is that?"
 
@@ -84,7 +84,7 @@ AUDIO: Around 390, John Chrysostom preached it: faith alone isn't "sufficient to
 
 [VISUAL: Back at the Wartburg desk. The bearded man's hand, calmer now, writes a new line. Label: LUTHER, PREFACE TO ROMANS.]
 [SFX: Quill, steady]
-AUDIO: Luther himself wrote it. (pause 0.2s) Real faith never stops doing good.
+AUDIO: Even Luther wrote this. (pause 0.2s) Real faith never stops doing good.
 
 [VISUAL: Low angle, broad rays from above pour over a hillside crowd. Everyone has stopped. No figure in the light.]
 [SFX: HARD SILENCE]
