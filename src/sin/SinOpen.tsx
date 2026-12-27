@@ -37,8 +37,8 @@ export const reachK = (t: number, v: OpenV = 'B') => {
   return 0.58 + 0.42 * (1 - Math.pow(1 - c01(t / T_STOP), 2.2));
 };
 /** the branch she brushed: degrees of sway, dying away (never still before the cut) */
-const swayAt = (t: number) => 4.4 * Math.exp(-Math.max(0, t + 0.2) / 2.4) * Math.sin(6.9 * (t + 0.2) + 0.6) + 0.5 * Math.sin(t * 1.3);
-const swingAt = (t: number) => 10 * Math.exp(-Math.max(0, t + 0.2) / 2.6) * Math.sin(5.4 * (t + 0.2) + 1.9) + 0.8 * Math.sin(t * 1.1 + 1);
+export const swayAt = (t: number) => 4.4 * Math.exp(-Math.max(0, t + 0.2) / 2.4) * Math.sin(6.9 * (t + 0.2) + 0.6) + 0.5 * Math.sin(t * 1.3);
+export const swingAt = (t: number) => 10 * Math.exp(-Math.max(0, t + 0.2) / 2.6) * Math.sin(5.4 * (t + 0.2) + 1.9) + 0.8 * Math.sin(t * 1.1 + 1);
 /** Eve's eye height at the tree (m) */
 const EYE_H = (-BODY.eyes / 400) * EVE_BODY.heightK;
 /** THE FRAME-0 CAMERA: her eyes at y 650, her face centred near x 700, the picture 2.05 m high (px per metre 937: her face
