@@ -737,3 +737,18 @@ was out of order.
 - NEXT: the sound (an Opus-high helper: `src/sin/sinSound.ts`, `tools/sin_sound_export.ts`, `tools/prep_sfx_sin.sh`,
   `tools/sfx_sin.py`, pattern = baptism; the score by `tools/make_score.py` under the owner's 2026-12-05 standard), then
   the full draft, every check, the hands sweep, fresh eyes, master, asks v2 and v3, the delivery.
+
+## Sin build: state at the fourth hand-over of 2026-12-26 (night)
+
+- In the repo and pushed: the opening (version D), shots 4 to 12 (A, second pass), 26 to 28 (St Basil), 29 to 33 (C), 34 to 40 (D),
+  the loop shot 41, the assembly `src/sin/SinVideo.tsx` (composition `Sin`), the mouth track, the sound plan with its scripts,
+  the upload pack `docs/sin/youtube.md`.
+- Still being built: shots 13 to 25 (builder B, files `src/sin/SinShotsB.tsx`, `SinShotsBParts.tsx`, `SinRootB.tsx`,
+  `docs/sin/build_notes_B.md`, not committed). `SinVideo.tsx` draws a "not built yet" slate there.
+- The rig's dip before a later face cue (FacialActingController, "anticipation") is lifted in A, C and D by `dipLift`. Never in the engine.
+- MUSIC: the owner added credit (55,111) and said to go ahead. Three takes were made, about 4,900 credits. The pick is the third,
+  `public/sfx_lib/scores/sin_score2_v1.mp3` (not in git), laid from 0; `docs/sin/score_pick.md` has the table. No more takes without his word.
+- The mix with music: `out/sin/audio/sin_master.wav`, -13.9 LUFS, true peak -1.9 dBTP, the score silent under the first sentence and
+  in the hard silence. Nobody has listened. `qa_audio.py` and `qa_phone_mix.py` are to be run again on the full draft.
+- Next: review B (hands first), put `SinShotsB` into `SinVideo.tsx`, confirm the cues marked `confirm: true` (the export warns that
+  two timing lines of B changed), re-export and re-mix, full draft render, every check, fresh eyes, master under the picture, deliver.
