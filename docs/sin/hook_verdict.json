@@ -4,7 +4,7 @@
   "000f7f7f7f7e0000",
   "000f7f7f7f7f0000",
   "010f7f3f7f7f0000",
-  "010f7f3f7f7f0000"
+  "01070fefffff1000"
  ],
  "happens": "A hand comes up from below toward the one dark fruit on the branch and stops an inch under it.",
  "mover": "Eve's right hand (the forearm follows it in from the right edge)",
@@ -25,7 +25,7 @@
  "unfinished": "the hand has not touched the fruit: will it take it? Whose hand is it? And the question on the screen is not answered",
  "clear": "yes: the hand is whole in frame at both moments, with pale far trees and grass behind it and an inch of clear air between the fingertips and the fruit; nothing crosses it; it rests at x 275 to 515, y 520 to 725, left of the button column and above the caption band. The forearm runs off the right edge on purpose.",
  "beats_best": "Not proven: there is no strip of the Joseph opening in out/qa to put beside it, so this is one judgement. A hand reaching for the fruit in a garden is a picture a stranger names in under a second, the move is large (a third of the frame width) and plainly not finished, and a six-word question sits under it. I think it holds a thumb about as well as the best so far; I cannot say it beats it.",
- "weakest": "No face until the first cut at 3.67 s: for the first shot the viewer has a hand and a fruit, nobody to look at. The picture is calm (greens and gold, no danger in it), so the pull is the known story and the question, not surprise. The thumb stands a little straight.",
+ "weakest": "No face until 3.67 s: for the first two shots the viewer has a hand and a fruit, nobody to look at. The picture is calm (greens and gold, no danger in it), so the pull is the known story and the question, not surprise. The thumb stands a little straight, and the cut-in at 2.04 s shows it larger.",
  "verdict": "VERY ENGAGING",
  "_fields": {
   "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",
@@ -40,6 +40,6 @@
   "weakest": "the weakest thing still in it (there always is one; an empty answer is not honest)",
   "verdict": "VERY ENGAGING | GOOD | NOT YET"
  },
- "_note": "Judged by the coordinator on the re-cut opening (version D: the hand and the fruit first, her face at the first cut) after version B was judged NOT YET by eye: a large blank face, a small hand that read as a wave, half the frame one wall of leaves. Fresh eyes judge this again on the full draft.",
+ "_note": "Judged by the coordinator on the re-cut opening (version D: the hand and the fruit first, her face at the first cut) after version B was judged NOT YET by eye: a large blank face, a small hand that read as a wave, half the frame one wall of leaves. Fresh eyes judge this again on the full draft. Judged again on 2026-12-27 on the second full draft (out/sin/sin_v2_final.mp4): the strip from 0 to 1.9 s is the same picture as before; the only change is a cut-in to the same held hand from close at 2.04 s, after the strip ends. The verdict stands.",
  "mover_look": "colour"
 }
