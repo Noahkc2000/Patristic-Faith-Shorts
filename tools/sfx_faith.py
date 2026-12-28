@@ -111,9 +111,26 @@ def main():
     for t, i in sorted(fx):
         if not keep or t - keep[-1][0] >= 0.12: keep.append([t, i])
     json.dump(keep, open('out/faith_fx_list.json', 'w'))
-    # ---- no music in this draft
-    shutil.copy(f'{OUT}/faith_premix.wav', f'{OUT}/faith_mix.wav'); shutil.copy(f'{OUT}/faith_premix.wav', 'out/faith_stem_premix.wav')
-    sf.write('out/faith_stem_score.wav', np.zeros((N, 2)), SR, subtype='PCM_16')
+    # ---- the music: people-made, cut to the story (the plan and its reasons: src/faith/faithSound.ts, `score`)
+    S = PLAN.get('score'); scored = bool(S) and all(os.path.exists(f"{S['dir']}/{S[k]}") for k in ('full', 'bare'))
+    if scored:
+        src = {k: decode(f"{S['dir']}/{S[k]}") for k in ('full', 'bare')}; m = np.zeros((N, 2))
+        for g in S['segs']:
+            n0, n1 = int(round(g['v0'] * SR)), min(N, int(round(g['v1'] * SR))); t0 = int(round(g['T0'] * SR)); x = src[g['mix']][t0:t0 + n1 - n0].copy()
+            assert len(x) == n1 - n0, 'the track is too short for this piece'
+            fi, fo = int(g['fi'] * SR), int(g['fo'] * SR)
+            # neighbours on the same bars overlap by their fades (a cross-fade); a cut after silence starts at once
+            x[:fi] *= np.sin(np.linspace(0, np.pi / 2, fi))[:, None] ** 2; x[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo))[:, None] ** 2
+            m[n0:n1] += x
+        m *= db(np.interp(TT, [p[0] for p in S['shape']], [p[1] for p in S['shape']]))[:, None] * gate
+        sf.write(f'{OUT}/score_shaped.wav', m, SR, subtype='FLOAT')
+        subprocess.run(['python', 'tools/add_score.py', f'{OUT}/faith_premix.wav', 'public/audio/faith.mp3', f'{OUT}/score_shaped.wav', f'{OUT}/faith_mix.wav',
+                        '--prefix', 'faith', '--db', '-15', '--start-fade', '0.3', '--end-fade', '0.25', '--fast'], check=True)   # 5 dB over the house level: a soft piano under a voice that hardly pauses; measured 21 dB under the voice while he speaks (the floor is 16)
+        print('MUSIC: "Intervention" by Scott Buckley (CC BY 4.0), ' + ', '.join(f"{g['v0']:.2f}-{g['v1']:.2f} {g['mix']} from {g['T0']:.2f}" for g in S['segs']))
+    else:
+        shutil.copy(f'{OUT}/faith_premix.wav', f'{OUT}/faith_mix.wav'); shutil.copy(f'{OUT}/faith_premix.wav', 'out/faith_stem_premix.wav')
+        sf.write('out/faith_stem_score.wav', np.zeros((N, 2)), SR, subtype='PCM_16')
+        print('NO MUSIC: the two track files are not there, so the mix has no music (the score stem is silent)')
     # ---- master: two-pass linear loudness, 48 kHz, exactly DUR
     mix, mst = f'{OUT}/faith_mix.wav', f'{OUT}/faith_master.wav'; ln = 'loudnorm=I=-14:TP=-1.5:LRA=11'
     # the limiter-free headroom: peaks above what linear gain allows are eased first by a soft true-peak limiter on the mix

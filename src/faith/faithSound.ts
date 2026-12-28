@@ -24,6 +24,29 @@ const W = {
 const T_TURN = CUT[26] + 0.97;
 export const hush: [number, number] = [CUT[26], T_TURN];
 
+/* ------------------------------------------------------------------ the music
+   "Intervention" by Scott Buckley (2019), CC BY 4.0, played by people; the owner's yes to the download: 2026-12-28 (docs/faith/music.md).
+   The files stay outside the repo (C:/Users/user/SFX_Library). We cut it to the story ourselves:
+   - nothing under the first sentence; the low opening of the piece comes in after it
+   - the piano melody (track second 18.9) lands on "In 1522", where the answer to "where did 'alone' come from" starts
+   - the rain night plays the mix WITHOUT the melody (same bars, so there is no join to hear): the tune is gone while the man is left outside
+   - the melody is back for the preacher in the morning church
+   - nothing in the hard silence; on the turn the piece jumps to its lift (track second 84.6, a strong note)
+   - when the door shuts the melody goes again, and the piece is cut on the last second, unresolved
+   `v0`/`v1` video seconds, `T0` the track second played at v0, `fi`/`fo` fades in seconds, `shape` a gain ride in dB over video time. */
+const MELODY_IN = 18.9, TRACK_LIFT = 84.6;
+export const score = {
+  dir: 'C:/Users/user/SFX_Library/music_scott_buckley_intervention', full: 'sb_intervention.mp3', bare: 'sb_intervention_nomelody.mp3',
+  segs: [
+    {v0: HOOK_END + 0.12, v1: CUT[18], T0: MELODY_IN - CUT[7] + HOOK_END + 0.12, mix: 'full', fi: 1.4, fo: 0.3},
+    {v0: CUT[18], v1: CUT[23], T0: MELODY_IN - CUT[7] + CUT[18], mix: 'bare', fi: 0.3, fo: 0.3},
+    {v0: CUT[23], v1: hush[0], T0: MELODY_IN - CUT[7] + CUT[23], mix: 'full', fi: 0.3, fo: 0.14},
+    {v0: hush[1], v1: T_SHUT, T0: TRACK_LIFT, mix: 'full', fi: 0.012, fo: 0.2},
+    {v0: T_SHUT, v1: DUR, T0: TRACK_LIFT + T_SHUT - hush[1], mix: 'bare', fi: 0.2, fo: 0.25},
+  ] as {v0: number; v1: number; T0: number; mix: 'full' | 'bare'; fi: number; fo: number}[],
+  shape: [[0, 4], [CUT[7] - 1, 4], [CUT[7] + 1.5, 0], [CUT[18], 0], [CUT[18] + 0.6, -1], [CUT[23], -1], [CUT[23] + 0.6, 0], [hush[0], 0], [hush[1], -2], [T_SHUT, -2], [T_SHUT + 0.5, -3.5], [DUR, -3.5]] as [number, number][],
+};
+
 /** the lines of the shot files these times repeat (a changed line is a warning: look at the cue again) */
 export const MIRRORS: {file: string; line: string}[] = [
   {file: 'src/faith/FaithOpen.tsx', line: 'press = sm(CUT[3] - 0.1, CUT[3] + 0.3, t)'},

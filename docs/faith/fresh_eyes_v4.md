@@ -170,7 +170,7 @@ verdict: FIXED: that shot is replaced (see F3).
 where:   middle left, the fingertip on the page
 what:    In the first frames the fingertip covers the word 'not', the one word the line is about. A viewer who glances sees only 'by faith alone' highlighted until about half a second in.
 picture: open_1.jpg
-verdict: FIXED (draft 7): her LEFT thumb hides "not" through the whole first shot. Her right finger comes back, taps at the thumb twice, then pushes it off the word in the close shot as the voice says "not" (3.4 s). Two fresh looks (drafts 5 and 6) said the word was shown too early, then that nothing drew the eye to the thumb.
+verdict: FIXED (draft 10): her LEFT thumb hides "not" through the whole first shot. Her right finger pushes at it from frame 0 (a red letter shows at 0.3 s and is covered again), comes back and pushes twice more, and wins in the close shot as the voice says "not" (3.4 s). Five fresh looks at the opening alone (drafts 5, 6, 7, 8, 10) each said GOOD and named a weaker second; each was fixed in turn. The last one names the question on screen itself, which is the owner's.
 
 ### F21 | should | seen by 1: stranger | 0.5 s s01
 where:   title, verse and caption together
@@ -182,7 +182,7 @@ verdict: RIGHT: the question, the verse and the caption are the design of frame 
 where:   whole frame, 1.00 s to 2.00 s
 what:    After the finger uncovers 'not' in the first second, the next second and a half is almost a still picture: the same page, with the finger resting on the table. The surprise is over by 1 s and nothing new pulls me on until the cut near 3 s.
 picture: open_2.jpg
-verdict: FIXED (draft 7): her RIGHT index finger runs under "faith alone" while those words are said (a third of the frame in the first second), then goes back to the thumb (1.1 to 1.6 s) and taps at it on "Bible" and on "once".
+verdict: FIXED (draft 10): between the pushes her RIGHT index finger runs under "faith alone" while those words are said (0.5 to 0.9 s, 43 % of the frame width).
 
 ### F23 | should | seen by 1: phone | 2.9 s s02
 where:   top half of the page

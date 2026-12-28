@@ -4,29 +4,29 @@
     "007cfefffe1e0000",
     "007efefffe1e0000",
     "007efefffe000000",
-    "007efefffe200000"
+    "007efefffe3e0000"
   ],
-  "happens": "",
-  "mover": "",
+  "happens": "Her finger pushes at a thumb that lies on one word of the verse; the thumb slips, a red letter shows for a moment (0.3 s), and the thumb shoves back and covers it.",
+  "mover": "her right index finger (the tip joint)",
   "mover_from": [
-    0,
-    0,
-    0,
-    0
+    230,
+    930,
+    420,
+    1120
   ],
   "mover_to": [
-    0,
-    0,
-    0,
-    0
+    700,
+    960,
+    868,
+    1130
   ],
-  "alive": "",
+  "alive": "1.2 to 1.6 s the finger goes back to the thumb; 1.7 to 2.0 s it pushes again and the red letter shows a second time; the thumb shoves back; a third push on \"once\" holds, strained, to the cut",
   "face_change": "",
-  "unfinished": "",
-  "clear": "",
-  "beats_best": "",
-  "weakest": "",
-  "verdict": "",
+  "unfinished": "the word under the thumb: at 1 s it is still covered, and one red letter has been seen",
+  "clear": "Both hands are whole enough to count (the right hand shows five digits), on a pale page in lamp light, between x 0 and 1000 and y 760 to 1500: outside the top bar and the button column. Word captions cross the back of the right hand from 0.1 s.",
+  "beats_best": "No. Joseph opened on a person in danger; this opens on two hands and a page. It is a real, unfinished event, but a quiet one, and five outside reviewers in a row called it GOOD, not VERY ENGAGING.",
+  "weakest": "A stranger who does not care about the topic can still swipe in the first second: the push is small, and the question on screen already says faith alone is not enough, so the hidden word surprises less than it could.",
+  "verdict": "GOOD",
   "_fields": {
     "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",
     "mover": "what moves, e.g. \"the sling stone\"",
