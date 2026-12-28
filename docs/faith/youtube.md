@@ -58,7 +58,12 @@ No. The video says nobody earns God's gift (Ephesians 2:8-9). It says what James
 ```
 
 ## Thumbnail
-NOT MADE YET (`python tools/thumb_lab.py <final.mp4> --name faith` after the final picture).
+`out/faith/thumb/faith_thumb.png` (drawn from the scene code, comp `FaithThumb`, frame 0; `python tools/thumb_lab.py --check` PASS).
+Words: **ONE HIDDEN WORD** (three words, no cross). Picture: the video's own opening, close: her thumb over one word before
+"by faith alone.", a red letter at its edge. The title says the fact; the thumbnail asks which word.
+Compared with: the same moment seen wider (the words lay over the verse: refused), and the lab's three moments (a calm
+face of the preacher, twice, and the bread in the rain: none shows the question). Frame 1 of the comp keeps the wide option.
+If no thumbnail is uploaded, the cover frame to tap in the app is 1:09.3 (`docs/faith/thumb_lab.md`).
 
 ## Upload checklist (the owner ticks these himself; docs/channel/UPLOAD_CHECKLIST.md)
 - [ ] Audience: **No, it's not made for kids**

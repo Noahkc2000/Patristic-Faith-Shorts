@@ -1,0 +1,78 @@
+{
+ "file": "out/faith/thumb/faith_thumb.png",
+ "sha1": "c3ab9a25f3198f5b0a748d0a0e89f67919ed9653",
+ "bytes": 1615312,
+ "size": [
+  1080,
+  1920
+ ],
+ "time": "2026-12-28T14:51:35",
+ "words": "NOT MADE YET",
+ "keep": [],
+ "accepted": {},
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 6,
+ "rows": [
+  {
+   "level": "WARN",
+   "code": "K0",
+   "message": "the picture is 1080 x 1920: YouTube recommends 2160 x 3840: render the still at double size"
+  },
+  {
+   "level": "WARN",
+   "code": "K1",
+   "message": "the words given have 10 letters but 13 outlined letters were found in the picture (3 words): is --words right, or is there other lettering in the picture?"
+  },
+  {
+   "level": "PASS",
+   "code": "K1",
+   "message": "3 word(s): NOT MADE YET"
+  },
+  {
+   "level": "PASS",
+   "code": "K2",
+   "message": "the words add to the title, give no answer and no ending away, no bait (title: \"The Bible Says \"Faith Alone\" Only Once\")"
+  },
+  {
+   "level": "WARN",
+   "code": "K4",
+   "message": "no face with two open eyes was found (shut eyes, a profile, a back view, or an object thumbnail): the standard asks for one big face with its eyes on the viewer; judge by eye"
+  },
+  {
+   "level": "PASS",
+   "code": "K6a",
+   "message": "face and words are inside YouTube's safe middle (on 1080 x 1920: x 0 to 1080, y 150 to 1770)"
+  },
+  {
+   "level": "WARN",
+   "code": "K8",
+   "message": "Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC): line 1 of 2 (the smallest) has capitals 0.28 degrees high (1.6 mm): readable, but not at a glance (0.33)"
+  },
+  {
+   "level": "WARN",
+   "code": "K8",
+   "message": "Computer, beside a long video and on a channel's Home tab: line 1 of 2 (the smallest) has capitals 0.25 degrees high (2.6 mm): under 0.27 it cannot be read without stopping"
+  },
+  {
+   "level": "PASS",
+   "code": "K6",
+   "message": "nothing is cut or covered on any surface"
+  },
+  {
+   "level": "PASS",
+   "code": "K9",
+   "message": "light: luma 106, range 238"
+  },
+  {
+   "level": "WARN",
+   "code": "K10",
+   "message": "busy: 29 % of the picture is edge at channel-grid size (over 26 %)"
+  },
+  {
+   "level": "PASS",
+   "code": "K12",
+   "message": "no three-bar cross found (one that is shaded, half covered or under about 60 px tall can be missed: look)"
+  }
+ ]
+}

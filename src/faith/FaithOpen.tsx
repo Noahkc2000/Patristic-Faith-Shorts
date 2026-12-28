@@ -111,7 +111,7 @@ const T_NOT = at('not in front', 3);
 const TWO_K = 2.0, TWO_BACK = 150;
 /** from close beside NOT, along the line: NOT is the nearest, biggest and sharpest word, and the whole line runs away from it inside x 90 to 990 */
 const camTwo = (t: number): PlaneCam => ({look: [BIBLE.x, LINE4], to: [112, 826], s: 0.86 + 0.012 * c01((t - CUT[2]) / 2), rx: 12, ry: 33, rz: -0.8, d: 1500});
-const ShotTwo: React.FC<{t: number}> = ({t}) => {
+export const ShotTwo: React.FC<{t: number}> = ({t}) => {
   const ok = useFaithFonts();
   if (!ok) return null;
   const cam = camTwo(t), W = verseWords(), nm = planePoint(cam, wordPoint(W, V24.not, 0.5, -0.2)), hit = c01(1 - Math.abs(t - T_NOT) / 0.16);
