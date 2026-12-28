@@ -5,8 +5,8 @@ session that also finished the faith video. The owner's words for this run: "Wor
 is new after each stage."
 
 ## Stages
-- A0 audit: RUNNING (helpers write `raw/A0_owner_words.md`, `raw/A0_strangers_and_curves.md`; the audit itself is `00_AUDIT.md`)
-- A1 research: one helper started early (`raw/R1_learning_and_story.md`); the rest after A0
+- A0 audit: DONE 2026-12-28 (`00_AUDIT.md`; raw tables in `raw/`). 318 misses, sixteen kinds, the plan is the hole.
+- A1 research: three helpers write `raw/R1_learning_and_story.md`, `raw/R2_comparisons_and_definitions.md`, `raw/R3_depiction_and_craft.md`; then Claude writes `01_RESEARCH.md` and `02_LAWS.md`. The score tool's build spec is `raw/A3_SPEC.md`.
 - A2 skill, A3 score tool, A4 calibration, A5 wiring, A6 proof: not started
 - B0 to B3 (camera): not started
 
