@@ -30,7 +30,10 @@ row a beat: flags, what the strangers said, the smallest fix), then the QUALITY 
 92 or more = CLEAR TO ANYONE. With no strangers the score is PROVISIONAL and can never pass. Exit 1 unless it passes.
 
 Options: --script <txt|md>  --words <json>  --sheet <clarity.json>  --plan <clarity_plan.json>  --answers <dir>
-         --probe <json>  --weights <json>  --no-guard  --json  --map  --say
+         --probe <json>  --weights <json>  --no-guard  --json  --map  --say  --log  --no-save
+
+Every run on a video's own files writes docs/<video>/clarity/result_<stage>.json (the checklist, the script gate and
+qa_all read it). --log also writes the row in docs/clarity_log.md. --say prints the one line for the delivery message.
 
 HONEST LIMITS
 - The counted part reads what the plan SAYS is in the picture. A plan that lies passes. The strangers and your eye catch that.
@@ -1239,6 +1242,52 @@ def as_json(d, r):
                 guard=[dict(name=n, ok=ok, note=note) for n, ok, note in r.guard])
 
 
+def weakest_line(r):
+    wk = r.weakest
+    if not wk:
+        return ''
+    return wk[1].lower() + (f' ({wk[7][0]})' if wk[7] else '')
+
+
+def save_result(d, r, a):
+    """Writes docs/<video>/clarity/result_<stage>.json (read by the checklist, the script gate and qa_all) and, with --log,
+    a row in docs/clarity_log.md. Not written when another script or sheet was passed in (a calibration run)."""
+    import datetime
+    if a.get('script') or a.get('sheet') or a.get('weights') or a.get('no_save') or d.video == 'selftest':
+        return None
+    out = os.path.join(ROOT, 'docs', d.video, 'clarity')
+    os.makedirs(out, exist_ok=True)
+    j = as_json(d, r)
+    j['weakest'] = weakest_line(r)
+    j['date'] = datetime.date.today().isoformat()
+    j['verdict'] = ('CLEAR TO ANYONE' if r.passed and r.score >= CLEAR_MARK else 'PASS' if r.passed else
+                    'PROVISIONAL' if not r.have_strangers else 'NOT YET')
+    p = os.path.join(out, f'result_{d.stage}.json')
+    with open(p, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(j, f, ensure_ascii=False, indent=1)
+    if a.get('log'):
+        lp = os.path.join(ROOT, 'docs', 'clarity_log.md')
+        head = ['# Clarity log', '',
+                'One row a video and stage, written by `python tools/qa_clarity.py <stage> <video> --log`. The last column is filled by hand',
+                'after the upload (stayed to watch, from `docs/<video>/stats.json`). The score has NOT been shown to predict it: this page is how we find out.', '',
+                '| Date | Video | Stage | Score | Verdict | Gates | Weakest point | Stayed to watch |', '|---|---|---|---|---|---|---|---|']
+        rows = []
+        if os.path.exists(lp):
+            for ln in open(lp, encoding='utf-8').read().splitlines():
+                if ln.startswith('| ') and not ln.startswith('| Date') and not ln.startswith('|---'):
+                    rows.append(ln)
+        keep, stayed = [], ''
+        for ln in rows:
+            c = [x.strip() for x in ln.strip('|').split('|')]
+            if len(c) >= 8 and c[1] == d.video and c[2] == d.stage:
+                stayed = c[7]; continue
+            keep.append(ln)
+        keep.append(f"| {j['date']} | {d.video} | {d.stage} | {r.score} | {j['verdict']} | {len(r.gates)} | {j['weakest'].replace('|', '/')[:110]} | {stayed} |")
+        with open(lp, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('\n'.join(head + keep) + '\n')
+    return p
+
+
 # ------------------------------------------------------------------------------------------------ template and packs
 def cmd_template(video, a):
     base = os.path.join(ROOT, 'docs', video)
@@ -1650,7 +1699,7 @@ def self_test():
 def parse_args(argv):
     a = {}
     pos = []
-    flags = {'--no-guard': 'no_guard', '--json': 'json', '--map': 'map', '--map-all': 'map_all', '--say': 'say'}
+    flags = {'--no-guard': 'no_guard', '--json': 'json', '--map': 'map', '--map-all': 'map_all', '--say': 'say', '--log': 'log', '--no-save': 'no_save'}
     vals = {'--script': 'script', '--words': 'words', '--sheet': 'sheet', '--plan': 'plan', '--answers': 'answers', '--probe': 'probe',
             '--weights': 'weights', '--mp4': 'mp4', '--tag': 'tag', '--name': 'name'}
     i = 0
@@ -1690,6 +1739,7 @@ def main():
             sys.exit('which video? python tools/qa_clarity.py %s <video>' % cmd)
         d = load(video, a, cmd)
         r = run(d, a)
+        save_result(d, r, a)
         if a.get('json'):
             print(json.dumps(as_json(d, r), ensure_ascii=False, indent=1))
         else:

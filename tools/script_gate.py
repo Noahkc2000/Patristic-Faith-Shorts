@@ -17,6 +17,7 @@ Then it prints the block to show the owner, one line an aim, each with its evide
   3 EDUCATED, CLEARLY           every why said back by the cold reader; no line where they were lost; claims at 100
   4 THE OWNER'S PERSPECTIVE     cannot be measured: the block prints the message line for the owner to read
 A missing file is printed as NOT DONE (never as a pass). Exit 1 when a check that ran has failed or a file is missing."""
+import json
 import glob, os, re, subprocess, sys
 
 try: sys.stdout.reconfigure(encoding='utf-8')
@@ -66,7 +67,25 @@ if __name__ == '__main__':
         rc, out = run(['tools/cold_reader.py', 'score', f'{d}/intent.json', reads[-1], '--say']); r_line = last(r'^COLD READER: .*$', out); r_ok = rc == 0; bad += not r_ok
         r_msg = last(r"^the reader's message:\s+(.*)$", out); i_msg = last(r'^the intended message:\s+(.*)$', out)
         lost = re.findall(r'^FAIL\s+LOST\s+.*?: "(.*)"$', out, re.M); r_fail = re.findall(r'^FAIL\s+(\w+)', out, re.M)
+    elif glob.glob(os.path.join(ROOT, d, 'clarity', 'answers_script_*.json')):     # 2026-12-28: the clarity score's listening strangers are the cold read
+        r_line, r_ok, r_msg, i_msg, lost, r_fail = 'covered by the clarity score: its listening strangers are the cold read (see the clarity line)', None, '', '', [], []
     else: r_line, r_ok, r_msg, i_msg, lost, r_fail = f'NOT DONE: needs {d}/intent.json and a cold read ({d}/cold_read_1.json)', None, '', '', [], []; bad += 1
+    # clarity score (2026-12-28, skill clarity-master): read from the result files tools/qa_clarity.py writes; never re-run here
+    k_bits, k_bad = [], 0
+    recorded = ex(f'src/data/{v}_words.json')          # a voice that is already recorded: the score is shown, not asked for
+    for stage in ('script', 'plan'):
+        rp = os.path.join(ROOT, d, 'clarity', f'result_{stage}.json')
+        if os.path.exists(rp):
+            try:
+                kj = json.load(open(rp, encoding='utf-8'))
+                k_bits.append(f"{stage} {kj.get('score')}/100 {kj.get('verdict', '')}" + (f" ({len(kj['gates'])} gate(s))" if kj.get('gates') else '') + (f", weakest: {kj.get('weakest')}" if kj.get('weakest') else ''))
+                k_bad += (not kj.get('passed')) and not recorded
+            except Exception:
+                k_bits.append(f'{stage}: the result file could not be read'); k_bad += not recorded
+        else:
+            k_bits.append(f'{stage}: NOT DONE (python tools/qa_clarity.py {stage} {v})'); k_bad += not recorded
+    k_line = ' · '.join(k_bits) + ('   (voice already recorded: shown, not asked for)' if recorded else '')
+    bad += k_bad
     # pictures
     board = next((p for p in (f'{d}/board.json', f'{d}/animatic.json') if ex(p)), None)
     if board:
@@ -79,6 +98,7 @@ if __name__ == '__main__':
     print(f'  structure        {s_line}' + (f'   ({", ".join(warns)})' if warns else ''))
     print(f'  claims           {c_line}')
     print(f'  cold reader      {r_line}' + (f'   (read {len(reads)} of {len(reads)})' if reads else ''))
+    print(f'  clarity score    {k_line}')
     print(f'  pictures         {b_line}')
     print()
     print('THE FOUR AIMS')

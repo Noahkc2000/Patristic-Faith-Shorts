@@ -275,6 +275,18 @@ if mode == 'final' and christian:
     else:
         rows.append(('fresh eyes', 'WARN', 'no blind review of this draft (skill fresh-eyes: python tools/review_pack.py build ...)'))
         problems.append('[fresh eyes] WARN no independent review of this draft: /fresh-eyes before the owner sees it')
+    # THE CLARITY SCORE on the draft (2026-12-28, skill clarity-master). Asked of a video that has a meaning sheet
+    # (docs/<video>/clarity.json); a video made before the score is a WARN, as with fresh eyes. The strangers must have
+    # read the draft pack first: a score with no strangers is provisional and FAILS here.
+    if os.path.exists(f'docs/{name}/clarity.json'):
+        cmd = ['tools/qa_clarity.py', 'draft', name, '--say', '--log'] + (['--probe', f'out/qa/{a.comp}_probe.json'] if os.path.exists(f'out/qa/{a.comp}_probe.json') else [])
+        r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', env={**os.environ, 'PYTHONUTF8': '1'})
+        said = ([l for l in (r.stdout or '').splitlines() if l.startswith('CLARITY:')] or [((r.stderr or r.stdout or '').strip().splitlines() or ['the clarity score did not run'])[-1]])[-1]
+        rows.append(('clarity', 'PASS' if r.returncode == 0 else 'FAIL', said[:150]))
+        if r.returncode != 0: problems.append(f'[clarity] {said[:200]}: open the map (python tools/qa_clarity.py draft {name}) and fix with the repair ladder; a provisional score needs its strangers')
+    else:
+        rows.append(('clarity', 'WARN', f'no clarity score for this video (skill clarity-master: python tools/qa_clarity.py template {name})'))
+        problems.append('[clarity] WARN no clarity score: a new video needs docs/<video>/clarity.json and the three checks')
 log.close()
 
 print(f'QA {mode.upper()} · {v} · {dur:.1f} s{" · STICKMAN" if stick else ""}{" · words " + words if words else ""}')

@@ -23,6 +23,8 @@ STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no sc
 #                  story:<video> (the beat sheet PASSES tools/qa_story.py: a file alone is not enough)
 #                  pick:<video>  (the beat sheet's PIC lines PASS tools/picture_pick.py check, and every beat has one)
 #                  camplan:<video> (docs/<video>/camera_plan.json PASSES tools/camera_pick.py check: a file alone is not enough)
+#                  clarity:<stage>:<video> (the clarity score of that stage PASSED: docs/<video>/clarity/result_<stage>.json, written by
+#                  tools/qa_clarity.py; a provisional score, one with no strangers, is not a pass)
 # required:        True | False (only if the video has that thing) | 'grep:...' (required only where that is found: a step that is newer than
 #                  the finished videos is asked of the new ones and stays "not used" on the old ones)
 PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
@@ -48,8 +50,12 @@ STEPS = [
      '85 or more, no FAIL; the answer is the LAST line; no second question in the last 12 seconds; the narration file is written from the beat sheet (python tools/qa_story.py {v} --vo --out voiceover/scripts/{v}.txt)'),
     ('script', 'A4W', 'A want and a stake; a hands column and a face column', 'retention-script (2026-12-21 section), apostolic-shorts (SIX_PROOFS)', 'write want: and stake: lines and the two columns in docs/{v}/script.md',
      ['grep:docs/{v}/*.md::(?i)\\bwant\\b.*:', 'grep:docs/{v}/*.md::(?i)\\bstake'], False, 'who wants what and what is lost if they fail, known by about 8 s; what the main person\'s hands do in every shot; the five decisions of the people card, part 1 (animation-physics references/PEOPLE_CARD.md)'),
-    ('script', 'A5', 'A stranger hears it once (cold reader)', 'retention-script (cold reader section)', 'python tools/cold_reader.py template|prompt|score', ['file:docs/{v}/intent.json', 'file:docs/{v}/cold_read_*.json'], True,
-     'write intent.json FIRST; fix every line where the reader was lost; a new reader each time'),
+    ('script', 'A5', 'A stranger hears it once (cold reader)', 'retention-script (cold reader section)', 'python tools/cold_reader.py template|prompt|score', ['any:docs/{v}/intent.json|docs/{v}/clarity.json', 'any:docs/{v}/cold_read_*.json|docs/{v}/clarity/answers_script_*.json'], True,
+     'write intent.json FIRST; fix every line where the reader was lost; a new reader each time. Since 2026-12-28 the three listening strangers of step A5C are the cold read for a new video: this step is met by either'),
+    ('script', 'A5C', 'Clarity on the SCRIPT: the score out of 100, with three strangers who only hear it (2026-12-28)', 'clarity-master',
+     'python tools/qa_clarity.py template {v}, fill docs/{v}/clarity.json; python tools/qa_clarity.py script {v}; fix the map; python tools/qa_clarity.py pack script {v}; three fresh readers; then script {v} --log',
+     ['file:docs/{v}/clarity.json', 'clarity:script:{v}'], True,
+     '85 or more and no hard gate, BEFORE the voice is recorded. Write the meaning sheet before any stranger reads. A score with no strangers is provisional, never a pass. After a fix: new strangers, and the quality guard still passes. Never skipped on the fast path'),
     ('script', 'A6', 'The first 7 seconds: plan and score', 'HOOK_MASTER_SKILL.md, swipe-stopper (PLAYBOOK_0_7S + FIRST_2_DEVICES: the gap, the event, the device)', 'python tools/pick_opener.py --type <type> --devices --family <family>  ·  python tools/hook_scorecard.py --script voiceover/scripts/{v}.txt --plan docs/{v}/hook_plan.json', ['file:docs/{v}/hook_plan.json'], True,
      'print the [3-SECOND HOOK AUDIT]; 85 or more AND gate G1 PASS (a question on screen, or a gap word heard by 2 s); the plan names its "question" and its "device" (never label-on-a-pose); the 1-second beat is an EVENT, with the subject and what acts on it whole in frame'),
     ('script', 'A7', 'Five first frames, one pick, one prediction', 'swipe-stopper (hook lab section)', 'python tools/hook_lab.py {v} --log', ['file:docs/{v}/hook_lab.json', 'file:docs/{v}/hook_lab.md', 'row:docs/opener_log.md::{v}'], True,
@@ -63,6 +69,10 @@ STEPS = [
      'no FAIL; keep every version; transitions are planned here'),
     ('plan', 'B2', 'A picture for every line (more than one kind)', 'creative-visuals, shot-design (VISUAL_STORYTELLING)', 'python tools/picture_board.py check docs/{v}/animatic.json', ['file:docs/{v}/animatic.json'], True,
      'four rungs or more, three not literal, a proof by 7 s'),
+    ('plan', 'B2C', 'Clarity on the PLAN: every line beside its picture (2026-12-28)', 'clarity-master (DEPICTION, WORDS_AND_PICTURES)',
+     'fill docs/{v}/clarity_plan.json (says / shows / labels / people / place / when / device); python tools/qa_clarity.py plan {v}; python tools/qa_clarity.py pack plan {v}; three fresh readers; then plan {v} --log',
+     ['file:docs/{v}/clarity_plan.json', 'clarity:plan:{v}'], True,
+     '85 or more and no hard gate, BEFORE any scene code. Four in ten of our recorded clarity misses were picture faults, and nothing checked the plan. The answer line and the turn: their picture shows that sentence. Never skipped on the fast path'),
     ('plan', 'B2P', 'Picture options from the bank, one choice written in every beat', 'creative-visuals (the picture bank), christian-storytelling-master, shot-design', 'python tools/picture_pick.py for "<the line>" --video {v}; write PIC: <id> (or PIC: literal) in the beat; python tools/picture_pick.py check docs/{v}/beats.md', ['pick:{v}'], PICTURE_BANK,
      'opt-in: asked only where the beat sheet has PIC lines. The literal picture comes first and is often right. Humour never on a holy figure or in a solemn beat. Then the one-second test by a person: the tool cannot see a picture'),
     ('plan', 'B3', 'Camera checks on the plan', 'shot-design (CAMERA_LANGUAGE_CARD)', 'python tools/qa_camera_plan.py --name {v}', ['file:docs/{v}/shots.json'], True,
@@ -162,6 +172,10 @@ STEPS = [
     ('qa', 'E3S', 'The six proofs in one block', 'apostolic-shorts (SIX_PROOFS)', 'python tools/qa_six.py out/{v}_v1.mp4 --name {v} --comp {c}', ['look'], True,
      'opening an event, hands have a job, not a school photo, colour changes, few words, people belong; paste the block in the delivery message and say which were not met and why'),
     ('qa', 'E4', 'The owner\'s eye', 'frame-critic (OWNER_EYE_CHECKLIST), channel-vision (immersion pass)', 'a 1-fps sheet of the WHOLE video and full-size frames of every weak second', ['look'], True, 'every correction the owner has ever given'),
+    ('qa', 'E4C', 'Clarity on the DRAFT: mute, with the words, and sound only (2026-12-28)', 'clarity-master',
+     'keep docs/{v}/clarity_plan.json true to the draft; python tools/qa_clarity.py pack draft {v} --mp4 out/{v}_v1.mp4; the strangers; python tools/qa_clarity.py draft {v} --probe out/qa/{c}_probe.json --log --say',
+     ['clarity:draft:{v}'], True,
+     '85 or more and no hard gate. The delivery message carries the line it prints: CLARITY: 91/100. Weakest point: ... A fix that changes spoken words is listed for the owner with the exact new line'),
     ('qa', 'E4F', 'Fresh eyes: five blind reviewers, every finding closed', 'fresh-eyes', 'python tools/review_pack.py build out/{v}_v1.mp4 --name {v} --tag v1 --probe out/qa/{c}_probe.json; five reviewers in one message; merge; verdicts; check',
      ['fresh:{v}'], True, 'the reviewers see only the pack; look at the picture before every verdict; on Nicholas they found 12 of the 15 faults the owner had to name himself'),
     ('qa', 'E5', 'Master and the final gate', 'viral-polish, sound-design', 'sound_premix.py --stems, sound_mix_master.py; python tools/qa_all.py final.mp4 --final --comp {c}', ['any:out/{v}*final*.mp4', 'file:out/{v}_stem_vo.wav'], True,
@@ -227,6 +241,16 @@ def check(ev, v, c):
             return bool(j.get('pass')), f'python tools/qa_story.py {rest}: {j.get("score")}/100, {j.get("fail")} FAIL (85 or more and no FAIL)'
         except Exception as e:                                # the check could not run: say so, never call it done
             return False, f'python tools/qa_story.py {rest} did not run ({type(e).__name__})'
+    if kind == 'clarity':    # the clarity score of one stage passed (tools/qa_clarity.py writes the result file on every run)
+        stage, _, vid = rest.partition(':')
+        rp = os.path.join(ROOT, 'docs', vid, 'clarity', f'result_{stage}.json')
+        if not os.path.exists(rp):
+            return False, f'python tools/qa_clarity.py {stage} {vid} (85 or more, no gate, with strangers)'
+        try:
+            j = json.load(open(rp, encoding='utf-8'))
+            return bool(j.get('passed')), f'clarity {stage}: {j.get("score")}/100 {j.get("verdict", "")}' + (f', {len(j.get("gates") or [])} gate(s)' if j.get('gates') else '') + (f'; weakest: {j.get("weakest")}' if j.get('weakest') else '')
+        except Exception as e:
+            return False, f'{os.path.relpath(rp, ROOT).replace(os.sep, "/")} could not be read ({type(e).__name__})'
     if kind in ('fresh', 'asks'):     # a sheet that must PASS its own gate: a file alone is not enough
         got = sorted(find(f'docs/{rest}/fresh_eyes*.md' if kind == 'fresh' else f'docs/{rest}/asks_*.md'), key=os.path.getmtime)
         if not got:
@@ -287,7 +311,7 @@ def write_md():
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
-            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'the picture check passes, a PIC line in every beat' if e.startswith('pick:') else 'the camera plan passes its check' if e.startswith('camplan:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
+            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'the picture check passes, a PIC line in every beat' if e.startswith('pick:') else 'the camera plan passes its check' if e.startswith('camplan:') else 'the clarity score of this stage passes' if e.startswith('clarity:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
             L.append(f"| {n} | {name}{'' if req is True else ' *(new people only)*' if req == PEOPLE_2027 else ' *(where used)*' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',

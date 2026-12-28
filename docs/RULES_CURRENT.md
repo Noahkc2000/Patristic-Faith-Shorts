@@ -541,3 +541,29 @@ is able to be read from the viewer if that is the goal".
 | A real old page, a foreign word, an old script shown as PROOF | shown as it is | It may be shown, because it is the proof, but it is never the thing to read: the plain English of the key words stands beside it, large, at the same moment (the 1522 page: "ALONE THROUGH FAITH"), and the old words get only the ring of light |
 | A word a person WRITES on screen | in the person's own language | The viewer reads it in English, large; the original word may sit small beside it as the proof |
 | Texture text (a page in the background that nobody needs to read) | free | free, as long as it cannot be mistaken for something to read |
+
+## Added 2026-12-28: clarity is scored (the owner's brief `docs/prompts/CLARITY_AND_CAMERA_UPGRADE_2026-12-28.md`)
+
+Why: our own record holds 318 moments where someone could not follow a video (`docs/research/CLARITY_2027/00_AUDIT.md`).
+Four in ten were picture faults, five in six could have been found before any scene code, and nothing checked the plan.
+The older hand check never failed a script, and one stranger was asked too late. So clarity now has a number, three
+strangers and three fixed moments. Skill: clarity-master. Tool: `python tools/qa_clarity.py`.
+
+| Topic | Before | Now |
+|---|---|---|
+| How clarity is judged | The writer's own read (`CLARITY_PASS.md`, eight questions) and one cold reader | **A score out of 100** from `tools/qa_clarity.py`: counted rules plus three strangers (a twelve-year-old, an adult who never opened a Bible, a churchgoer). Pass = 85 or more and no hard gate. 92 or more = CLEAR TO ANYONE. With no strangers it is PROVISIONAL and never a pass. The hand check stays as the writer's first read; it is not proof |
+| When | The script, then the finished draft | **Three times:** the SCRIPT before the voice is recorded (checklist A5C), the PLAN before any scene code (B2C), the DRAFT before the owner sees it (E4C) |
+| What is written first | `docs/<video>/intent.json` | **The meaning sheet** `docs/<video>/clarity.json` (the message, every step with its WHY, names, hard words, comparisons, five questions with right answers, the lines to keep), and for the plan `docs/<video>/clarity_plan.json` (what each line SAYS beside what its picture SHOWS). Written before any stranger reads |
+| The cold reader (checklist A5) | One stranger hears the script once | For a NEW video the three listening strangers of the clarity script check ARE the cold read: A5 is met by either. `tools/cold_reader.py` stays for older videos and for a quick single read |
+| A stranger's answer | Believed | Counts only with an ANCHOR: the words of the script that told them, or the id of the picture. A language model already knows the Bible |
+| A comparison (analogy, metaphor) | Free, if it was true | **The comparison card** (skill clarity-master, `references/COMPARISONS.md`): one point, from the viewer's world, the link said aloud, both sides in one frame, where it stops, and still true if the limit is forgotten. One worked-out comparison a Short. The NEVER list for God, Christ, the Spirit and the Cross is binding |
+| A picture against its line | Found by reviewers, late | A hard gate. Strictest on the answer line and the turn: their picture shows THAT sentence |
+| How a clarity miss is fixed | Whatever came to mind | **The repair ladder**, smallest first: order, picture, label, one word, one short line, cut a side idea, change the comparison, add seconds. A beat that confused twice is fixed in the WORDS |
+| What a clarity fix may cost | Not checked | **The quality guard** under every score: the script rule, the story check, the claim ledger, the instant question, the length, the answer as the last line and the named signature lines must all still pass. A clear, flat video is a failure too |
+| The fast path (2026-12-27) | ONE blind review; other steps as before | Unchanged, with one addition: the script and plan clarity checks are **never skipped** on the fast path. They cost minutes and save renders |
+| The delivery message | The opening verdict, the six proofs | Also ONE line: `CLARITY: 91/100. Weakest point: ...` (`--say` prints it). Every scored video gets a row in `docs/clarity_log.md` (`--log`) |
+| Finished videos | | They do not change and are not asked for a score. `tools/qa_all.py` warns, never fails, where a video has no meaning sheet |
+
+Honest size: the strangers are language models reading text and stills; no real twelve-year-old has been asked. The
+weights are a starting set. Whether the score agrees with our own history is in
+`docs/research/CLARITY_2027/03_CALIBRATION.md`. Nothing ties the score to viewers staying: only uploads can show that.

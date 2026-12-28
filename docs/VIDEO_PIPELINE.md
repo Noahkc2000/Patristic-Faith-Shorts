@@ -11,6 +11,11 @@ Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-on
 prints what is done, missing and next). The table below stays as the map of which skill belongs to which stage; where the two
 differ, the checklist is newer and wins.
 
+**Since 2026-12-28 clarity is scored three times** (skill `clarity-master`, `python tools/qa_clarity.py script|plan|draft <video>`):
+on the script before the voice (checklist A5C, inside C1), on the plan before scene code (B2C, between C2 and the build), on
+the draft before delivery (E4C, inside C9). 85 or more, no hard gate, three strangers. `docs/RULES_CURRENT.md`, "Added
+2026-12-28: clarity is scored".
+
 | # | Stage | Load / run (in order) | Evidence it was done |
 |---|---|---|---|
 | C0 | Any video request | `HOOK_MASTER_SKILL.md` (mandatory) · `docs/RULES_CURRENT.md` · ✝ `apostolic-shorts` (+ its LESSONS.md) | `[3-SECOND HOOK AUDIT]` printed first |
