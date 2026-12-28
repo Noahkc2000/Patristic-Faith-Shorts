@@ -1,0 +1,33 @@
+CLARITY SCORE: nicholas · script (the words alone)
+script: docs/research/CLARITY_2027/calib/nicholas/v11a.txt · 21 sentences · 45.7 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script nicholas
+
+   1  One message                         4.0 / 5     counted 4.0/5  strangers NOT RUN
+        - no sentence says the whole message (67 % of its ideas is the most)
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        6.0 / 6     counted 6.0/6  strangers NOT RUN
+   4  Plain, exact words                  8.5 / 10    counted 8.5/10  
+        - 2 word flags (see the map)
+   5  Load and pace                       5.0 / 5     counted 5.0/5  
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES: none failed (the two stranger gates are not tested yet)
+
+CLARITY: 92/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: one message (4.0 of 5): no sentence says the whole message (67 % of its ideas is the most)
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [  4.3 s] 4: "Legend says a father next door to him has lost everything."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "Legend": the sheet says it is explained, but no explaining word is near it
+            ! HARD-WORD (kind 2, a word that points at nothing): "everything" may be unknown to a stranger: explain it, swap it, or list it as known
+            fix: put the noun back: say WHAT (rung 4: one word)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  45.7 s (the kind allows 40 to 60 s)
+  PASS  kept: "Santa only comes at night."  ·  still in the script
+  PASS  kept: "So night after night, he stays awake."  ·  still in the script
+  PASS  kept: "tell no one."  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

@@ -1,0 +1,38 @@
+CLARITY SCORE: cana · script (the words alone)
+script: docs/research/CLARITY_2027/calib/cana/final.txt · 13 sentences · 47.2 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script cana
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        5.6 / 6     counted 5.6/6  strangers NOT RUN
+        - few joining words (but, so, because): 1.6 in 100 words
+   4  Plain, exact words                  7.0 / 10    counted 7.0/10  
+        - 3 word flags (see the map)
+   5  Load and pace                       5.0 / 5     counted 5.0/5  
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES: none failed (the two stranger gates are not tested yet)
+
+CLARITY: 89/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: plain, exact words (7.0 of 10): 3 word flags (see the map)
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [  7.0 s] 3: "But John counted: six stone jars, twenty to thirty gallons each."
+            ! NO-TAG (kind 3, a stranger with no tag): "John" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 32.5 s] 11: "The prophets had promised: when God comes to rescue His people, the hills will flow w…"
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "prophets": the sheet says it is explained, but no explaining word is near it
+            ! LONG-SENTENCE (kind 10, too much at once): 17 words in one sentence (16 at most)
+            fix: put the noun back: say WHAT (rung 4: one word)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  47.2 s (the kind allows 40 to 60 s)
+  PASS  kept: "Jesus' first miracle made far too much wine."  ·  still in the script
+  PASS  kept: "six stone jars, twenty to thirty gallons eac"  ·  still in the script
+  PASS  kept: "They have no wine."  ·  still in the script
+  PASS  kept: "You have kept the good wine until now."  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

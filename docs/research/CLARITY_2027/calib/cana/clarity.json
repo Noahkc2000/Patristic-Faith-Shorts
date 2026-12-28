@@ -1,0 +1,254 @@
+{
+ "video": "cana",
+ "kind": "story",
+ "length": [
+  40,
+  60
+ ],
+ "message": "Jesus made far too much wine as a sign: God's rescue had come.",
+ "message_ideas": [
+  [
+   "wine"
+  ],
+  [
+   "sign",
+   "prophets",
+   "promised",
+   "promise"
+  ],
+  [
+   "rescue",
+   "save"
+  ],
+  [
+   "Jesus"
+  ]
+ ],
+ "question": "HOW MUCH WINE DID JESUS MAKE?",
+ "answer_ideas": [
+  [
+   "hundred",
+   "600",
+   "900"
+  ],
+  [
+   "bottles",
+   "wine",
+   "jars"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "His mother tells Him the wine is gone",
+   "ask": "What went wrong, that somebody spoke to Jesus?",
+   "event_ideas": [
+    [
+     "mother"
+    ],
+    [
+     "told"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "no wine",
+     "ran out",
+     "wine"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "He has the jars filled with water",
+   "ask": "Why did Jesus give the servants that order?",
+   "event_ideas": [
+    [
+     "fill"
+    ],
+    [
+     "water"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "no wine",
+     "ran out",
+     "wine"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "John calls it a sign",
+   "ask": "What did the sign point to?",
+   "event_ideas": [
+    [
+     "calls"
+    ],
+    [
+     "sign"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "prophets",
+     "promised",
+     "promise",
+     "rescue"
+    ],
+    [
+     "God",
+     "rescue",
+     "hills"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "He made six to nine hundred bottles",
+   "ask": "Why did Jesus make so much wine?",
+   "event_ideas": [
+    [
+     "hundred"
+    ],
+    [
+     "bottles"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "prophets",
+     "promised",
+     "promise",
+     "sign",
+     "rescue"
+    ],
+    [
+     "that day",
+     "had come",
+     "day had come",
+     "come true",
+     "arrived",
+     "fulfilled"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "John": [
+   "disciple",
+   "gospel",
+   "wrote",
+   "writer",
+   "was there",
+   "Bible"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God"
+ ],
+ "terms": {
+  "sign": [
+   "points to",
+   "meaning"
+  ],
+  "prophets": [
+   "spoke for God",
+   "messengers"
+  ]
+ },
+ "needs": [
+  [
+   "jars"
+  ],
+  [
+   "wine"
+  ],
+  [
+   "prophets"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Who spoke to Jesus about it?",
+   "ideas": [
+    [
+     "mother",
+     "Mary"
+    ]
+   ]
+  },
+  {
+   "q": "What did Jesus tell them to do?",
+   "ideas": [
+    [
+     "fill",
+     "filled"
+    ],
+    [
+     "water"
+    ]
+   ]
+  },
+  {
+   "q": "Why did Jesus make so much wine?",
+   "ideas": [
+    [
+     "prophets",
+     "promised",
+     "promise",
+     "sign",
+     "rescue"
+    ],
+    [
+     "that day",
+     "had come",
+     "day had come",
+     "come true",
+     "arrived",
+     "fulfilled"
+    ]
+   ]
+  },
+  {
+   "q": "What had the prophets promised?",
+   "ideas": [
+    [
+     "wine"
+    ],
+    [
+     "God",
+     "rescue",
+     "hills"
+    ]
+   ]
+  },
+  {
+   "q": "How much wine did Jesus make?",
+   "ideas": [
+    [
+     "hundred",
+     "600",
+     "900"
+    ],
+    [
+     "bottles",
+     "gallons",
+     "jars"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "Jesus' first miracle made far too much wine.",
+  "six stone jars, twenty to thirty gallons each",
+  "They have no wine.",
+  "You have kept the good wine until now."
+ ],
+ "hard_lines": [
+  "The prophets had promised: when God comes to rescue His people, the hills will flow with wine."
+ ]
+}

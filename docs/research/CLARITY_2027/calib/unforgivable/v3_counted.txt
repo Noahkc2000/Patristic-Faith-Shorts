@@ -1,0 +1,58 @@
+CLARITY SCORE: unforgivable · script (the words alone)
+script: docs/research/CLARITY_2027/calib/unforgivable/v3.txt · 23 sentences · 53.4 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script unforgivable
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 3.0 / 4     counted 3.0/4  strangers NOT RUN
+        - a new question in the last 12 seconds
+   3  The chain: every WHY, no gap        4.7 / 6     counted 4.7/6  strangers NOT RUN
+        - 2 of 6 steps have no reason beside them
+   4  Plain, exact words                  5.5 / 10    counted 5.5/10  
+        - 5 word flags (see the map)
+   5  Load and pace                       4.0 / 5     counted 4.0/5  
+        - 1 sentence(s) bring two new things at once
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY: "the religious men said it was Satan's power"
+  X  an event with no WHY: "a person who fears this sin has not done it"
+
+CLARITY: 74/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: plain, exact words (5.5 of 10): 5 word flags (see the map)
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [ 15.5 s] 9: "But the Pharisees say: He does this by Satan's power."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "the religious men said it was Satan's power"
+            ! NO-TAG (kind 3, a stranger with no tag): "Pharisees" comes with no word that says who or what it is
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 23.6 s] 11: "But blasphemy against the Holy Spirit... never."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "Holy": the sheet says it is explained, but no explaining word is near it
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: blasphemy, holy
+            fix: put the noun back: say WHAT (rung 4: one word)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 42.6 s] 17: "Peter denied Him with curses."
+            ! NO-TAG (kind 3, a stranger with no tag): "Peter" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 44.9 s] 19: "Paul, a blasphemer."
+            ! NO-TAG (kind 3, a stranger with no tag): "Paul" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 46.5 s] 21: "Afraid you've done it?"
+            ! LATE-QUESTION (kind 5, the next question left open): a question is asked in the last 12 seconds
+            ! NO-WHY (kind 1, no WHY): no reason is said for "a person who fears this sin has not done it"
+            fix: answer it in six words, or cut the line that raises it (rung 5 or 6)
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 51.1 s] 23: "They were certain Jesus was evil."
+            ! BARE-POINTER (kind 2, a word that points at nothing): the sentence opens with a bare "They": say WHAT
+            fix: put the noun back: say WHAT (rung 4: one word)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  53.4 s (the kind allows 45 to 60 s)
+  PASS  kept: "Jesus named one sin God will never forgive."  ·  still in the script
+  PASS  kept: "One curse? One lie?"  ·  still in the script
+  PASS  kept: "He has an unclean spirit."  ·  still in the script
+  PASS  kept: "They were certain"  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

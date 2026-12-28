@@ -1,0 +1,395 @@
+{
+ "video": "unforgivable",
+ "kind": "story",
+ "length": [
+  45,
+  60
+ ],
+ "message": "The one unforgivable sin is seeing God's work and calling it evil.",
+ "message_ideas": [
+  [
+   "sin",
+   "blasphemy",
+   "unforgivable"
+  ],
+  [
+   "call",
+   "called",
+   "calling",
+   "say",
+   "saying"
+  ],
+  [
+   "God's work",
+   "Healer",
+   "God's Spirit",
+   "Holy Spirit",
+   "Jesus"
+  ],
+  [
+   "evil",
+   "devil",
+   "Satan"
+  ]
+ ],
+ "question": "WHICH SIN WILL GOD NEVER FORGIVE?",
+ "answer_ideas": [
+  [
+   "call",
+   "called",
+   "calling",
+   "say",
+   "saying",
+   "said",
+   "certain"
+  ],
+  [
+   "God",
+   "Jesus",
+   "Healer",
+   "Spirit"
+  ],
+  [
+   "evil",
+   "devil",
+   "Satan"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "the religious men said it was Satan's power",
+   "ask": "Why did those men say it was done by Satan's power?",
+   "event_ideas": [
+    [
+     "Satan"
+    ],
+    [
+     "power"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "certain",
+     "sure",
+     "believed",
+     "convinced",
+     "thought"
+    ],
+    [
+     "evil",
+     "devil",
+     "Satan"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "Jesus says this one sin is never forgiven",
+   "ask": "What had those men done, that Jesus said this to them?",
+   "event_ideas": [
+    [
+     "blasphemy against the Holy Spirit",
+     "not this one"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "said",
+     "say",
+     "saying",
+     "called"
+    ],
+    [
+     "unclean",
+     "evil",
+     "devil",
+     "Satan"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "the people who do this sin stay unforgiven",
+   "ask": "Why can the people who do this sin never be forgiven?",
+   "event_ideas": [
+    [
+     "call"
+    ],
+    [
+     "evil"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "healed",
+     "heal",
+     "help",
+     "forgiveness"
+    ],
+    [
+     "come",
+     "turn away",
+     "refuse",
+     "reject"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "the men Jesus warned were not afraid",
+   "ask": "Why weren't the men Jesus warned afraid?",
+   "event_ideas": [
+    [
+     "warned"
+    ],
+    [
+     "afraid"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "certain",
+     "sure",
+     "convinced"
+    ],
+    [
+     "evil",
+     "devil",
+     "Satan"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "a person who fears this sin has not done it",
+   "ask": "Is a person who is afraid of this sin guilty of it? Why, or why not?",
+   "event_ideas": [
+    [
+     "afraid"
+    ],
+    [
+     "done"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "haven't",
+     "no",
+     "innocent",
+     "safe",
+     "not guilty"
+    ],
+    [
+     "afraid",
+     "fear",
+     "worried",
+     "certain",
+     "care"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "event": "Peter and Paul were forgiven",
+   "ask": "What happened to Peter and Paul in the end, and why was that possible?",
+   "event_ideas": [
+    [
+     "Peter"
+    ],
+    [
+     "forgiven"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "every sin",
+     "any sin",
+     "all sins",
+     "bad word",
+     "one word",
+     "come",
+     "came"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Peter": [
+   "disciple",
+   "follower",
+   "friend",
+   "apostle"
+  ],
+  "Paul": [
+   "apostle",
+   "hunted",
+   "persecuted",
+   "preacher"
+  ],
+  "Pharisees": [
+   "religious",
+   "teachers",
+   "leaders"
+  ],
+  "Mark": [
+   "gospel",
+   "wrote",
+   "writer",
+   "Bible"
+  ],
+  "Healer": [
+   "heal",
+   "healed",
+   "Jesus"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God",
+  "Satan",
+  "Christians",
+  "Christian",
+  "Spirit",
+  "Jerusalem",
+  "Himself",
+  "Him"
+ ],
+ "terms": {
+  "blasphemy": [
+   "words against",
+   "insult",
+   "evil"
+  ],
+  "holy": [
+   "God's Spirit"
+  ],
+  "unclean": [
+   "evil",
+   "devil",
+   "demon",
+   "Satan"
+  ]
+ },
+ "needs": [
+  [
+   "Peter"
+  ],
+  [
+   "Paul"
+  ],
+  [
+   "man"
+  ],
+  [
+   "Spirit"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Who said it was done by Satan's power?",
+   "ideas": [
+    [
+     "Pharisees",
+     "religious",
+     "teachers",
+     "leaders",
+     "priests"
+    ]
+   ]
+  },
+  {
+   "q": "What did Jesus do for the man who was brought to Him?",
+   "ideas": [
+    [
+     "healed",
+     "heal",
+     "freed",
+     "free",
+     "drove out",
+     "cast out",
+     "cured",
+     "see",
+     "speak",
+     "demon"
+    ]
+   ]
+  },
+  {
+   "q": "Why weren't the men Jesus warned afraid?",
+   "ideas": [
+    [
+     "certain",
+     "sure",
+     "convinced"
+    ],
+    [
+     "evil",
+     "devil",
+     "Satan"
+    ]
+   ]
+  },
+  {
+   "q": "What do Peter and Paul show in this video?",
+   "ideas": [
+    [
+     "forgiven",
+     "forgave",
+     "forgive",
+     "forgiveness"
+    ],
+    [
+     "cursed",
+     "curse",
+     "lied",
+     "denied",
+     "blasphemed",
+     "blasphemer",
+     "bad",
+     "sin",
+     "sins",
+     "words",
+     "hunted",
+     "anyone"
+    ]
+   ]
+  },
+  {
+   "q": "Which sin will God never forgive? Say it in plain words.",
+   "ideas": [
+    [
+     "call",
+     "called",
+     "calling",
+     "say",
+     "saying",
+     "said"
+    ],
+    [
+     "God",
+     "Jesus",
+     "Healer",
+     "Spirit",
+     "healing"
+    ],
+    [
+     "evil",
+     "devil",
+     "Satan",
+     "demon"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "Jesus named one sin God will never forgive.",
+  "One curse? One lie?",
+  "He has an unclean spirit.",
+  "They were certain"
+ ],
+ "hard_lines": [
+  "But blasphemy against the Holy Spirit... never."
+ ]
+}

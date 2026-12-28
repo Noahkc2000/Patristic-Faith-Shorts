@@ -1,0 +1,310 @@
+{
+ "video": "goliath",
+ "kind": "story",
+ "length": [
+  40,
+  60
+ ],
+ "message": "David won because the battle was God's, not because of his sling.",
+ "message_ideas": [
+  [
+   "David",
+   "sling",
+   "stone",
+   "Goliath"
+  ],
+  [
+   "battle",
+   "won",
+   "win",
+   "beat",
+   "fight",
+   "victory"
+  ],
+  [
+   "Lord",
+   "God"
+  ]
+ ],
+ "question": "HOW DID ONE STONE BEAT GOLIATH?",
+ "answer_ideas": [
+  [
+   "battle",
+   "won",
+   "forehead",
+   "bare spot"
+  ],
+  [
+   "Lord",
+   "God",
+   "forehead"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "one stone got past the armor",
+   "ask": "How did one stone get past the armor?",
+   "event_ideas": [
+    [
+     "stone"
+    ],
+    [
+     "spot"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "forehead",
+     "bare"
+    ]
+   ],
+   "why": "open"
+  },
+  {
+   "id": "S2",
+   "event": "for forty days nobody went",
+   "ask": "Why did nobody go out to fight him?",
+   "event_ideas": [
+    [
+     "nobody"
+    ],
+    [
+     "went"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "armor",
+     "spear",
+     "helmet",
+     "afraid",
+     "scared",
+     "giant",
+     "big"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "there is a king's armor for David",
+   "ask": "Where did the armor come from that David did not fight in?",
+   "event_ideas": [
+    [
+     "Saul"
+    ],
+    [
+     "armor"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "Saul",
+     "king"
+    ],
+    [
+     "gave",
+     "put",
+     "his own",
+     "offered"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "David goes without the king's armor",
+   "ask": "Why did David go to the fight without armor?",
+   "event_ideas": [
+    [
+     "Saul"
+    ],
+    [
+     "armor"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "tested",
+     "used to",
+     "practiced",
+     "heavy",
+     "move",
+     "fit",
+     "trusted God",
+     "needed God",
+     "Lord"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "Goliath scoffed at David",
+   "ask": "Why did Goliath make fun of David?",
+   "event_ideas": [
+    [
+     "scoffed"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "sticks",
+     "stick",
+     "dog",
+     "sling",
+     "boy"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "event": "the stone sank in and the giant fell",
+   "ask": "Why could the stone hurt him?",
+   "event_ideas": [
+    [
+     "stone"
+    ],
+    [
+     "sank"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "forehead",
+     "bare",
+     "spot"
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "event": "David never thanked the sling",
+   "ask": "Why did David not thank his sling?",
+   "event_ideas": [
+    [
+     "thanked"
+    ],
+    [
+     "sling"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "battle",
+     "won",
+     "victory"
+    ],
+    [
+     "Lord",
+     "God"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Goliath": [
+   "giant",
+   "warrior",
+   "soldier",
+   "enemy",
+   "Philistine"
+  ],
+  "David": [
+   "shepherd"
+  ],
+  "Saul": [
+   "king of Israel",
+   "Israel's king"
+  ]
+ },
+ "known": [
+  "Israel",
+  "Lord",
+  "God"
+ ],
+ "terms": {},
+ "needs": [
+  [
+   "David"
+  ],
+  [
+   "Goliath"
+  ],
+  [
+   "Saul"
+  ],
+  [
+   "sling"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Whose side was Saul on?",
+   "ideas": [
+    [
+     "David",
+     "Israel"
+    ]
+   ]
+  },
+  {
+   "q": "What happened with David and the armor?",
+   "ideas": [
+    [
+     "wear",
+     "took off",
+     "refused",
+     "turned down",
+     "gave back",
+     "rejected",
+     "said no"
+    ]
+   ]
+  },
+  {
+   "q": "Why could one stone bring Goliath down?",
+   "ideas": [
+    [
+     "forehead",
+     "head",
+     "bare",
+     "spot",
+     "uncovered",
+     "gap"
+    ]
+   ]
+  },
+  {
+   "q": "Why does the video say a sling isn't a stick?",
+   "ideas": [
+    [
+     "slingers",
+     "hair",
+     "accurate",
+     "aim",
+     "miss",
+     "deadly",
+     "weapon"
+    ]
+   ]
+  },
+  {
+   "q": "What did David say won the fight?",
+   "ideas": [
+    [
+     "Lord",
+     "God"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "One stone found the spot it missed.",
+  "He chose a sling and five smooth stones.",
+  "But David never thanked the sling.",
+  "The battle is the Lord's."
+ ],
+ "hard_lines": [
+  "And all that bronze left one spot bare: his forehead."
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "video": "nicholas",
+ "kind": "story",
+ "length": [
+  40,
+  60
+ ],
+ "message": "Santa comes at night because Nicholas gave in secret, so only God would see.",
+ "message_ideas": [
+  [
+   "secret",
+   "secretly",
+   "secrecy",
+   "hidden",
+   "unseen",
+   "anonymous",
+   "anonymously",
+   "tell no one",
+   "credit",
+   "praise",
+   "nobody knew",
+   "nobody know",
+   "without being seen",
+   "only God"
+  ],
+  [
+   "Nicholas",
+   "Santa"
+  ],
+  [
+   "gave",
+   "give",
+   "gives",
+   "giving",
+   "gift",
+   "gifts",
+   "gold",
+   "generous",
+   "help",
+   "helped",
+   "saved",
+   "save"
+  ]
+ ],
+ "question": "WHY DOES SANTA COME AT NIGHT?",
+ "answer_ideas": [
+  [
+   "God",
+   "Lord"
+  ],
+  [
+   "only",
+   "secret",
+   "secretly",
+   "nobody",
+   "no one else",
+   "unseen",
+   "anonymous",
+   "credit",
+   "praise",
+   "thanks"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "the father is about to sell his daughters",
+   "ask": "Why was the father about to sell his daughters?",
+   "event_ideas": [
+    [
+     "sell"
+    ],
+    [
+     "daughters"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "lost everything",
+     "gold is gone",
+     "poor",
+     "money",
+     "ruined",
+     "broke",
+     "poverty",
+     "debt"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "a bag of gold comes through the window",
+   "ask": "Why did someone throw gold through the window?",
+   "event_ideas": [
+    [
+     "bag"
+    ],
+    [
+     "gold"
+    ],
+    [
+     "window"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "daughter",
+     "daughters",
+     "save",
+     "safe",
+     "help",
+     "sell",
+     "sold",
+     "wedding"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "one daughter is safe",
+   "ask": "What changed for the first daughter, and what made the change?",
+   "event_ideas": [
+    [
+     "daughter"
+    ],
+    [
+     "safe"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "gold",
+     "wedding",
+     "money",
+     "marry",
+     "married",
+     "dowry"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "night after night he stays awake",
+   "ask": "Why did someone stay awake night after night?",
+   "event_ideas": [
+    [
+     "stays"
+    ],
+    [
+     "awake"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "thank",
+     "know",
+     "find out",
+     "catch",
+     "see who",
+     "who it was"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "one man is lifted to his feet",
+   "ask": "Why did one man have to be lifted to his feet?",
+   "event_ideas": [
+    [
+     "feet"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "thanks",
+     "thank",
+     "thanked",
+     "grateful",
+     "gratitude",
+     "knelt",
+     "kneeling"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "event": "he must tell no one",
+   "ask": "Why was it to be told to no one?",
+   "event_ideas": [
+    [
+     "tell no one"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "God",
+     "secret",
+     "credit",
+     "praise"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Nicholas": [
+   "Santa",
+   "young man",
+   "rich",
+   "next door"
+  ]
+ },
+ "known": [
+  "Santa",
+  "Claus",
+  "Saint",
+  "God"
+ ],
+ "terms": {
+  "inheritance": [
+   "money",
+   "family",
+   "father left",
+   "parents"
+  ],
+  "legend": [
+   "old story",
+   "story",
+   "tale"
+  ]
+ },
+ "needs": [
+  [
+   "father"
+  ],
+  [
+   "daughters"
+  ],
+  [
+   "Nicholas"
+  ],
+  [
+   "gold"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Who threw the bags of gold?",
+   "ideas": [
+    [
+     "Nicholas",
+     "Santa"
+    ]
+   ]
+  },
+  {
+   "q": "How did things end for the daughters?",
+   "ideas": [
+    [
+     "safe",
+     "saved",
+     "married",
+     "wedding",
+     "not sold",
+     "rescued"
+    ]
+   ]
+  },
+  {
+   "q": "Why did someone stay awake night after night?",
+   "ideas": [
+    [
+     "thank",
+     "know",
+     "find out",
+     "catch",
+     "see who",
+     "who it was"
+    ]
+   ]
+  },
+  {
+   "q": "What does Santa have to do with Nicholas?",
+   "ideas": [
+    [
+     "same",
+     "means",
+     "called",
+     "name",
+     "became",
+     "Santa Nicholas"
+    ]
+   ]
+  },
+  {
+   "q": "Why does Santa come at night?",
+   "ideas": [
+    [
+     "God",
+     "Lord"
+    ],
+    [
+     "only",
+     "secret",
+     "secretly",
+     "nobody",
+     "no one else",
+     "unseen",
+     "anonymous",
+     "credit",
+     "praise",
+     "thanks"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "Santa only comes at night.",
+  "So night after night, he stays awake.",
+  "tell no one."
+ ],
+ "hard_lines": [
+  "the young man next door"
+ ]
+}

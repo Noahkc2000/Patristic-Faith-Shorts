@@ -1,0 +1,53 @@
+CLARITY SCORE: hell · script (the words alone)
+script: docs/research/CLARITY_2027/calib/hell/v3.txt · 24 sentences · 49.5 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script hell
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 2.0 / 4     counted 2.0/4  strangers NOT RUN
+        - the last line does not hold the whole answer
+        - a new question in the last 12 seconds
+   3  The chain: every WHY, no gap        6.0 / 6     counted 6.0/6  strangers NOT RUN
+   4  Plain, exact words                  6.0 / 10    counted 6.0/10  
+        - 4 word flags (see the map)
+   5  Load and pace                       3.0 / 5     counted 3.0/5  
+        - 1 stretch(es) bring more than 3 new names or hard words in 10 s
+        - 1 sentence(s) bring two new things at once
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  quality guard: the answer is the last line
+
+CLARITY: 73/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: question and answer (2.0 of 4): the last line does not hold the whole answer
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [  2.3 s] 3: "Matthew 25."
+            ! NO-TAG (kind 3, a stranger with no tag): "Matthew" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 19.7 s] 12: "Daniel sees a river of fire flowing from God."
+            ! NO-TAG (kind 3, a stranger with no tag): "Daniel" comes with no word that says who or what it is
+            ! TOO-MANY-NEW (kind 10, too much at once): 4 new names or hard words in 10 s: daniel, consuming, hebrews, basil
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 23.2 s] 13: "Hebrews says, "Our God is a consuming fire."
+            ! NO-TAG (kind 3, a stranger with no tag): "Hebrews" comes with no word that says who or what it is
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: hebrews, consuming
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 32.9 s] 17: "God divides them, he said: the light for the saved... the burning, with no light, for…"
+            ! LONG-SENTENCE (kind 10, too much at once): 18 words in one sentence (16 at most)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 41.0 s] 20: "Who was that fire prepared for?"
+            ! LATE-QUESTION (kind 5, the next question left open): a question is asked in the last 12 seconds
+            fix: answer it in six words, or cut the line that raises it (rung 5 or 6)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  49.5 s (the kind allows 45 to 60 s)
+  PASS  kept: "Jesus called hell fire. And darkness."  ·  still in the script
+  PASS  kept: "It shines. And it burns."  ·  still in the script
+  PASS  kept: "Fire. And darkness."  ·  still in the script
+  PASS  kept: "That fire wasn't made for you."  ·  still in the script
+  FAIL  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

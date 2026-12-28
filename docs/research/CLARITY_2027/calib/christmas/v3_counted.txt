@@ -1,0 +1,53 @@
+CLARITY SCORE: christmas · script (the words alone)
+script: docs/research/CLARITY_2027/calib/christmas/v3.txt · 19 sentences · 48.0 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script christmas
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 2.0 / 4     counted 2.0/4  strangers NOT RUN
+        - the last line does not hold the whole answer
+   3  The chain: every WHY, no gap        5.1 / 6     counted 5.1/6  strangers NOT RUN
+        - 2 of 7 steps have no reason beside them
+   4  Plain, exact words                  6.0 / 10    counted 6.0/10  
+        - 5 word flags (see the map)
+   5  Load and pace                       5.0 / 5     counted 5.0/5  
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY: "Jesus' life was believed to begin on the same day of the year as His death"
+  X  quality guard: the answer is the last line
+
+CLARITY: 77/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: question and answer (2.0 of 4): the last line does not hold the whole answer
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [  0.0 s] 1: "Many think Christmas was stolen from pagans."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "pagans": the sheet says it is explained, but no explaining word is near it
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [  2.7 s] 2: "Saturnalia."
+            ! NO-TAG (kind 3, a stranger with no tag): "Saturnalia" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 22.4 s] 11: "Around the year 200, Tertullian dated Jesus' death to March twenty-fifth."
+            ! NAME-NOT-IN-SHEET (kind 3, a stranger with no tag): "Jesus'" is a name the sheet does not list: tag it or mark it known
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 27.1 s] 12: "And many believed He was conceived on that same day."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "Jesus' life was believed to begin on the same day of the year as His death"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 34.8 s] 15: "The oldest reason Christians gave wasn't a pagan feast."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "pagan": the sheet says it is explained, but no explaining word is near it
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 38.3 s] 16: "It was the cross."
+            ! WHY-FAR (kind 1, no WHY): the reason for "the oldest reason for the date was the cross" is said more than two sentences before it
+            ! BARE-POINTER (kind 2, a word that points at nothing): the sentence opens with a bare "It": say WHAT
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+            fix: put the noun back: say WHAT (rung 4: one word)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  48.0 s (the kind allows 45 to 60 s)
+  PASS  kept: "Many think Christmas was stolen from pagans."  ·  still in the script
+  PASS  kept: "The oldest reason Christians gave wasn't a p"  ·  still in the script
+  PASS  kept: "It was the cross."  ·  still in the script
+  PASS  kept: "When we forget whose birthday it is."  ·  still in the script
+  FAIL  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

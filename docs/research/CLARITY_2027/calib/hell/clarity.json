@@ -1,0 +1,302 @@
+{
+ "video": "hell",
+ "kind": "story",
+ "length": [
+  45,
+  60
+ ],
+ "message": "The fire of hell was prepared for the devil, not made for you.",
+ "message_ideas": [
+  [
+   "fire",
+   "hell"
+  ],
+  [
+   "prepared",
+   "made",
+   "meant"
+  ],
+  [
+   "devil",
+   "demons",
+   "wasn’t for you",
+   "not for you",
+   "not for us",
+   "not people"
+  ]
+ ],
+ "question": "JESUS CALLED HELL FIRE AND DARKNESS?",
+ "answer_ideas": [
+  [
+   "burn",
+   "burning",
+   "heat",
+   "fire"
+  ],
+  [
+   "light"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "hell is fire and also darkness",
+   "ask": "How can hell be fire and darkness at once?",
+   "event_ideas": [
+    [
+     "fire"
+    ],
+    [
+     "darkness"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "burn",
+     "burning"
+    ],
+    [
+     "light"
+    ]
+   ],
+   "why": "open"
+  },
+  {
+   "id": "S2",
+   "event": "the punishment lasts as the life lasts",
+   "ask": "Does the punishment last forever? What reason does the video give?",
+   "event_ideas": [
+    [
+     "burn"
+    ],
+    [
+     "forever"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "same",
+     "means",
+     "mean",
+     "both",
+     "as long"
+    ],
+    [
+     "life",
+     "heaven"
+    ],
+    [
+     "punishment",
+     "hell",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "the fire comes from God",
+   "ask": "Where does the fire come from, and who says so?",
+   "event_ideas": [
+    [
+     "fire"
+    ],
+    [
+     "come"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "God"
+    ],
+    [
+     "Daniel",
+     "Hebrews",
+     "river",
+     "consuming"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "one fire is light for some and dark burning for others",
+   "ask": "How can a fire be dark?",
+   "event_ideas": [
+    [
+     "divides"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "burn",
+     "burning"
+    ],
+    [
+     "shine",
+     "light"
+    ],
+    [
+     "power",
+     "divide",
+     "divides",
+     "split",
+     "separate"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "the fire was not made for you",
+   "ask": "Why does the video say the fire wasn't made for you?",
+   "event_ideas": [
+    [
+     "fire"
+    ],
+    [
+     "made"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "devil",
+     "angels",
+     "kingdom",
+     "heaven"
+    ],
+    [
+     "prepared",
+     "made",
+     "meant"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Matthew": [
+   "gospel",
+   "Bible",
+   "verses",
+   "chapter"
+  ],
+  "Daniel": [
+   "prophet",
+   "vision",
+   "Bible",
+   "saw"
+  ],
+  "Hebrews": [
+   "letter",
+   "Bible",
+   "book"
+  ],
+  "Basil": [
+   "bishop"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God",
+  "Greek"
+ ],
+ "terms": {
+  "eternal": [
+   "forever",
+   "never ends"
+  ],
+  "consuming": [
+   "burn",
+   "fire"
+  ]
+ },
+ "needs": [
+  [
+   "fire"
+  ],
+  [
+   "Basil"
+  ],
+  [
+   "devil"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Who said fire has two powers?",
+   "ideas": [
+    [
+     "Basil",
+     "bishop"
+    ]
+   ]
+  },
+  {
+   "q": "What two things did Jesus call hell?",
+   "ideas": [
+    [
+     "fire",
+     "flames"
+    ],
+    [
+     "darkness",
+     "dark",
+     "black"
+    ]
+   ]
+  },
+  {
+   "q": "What does the video say about whether the punishment lasts forever, and why?",
+   "ideas": [
+    [
+     "same",
+     "means",
+     "mean",
+     "both",
+     "as long"
+    ],
+    [
+     "life",
+     "heaven"
+    ]
+   ]
+  },
+  {
+   "q": "How can hell be fire and darkness at once?",
+   "ideas": [
+    [
+     "burn",
+     "burning",
+     "heat"
+    ],
+    [
+     "light",
+     "shine"
+    ]
+   ]
+  },
+  {
+   "q": "Who was the fire prepared for, and what was prepared for you?",
+   "ideas": [
+    [
+     "devil",
+     "angels",
+     "demons",
+     "Satan"
+    ],
+    [
+     "kingdom",
+     "heaven"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "Jesus called hell fire. And darkness.",
+  "It shines. And it burns.",
+  "Fire. And darkness.",
+  "That fire wasn't made for you."
+ ],
+ "hard_lines": [
+  "God divides them, he said: the light for the saved... the burning, with no light, for the lost.",
+  "Same Greek word."
+ ]
+}

@@ -1,0 +1,41 @@
+CLARITY SCORE: goliath · script (the words alone)
+script: docs/research/CLARITY_2027/calib/goliath/after.txt · 19 sentences · 48.8 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script goliath
+
+   1  One message                         4.0 / 5     counted 4.0/5  strangers NOT RUN
+        - no sentence says the whole message (67 % of its ideas is the most)
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        5.0 / 6     counted 5.0/6  strangers NOT RUN
+        - 1 of 7 steps have no reason beside them
+        - few joining words (but, so, because): 1.6 in 100 words
+   4  Plain, exact words                  8.0 / 10    counted 8.0/10  
+        - 2 word flags (see the map)
+   5  Load and pace                       5.0 / 5     counted 5.0/5  
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY: "David goes without the king's armor"
+
+CLARITY: 87/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: one message (4.0 of 5): no sentence says the whole message (67 % of its ideas is the most)
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [  0.0 s] 1: "Goliath wore 125 pounds of bronze armor."
+            ! NO-TAG (kind 3, a stranger with no tag): "Goliath" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 16.6 s] 8: "King Saul gave him his own armor."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "David goes without the king's armor"
+            ! NO-TAG (kind 3, a stranger with no tag): "Saul" comes with no word that says who or what it is
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  48.8 s (the kind allows 40 to 60 s)
+  PASS  kept: "One stone found the spot it missed."  ·  still in the script
+  PASS  kept: "He chose a sling and five smooth stones."  ·  still in the script
+  PASS  kept: "But David never thanked the sling."  ·  still in the script
+  PASS  kept: "The battle is the Lord's."  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

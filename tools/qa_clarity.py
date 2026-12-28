@@ -117,12 +117,19 @@ FIX = {
 }
 
 STOP = set('''a an the and or but so if of to in on at by for from with without into onto over under up down out off as is are
-was were be been being am do does did done have has had having not no nor it its this that these those he she they we you i
+was were be been being am do does did done have has had having it its this that these those he she they we you i
 him her them us me my your his their our who whom whose which what when where why how there here then than too very just
 only also even still again once will would can could shall should may might must about before after because while one two
 s t d ll re ve m isn don didn wasn weren couldn wouldn doesn hasn haven hadn won aren'''.split())
+# 'not', 'no', 'nor', 'never', 'without' are NOT stop words: "haven't done" and "have done" must not match each other (calibration, 2026-12-28)
 CAUSE = {'but', 'so', 'because', 'therefore', 'yet', 'instead', 'since'}
-POINTERS = {'it', 'this', 'that', 'these', 'those', 'they'}
+POINTERS = {'it', 'this', 'that', 'these', 'those'}        # 'they' was dropped: it nearly always means the people just named (calibration)
+NEEDS_OBJECT = {'certain', 'sure', 'convinced', 'aware', 'persuaded'}   # 'They were certain.' Certain of WHAT? (the owner, Unforgivable v2)
+EASY_LONG = set('''everything everybody everywhere everyone anybody anything something somebody impossible understand understanding
+understood immediately absolutely especially eventually generation generations community ordinary celebrate celebrated celebration
+necessary definitely interesting information american different important remember remembered beginning yesterday tomorrow together
+beautiful terrible actually finally certainly completely family families animal animals whatever whenever wherever already
+unbelievable incredible comfortable january february'''.split())
 CLAUSE = {'which', 'who', 'whom', 'whose', 'that', 'although', 'though', 'while', 'after', 'before', 'because', 'when',
           'unless', 'until', 'since', 'where'}
 NEG = {'not', 'no', 'never', 'nobody', 'nothing', 'none', 'neither', 'without', 'cannot'}
@@ -147,9 +154,18 @@ def stem(w):
     w = re.sub(r"(n't|’t|'s|’s)$", '', w)
     if w in ('hers', 'his', 'ours', 'theirs', 'yours', 'its', 'this', 'thus', 'less', 'yes', 'always', 'perhaps'):
         return w
+    if w in STOP:
+        return w
+    if len(w) >= 5 and w.endswith(('ies', 'ied')):            # carries, carried -> carry
+        return w[:-3] + 'y'
     for suf in ('ing', 'edly', 'ed', 'es', 'ly', 's'):
         if w.endswith(suf) and len(w) - len(suf) >= 3:
-            return w[:-len(suf)]
+            w = w[:-len(suf)]
+            if suf in ('ing', 'ed') and len(w) >= 4 and w[-1] == w[-2] and w[-1] not in 'lsfzaeiou':   # stopped -> stop, begging -> beg
+                w = w[:-1]
+            break
+    if len(w) >= 4 and w.endswith('e') and not w.endswith('ee'):   # save / saved / saves / saving are one word (calibration)
+        w = w[:-1]
     return w
 
 
@@ -158,7 +174,15 @@ def words_of(s):
 
 
 def toks(s):
-    return [stem(w) for w in words_of(s)]
+    out = []
+    for w in words_of(s):
+        lw = w.lower()
+        if re.search(r"n['’]t$", lw) or lw == 'cannot':        # haven't = have + not: the NOT must survive
+            base = {'can': 'can', 'won': 'will', 'shan': 'shall', 'cannot': 'can'}.get(re.sub(r"n['’]t$", '', lw), stem(w))
+            out += [base, 'not']
+        else:
+            out.append(stem(w))
+    return out
 
 
 def content(s):
@@ -171,7 +195,8 @@ def has_alt(alts, tk):
         alts = [alts]
     st = set(tk)
     for a in alts:
-        need = [stem(w) for w in words_of(a) if stem(w) not in STOP] or [stem(w) for w in words_of(a)]
+        ta = toks(a)
+        need = [t for t in ta if t not in STOP] or ta
         if need and all(n in st for n in need):
             return True
     return False
@@ -191,7 +216,7 @@ def syllables(w):
 
 def split_sentences(text):
     text = re.sub(r'\s+', ' ', text.strip())
-    parts = re.split(r'(?<=[.!?])["”’\')]*\s+(?=["“‘(]?[A-Z0-9])', text)
+    parts = re.sub(r'([.!?]["”’\')]*)\s+(?=["“‘(]?[A-Z0-9])', '\\1\x00', text).split('\x00')   # the closing quote stays with its sentence
     return [p.strip() for p in parts if words_of(p)]
 
 
@@ -366,7 +391,8 @@ def check_words(d, r):
     got += 2 * s_ans
     if s_ans < 1:
         why.append('the last line does not hold the whole answer')
-    late_q = [i for i in range(n) if d.sents[i].rstrip('"”’\'').endswith('?') and d.times[i][0] > d.dur - 12 and not quoted(d.sents[i])]
+    late_q = [i for i in range(n) if d.sents[i].rstrip('"”’\'').endswith('?') and d.times[i][0] > d.dur - 12 and not quoted(d.sents[i])
+              and (i == n - 1 or d.sents[i + 1].rstrip('"”’\'').endswith('?'))]      # answered in the next breath = not an open question
     if not late_q:
         got += 1
     else:
@@ -387,20 +413,27 @@ def check_words(d, r):
         wi = st.get('why_ideas') or []
         if st.get('why') == 'open':            # the ONE question the video is built on
             okc += 1; continue
+        # the words of a reason must stand TOGETHER (two neighbouring sentences), not be gathered from the whole script:
+        # "They were certain." got half credit because "evil" stood ten sentences earlier (calibration, Unforgivable v1)
+        spots = [j for j in range(n) if share(wi, ' '.join(d.sents[j:j + 2])) == 1.0]
         if ev is None:
-            ok = share(wi, full) == 1.0
+            ok = bool(spots)
             where = None
         else:
             lo, hi = max(0, ev - 2), min(n, ev + 3)   # the reason may follow at once: 'No. Paul's point is ...'
             ok = share(wi, ' '.join(d.sents[lo:hi])) == 1.0
             where = ev
-            if not ok and share(wi, ' '.join(d.sents[:hi])) == 1.0:
-                ok = 'far'
+            if not ok and spots:
+                ok = 'far' if min(spots) < ev else 'late'
         if ok is True:
             okc += 1
         elif ok == 'far':
             okc += 0.5
             r.flag(1, 'WHY-FAR', f'the reason for "{st.get("event", "?")}" is said more than two sentences before it', si=where, crit=3, cost=0)
+        elif ok == 'late':                     # at the event the viewer asks "why?" and gets nothing: still a gate, said truthfully
+            late_by = min(j for j in spots if j >= ev) - ev
+            r.flag(1, 'NO-WHY', f'the reason for "{st.get("event", "?")}" comes only {late_by} sentences later: say it beside the event, or mark the step "why": "open" if it is the ONE question the video is built on', si=where, crit=3, cost=0)
+            r.gates.append(f'an event with no WHY beside it (the reason comes {late_by} sentences later): "{st.get("event", "?")}"')
         else:
             r.flag(1, 'NO-WHY', f'no reason is said for "{st.get("event", "?")}"', si=where, crit=3, cost=0)
             r.gates.append(f'an event with no WHY: "{st.get("event", "?")}"')
@@ -421,6 +454,7 @@ def check_words(d, r):
     known = set(w.lower() for w in sh.get('known') or []) | EVERYONE
     terms = {k.lower(): v for k, v in (sh.get('terms') or {}).items()}
     seen_name, first_use = set(), {}
+    hard_stems = set()
     d_terms_seen = set()
     for i, s in enumerate(d.sents):
         ws = words_of(s)
@@ -429,7 +463,7 @@ def check_words(d, r):
         inq = quoted(s)
         # names
         for j, w in enumerate(ws):
-            lw = w.lower().rstrip("’'s") if w.lower().endswith(("'s", '’s')) else w.lower()
+            lw = re.sub(r"['’]s?$", '', w.lower())            # Jesus' and Paul's are Jesus and Paul
             if lw in names and lw not in seen_name:
                 seen_name.add(lw); first_use[lw] = i
                 tag = names[lw]
@@ -449,9 +483,10 @@ def check_words(d, r):
             if lw in first_use or lw in names or lw in known:
                 continue
             is_term = lw in terms or stem(lw) in [stem(k) for k in terms]
-            hard = is_term or lw in CHURCH_WORDS or stem(lw) in [stem(c) for c in CHURCH_WORDS] or (syllables(lw) >= 4 and len(lw) >= 9)
-            if hard and lw not in seen_name:
+            hard = is_term or lw in CHURCH_WORDS or stem(lw) in [stem(c) for c in CHURCH_WORDS] or (syllables(lw) >= 4 and len(lw) >= 9 and lw not in EASY_LONG)
+            if hard and lw not in seen_name and stem(lw) not in hard_stems:
                 first_use[lw] = i
+                hard_stems.add(stem(lw))
                 if is_term:
                     d_terms_seen.add(lw)
                     key = lw if lw in terms else next(k for k in terms if stem(k) == stem(lw))
@@ -462,6 +497,8 @@ def check_words(d, r):
                 elif not inq:
                     r.flag(2, 'HARD-WORD', f'"{w}" may be unknown to a stranger: explain it, swap it, or list it as known', si=i, crit=4, cost=0.5)
         # a word that points at nothing
+        if low and len(low) <= 5 and not inq and re.sub(r"[^a-z]", '', low[-1]) in NEEDS_OBJECT:
+            r.flag(2, 'BARE-POINTER', f'"{d.sents[i]}" {low[-1].strip(".!?")} of WHAT? Say the thing', si=i, crit=4, cost=1.0)
         if low and low[0] in POINTERS and len(low) > 1 and not inq:
             nxt = low[1]
             if nxt in ('is', 'was', 'means', 'meant', 'changed', 'made', 'did', 'does', 'will', 'would', 'can', "isn't", "wasn't", 'are', 'were') \
@@ -859,6 +896,8 @@ def anchor_ok(d, anchor):
     if m and (m.group(1).lower() in ids or re.match(r'^\d+(\.\d+)?$', m.group(1))):
         return True
     aw = [w for w in toks(a)]
+    if aw and any(aw == toks(x) for x in d.sents):       # a whole sentence of the script, however short ("Forgiven.")
+        return True
     if len(aw) < 3:
         return False
     for i in range(len(d.sents)):
@@ -1036,7 +1075,8 @@ def guard(d, a):
     full = ' '.join(d.sents)
     ln = sh.get('length')
     if isinstance(ln, list) and len(ln) == 2:
-        rows.append(('length inside its kind', ln[0] - 0.5 <= d.dur <= ln[1] + 0.5, f'{d.dur:.1f} s (the kind allows {ln[0]} to {ln[1]} s)'))
+        slack = 0.5 if d.real_times else 0.15 * d.dur           # no recorded voice: 155 words a minute is only a plan
+        rows.append(('length inside its kind', ln[0] - slack <= d.dur <= ln[1] + slack, f'{d.dur:.1f} s' + ('' if d.real_times else ' estimated') + f' (the kind allows {ln[0]} to {ln[1]} s)'))
     for sig in sh.get('signature_lines') or []:
         cw = toks(sig)
         cands = list(d.sents) + ([d.sents[i] + ' ' + d.sents[i + 1] for i in range(len(d.sents) - 1)] if len(split_sentences(sig)) > 1 else [])

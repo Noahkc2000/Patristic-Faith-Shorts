@@ -1,0 +1,403 @@
+{
+ "video": "fig",
+ "kind": "story",
+ "length": [
+  40,
+  60
+ ],
+ "message": "The fig tree was a warning: a Temple all show, with no prayer, falls.",
+ "message_ideas": [
+  [
+   "tree",
+   "fig"
+  ],
+  [
+   "Temple",
+   "worship",
+   "religion",
+   "religious"
+  ],
+  [
+   "warning",
+   "warn",
+   "sign",
+   "symbol",
+   "lesson",
+   "picture",
+   "stood for",
+   "represent"
+  ],
+  [
+   "fruit",
+   "prayer",
+   "nothing",
+   "empty",
+   "show"
+  ]
+ ],
+ "question": "WHY DID JESUS KILL THE TREE?",
+ "answer_ideas": [
+  [
+   "Temple",
+   "people",
+   "religion"
+  ],
+  [
+   "warning",
+   "sign",
+   "symbol",
+   "lesson",
+   "stood for",
+   "represent",
+   "fall",
+   "fell"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "Jesus killed the tree",
+   "ask": "What was wrong with this tree?",
+   "event_ideas": [
+    [
+     "killed"
+    ],
+    [
+     "tree"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "fruit",
+     "figs",
+     "nothing to eat"
+    ],
+    [
+     "leaves",
+     "leaf",
+     "show",
+     "promise"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "fruit was looked for though it was not fig season",
+   "ask": "It was not the season. Why was it still fair to expect something from this tree?",
+   "event_ideas": [
+    [
+     "fig"
+    ],
+    [
+     "season"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "leaves",
+     "leaf"
+    ],
+    [
+     "figs",
+     "fruit",
+     "early",
+     "promise"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "Mark puts the Temple in the middle of the tree story",
+   "ask": "Why does Mark put the Temple in the middle of the story about the tree?",
+   "event_ideas": [
+    [
+     "Mark"
+    ],
+    [
+     "half"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "tree",
+     "leaves"
+    ],
+    [
+     "Temple"
+    ],
+    [
+     "fruit",
+     "prayer",
+     "warning",
+     "same",
+     "like",
+     "compare"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "Jesus overturned the tables",
+   "ask": "Why did Jesus overturn the tables?",
+   "event_ideas": [
+    [
+     "overturns"
+    ],
+    [
+     "tables"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "robbers",
+     "thieves",
+     "prayer",
+     "cheating"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "the Temple of Jeremiah's day burned",
+   "ask": "Why did the Temple of Jeremiah's day burn?",
+   "event_ideas": [
+    [
+     "burned"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "trust",
+     "trusted",
+     "rely",
+     "relied",
+     "counted on",
+     "depended"
+    ],
+    [
+     "building",
+     "instead of God",
+     "not God"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "event": "the Temple fell, as the tree had died",
+   "ask": "Why did the Temple fall, within forty years of the tree?",
+   "event_ideas": [
+    [
+     "Temple"
+    ],
+    [
+     "fell"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "warning",
+     "warned",
+     "trust",
+     "trusted",
+     "same as the tree",
+     "like the tree"
+    ],
+    [
+     "prayer",
+     "building",
+     "robbers",
+     "God",
+     "fruit",
+     "empty"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Mark": [
+   "gospel",
+   "wrote",
+   "writer",
+   "book",
+   "Bible"
+  ],
+  "Jeremiah": [
+   "prophet",
+   "wrote",
+   "writer"
+  ],
+  "Temple": [
+   "house",
+   "prayer",
+   "building",
+   "Jerusalem"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God"
+ ],
+ "terms": {},
+ "needs": [
+  [
+   "tree"
+  ],
+  [
+   "Temple"
+  ],
+  [
+   "Mark"
+  ],
+  [
+   "Jeremiah"
+  ]
+ ],
+ "comparisons": [
+  {
+   "target": "the Temple, full of people, with no prayer",
+   "base": "a fig tree full of leaves, with no fruit",
+   "base_known": "yes: anyone has seen a tree with leaves and looked for fruit on it",
+   "point": "the look of life with nothing inside it comes to ruin",
+   "point_ideas": [
+    [
+     "leaves",
+     "people",
+     "full",
+     "looks",
+     "show",
+     "outside",
+     "tree"
+    ],
+    [
+     "fruit",
+     "prayer",
+     "empty",
+     "nothing",
+     "fake"
+    ]
+   ],
+   "link": "The tree was a warning.",
+   "link_ideas": [
+    [
+     "tree"
+    ],
+    [
+     "warning",
+     "sign",
+     "symbol",
+     "picture"
+    ]
+   ],
+   "breaks": "it is a sign, not anger at a tree",
+   "false_if_pushed": "none",
+   "picture": "a match cut from the bare tree to the Temple",
+   "extended": true
+  }
+ ],
+ "five_questions": [
+  {
+   "q": "What did Jesus kill, and what was the matter with it?",
+   "ideas": [
+    [
+     "tree",
+     "fig"
+    ],
+    [
+     "fruit",
+     "figs",
+     "food",
+     "nothing to eat"
+    ]
+   ]
+  },
+  {
+   "q": "What did Jesus do in the Temple?",
+   "ideas": [
+    [
+     "tables",
+     "overturned",
+     "turned over",
+     "flipped",
+     "knocked over"
+    ]
+   ]
+  },
+  {
+   "q": "Why did the Temple of Jeremiah's day burn?",
+   "ideas": [
+    [
+     "trust",
+     "trusted",
+     "rely",
+     "relied",
+     "counted on",
+     "depended"
+    ],
+    [
+     "building",
+     "instead of God",
+     "not God"
+    ]
+   ]
+  },
+  {
+   "q": "What did the tree have to do with the Temple?",
+   "ideas": [
+    [
+     "warning",
+     "warned",
+     "sign",
+     "symbol",
+     "stood for",
+     "represent",
+     "same",
+     "like",
+     "both",
+     "picture"
+    ],
+    [
+     "fruit",
+     "prayer",
+     "empty",
+     "nothing",
+     "fall",
+     "fell",
+     "destroyed",
+     "show"
+    ]
+   ]
+  },
+  {
+   "q": "Why did Jesus kill the tree?",
+   "ideas": [
+    [
+     "warning",
+     "warn",
+     "sign",
+     "symbol",
+     "lesson",
+     "example",
+     "stood for",
+     "represent"
+    ],
+    [
+     "Temple",
+     "people",
+     "prayer",
+     "building",
+     "religion"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "Jesus killed a tree for having no fruit.",
+  "This tree was all leaves… and nothing to eat.",
+  "A tree full of leaves, with no fruit.",
+  "Not one stone left on another."
+ ],
+ "hard_lines": [
+  "Those leaves come with little early figs.",
+  "A Temple full of people, with no prayer."
+ ]
+}

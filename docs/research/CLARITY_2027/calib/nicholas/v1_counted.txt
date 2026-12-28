@@ -1,0 +1,48 @@
+CLARITY SCORE: nicholas · script (the words alone)
+script: docs/research/CLARITY_2027/calib/nicholas/v1.txt · 18 sentences · 44.5 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script nicholas
+
+   1  One message                         4.0 / 5     counted 4.0/5  strangers NOT RUN
+        - no sentence says the whole message (67 % of its ideas is the most)
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        4.7 / 6     counted 4.7/6  strangers NOT RUN
+        - 2 of 6 steps have no reason beside them
+   4  Plain, exact words                  7.0 / 10    counted 7.0/10  
+        - 3 word flags (see the map)
+   5  Load and pace                       4.0 / 5     counted 4.0/5  
+        - 1 sentence(s) bring two new things at once
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY: "night after night he stays awake"
+  X  an event with no WHY: "one man is lifted to his feet"
+
+CLARITY: 79/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: plain, exact words (7.0 of 10): 3 word flags (see the map)
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [  3.5 s] 3: "In the old legend, he's still called Nicholas."
+            ! NO-TAG (kind 3, a stranger with no tag): "Nicholas" comes with no word that says who or what it is
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "legend": the sheet says it is explained, but no explaining word is near it
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: nicholas, legend
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 24.8 s] 11: "So night after night, he stays awake."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "night after night he stays awake"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 31.7 s] 15: "It's the young man next door, giving away his inheritance."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "inheritance": the sheet says it is explained, but no explaining word is near it
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 35.6 s] 16: "But Nicholas pulls him to his feet."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "one man is lifted to his feet"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  44.5 s (the kind allows 40 to 60 s)
+  PASS  kept: "Santa only comes at night."  ·  still in the script
+  PASS  kept: "So night after night, he stays awake."  ·  still in the script
+  PASS  kept: "tell no one."  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

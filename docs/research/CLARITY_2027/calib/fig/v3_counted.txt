@@ -1,0 +1,51 @@
+CLARITY SCORE: fig · script (the words alone)
+script: docs/research/CLARITY_2027/calib/fig/v3.txt · 16 sentences · 54.2 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script fig
+
+   1  One message                         4.2 / 5     counted 4.2/5  strangers NOT RUN
+        - no sentence says the whole message (75 % of its ideas is the most)
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        4.1 / 6     counted 4.1/6  strangers NOT RUN
+        - 2 of 6 steps have no reason beside them
+        - few joining words (but, so, because): 1.4 in 100 words
+   4  Plain, exact words                  7.0 / 10    counted 7.0/10  
+        - 3 word flags (see the map)
+   5  Load and pace                       5.0 / 5     counted 5.0/5  
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples            4.0 / 7     counted 4.0/7  strangers NOT RUN
+        - a comparison has no link sentence
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY: "the Temple of Jeremiah's day burned"
+  X  an event with no WHY: "the Temple fell, as the tree had died"
+
+CLARITY: 77/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: comparisons and examples (4.0 of 7): a comparison has no link sentence
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [  3.1 s] 2: "Mark admits it wasn't even fig season."
+            ! NO-TAG (kind 3, a stranger with no tag): "Mark" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 20.5 s] 8: "In the middle, Jesus overturns the Temple tables: "My house shall be called a house o…"
+            ! LONG-SENTENCE (kind 10, too much at once): 26 words in one sentence (16 at most)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 36.8 s] 11: ""Den of robbers" was Jeremiah's line."
+            ! NO-TAG (kind 3, a stranger with no tag): "Jeremiah's" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 44.5 s] 13: "And Jeremiah's Temple burned."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "the Temple of Jeremiah's day burned"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 49.5 s] 15: "Within forty years, the Temple fell."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "the Temple fell, as the tree had died"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [whole video] ! NO-LINK-LINE: the comparison "a fig tree full of leaves, with no fruit" is never tied to "the Temple, full of people, with no prayer" in one sp…
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  54.2 s (the kind allows 40 to 60 s)
+  PASS  kept: "Jesus killed a tree for having no fruit."  ·  still in the script
+  PASS  kept: "This tree was all leaves… and nothing to eat"  ·  still in the script
+  PASS  kept: "A tree full of leaves, with no fruit."  ·  still in the script
+  PASS  kept: "Not one stone left on another."  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

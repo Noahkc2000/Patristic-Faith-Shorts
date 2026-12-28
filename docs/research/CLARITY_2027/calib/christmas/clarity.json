@@ -1,0 +1,372 @@
+{
+ "video": "christmas",
+ "kind": "argument",
+ "length": [
+  45,
+  60
+ ],
+ "message": "Christmas wasn't stolen: Christians counted its date from the day Jesus died.",
+ "message_ideas": [
+  [
+   "Christmas",
+   "December",
+   "birth",
+   "birthday"
+  ],
+  [
+   "pagan",
+   "stolen",
+   "feast"
+  ],
+  [
+   "cross",
+   "death",
+   "died"
+  ]
+ ],
+ "question": "WAS CHRISTMAS STOLEN FROM PAGANS?",
+ "answer_ideas": [
+  [
+   "counted",
+   "count",
+   "nine months",
+   "March",
+   "date",
+   "calendar"
+  ],
+  [
+   "death",
+   "died",
+   "cross",
+   "conceived",
+   "life began"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "many think Christmas was stolen",
+   "ask": "Why do many people think Christmas was stolen?",
+   "event_ideas": [
+    [
+     "stolen"
+    ],
+    [
+     "pagans"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "Saturnalia",
+     "sun god",
+     "feast",
+     "festival",
+     "same date",
+     "same time"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "Saturnalia is not the source of the date",
+   "ask": "What is wrong with the idea that the date came from Saturnalia?",
+   "event_ideas": [
+    [
+     "Saturnalia"
+    ],
+    [
+     "ended"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "twenty-third",
+     "23",
+     "23rd",
+     "before",
+     "earlier",
+     "ended"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "the sun god's feast is not the source of the date",
+   "ask": "What is wrong with the idea that the date came from the sun god's feast?",
+   "event_ideas": [
+    [
+     "sun"
+    ],
+    [
+     "feast"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "354",
+     "record",
+     "first"
+    ],
+    [
+     "calendar",
+     "birth",
+     "late",
+     "later",
+     "Christ"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "Jesus' life was believed to begin on the same day of the year as His death",
+   "ask": "Why did they think Jesus' life began on the same day of the year as His death?",
+   "event_ideas": [
+    [
+     "same"
+    ],
+    [
+     "day"
+    ],
+    [
+     "conceived",
+     "began"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "righteous",
+     "good people",
+     "holy people",
+     "holy men",
+     "great men",
+     "saints",
+     "prophets",
+     "people die"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "nine months are counted",
+   "ask": "Why does the video count months on a calendar?",
+   "event_ideas": [
+    [
+     "nine"
+    ],
+    [
+     "months"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "conceived",
+     "life began",
+     "womb",
+     "pregnant",
+     "baby",
+     "March"
+    ],
+    [
+     "December",
+     "birth",
+     "born"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "event": "the oldest reason for the date was the cross",
+   "ask": "What was the oldest reason Christians gave for the date, and how does it lead to the date?",
+   "event_ideas": [
+    [
+     "was the cross"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "death",
+     "died",
+     "March"
+    ],
+    [
+     "nine",
+     "count",
+     "counted",
+     "same day",
+     "conceived",
+     "life began"
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "event": "Christmas can still turn pagan",
+   "ask": "How can Christmas still turn pagan?",
+   "event_ideas": [
+    [
+     "turn"
+    ],
+    [
+     "pagan"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "forget",
+     "forgot"
+    ],
+    [
+     "birthday",
+     "Jesus",
+     "Christ"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Saturnalia": [
+   "feast",
+   "festival",
+   "holiday"
+  ],
+  "Tertullian": [
+   "Christian",
+   "writer",
+   "wrote",
+   "teacher"
+  ]
+ },
+ "known": [
+  "Christmas",
+  "Christians",
+  "Roman",
+  "December",
+  "March",
+  "Jesus",
+  "Christ",
+  "Saviour"
+ ],
+ "terms": {
+  "pagans": [
+   "other gods",
+   "many gods",
+   "sun god"
+  ],
+  "conceived": [
+   "womb",
+   "nine months",
+   "life began"
+  ],
+  "righteous": [
+   "good",
+   "holy",
+   "godly"
+  ]
+ },
+ "needs": [
+  [
+   "Saturnalia"
+  ],
+  [
+   "sun"
+  ],
+  [
+   "calendar"
+  ],
+  [
+   "cross"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Which two pagan feasts do people blame?",
+   "ideas": [
+    [
+     "Saturnalia"
+    ],
+    [
+     "sun"
+    ]
+   ]
+  },
+  {
+   "q": "What did the Christians count to get to December 25, and from which day?",
+   "ideas": [
+    [
+     "nine",
+     "9"
+    ],
+    [
+     "March",
+     "conceived",
+     "death",
+     "died",
+     "life began"
+    ]
+   ]
+  },
+  {
+   "q": "Why did they think Jesus' life began on the same day of the year as His death?",
+   "ideas": [
+    [
+     "righteous",
+     "good people",
+     "holy people",
+     "holy men",
+     "great men",
+     "saints",
+     "prophets",
+     "people die"
+    ]
+   ]
+  },
+  {
+   "q": "What does the cross have to do with the date of Christmas?",
+   "ideas": [
+    [
+     "death",
+     "died",
+     "die"
+    ],
+    [
+     "March",
+     "same day",
+     "nine",
+     "conceived",
+     "life began",
+     "count",
+     "counted"
+    ]
+   ]
+  },
+  {
+   "q": "Was Christmas stolen from pagans, by this video? What is the reason?",
+   "ideas": [
+    [
+     "no",
+     "not"
+    ],
+    [
+     "count",
+     "counted",
+     "cross",
+     "death",
+     "died",
+     "nine",
+     "March",
+     "record"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "Many think Christmas was stolen from pagans.",
+  "The oldest reason Christians gave wasn't a pagan feast.",
+  "It was the cross.",
+  "When we forget whose birthday it is."
+ ],
+ "hard_lines": [
+  "Around the year 200, Tertullian dated Jesus' death to March twenty-fifth."
+ ]
+}

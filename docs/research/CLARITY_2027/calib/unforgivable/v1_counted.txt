@@ -1,0 +1,58 @@
+CLARITY SCORE: unforgivable · script (the words alone)
+script: docs/research/CLARITY_2027/calib/unforgivable/v1.txt · 25 sentences · 49.9 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script unforgivable
+
+   1  One message                         4.2 / 5     counted 4.2/5  strangers NOT RUN
+        - no sentence says the whole message (75 % of its ideas is the most)
+   2  Question and answer                 3.3 / 4     counted 3.3/4  strangers NOT RUN
+        - the last line does not hold the whole answer
+   3  The chain: every WHY, no gap        3.2 / 6     counted 3.2/6  strangers NOT RUN
+        - 4 of 6 steps have no reason beside them
+        - few joining words (but, so, because): 1.6 in 100 words
+   4  Plain, exact words                  7.5 / 10    counted 7.5/10  
+        - 3 word flags (see the map)
+   5  Load and pace                       5.0 / 5     counted 5.0/5  
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY: "the people who do this sin stay unforgiven"
+  X  an event with no WHY: "a person who fears this sin has not done it"
+  X  quality guard: the answer is the last line
+
+CLARITY: 78/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: the chain: every why, no gap (3.2 of 6): 4 of 6 steps have no reason beside them
+
+CLARITY MAP (only the beats with something to fix; --map-all shows every beat)
+  [ 17.8 s] 13: "But religious teachers from Jerusalem say: He does this by Satan's power."
+            ! WHY-FAR (kind 1, no WHY): the reason for "the religious men said it was Satan's power" is said more than two sentences before it
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 30.2 s] 17: "Mark tells you why."
+            ! NO-TAG (kind 3, a stranger with no tag): "Mark" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 34.8 s] 19: "They watched God's Spirit set a man free... and called it evil."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "the people who do this sin stay unforgiven"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 39.5 s] 20: "Peter cursed and denied Him three times."
+            ! NO-TAG (kind 3, a stranger with no tag): "Peter" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 42.2 s] 21: "Forgiven."
+            ! WHY-FAR (kind 1, no WHY): the reason for "Peter and Paul were forgiven" is said more than two sentences before it
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 45.7 s] 24: "The men Jesus warned weren't afraid at all."
+            ! WHY-FAR (kind 1, no WHY): the reason for "the men Jesus warned were not afraid" is said more than two sentences before it
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 48.8 s] 25: "They were certain."
+            ! BARE-POINTER (kind 2, a word that points at nothing): the sentence opens with a bare "They": say WHAT
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [whole video] ! NO-WHY: no reason is said for "a person who fears this sin has not done it"
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  49.9 s (the kind allows 45 to 60 s)
+  PASS  kept: "Jesus named one sin God will never forgive."  ·  still in the script
+  PASS  kept: "One curse? One lie?"  ·  still in the script
+  PASS  kept: "He has an unclean spirit."  ·  still in the script
+  PASS  kept: "They were certain"  ·  still in the script
+  FAIL  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)
