@@ -91,6 +91,7 @@ import {SinCompsA} from './sin/SinRootA';
 import {SinCompsB} from './sin/SinRootB';
 import {SinCompsC} from './sin/SinRootC';
 import {SinCompsD} from './sin/SinRootD';
+import {FaithCompsOpen} from './faith/FaithRootOpen';
 import {CanaVideo, canaDuration} from './cana/CanaVideo';
 import {GoliathThumbV3} from './goliath/v3/GoliathThumbV3';
 import {GoliathVideoV4, goliathV4Duration, GoliathHookLab, GoliathV4Zones} from './goliath/v3/GoliathHookV4';
@@ -339,6 +340,7 @@ export const RemotionRoot: React.FC = () => (
     <SinCompsB />
     <SinCompsC />
     <SinCompsD />
+    <FaithCompsOpen />
     <Composition id="FurnaceOpenAlt" component={FurnaceOpenAlt} durationInFrames={75} fps={FPS} width={W} height={H} defaultProps={{v: 'rope' as const}} />
     <Composition id="CanaVideo" component={CanaVideo} durationInFrames={canaDuration} fps={FPS} width={W} height={H} />
     <Composition id="BrookHandTest" component={BrookHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />
