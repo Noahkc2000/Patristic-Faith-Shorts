@@ -1,0 +1,31 @@
+# Clarity and camera upgrade: state note (for whoever continues this work)
+
+Brief: `docs/prompts/CLARITY_AND_CAMERA_UPGRADE_2026-12-28.md` (the owner's; read it in full). Started 2026-12-28 in the
+session that also finished the faith video. The owner's words for this run: "Work one stage at a time and tell me what
+is new after each stage."
+
+## Stages
+- A0 audit: RUNNING (helpers write `raw/A0_owner_words.md`, `raw/A0_strangers_and_curves.md`; the audit itself is `00_AUDIT.md`)
+- A1 research: one helper started early (`raw/R1_learning_and_story.md`); the rest after A0
+- A2 skill, A3 score tool, A4 calibration, A5 wiring, A6 proof: not started
+- B0 to B3 (camera): not started
+
+## Facts to keep
+- `.claude/skills/` is blocked for this session in auto mode (LESSONS.md edit was denied 2026-12-28). The brief says: write
+  the skill to `docs/skills_pending/clarity-master/` and say so; do not work around it. Hooks, commands and `CLAUDE.md`
+  need the owner's own word naming the file.
+- Helpers: Opus, high effort, two or three at most, never write under `.claude/`, never commit.
+- Faith video is finished (final file `out/faith/faith_final_upload.mp4`); nothing of it is open except the owner's upload.
+
+## The owner's follow-up (2026-12-28, after the first status), word for word
+"yes after you are done with all of this prompt i want you to add or change everything in the video that needs what you
+saying. or if you think so then do it. do what needs to be done for max improvement and retention. see and look through the
+video and see how it rates on the clarity scale out of 100 and change every single thing that will improve that you know how
+from todays prompt and research and skills you are about to learn"
+- Claude's reading: (1) "yes" = add the faith lessons to LESSONS.md (done 2026-12-28). (2) AFTER the whole brief is carried
+  out: score the faith video with the new clarity score, then change everything in the faith video that the score, the
+  research and the new skills show would make it clearer and hold viewers better. (3) "or if you think so then do it" = the
+  things Claude named as weak are Claude's to decide, including the opening (the question on screen gives away the hidden
+  "not"). The voice is his recording: a change of spoken words needs a new recording from him, so prefer picture, label,
+  caption, order and camera fixes, and list any line worth re-recording for him to decide.
+- The faith video is NOT uploaded yet (as far as this session knows): it may change. Finished and uploaded videos never change.
