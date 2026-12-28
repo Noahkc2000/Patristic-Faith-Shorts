@@ -1,8 +1,11 @@
 # Upload pack — faith ("The Bible Says 'Faith Alone' Only Once")
 
-File to upload: NOT MADE YET. It will be `out/faith/faith_final_upload.mp4` (written by
-`python tools/phone_view.py out/faith/faith_final.mp4 --upload`; 1080×1920, 30 fps, 92.4 s).
-STATE on 2026-12-28: draft 4 delivered; the one blind review done and its fix round running; music not yet in.
+File to upload: `out/faith/faith_final_upload.mp4` (written by `python tools/phone_view.py out/faith/faith_final.mp4 --upload`;
+1080×1920, 30 fps, 92.4 s). The full-quality master is `out/faith/faith_final.mp4`; the small copy to watch on a phone is
+`out/faith/faith_final_phone.mp4` (never upload that one).
+STATE on 2026-12-28: final picture (draft 13) with the music in. One blind review and its fix round are done. The opening's
+honest verdict is GOOD (five outside looks); the weakest point left is that the question on screen already tells the viewer
+faith alone is not enough, so the hidden "not" surprises less.
 
 ## Title (use the first one)
 1. **The Bible Says "Faith Alone" Only Once** (38 letters) — use this
@@ -65,4 +68,7 @@ NOT MADE YET (`python tools/thumb_lab.py <final.mp4> --name faith` after the fin
 - [ ] The description holds the music line, word for word, BEFORE the upload
 
 ## The hours (fast path)
-To be written when the final file is made.
+- Recording received: 2026-12-27, 16:05. Draft 4 (first draft he saw whole): 2026-12-28, about 01:40 (about 9.5 hours).
+- Final file with music: 2026-12-28, about 14:00 (about 22 clock hours, with the night and the waits for answers inside).
+- Why longer than the 5 to 8 hour aim: the video is 92 s and 31 shots (the aim is for 45 to 60 s); three rounds on one pen
+  hand; five rounds on the opening; the music had to wait for the yes to download.

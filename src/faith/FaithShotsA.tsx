@@ -187,19 +187,21 @@ const SourceLine: React.FC<{k: number}> = ({k}) => k <= 0 ? null : (
   <g opacity={c01(k * 2)} transform={`translate(0 ${(16 * (1 - ease(k))).toFixed(2)})`}><rect x={PR.x + 30} y={918} width={700} height={126} rx={14} fill="#241A12" stroke="#FBF5E4" strokeWidth={4} />
     <g {...T8} fill="#FBF5E4" textAnchor="middle" fontSize={44}><text data-txt="note" {...cap} data-g="src" x={PR.x + 380} y={972}>LUTHER, OPEN LETTER</text><text data-txt="note" {...cap} data-g="src" x={PR.x + 380} y={1022}>ON TRANSLATING, 1530</text></g></g>
 );
+/** the ringed line of the old print and the three cards under it sit this much lower: the print's line ABOVE the ring then starts under the phone's two top icons, not behind them */
+const P12_DOWN = 24;
 const Shot12: React.FC<{t: number}> = ({t}) => {
   const ok = useFaithFonts(); if (!ok) return null;
   const k = (a: number, d: number) => c01((t - a) / d), beat = Math.sin(Math.PI * k(PROOF.pulse, 0.62)), word = Math.sin(Math.PI * k(PROOF.drop, 0.42)), lie = 1 - Math.pow(1 - k(PROOF.sheet, PROOF.lies - PROOF.sheet), 3);
   // the page lies at its full size from the first frame; only a slow breath closer. Nothing else moves but the two marks and the one source line
-  const u = (t - CUT[12]) / (shotEnd(12) - CUT[12]), rc = scanPoint(P22, PW, [750, 572]), cam: PlaneCam = {look: rc, to: [480, 286], s: lerp(1.12, 1.15, u), rx: 6, rz: -0.9, d: 3200}, rp = planePoint(cam, rc);
+  const u = (t - CUT[12]) / (shotEnd(12) - CUT[12]), rc = scanPoint(P22, PW, [750, 572]), cam: PlaneCam = {look: rc, to: [480, 286 + P12_DOWN], s: lerp(1.12, 1.2, u), rx: 6, rz: -0.9, d: 3200}, rp = planePoint(cam, rc);
   return (
     <AbsoluteFill style={{background: '#1A100A'}}>
       <Plane cam={cam}><TableTop tone="reader" /><RealSheet src={P22} w={PW} /><div style={{position: 'absolute', inset: 0, width: PW, height: P22.crop[3] - P22.crop[1], background: '#FFF4D8', opacity: 0.42, mixBlendMode: 'soft-light'}} /><RingLight k={k(PROOF.ring, 0.26)} beat={beat} /></Plane>
       <LampPool id="a12l" at={[500, 520]} r={[1050, 1080]} dark={0.55} soft={0.5} warm={0.08} t={t} />
-      {/* the old print runs out into shade at the top and at both sides: none of it lies half under the phone's clock, its icons or the screen's edge */}
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 214px, rgba(20,12,8,0) 258px), linear-gradient(90deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 62px, rgba(20,12,8,0.5) 120px, rgba(20,12,8,0) 210px, rgba(20,12,8,0) 690px, rgba(20,12,8,0.5) 790px, rgba(20,12,8,1) 872px, rgba(20,12,8,1) 1080px)'}} />
+      {/* the old print runs out into shade at the top, at the bottom and at both sides: none of it lies half under the phone's clock, its icons, the channel name or the screen's edge */}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 228px, rgba(20,12,8,0) 266px), linear-gradient(0deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 446px, rgba(20,12,8,0) 540px), linear-gradient(90deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 62px, rgba(20,12,8,0.5) 120px, rgba(20,12,8,0) 210px, rgba(20,12,8,0) 690px, rgba(20,12,8,0.5) 790px, rgba(20,12,8,1) 872px, rgba(20,12,8,1) 1080px)'}} />
       <Svg><defs><filter id="a12s" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur stdDeviation={15} /></filter></defs>
-        <PaulCard k={lie} gap={k(PROOF.gap, 0.14)} /><LutherCard k={k(PROOF.slip, 0.16)} tip={rp[0]} beat={word} /><SourceLine k={k(PROOF.pulse, 0.22)} /></Svg>
+        <g transform={`translate(0 ${P12_DOWN})`}><PaulCard k={lie} gap={k(PROOF.gap, 0.14)} /><LutherCard k={k(PROOF.slip, 0.16)} tip={rp[0]} beat={word} /><SourceLine k={k(PROOF.pulse, 0.22)} /></g></Svg>
       <TextScan />
     </AbsoluteFill>
   );
