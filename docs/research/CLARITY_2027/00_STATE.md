@@ -29,3 +29,13 @@ from todays prompt and research and skills you are about to learn"
   "not"). The voice is his recording: a change of spoken words needs a new recording from him, so prefer picture, label,
   caption, order and camera fixes, and list any line worth re-recording for him to decide.
 - The faith video is NOT uploaded yet (as far as this session knows): it may change. Finished and uploaded videos never change.
+
+## State at the end of 2026-12-28, afternoon (Claude)
+- A0 DONE (`00_AUDIT.md`). A1: R1 and R2 are in `raw/`; R3 (depiction and craft) still running. Then write `01_RESEARCH.md`, `02_LAWS.md`.
+- A3 FIRST BUILD DONE: `tools/qa_clarity.py` (self-test PASS, 20 planted faults). Its inputs: `docs/<video>/clarity.json` (the meaning
+  sheet) and `docs/<video>/clarity_plan.json` (says / shows a row). Strangers: `pack` writes prompts to `out/clarity/<video>/<stage>/`,
+  answers go to `docs/<video>/clarity/answers_<stage>_<persona>_<pack>.json`. Weights can be tried with `--weights <json>`.
+- A4: the inventory of before / after pairs is `raw/A4_pairs_inventory.md` (8 script pairs, 7 plan pairs, 6 draft pairs; Christmas
+  v3 / v4 is the only pair with script, plan and draft on both sides; in Forgive, Faith and Sin the WORDS are the same on both sides).
+- Part B: two helpers write `docs/research/CAMERA_2027/raw/B0_measure.md` and `raw/B1_camera_craft.md`.
+- Usage at 15:15: 5-hour 6 %, week 8 %, Fable week 9 %.

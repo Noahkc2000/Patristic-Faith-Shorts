@@ -141,6 +141,8 @@ def rel(p):
 def stem(w):
     w = w.lower().strip("’'")
     w = re.sub(r"(n't|’t|'s|’s)$", '', w)
+    if w in ('hers', 'his', 'ours', 'theirs', 'yours', 'its', 'this', 'thus', 'less', 'yes', 'always', 'perhaps'):
+        return w
     for suf in ('ing', 'edly', 'ed', 'es', 'ly', 's'):
         if w.endswith(suf) and len(w) - len(suf) >= 3:
             return w[:-len(suf)]
@@ -385,7 +387,7 @@ def check_words(d, r):
             ok = share(wi, full) == 1.0
             where = None
         else:
-            lo, hi = max(0, ev - 2), min(n, ev + 2)
+            lo, hi = max(0, ev - 2), min(n, ev + 3)   # the reason may follow at once: 'No. Paul's point is ...'
             ok = share(wi, ' '.join(d.sents[lo:hi])) == 1.0
             where = ev
             if not ok and share(wi, ' '.join(d.sents[:hi])) == 1.0:
@@ -432,6 +434,7 @@ def check_words(d, r):
                 if tag and not has_alt(tag, toks(near)) and not has_alt(tag, toks(prev)) and not plan_labels_name(d, lw, i):
                     r.flag(3, 'NO-TAG', f'"{w}" comes with no word that says who or what it is', si=i, crit=4)
             elif j > 0 and w[0].isupper() and lw not in names and lw not in known and lw not in terms and not inq \
+                    and re.split(r"['’]", lw)[0] not in STOP \
                     and len(w) > 2 and not ws[j - 1].endswith(('.', '?', '!')) and lw not in first_use:
                 if not re.match(r'^[A-Z]+$', w) or len(w) > 3:
                     first_use[lw] = i
@@ -461,7 +464,12 @@ def check_words(d, r):
                     and i > 0 and len([t for t in content(d.sents[i - 1]) if t not in CAUSE]) >= 4:
                 r.flag(2, 'BARE-POINTER', f'the sentence opens with a bare "{ws[0]}": say WHAT', si=i, crit=4, cost=0.5)
         # double negative
-        negs = sum(1 for w in low if w in NEG or w.endswith(("n't", 'n’t')))
+        negs, run = 0, 0   # two negatives count only inside ONE clause
+        for w in low:
+            if w in CLAUSE or w in ('and', 'but', 'so', 'or'):
+                run = 0
+            if w in NEG or w.endswith(("n't", 'n’t')):
+                run += 1; negs = max(negs, run)
         if negs >= 2 and not inq:
             r.flag(16, 'TWO-NEGATIVES', 'two "not" words in one sentence: the ear turns it round', si=i, crit=4)
         # too long, too many clauses
@@ -476,6 +484,8 @@ def check_words(d, r):
             v = m.group(1).replace(',', '')
             rest = s[m.end():].strip()
             if re.match(r'^\d{4}$', v) and 1000 <= int(v) <= 2100:
+                continue
+            if re.match(r'^\d{2,4}$', v) and re.search(r'\b(in|around|about|by|since|until|year|before|after)\s+$', s[:m.start()].lower()):
                 continue
             if re.search(r'[A-Za-z]\s+%s' % re.escape(m.group(1)), s) and re.match(r'^[:.]?\d', rest):
                 continue
@@ -1030,8 +1040,9 @@ def guard(d, a):
         cmds.append(('script rule', [sys.executable, os.path.join(ROOT, 'tools', 'qa_human_script.py'), d.script_path]))
     if os.path.exists(os.path.join(base, 'beats.md')):
         cmds.append(('story check', [sys.executable, os.path.join(ROOT, 'tools', 'qa_story.py'), v]))
-    if os.path.exists(os.path.join(base, 'claims.md')):
-        cmds.append(('claim ledger', [sys.executable, os.path.join(ROOT, 'tools', 'qa_claims.py'), v]))
+    plain = next((q for q in [os.path.join(ROOT, 'voiceover', 'scripts', v + '.txt'), os.path.join(base, 'narration.txt')] if os.path.exists(q)), None)
+    if os.path.exists(os.path.join(base, 'claims.md')) and plain:
+        cmds.append(('claim ledger', [sys.executable, os.path.join(ROOT, 'tools', 'qa_claims.py'), plain, os.path.join(base, 'claims.md')]))
     if os.path.exists(os.path.join(base, 'question.json')):
         cmds.append(('instant question', [sys.executable, os.path.join(ROOT, 'tools', 'qa_question.py'), v]))
     env = dict(os.environ, PYTHONUTF8='1')
@@ -1614,7 +1625,7 @@ def self_test():
     pl = copy.deepcopy(T_PLAN); pl[4]['people'] = ['woman', 'a tax collector']
     P('a person on screen whom nothing names (kind 3)', 'PERSON-NOT-NAMED', plan=pl)
     # 20 the two negatives
-    P('two negatives in one sentence (kind 16)', 'TWO-NEGATIVES', script=S.replace('But she still had nine.', "But it wasn't that she had nothing."))
+    P('two negatives in one sentence (kind 16)', 'TWO-NEGATIVES', script=S.replace('But she still had nine.', "But she never had nothing left."))
     line(f'planted faults caught: {caught} of {total} (11 of the first 12 or more are needed)', caught >= total - 1)
     # the guard notices a lost signature line
     r = run(t_doc(script=S.replace('Because the lost coin was still hers.', 'Because she wanted it back.')), {'no_guard': True})

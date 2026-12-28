@@ -1,0 +1,366 @@
+{
+ "video": "faith",
+ "kind": "argument",
+ "length": [
+  75,
+  95
+ ],
+ "message": "Faith is God's gift, but faith that does nothing is dead.",
+ "message_ideas": [
+  [
+   "faith"
+  ],
+  [
+   "nothing",
+   "alone",
+   "shut door"
+  ],
+  [
+   "breathe",
+   "alive",
+   "dead"
+  ]
+ ],
+ "question": "WHY ISN'T FAITH ALONE ENOUGH?",
+ "answer_ideas": [
+  [
+   "faith"
+  ],
+  [
+   "nothing",
+   "does nothing"
+  ],
+  [
+   "breathe",
+   "alive",
+   "dead"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "Luther wrote the extra word 'alone' into Paul's line",
+   "ask": "Why did Luther write in the extra word?",
+   "event_ideas": [
+    [
+     "extra"
+    ],
+    [
+     "word"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "sure",
+     "conscience",
+     "troubled",
+     "afraid",
+     "fear",
+     "worried"
+    ],
+    [
+     "enough",
+     "right with God"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "Paul is not against James",
+   "ask": "Why is Paul not against James?",
+   "event_ideas": [
+    [
+     "against"
+    ],
+    [
+     "james"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "earn",
+     "gift"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "believing is not enough",
+   "ask": "Why is believing not enough, by this video?",
+   "event_ideas": [
+    [
+     "believing"
+    ],
+    [
+     "enough"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "demons",
+     "devils"
+    ],
+    [
+     "believe"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "faith alone, behind a shut door, is not alive",
+   "ask": "Why did it do no good to wish the hungry man well?",
+   "event_ideas": [
+    [
+     "wish"
+    ],
+    [
+     "door"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "shut",
+     "nothing",
+     "hungry",
+     "still hungry",
+     "did not help",
+     "no food",
+     "gave"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Luther": [
+   "monk"
+  ],
+  "James": [
+   "bible",
+   "wrote",
+   "letter",
+   "apostle"
+  ],
+  "Paul": [
+   "apostle",
+   "letter",
+   "bible",
+   "wrote",
+   "new testament"
+  ],
+  "Chrysostom": [
+   "preached",
+   "preacher",
+   "bishop"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God",
+  "Bible",
+  "Martin",
+  "John",
+  "New",
+  "Testament",
+  "German",
+  "Greek",
+  "Christians",
+  "Christian"
+ ],
+ "terms": {
+  "justified": [
+   "right with God",
+   "made right"
+  ],
+  "salvation": [
+   "enough",
+   "saved"
+  ],
+  "conscience": [
+   "sure",
+   "enough"
+  ]
+ },
+ "needs": [
+  [
+   "door"
+  ],
+  [
+   "hungry"
+  ],
+  [
+   "alone"
+  ],
+  [
+   "works"
+  ],
+  [
+   "Luther"
+  ]
+ ],
+ "comparisons": [
+  {
+   "target": "faith that does nothing",
+   "base": "wishing a hungry man well and shutting the door on him",
+   "base_known": "yes: anyone has seen a door shut on someone",
+   "point": "kind words and belief that do nothing help nobody",
+   "point_ideas": [
+    [
+     "faith",
+     "believing",
+     "belief",
+     "wish",
+     "words"
+    ],
+    [
+     "nothing",
+     "no good",
+     "not help",
+     "hungry",
+     "dead",
+     "alive",
+     "useless"
+    ]
+   ],
+   "link": "faith alone, behind a shut door, isn't alive",
+   "link_ideas": [
+    [
+     "faith"
+    ],
+    [
+     "door"
+    ]
+   ],
+   "breaks": "the door picture is about what faith does, not about earning",
+   "false_if_pushed": "that feeding people earns God's gift",
+   "limit_ideas": [
+    [
+     "earn"
+    ],
+    [
+     "gift"
+    ]
+   ],
+   "true_if_limit_forgotten": "yes: what is left is James's own point, faith with no deeds is dead (James 2:15-17)",
+   "picture": "the hungry man in the rain, the door shutting on him",
+   "extended": true
+  },
+  {
+   "target": "faith that does nothing",
+   "base": "a body that does not breathe",
+   "base_known": "yes",
+   "point": "it has the shape of the thing and no life",
+   "point_ideas": [
+    [
+     "body",
+     "breathe",
+     "dead",
+     "alive"
+    ]
+   ],
+   "link": "Faith that does nothing is a body that doesn't breathe",
+   "link_ideas": [
+    [
+     "faith"
+    ],
+    [
+     "body"
+    ],
+    [
+     "breathe"
+    ]
+   ],
+   "breaks": "none needed: it is James 2:26's own picture",
+   "false_if_pushed": "none",
+   "picture": "the shut door, the lamp out",
+   "extended": false
+  }
+ ],
+ "five_questions": [
+  {
+   "q": "Who wrote in the extra word, and which word was it?",
+   "ideas": [
+    [
+     "luther"
+    ],
+    [
+     "alone"
+    ]
+   ]
+  },
+  {
+   "q": "Why did he write it in?",
+   "ideas": [
+    [
+     "sure",
+     "conscience",
+     "troubled",
+     "afraid",
+     "fear",
+     "worried"
+    ],
+    [
+     "enough",
+     "right with God"
+    ]
+   ]
+  },
+  {
+   "q": "What did Paul mean, by this video?",
+   "ideas": [
+    [
+     "earn",
+     "gift"
+    ]
+   ]
+  },
+  {
+   "q": "What was the hungry man at the door meant to show?",
+   "ideas": [
+    [
+     "faith",
+     "believing",
+     "belief",
+     "wish",
+     "words"
+    ],
+    [
+     "nothing",
+     "no good",
+     "not help",
+     "dead",
+     "alive",
+     "useless",
+     "not enough"
+    ]
+   ]
+  },
+  {
+   "q": "Why isn't faith alone enough?",
+   "ideas": [
+    [
+     "nothing",
+     "does nothing",
+     "no works",
+     "without works",
+     "doing"
+    ],
+    [
+     "dead",
+     "alive",
+     "breathe",
+     "body"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "\"Faith alone\" is in the Bible once.",
+  "He wrote in one extra word.",
+  "Believing isn't enough: even the demons believe, and they shudder.",
+  "Faith that does nothing is a body that doesn't breathe."
+ ],
+ "hard_lines": [
+  "Paul's point is that nobody earns God's gift.",
+  "Paul's Greek doesn't have it there, and Luther said so himself."
+ ]
+}
