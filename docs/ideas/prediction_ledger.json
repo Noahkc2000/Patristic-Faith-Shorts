@@ -354,6 +354,36 @@
     "sd": 3.98
    },
    "result": null
+  },
+  {
+   "id": "faith",
+   "folder": "faith",
+   "title": "The Bible Says Faith Alone Only Once",
+   "predicted_on": "2026-12-28",
+   "lo": 54.0,
+   "hi": 66.0,
+   "mid": 60.0,
+   "method": "plain baseline, moved down 3 points",
+   "why": "the plain guess is 57 to 70. Moved down a little: the first nine seconds are one Bible page with a hand and no face, the video is 92 s (our measured ones are 30 to 60 s), and the blind reader called the opening good, not very engaging. For it: a claim anyone can check in line 1 and a question on screen from frame 0.",
+   "change": "an argument told at 92 s instead of a story at 45 to 60 s",
+   "factors": {
+    "question": "on",
+    "form": "claim",
+    "length": "long",
+    "frame0": "object"
+   },
+   "idea_score": null,
+   "hook_score": null,
+   "source": "",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
   }
  ]
 }

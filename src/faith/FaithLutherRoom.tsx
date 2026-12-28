@@ -150,24 +150,33 @@ export const LutherDesk: React.FC<{t: number; glow?: number}> = ({t, glow = 1}) 
       {/* his sheet, two more under it, the ink and the knife */}
       <InkBox pos={[0.16, DESK_Y + 0.004, -0.52]} rot={[0, -0.16, 0]} size={[0.27, 0.006, 0.34]} color="#CDBB92" edge={2} kind="painted" tex="plaster" />
       <InkBox pos={[0.13, DESK_Y + 0.011, -0.5]} rot={[0, -0.05, 0]} size={[0.27, 0.006, 0.34]} color="#E9DCB8" edge={2} kind="painted" tex="plaster" /></Cream>
-      <Lathe pos={[0.43, DESK_Y, -0.8]} profile={[[0, 0], [0.042, 0], [0.05, 0.03], [0.042, 0.055], [0.022, 0.062], [0.026, 0.072]]} color="#4A4640" tex="plaster" hull={0.008} />
+      {/* the ink pot of the close shots: round, a rim, a dark opening */}
+      <group position={[0.43, DESK_Y, -0.8]} scale={0.1}>{/* drawn ten times too large and scaled down: the kit's ink shell has one fixed thickness, on so small a thing it swallowed the pot */}
+        <InkCylinder pos={[0, 0.26, 0]} r={0.5} rTop={0.46} h={0.52} seg={28} color="#6A6358" edge={3} kind="painted" tex="plaster" />
+        <InkCylinder pos={[0, 0.58, 0]} r={0.36} h={0.14} seg={28} color="#857C6C" edge={2.5} kind="painted" tex="plaster" />
+        <InkCylinder pos={[0, 0.655, 0]} r={0.25} h={0.03} seg={24} color="#0E0A08" edge={1} kind="painted" tex="plaster" />
+      </group>
       <Cream><CandleStick t={t} glow={glow} /></Cream>
     </group>
   );
 };
-/** the box chair he sits on: closed sides to the floor (they hide what is under his belt), a low back of two boards */
-/** `sides`: which closed side to draw (-1 = at his left, 1 = at his right); `back`: the back of it */
-export const BoxChair: React.FC<{sides?: number[]; back?: boolean}> = ({sides = [-1, 1], back = true}) => (
+/** the plain armchair he sits on: a seat board at the height of a knee, four legs, an arm rail on each side, a low back of boards. Under the rail and under the seat it is
+    OPEN, so one sees that he sits (as a closed box it read as a crate he stood in).
+    `sides`: which side to draw (-1 = at his left, 1 = at his right); `back`: the back of it; `seat`: the seat board */
+export const SEAT = {y: 0.46, z0: -0.17, z1: 0.42} as const;
+export const BoxChair: React.FC<{sides?: number[]; back?: boolean; seat?: boolean}> = ({sides = [-1, 1], back = true, seat = true}) => (
   <group>
+    {seat && <InkBox pos={[0, SEAT.y - 0.03, (SEAT.z0 + SEAT.z1) / 2]} size={[0.66, 0.05, SEAT.z1 - SEAT.z0]} color="#8A6238" edge={3} {...P} />}
     {sides.map((g) => <group key={g}>
-      <InkBox pos={[g * 0.36, 0.33, 0.04]} size={[0.05, 0.66, 0.76]} color="#6B4A2B" edge={3.5} {...P} />
-      <InkBox pos={[g * 0.36, 0.68, 0.06]} size={[0.09, 0.045, 0.76]} color={DESKWOOD} edge={3} {...P} />
-      <InkBox pos={[g * 0.39, 0.3, 0.1]} size={[0.02, 0.34, 0.4]} color="#5A3E24" edge={2.5} {...P} />
+      <InkBox pos={[g * 0.36, 0.34, SEAT.z0 + 0.04]} size={[0.06, 0.68, 0.07]} color="#75522F" edge={3} {...P} />
+      <InkBox pos={[g * 0.36, SEAT.y - 0.04, 0.13]} size={[0.05, 0.1, 0.5]} color="#7E5A36" edge={3} {...P} />
+      <InkBox pos={[g * 0.36, 0.13, 0.13]} size={[0.04, 0.05, 0.5]} color="#6B4A2B" edge={2.5} {...P} />
+      <InkBox pos={[g * 0.36, 0.69, 0.1]} size={[0.09, 0.045, 0.64]} color={DESKWOOD} edge={3} {...P} />
     </group>)}
-    {back && <><InkBox pos={[0, 0.235, 0.4]} size={[0.72, 0.47, 0.05]} color="#5F4226" edge={3} {...P} />
-    <InkBox pos={[0, 0.6, 0.41]} size={[0.72, 0.28, 0.05]} color="#75522F" edge={3.5} {...P} />
+    {back && <><InkBox pos={[0, 0.36, 0.41]} size={[0.72, 0.22, 0.05]} color="#6B4A2B" edge={3} {...P} />
+    <InkBox pos={[0, 0.62, 0.41]} size={[0.72, 0.26, 0.05]} color="#7E5A36" edge={3.5} {...P} />
     <InkBox pos={[0, 0.77, 0.41]} size={[0.8, 0.06, 0.08]} color={DESKWOOD} edge={3.5} {...P} />
-    {[-1, 1].map((g) => <InkBox key={g} pos={[g * 0.37, 0.42, 0.41]} size={[0.07, 0.84, 0.08]} color={DESKDARK} edge={3.5} {...P} />)}</>}
+    {[-1, 1].map((g) => <InkBox key={g} pos={[g * 0.37, 0.42, 0.41]} size={[0.07, 0.84, 0.08]} color="#75522F" edge={3.5} {...P} />)}</>}
   </group>
 );
 

@@ -21,8 +21,8 @@ import {h1} from './FaithPaper';
 
 const WALL = -2.5, KERB = 1.75;
 /** soft light from a pale sky: cool shade, no hard sun (colour script: cyan-blue first, value 64) */
-export const STREET: PaintedPreset = {...PAINTED_PRESETS.noon, keyDir: [0.42, 0.82, 0.42], keyColor: '#F4F5F1', keyI: 2.9, hemiSky: '#C9D6E0', hemiGround: '#8A8C8E', litTint: [1.0, 1.01, 1.02], shadowTint: [0.86, 0.93, 1.04], shadowVal: 0.76, skyAmb: [0.95, 0.98, 1.05], groundBounce: [1.0, 1.0, 1.0],
-  termTint: [1.0, 0.99, 0.98], termAmt: 0.08, rim: 0.06, fog: ['#C3CFD7', '#C9D5DD', '#D2DDE4'], fogNear: 9, fogFar: 44, fogAmt: 0.8, clouds: 0, bg: '#CBD7DF'};
+export const STREET: PaintedPreset = {...PAINTED_PRESETS.noon, keyDir: [0.42, 0.82, 0.42], keyColor: '#F4F5F1', keyI: 2.9, hemiSky: '#B6CDE2', hemiGround: '#8A8C8E', litTint: [1.0, 1.01, 1.02], shadowTint: [0.76, 0.9, 1.08], shadowVal: 0.76, skyAmb: [0.86, 0.96, 1.1], groundBounce: [1.0, 1.0, 1.0],
+  termTint: [1.0, 0.99, 0.98], termAmt: 0.08, rim: 0.06, fog: ['#A6C2D8', '#B2CADC', '#C0D4E3'], fogNear: 9, fogFar: 44, fogAmt: 0.8, clouds: 0, bg: '#B6CDDF'};
 const S = {kind: 'painted' as const};
 
 /** one house with a shop: `w` along the street. Drawn looking at +z round its own middle; the street turns it */
@@ -49,9 +49,9 @@ const Shop: React.FC<{w: number; wall: string; trim: string; awning?: string; go
       <InkBox pos={[0, 2.78, 0.1]} size={[w - 0.1, 0.46, 0.16]} color={trim} {...S} tex="wood" edge={3} /><FlatBox pos={[0, 2.78, 0.185]} size={[w - 0.5, 0.24, 0.006]} color={wall} />
       {awning && <group position={[wx, 2.5, 0.12]}>{Array.from({length: 8}, (_, i) => { const sw = win / 8, x = -win / 2 + (i + 0.5) * sw; return <React.Fragment key={i}><InkBox pos={[x, -0.16, 0.42]} rot={[0.38, 0, 0]} size={[sw, 0.03, 0.92]} color={i % 2 ? '#DADFDF' : awning} {...S} tex="plaster" edge={1.5} /><InkBox pos={[x, -0.42, 0.85]} size={[sw, 0.17, 0.02]} color={i % 2 ? '#CFD5D6' : awning} {...S} tex="plaster" edge={1.5} /></React.Fragment>; })}</group>}
       {/* the rooms above: two rows of windows, a string course, the eaves */}
-      <InkBox pos={[0, 3.18, 0]} size={[w, 0.14, 0.2]} color="#C9CCCA" {...S} tex="stone" edge={2} />
-      {[4.2, 5.85].map((y) => Array.from({length: Math.max(2, Math.round(w / 1.35))}, (_, i, a = Math.max(2, Math.round(w / 1.35))) => { const x = -w / 2 + ((i + 0.5) * w) / a; return <group key={`${y}${i}`} position={[x, y, 0]}><InkBox pos={[0, 0, -0.02]} size={[0.84, 1.22, 0.1]} color="#D3D6D3" {...S} tex="plaster" edge={2.5} /><FlatBox pos={[0, 0, 0.036]} size={[0.66, 1.04, 0.01]} color="#6B818C" /><FlatBox pos={[-0.12, 0.1, 0.043]} rot={[0, 0, -0.4]} size={[0.1, 0.9, 0.003]} color="#8FA3AD" /><FlatBox pos={[0, 0.06, 0.046]} size={[0.66, 0.04, 0.01]} color="#D3D6D3" /><InkBox pos={[0, -0.64, 0.06]} size={[0.96, 0.07, 0.16]} color="#C9CCCA" {...S} tex="stone" edge={2} /></group>; }))}
-      <InkBox pos={[0, h + 0.06, 0]} size={[w + 0.06, 0.16, 0.36]} color="#B4B9B9" {...S} tex="stone" edge={3} />
+      <InkBox pos={[0, 3.18, 0]} size={[w, 0.14, 0.2]} color="#B0C2D5" {...S} tex="stone" edge={2} />
+      {[4.2, 5.85].map((y) => Array.from({length: Math.max(2, Math.round(w / 1.35))}, (_, i, a = Math.max(2, Math.round(w / 1.35))) => { const x = -w / 2 + ((i + 0.5) * w) / a; return <group key={`${y}${i}`} position={[x, y, 0]}><InkBox pos={[0, 0, -0.02]} size={[0.84, 1.22, 0.1]} color="#D3D6D3" {...S} tex="plaster" edge={2.5} /><FlatBox pos={[0, 0, 0.036]} size={[0.66, 1.04, 0.01]} color="#6B818C" /><FlatBox pos={[-0.12, 0.1, 0.043]} rot={[0, 0, -0.4]} size={[0.1, 0.9, 0.003]} color="#8FA3AD" /><FlatBox pos={[0, 0.06, 0.046]} size={[0.66, 0.04, 0.01]} color="#D3D6D3" /><InkBox pos={[0, -0.64, 0.06]} size={[0.96, 0.07, 0.16]} color="#B0C2D5" {...S} tex="stone" edge={2} /></group>; }))}
+      <InkBox pos={[0, h + 0.06, 0]} size={[w + 0.06, 0.16, 0.36]} color="#99AFC6" {...S} tex="stone" edge={3} />
     </group>
   );
 };
@@ -75,22 +75,22 @@ const BusStop: React.FC<{z: number}> = ({z}) => (
 const LampPost: React.FC<{z: number}> = ({z}) => <group position={[KERB - 0.25, 0, z]}><InkCylinder pos={[0, 0.3, 0]} r={0.1} rTop={0.08} h={0.6} seg={10} color="#46535C" {...S} tex="plaster" edge={2.5} /><InkCylinder pos={[0, 2.4, 0]} r={0.05} rTop={0.035} h={3.8} seg={8} color="#46535C" {...S} tex="plaster" edge={2.5} /><InkBox pos={[-0.3, 4.3, 0]} size={[0.75, 0.07, 0.12]} color="#46535C" {...S} tex="plaster" edge={2} /></group>;
 export const Street3: React.FC = () => (
   <group>
-    <Paving x0={WALL - 0.2} x1={KERB} z0={-30} z1={5} size={[0.95, 0.7]} color="#B9BEBE" seed={4} jointColor="#7F888C" />
-    <InkBox pos={[KERB + 0.09, -0.05, -12]} size={[0.18, 0.12, 36]} color="#D0D3D1" {...S} tex="stone" edge={2.5} />
-    <InkBox pos={[4.7, -0.22, -12]} size={[5.6, 0.2, 36]} color="#7B858B" {...S} tex="sand" edge={0} />
+    <Paving x0={WALL - 0.2} x1={KERB} z0={-30} z1={5} size={[0.95, 0.7]} color="#9FB5CD" seed={4} jointColor="#7F888C" />
+    <InkBox pos={[KERB + 0.09, -0.05, -12]} size={[0.18, 0.12, 36]} color="#B9CADD" {...S} tex="stone" edge={2.5} />
+    <InkBox pos={[4.7, -0.22, -12]} size={[5.6, 0.2, 36]} color="#74828F" {...S} tex="sand" edge={0} />
     {Array.from({length: 9}, (_, i) => <FlatBox key={i} pos={[4.7, -0.115, 2 - i * 3.4]} size={[0.12, 0.004, 1.6]} color="#D6DBDA" />)}
-    <InkBox pos={[8.4, -0.05, -12]} size={[1.9, 0.12, 36]} color="#C4C8C6" {...S} tex="stone" edge={2.5} />
+    <InkBox pos={[8.4, -0.05, -12]} size={[1.9, 0.12, 36]} color="#AABED3" {...S} tex="stone" edge={2.5} />
     {/* the shops at the left; z = the middle of each house */}
     <group rotation={[0, Math.PI / 2, 0]} position={[WALL, 0, 0]}>
-      <group position={[-2.6, 0, 0]}><Shop w={4.4} wall="#B9ADA0" trim="#6A7F86" goods="plants" seed={3} /></group>
+      <group position={[-2.6, 0, 0]}><Shop w={4.4} wall="#96AEC8" trim="#6A7F86" goods="plants" seed={3} /></group>
       <group position={[1.8, 0, 0]}><Shop w={4.2} wall="#A9B3B8" trim="#5B6B78" awning="#7F98A5" goods="books" seed={7} h={6.9} /></group>
-      <group position={[6.1, 0, 0]}><Shop w={4.2} wall="#C2B6A4" trim="#7C6E62" awning="#A98F7A" goods="bread" seed={11} /></group>
-      <group position={[10.4, 0, 0]}><Shop w={4.2} wall="#A7A9A6" trim="#66776F" goods="none" seed={13} h={7.1} /></group>
-      <group position={[14.8, 0, 0]}><Shop w={4.4} wall="#B8AFA6" trim="#6C7680" awning="#8FA09A" goods="none" seed={17} /></group>
+      <group position={[6.1, 0, 0]}><Shop w={4.2} wall="#A3B8CE" trim="#667686" awning="#8497AA" goods="bread" seed={11} /></group>
+      <group position={[10.4, 0, 0]}><Shop w={4.2} wall="#90A5BD" trim="#66776F" goods="none" seed={13} h={7.1} /></group>
+      <group position={[14.8, 0, 0]}><Shop w={4.4} wall="#9AB0C7" trim="#6C7680" awning="#8FA09A" goods="none" seed={17} /></group>
     </group>
     {/* the far side, and the row of houses where the street bends */}
-    {[2, -3, -8, -13, -18].map((z, i) => <group key={z} rotation={[0, -Math.PI / 2, 0]} position={[9.4, 0, z]}><Shop w={4.9} wall={['#B3ACA2', '#A4AFB5', '#BBB2A6', '#A9ADA9', '#B5AA9E'][i]} trim={['#6E7C82', '#75695F', '#5F7078', '#6C7A70', '#7A7068'][i]} seed={20 + i} h={6 + (i % 2) * 0.8} /></group>)}
-    {[-7, -2.2, 2.6, 7.4].map((x, i) => <group key={x} position={[x + 1, 0, -25]}><Shop w={4.7} wall={['#B4B4AE', '#B9ADA0', '#A9B3B8', '#BDB4A8'][i]} trim="#6F7E84" seed={30 + i} h={6.2 + (i % 2)} /></group>)}
+    {[2, -3, -8, -13, -18].map((z, i) => <group key={z} rotation={[0, -Math.PI / 2, 0]} position={[9.4, 0, z]}><Shop w={4.9} wall={['#91AAC4', '#A4AFB5', '#9EB3C9', '#93A7BE', '#94ACC5'][i]} trim={['#6E7C82', '#627282', '#5F7078', '#6C7A70', '#66727F'][i]} seed={20 + i} h={6 + (i % 2) * 0.8} /></group>)}
+    {[-7, -2.2, 2.6, 7.4].map((x, i) => <group key={x} position={[x + 1, 0, -25]}><Shop w={4.7} wall={['#9FB1C4', '#96AEC8', '#A9B3B8', '#A0B5CB'][i]} trim="#6F7E84" seed={30 + i} h={6.2 + (i % 2)} /></group>)}
     <LampPost z={-3.6} /><StreetTree x={KERB - 0.5} z={-7.6} seed={2} /><StreetTree x={KERB - 0.5} z={-17} seed={5} /><StreetTree x={8.1} z={-7} seed={8} /><BusStop z={-11.2} />
     {/* a few leaves on the pavement */}
     {Array.from({length: 26}, (_, i) => <mesh key={i} position={[WALL + 0.4 + 3.6 * h1(i, 41), 0.016, 1.8 - 9 * h1(i, 42)]} rotation={[-Math.PI / 2, 0, 6.28 * h1(i, 43)]} scale={[0.05, 0.028, 1]}><circleGeometry args={[1, 7]} /><meshBasicMaterial color={['#A8935A', '#96834F', '#8C8A58'][i % 3]} /></mesh>)}
@@ -122,7 +122,7 @@ export const streetPeople = (cam: Cam3, t: number, shift = 0, soft = 0, only?: s
 /** a pale sky with soft cloud, behind the 3D street */
 const Sky: React.FC = () => (
   <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-    <defs><linearGradient id="fsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A9C0CE" /><stop offset="0.5" stopColor="#D5DFE4" /></linearGradient><filter id="fskb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={24} /></filter></defs>
+    <defs><linearGradient id="fsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8DB3D0" /><stop offset="0.5" stopColor="#C2D7E5" /></linearGradient><filter id="fskb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={24} /></filter></defs>
     <rect width={1080} height={1920} fill="url(#fsk)" />
     <g filter="url(#fskb)" fill="#EDF1F2" opacity={0.85}>{[[240, 150, 330, 60], [820, 90, 300, 50], [620, 330, 380, 56], [960, 420, 260, 44], [120, 420, 240, 40]].map(([x, y, a, b], i) => <ellipse key={i} cx={x} cy={y} rx={a} ry={b} />)}</g>
   </svg>

@@ -4,9 +4,10 @@
    Everything is placed by the NIB. `lag` = where the hand itself is, seen from the nib: while he writes, the fingertips and the pen follow every stroke and
    the back of the hand follows late and less, as in life. Hand units: a finger is about 100 wide; `k` = px per unit. Pure functions of the props. */
 import React from 'react';
+import {WoolFibres} from './FaithHand';
 import {INK, INK_WET, h1, lerp, mixHex, type Pt} from './FaithPaper';
 
-export const LUTHER_SKIN = '#E2B38C', LUTHER_SHADE = '#C08F68', DOUBLET = '#33302F';
+export const LUTHER_SKIN = '#E2B38C', LUTHER_SHADE = '#C08F68', DOUBLET = '#4A4644';
 type P3 = [number, number, number]; // x, y, half width
 const f1 = (v: number) => v.toFixed(1);
 const cr = (a: number, b: number, c: number, d: number, u: number) => 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u);
@@ -53,13 +54,13 @@ const Digit: React.FC<{id: string; j: P3[]; c: Tone; dark: 1 | -1; folds?: numbe
 
 /* ------------------------------------------------------------------------------------------------ the quill */
 /** a goose quill in hand units, its nib at 0,0, running along +x: a cut nib with a slit, the bare barrel, a feather that is mostly stripped. `len` long */
-export const Quill: React.FC<{len?: number; inked?: number; /** where the feather starts, as a share of the length */ vane?: number}> = ({len = 1180, inked = 1, vane = 0.46}) => {
+export const Quill: React.FC<{len?: number; inked?: number; /** where the feather starts, as a share of the length */ vane?: number; /** how wide the feather is */ wide?: number}> = ({len = 1180, inked = 1, vane = 0.46, wide = 1}) => {
   const v0 = len * vane, bow = (s: number) => -34 * Math.pow(s / len, 2) * 2.2, up: string[] = [], lo: string[] = [];
-  for (let i = 0; i <= 22; i++) { const u = i / 22, s = lerp(v0, len, u), y = bow(s), w = Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + 0.94 * u) ** 0.8), 0.7); up.push(`${f1(s + 30 * w)} ${f1(y - (30 + 26 * w) * w * (1 - 0.12 * h1(i, 3)))}`); lo.push(`${f1(s + 44 * w)} ${f1(y + (58 + 44 * w) * w * (1 - 0.14 * h1(i, 4)))}`); }
+  for (let i = 0; i <= 22; i++) { const u = i / 22, s = lerp(v0, len, u), y = bow(s), w = Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + 0.94 * u) ** 0.8), 0.7); up.push(`${f1(s + 30 * w)} ${f1(y - wide * (30 + 26 * w) * w * (1 - 0.12 * h1(i, 3)))}`); lo.push(`${f1(s + 44 * w)} ${f1(y + wide * (58 + 44 * w) * w * (1 - 0.14 * h1(i, 4)))}`); }
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
-      <path d={`M ${f1(v0)} ${f1(bow(v0))} L ${lo.join(' L ')} L ${f1(len + 26)} ${f1(bow(len))} L ${up.slice().reverse().join(' L ')} Z`} fill="#E9E3D4" stroke={INK} strokeWidth={8} />
-      {Array.from({length: 17}, (_, i) => { const u = (i + 0.7) / 18, s = lerp(v0, len, u), y = bow(s), w = Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + 0.94 * u) ** 0.8), 0.7); return <path key={i} d={`M ${f1(s)} ${f1(y + 8)} Q ${f1(s + 24)} ${f1(y + 40 * w)} ${f1(s + 50)} ${f1(y + 84 * w)} M ${f1(s)} ${f1(y - 6)} Q ${f1(s + 18)} ${f1(y - 22 * w)} ${f1(s + 36)} ${f1(y - 44 * w)}`} fill="none" stroke="#A79D88" strokeWidth={3.4} opacity={0.75} />; })}
+      <path d={`M ${f1(v0)} ${f1(bow(v0))} L ${lo.join(' L ')} L ${f1(len + 26)} ${f1(bow(len))} L ${up.slice().reverse().join(' L ')} Z`} fill="#FBF8F0" stroke={INK} strokeWidth={8} />
+      {Array.from({length: 17}, (_, i) => { const u = (i + 0.7) / 18, s = lerp(v0, len, u), y = bow(s), w = Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + 0.94 * u) ** 0.8), 0.7); return <path key={i} d={`M ${f1(s)} ${f1(y + 8)} Q ${f1(s + 24)} ${f1(y + 40 * w * wide)} ${f1(s + 50)} ${f1(y + 84 * w * wide)} M ${f1(s)} ${f1(y - 6)} Q ${f1(s + 18)} ${f1(y - 22 * w * wide)} ${f1(s + 36)} ${f1(y - 44 * w * wide)}`} fill="none" stroke="#A79D88" strokeWidth={3.4} opacity={0.75} />; })}
       {/* the barrel */}
       <path d={`M 96 -13 C 300 -17, ${f1(v0)} ${f1(bow(v0) - 13)}, ${f1(len)} ${f1(bow(len) - 3)} L ${f1(len)} ${f1(bow(len) + 3)} C ${f1(v0)} ${f1(bow(v0) + 13)}, 300 17, 96 14 Z`} fill="#D9C08C" stroke={INK} strokeWidth={7} />
       <path d={`M 120 -5 C 300 -8, ${f1(v0 * 0.8)} ${f1(bow(v0 * 0.8) - 5)}, ${f1(v0)} ${f1(bow(v0) - 5)}`} fill="none" stroke="#FFF2CC" strokeWidth={5} opacity={0.8} />
@@ -99,7 +100,7 @@ export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot =
   const topEdge = `M ${o(548, -436)} C ${o(690, -462)}, ${o(808, -402)}, ${o(900, -308)}`, lowEdge = `M ${o(912, -36)} C ${o(866, 18)}, ${o(760, 96)}, ${o(640, 128)} C ${o(590, 142)}, ${o(550, 168)}, ${o(498, 166)}`;
   const back = `M ${o(548, -436)} C ${o(690, -462)}, ${o(808, -402)}, ${o(900, -308)} L ${o(912, -36)} C ${o(866, 18)}, ${o(760, 96)}, ${o(640, 128)} C ${o(590, 142)}, ${o(550, 168)}, ${o(494, 166)} L ${o(462, 80)} Q ${o(524, 44)} ${o(480, -4)} L ${o(470, -175)} L ${o(490, -282)} L ${o(520, -392)} Z`;
   const web = `M ${o(462, 80)} Q ${o(524, 44)} ${o(480, -4)}`;
-  const L = Math.min(len, 960), mcp: [number, number][] = [[500, -60], [520, -175], [542, -282], [572, -378]];
+  const L = Math.max(len, 1900) /* a whole goose feather: the white vane starts behind the hand and runs on out of the frame */, mcp: [number, number][] = [[500, -60], [520, -175], [542, -282], [572, -378]];
   const A = 760, wr = 0.17 * A, ink = 8.5, col = DOUBLET, dk = '#191716', hi = mixHex(col, '#FFFFFF', 0.17), cs = 0.13 * A, bd = 0.13 * A, h0 = 0.21 * A, hw1 = 0.245 * A, hw2 = 0.36 * A, end = 3 * A;
   const arm = (
     <g transform={`translate(${o(880, -176)}) rotate(5)`} strokeLinejoin="round" strokeLinecap="round">
@@ -107,12 +108,12 @@ export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot =
       <path d={`M -40 ${wr * 0.35} L ${cs + 30} ${wr * 0.3} L ${cs + 30} ${wr} L -40 ${wr} Z`} fill={c.shade} opacity={0.6} filter="url(#qhF)" />
       <path d={`M 0 ${-wr} L ${cs + 30} ${-wr * 0.98} M 0 ${wr} L ${cs + 30} ${wr * 0.98}`} stroke={INK} strokeWidth={ink} fill="none" />
       <path d={`M ${cs + bd * 0.7} ${-hw1} C ${cs + bd * 1.5} ${-hw1 * 1.16}, ${A} ${-hw2 * 0.95}, ${end} ${-hw2 * 1.25} L ${end} ${hw2 * 1.25} C ${A} ${hw2}, ${cs + bd * 1.6} ${hw1 * 1.2}, ${cs + bd * 0.7} ${hw1} Z`} fill={col} stroke={INK} strokeWidth={ink} />
-      <path d={`M ${cs + bd} ${hw1 * 0.42} C ${A * 0.9} ${hw2 * 0.4}, ${1.8 * A} ${hw2 * 0.5}, ${end} ${hw2 * 0.55} L ${end} ${hw2 * 1.2} C ${A} ${hw2 * 0.94}, ${cs + bd * 1.6} ${hw1 * 1.12}, ${cs + bd} ${hw1 * 0.98} Z`} fill={dk} opacity={0.6} />
+      <path d={`M ${cs + bd} ${hw1 * 0.42} C ${A * 0.9} ${hw2 * 0.4}, ${1.8 * A} ${hw2 * 0.5}, ${end} ${hw2 * 0.55} L ${end} ${hw2 * 1.2} C ${A} ${hw2 * 0.94}, ${cs + bd * 1.6} ${hw1 * 1.12}, ${cs + bd} ${hw1 * 0.98} Z`} fill={dk} opacity={0.42} />
       <path d={`M ${cs + bd * 1.6} ${-hw1 * 0.8} C ${A * 0.8} ${-hw2 * 0.78}, ${1.4 * A} ${-hw2 * 0.9}, ${end} ${-hw2}`} fill="none" stroke={hi} strokeWidth={20} opacity={0.4} filter="url(#qhF)" />
       {[0.42, 0.8, 1.25].map((u, i) => <path key={i} d={`M ${cs + bd + u * 0.55 * A} ${-hw1 * (0.95 + 0.15 * u)} q ${0.07 * A} ${hw1 * 0.5} ${(0.02 - 0.05 * h1(i, 3)) * A} ${hw1 * (0.8 + 0.3 * h1(i, 4))}`} fill="none" stroke={dk} strokeWidth={ink} opacity={0.8} />)}
-      <path d={`M ${cs - 0.055 * A} ${-h0 * 0.95} Q ${cs - 0.085 * A} ${-h0 * 0.4} ${cs - 0.05 * A} 0 Q ${cs - 0.08 * A} ${h0 * 0.5} ${cs - 0.05 * A} ${h0 * 0.96} L ${cs + 24} ${h0} L ${cs + 24} ${-h0} Z`} fill="#E9E0CB" stroke={INK} strokeWidth={ink * 0.8} />
       <path d={`M ${cs} ${-h0} Q ${cs + 0.035 * A} 0 ${cs} ${h0} Q ${cs + bd * 0.6} ${h0 * 1.1} ${cs + bd} ${hw1 * 1.04} Q ${cs + bd + 0.035 * A} 0 ${cs + bd} ${-hw1 * 1.04} Q ${cs + bd * 0.6} ${-h0 * 1.1} ${cs} ${-h0} Z`} fill={col} stroke={INK} strokeWidth={ink} />
-      {[0.2, 0.52].map((u) => <circle key={u} cx={cs + bd * 0.58} cy={-h0 * u} r={12} fill={hi} stroke={INK} strokeWidth={4} />)}
+      {/* the plain band of the doublet: no shirt edge, no buttons (the sleeve of the wide shots) */}
+      <WoolFibres A={A} from={cs + bd * 1.25} hw={hw1} col={hi} />
     </g>
   );
   const body = (
@@ -142,7 +143,7 @@ export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot =
       <path d={web} fill="none" stroke={c.line} strokeWidth={5.5} strokeLinecap="round" opacity={0.7} />
       {/* the pen: over the web and the middle finger, under the tip of the first finger */}
       <g clipPath={`url(#${uid}b)`} opacity={0.26}><path d={`M ${o(520, 104)} L ${o(L + 10, 104 + (L - 510) * 0.19)}`} stroke="#3A1E10" strokeWidth={34} strokeLinecap="round" filter="url(#qhF)" /></g>
-      <g transform={`rotate(${PEN + pen})`}><Quill len={L} vane={Math.max(0.68, 660 / L)} /></g>
+      <g transform={`rotate(${PEN + pen})`}><Quill len={L} vane={0.36} wide={1.45} /></g>
       <Digit id={`${uid}i`} j={index} c={c} dark={-1} folds={[0.42, 0.72]} deep={0.5} nail={{u: 0.94, off: 0.04, w: 50, h: 60}} />
       {/* the knuckles: skin over the open bases of the four fingers, one piece with the back of the hand, and a soft mark on each */}
       {mcp.map(([x, y], i) => <ellipse key={`h${i}`} cx={x + 44 + lx} cy={y + ly} rx={62} ry={i < 2 ? 70 : 62} fill={c.skin} />)}

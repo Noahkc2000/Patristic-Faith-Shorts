@@ -60,6 +60,8 @@ export const CUT: number[] = [
   cut('which is why', 91), // 31 frame 0 again
   FAITH_SEC, // the end
 ];
+/** shot 29 is cut in two (the blind review of draft 4: "behind a shut door" had no door in the picture): the paper until here, then the shut door (shot 29b, FaithShotsC) until shot 30 */
+export const T_SHUT = cut('behind a shut', 84);
 /** where shot n ENDS (seconds); 12 and 13 both end where 14 starts */
 export const shotEnd = (n: number) => (n === 12 || n === 13 ? CUT[14] : CUT[n + 1]);
 /** frames from / to (to is not included) of shot n */

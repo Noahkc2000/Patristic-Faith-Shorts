@@ -93,26 +93,31 @@ const Bible: React.FC<{ink: number}> = ({ink}) => {
 };
 
 /* ------------------------------------------------------------------------------------------------ the sleeves */
-/** one sleeve of the jumper: round at the shoulder, the upper arm hangs, a soft elbow, the forearm comes in and toward us. Drawn for the left of the picture */
-const SLEEVE = 'M -58 -447 C -84 -446, -108 -433, -119 -408 C -129 -382, -134 -344, -139 -308 C -143 -284, -143 -264, -133 -254 C -123 -245, -106 -245, -88 -250 L -74 -290 C -84 -294, -93 -299, -95 -308 C -94 -330, -91 -352, -88 -372 C -85 -388, -76 -402, -58 -410 Z';
-const Sleeve: React.FC<{uid: string; ink: number; lit: boolean}> = ({uid, ink, lit}) => (
+/** one sleeve of the jumper: round at the shoulder, the upper arm hangs a little out, the elbow stands low and wide, and the FOREARM comes in, up and toward us over it: one clear piece of sleeve between the
+    elbow and the cuff (it was hidden before: the cuff sat at the elbow). Drawn for the left of the picture */
+const ARM_OUT = 'M -58 -447 C -84 -446, -110 -433, -121 -406 C -132 -374, -140 -338, -147 -300 C -153 -270, -162 -244, -153 -227 C -146 -213, -131 -212, -119 -222 C -108 -232, -99 -246, -90 -264';
+const SLEEVE = `${ARM_OUT} L -80 -308 C -92 -330, -91 -352, -88 -372 C -85 -388, -76 -402, -58 -410 Z`;
+const FORE = 'M -98 -305 C -112 -295, -130 -280, -143 -261 C -152 -247, -158 -238, -153 -227 C -146 -213, -131 -212, -119 -222 C -108 -232, -99 -246, -90 -264 Z', FORE_TOP = 'M -98 -305 C -112 -295, -130 -280, -141 -263';
+const Sleeve: React.FC<{uid: string; ink: number; lit: boolean}> = ({uid, ink, lit}) => { const knit = (n0: number, x0: number, y0: number) => Array.from({length: n0}, (_, i) => { const x = x0 + (i % 6) * 11 + (Math.floor(i / 6) % 2) * 5.5, y = y0 + Math.floor(i / 6) * 17; return <path key={i} d={`M ${x} ${y} l 2.4 3.2 l 2.4 -3.2`} fill="none" stroke={KD} strokeWidth={1.1} opacity={0.42} />; }); return (
   <g strokeLinecap="round" strokeLinejoin="round">
-    <clipPath id={`${uid}s`}><path d={SLEEVE} /></clipPath>
+    <clipPath id={`${uid}s`}><path d={SLEEVE} /></clipPath><clipPath id={`${uid}a`}><path d={FORE} /></clipPath>
     <path d={SLEEVE} fill={READER_KNIT} />
     <g clipPath={`url(#${uid}s)`}>
-      {lit ? <path d="M -99 -400 C -100 -360, -108 -330, -109 -300 C -108 -288, -100 -276, -84 -270 L -70 -300 L -80 -400 Z M -150 -262 C -130 -252, -108 -252, -84 -262 L -90 -230 L -156 -232 Z" fill={KD} opacity={0.6} filter="url(#rhSoft3)" /> : <path d="M -128 -410 C -142 -360, -156 -310, -156 -270 L -150 -240 L -84 -240 L -88 -256 C -112 -250, -128 -256, -130 -274 C -128 -320, -116 -360, -106 -404 Z" fill={KD} opacity={0.6} filter="url(#rhSoft3)" />}
-      {lit ? <path d="M -114 -400 C -126 -360, -136 -320, -139 -286" fill="none" stroke={KH} strokeWidth={8} opacity={0.42} filter="url(#rhSoft3)" /> : null}
-      {/* the knit: small stitches, quiet */}
-      {Array.from({length: 60}, (_, i) => { const x = -146 + (i % 6) * 11 + (Math.floor(i / 6) % 2) * 5.5, y = -414 + Math.floor(i / 6) * 17; return <path key={i} d={`M ${x} ${y} l 2.4 3.2 l 2.4 -3.2`} fill="none" stroke={KD} strokeWidth={1.1} opacity={0.42} />; })}
+      {lit ? <path d="M -99 -400 C -100 -360, -106 -330, -108 -306 L -76 -300 L -80 -400 Z" fill={KD} opacity={0.6} filter="url(#rhSoft3)" /> : <path d="M -128 -410 C -142 -360, -158 -310, -164 -270 L -150 -250 L -132 -280 C -128 -320, -116 -360, -106 -404 Z" fill={KD} opacity={0.6} filter="url(#rhSoft3)" />}
+      {lit ? <path d="M -114 -400 C -126 -360, -138 -320, -145 -284" fill="none" stroke={KH} strokeWidth={8} opacity={0.42} filter="url(#rhSoft3)" /> : null}
+      {knit(48, -146, -414)}
+      {/* the forearm lies over the upper arm: its soft shade */}
+      <path d={FORE_TOP} transform="translate(-4 -7)" fill="none" stroke={KD} strokeWidth={15} opacity={0.75} filter="url(#rhSoft3)" />
     </g>
+    <path d={FORE} fill={READER_KNIT} /><g clipPath={`url(#${uid}a)`}>{knit(30, -152, -294)}<path d="M -160 -226 C -146 -209, -128 -209, -115 -222 L -88 -262" fill="none" stroke={KD} strokeWidth={20} opacity={0.6} filter="url(#rhSoft3)" /><path d="M -104 -292 C -118 -281, -130 -269, -138 -257" fill="none" stroke={KH} strokeWidth={7} opacity={0.4} filter="url(#rhSoft3)" /></g>
     {/* the outline: open where the sleeve grows out of the shoulder, so no ball and no flap */}
-    <path d="M -58 -447 C -84 -446, -108 -433, -119 -408 C -129 -382, -134 -344, -139 -308 C -143 -284, -143 -264, -133 -254 C -123 -245, -106 -245, -88 -250" fill="none" stroke={INK} strokeWidth={ink} />
-    <path d="M -74 -290 C -84 -294, -93 -299, -95 -308 C -94 -330, -91 -352, -88 -370" fill="none" stroke={INK} strokeWidth={ink * 0.8} />
-    {/* cloth gathers at the inside of the elbow */}
-    <path d="M -97 -306 C -106 -300, -114 -290, -118 -278 M -96 -297 C -102 -291, -106 -284, -108 -275 M -122 -262 C -128 -267, -131 -274, -132 -282" fill="none" stroke={KD} strokeWidth={2.6} opacity={0.9} />
+    <path d={ARM_OUT} fill="none" stroke={INK} strokeWidth={ink} /><path d={FORE_TOP} fill="none" stroke={INK} strokeWidth={ink * 0.8} />
+    <path d="M -101 -304 C -96 -326, -91 -350, -88 -370" fill="none" stroke={INK} strokeWidth={ink * 0.8} />
+    {/* cloth gathers at the bend of the elbow */}
+    <path d="M -143 -258 C -137 -254, -133 -247, -132 -239 M -134 -266 C -127 -261, -123 -254, -121 -247" fill="none" stroke={KD} strokeWidth={2.6} opacity={0.9} />
     <path d="M -87 -370 C -86 -380, -83 -389, -78 -396" fill="none" stroke={KD} strokeWidth={2.8} opacity={0.75} />
   </g>
-);
+); };
 /** the ribbed cuff round the wrist: it sits over the sleeve's end and the heel of the hand comes out of it. Wrist at 0,0, the hand goes to +x -y */
 const Cuff: React.FC<{ink: number}> = ({ink}) => (
   <g strokeLinecap="round" strokeLinejoin="round">
@@ -146,7 +151,7 @@ const Collar: React.FC<{ink: number}> = ({ink}) => (
 /** her jumper over the rig's plain one: the hips and hem, the two sleeves, the collar. Draw her head again over it */
 export const ReaderJumper: React.FC<{ink?: number; uid?: string}> = ({ink = 6, uid = 'rj'}) => <g><Soft /><Hem ink={ink} /><Sleeve uid={`${uid}l`} ink={ink} lit={false} /><g transform="scale(-1 1)"><Sleeve uid={`${uid}r`} ink={ink} lit /></g><Collar ink={ink} /></g>;
 /** SHE HOLDS THE BIBLE: the thumbs behind the book, the book, the hands on its covers, the cuffs. `book` = the middle of the book */
-export const ReaderHold: React.FC<{t: number; book?: Pt; ink?: number; uid?: string}> = ({t, book = [6, -329], ink = 6, uid = 'rh'}) => {
+export const ReaderHold: React.FC<{t: number; book?: Pt; ink?: number; uid?: string}> = ({t, book = [6, -339], ink = 6, uid = 'rh'}) => {
   const hi = ink * 0.62, down: Pt = [0.5, 0.86], B = book, br = 0.9 * Math.sin(t * 1.5), W = (g: -1 | 1): Pt => [B[0] + (g < 0 ? WR.l[0] : WR.r[0]), B[1] + br + (g < 0 ? WR.l[1] : WR.r[1])];
   const side = (g: -1 | 1, el: React.ReactNode, w = W(g), rot = g < 0 ? 0 : 2) => <g transform={`translate(${n(w[0])} ${n(w[1])}) scale(${-g} 1) rotate(${rot})`}>{el}</g>;
   return (

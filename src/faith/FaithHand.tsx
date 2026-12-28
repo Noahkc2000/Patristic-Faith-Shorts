@@ -28,6 +28,8 @@ const tone = (skin: string, shade: string): Tone => ({skin, shade, line: mixHex(
 const N = (v: number) => v.toFixed(1);
 
 /* ------------------------------------------------------------------------------------------------ the forearm */
+/** short soft fibres on a wool sleeve that runs along +x from `from`, half width `hw` */
+export const WoolFibres: React.FC<{A: number; from: number; hw: number; col: string}> = ({A, from, hw, col}) => <path d={Array.from({length: 90}, (_, i) => { const x = from + h1(i, 61) * 2 * A, y = (h1(i, 62) * 1.7 - 0.85) * hw * (1 + (0.35 * (x - from)) / A); return `M ${N(x)} ${N(y)} l ${N(14 + 12 * h1(i, 63))} ${N(-7 + 14 * h1(i, 64))}`; }).join(' ')} fill="none" stroke={col} strokeWidth={4} strokeLinecap="round" opacity={0.42} />;
 /** the forearm and sleeve behind a wrist at 0,0; it runs down (+y). `A`: arm length unit (720 in hand units). `lit`: which side is lit (-1 left) */
 const ArmArt: React.FC<{sleeve: Sleeve; c: Tone; f: string; A?: number; lit?: number}> = ({sleeve, c, f, A = 720, lit = -1}) => {
   const wr = 0.15 * A, cs = (sleeve.from ?? 0.13) * A, band = (sleeve.kind === 'knit' ? 0.25 : sleeve.kind === 'doublet' ? 0.13 : 0.09) * A, end = 3.4 * A, hw0 = 0.188 * A, hw1 = 0.228 * A, hw2 = 0.34 * A, ink = 8;
@@ -39,14 +41,14 @@ const ArmArt: React.FC<{sleeve: Sleeve; c: Tone; f: string; A?: number; lit?: nu
       <path d={`M ${-0.02 * A} ${-wr} L ${cs + 30} ${-wr * 1.05} M ${-0.02 * A} ${wr} L ${cs + 30} ${wr * 1.05}`} stroke={INK} strokeWidth={ink} fill="none" strokeLinecap="round" />
       <path d={`M ${cs - 0.05 * A} ${-wr * 1.02} Q ${cs + 0.0 * A} 0 ${cs - 0.05 * A} ${wr * 1.02} L ${cs + 20} ${wr * 1.02} L ${cs + 20} ${-wr * 1.02} Z`} fill={c.shade} />
       <path d={`M ${cs + band * 0.7} ${-hw1} C ${cs + band * 1.5} ${-hw1 * 1.16}, ${A} ${-hw2 * 0.95}, ${end} ${-hw2 * 1.25} L ${end} ${hw2 * 1.25} C ${A} ${hw2}, ${cs + band * 1.6} ${hw1 * 1.2}, ${cs + band * 0.7} ${hw1} Z`} fill={col} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />
-      <path d={`M ${cs + band} ${lit * hw1 * 0.42} C ${A * 0.9} ${lit * hw2 * 0.4}, ${1.8 * A} ${lit * hw2 * 0.5}, ${end} ${lit * hw2 * 0.55} L ${end} ${lit * hw2 * 1.22} C ${A} ${lit * hw2 * 0.94}, ${cs + band * 1.6} ${lit * hw1 * 1.12}, ${cs + band} ${lit * hw1 * 0.98} Z`} fill={dk} opacity={0.55} />
+      <path d={`M ${cs + band} ${lit * hw1 * 0.42} C ${A * 0.9} ${lit * hw2 * 0.4}, ${1.8 * A} ${lit * hw2 * 0.5}, ${end} ${lit * hw2 * 0.55} L ${end} ${lit * hw2 * 1.22} C ${A} ${lit * hw2 * 0.94}, ${cs + band * 1.6} ${lit * hw1 * 1.12}, ${cs + band} ${lit * hw1 * 0.98} Z`} fill={dk} opacity={sleeve.kind === 'doublet' ? 0.4 : 0.55} />
       {[0.5, 0.92, 1.4].map((u, i) => <path key={i} d={`M ${cs + band + u * 0.55 * A} ${-lit * hw1 * (0.95 + 0.15 * u)} q ${0.07 * A} ${lit * hw1 * 0.5} ${(0.02 - 0.05 * h1(i, 3)) * A} ${lit * hw1 * (0.8 + 0.3 * h1(i, 4))}`} fill="none" stroke={dk} strokeWidth={ink} strokeLinecap="round" opacity={0.75} />)}
-      {sleeve.kind === 'doublet' && <path d={`M ${cs - 0.05 * A} ${-hw0 * 0.96} Q ${cs - 0.02 * A} 0 ${cs - 0.05 * A} ${hw0 * 0.96} L ${cs + 24} ${hw0} L ${cs + 24} ${-hw0} Z`} fill="#E9E0CB" stroke={INK} strokeWidth={ink * 0.8} strokeLinejoin="round" />}
       <path d={`M ${cs} ${-hw0} Q ${cs + 0.035 * A} 0 ${cs} ${hw0} Q ${cs + band * 0.6} ${hw0 * 1.12} ${cs + band} ${hw1 * 1.04} Q ${cs + band + 0.035 * A} 0 ${cs + band} ${-hw1 * 1.04} Q ${cs + band * 0.6} ${-hw0 * 1.12} ${cs} ${-hw0} Z`} fill={sleeve.kind === 'linen' ? hi : col} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />
       {sleeve.kind === 'knit' && Array.from({length: 11}, (_, i) => { const u = -1 + (2 * (i + 0.5)) / 11, bow = 0.034 * A * (1 - u * u); return (
         <g key={i} strokeLinecap="round" fill="none"><path d={`M ${cs + bow + 6} ${u * hw0 * 0.97} L ${cs + band + bow - 8} ${u * hw1}`} stroke={dk} strokeWidth={0.0125 * A} opacity={0.8} /><path d={`M ${cs + bow + 8} ${(u - lit * 0.075) * hw0 * 0.97} L ${cs + band + bow - 10} ${(u - lit * 0.075) * hw1}`} stroke={hi} strokeWidth={0.006 * A} opacity={0.75} /></g>); })}
       {sleeve.kind === 'knit' && Array.from({length: 84}, (_, i) => { const x = cs + band + 0.07 * A + (i % 14) * 0.085 * A, y = (-0.95 + 0.36 * Math.floor(i / 14)) * hw1 + (i % 2) * 0.18 * hw1; return <path key={`s${i}`} d={`M ${x} ${y - 0.014 * A} l ${0.026 * A} ${0.014 * A} l ${-0.026 * A} ${0.014 * A}`} fill="none" stroke={dk} strokeWidth={4.6} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} />; })}
-      {sleeve.kind === 'doublet' && [0.3, 0.7].map((u) => <circle key={u} cx={cs + band * 0.55} cy={-lit * hw0 * (0.35 + u * 0.4)} r={0.016 * A} fill={hi} stroke={INK} strokeWidth={4} />)}
+      {/* Luther's doublet: the charcoal wool of the wide shots, a plain band, no shirt edge and no buttons; only a few short fibres in the cloth */}
+      {sleeve.kind === 'doublet' && <WoolFibres A={A} from={cs + band * 1.25} hw={hw1} col={hi} />}
     </g>
   );
 };
@@ -132,9 +134,9 @@ export const PointHand: React.FC<CloseHandProps> = (p) => {
         <path d="M 112 520 C 116 610, 120 690, 122 770 M 200 548 C 190 630, 172 700, 158 780 M 22 540 C 40 630, 62 710, 84 790" fill="none" stroke={c.shade} strokeWidth={11} strokeLinecap="round" opacity={0.42} filter={`url(#${id}f)`} />
       </g>
       <path d="M -46 612 C -38 660, -28 700, -14 736" fill="none" stroke={c.line} strokeWidth={5} strokeLinecap="round" opacity={0.8} />
-      <path d="M 340 520 C 348 560, 344 600, 328 668 C 304 770, 240 860, 236 930" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      <path d="M 336 440 C 335.6 466, 337 496, 340 520 C 348 560, 344 600, 328 668 C 304 770, 240 860, 236 930" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
       {/* the partings between the folded fingers run a little way into the hand */}
-      <path d="M 167 440 C 168 456, 167 470, 163 484 M 254 474 C 256 488, 255 500, 251 512" fill="none" stroke={c.line} strokeWidth={5.5} strokeLinecap="round" />
+      <path d="M 165.3 428 L 173.3 428 C 173.4 444, 172.6 458, 171.6 470 A 2.6 2.6 0 0 1 166.4 470 C 166 456, 165.4 442, 165.3 428 Z M 250.6 450 L 258.6 450 C 258.4 466, 257 482, 255.4 494 A 2.6 2.6 0 0 1 250.2 494 C 250.4 480, 250.6 466, 250.6 450 Z" fill={INK} />
       {/* the index finger */}
       <path d={`${INDEX_L} ${INDEX_R} L 60 540 L -58 540 Z`} fill={c.skin} />
       <g clipPath={`url(#${id}i)`}>

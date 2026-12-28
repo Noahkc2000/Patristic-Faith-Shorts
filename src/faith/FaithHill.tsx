@@ -10,7 +10,7 @@ import {LandscapeShot, type LandscapeSpec} from '../engine/nature/Landscape';
 import {Lit} from '../engine/light/LightKit';
 import {lightPlan} from '../engine/light/LightPlan';
 import {LightReveal} from '../fx/spectacle/Spectacle';
-import {spectacleTimes, type SpectaclePlan} from '../fx/spectacle/SpectaclePlan';
+import {spectacleAt, spectacleTimes, type SpectaclePlan} from '../fx/spectacle/SpectaclePlan';
 import {Reader} from './FaithCast';
 import {INK, c01, ease, h1, lerp, mixHex, type Pt} from './FaithPaper';
 import {CUT} from './faithTimes';
@@ -190,7 +190,7 @@ const ElderAndChild: React.FC<{m: Man; p: {x: number; y: number; scale: number};
 const Deck: React.FC<{k: number; t: number}> = ({k, t}) => (
   <g>
     <defs><filter id="deck1" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves={4} seed={11} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={170} xChannelSelector="R" yChannelSelector="G" /><feGaussianBlur stdDeviation={12} /></filter></defs>
-    <g filter="url(#deck1)">{Array.from({length: 7}, (_, r) => { const y = [-90, 40, 190, 345, 480, 590, 680][r], h = [150, 150, 140, 120, 92, 70, 50][r], n = 3 + r; return <g key={r}>{Array.from({length: n + 1}, (_q, i) => { const x = ((i + 0.5 * (r % 2)) / n) * 1080 + 90 * (h1(i, r + 60) - 0.5) + 6 * t * (1 - r * 0.1), w = (1080 / n) * (0.62 + 0.3 * h1(i, r + 70)); return <g key={i}><ellipse cx={x} cy={y} rx={w} ry={h * 0.62} fill="#5E6772" opacity={0.62} /><ellipse cx={x - w * 0.12} cy={y - h * 0.3} rx={w * 0.78} ry={h * 0.3} fill={mixHex('#98A2AC', '#D8CDB4', 0.5 * k)} opacity={0.6} /></g>; })}</g>; })}</g>
+    <g filter="url(#deck1)">{Array.from({length: 10}, (_, r) => { const y = [-90, 40, 190, 345, 480, 590, 680, 755, 820, 880][r], h = [150, 150, 140, 120, 92, 70, 54, 46, 40, 36][r], n = 3 + r; return <g key={r}>{Array.from({length: n + 1}, (_q, i) => { const x = ((i + 0.5 * (r % 2)) / n) * 1080 + 90 * (h1(i, r + 60) - 0.5) + 6 * t * (1 - r * 0.1), w = (1080 / n) * (0.62 + 0.3 * h1(i, r + 70)); return <g key={i}><ellipse cx={x} cy={y} rx={w} ry={h * 0.62} fill="#5E6772" opacity={0.62} /><ellipse cx={x - w * 0.12} cy={y - h * 0.3} rx={w * 0.78} ry={h * 0.3} fill={mixHex('#98A2AC', '#D8CDB4', 0.5 * k)} opacity={0.6} /></g>; })}</g>; })}</g>
   </g>
 );
 /** the break in the cloud: a long ragged rent, low and wide, its lower edge lit. It opens with k. */
@@ -204,40 +204,57 @@ const Rent: React.FC<{k: number; t: number}> = ({k, t}) => {
     </g>
   );
 };
+/** THE LIGHT OF SHOT 26: soft warm rays that fan out from ONE place in the opened cloud and are gone before the hill. Lighter than the sky, never grey; uneven, and they breathe a little */
+const RAY_AT: Pt = [590, 262];
+const RAYS: [number, number, number][] = [[-66, 9, 0.5], [-49, 13, 0.85], [-33, 7, 0.55], [-19, 12, 0.95], [-3, 9, 0.7], [11, 13, 1], [28, 8, 0.6], [43, 13, 0.85], [61, 10, 0.5]];
+const Fan: React.FC<{k: number; t: number}> = ({k, t}) => k <= 0.01 ? null : (
+  <g>
+    <defs><radialGradient id="fan26" gradientUnits="userSpaceOnUse" cx={RAY_AT[0]} cy={RAY_AT[1]} r={960}><stop offset="0" stopColor="#FFF3CF" stopOpacity={0.95} /><stop offset="0.3" stopColor="#FFE6AE" stopOpacity={0.62} /><stop offset="0.66" stopColor="#FFDC9C" stopOpacity={0.3} /><stop offset="1" stopColor="#FFD892" stopOpacity={0} /></radialGradient>
+      <filter id="fan26f" filterUnits="userSpaceOnUse" x={-700} y={-200} width={2500} height={1700} colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={17} /></filter></defs>
+    {/* the whole air under the rent is warm first, so that there is no dark gap between two rays */}
+    <circle cx={RAY_AT[0]} cy={RAY_AT[1]} r={960} fill="url(#fan26)" opacity={0.42 * k} />
+    <g filter="url(#fan26f)">{RAYS.map(([a0, w, o], i) => { const a = a0 + 1.2 * Math.sin(t * 0.4 + i * 1.7), P2 = (d: number, R: number) => `${f1(RAY_AT[0] + R * Math.sin((d * Math.PI) / 180))} ${f1(RAY_AT[1] + R * Math.cos((d * Math.PI) / 180))}`; return <path key={i} d={`M ${P2(a - w / 2 - 14, 60)} L ${P2(a - w / 2, 1050)} L ${P2(a + w / 2, 1050)} L ${P2(a + w / 2 + 14, 60)} Z`} fill="url(#fan26)" opacity={o * k * (0.9 + 0.1 * Math.sin(t * 0.7 + i * 2.3))} />; })}</g>
+  </g>
+);
+/** somebody between us and the light: the back we see stays in its own colour and gets DARKER toward us (brightness only), and a thin warm line of light lies along the top of the head, the
+    shoulders and the arms, on the side of the rent. `R` = how wide that line is, px */
+const Backlit: React.FC<{id: string; k: number; bright: number; R: number; side: number; children: React.ReactNode}> = ({id, k, bright, R, side, children}) => (
+  <g><defs><filter id={id} x="-15%" y="-10%" width="130%" height="120%" colorInterpolationFilters="sRGB">
+    <feOffset in="SourceAlpha" dx={f1(side * R * 0.6)} dy={f1(R)} result="o" /><feComposite in="SourceAlpha" in2="o" operator="out" result="b" /><feGaussianBlur in="b" stdDeviation={f1(Math.max(0.6, R * 0.16))} result="bb" />
+    <feFlood floodColor="#FFE3A6" floodOpacity={(0.92 * k).toFixed(3)} /><feComposite in2="bb" operator="in" /><feComposite in2="SourceAlpha" operator="in" result="rim" /><feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="rim" /></feMerge></filter></defs>
+    <g filter={k > 0.02 ? `url(#${id})` : undefined}><g style={{filter: `brightness(${bright.toFixed(3)})`}}>{children}</g></g></g>
+);
 export const HillShot: React.FC<{t: number}> = ({t}) => {
   const u = ease((t - CUT[26]) / (LT.peak - CUT[26] - 0.1)), rise = lerp(-86, 26, u) + 5 * c01((t - LT.peak) / 2), plan = lightPlan({view: {f: 2262, horizon: 1040}, from: {az: 340, height: 48, kind: 'overcast'}, t});
   const one = (m: Man, el: (p: {x: number; y: number; scale: number}) => React.ReactNode) => el({x: m.x, y: slopeY(m.x, m.d), scale: sizeAt(m.d) * 0.98});
+  const s = spectacleAt(LT, t), k = s.k, quiet = 1 - 0.2 * s.hush, move: React.CSSProperties = {transform: `translateY(${rise.toFixed(2)}px) scale(1.1)`, transformOrigin: '540px 900px'};
+  // how bright a person is: before the light all alike; in the light those far up the hill are lit, those near us stand dark against it
+  const backOf = (d: number) => quiet * (0.76 + k * lerp(-0.1, 0.13, Math.pow(d, 0.7)));
   return (
     <AbsoluteFill style={{background: '#6E747C'}}><LampstandStyle people="2027">
-      <LightReveal t={t} times={LT} source={[590, 285]} size={[430, 46]} angle={92} spread={78} flash={0.2} hush={0.22} seed="faith26" color="#FFE6B4">
-        {(k: number) => {
-          const bright = `brightness(${(0.74 + 0.3 * k).toFixed(3)})`, L = {x: 560, y: 1500, ang: 3, w: 980, n: 7, seed: 9, k, t, open: 1.6, from: 330};
-          return (
-            <AbsoluteFill style={{transform: `translateY(${rise.toFixed(2)}px) scale(1.1)`, transformOrigin: '540px 900px'}}>
-              <div style={{position: 'absolute', inset: 0, filter: `brightness(${(0.74 + 0.08 * k).toFixed(3)}) saturate(0.9)`}}><LandscapeShot spec={HILL} t={t} id="f26" /></div>
-              <Svg><Deck k={k} t={t} /><Rent k={k} t={t} /></Svg>
-              <Svg><Shafts id="f26a" {...L} color="#FFE3A8" blur={18} k={0.85 * k} /></Svg>
-              <Svg>
-                <defs><linearGradient id="hill26" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A39B62" /><stop offset="0.35" stopColor="#7F8250" /><stop offset="1" stopColor="#4C5636" /></linearGradient></defs>
-                <g style={{filter: bright}}>
-                  <path d={`M -80 2100 L ${Array.from({length: 40}, (_, i) => { const x = -80 + i * 32; return `${x} ${f1(slopeY(x, 1) - 6)}`; }).join(' L ')} L 1180 2100 Z`} fill="url(#hill26)" stroke={INK} strokeWidth={4} />
-                  {Array.from({length: 120}, (_, i) => { const d = h1(i, 41), x = h1(i, 42) * 1180 - 50, y = slopeY(x, d), z = sizeAt(d) * 40; return <path key={i} d={`M ${f1(x - z * 0.5)} ${f1(y)} q ${f1(z * 0.1)} ${f1(-z * 0.6)} ${f1(-z * 0.1)} ${f1(-z)} M ${f1(x)} ${f1(y)} q 0 ${f1(-z * 0.7)} ${f1(z * 0.15)} ${f1(-z * 1.2)} M ${f1(x + z * 0.4)} ${f1(y)} q ${f1(z * 0.1)} ${f1(-z * 0.5)} ${f1(z * 0.4)} ${f1(-z * 0.8)}`} fill="none" stroke={i % 3 ? '#4E5A34' : '#B4AE74'} strokeWidth={Math.max(1.5, z * 0.09)} strokeLinecap="round" opacity={0.7} />; })}
-                </g>
-                <InLight id="f26i" {...L} gain={0.24}><g style={{filter: bright}}>
-                  {[...CROWD].sort((a, b) => b.d - a.d).map((m, i) => (
-                    <g key={i}>{one(m, (p) => <Lit plan={plan} at={{X: 0, Y: 0, Z: 8, h: 1.75}} shadow={false} dim={0.2} edge={2}>
-                      <ellipse cx={p.x} cy={p.y + 2} rx={110 * p.scale} ry={18 * p.scale} fill="#1A1C10" opacity={0.4} />
-                      {m.seed === 2 ? <ElderAndChild m={m} p={p} t={t} /> : <BackPerson who={m.c} hair={m.hair} {...p} t={t} seed={m.seed} hands={{l: [-104, -218], r: [104, -218]}} shadow={false} tilt={-2 + 4 * h1(m.seed, 8)} />}
-                    </Lit>)}</g>))}
-                  <Lit plan={plan} at={{X: 0, Y: 0, Z: 6, h: 1.75}} shadow={false} dim={0.2} edge={2}><ellipse cx={372} cy={1800} rx={150} ry={24} fill="#1A1C10" opacity={0.4} />
-                    <Reader x={372} y={1796} scale={1.18} t={t} seed={1} back hands={{l: [-104, -218], r: [104, -218]}} shadow={false} life={{groundShadow: false}} /></Lit>
-                </g></InLight>
-                <Shafts id="f26b" {...L} color="#FFE3A8" blur={30} k={0.2 * k} />
-              </Svg>
-            </AbsoluteFill>
-          );
-        }}
+      {/* the sky and the light in it; the people stand in FRONT of all of it */}
+      <LightReveal t={t} times={LT} source={[590, 262]} size={[430, 46]} angle={90} spread={96} flash={0.14} hush={0.22} seed="faith26" color="#FFE6B4">
+        {() => <AbsoluteFill style={move}>
+          <div style={{position: 'absolute', inset: 0, filter: `blur(15px) brightness(${(0.8 + 0.14 * k).toFixed(3)}) saturate(0.9)`, transform: 'scale(1.05)'}}><LandscapeShot spec={HILL} t={t} id="f26" /></div>
+          <Svg><Deck k={k} t={t} /><Fan k={k} t={t} /><Rent k={k} t={t} /></Svg>
+        </AbsoluteFill>}
       </LightReveal>
+      <AbsoluteFill style={move}><Svg>
+        <defs><linearGradient id="hill26" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A39B62" /><stop offset="0.35" stopColor="#7F8250" /><stop offset="1" stopColor="#4C5636" /></linearGradient><linearGradient id="hill26l" gradientUnits="userSpaceOnUse" x1="0" y1="980" x2="0" y2="1900"><stop offset="0" stopColor="#FFE3A0" stopOpacity={0.5} /><stop offset="0.3" stopColor="#FFE3A0" stopOpacity={0.12} /><stop offset="0.55" stopColor="#141A10" stopOpacity={0.12} /><stop offset="1" stopColor="#141A10" stopOpacity={0.42} /></linearGradient></defs>
+        {(() => { const land = `M -80 2100 L ${Array.from({length: 40}, (_, i) => { const x = -80 + i * 32; return `${x} ${f1(slopeY(x, 1) - 6)}`; }).join(' L ')} L 1180 2100 Z`; return <><g style={{filter: `brightness(${(quiet * (0.76 + 0.1 * k)).toFixed(3)})`}}>
+          <path d={land} fill="url(#hill26)" stroke={INK} strokeWidth={4} />
+          {Array.from({length: 120}, (_, i) => { const d = h1(i, 41), x = h1(i, 42) * 1180 - 50, y = slopeY(x, d), z = sizeAt(d) * 40; return <path key={i} d={`M ${f1(x - z * 0.5)} ${f1(y)} q ${f1(z * 0.1)} ${f1(-z * 0.6)} ${f1(-z * 0.1)} ${f1(-z)} M ${f1(x)} ${f1(y)} q 0 ${f1(-z * 0.7)} ${f1(z * 0.15)} ${f1(-z * 1.2)} M ${f1(x + z * 0.4)} ${f1(y)} q ${f1(z * 0.1)} ${f1(-z * 0.5)} ${f1(z * 0.4)} ${f1(-z * 0.8)}`} fill="none" stroke={i % 3 ? '#4E5A34' : '#B4AE74'} strokeWidth={Math.max(1.5, z * 0.09)} strokeLinecap="round" opacity={0.7} />; })}
+        </g><path d={land} fill="url(#hill26l)" opacity={k} /></>; })()}
+        {[...CROWD].sort((a, b) => b.d - a.d).map((m, i) => (
+          <g key={i}>{one(m, (p) => <g>
+            <ellipse cx={p.x} cy={p.y + 2} rx={110 * p.scale} ry={18 * p.scale} fill="#1A1C10" opacity={0.4 + 0.12 * k} />
+            <Backlit id={`bk26_${i}`} k={k} bright={backOf(m.d)} R={3 + 11 * p.scale} side={Math.max(-1, Math.min(1, (p.x - RAY_AT[0]) / 420))}><Lit plan={plan} at={{X: 0, Y: 0, Z: 8, h: 1.75}} shadow={false} dim={0.2} edge={2}>
+              {m.seed === 2 ? <ElderAndChild m={m} p={p} t={t} /> : <BackPerson who={m.c} hair={m.hair} {...p} t={t} seed={m.seed} hands={{l: [-104, -218], r: [104, -218]}} shadow={false} tilt={-2 + 4 * h1(m.seed, 8)} />}
+            </Lit></Backlit></g>)}</g>))}
+        <ellipse cx={372} cy={1800} rx={150} ry={24} fill="#1A1C10" opacity={0.45} />
+        <Backlit id="bk26r" k={k} bright={backOf(0)} R={14} side={-0.5}><Lit plan={plan} at={{X: 0, Y: 0, Z: 6, h: 1.75}} shadow={false} dim={0.2} edge={2}>
+          <Reader x={372} y={1796} scale={1.18} t={t} seed={1} back hands={{l: [-104, -218], r: [104, -218]}} shadow={false} life={{groundShadow: false}} /></Lit></Backlit>
+      </Svg></AbsoluteFill>
     </LampstandStyle></AbsoluteFill>
   );
 };

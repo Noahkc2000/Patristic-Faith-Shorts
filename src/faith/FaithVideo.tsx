@@ -23,6 +23,7 @@ import {FaithShotsD} from './FaithShotsD';
 const CLEAR = [...new Set([...CUT.slice(1), LOOKUP_AT])].sort((a, b) => a - b);
 /** seconds with no caption: the page or a card already shows the words being said */
 export const QUIET: [number, number][] = [
+  /* shot 2: the finger still hides "not"; the caption WITH NOT must not show the word before the finger does */ [CUT[2], at('not in front', 3) - 0.04],
   /* shot 3: the sentence lights up on the page word by word */ [at('justified', 5) - 0.07, CUT[4]],
   /* shot 6: the page shows MARTIN LUTHER under his portrait while the voice says it */ [at('Martin', 17) - 0.06, CUT[7]],
   ...A_QUIET, ...B_QUIET,
@@ -45,7 +46,7 @@ export const PLACE: [number, number, number, number, number?][] = [
   /* 8, 9: his hand at the desk; his hands gripped before him */ [CUT[8], CUT[10], 0, LOW],
   /* 10: the pointing hand, at the left */ [CUT[10], CUT[11], 114, 0],
   /* 12: Paul's sheet and the hand on it */ [CUT[12], shotEnd(12), 0, LOW],
-  /* 24: his left hand on the stand */ [CUT[24], CUT[25], -8, LOW, 0.965],
+  /* 24: his left hand on the stand */ [CUT[24], CUT[25], 0, LOW],
   /* 25: the left hand holds the sheet */ [CUT[25], CUT[26], 0, LOW],
   /* 26: the heads of the people */ [CUT[26], CUT[27], 0, LOW],
 ];
@@ -53,7 +54,7 @@ export const PLACE: [number, number, number, number, number?][] = [
     letters generously: 880 there is about 730 px on the screen, inside the 760 px limit */
 export const wide = (t: number) => [5, 6, 7, 13, 21].some((n) => t >= CUT[n] - 0.05 && t < shotEnd(n) - 1e-4);
 /** shot 24: ISN'T SUFFICIENT on ONE line, 83 px type, 775 px on the screen: its thin letters need less than the fit counts */
-const fit = (t: number) => (t >= CUT[24] - 0.05 && t < CUT[25] - 1e-4 ? 1090 : /* shot 7 is drawn at 0.94: NEW TESTAMENT keeps 60 px capitals */ t >= CUT[7] - 0.05 && t < CUT[8] - 1e-4 ? 940 : wide(t) ? 880 : 760);
+const fit = (t: number) => (/* shot 7 is drawn at 0.94: NEW TESTAMENT keeps 60 px capitals */ t >= CUT[7] - 0.05 && t < CUT[8] - 1e-4 ? 940 : wide(t) ? 880 : 760);
 
 export const FaithVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({captions = true, sound = true}) => {
   const t = useCurrentFrame() / FPS, e = 1e-4, [, , dx, dy, sz = 1] = PLACE.find(([a, b]) => t >= a - e && t < b - e) ?? [0, 0, 0, 0];

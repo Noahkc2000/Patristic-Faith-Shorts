@@ -37,6 +37,13 @@ const TopLabel: React.FC<{text: string; y: number; size?: number}> = ({text, y, 
 const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>{children}</svg>;
 
 /* ------------------------------------------------------------------------------------------------ shot 1 (and 31) */
+/** when "once" is said in line 1 (the tap under ALONE) */
+const T_ONCE = at('once', 2);
+/** the opening's two hands: the right index finger (the way it points, its length) and the left thumb that hides "not" (how far right of the word's middle its pad lies, the way it points, its hand's length) */
+const OPEN_ANG = -125, OPEN_L = 1370, THUMB_ON = 31, THUMB_ANG = -30, THUMB_L = 1330, THUMB_GIVE = 42;
+/** where the thumb's pad lies when it has drawn back `d` px along its own length */
+const thumbAt = (nm: Pt, d: number, k = 1): Pt => [nm[0] + k * (THUMB_ON - d * Math.cos((THUMB_ANG * Math.PI) / 180)), nm[1] - k * d * Math.sin((THUMB_ANG * Math.PI) / 180)];
+const T_TAP1 = 1.62;   // the finger is back at the thumb ("Bible")
 /** the camera of frame 0. It drifts with the finger, a hand's breadth in three seconds; never a zoom */
 export const openCam = (t: number): PlaneCam => ({look: [BIBLE.x, LINE4], to: [lerp(124, 98, c01((t + 1.1) / 4)), 900 - 6 * c01((t + 1.1) / 4)], s: 0.425, rx: 15, rz: -1.2, d: 3000});
 /** a smooth path through timed points: [seconds, x, y] */
@@ -55,19 +62,31 @@ export const OpenPicture: React.FC<{t: number; version?: OpenVersion}> = ({t, ve
   const cam = openCam(t), W = verseWords(), P = (i: number, u: number, v: number): Pt => planePoint(cam, wordPoint(W, i, u, v));
   const nm = P(V24.not, 0.5, -0.2), fa = P(V24.faith, 0.5, -0.2), al = P(V24.alone, 0.5, -0.2);
   // how far NOT is uncovered (its own light and its red ink come with it)
-  const free = version === 1 ? sm(0.34, 0.86, t) : version === 2 ? sm(0.3, 0.8, t) : sm(0.42, 0.95, t);
+  const free = version === 1 ? 0 : version === 2 ? sm(0.3, 0.8, t) : sm(0.42, 0.95, t);
   const look = (i: number): WordLook => {
     if (i === V24.faith || i === V24.alone) return {k: version === 3 ? 1 - 0.25 * free : 1, glow: ALONE_GLOW, bold: true, ink: INK};
-    if (i === V24.not) return {k: free, glow: '#FFF6D6', bold: true, ink: free > 0.02 ? RED : INK};
+    if (i === V24.not) return {k: free, glow: '#FFF6D6', bold: true, ink: (version === 1 ? t >= 0 : free > 0.02) ? RED : INK};
     return {dim: i < V24.not ? 0.3 : 0.05};
   };
   let hand: React.ReactNode, pool: Pt = [lerp(nm[0], al[0], 0.5), nm[1] - 10], r: Pt = [980, 860];
   if (version === 1) {
-    // on NOT and moving at frame 0; it drops off the word, under the line, and draws on down over the page's edge to the wood: from frame 30 its tip lies lower than the caption
+    // TWO HANDS (the blind look at draft 5: uncovered by 0.5 s, the word was spent three seconds before the voice reached it).
+    // Her LEFT thumb lies across "not" and KEEPS IT HIDDEN in this shot (it does the same in the street, shot 5). Her RIGHT index finger runs along under FAITH ALONE
+    // while those two words are said, stops under "alone." and taps there as "once" is said. The thumb lets the word go in shot 2, as the voice says "not".
     const by = P(V24.by2, 0.5, 0), y1 = by[1] + 104;
-    const tip = trackAt([[-1.1, nm[0] + 560, nm[1] + 1050], [-0.62, nm[0] + 250, nm[1] + 420], [-0.24, nm[0] + 6, nm[1] + 14], [0, nm[0] - 2, nm[1] - 18], [0.3, nm[0] + 46, nm[1] + 16], [0.6, by[0] - 20, y1 + 20], [0.98, fa[0] + 20, 1440], [1.5, fa[0] + 66, 1462], [2.3, fa[0] + 84, 1456], [3.1, fa[0] + 92, 1462]], t);
-    const go = sm(0, 2.4, t), lift = 0.5 * (1 - sm(-0.7, -0.2, t));
-    hand = <PointHand tip={tip} ang={-125 + 13 * go} L={1370} t={t} press={1 - 2 * lift} bend={-9 + 7 * go} lift={lift} uid="op1" />;
+    // The thumb holds on until the finger comes back for it: it gives a little on the second tap ("once") and under the push that follows; "by" comes whole, "not" stays under it to the cut
+    // A TUG: the finger comes back and pushes at the thumb; the thumb slips (the red tail of the hidden word shows, 1.5 s), shoves back and covers it again, then slips once more on "once" and holds, strained, to the cut
+    const give = t < 0 ? 0 : trackAt([[0, 0, 0], [0.06, 5, 0], [0.27, 60, 0], [0.36, 62, 0], [0.52, 4, 0], [T_TAP1, 3, 0], [T_TAP1 + 0.08, 8, 0], [1.9, 66, 0], [2.0, 66, 0], [2.12, 9, 0], [T_ONCE + 0.04, 9, 0], [2.42, 58, 0], [2.55, 43, 0], [2.66, 50, 0], [CUT[2] + 0.05, THUMB_GIVE, 0]], t)[0], tb = thumbAt(nm, give);
+    const thumb = t < 0 ? trackAt([[-1.1, nm[0] - 330, nm[1] + 120], [-0.24, nm[0] + THUMB_ON + 6, nm[1] + 6], [0, tb[0], tb[1]]], t) : tb;
+    // the finger: under FAITH ALONE while those words are said, then straight back to the thumb (1.25 s), where it stays and pushes
+    const G: Pt = [by[0] - 30, y1 + 8];
+    const tp = trackAt([[-1.1, G[0] + 620, G[1] + 1040], [-0.5, G[0] + 170, G[1] + 320], [-0.06, G[0] + 4, G[1] + 2], [0, G[0], G[1]], [0.4, G[0], G[1]], [0.56, fa[0] + 30, y1 + 26], [0.92, al[0] + 44, y1 + 28], [1.22, al[0] + 46, y1 + 29], [T_TAP1 - 0.07, G[0] + 6, G[1] + 2], [T_TAP1, G[0], G[1]]], t);
+    const tip: Pt = [tp[0] - 0.87 * give, tp[1] + 0.12 * give];
+    const away = sm(0.4, 0.8, t) - sm(1.24, T_TAP1 - 0.04, t), lift = 0.5 * (1 - sm(-0.6, -0.12, t)) + 0.28 * sm(T_TAP1 - 0.32, T_TAP1 - 0.16, t) * (1 - sm(T_TAP1 - 0.1, T_TAP1, t));
+    hand = <>
+      <RestHand tip={thumb} hand="l" ang={THUMB_ANG} L={THUMB_L} t={t} press={sm(-0.3, -0.05, t)} lift={0.4 * (1 - sm(-0.7, -0.2, t))} uid="op1t" />
+      <PointHand tip={tip} ang={OPEN_ANG - 2 + 12 * away} L={OPEN_L} t={t} press={1 - 2 * lift} bend={-9 + 5 * away} lift={lift} uid="op1" />
+    </>;
   } else if (version === 2) {
     // her left hand holds the page from the left; the thumb lies right across the word
     const tip = trackAt([[-1.1, nm[0] - 330, nm[1] + 120], [-0.35, nm[0] + 30, nm[1] + 8], [0, nm[0] + 62, nm[1]], [0.22, nm[0] + 56, nm[1] - 4], [0.75, nm[0] - 190, nm[1] + 66], [1.3, nm[0] - 214, nm[1] + 118], [2.2, nm[0] - 206, nm[1] + 138], [3.1, nm[0] - 204, nm[1] + 142]], t);
@@ -88,19 +107,23 @@ export const OpenPicture: React.FC<{t: number; version?: OpenVersion}> = ({t, ve
 
 /* ------------------------------------------------------------------------------------------------ shot 2: with NOT in front */
 const T_NOT = at('not in front', 3);
+/** shot 2 is the same two hands from about twice as near: the share by which they grow, and how far the thumb draws back */
+const TWO_K = 2.0, TWO_BACK = 150;
 /** from close beside NOT, along the line: NOT is the nearest, biggest and sharpest word, and the whole line runs away from it inside x 90 to 990 */
 const camTwo = (t: number): PlaneCam => ({look: [BIBLE.x, LINE4], to: [112, 826], s: 0.86 + 0.012 * c01((t - CUT[2]) / 2), rx: 12, ry: 33, rz: -0.8, d: 1500});
 const ShotTwo: React.FC<{t: number}> = ({t}) => {
   const ok = useFaithFonts();
   if (!ok) return null;
-  const cam = camTwo(t), W = verseWords(), nm = planePoint(cam, wordPoint(W, V24.not, 0.3, 0.5)), hit = c01(1 - Math.abs(t - T_NOT) / 0.16);
-  // it comes up from below, left of the caption, stops over the paper, taps ONCE on "not", lifts a little and stays
-  const down = sm(T_NOT - 0.16, T_NOT, t) * (1 - 0.75 * sm(T_NOT + 0.1, T_NOT + 0.42, t)), tip0 = trackAt([[2.7, nm[0] - 30, nm[1] + 420], [2.95, nm[0] - 22, nm[1] + 210], [T_NOT - 0.12, nm[0] - 4, nm[1] - 10], [T_NOT, nm[0], nm[1]], [T_NOT + 0.45, nm[0] - 4, nm[1] + 10], [5, nm[0] - 8, nm[1] + 18]], t);
-  const lift = 0.5 * (1 - down), look = (i: number): WordLook => i === V24.not ? {k: 0.8 + 0.2 * hit, glow: '#FFF6D6', bold: true, ink: RED} : i === V24.faith || i === V24.alone ? {k: 0.92, glow: ALONE_GLOW, bold: true, ink: INK, dim: 0.18, blur: 3.5} : i === V24.by2 ? {dim: 0.25, blur: 3} : {dim: i < V24.by ? 0.86 : 0.72, blur: 12};   // the lens is on NOT; the rest of its line is a little soft, the lines above are far
+  const cam = camTwo(t), W = verseWords(), nm = planePoint(cam, wordPoint(W, V24.not, 0.5, -0.2)), hit = c01(1 - Math.abs(t - T_NOT) / 0.16);
+  // the SAME two hands, from nearer. The finger pushes in along under the line and the thumb gives way before it: "t", "ot", then the whole red word, on its own sound.
+  // The finger ends under "not"; the thumb lies back at the page's edge
+  const back = sm(T_NOT - 0.42, T_NOT - 0.03, t), settle = sm(T_NOT, T_NOT + 0.8, t), thumb = thumbAt(nm, THUMB_GIVE + 30 + 4 * sm(CUT[2], T_NOT - 0.42, t) + TWO_BACK * back + 8 * settle, TWO_K);
+  const by2 = planePoint(cam, wordPoint(W, V24.by2, 0.5, 0)), fy = nm[1] + TWO_K * 112, fx = lerp(by2[0] - TWO_K * 66, nm[0] + 6, sm(T_NOT - 0.5, T_NOT - 0.02, t)) - 5 * settle;
+  const out = back, look = (i: number): WordLook => i === V24.not ? {k: 0.8 * out + 0.2 * hit, glow: '#FFF6D6', bold: true, ink: RED} : i === V24.faith || i === V24.alone ? {k: 0.92, glow: ALONE_GLOW, bold: true, ink: INK, dim: 0.08, blur: 1.4} : i === V24.by2 ? {dim: 0.16, blur: 1.2} : {dim: i < V24.by ? 0.96 : 0.8, blur: 12};   // the lens is on NOT (the line under the JAMES 2:24 label is all but gone: the label tangled with it)
   return (
     <AbsoluteFill style={{background: '#1A100A'}}>
       <Plane cam={cam}><TableTop tone="reader" /><BiblePage look={look} quiet={0.92} blurAbove={8} num={false} /></Plane>
-      <Svg><PointHand tip={[tip0[0] - 10 * lift, tip0[1] - 46 * lift]} ang={-95 + 2 * down} L={1290} t={t} press={down} bend={4} lift={lift} uid="op4" /></Svg>
+      <Svg><PointHand tip={[fx, fy]} ang={OPEN_ANG - 2 + 22 * back} L={TWO_K * OPEN_L} t={t} press={1} bend={-9 + 6 * back} uid="op4" /><RestHand tip={thumb} hand="l" ang={THUMB_ANG - 10 * back} L={TWO_K * THUMB_L} t={t} press={1 - back} lift={0.25 * back} uid="op4t" /></Svg>
       <LampPool id="opm" at={[430, 900]} r={[1020, 900]} dark={0.66} soft={0.42} top={[680, 0.62]} t={t} />
     </AbsoluteFill>
   );
@@ -135,7 +158,7 @@ const ShotThree: React.FC<{t: number}> = ({t}) => {
 /** shots 1 to 3 at the video's own time `t` (seconds). Captions are the main session's. */
 export const FaithOpenShots: React.FC<{t: number; version?: OpenVersion}> = ({t, version = 1}) => {
   if (t < CUT[2]) return <AbsoluteFill><OpenPicture t={t} version={version} /><OpenHeadline pop={0.55 + 0.45 * c01((t * FPS) / 5)} /></AbsoluteFill>;
-  if (t < CUT[3]) return <AbsoluteFill><ShotTwo t={t} /><OpenHeadline /><TopLabel text="JAMES 2:24" y={478} size={46} /></AbsoluteFill>;
+  if (t < CUT[3]) return <AbsoluteFill><ShotTwo t={t} /><OpenHeadline /></AbsoluteFill>;
   return <ShotThree t={t} />;
 };
 /** shot 31: the picture of frame 0, 1.07 s before frame 0. Its last frame runs into the first of the video. */

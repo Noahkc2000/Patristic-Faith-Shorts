@@ -2,7 +2,7 @@
  {
   "id": "01 the finger uncovers NOT",
   "t0": 0,
-  "t1": 2.9,
+  "t1": 2.7667,
   "scene": "desk",
   "cam": {
    "pos": [
@@ -64,7 +64,7 @@
  },
  {
   "id": "02 with NOT in front",
-  "t0": 2.9,
+  "t0": 2.7667,
   "t1": 4.8333,
   "scene": "desk",
   "cam": {
@@ -1068,7 +1068,7 @@
  {
   "id": "18 the knock",
   "t0": 52.1667,
-  "t1": 54,
+  "t1": 54.3,
   "scene": "doorOut",
   "cam": {
    "pos": [
@@ -1131,7 +1131,7 @@
  },
  {
   "id": "19 his face in the light",
-  "t0": 54,
+  "t0": 54.3,
   "t1": 55.8333,
   "scene": "doorOut",
   "cam": {
@@ -1754,6 +1754,68 @@
  {
   "id": "29 the word lifts",
   "t0": 83.7333,
+  "t1": 84.9333,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    0.07328928398568425,
+    0.9762547337648068,
+    -0.2842881338722548
+   ],
+   "target": [
+    0.05158808621134996,
+    0.7904251428973776,
+    -0.4387001794552247
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0.08649780060217008,
+    0.9626966773213601,
+    -0.297035200497466
+   ],
+   "target": [
+    0.06646592573355381,
+    0.7911616703668102,
+    -0.4395693964202074
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "line",
+    "head": [
+     0.05,
+     0.8,
+     -0.45
+    ]
+   }
+  ],
+  "tags": [
+   "insert",
+   "callback"
+  ],
+  "move": "drift",
+  "beats": [
+   23
+  ],
+  "place": "the same line, the framing of shot 11",
+  "who": "nobody",
+  "size": "INSERT",
+  "why_camera": "the framing of the hero shot returns; then a slow drift toward the word that stays",
+  "shows": "\"alleyn durch den glawben\". From \"alone\" (84.29 s) the wet word dries and pales; from \"shut door\" it lifts off the line like dust; it is gone on \"alive\" (86.65 s). FAITH stays, dark and warm.",
+  "hands": "none",
+  "words": [
+   "ALONE (leaves with its word)",
+   "FAITH (stays)"
+  ],
+  "builds": "QuillLine wet to dry to dust (strokes break into 60 to 90 grains by seeded noise)",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "29b the shut door",
+  "t0": 84.9333,
   "t1": 87.6,
   "scene": "wartburg",
   "cam": {
@@ -1814,7 +1876,7 @@
   "file": "FaithShotsB"
  },
  {
-  "id": "30 the breath",
+  "id": "30 the lamp goes out",
   "t0": 87.6,
   "t1": 91.3333,
   "scene": "room",

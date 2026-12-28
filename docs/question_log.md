@@ -10,3 +10,4 @@ One row per video, in upload order. Written by `python tools/qa_question.py <vid
 | 2026-12-22 | nicholas | kid | spoken | WHY DOES SANTA COME AT NIGHT? |
 | 2026-12-24 | baptism | motive | claim | WHY WAS JESUS BAPTIZED? |
 | 2026-12-26 | sin | clash | spoken | WHERE DID SIN COME FROM? |
+| 2026-12-28 | faith | really | claim | WHY ISN'T FAITH ALONE ENOUGH? |

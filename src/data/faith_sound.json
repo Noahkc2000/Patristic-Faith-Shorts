@@ -44,14 +44,14 @@
    ]
   },
   {
-   "id": "toChest",
-   "at": 22.065066666666667,
-   "t": 22.066666666666666,
+   "id": "sinks",
+   "at": 23.16376,
+   "t": 23.166666666666668,
    "slot": "cloth",
-   "db": 15,
-   "seen": "shot 8: his hand goes to his chest",
+   "db": 17,
+   "seen": "shot 8: his head sinks and his shoulders drop; the wool of the coat moves",
    "dur": 0.5,
-   "fi": 0.06,
+   "fi": 0.08,
    "fo": 0.25
   },
   {
@@ -176,7 +176,7 @@
   },
   {
    "id": "loaf1",
-   "at": 47.27,
+   "at": 47.269999999999996,
    "t": 47.3,
    "slot": "pagesoft",
    "db": 19,
@@ -357,27 +357,15 @@
   },
   {
    "id": "dust",
-   "at": 85.19848,
-   "t": 85.2,
+   "at": 84.36842666666668,
+   "t": 84.4,
    "slot": "skin",
    "db": 18,
    "seen": "shot 29: the ink of ALONE lifts off the line like dust",
    "from": 0.35,
-   "dur": 0.85,
-   "fi": 0.2,
-   "fo": 0.4
-  },
-  {
-   "id": "breath",
-   "at": 89.18943999999999,
-   "t": 89.2,
-   "slot": "inhale",
-   "db": 21,
-   "seen": "shot 30: his chest rises with one long breath, full on \"breathe\"",
-   "dur": 1.15,
-   "fi": 0.1,
-   "fo": 0.3,
-   "pan": -0.1
+   "dur": 0.58,
+   "fi": 0.15,
+   "fo": 0.3
   },
   {
    "id": "fingerAgain",
@@ -385,7 +373,7 @@
    "t": 92.16666666666667,
    "slot": "skin",
    "db": 13,
-   "seen": "shot 31: the fingertip comes down on the page and slides",
+   "seen": "shot 31: her thumb comes down on the page, over the word",
    "from": 0.4,
    "dur": 0.24,
    "fi": 0.02,
@@ -510,7 +498,7 @@
   {
    "slot": "bed.rain",
    "from": 58.03333333333333,
-   "to": 64.26666666666667,
+   "to": 61.166666666666664,
    "db": 19,
    "xf": 0.06,
    "start": 9,
@@ -523,7 +511,7 @@
    "db": 25,
    "xf": 0.3,
    "start": 6,
-   "what": "a low wind in the yard behind him"
+   "what": "shot 22, the dark empty place of the three shadows: a low wind, no rain"
   },
   {
    "slot": "bed.church",
@@ -579,7 +567,7 @@
    "slot": "bed.chimney",
    "hp": 300,
    "from": 82.06666666666666,
-   "to": 87.6,
+   "to": 84.93333333333334,
    "db": 27,
    "xf": 0.15,
    "start": 4,
@@ -588,11 +576,29 @@
   {
    "slot": "bed.flame",
    "from": 82.06666666666666,
-   "to": 91.33333333333333,
+   "to": 84.93333333333334,
    "db": 27,
-   "xf": 0.2,
+   "xf": 0.1,
    "start": 5,
-   "what": "the candle, then the clay lamp by the table"
+   "what": "the candle on the desk"
+  },
+  {
+   "slot": "bed.rain",
+   "from": 84.93333333333334,
+   "to": 87.6,
+   "db": 19,
+   "xf": 0.06,
+   "start": 12,
+   "what": "shot 29b: the full rain at the shut door"
+  },
+  {
+   "slot": "bed.flame",
+   "from": 87.6,
+   "to": 90.33333333333333,
+   "db": 25,
+   "xf": 0.08,
+   "start": 2,
+   "what": "shot 30: the clay lamp; its small crackle STOPS when the flame goes out (the going-out is heard as the stop)"
   },
   {
    "slot": "bed.rainin",

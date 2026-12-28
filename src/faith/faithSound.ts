@@ -7,10 +7,10 @@
    Export for the mix:  npx tsx tools/faith_sound_export.ts  ->  src/data/faith_sound.json, read by tools/sfx_faith.py.
    `db` of a spot = how far its loudest 50 ms sits UNDER the voice's speech level as heard (the mix takes it 4 dB lower when it lands on a
    word). `db` of a bed = its average under the voice, before the 4 dB duck under every spoken word. */
-import {CUT, FAITH_SEC, FPS, at, endOf} from './faithTimes';
+import {CUT, FAITH_SEC, FPS, T_SHUT, at, endOf} from './faithTimes';
 import {LOOKUP_AT, PROOF} from './FaithShotsA';
 import {HERO, LIFT, aloneAt} from './FaithShotsB';
-import {DOOR_SHUT} from './FaithShotsC';
+import {DOOR_SHUT, LAMP_OUT} from './FaithShotsC';
 import {GIFT_T, TAKERS} from './FaithShotsD';
 
 export const DUR = FAITH_SEC;
@@ -27,12 +27,12 @@ export const hush: [number, number] = [CUT[26], T_TURN];
 /** the lines of the shot files these times repeat (a changed line is a warning: look at the cue again) */
 export const MIRRORS: {file: string; line: string}[] = [
   {file: 'src/faith/FaithOpen.tsx', line: 'press = sm(CUT[3] - 0.1, CUT[3] + 0.3, t)'},
-  {file: 'src/faith/FaithOpen.tsx', line: '[-0.24, nm[0] + 6, nm[1] + 14]'},
+  {file: 'src/faith/FaithOpen.tsx', line: '[-0.24, nm[0] + THUMB_ON + 6, nm[1] + 6]'},
   {file: 'src/faith/FaithShotsA.tsx', line: "k = sm(CUT[5] - 0.25, at('believe', 11.9) - 0.05, t)"},
   {file: 'src/faith/FaithShotsA.tsx', line: 'const down = CUT[6] + 0.8, turn = lerp(0.5, 1,'},
   {file: 'src/faith/FaithShotsA.tsx', line: 'join = ease((t - CUT[17] - 0.05) / (agree + 0.22 - CUT[17] - 0.05))'},
   {file: 'src/faith/FaithShotsA.tsx', line: "up = sm(at('He gives', 50.6) - 0.15, at('picture', 51), t)"},
-  {file: 'src/faith/FaithShotsB.tsx', line: 'up = sm(CUT[8] + 0.1, CUT[8] + 0.9, t)'},
+  {file: 'src/faith/FaithShotsB.tsx', line: "sink = sm(at('extremely', 22) - 0.1, at('troubled', 23) + 0.25, t)"},
   {file: 'src/faith/FaithShotsB.tsx', line: "press = sm(at('never', 25) - 0.1, at('never', 25) + 0.25, t)"},
   {file: 'src/faith/FaithShotsB.tsx', line: 'const run = sm(CUT[10] + 0.1, T + 0.05, t)'},
   {file: 'src/faith/FaithShotsD.tsx', line: "export const GIFT_T = {come: CUT[15] + 0.3, land: at('earns', CUT[15]) + 0.1, untie: at(\"God's\", CUT[15]) - 0.12, open: at(\"God's\", CUT[15]) + 0.08"},
@@ -42,7 +42,7 @@ export const MIRRORS: {file: string; line: string}[] = [
   {file: 'src/faith/FaithShotsC.tsx', line: 'const pat = [W.wish + 0.12, W.wish + 0.42]'},
   {file: 'src/faith/FaithShotsC.tsx', line: 'export const DOOR_SHUT = Math.round((W.door + 0.107) * 30) / 30;'},
   {file: 'src/faith/FaithShotsC.tsx', line: 'const go = sm(W.gave - 0.42, W.gave + 0.16, t), take = sm(W.gave + 0.3, W.food + 0.16, t)'},
-  {file: 'src/faith/FaithShotsC.tsx', line: 'sm(W.nothing + 0.1, W.breathe, t)'},
+  {file: 'src/faith/FaithShotsC.tsx', line: 'export const LAMP_OUT = Math.round((W.doesnt + 0.2) * 30) / 30;'},
 ];
 
 /** the moment a smooth move from `a` to `b` is `k` done (smootherstep): when it can be seen to go */
@@ -62,7 +62,7 @@ export const cues: Cue[] = [
   cue('thumb', under(CUT[5] - 0.25, at('believe', 11.9) - 0.05, 0.85), 'tap', 20, 'shot 5: her thumb comes to rest under the two words', {dur: 0.15, fo: 0.08, lp: 2500}),
   cue('leaf', CUT[6] + 0.1, 'page', 12, 'shot 6: a leaf of the book turns over and the portrait lies open', {dur: 0.68, fi: 0.05, fo: 0.2, pan: [0.3, -0.3]}),
   // the room in the Wartburg
-  cue('toChest', under(CUT[8] + 0.1, CUT[8] + 0.9), 'cloth', 15, 'shot 8: his hand goes to his chest', {dur: 0.5, fi: 0.06, fo: 0.25}),
+  cue('sinks', under(at('extremely', 22) - 0.1, at('troubled', 23) + 0.25, 0.2), 'cloth', 17, 'shot 8: his head sinks and his shoulders drop; the wool of the coat moves', {dur: 0.5, fi: 0.08, fo: 0.25}),
   cue('grip', under(at('never', 25) - 0.1, at('never', 25) + 0.25, 0.3), 'grip', 20, 'shot 9: his fingers press on the edge of the desk on "never sure"; the wood takes it', {dur: 0.3, fo: 0.12}),
   cue('fingerDown', under(CUT[10] + 0.1, at("Paul's line", 29) + 0.05, 0.06), 'skin', 15, "shot 10: his finger runs down the Greek page to Paul's line", {dur: 0.75, fi: 0.08, fo: 0.25}),
   cue('fingerTap', W.line, 'tap', 16, 'shot 10: one tap on "line"', {dur: 0.18, fo: 0.1}),
@@ -92,9 +92,8 @@ export const cues: Cue[] = [
   cue('bread', under(W.gave - 0.42, W.gave + 0.16, 0.15), 'cloth', 15, 'shot 27: his arm goes out with the loaf', {n: 1, dur: 0.5, fi: 0.05, fo: 0.25, pan: [0.2, -0.1]}),
   cue('taken', under(W.gave + 0.3, at('food', 81) + 0.16, 0.7), 'cloth', 18, 'shot 27: the loaf lies in the hungry man\'s hands', {n: 2, dur: 0.35, fi: 0.02, fo: 0.2, pan: -0.2}),
   // the word lifts; the breath; the page again
-  cue('dust', under(LIFT.go, LIFT.gone, 0.02), 'skin', 18, 'shot 29: the ink of ALONE lifts off the line like dust', {from: 0.35, dur: 0.85, fi: 0.2, fo: 0.4}),
-  cue('breath', under(W.nothing + 0.1, W.breathe, 0.2), 'inhale', 21, 'shot 30: his chest rises with one long breath, full on "breathe"', {dur: 1.15, fi: 0.1, fo: 0.3, pan: -0.1}),
-  cue('fingerAgain', DUR - 0.24, 'skin', 13, 'shot 31: the fingertip comes down on the page and slides', {from: 0.4, dur: 0.24, fi: 0.02, fo: 0.02}),
+  cue('dust', under(LIFT.go, LIFT.gone, 0.02), 'skin', 18, 'shot 29: the ink of ALONE lifts off the line like dust', {from: 0.35, dur: 0.58, fi: 0.15, fo: 0.3}),
+  cue('fingerAgain', DUR - 0.24, 'skin', 13, 'shot 31: her thumb comes down on the page, over the word', {from: 0.4, dur: 0.24, fi: 0.02, fo: 0.02}),
 ].sort((a, b) => a.t - b.t);
 
 export type Bed = {slot: string; from: number; to: number; db: number; xf: number; start?: number; lp?: number; /** high-pass: the chimney recording hums at about 160 Hz, which reads as a held note */ hp?: number; pan?: number; shape?: [number, number][]; what: string};
@@ -110,14 +109,16 @@ export const beds: Bed[] = [
   {slot: 'bed.rain', from: CUT[19], to: DOOR_SHUT + 0.05, db: 23, xf: 0.06, lp: 4500, what: 'the same rain through the open door'},
   {slot: 'bed.flame', from: CUT[19], to: CUT[21], db: 28, xf: 0.1, what: 'the clay lamp'},
   {slot: 'bed.rainin', from: DOOR_SHUT, to: CUT[21], db: 26, xf: 0.06, what: 'the rain behind the shut door'},
-  {slot: 'bed.rain', from: CUT[21], to: CUT[23], db: 19, xf: 0.06, start: 9, what: 'outside again: the full rain'},
-  {slot: 'bed.wind', from: CUT[22], to: CUT[23], db: 25, xf: 0.3, start: 6, what: 'a low wind in the yard behind him'},
+  {slot: 'bed.rain', from: CUT[21], to: CUT[22], db: 19, xf: 0.06, start: 9, what: 'outside again: the full rain'},
+  {slot: 'bed.wind', from: CUT[22], to: CUT[23], db: 25, xf: 0.3, start: 6, what: 'shot 22, the dark empty place of the three shadows: a low wind, no rain'},
   {slot: 'bed.church', from: CUT[23], to: CUT[25], db: 25, xf: 0.1, what: 'the hush of a large church with people standing in it'},
   {slot: 'bed.chimney', hp: 300, from: CUT[25], to: CUT[26], db: 26, xf: 0.1, start: 12, what: 'his winter room again'},
   {slot: 'bed.wind', from: T_TURN, to: CUT[27], db: 22, xf: 0.9, start: 14, what: 'wind over the hill as the light comes; the crowd stands still'},
   {slot: 'bed.rain', from: CUT[27], to: CUT[28], db: 20, xf: 0.06, start: 3, what: 'the rain at the open door', shape: [[CUT[27], 1], [W.gave, 0], [CUT[28], -3]]},
-  {slot: 'bed.chimney', hp: 300, from: CUT[28], to: CUT[30], db: 27, xf: 0.15, start: 4, what: 'the desk again, almost still'},
-  {slot: 'bed.flame', from: CUT[28], to: CUT[31], db: 27, xf: 0.2, start: 5, what: 'the candle, then the clay lamp by the table'},
+  {slot: 'bed.chimney', hp: 300, from: CUT[28], to: T_SHUT, db: 27, xf: 0.15, start: 4, what: 'the desk again, almost still'},
+  {slot: 'bed.flame', from: CUT[28], to: T_SHUT, db: 27, xf: 0.1, start: 5, what: 'the candle on the desk'},
+  {slot: 'bed.rain', from: T_SHUT, to: CUT[30], db: 19, xf: 0.06, start: 12, what: 'shot 29b: the full rain at the shut door'},
+  {slot: 'bed.flame', from: CUT[30], to: LAMP_OUT, db: 25, xf: 0.08, start: 2, what: 'shot 30: the clay lamp; its small crackle STOPS when the flame goes out (the going-out is heard as the stop)'},
   {slot: 'bed.rainin', from: CUT[30], to: CUT[31], db: 26, xf: 0.1, start: 11, what: 'rain, far off now, behind the shut door'},
   {...ROOM, from: CUT[31], to: DUR, start: 20, what: "the reader's quiet room; the end runs into frame 0"},
 ];

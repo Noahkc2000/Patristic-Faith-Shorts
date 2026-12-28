@@ -1,8 +1,9 @@
 /* "faith", GROUP D: the DRAWN close hands of shots 15 and 16 (no rig), in the style of FaithHand.tsx, seen by the reader herself (her arms come in from the bottom).
      <PalmHand>  an open hand, palm up: five digits, the palm's own lines, no nails. The drawing is a LEFT hand (thumb on the left); hand="r" mirrors it
-     <Gift>      THE GIFT: loaves tied in a linen cloth. `loose` unties the cord, `open` lets the four corners fall; the loaves lie on the same cloth to the end of shot 16
+     <Gift>      THE GIFT: loaves in a linen cloth knotted in its own corners. `loose` slackens the knot, `open` lets the four corners fall; the loaves lie on the same cloth to the end of shot 16
      <TakeHand>  the back of a hand that takes a loaf: layer "thumb" goes before the loaf, layer "hand" after it, with the same props */
 import React from 'react';
+import {Loaf2} from './FaithDoor';
 import {INK, h1, mixHex, type Pt} from './FaithPaper';
 import {READER_KNIT, READER_SHADE, READER_SKIN, type Sleeve} from './FaithHand';
 
@@ -37,11 +38,12 @@ const Shadowed: React.FC<{id: string; dx: number; dy: number; blur: number; o: n
 /* ------------------------------------------------------------------------------------------------ the open palm */
 /** one finger, base at 0,0, pointing up (the same outline as FaithHand.tsx) */
 const fingerPath = (n: number, w: number) => `M ${N(-w * 0.5)} 30 C ${N(-w * 0.5)} ${N(-n * 0.2)}, ${N(-w * 0.54)} ${N(-n * 0.36)}, ${N(-w * 0.54)} ${N(-n * 0.45)} C ${N(-w * 0.54)} ${N(-n * 0.55)}, ${N(-w * 0.47)} ${N(-n * 0.62)}, ${N(-w * 0.47)} ${N(-n * 0.74)} C ${N(-w * 0.46)} ${N(-n * 0.92)}, ${N(-w * 0.28)} ${N(-n)}, 0 ${N(-n)} C ${N(w * 0.28)} ${N(-n)}, ${N(w * 0.46)} ${N(-n * 0.92)}, ${N(w * 0.47)} ${N(-n * 0.74)} C ${N(w * 0.47)} ${N(-n * 0.62)}, ${N(w * 0.54)} ${N(-n * 0.55)}, ${N(w * 0.54)} ${N(-n * 0.45)} C ${N(w * 0.54)} ${N(-n * 0.36)}, ${N(w * 0.5)} ${N(-n * 0.2)}, ${N(w * 0.5)} 30`;
-export type PalmProps = {/** the wrist, px */ wrist: Pt; /** the way the fingers point (degrees, -90 = up) */ ang: number; /** hand length, px */ L: number; hand?: 'l' | 'r'; skin?: string; shade?: string; sleeve?: Sleeve; /** degrees the forearm turns at the wrist */ bend?: number; /** 0 flat .. 1 the fingers close a little round what lies in the hand */ curl?: number; /** 0 the fingers spread .. 1 they lie side by side */ close?: number; t?: number; uid: string};
-export const PalmHand: React.FC<PalmProps> = ({wrist, ang, L, hand = 'l', skin = READER_SKIN, shade = READER_SHADE, sleeve = KNIT, bend = 0, curl = 0, close = 0, t = 0, uid}) => {
+export type PalmProps = {/** the wrist, px */ wrist: Pt; /** the way the fingers point (degrees, -90 = up) */ ang: number; /** hand length, px */ L: number; hand?: 'l' | 'r'; skin?: string; shade?: string; sleeve?: Sleeve; /** degrees the forearm turns at the wrist */ bend?: number; /** 0 flat .. 1 the fingers close a little round what lies in the hand */ curl?: number; /** 0 the fingers spread .. 1 they lie side by side */ close?: number; t?: number; uid: string; /** the thumb against the middle finger, degrees (- = away from the hand, + = in over the palm). Default -41 */ thumb?: number; /** 'thumb' = only the thumb, for a second copy in front of what lies in the hand; 'shade' = the same without its root, for the shadow it throws */ layer?: 'all' | 'thumb' | 'shade'};
+export const PalmHand: React.FC<PalmProps> = ({wrist, ang, L, hand = 'l', skin = READER_SKIN, shade = READER_SHADE, sleeve = KNIT, bend = 0, curl = 0, close = 0, t = 0, uid: uid0, thumb: ta, layer = 'all'}) => {
+  const uid = layer === 'thumb' ? `${uid0}T` : layer === 'shade' ? `${uid0}S` : uid0, thumbEl = (): React.ReactNode => finger(5, -122, -222, 350, 122, ta ?? -41 + 9 * curl, true);
   const k = L / 950, g = hand === 'l' ? 1 : -1, line = mixHex(shade, '#4A1E10', 0.5), hi = mixHex(skin, '#FFF1DC', 0.42), f = `${uid}f`, s = `${uid}s`, life = (i: number) => 0.8 * Math.sin(t * (1.1 + i * 0.23) + i * 2.1);
   const finger = (i: number, x: number, y: number, n0: number, w: number, a: number, thumb = false) => {
-    const n = n0 * (1 - (thumb ? 0.05 : 0.13) * curl), d = fingerPath(n, w), J = thumb ? [0.5] : [0.4, 0.69];
+    const n = n0 * (1 - (thumb ? 0.05 : 0.27) * curl), d = fingerPath(n, w), J = thumb ? [0.5] : [0.4, 0.69];
     return (
       <g key={i} transform={`translate(${x} ${y}) rotate(${(a + life(i)).toFixed(2)})`}>
         <clipPath id={`${uid}c${i}`}><path d={d} /></clipPath><path d={d} fill={skin} />
@@ -62,7 +64,7 @@ export const PalmHand: React.FC<PalmProps> = ({wrist, ang, L, hand = 'l', skin =
       <g transform={`translate(0 -6) rotate(${bend})`}><Arm sleeve={sleeve} skin={skin} shade={shade} f={f} /></g>
       {/* the side of the wrist that opens when the hand bends back keeps its skin and its line */}
       {bend !== 0 && (() => { const a = bend * D2, q = Math.sign(bend) * 108, x = q * Math.cos(a), y = q * Math.sin(a) - 6; return <g><path d={`M 0 -30 L ${q} -8 Q ${q * 1.01} ${N(y * 0.45)} ${N(x)} ${N(y + 4)} L 0 30 Z`} fill={skin} /><path d={`M ${q} -6 Q ${q * 1.01} ${N(y * 0.45)} ${N(x)} ${N(y + 3)}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" /></g>; })()}
-      {finger(4, 166, -414, 306, 84, (13 - 7 * curl) * (1 - 0.75 * close))}{finger(3, 90, -478, 384, 98, (6 - 4 * curl) * (1 - 0.75 * close))}{finger(2, -4, -500, 418, 104, 0)}{finger(1, -98, -474, 374, 100, (-7 + 4 * curl) * (1 - 0.5 * close))}{finger(5, -122, -222, 366, 122, -41 + 9 * curl, true)}
+      {finger(4, 166, -414, 306, 84, (13 - 7 * curl) * (1 - 0.75 * close))}{finger(3, 90, -478, 384, 98, (6 - 4 * curl) * (1 - 0.75 * close))}{finger(2, -4, -500, 418, 104, 0)}{finger(1, -98, -474, 374, 100, (-7 + 4 * curl) * (1 - 0.5 * close))}{thumbEl()}
       <clipPath id={`${uid}p`}><path d={PALM} /></clipPath><path d={PALM} fill={skin} />
       <g clipPath={`url(#${uid}p)`}>
         <path d="M 216 -430 C 214 -270, 160 -120, 116 30 L 52 30 C 84 -110, 150 -250, 164 -430 Z" fill={shade} opacity={0.6} filter={`url(#${f})`} />
@@ -79,15 +81,19 @@ export const PalmHand: React.FC<PalmProps> = ({wrist, ang, L, hand = 'l', skin =
       <path d="M -49 -516 L -50 -490 M 44 -510 L 43 -484 M 135 -474 L 132 -448" fill="none" stroke={line} strokeWidth={6} strokeLinecap="round" />
     </g>
   );
-  return <g><defs><filter id={f} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={7} /></filter><filter id={s} x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={13} /></filter></defs>{art}</g>;
+  const front = <g transform={`translate(${N(wrist[0])} ${N(wrist[1])}) rotate(${(ang + 90).toFixed(3)}) scale(${(g * k).toFixed(4)} ${k.toFixed(4)})`}>
+    {/* its root melts into the ball of the thumb that is drawn under it */}
+    <defs><linearGradient id={`${uid}mg`} gradientUnits="userSpaceOnUse" x1={0} y1={layer === 'shade' ? -70 : 30} x2={0} y2={layer === 'shade' ? -150 : mix(4, -34, c1(((ta ?? -41) + 37) / 46))}><stop offset="0" stopColor="#000" /><stop offset="1" stopColor="#fff" /></linearGradient><mask id={`${uid}m`} maskUnits="userSpaceOnUse" x={-700} y={-900} width={1200} height={1100}><rect x={-600} y={-700} width={1200} height={740} fill={`url(#${uid}mg)`} transform={`translate(-122 -222) rotate(${ta ?? -41 + 9 * curl})`} /></mask></defs>{/* the web of the left thumb lies over the edge of the cloth, and its line runs down to that edge */}
+    {layer === 'thumb' && hand === 'l' && <g transform={`translate(-122 -222) rotate(${ta ?? -41 + 9 * curl})`} fill="none" strokeLinecap="round" opacity={1 - c1(((ta ?? -41) + 31) / 10)}><path d="M -26 -8 L 33 21" stroke={skin} strokeWidth={30} /><path d="M 61 -6 Q 60 24 34 45" stroke={INK} strokeWidth={8} /></g>}<g mask={`url(#${uid}m)`}>{thumbEl()}</g></g>;
+  return <g><defs><filter id={f} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={7} /></filter><filter id={s} x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={13} /></filter></defs>{layer === 'all' ? art : front}</g>;
 };
 
 /* ------------------------------------------------------------------------------------------------ a hand that takes a loaf */
 export type TakeProps = {/** the middle of the loaf it takes, px */ at: Pt; /** the way the fingers point (degrees: 0 right, 180 left) */ ang: number; /** hand length, px */ L: number; /** the person's right or left hand */ hand: 'r' | 'l'; skin: string; shade: string; sleeve: Sleeve; /** 0 open, a finger's breadth clear of the loaf .. 1 closed on it */ grip: number; /** an old hand: a few lines more */ old?: boolean; t?: number; uid: string};
 /** Seen from above: the back of the hand, four fingers bent over the top of the loaf, the thumb along its near side. Drawn as a RIGHT hand (thumb on the left, fingers up); hand="l" mirrors it */
 export const TakeHand: React.FC<TakeProps & {layer: 'thumb' | 'hand'}> = ({at, ang, L, hand, skin, shade, sleeve, grip, old, t = 0, uid, layer}) => {
-  const k = L / 950, g = hand === 'r' ? 1 : -1, id = `${uid}${layer}`, line = mixHex(shade, '#3A160C', 0.5), hi = mixHex(skin, '#FFF1DC', 0.4), nail = mixHex(skin, '#FFD9CC', 0.5), o = 1 - grip, lf = (i: number) => 0.6 * Math.sin(t * (1.2 + i * 0.21) + i * 2);
-  const m = `translate(${N(at[0])} ${N(at[1])}) rotate(${(ang + 90).toFixed(2)}) scale(${(g * k).toFixed(4)} ${k.toFixed(4)}) translate(26 ${N(724 + 70 * o)})`;
+  const k = L / 950, big = L > 260, g = hand === 'r' ? 1 : -1, id = `${uid}${layer}`, line = mixHex(shade, '#3A160C', 0.5), hi = mixHex(skin, '#FFF1DC', 0.4), nail = mixHex(skin, '#FFD9CC', 0.5), o = 1 - grip, lf = (i: number) => 0.6 * Math.sin(t * (1.2 + i * 0.21) + i * 2);
+  const m = `translate(${N(at[0])} ${N(at[1])}) rotate(${(ang + 90).toFixed(2)}) scale(${(g * k).toFixed(4)} ${k.toFixed(4)}) translate(${big ? 58 : 26} ${N((big ? 668 : 724) + 70 * o)})`;
   const digit = (i: number, x: number, y: number, n: number, w: number, a: number, thumb = false) => { const d = fingerPath(n, w), kn = thumb ? [0.46] : [0.36, 0.66], nh = w * 0.62; return (
     <g key={i} transform={`translate(${x} ${y}) rotate(${(a + lf(i)).toFixed(2)})`}>
       <clipPath id={`${id}c${i}`}><path d={d} /></clipPath><path d={d} fill={skin} />
@@ -101,7 +107,7 @@ export const TakeHand: React.FC<TakeProps & {layer: 'thumb' | 'hand'}> = ({at, a
       {kn.map((q) => <path key={q} d={`M ${N(-w * 0.3)} ${N(-n * q - 5)} Q 0 ${N(-n * q - 13)} ${N(w * 0.28)} ${N(-n * q - 6)} M ${N(-w * 0.32)} ${N(-n * q + 7)} Q 0 ${N(-n * q + 2)} ${N(w * 0.3)} ${N(-n * q + 6)}`} fill="none" stroke={line} strokeWidth={old ? 5 : 4} strokeLinecap="round" opacity={0.6} />)}
     </g>); };
   const BACK = 'M -108 20 C -112 -44, -130 -96, -156 -158 C -172 -196, -146 -262, -118 -290 C -132 -340, -148 -400, -148 -478 C -110 -520, -60 -530, -40 -520 C -10 -545, 30 -540, 46 -516 C 80 -530, 120 -512, 138 -482 C 176 -480, 206 -450, 208 -410 C 204 -260, 134 -120, 108 20 Z', defs = <defs><filter id={`${id}f`} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={8} /></filter><filter id={`${id}s`} x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={14} /></filter></defs>;
-  if (layer === 'thumb') return <g>{defs}<g transform={m}>{digit(5, -122, -232, 366, 136, (L > 300 ? -22 : -31) - 12 * o, true)}</g></g>;
+  if (layer === 'thumb') return <g>{defs}<g transform={m}>{digit(5, -122, -232, 366, 136, (big ? -29 : -31) - 14 * o, true)}</g></g>;
   return (
     <g>{defs}<g transform={m}>
       <g transform="translate(0 -6)"><Arm sleeve={sleeve} skin={skin} shade={shade} f={`${id}f`} /></g>
@@ -121,57 +127,53 @@ export const TakeHand: React.FC<TakeProps & {layer: 'thumb' | 'hand'}> = ({at, a
 };
 
 /* ------------------------------------------------------------------------------------------------ THE GIFT: loaves in a tied cloth */
-/** a round, flat loaf seen from a little above, scored with a cross-cut, floury on top */
-const Loaf: React.FC<{x: number; y: number; r: number; a: number; uid: string; s: number}> = ({x, y, r, a, uid, s}) => (
-  <g transform={`translate(${x} ${y}) rotate(${a})`} strokeLinecap="round">
-    <path d={`M ${-r} 4 C ${-r} ${r * 0.44}, ${-r * 0.5} ${r * 0.7}, 0 ${r * 0.7} C ${r * 0.5} ${r * 0.7}, ${r} ${r * 0.44}, ${r} 4 Z`} fill="#9A6330" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><ellipse rx={r} ry={r * 0.6} fill="#D19A55" stroke={INK} strokeWidth={5} />
-    <clipPath id={`${uid}c`}><ellipse rx={r - 2} ry={r * 0.6 - 2} /></clipPath><g clipPath={`url(#${uid}c)`}><ellipse cx={-r * 0.2} cy={-r * 0.16} rx={r * 0.66} ry={r * 0.32} fill="#F0CD8E" opacity={0.85} filter={`url(#${uid}f)`} /><ellipse cx={r * 0.5} cy={r * 0.36} rx={r * 0.7} ry={r * 0.26} fill="#A56A32" opacity={0.6} filter={`url(#${uid}f)`} />
-      {Array.from({length: 9}, (_, i) => <ellipse key={i} cx={(h1(i, s) - 0.5) * r * 1.5} cy={(h1(i, s + 4) - 0.5) * r * 0.8} rx={4 + 5 * h1(i, s + 7)} ry={2.4 + 2.4 * h1(i, s + 7)} fill="#8E5626" opacity={0.6} />)}</g>
-    <path d={`M ${-r * 0.42} ${-r * 0.1} Q 0 ${r * 0.02} ${r * 0.44} ${-r * 0.06} M ${-r * 0.08} ${-r * 0.36} Q ${r * 0.06} 0 ${-r * 0.02} ${r * 0.32}`} fill="none" stroke="#7E4A20" strokeWidth={6} opacity={0.75} />
-    <defs><filter id={`${uid}f`} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation={9} /></filter></defs>
-  </g>
-);
 const mix = (a: number, b: number, u: number) => a + (b - a) * u, c1 = (v: number) => Math.max(0, Math.min(1, v));
 /** the loaves on the cloth, back to front: the two in front lie free, so a hand can take them. `r`: half width. The middle of the pile is 0,0 */
-export const LOAVES: {x: number; y: number; r: number; a: number}[] = [{x: -82, y: -80, r: 106, a: -6}, {x: 88, y: -84, r: 107, a: 7}, {x: 3, y: -14, r: 118, a: 2}, {x: -132, y: 40, r: 110, a: 4}, {x: 136, y: 38, r: 112, a: -5}];
-export const OneLoaf: React.FC<{i: number; uid: string}> = ({i, uid}) => <Loaf uid={`${uid}l${i}`} s={i + 1} x={0} y={0} r={LOAVES[i].r} a={LOAVES[i].a} />;
+export const LOAVES: {x: number; y: number; r: number; a: number}[] = [{x: -86, y: -72, r: 110, a: -4}, {x: 92, y: -76, r: 111, a: 5}, {x: 4, y: -18, r: 120, a: 1}, {x: -124, y: 42, r: 113, a: 3}, {x: 128, y: 40, r: 114, a: -4}];
+/** the same flat round bread as in the door shots (FaithDoor.Loaf2) */
+export const OneLoaf: React.FC<{i: number; uid: string}> = ({i}) => <Loaf2 x={0} y={0} r={LOAVES[i].r} rot={LOAVES[i].a} flat={1.14} />;
 /** one corner of the cloth, tied up (first list) and lying open (second list): base, two handles, TIP, two handles, base; then how far its foot bows down */
 type Corner = {shut: number[]; out: number[]; /** how the tip swings on its way */ arc: Pt; at: [number, number]};
 const CORNERS: Record<'back' | 'left' | 'right' | 'front', Corner> = {
-  back: {shut: [-150, 20, -190, -120, -40, -170, 26, -286, 60, -170, 190, -120, 150, 20], out: [-214, -40, -176, -134, -74, -196, 20, -236, 96, -192, 178, -132, 216, -44], arc: [0, 10], at: [0.1, 0.85]},
-  left: {shut: [-140, -112, -104, -176, -58, -196, -16, -270, -34, -150, -76, -10, -196, 66], out: [-160, -118, -222, -98, -270, -36, -304, 46, -272, 78, -232, 106, -176, 116], arc: [-40, -60], at: [0.12, 0.88]},
-  right: {shut: [196, 66, 84, -10, 40, -150, 22, -268, 62, -196, 108, -176, 142, -112], out: [178, 116, 236, 104, 276, 72, 306, 36, 268, -44, 222, -100, 160, -120], arc: [44, -54], at: [0.2, 1]},
-  front: {shut: [-188, 66, -250, -80, -60, -140, -6, -274, 56, -140, 250, -80, 188, 66], out: [-226, 44, -172, 134, -84, 204, -16, 238, 62, 206, 170, 134, 226, 42], arc: [10, 30], at: [0, 0.74]},
+  back: {shut: [-150, 20, -190, -90, -60, -150, 14, -196, 70, -150, 190, -90, 150, 20], out: [-214, -40, -176, -134, -74, -196, 20, -236, 96, -192, 178, -132, 216, -44], arc: [0, 10], at: [0.1, 0.85]},
+  left: {shut: [-140, -112, -150, -128, -166, -134, -178, -124, -110, -110, -90, -10, -196, 66], out: [-160, -118, -222, -98, -270, -36, -304, 46, -272, 78, -232, 106, -176, 116], arc: [-40, -60], at: [0.12, 0.88]},
+  right: {shut: [196, 66, 96, -10, 112, -108, 180, -130, 168, -136, 152, -128, 142, -112], out: [178, 116, 236, 104, 276, 72, 306, 36, 268, -44, 222, -100, 160, -120], arc: [44, -54], at: [0.2, 1]},
+  front: {shut: [-188, 66, -214, -60, -96, -124, -2, -146, 96, -124, 214, -60, 188, 66], out: [-226, 44, -172, 134, -84, 204, -16, 238, 62, 206, 170, 134, 226, 42], arc: [10, 30], at: [0, 0.74]},
 };
 const settle = (u: number) => { const v = c1(u); return v < 0.72 ? 1.04 * Math.pow(Math.sin((Math.PI / 2) * (v / 0.72)), 1.7) : 1 + 0.04 * Math.pow(1 - (v - 0.72) / 0.28, 2); };
 const cornerAt = (c: Corner, open: number) => { const u = settle((open - c.at[0]) / (c.at[1] - c.at[0])), q = c.shut.map((v, i) => mix(v, c.out[i], u) + (i === 6 ? c.arc[0] : i === 7 ? c.arc[1] : i === 4 || i === 8 ? c.arc[0] * 0.6 : i === 5 || i === 9 ? c.arc[1] * 0.6 : 0) * Math.sin(Math.PI * c1(u))); return {u, q}; };
-/** the gift: something wrapped in plain linen, gathered and tied with a red cord. Its foot at 0,0; about 350 px wide and 330 high */
-const Bundle: React.FC<{uid: string; /** 0 tied .. 1 the bow is pulled out */ loose?: number}> = ({uid, loose = 0}) => {
-  const C = '#EADDBF', D = '#C2AC82', W = '#FFF8E4', body = 'M -146 -22 C -186 -66, -174 -146, -112 -184 C -74 -206, -42 -212, -25 -226 L 25 -226 C 42 -212, 78 -206, 116 -182 C 174 -146, 186 -66, 146 -20 C 104 8, -104 10, -146 -22 Z', tuft = 'M -24 -230 C -62 -256, -92 -288, -72 -314 C -54 -318, -46 -300, -36 -302 C -30 -318, -20 -336, -6 -330 C 2 -322, 4 -308, 12 -306 C 22 -318, 38 -332, 50 -320 C 54 -308, 52 -300, 60 -298 C 74 -304, 88 -298, 84 -282 C 74 -260, 48 -246, 24 -230 Z';
+/** the gift: something wrapped in plain linen, the cloth knotted in its own two corners (no cord). Its foot at 0,0; about 350 px wide and 270 high */
+const Bundle: React.FC<{uid: string; /** 0 tied .. 1 the knot has given way */ loose?: number}> = ({uid, loose = 0}) => {
+  const C = '#EADDBF', D = '#C2AC82', W = '#FFF8E4', l = (a: number, b2: number) => N(mix(a, b2, loose)), y0 = mix(0, 12, loose);
+  const body = 'M -150 -20 C -190 -52, -184 -112, -134 -140 C -98 -160, -60 -154, -30 -168 L 30 -168 C 62 -156, 100 -160, 136 -138 C 186 -108, 190 -52, 150 -18 C 104 10, -104 12, -150 -20 Z';
+  // the two ends of the knot, and the two short corners tucked in behind it
+  const eL = `M -10 -186 C ${l(-34, -46)} ${l(-226, -204)}, ${l(-84, -112)} ${l(-262, -214)}, ${l(-124, -164)} ${l(-250, -186)} C ${l(-128, -158)} ${l(-222, -160)}, ${l(-88, -104)} ${l(-182, -150)}, -8 -164 Z`, eR = `M 10 -186 C ${l(30, 44)} ${l(-232, -206)}, ${l(76, 108)} ${l(-272, -218)}, ${l(116, 160)} ${l(-264, -194)} C ${l(126, 160)} ${l(-236, -166)}, ${l(90, 104)} ${l(-190, -152)}, 8 -164 Z`, back = `M -30 -170 C -44 -204, -40 -226, ${l(-22, -30)} ${l(-240, -214)} C -6 -222, 4 -210, 8 -204 C 18 -218, 30 -228, ${l(42, 50)} ${l(-230, -208)} C 48 -208, 42 -188, 30 -168 Z`;
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
-      <defs><filter id={`${uid}f`} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={9} /></filter><clipPath id={`${uid}b`}><path d={body} /></clipPath><clipPath id={`${uid}t`}><path d={tuft} /></clipPath></defs>
-      <path d={tuft} fill={C} /><g clipPath={`url(#${uid}t)`}><path d="M 10 -226 L 24 -340 L 100 -340 L 90 -240 Z" fill={D} opacity={0.6} filter={`url(#${uid}f)`} /><path d="M -14 -234 C -26 -262, -40 -280, -50 -290 M -2 -236 C -2 -266, -4 -290, -8 -306 M 10 -234 C 20 -262, 30 -284, 36 -298 M 18 -234 C 36 -254, 52 -268, 64 -276" fill="none" stroke={D} strokeWidth={5} /></g><path d={tuft} fill="none" stroke={INK} strokeWidth={5.5} />
+      <defs><filter id={`${uid}f`} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={9} /></filter><clipPath id={`${uid}b`}><path d={body} /></clipPath></defs>
+      <path d={back} fill={mixHex(C, D, 0.55)} stroke={INK} strokeWidth={5} />
       <path d={body} fill={C} />
       <g clipPath={`url(#${uid}b)`}>
-        <path d="M 60 -226 C 120 -170, 122 -80, 70 20 L 210 20 L 210 -230 Z" fill={D} opacity={0.62} filter={`url(#${uid}f)`} /><path d="M -170 -26 C -90 6, 90 8, 170 -24 L 170 30 L -170 30 Z" fill={D} opacity={0.75} filter={`url(#${uid}f)`} />
-        <path d="M -30 -206 C -92 -176, -128 -130, -132 -76 C -112 -120, -76 -168, -22 -200 Z" fill={W} opacity={0.85} filter={`url(#${uid}f)`} />
-        <path d="M -20 -218 C -70 -190, -112 -146, -124 -84 M -12 -216 C -40 -170, -66 -110, -66 -44 M -2 -216 C -8 -160, -6 -120, -14 -76 M 8 -216 C 30 -168, 52 -112, 48 -40 M 18 -218 C 66 -188, 104 -146, 118 -92" fill="none" stroke={D} strokeWidth={6} /><path d="M -84 -52 C -74 -30, -58 -14, -36 -6 M 96 -60 C 90 -36, 76 -18, 54 -8" fill="none" stroke={D} strokeWidth={5} opacity={0.8} />
+        <path d="M 60 -226 C 126 -160, 126 -80, 74 20 L 210 20 L 210 -230 Z" fill={D} opacity={0.62} filter={`url(#${uid}f)`} /><path d="M -176 -30 C -90 2, 90 4, 176 -28 L 176 30 L -176 30 Z" fill={D} opacity={0.8} filter={`url(#${uid}f)`} />
+        <path d="M -30 -150 C -96 -138, -140 -112, -146 -64 C -120 -98, -76 -128, -18 -146 Z" fill={W} opacity={0.85} filter={`url(#${uid}f)`} />
+        {/* folds that run from the knot over what is inside; the round things in it press through */}
+        <path d="M -20 -160 C -76 -146, -128 -114, -150 -70 M -14 -156 C -52 -128, -88 -90, -96 -34 M -4 -154 C -18 -118, -30 -80, -30 -26 M 8 -154 C 28 -120, 46 -80, 46 -28 M 18 -158 C 66 -132, 98 -92, 108 -40 M 24 -160 C 84 -146, 134 -116, 154 -76" fill="none" stroke={D} strokeWidth={6} />
+        <path d="M -128 -44 Q -74 -10 -16 -26 M 6 -24 Q 68 -8 126 -42" fill="none" stroke={D} strokeWidth={5} opacity={0.8} />
       </g>
       <path d={body} fill="none" stroke={INK} strokeWidth={6} />
-      {/* the cord: two turns, a small bow, two ends */}
-      <path d="M -27 -222 Q 0 -211 27 -222 M -26 -233 Q 0 -222 26 -233" fill="none" stroke={INK} strokeWidth={13} /><path d="M -27 -222 Q 0 -211 27 -222 M -26 -233 Q 0 -222 26 -233" fill="none" stroke="#A8402E" strokeWidth={7.5} />
-      {[`M 4 -222 C ${N(mix(-28, -6, loose))} ${N(mix(-204, -212, loose))}, ${N(mix(-58, -14, loose))} -206, ${N(mix(-54, -12, loose))} ${N(mix(-188, -204, loose))} C ${N(mix(-48, -8, loose))} ${N(mix(-172, -200, loose))}, -14 ${N(mix(-194, -206, loose))}, 4 -220`, `M 4 -222 C ${N(mix(36, 12, loose))} -206, ${N(mix(66, 18, loose))} -210, ${N(mix(64, 16, loose))} ${N(mix(-192, -206, loose))} C ${N(mix(58, 12, loose))} ${N(mix(-174, -200, loose))}, ${N(mix(24, 8, loose))} ${N(mix(-194, -208, loose))}, 4 -220`, `M 2 -218 C -6 -190, ${N(mix(-20, -30, loose))} ${N(mix(-170, -140, loose))}, ${N(mix(-26, -52, loose))} ${N(mix(-148, -96, loose))}`, `M 6 -218 C 14 -192, ${N(mix(26, 40, loose))} ${N(mix(-176, -146, loose))}, ${N(mix(30, 58, loose))} ${N(mix(-152, -104, loose))}`].map((d, i) => <g key={i} fill="none"><path d={d} stroke={INK} strokeWidth={12} /><path d={d} stroke="#A8402E" strokeWidth={6.5} /></g>)}
-      <ellipse cx={4} cy={-219} rx={9} ry={8} fill="#A8402E" stroke={INK} strokeWidth={3.5} />
+      <path d={eL} fill={C} stroke={INK} strokeWidth={5.5} /><path d={eR} fill={mixHex(C, D, 0.25)} stroke={INK} strokeWidth={5.5} />
+      <path d={`M -16 -178 C ${l(-48, -58)} ${l(-206, -184)}, ${l(-82, -108)} ${l(-230, -194)}, ${l(-108, -144)} ${l(-236, -182)} M 16 -178 C ${l(42, 56)} ${l(-208, -186)}, ${l(76, 104)} ${l(-238, -198)}, ${l(102, 140)} ${l(-248, -188)}`} fill="none" stroke={D} strokeWidth={5} />
+      {/* the knot itself: one end wound once round the other */}
+      <g transform={`translate(0 ${N(y0)}) translate(0 -174) scale(${N(1)} ${(1 - 0.35 * loose).toFixed(3)}) translate(0 174)`}><path d="M -30 -182 C -30 -200, -14 -204, 2 -203 C 22 -203, 33 -194, 32 -178 C 32 -158, 18 -148, -2 -149 C -22 -150, -31 -162, -30 -182 Z" fill={C} stroke={INK} strokeWidth={5.5} /><path d="M -20 -190 C -6 -176, 8 -164, 24 -160 M -6 -196 C 6 -186, 16 -178, 28 -176" fill="none" stroke={D} strokeWidth={4.5} /></g>
     </g>
   );
 };
 
-const CordLine: React.FC<{d: string; w?: number}> = ({d, w = 7.5}) => <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke={INK} strokeWidth={w + 5.5} /><path d={d} stroke="#A8402E" strokeWidth={w} /></g>;
-/** THE GIFT, the middle of its loaves at 0,0. `loose` 0..1: the bow of the cord is pulled out; `open` 0..1: the four corners of the cloth fall. `gone`: loaves that a hand has taken (the shot draws them) */
+/** THE GIFT, the middle of its loaves at 0,0. `loose` 0..1: the knot gives way; `open` 0..1: the four corners of the cloth fall. `gone`: loaves that a hand has taken (the shot draws them) */
 export const Gift: React.FC<{uid: string; loose?: number; open?: number; gone?: boolean[]; t?: number}> = ({uid, loose = 0, open = 0, gone = [], t = 0}) => {
   const C = '#EADDBF', D = '#C2AC82', W = '#FFF8E4', f = `${uid}f`;
-  if (open <= 0) return <g transform="translate(0 96) scale(1.14)"><Bundle uid={uid} loose={loose} /></g>;
+  const tied = <g transform="translate(0 96) scale(1.14)" ><Bundle uid={`${uid}B`} loose={loose} /></g>;
+  if (open <= 0) return tied;
   const spread = mix(0.5, 1, settle((open - 0.08) / 0.8)), part = (key: keyof typeof CORNERS, ink?: 'under' | 'none') => {
     const {u, q} = cornerAt(CORNERS[key], open), P = (i: number) => `${N(q[i])} ${N(q[i + 1])}`, foot = key === 'front' ? 58 * (1 - u) : key === 'back' ? 60 : 0, d = `M ${P(0)} C ${P(2)}, ${P(4)}, ${P(6)} C ${P(8)}, ${P(10)}, ${P(12)} ${foot ? `Q ${N((q[0] + q[12]) / 2)} ${N((q[1] + q[13]) / 2 + foot)} ${P(0)}` : ''} Z`, bx = (q[0] + q[12]) / 2, by = (q[1] + q[13]) / 2, id = `${uid}${key}`;
     // folds run from the foot to the tip; a hem runs along the two free edges
@@ -183,7 +185,6 @@ export const Gift: React.FC<{uid: string; loose?: number; open?: number; gone?: 
         <path d={`${fold(-0.6, 0.1, 0.72)} ${fold(-0.2, 0.3, 0.84)} ${fold(0.24, 0.24, 0.9)} ${fold(0.66, 0.08, 0.7)}`} fill="none" stroke={D} strokeWidth={6} opacity={0.9} /><path d={hem(0.11)} fill="none" stroke={mixHex(D, '#6A4A24', 0.3)} strokeWidth={3.4} strokeDasharray="10 7" /></g>
       {ink !== 'none' && <path d={d} fill="none" stroke={INK} strokeWidth={6} />}</g>; };
   const up = (key: keyof typeof CORNERS) => { const {q} = cornerAt(CORNERS[key], open); return key === 'front' ? q[7] < (q[1] + q[13]) / 2 : key === 'left' ? q[6] > (q[0] + q[12]) / 2 : key === 'right' ? q[6] < (q[0] + q[12]) / 2 : false; };
-  const fall = c1((open - 0.02) / 0.8), cu = 1 - Math.pow(1 - fall, 1.8), CORD0 = [-30, -156, -64, -128, -34, -108, 0, -150, 30, -112, 62, -126, 30, -158, 44, -100], CORD1 = [-140, 150, -112, 132, -84, 142, -72, 164, -44, 196, -20, 158, 14, 172, 52, 178], c = CORD0.map((v, i) => mix(v, CORD1[i], cu) + (i % 2 ? -34 : 0) * Math.sin(Math.PI * cu));
   const down = (['back', 'left', 'right', 'front'] as const).filter((k) => !up(k));
   return (
     <g>
@@ -194,8 +195,7 @@ export const Gift: React.FC<{uid: string; loose?: number; open?: number; gone?: 
       <path d={`M ${N(-218 * spread)} -34 C ${N(-200 * spread)} -150, ${N(200 * spread)} -150, ${N(220 * spread)} -36 C ${N(238 * spread)} 60, ${N(150 * spread)} 128, 0 130 C ${N(-150 * spread)} 128, ${N(-236 * spread)} 60, ${N(-218 * spread)} -34 Z`} fill={C} transform="scale(0.93)" filter={`url(#${f})`} /><ellipse cx={8} cy={26} rx={238 * spread} ry={108} fill="#6A4A24" opacity={0.55} filter={`url(#${f})`} />
       {LOAVES.map((l, i) => gone[i] ? null : <g key={i} transform={`translate(${N(l.x * spread)} ${N(l.y * spread)})`}><OneLoaf i={i} uid={uid} /></g>)}
       {up('left') && part('left')}{up('right') && part('right')}{up('front') && part('front')}
-      {/* the cord slips off and stays lying on the cloth */}
-      <CordLine d={`M ${N(c[0])} ${N(c[1])} C ${N(c[2])} ${N(c[3])}, ${N(c[4])} ${N(c[5])}, ${N(c[6])} ${N(c[7])} S ${N(c[8])} ${N(c[9])}, ${N(c[10])} ${N(c[11])} S ${N(c[12])} ${N(c[13])}, ${N(c[14])} ${N(c[15])}`} />
+      {open < 0.05 && tied}
       {/* warm from the oven */}
       <g fill="none" stroke="#FFF1D2" strokeWidth={13} strokeLinecap="round" opacity={0.3 * c1((open - 0.8) / 0.2) * (gone.some(Boolean) ? 0.6 : 1)} filter={`url(#${f})`}>{[-96, 8, 112].map((x, i) => { const w = (k: number) => 16 * Math.sin(t * 1.9 + i * 2 + k), y = -132 - 10 * i; return <path key={x} d={`M ${N(x + w(0) * 0.4)} ${y} C ${N(x + w(1))} ${y - 36}, ${N(x - w(2))} ${y - 66}, ${N(x + w(3))} ${y - 104}`} />; })}</g>
     </g>
