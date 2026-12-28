@@ -220,6 +220,14 @@ Add a new line each time I correct something, with the date:
   apart, on the correct side for a left or a right hand; (3) COUNT the shapes that read as digits on a full-size crop: five at most, and write
   the count down; (4) finger lines stop at the knuckles (a line that runs into the hand makes a sixth finger); (5) for a hand that holds a tool,
   open a real reference first (`python tools/ref_board.py`) and compare the finished drawing with it, side by side, before anyone else sees it.
+* [2026-12-28] THE THUMB SITS WITH THE HAND, AND EVERY LINE MEETS ITS NEIGHBOUR. The owner, on the same pen hand after two more tries:
+  "gettig better but the thumb isnt quite rigt and it if far out a bit too far from the rest of fingers", then "the thumb joint is still popping
+  out way too far", then "yes. see these things without me mentioning it." and "also make sure all lines are aligned and use reference photos if
+  needed". What was wrong: the thumb's base knuckle stood out from the palm like a knob, and the parting lines between folded fingers did not sit on
+  the fingers' own outlines. The rule: on every hand, before anyone sees it, check four things at full size: five digits; the thumb's base lies
+  against the palm and its tip is within a finger's width of the index finger unless it is spread on purpose; every inner line starts and ends ON
+  an outline; a real photo of the same grip from the same side lies beside the drawing. Read the path numbers of the drawing to place a line:
+  never guess an offset (four tries were lost that way). (Claude's reading of his words; the quoted words are his.)
 * [YYYY-MM-DD] [the rule]
 
 
