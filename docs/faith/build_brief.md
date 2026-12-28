@@ -89,3 +89,9 @@ line only.
 5. Chrysostom is a PRIEST: no halo, no bishop's stole, no ring of light behind the head; the church shows no mountain.
 6. Skipped on purpose, for the fast path, and said to the owner: the animatic, the hook lab's five first frames and the cold read. `shots.json` is the plan; every shot's still is looked at head to feet instead.
 7. No shared rig, engine or set file is edited. After the build `GL=angle node tools/qa_golden.mjs` is still run once.
+
+## 11. The owner's new rule (2026-12-27, late): text to READ is plain English
+- Shot 11 and wherever the quill writes: the viewer reads **ALONE**, large and plain. The old word "alleyn" may sit small beside or under it as the proof, never the other way round.
+- The 1522 page: the scan is the proof, the ring sits on its three words, and beside it, large, in plain letters: "ALONE THROUGH FAITH", with the small label "LUTHER'S NEW TESTAMENT, 1522".
+- Paul's Greek line: it is shown small as the proof; the thing to read is its plain English, word under word, "justified by faith apart from works of the law", with a visible GAP or a small "no 'alone'" mark where the extra word would stand.
+- Every other word on a page, letter, card or label that the viewer is meant to read: plain English capitals or a clear book face. No blackletter, no long s, no cursive that needs a second look.

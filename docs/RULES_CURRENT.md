@@ -528,3 +528,16 @@ scripts this long or even longer in the future it all depends on the type of vid
 Honest size: all six measured videos ran 45 to 55 s. Nothing of ours shows yet how a 90 s Short holds; the sin video
 (100 s) and the faith video (about 89 s) are the first two. A longer Short over one minute is blocked by any copyright
 claim, so its music and pictures must have clear rights.
+
+## Added 2026-12-27: words the viewer is meant to read are in plain English (the owner)
+
+His words: "for all videos ... if you are including a text that shows text for the viewer to read make sure its in English
+or easy to read compared to being in older style writing or another language. you can include cursive just make sure it
+is able to be read from the viewer if that is the goal".
+
+| Topic | Before | Now |
+|---|---|---|
+| Text the viewer must READ | any script the object really had | **Plain English, in letters anyone reads at once.** Cursive is allowed only when it is truly easy to read at phone size |
+| A real old page, a foreign word, an old script shown as PROOF | shown as it is | It may be shown, because it is the proof, but it is never the thing to read: the plain English of the key words stands beside it, large, at the same moment (the 1522 page: "ALONE THROUGH FAITH"), and the old words get only the ring of light |
+| A word a person WRITES on screen | in the person's own language | The viewer reads it in English, large; the original word may sit small beside it as the proof |
+| Texture text (a page in the background that nobody needs to read) | free | free, as long as it cannot be mistaken for something to read |
