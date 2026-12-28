@@ -212,7 +212,7 @@ const Shot25: React.FC<{t: number}> = ({t}) => {
       <LampPool id="b25l" at={[470, 820]} r={[980, 980]} dark={0.55} soft={0.45} top={[640, 0.45]} warm={0.02} t={t} /><CandleOn id="b25c" at={[-60, 560]} t={t} />
       <Label text="LUTHER, PREFACE TO ROMANS" at={CUT[25] + 0.1} until={shotEnd(25)} x={540} y={296} size={52} t={t} />
       {t >= A && <div style={{position: 'absolute', left: 90, top: 352, width: 900, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, ease(k)).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '20px 30px 24px', textAlign: 'center', fontFamily: FONT.caption, fontWeight: 800, fontSize: 70, lineHeight: 1.12, color: INK}}>
-        <span data-txt="key" data-cap="0.7">{'\u201CIt is impossible'}<br />{'that '}<span style={{color: RED}}>faith</span>{' ever stop'}<br /><span style={{color: RED}}>doing good</span>{'.\u201D'}</span></div>}
+        <span data-txt="verse" data-cap="0.7">{'\u201CIt is impossible'}<br />{'that '}<span style={{color: RED}}>faith</span>{' ever stop'}<br /><span style={{color: RED}}>doing good</span>{'.\u201D'}</span></div>}
     </AbsoluteFill>
   );
 };
