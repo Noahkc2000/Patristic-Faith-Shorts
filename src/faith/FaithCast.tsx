@@ -1,6 +1,6 @@
 /* THE CAST of "faith" (docs/faith/cards.md, CASTING CARDS): five people, five faces, one component each. They take every LampRig prop except
    `look` (x, y, scale, t, seed, turn, back, flip, acting, hands, layer ...) and stand inside <LampstandStyle people="2027">.
-     <Reader/>       today, about 30; dark hair in one low braid over her shoulder; the dark green knitted jumper whose cuff is in every table shot
+     <Reader/>       today, about 30; dark hair drawn back into one plait down her back; the dark green knitted jumper whose cuff is in every table shot
      <Luther/>       38, the Wartburg winter: broad face, dark curls, a full dark beard to the collar; a knight's plain dark doublet with buttons
                      and a pale shirt edge, dark hose. Never a monk's robe. He sits at his table: do not show his feet (the rig's shoe is of today)
      <HungryMan/>    about 45, thin, grey in the short beard, worn brown cloak, undyed tunic. `wet`: rain-dark cloth and hair (0..1)
@@ -15,9 +15,11 @@ import {CharacterStyleContext} from '../characters/Person';
 import {LampRig, lampLook, type LampRigProps} from '../engine/Lampstand';
 import {INK, c01, h1, lerp, mixHex} from './FaithPaper';
 import {READER_KNIT, READER_SHADE, READER_SKIN} from './FaithHand';
+import {ReaderFront, ReaderNapeBehind, ReaderNapeSkin, ReaderRear, ReaderShoulders} from './FaithReaderHands';
 
-export const READER: Look = lampLook({skin: READER_SKIN, skinShade: READER_SHADE, robe: READER_KNIT, robeShade: '#233D30', sleeves: 'normal', sleeveColor: READER_KNIT, hair: '#2B1C15', hairStyle: 'braid', hairLen: 0.72, beard: 'none', modern: {pants: '#3C4C66', shoes: '#4A4A52'},
-  face: {eyeGap: 45, eyeScale: 0.92, nose: 'long', brow: 0.95, jaw: 0.5, long: 1.05, smile: 0.4, blush: 0.12, lines: false}} as Look);
+/** (the shade on her face is half as dark as on her hands: at full strength the rig's cheek shade falls in hard wedges) */
+export const READER: Look = lampLook({skin: READER_SKIN, skinShade: mixHex(READER_SKIN, READER_SHADE, 0.55), robe: READER_KNIT, robeShade: '#233D30', sleeves: 'normal', sleeveColor: READER_KNIT, hair: '#2B1C15', hairStyle: 'none', beard: 'none', modern: {pants: '#3C4C66', shoes: '#4A4A52'},
+  face: {eyeGap: 45, eyeScale: 0.92, nose: 'long', brow: 0.95, jaw: 0, long: 1.05, smile: 0.4, blush: 0.12, lines: false}} as Look);
 export const LUTHER: Look = lampLook({skin: '#E2B38C', skinShade: '#C08F68', robe: '#33302F', robeShade: '#232120', sleeves: 'normal', sleeveColor: '#33302F', hair: '#2C1E16', hairStyle: 'short', hairLine: 'high', beard: 'full', beardColor: '#2F2018', modern: {pants: '#2A2624', shoes: '#241C16'},
   face: {eyeGap: 47, eyeScale: 0.9, eyeShape: 'deep', nose: 'long', stache: 'full', brow: 1.25, jaw: 0.1, long: 0.95, smile: 0.2, blush: 0, lines: false, clean: true}} as Look);
 export const HUNGRY: Look = lampLook({skin: '#B98256', skinShade: '#94643E', robe: '#CDBF9E', robeShade: '#AD9E7C', sleeves: 'normal', sleeveColor: '#CDBF9E', himation: '#6E4E33', hair: '#4A3C31', hairStyle: 'bob', beard: 'short', beardCut: 'wisp', beardColor: '#7D746A', feet: '#6B4A2C',
@@ -148,7 +150,22 @@ const Figure: React.FC<P & {look: Look; body: {build: number; heightK: number}; 
     </g>
   );
 };
-export const Reader: React.FC<P> = (p) => <Figure {...p} look={READER} body={FAITH_BODY.reader} over={{}} />;
+/** the reader. Her hair is DRAWN here (FaithReaderHands), the rig gives a head without hair: in front a clean parting, the hair drawn back over the near ear, the plait behind her;
+    from behind one clean shape with the plait down the middle of the back. So that it sits on the head, she only breathes and blinks (then the rig's own slow sway stands still at t 0);
+    lean her with `tilt`, `turn` and `pitch`, never with `acting` that moves the head */
+const readerXf = (p: Pick<P, 'x' | 'y' | 'scale' | 'flip' | 'seed' | 'turn' | 'tilt'>, fit: number) => {
+  const sB = (p.scale ?? 1) * FAITH_BODY.reader.heightK, sd = p.seed ?? 0, base = `translate(${p.x ?? 0} ${p.y ?? 0}) scale(${p.flip ? -sB : sB} ${sB}) rotate(${(Math.sin(sd * 1.7) * 0.7).toFixed(3)})`;
+  return {sB, base, head: `${base} rotate(${(Math.sin(sd * 2.3) * 1.6 + (p.turn ?? 0) * 3 + (p.tilt ?? 0)).toFixed(3)} 0 ${n1(-430 * fit)})`};
+};
+/** the round of her head to the middle of its ink line, for a clip: whatever is drawn over her (the jumper of the street shots) goes UNDER a second copy of her that is cut to this shape */
+export const ReaderHeadClip: React.FC<{id: string; fit: number} & Pick<P, 'x' | 'y' | 'scale' | 'flip' | 'seed' | 'turn' | 'tilt'>> = ({id, fit, ...p}) => <clipPath id={id} clipPathUnits="userSpaceOnUse"><ellipse cx={0} cy={-605} rx={108} ry={143} transform={readerXf(p, fit).head} /></clipPath>;
+export const Reader: React.FC<P> = (p) => {
+  const fit = React.useContext(CharacterStyleContext).proportion?.fit ?? 1, turn = p.turn ?? 0, {sB, base, head} = readerXf(p, fit), ink = sB > 1.4 ? 5.5 : 7;
+  const q = {...p, ...FAITH_BODY.reader, look: READER, weight: false, alive: p.alive === false ? false : 'breath'} as LampRigProps, hc = READER.hair!;
+  if (p.layer === 'arms') return <LampRig {...q} />;
+  if (p.back) return <g><LampRig {...q} /><g transform={head}><ReaderNapeSkin ink={ink} /></g><g transform={`${base} scale(${fit})`}><ReaderShoulders ink={ink} /></g><g transform={head}><ReaderRear hc={hc} ink={ink} t={p.t} /></g></g>;
+  return <g><g transform={head}><ReaderNapeBehind hc={hc} ink={ink} /></g><LampRig {...q} /><g transform={head}><ReaderFront hc={hc} ink={ink} turn={turn} /></g></g>;
+};
 export const Luther: React.FC<P> = (p) => <Figure {...p} look={LUTHER} body={FAITH_BODY.luther} over={{rear: (i) => <RearHair hc={LUTHER.hair!} bc={LUTHER.beardColor!} nape={LUTHER.skinShade!} ink={i} curl={1.4} />,
   chest: () => <g><path d="M 0 -400 L 0 -196" stroke="#1D1B1A" strokeWidth={4} />{[-330, -296, -262, -228].map((y) => <circle key={y} cx={9} cy={y} r={6.4} fill="#5B5450" stroke={INK} strokeWidth={3} />)}</g>}} />;
 /** `wet` 0..1: the rain has soaked his cloak, tunic and hair (darker cloth, never a darker skin) */

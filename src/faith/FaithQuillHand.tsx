@@ -53,8 +53,8 @@ const Digit: React.FC<{id: string; j: P3[]; c: Tone; dark: 1 | -1; folds?: numbe
 
 /* ------------------------------------------------------------------------------------------------ the quill */
 /** a goose quill in hand units, its nib at 0,0, running along +x: a cut nib with a slit, the bare barrel, a feather that is mostly stripped. `len` long */
-export const Quill: React.FC<{len?: number; inked?: number}> = ({len = 1180, inked = 1}) => {
-  const v0 = len * 0.46, bow = (s: number) => -34 * Math.pow(s / len, 2) * 2.2, up: string[] = [], lo: string[] = [];
+export const Quill: React.FC<{len?: number; inked?: number; /** where the feather starts, as a share of the length */ vane?: number}> = ({len = 1180, inked = 1, vane = 0.46}) => {
+  const v0 = len * vane, bow = (s: number) => -34 * Math.pow(s / len, 2) * 2.2, up: string[] = [], lo: string[] = [];
   for (let i = 0; i <= 22; i++) { const u = i / 22, s = lerp(v0, len, u), y = bow(s), w = Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + 0.94 * u) ** 0.8), 0.7); up.push(`${f1(s + 30 * w)} ${f1(y - (30 + 26 * w) * w * (1 - 0.12 * h1(i, 3)))}`); lo.push(`${f1(s + 44 * w)} ${f1(y + (58 + 44 * w) * w * (1 - 0.14 * h1(i, 4)))}`); }
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
@@ -74,22 +74,35 @@ export const Quill: React.FC<{len?: number; inked?: number}> = ({len = 1180, ink
 /* ------------------------------------------------------------------------------------------------ the hand */
 export type QuillHandProps = {/** the point of the nib, px of the picture */ nib: Pt; /** px per hand unit */ k: number; /** px: the hand is this far from where the nib alone would put it */ lag?: Pt; /** degrees the whole hand and pen are turned */ rot?: number;
   /** 0 = the nib and the hand touch the paper, 1 = a hand's breadth over it */ lift?: number; /** 0..1 the fingers tighten on the pen */ grip?: number; t?: number; skin?: string; shade?: string; pen?: number; /** length of the quill, hand units */ len?: number; uid?: string};
-/** the direction of the shaft (degrees), as seen from above the desk */
-const PEN = -55;
+/* 2026-12-27, second drawing the same evening (the owner: "that hand isnt right at all look at how many fingers are ther as well as the position").
+   The desk is seen from ABOVE, so the hand is too: we look down on the BACK of a right hand that rests on its little-finger side.
+   Order across the hand, from the writer's side to the far side: THUMB, the pen, FIRST FINGER, MIDDLE FINGER, then the ring and little fingers
+   curled under, of which only the first joint shows. Five digits, never more: count them in every still.
+   In these hand units the fingers point to -x and the forearm leaves to +x; the thumb side is +y. The pen runs from the nib back between the thumb
+   and the first finger and over the web of the hand, as in Holbein's studies of Erasmus's writing hand (1523, out/refs/quill-hand R03 and R04). */
+const PEN = 9;
+/** the whole drawing is turned this much, so that with the shots' own `rot` the forearm comes up from the lower right, as a writer's does */
+const TURN = 16;
 export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot = 0, lift = 0, grip = 0.5, t = 0, skin = LUTHER_SKIN, shade = LUTHER_SHADE, pen = 0, len = 1180, uid = 'qh'}) => {
-  const c = toneOf(skin, shade), r = (-rot * Math.PI) / 180, lx = (lag[0] * Math.cos(r) - lag[1] * Math.sin(r)) / k, ly = (lag[0] * Math.sin(r) + lag[1] * Math.cos(r)) / k;
+  const c = toneOf(skin, shade), r = (-(rot + TURN) * Math.PI) / 180, lm = Math.hypot(lag[0], lag[1]), lq = 1 / (1 + lm / (70 * k)) /* a soft limit: a jump of the nib never pulls the hand out of shape */, lx = ((lag[0] * Math.cos(r) - lag[1] * Math.sin(r)) / k) * lq, ly = ((lag[0] * Math.sin(r) + lag[1] * Math.cos(r)) / k) * lq;
   // u: how much of the lag a joint takes (0 = a fingertip on the pen, 1 = the back of the hand)
-  const p = (x: number, y: number, w: number, u: number): P3 => [x + lx * u, y + ly * u, w], life = (i: number) => 2.4 * Math.sin(t * (1.3 + 0.21 * i) + i * 2.2), g = grip * 7;
-  const index: P3[] = [p(640, -205, 88, 1), p(530, -318, 70, 0.85), p(392, -372 - g, 61, 0.6), p(240, -318, 53, 0.28), p(146, -216, 45, 0)];
-  const thumb: P3[] = [p(700, 96, 132, 1), p(520, 34, 90, 0.85), p(338, -76 + g, 67, 0.45), p(196, -178, 53, 0)];
-  const middle: P3[] = [p(640, 40, 70, 1), p(430, 52, 60, 0.7), p(262, -18, 52, 0.3), p(136, -96, 45, 0)];
-  const ring: P3[] = [p(690, 160, 66, 1), p(490, 176, 58, 1), p(330, 116 + life(1), 51, 0.8), p(226, 34 + life(1), 44, 0.6)];
-  const small: P3[] = [p(720, 240, 60, 1), p(560, 274, 52, 1), p(420, 232 + life(2), 45, 1), p(330, 160 + life(2), 38, 0.9)];
+  const p = (x: number, y: number, w: number, u: number): P3 => [x + lx * u, y + ly * u, w], life = (i: number) => 2.4 * Math.sin(t * (1.3 + 0.21 * i) + i * 2.2), g = grip * 6;
+  // knuckle, middle joint, last joint, tip
+  const index: P3[] = [p(500, -60, 62, 1), p(372, -58 - g, 53, 0.6), p(268, -28 - g * 0.5, 47, 0.28), p(192, -2, 43, 0)];
+  const middle: P3[] = [p(520, -175, 60, 1), p(385, -178 - g * 0.5, 52, 0.7), p(296, -124, 46, 0.35), p(238, -62, 42, 0.1)];
+  // the two curled fingers: the knuckle, the bent middle joint, and the start of the part that goes under
+  const ring: P3[] = [p(542, -282, 56, 1), p(418, -296 + life(1), 50, 0.9), p(370, -240 + life(1), 44, 0.8)];
+  const small: P3[] = [p(572, -378, 50, 1), p(470, -400 + life(2), 44, 1), p(424, -348 + life(2), 40, 0.9)];
+  // the thumb: its knuckle, its one joint, its tip against the side of the shaft
+  const thumb: P3[] = [p(500, 112, 56, 1), p(382, 98 + g * 0.4, 51, 0.5), p(268, 78, 46, 0)];
   const o = (x: number, y: number) => `${f1(x + lx)} ${f1(y + ly)}`;
-  const back = `M ${o(560, -300)} C ${o(640, -372)}, ${o(720, -352)}, ${o(790, -290)} C ${o(870, -222)}, ${o(940, -140)}, ${o(1030, -92)} L ${o(944, 156)} C ${o(890, 250)}, ${o(800, 330)}, ${o(690, 318)} C ${o(600, 300)}, ${o(560, 180)}, ${o(540, 40)} L ${o(553, -56)} Q ${o(572, -96)}, ${o(577, -150)} L ${o(600, -240)} Z`;
+  const topEdge = `M ${o(548, -436)} C ${o(690, -462)}, ${o(808, -402)}, ${o(900, -308)}`, lowEdge = `M ${o(912, -36)} C ${o(866, 18)}, ${o(760, 96)}, ${o(640, 128)} C ${o(590, 142)}, ${o(550, 168)}, ${o(498, 166)}`;
+  const back = `M ${o(548, -436)} C ${o(690, -462)}, ${o(808, -402)}, ${o(900, -308)} L ${o(912, -36)} C ${o(866, 18)}, ${o(760, 96)}, ${o(640, 128)} C ${o(590, 142)}, ${o(550, 168)}, ${o(494, 166)} L ${o(462, 80)} Q ${o(524, 44)} ${o(480, -4)} L ${o(470, -175)} L ${o(490, -282)} L ${o(520, -392)} Z`;
+  const web = `M ${o(462, 80)} Q ${o(524, 44)} ${o(480, -4)}`;
+  const L = Math.min(len, 960), mcp: [number, number][] = [[500, -60], [520, -175], [542, -282], [572, -378]];
   const A = 760, wr = 0.17 * A, ink = 8.5, col = DOUBLET, dk = '#191716', hi = mixHex(col, '#FFFFFF', 0.17), cs = 0.13 * A, bd = 0.13 * A, h0 = 0.21 * A, hw1 = 0.245 * A, hw2 = 0.36 * A, end = 3 * A;
   const arm = (
-    <g transform={`translate(${o(982, 30)}) rotate(23)`} strokeLinejoin="round" strokeLinecap="round">
+    <g transform={`translate(${o(880, -176)}) rotate(5)`} strokeLinejoin="round" strokeLinecap="round">
       <path d={`M -40 ${-wr} L ${cs + 30} ${-wr * 0.98} L ${cs + 30} ${wr * 0.98} L -40 ${wr} Z`} fill={c.skin} />
       <path d={`M -40 ${wr * 0.35} L ${cs + 30} ${wr * 0.3} L ${cs + 30} ${wr} L -40 ${wr} Z`} fill={c.shade} opacity={0.6} filter="url(#qhF)" />
       <path d={`M 0 ${-wr} L ${cs + 30} ${-wr * 0.98} M 0 ${wr} L ${cs + 30} ${wr * 0.98}`} stroke={INK} strokeWidth={ink} fill="none" />
@@ -103,29 +116,38 @@ export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot =
     </g>
   );
   const body = (
-    <g transform={`translate(${f1(nib[0])} ${f1(nib[1])}) rotate(${rot.toFixed(2)}) scale(${k.toFixed(4)})`}>
+    <g transform={`translate(${f1(nib[0])} ${f1(nib[1])}) rotate(${(rot + TURN).toFixed(2)}) scale(${k.toFixed(4)})`}>
       {arm}
-      <Digit id={`${uid}s`} j={small} c={c} dark={-1} folds={[0.62]} deep={0.85} />
-      <Digit id={`${uid}r`} j={ring} c={c} dark={-1} folds={[0.6]} deep={0.8} />
-      <Digit id={`${uid}m`} j={middle} c={c} dark={-1} deep={0.72} />
       <clipPath id={`${uid}b`}><path d={back} /></clipPath>
       <path d={back} fill={c.skin} />
       <g clipPath={`url(#${uid}b)`}>
-        <path d={`M ${o(980, 40)} C ${o(860, 150)}, ${o(760, 200)}, ${o(600, 210)} L ${o(620, 360)} L ${o(1000, 360)} Z`} fill={c.shade} opacity={0.7} filter="url(#qhF)" />
-        <path d={`M ${o(700, -258)} C ${o(790, -190)}, ${o(870, -110)}, ${o(960, -50)} M ${o(690, -130)} C ${o(780, -90)}, ${o(860, -40)}, ${o(940, 0)}`} fill="none" stroke={c.shade} strokeWidth={13} opacity={0.42} filter="url(#qhF)" />
-        <ellipse cx={690 + lx} cy={-296 + ly} rx={54} ry={34} fill={c.hi} opacity={0.6} filter="url(#qhG)" /><ellipse cx={706 + lx} cy={-250 + ly} rx={50} ry={26} fill={c.shade} opacity={0.5} filter="url(#qhG)" />
+        {/* the thumb side of the hand lies lower: in shade */}
+        <path d={`M ${o(920, -30)} C ${o(860, 20)}, ${o(740, 96)}, ${o(520, 124)} L ${o(480, 310)} L ${o(920, 310)} Z`} fill={c.shade} opacity={0.55} filter="url(#qhF)" />
+        {/* the sinews to the knuckles, very soft */}
+        {mcp.map(([x, y], i) => <path key={i} d={`M ${o(x + 70, y + 6)} C ${o(x + 190, y + 26 - 8 * i)}, ${o(x + 300, y + 70 - 20 * i)}, ${o(842, -222 + 60 * (1.5 - i) * 0.6)}`} fill="none" stroke={c.shade} strokeWidth={12} opacity={0.3} filter="url(#qhF)" />)}
       </g>
-      <path d={`M ${o(560, -300)} C ${o(640, -372)}, ${o(720, -352)}, ${o(790, -290)} C ${o(870, -222)}, ${o(940, -140)}, ${o(1030, -92)}`} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
-      <path d={`M ${o(944, 156)} C ${o(890, 250)}, ${o(800, 330)}, ${o(690, 312)}`} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
-      <Digit id={`${uid}i`} j={index} c={c} dark={-1} folds={[0.5, 0.77]} deep={0.6} nail={{u: 0.93, off: 0.42, w: 44, h: 62}} />
-      {/* skin over the open base of the first finger: one piece with the back of the hand */}
-      <path d={`M ${o(600, -286)} C ${o(660, -330)}, ${o(720, -300)}, ${o(760, -240)} L ${o(740, -60)} L ${o(600, -80)} Z`} fill={c.skin} filter="url(#qhF)" />
-      <g transform={`rotate(${PEN + pen})`}><Quill len={len} /></g>
-      {/* the thumb casts its own soft shade on the fingers under it */}
-      <Digit id={`${uid}t`} j={thumb} c={c} dark={-1} folds={[0.68]} deep={0.5} nail={{u: 0.88, off: 0.1, w: 60, h: 76}} />
-      <path d={`M ${o(590, -110)} C ${o(650, -160)}, ${o(770, -150)}, ${o(820, -20)} L ${o(780, 200)} L ${o(660, 210)} C ${o(620, 160)}, ${o(600, 40)}, ${o(590, -110)} Z`} fill={c.skin} filter="url(#qhG)" />
+      <path d={topEdge} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
+      <path d={lowEdge} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
+      {/* the hollow of the grip, seen between the thumb and the first finger: skin in deep shade, never the paper */}
+      <path d={`M ${o(252, 26)} L ${o(372, -12)} L ${o(490, -6)} L ${o(522, 44)} L ${o(465, 82)} L ${o(390, 70)} L ${o(280, 50)} Z`} fill={mixHex(c.skin, c.shade, 0.9)} />
+      {/* the two curled fingers on the far side, then the middle finger, each over the one behind it */}
+      <Digit id={`${uid}s`} j={small} c={c} dark={-1} deep={0.55} />
+      <Digit id={`${uid}r`} j={ring} c={c} dark={-1} deep={0.55} />
+      <Digit id={`${uid}m`} j={middle} c={c} dark={-1} folds={[0.42]} deep={0.55} />
+      {/* the thumb: drawn before the pen, which lies on top of it and in the web; its tip meets the side of the shaft just behind the first finger's tip */}
+      <Digit id={`${uid}t`} j={thumb} c={c} dark={-1} folds={[0.55]} deep={0.5} nail={{u: 0.9, off: -0.22, w: 56, h: 70}} />
+      <g clipPath={`url(#${uid}b)`}><path d={`M ${o(512, 50)} C ${o(560, 48)}, ${o(610, 62)}, ${o(640, 84)} L ${o(628, 126)} L ${o(540, 164)} C ${o(512, 160)}, ${o(504, 100)}, ${o(512, 50)} Z`} fill={c.skin} filter="url(#qhF)" /></g>
+      <path d={`M ${o(640, 128)} C ${o(590, 142)}, ${o(550, 168)}, ${o(498, 166)}`} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
       {/* the web between the thumb and the first finger */}
-      <path d={`M ${o(573, -146)} C ${o(569, -112)}, ${o(563, -84)}, ${o(555, -64)}`} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
+      <path d={web} fill="none" stroke={c.line} strokeWidth={5.5} strokeLinecap="round" opacity={0.7} />
+      {/* the pen: over the web and the middle finger, under the tip of the first finger */}
+      <g clipPath={`url(#${uid}b)`} opacity={0.26}><path d={`M ${o(520, 104)} L ${o(L + 10, 104 + (L - 510) * 0.19)}`} stroke="#3A1E10" strokeWidth={34} strokeLinecap="round" filter="url(#qhF)" /></g>
+      <g transform={`rotate(${PEN + pen})`}><Quill len={L} vane={Math.max(0.68, 660 / L)} /></g>
+      <Digit id={`${uid}i`} j={index} c={c} dark={-1} folds={[0.42, 0.72]} deep={0.5} nail={{u: 0.94, off: 0.04, w: 50, h: 60}} />
+      {/* the knuckles: skin over the open bases of the four fingers, one piece with the back of the hand, and a soft mark on each */}
+      {mcp.map(([x, y], i) => <ellipse key={`h${i}`} cx={x + 44 + lx} cy={y + ly} rx={62} ry={i < 2 ? 70 : 62} fill={c.skin} />)}
+      {mcp.map(([x, y], i) => <ellipse key={i} cx={x + 26 + lx} cy={y + ly} rx={74} ry={i < 2 ? 76 : 66} fill={c.skin} filter="url(#qhF)" />)}
+      {mcp.map(([x, y], i) => <g key={i}><ellipse cx={x + 26 + lx} cy={y - 8 + ly} rx={30} ry={20} fill={c.hi} opacity={0.5} filter="url(#qhF)" /><path d={`M ${o(x + 2, y - 26)} Q ${o(x + 22, y)} ${o(x + 4, y + 26)}`} fill="none" stroke={c.line} strokeWidth={4.5} strokeLinecap="round" opacity={0.42} /></g>)}
     </g>
   );
   return (

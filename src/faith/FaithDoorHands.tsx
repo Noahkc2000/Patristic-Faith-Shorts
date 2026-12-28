@@ -46,6 +46,17 @@ export const seen = (deg: number, side: 1 | -1, a: Arm): Arm => {
   const ex = find((x) => run(x, a.H[0]).E[0], a.E[0]);
   return {...a, E: [ex, a.E[1]], H: [find((x) => run(ex, x).H[0], a.H[0]), a.H[1]]};
 };
+/** THE NEAR ARM OF A MAN SEEN FROM THE SIDE (turned 75 to 100, his face toward the picture's right: the arm is his RIGHT one). `H` = where the wrist must LOOK,
+ *  in rig units round his feet. The shoulder, two bones of true length, the elbow below the line between them. */
+export const sideReach = (deg: number, H: Pt, o: Omit<Arm, 'E' | 'H'>): Arm => {
+  const v = solidView(deg), S: Pt = [-94 * v.c - 6 * v.s, -405], dx = H[0] - S[0], dy = H[1] - S[1], d = Math.max(20, Math.min(184, Math.hypot(dx, dy))), a = Math.atan2(dy, dx), b = Math.acos(Math.max(-1, Math.min(1, (98 * 98 + d * d - 92 * 92) / (2 * 98 * d))));
+  return seen(deg, -1, {...o, E: [S[0] + 98 * Math.cos(a + b), S[1] + 98 * Math.sin(a + b)], H: [S[0] + Math.cos(a) * d, S[1] + Math.sin(a) * d]});
+};
+/** THE FAR ARM OF A MAN IN THREE QUARTERS (turned `deg`, 0 to 38), raised: `H` = where the wrist must LOOK. True bones, the elbow below the line, never pulled straight. */
+export const farReach = (deg: number, H: Pt, o: Omit<Arm, 'E' | 'H'>): Arm => {
+  const S: Pt = [94 * solidView(deg).c, -405], dx = H[0] - S[0], dy = H[1] - S[1], d = Math.max(20, Math.min(184, Math.hypot(dx, dy))), a = Math.atan2(dy, dx), b = Math.acos(Math.max(-1, Math.min(1, (98 * 98 + d * d - 92 * 92) / (2 * 98 * d))));
+  return seen(deg, 1, {...o, E: [S[0] + 98 * Math.cos(a + b), S[1] + 98 * Math.sin(a + b)], H: [S[0] + Math.cos(a) * d, S[1] + Math.sin(a) * d]});
+};
 /** a hanging arm: the thumb toward the body */
 export const hang = (side: 1 | -1, x = 104): Arm => ({E: [side * (x + 2), -309], H: [side * x, -220], roll: 34, dev: -4, flex: 6, pose: HANG});
 
@@ -56,11 +67,20 @@ export const HeldPiece: React.FC<{dir: number; skin: string; shade: string; side
     <Thumb x={38} y={-6} rot={-4} L={34} skin={skin} shade={shade} />
   </g>
 );
-/** THE CLOTH in a fist that holds a cloak shut: the folds run up from the thumb and out below the little finger. (0, 0) = the hand */
-export const Bunch: React.FC<{cloth: string}> = ({cloth}) => {
-  const dk = mixHex(cloth, '#120C08', 0.4);
-  return <g strokeLinejoin="round" strokeLinecap="round" fill="none" stroke={dk}>
-    <path d="M 10 -25 C 4 -38 -8 -50 -24 -58 M 20 -27 C 19 -42 14 -56 6 -68 M 29 -25 C 30 -32 30 -38 28 -45" strokeWidth={5} />
-    <path d="M 8 28 C 6 46 -4 62 -14 76 M 20 30 C 22 50 20 70 14 90 M 30 27 C 32 38 33 48 32 58" strokeWidth={5} />
+/** HIS CLOAK PULLED SHUT, drawn as the fist's `hold`: the two front edges of the cloak come down from the neck and meet in the grip, a small V of tunic between
+ *  them, four short uneven folds running into the fist. (0, 0) = the hand; the upper line follows the outline of the beard. `inkOut` / `inkIn`: an ink line on
+ *  the outer edge of a side that lies on the pale tunic and not on more cloak. `low`: the folds below the fist (only where the cloak shows there). */
+export const Bunch: React.FC<{cloth: string; tunic: string; low?: boolean; inkOut?: boolean; inkIn?: boolean; /** the cloak also covers the pale tunic beside and below the fist (shot 19) */ wide?: boolean; o?: number}> = ({cloth, tunic, low = true, inkOut, inkIn, wide, o = 1}) => {
+  const dk = mixHex(cloth, '#120C08', 0.42);
+  return <g strokeLinejoin="round" strokeLinecap="round" fill="none" opacity={o}>
+    {wide && <><path d="M 22 -30 L 27 -72 L 47 -92 L 50 -70 L 51 -20 L 49 20 L 46 60 L -10 60 L -10 19 L 4 19 L 18 17 L 28 11.5 L 32 1 L 36 -14 L 34 -30 Z" fill={cloth} /><path d="M 52 -66 L 52 -20 C 52 8 50 34 47 62" stroke={INK} strokeWidth={6} /></>}
+    <path d="M 4 -67 L 14 -62 L 27 -72 C 24 -58 21 -44 19 -28 L 13 -28 C 11 -43 8 -56 4 -67 Z" fill={tunic} />
+    <path d="M 14 -27 C 12 -43 8 -56 4 -67 L -18 -79 L -40 -90 C -31 -70 -17 -48 -1 -27 Z" fill={cloth} />
+    <path d={`M 18 -27 C 20 -44 23 -58 27 -72 L ${inkIn ? '43 -81 C 41 -64 37 -46' : '35 -77 C 36 -62 34 -44'} 31 -27 Z`} fill={cloth} />
+    <path d="M 9 -35 C 5 -46 1 -54 -6 -63 M 4 -34 C -2 -45 -9 -52 -17 -61 M 1 -31 C -4 -38 -8 -43 -13 -48 M 25 -34 C 27 -45 29 -54 31 -61" stroke={dk} strokeWidth={3.2} opacity={0.85} />
+    <path d="M 14 -30 C 12 -44 8 -56 4 -66 M 18 -30 C 20 -44 23 -58 27 -71" stroke={INK} strokeWidth={5} />
+    {inkOut && <path d="M -1 -29 C -17 -49 -30 -69 -38 -86" stroke={INK} strokeWidth={6} />}
+    {inkIn && <path d="M 31 -29 C 37 -46 41 -64 43 -79" stroke={INK} strokeWidth={6} />}
+    {low && <path d="M 6 56 C 3 68 -3 80 -10 92 M 17 54 C 18 68 16 82 12 98 M 27 56 C 30 66 31 76 31 88" stroke={dk} strokeWidth={3.4} opacity={0.75} />}
   </g>;
 };

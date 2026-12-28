@@ -54,10 +54,12 @@ export const Church3: React.FC<{t: number}> = ({t}) => (
 export const BookStand: React.FC<{x: number}> = ({x}) => (
   <g transform={`translate(${x} 0)`} strokeLinejoin="round">
     <ellipse cx={0} cy={4} rx={78} ry={12} fill="#1A100A" opacity={0.35} />
-    <path d="M -62 2 L -54 -16 L 54 -16 L 62 2 Z" fill="#6A4A2E" stroke={INK} strokeWidth={6} /><path d="M -13 -14 L -10 -262 L 10 -262 L 13 -14 Z" fill="#7E5A38" stroke={INK} strokeWidth={6} /><path d="M 2 -18 L 2 -258 L 8 -258 L 10 -18 Z" fill="#5A3E26" opacity={0.7} />
-    <path d="M -76 -262 L 76 -262 L 66 -304 L -66 -304 Z" fill="#8A6440" stroke={INK} strokeWidth={6} /><path d="M -78 -262 L 78 -262 L 78 -248 L -78 -248 Z" fill="#6A4A2E" stroke={INK} strokeWidth={5} />
-    <path d="M 0 -264 Q -30 -276 -66 -267 L -58 -306 Q -28 -314 0 -303 Q 28 -314 58 -306 L 66 -267 Q 30 -276 0 -264 Z" fill="#EADBB6" stroke={INK} strokeWidth={5} /><path d="M 0 -264 L 0 -303" stroke={INK} strokeWidth={3} />
-    {[0, 1, 2].map((i) => <path key={i} d={`M ${-54 + i} ${-276 - i * 9} Q -30 ${-284 - i * 9} -9 ${-275 - i * 9} M ${54 - i} ${-276 - i * 9} Q 30 ${-284 - i * 9} 9 ${-275 - i * 9}`} fill="none" stroke="#8A7452" strokeWidth={2.4} />)}
+    <path d="M -62 2 L -54 -16 L 54 -16 L 62 2 Z" fill="#6A4A2E" stroke={INK} strokeWidth={6} /><path d="M -13 -14 L -10 -216 L 10 -216 L 13 -14 Z" fill="#7E5A38" stroke={INK} strokeWidth={6} /><path d="M 2 -18 L 2 -216 L 8 -216 L 10 -18 Z" fill="#5A3E26" opacity={0.7} />
+    {/* the sloping board, deep enough for a hand to lie flat on the open book */}
+    <g transform="translate(0 18)">
+    <path d="M -84 -246 L 84 -246 L 72 -324 L -72 -324 Z" fill="#8A6440" stroke={INK} strokeWidth={6} /><path d="M -87 -246 L 87 -246 L 87 -231 L -87 -231 Z" fill="#6A4A2E" stroke={INK} strokeWidth={5} />
+    <path d="M 0 -250 Q -34 -263 -74 -253 L -64 -327 Q -30 -336 0 -324 Q 30 -336 64 -327 L 74 -253 Q 34 -263 0 -250 Z" fill="#EADBB6" stroke={INK} strokeWidth={5} /><path d="M 0 -250 L 0 -324" stroke={INK} strokeWidth={3} />
+    {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${-62 + i} ${-265 - i * 12} Q -34 ${-273 - i * 12} -9 ${-264 - i * 12} M ${62 - i} ${-265 - i * 12} Q 34 ${-273 - i * 12} 9 ${-264 - i * 12}`} fill="none" stroke="#8A7452" strokeWidth={2.4} />)}</g>
   </g>
 );
 

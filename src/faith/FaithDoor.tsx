@@ -76,16 +76,17 @@ export const Leaf: React.FC<{open: number}> = ({open}) => (
 /** a round flat loaf, about 26 cm across and thick enough to see (the size of the rig's big hands) */
 export const LOAF_R = 0.13;
 /** THE TABLE with its bowl. The lamp and the loaves on it are drawn in 2D (TableTop), so the bread is the SAME bread as in the hands. */
-export const TableSet: React.FC = () => (
-  <group>
+/** `by`: the table (with its lamp and bread) moved that far, for a picture that needs it nearer the door */
+export const TableSet: React.FC<{by?: V3}> = ({by = [0, 0, 0]}) => (
+  <group position={by}>
     <LowTable pos={TABLE} size={[0.96, 0.96]} h={TABLE_H} round color="#8A6240" />
     <LightPool pos={[LAMP[0] + 0.12, TABLE_H + 0.012, LAMP[2] + 0.05]} r={0.6} amt={0.42} color="#FF9E48" />
     <Pot pos={[TABLE[0] + 0.06, TABLE_H, TABLE[2] + 0.34]} p={BOWL} s={0.95} color="#A4683F" hull={0.006} />
   </group>
 );
 /** WHAT STANDS ON THE TABLE, drawn over it: the clay lamp with its flame at the nozzle, and the round loaves. `at` = where each loaf lies (m) */
-export const TableTop: React.FC<{cam: Cam3; t: number; loaves: V3[]}> = ({cam, t, loaves}) => {
-  const q = projectPoint(cam, [LAMP[0], TABLE_H, LAMP[2]]), u = projectPoint(cam, [LAMP[0], TABLE_H + 1, LAMP[2]]), m = Math.abs(q.y - u.y), k = m / 1000;
+export const TableTop: React.FC<{cam: Cam3; t: number; loaves: V3[]; lamp?: V3}> = ({cam, t, loaves, lamp = LAMP}) => {
+  const q = projectPoint(cam, [lamp[0], TABLE_H, lamp[2]]), u = projectPoint(cam, [lamp[0], TABLE_H + 1, lamp[2]]), m = Math.abs(q.y - u.y), k = m / 1000;
   const dip = clamp01((cam.pos[1] - TABLE_H) / Math.hypot(cam.pos[0] - TABLE[0], cam.pos[2] - TABLE[2]) / 0.46);
   const P = {stroke: INK, strokeWidth: Math.max(4, 5 / 1) / k / 1.1, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
   return <g>
@@ -125,9 +126,20 @@ const FrontWall: React.FC<{cut?: boolean; inner?: boolean}> = ({cut, inner}) => 
     </group>
   );
 };
-/** the warm room */
-const Room: React.FC<{t: number; cut?: boolean; warm: number}> = ({t, cut, warm}) => (
+/** THE FRAME the leaf shuts against, seen from inside: a stone sill and wooden stops on the outer side of the leaf, so that a shut door shows no night at any edge */
+const Stops: React.FC = () => (
   <group>
+    <InkBox pos={[0, 0.03, 0.11]} size={[1, 0.06, 0.18]} color="#8F8470" kind="painted" tex="stone" edge={2} shadow={false} />
+    <InkBox pos={[0, DOOR.h - 0.045, 0.11]} size={[1, 0.09, 0.18]} color={WOODD} kind="painted" tex="wood" edge={2} shadow={false} />
+    {[-1, 1].map((g) => <InkBox key={g} pos={[g * 0.475, 1, 0.11]} size={[0.05, 2, 0.18]} color={WOODD} kind="painted" tex="wood" edge={2} shadow={false} />)}
+  </group>
+);
+/** the warm room */
+const Room: React.FC<{t: number; cut?: boolean; warm: number; stops?: boolean; lampAt?: V3; glow?: boolean}> = ({t, cut, warm, stops, lampAt = LAMP, glow}) => (
+  <group>
+    {stops && <Stops />}
+    {/* the lamp stands near this wall: its light lies on the plaster at the left and dies away toward the door */}
+    {glow && <><LightPool pos={[1.62, 0.8, -0.225]} rot={[0, Math.PI, 0]} r={1.1} amt={0.34 * warm} color="#FFA850" /><LightPool pos={[-1.62, 1.1, -0.225]} rot={[0, Math.PI, 0]} r={1.08} amt={0.2 * warm} color="#FFA850" /><LightPool pos={[lampAt[0] - 0.5, 0.03, lampAt[2] - 0.5]} r={2.2} amt={0.3 * warm} color="#FFA850" /></>}
     <Ground x0={-2.4} x1={9} z0={-9} z1={0} y={0} color="#A08560" />
     <ReedMat pos={[TABLE[0] - 0.25, 0.01, TABLE[2]]} size={[1.9, 2.3]} color="#A98F5C" />
     <FrontWall cut={cut} inner />
@@ -135,27 +147,30 @@ const Room: React.FC<{t: number; cut?: boolean; warm: number}> = ({t, cut, warm}
     <mesh position={[0.5, 1.3, -4.7]}><boxGeometry args={[6.2, 2.6, 0.2]} /><PaintedMat color={PLD} tex="plaster" /></mesh>
     {Array.from({length: 7}, (_, i) => <InkCylinder key={i} pos={[cut ? -0.95 : 0.5, 2.52, -0.45 - i * 0.62]} rot={[0, 0, Math.PI / 2]} r={0.075} h={cut ? 2.9 : 6} seg={10} color={WOODD} kind="painted" tex="wood" edge={2} shadow={false} />)}
     {/* the far wall: a shelf cut into the wall with two pots, a hanging cloth on a peg, store jars, a chest */}
-    <InkBox pos={[-2.39, 1.42, -2.0]} size={[0.04, 0.42, 0.7]} color="#6E4C30" kind="painted" tex="plaster" edge={3} shadow={false} />
+    <InkBox pos={[-2.395, 1.42, -2.0]} size={[0.03, 0.42, 0.7]} color="#6E4C30" kind="painted" tex="plaster" edge={3} shadow={false} />
     <Pot pos={[-2.33, 1.22, -1.85]} p={JUG} s={1.5} color="#9A6440" hull={0.007} /><Pot pos={[-2.33, 1.22, -2.12]} p={BOWL} s={0.9} hull={0.007} />
     <InkCylinder pos={[-2.34, 1.78, -3.05]} rot={[0, 0, Math.PI / 2]} r={0.025} h={0.16} seg={8} color={WOODD} kind="painted" tex="wood" edge={2} shadow={false} />
     <InkBox pos={[-2.33, 1.3, -3.05]} size={[0.07, 0.95, 0.42]} color="#7D4636" kind="painted" tex="plaster" edge={3} shadow={false} />
     <Pot pos={[-2.05, 0, -0.78]} p={JAR} s={1.1} /><Vessel kind="basket" pos={[-1.95, 0, -2.7]} s={1.1} />
-    <LightPool pos={[-2.37, 1.35, LAMP[2]]} rot={[0, Math.PI / 2, 0]} r={2.4} amt={0.26 * warm} color="#FF9A44" /><LightPool pos={[LAMP[0], 0.03, LAMP[2]]} r={2.6} amt={0.26 * warm} color="#FF9A44" />
-    <LightPool pos={[-1.4, 1.2, -0.23]} rot={[0, Math.PI, 0]} r={1.6} amt={0.2 * warm} color="#FF9A44" />
+    {/* (1.5 cm in front of the shelf: on the same plane the two flickered as moving stripes) */}<LightPool pos={[-2.365, 1.35, lampAt[2]]} rot={[0, Math.PI / 2, 0]} r={2.4} amt={0.26 * warm} color="#FF9A44" /><LightPool pos={[lampAt[0], 0.03, lampAt[2]]} r={2.6} amt={0.26 * warm} color="#FF9A44" />
+    {/* (never across the swing of the leaf: the pool would cut a pale edge into it) */}
+    {!glow && <LightPool pos={[-1.4, 1.2, -0.23]} rot={[0, Math.PI, 0]} r={1.6} amt={0.2 * warm} color="#FF9A44" />}
   </group>
 );
 /** the wet yard and the village behind it */
-const Yard: React.FC<{cut?: boolean; warm: number; shut: number}> = ({cut, warm, shut}) => (
+const Yard: React.FC<{cut?: boolean; warm: number; shut: number; noJar?: boolean; inside?: boolean}> = ({cut, warm, shut, noJar, inside}) => (
   <group>
     <Ground x0={-26} x1={9} z0={0} z1={24} y={0} color="#7B7468" noClouds /><Ground x0={-26} x1={-2.6} z0={-14} z1={0} y={0} color="#7B7468" noClouds />
     <FrontWall cut={cut} />
+    {/* the head of the frame: closes the gap over the leaf */}
+    {!inside && !cut && <InkBox pos={[0, DOOR.h - 0.03, 0.05]} size={[1, 0.07, 0.08]} color={WOODD} kind="painted" tex="wood" edge={2} shadow={false} />}
     <InkBox pos={[-2.6, 1.3, -2.3]} size={[0.06, 2.6, 4.6]} color={PLD} kind="painted" tex="plaster" shadow={false} />
     {!cut && <FlatRoof x0={-2.6} x1={3.6} z0={-4.6} z1={0.2} y={2.6} beams={0} over={0.22} color="#8E7658" wall={PLD} />}
     {cut && <InkBox pos={[-1.12, 2.78, -2.2]} size={[3.3, 0.28, 5.0]} color="#8E7658" kind="painted" tex="mud" edge={3} shadow={false} />}
     {Array.from({length: cut ? 4 : 9}, (_, i) => <InkCylinder key={i} pos={[-2.3 + i * 0.66, 2.55, 0.28]} rot={[Math.PI / 2, 0, 0]} r={0.06} h={0.22} seg={12} color={WOODD} kind="painted" tex="wood" edge={2} shadow={false} />)}
     {/* the flat stone before the door, and the stone jar beside it */}
     <InkBox pos={[0, 0.025, 0.42]} size={[1.3, 0.05, 0.5]} color="#9C927E" kind="painted" tex="stone" edge={3} shadow={false} />
-    <Pot pos={[-1.35, 0, 0.5]} p={JAR} s={0.95} color="#8E7666" />
+    {!noJar && <Pot pos={[-1.35, 0, 0.5]} p={JAR} s={0.95} color="#8E7666" />}
     {/* one small high slot of light in the near half of the wall */}
     {!cut && <><InkBox pos={[1.55, 1.86, 0.19]} size={[0.38, 0.44, 0.06]} color={WOODD} kind="painted" tex="wood" edge={3} shadow={false} /><Glow pos={[1.55, 1.86, 0.215]} size={[0.26, 0.32, 0.03]} color="#FFBE66" />{[-0.045, 0.045].map((d) => <InkBox key={d} pos={[1.55 + d, 1.86, 0.24]} size={[0.025, 0.34, 0.02]} color={WOODD} kind="painted" tex="wood" edge={1.5} shadow={false} />)}<LightPool pos={[1.55, 1.8, 0.225]} rot={[0, 0, 0]} r={0.75} amt={0.4 * warm} /></>}
     {/* the light round the shut door: under it, and a hair at its edge */}
@@ -199,9 +214,17 @@ export const Puddle: React.FC<{id: string; cam: Cam3; at: V3; rx: number; rz: nu
   const q = Array.from({length: 36}, (_, i) => { const a = (i / 36) * Math.PI * 2, r = 1 + 0.13 * Math.sin(a * 3 + at[0]) + 0.08 * Math.sin(a * 5 + at[2]); return projectPoint(cam, [at[0] + Math.cos(a) * rx * r, 0.012, at[2] + Math.sin(a) * rz * r]); });
   if (q.some((a) => a.depth < 0.5)) return null;
   const ys = q.map((a) => a.y), xs = q.map((a) => a.x), y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs), x1 = Math.max(...xs), d = `M ${q.map((a) => `${f1(a.x)} ${f1(a.y)}`).join(' L ')} Z`, h = y1 - y0, w = x1 - x0;
-  return <g><defs><filter id={`${id}b`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16 6" /></filter><clipPath id={id}><path d={d} /></clipPath><linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#48608A" /><stop offset="1" stopColor="#26344F" /></linearGradient></defs><path d={d} fill={`url(#${id}g)`} opacity={0.8} stroke="#151E32" strokeWidth={3} strokeOpacity={0.6} />
-    <g clipPath={`url(#${id})`}>{Array.from({length: 7}, (_, i) => <path key={i} d={`M ${f1(x0 + w * (0.1 + 0.55 * h1(i * 3 + at[0])))} ${f1(y0 + h * (i + 0.6) / 7.2)} q ${f1(w * 0.12)} ${f1(3 * Math.sin(t * 5 + i))} ${f1(w * (0.16 + 0.16 * h1(i)))} 0`} stroke="#93ABD2" strokeWidth={2.5} strokeLinecap="round" fill="none" opacity={0.5} />)}
-      {warm > 0 && <g filter={`url(#${id}b)`}>{Array.from({length: 8}, (_, i) => <path key={`w${i}`} d={`M ${f1(x0 + w * (0.52 + 0.03 * Math.sin(t * 4 + i * 1.7)) - w * 0.12 * (1 - i / 11))} ${f1(y0 + h * (i + 0.5) / 8)} l ${f1(w * 0.24 * (1 - i / 11))} 0`} stroke="#FFB45E" strokeWidth={Math.max(4, h * 0.1)} strokeLinecap="round" opacity={0.7 * warm * (1 - i / 9)} />)}</g>}</g></g>;
+  // THE REFLECTION: one soft streak of light with uneven edges that breathe, broken by a few thin dark ripples of unequal width at unequal distances (never even bars)
+  const cx = x0 + w * 0.52, N = 30, edge = (g: 1 | -1) => Array.from({length: N + 1}, (_, i) => { const u = i / N, k = g > 0 ? 0 : 5.3, wob = 0.34 * Math.sin(u * 9.5 + t * 1.5 + k) + 0.26 * Math.sin(u * 21 - t * 2.3 + 2 * k) + 0.16 * Math.sin(u * 39 + t * 3.1 + k); return `${f1(cx + w * 0.012 * Math.sin(u * 7 + t * 1.1) + g * w * (0.105 - 0.05 * u) * (1 + wob))} ${f1(y0 + h * u)}`; });
+  const streak = `M ${edge(-1).join(' L ')} L ${edge(1).reverse().join(' L ')} Z`;
+  return <g><defs><filter id={`${id}b`} x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="15 10" /></filter><filter id={`${id}c`} x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="15 7" /></filter><clipPath id={id}><path d={d} /></clipPath><linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3E5277" /><stop offset="1" stopColor="#232F48" /></linearGradient><linearGradient id={`${id}w`} gradientUnits="userSpaceOnUse" x1="0" y1={f1(y0)} x2="0" y2={f1(y1)}><stop offset="0" stopColor="#FFC27A" stopOpacity={0.85} /><stop offset="0.5" stopColor="#F0A255" stopOpacity={0.5} /><stop offset="1" stopColor="#D98A45" stopOpacity={0.08} /></linearGradient></defs>
+    <path d={d} fill={`url(#${id}g)`} opacity={0.72} stroke="#151E32" strokeWidth={2.5} strokeOpacity={0.45} />
+    <g clipPath={`url(#${id})`}>
+      {warm > 0 && <><path d={streak} fill={`url(#${id}w)`} opacity={Math.min(1, warm)} filter={`url(#${id}b)`} />
+        <g filter={`url(#${id}c)`}>{Array.from({length: 6}, (_, i) => { const u = (i + 0.3 + 0.75 * h1(i * 5.1 + at[2])) / 6.6, yy = y0 + h * u + 2.5 * Math.sin(t * 1.9 + i * 2.2), l = w * (0.045 + 0.06 * h1(i * 2.3 + 1)), xx = cx + w * 0.085 * (i % 2 ? 1 : -1) * (0.55 + 0.6 * h1(i * 3.7 + 2)) + w * 0.012 * Math.sin(t * 1.3 + i); return <ellipse key={i} cx={f1(xx)} cy={f1(yy)} rx={f1(l)} ry={f1(Math.max(2.2, h * (0.012 + 0.02 * h1(i * 7.7))))} fill="#2C3C5B" opacity={0.5} />; })}</g></>}
+      {/* rings where drops fall into it */}
+      <g fill="none" stroke="#9DB4D8">{Array.from({length: 8}, (_, i) => { const per = 0.9 + 0.5 * h1(i * 3.3), ph = t / per + h1(i * 5.9), c = Math.floor(ph), a = ph - c, rr = w * (0.012 + 0.075 * a); return <ellipse key={i} cx={f1(x0 + w * (0.12 + 0.76 * h1(i * 7 + c * 1.9)))} cy={f1(y0 + h * (0.2 + 0.6 * h1(i * 11 + c * 2.7)))} rx={f1(rr)} ry={f1((rr * h) / w)} strokeWidth={2.2} opacity={0.5 * (1 - a) * Math.min(1, a * 8)} />; })}</g>
+    </g></g>;
 };
 /** the light that comes under the shut door: a thin fan on the wet stone. `k` its strength */
 export const UnderDoorLight: React.FC<{cam: Cam3; k: number; reach?: number}> = ({cam, k, reach = 1.5}) => (
@@ -258,15 +281,16 @@ export const RefLabel: React.FC<{text: string; y?: number; size?: number}> = ({t
 /* ------------------------------------------------------------------------------------------------ the stage */
 export type DoorP3 = {id: string; pos: V3; /** drawn as it is (a thing, a shape, a sheet of rain), with no light plan */ raw?: boolean; /** brightness only, never a tint: how dark this person stands (1 = as drawn) */ bright?: number; draw: (p: PP) => React.ReactNode};
 /** ONE SHOT AT THE HOUSE. `light` 'lamp' = the clay lamp is the one light of the shot, 'night' = the wet night sky. `open` radians. */
-export const DoorStage: React.FC<{t: number; cam: Cam3; seed: string; open: number; light: 'lamp' | 'night'; people: DoorP3[]; cut?: boolean; front?: React.ReactNode; ground?: React.ReactNode; over?: React.ReactNode; tableFront?: boolean; warm?: number; close?: boolean; inside?: boolean; /** the table is in the picture: the loaves that lie on it (the lamp is drawn with them) */ onTable?: V3[]; noTable?: boolean; children?: React.ReactNode}> =
-  ({t, cam, seed, open, light, people, cut, front, ground, over, tableFront, warm = 1, close, inside, onTable, noTable, children}) => {
-    const PLt = paintedRig(NIGHT), plan = light === 'lamp' ? lightPlan3({cam, lamp: {kind: 'lamp', at: [LAMP[0], LAMP[1] + 0.12, LAMP[2]], n: 6}, t}) : lightPlan3({cam, key: [0.3, 0.8, 0.75], kind: 'moon', t});
+export const DoorStage: React.FC<{t: number; cam: Cam3; seed: string; open: number; light: 'lamp' | 'night'; people: DoorP3[]; cut?: boolean; front?: React.ReactNode; ground?: React.ReactNode; over?: React.ReactNode; tableFront?: boolean; /** the table moved (metres) */ tableBy?: V3; /** the lamp stands elsewhere on that table (metres of the room) */ tableLamp?: V3; warm?: number; close?: boolean; inside?: boolean; /** the table is in the picture: the loaves that lie on it (the lamp is drawn with them) */ onTable?: V3[]; noTable?: boolean; /** no jar beside the door */ noJar?: boolean; children?: React.ReactNode}> =
+  ({t, cam, seed, open, light, people, cut, front, ground, over, tableFront, tableBy, warm = 1, close, inside, onTable, noTable, noJar, tableLamp, children}) => {
+    const lampAt: V3 = tableLamp ?? (tableBy ? [LAMP[0] + tableBy[0], LAMP[1], LAMP[2] + tableBy[2]] : LAMP);
+    const PLt = paintedRig(NIGHT), plan = light === 'lamp' ? lightPlan3({cam, lamp: {kind: 'lamp', at: [lampAt[0], lampAt[1] + 0.12, lampAt[2]], n: 6}, t}) : lightPlan3({cam, key: [0.3, 0.8, 0.75], kind: 'moon', t});
     const chars: Char3[] = people.map((q) => q.raw ? {id: q.id, pos: q.pos, noShadow: true, render: q.draw}
       : {id: q.id, pos: q.pos, height: 1.75, noShadow: true, keyDir: charKey3(plan, q.pos, cam, KEY),
         render: (p) => <LampstandStyle people="2027" close={close}><Lit plan={plan} at={at3(cam, q.pos, 1.7)} shadow={false} dim={0} edge={2}><g style={q.bright !== undefined && q.bright < 0.995 ? {filter: `brightness(${q.bright.toFixed(3)})`} : undefined}>{q.draw(p)}</g></Lit></LampstandStyle>});
     const f = [0, 1, 2].map((i) => cam.target[i] - cam.pos[i]), fl = Math.hypot(...f) || 1;
     if (ground) chars.unshift({id: '_ground', pos: [0, 1, 2].map((i) => cam.pos[i] + (f[i] / fl) * 400) as V3, noShadow: true, render: () => ground});
-    const table = noTable ? null : <TableSet />;
+    const table = noTable ? null : <TableSet by={tableBy} />;
     return (
       <AbsoluteFill style={{background: '#141C30'}}>
         <LampstandStyle people="2027" close={close}>
@@ -275,12 +299,12 @@ export const DoorStage: React.FC<{t: number; cam: Cam3; seed: string; open: numb
               <Over><NightSky t={t} /></Over>
               <Stylized3DEnvironment t={t} camera={{...cam, far: 120} as never} transparent light={{...PLt.light, shadows: false}}
                 set={<group>
-                  <PaintedWorld preset={NIGHT} t={t}><Yard cut={cut} warm={warm} shut={open < 0.03 ? 1 : 0} />{!inside && open < 0.4 && !cut && <Leaf open={open} />}</PaintedWorld>
-                  <PaintedWorld preset={ROOM} t={t}><Room t={t} cut={cut} warm={warm} />{(inside || cut || open >= 0.4) && <Leaf open={open} />}{!tableFront && table}</PaintedWorld>
+                  <PaintedWorld preset={NIGHT} t={t}><Yard cut={cut} warm={warm} shut={open < 0.03 && !(inside && !cut) ? 1 : 0} noJar={noJar} inside={inside} />{!inside && open < 0.4 && !cut && <Leaf open={open} />}</PaintedWorld>
+                  <PaintedWorld preset={ROOM} t={t}><Room t={t} cut={cut} warm={warm} stops={inside && !cut} lampAt={lampAt} glow={inside && !cut && !noTable} />{(inside || cut || open >= 0.4) && <Leaf open={open} />}{!tableFront && table}</PaintedWorld>
                 </group>}
                 foreground={front || tableFront ? <PaintedWorld preset={ROOM} t={t}>{tableFront && table}{front}</PaintedWorld> : undefined}
                 characters={chars} />
-              {(over || onTable) && <Over>{onTable && <TableTop cam={cam} t={t} loaves={onTable} />}{over}</Over>}
+              {(over || onTable) && <Over>{onTable && <TableTop cam={cam} t={t} loaves={onTable} lamp={lampAt} />}{over}</Over>}
             </AbsoluteFill>
             {children}
           </Wrap>

@@ -42,7 +42,7 @@ export const FaithSheets: React.FC = () => {
     <AbsoluteFill style={{background: '#1A100A'}}>
       <Plane cam={{look: [0, 0], to: [0, 0], s: 1}}><TableTop tone="plain" /></Plane>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute'}}><PapyrusLetter name="PAUL" x={290} y={420} w={420} rot={-4} /><PapyrusLetter name="JAMES" x={780} y={440} w={420} rot={3} lift={0.8} glow={1} seed={2} /></svg>
-      <Plane cam={{look: [750, 0], to: [540, 700], s: 0.62, rx: 6, rz: -1, d: 3200}}><GreekSheet ring={1} gapK={1} /></Plane>
+      <Plane cam={{look: [750, 0], to: [540, 700], s: 0.62, rx: 6, rz: -1, d: 3200}}><GreekSheet lit={2} gapK={1} /></Plane>
       <LampPool id="shq" at={[540, 760]} r={[1000, 1000]} dark={0.6} soft={0.6} />
     </AbsoluteFill>
   );

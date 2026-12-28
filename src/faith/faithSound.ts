@@ -10,6 +10,8 @@
 import {CUT, FAITH_SEC, FPS, at, endOf} from './faithTimes';
 import {LOOKUP_AT, PROOF} from './FaithShotsA';
 import {HERO, LIFT, aloneAt} from './FaithShotsB';
+import {DOOR_SHUT} from './FaithShotsC';
+import {GIFT_T, TAKERS} from './FaithShotsD';
 
 export const DUR = FAITH_SEC;
 /** the hook sentence ends here: before it only the voice */
@@ -31,15 +33,14 @@ export const MIRRORS: {file: string; line: string}[] = [
   {file: 'src/faith/FaithShotsA.tsx', line: 'join = ease((t - CUT[17] - 0.05) / (agree + 0.22 - CUT[17] - 0.05))'},
   {file: 'src/faith/FaithShotsA.tsx', line: "up = sm(at('He gives', 50.6) - 0.15, at('picture', 51), t)"},
   {file: 'src/faith/FaithShotsB.tsx', line: 'up = sm(CUT[8] + 0.1, CUT[8] + 0.9, t)'},
-  {file: 'src/faith/FaithShotsB.tsx', line: 'const grip = sm(CUT[9] + 0.3, CUT[9] + 0.9, t)'},
+  {file: 'src/faith/FaithShotsB.tsx', line: "press = sm(at('never', 25) - 0.1, at('never', 25) + 0.25, t)"},
   {file: 'src/faith/FaithShotsB.tsx', line: 'const run = sm(CUT[10] + 0.1, T + 0.05, t)'},
-  {file: 'src/faith/FaithShotsD.tsx', line: 'const land = GIFT - 0.06'},
-  {file: 'src/faith/FaithShotsD.tsx', line: "got = sm(out - 0.05, out + 0.35, t)"},
-  {file: 'src/faith/FaithShotsD.tsx', line: 'const still = sm(CUT[23] + 0.5, CUT[23] + 1.25, t);'},
+  {file: 'src/faith/FaithShotsD.tsx', line: "export const GIFT_T = {come: CUT[15] + 0.3, land: at('earns', CUT[15]) + 0.1, untie: at(\"God's\", CUT[15]) - 0.12, open: at(\"God's\", CUT[15]) + 0.08"},
+  {file: 'src/faith/FaithShotsD.tsx', line: 'taken = TAKERS.map((k) => sm(k.shut, k.shut + 0.4, t))'},
   {file: 'src/faith/FaithShotsC.tsx', line: "knock: [at('knocks', 52), at('knocks', 52) + 0.28, at('knocks', 52) + 0.56]"},
   {file: 'src/faith/FaithShotsC.tsx', line: 'sm(CUT[19] - 0.12, CUT[19] + 0.75, t)'},
   {file: 'src/faith/FaithShotsC.tsx', line: 'const pat = [W.wish + 0.12, W.wish + 0.42]'},
-  {file: 'src/faith/FaithShotsC.tsx', line: 'const swing = sm(W.shut - 0.28, W.door + 0.02, t)'},
+  {file: 'src/faith/FaithShotsC.tsx', line: 'export const DOOR_SHUT = Math.round((W.door + 0.107) * 30) / 30;'},
   {file: 'src/faith/FaithShotsC.tsx', line: 'const go = sm(W.gave - 0.42, W.gave + 0.16, t), take = sm(W.gave + 0.3, W.food + 0.16, t)'},
   {file: 'src/faith/FaithShotsC.tsx', line: 'sm(W.nothing + 0.1, W.breathe, t)'},
 ];
@@ -62,7 +63,7 @@ export const cues: Cue[] = [
   cue('leaf', CUT[6] + 0.1, 'page', 12, 'shot 6: a leaf of the book turns over and the portrait lies open', {dur: 0.68, fi: 0.05, fo: 0.2, pan: [0.3, -0.3]}),
   // the room in the Wartburg
   cue('toChest', under(CUT[8] + 0.1, CUT[8] + 0.9), 'cloth', 15, 'shot 8: his hand goes to his chest', {dur: 0.5, fi: 0.06, fo: 0.25}),
-  cue('grip', under(CUT[9] + 0.3, CUT[9] + 0.9, 0.3), 'grip', 17, 'shot 9: his hand closes on the edge of the desk; the wood takes it', {dur: 0.3, fo: 0.12}),
+  cue('grip', under(at('never', 25) - 0.1, at('never', 25) + 0.25, 0.3), 'grip', 20, 'shot 9: his fingers press on the edge of the desk on "never sure"; the wood takes it', {dur: 0.3, fo: 0.12}),
   cue('fingerDown', under(CUT[10] + 0.1, at("Paul's line", 29) + 0.05, 0.06), 'skin', 15, "shot 10: his finger runs down the Greek page to Paul's line", {dur: 0.75, fi: 0.08, fo: 0.25}),
   cue('fingerTap', W.line, 'tap', 16, 'shot 10: one tap on "line"', {dur: 0.18, fo: 0.1}),
   // THE HERO MOMENT: the pen writes ALONE, letter after letter, in the silence before the word
@@ -72,8 +73,9 @@ export const cues: Cue[] = [
   cue('penE', penAtK(0.74), 'scratch', 9, 'shot 11: E; the pen lifts as the voice says the word', {n: 1, dur: 0.17, fi: 0.01, fo: 0.06}),
   // the evidence and the two letters
   cue('greekIn', PROOF.sheet + 0.04, 'sheet', 13, "shot 12: the sheet with Paul's Greek slides in and lies down", {n: 1, dur: 0.46, fi: 0.02, fo: 0.18, pan: [0.5, 0.1]}),
-  cue('giftLands', W.gift - 0.06, 'cloth', 14, 'shot 15: the tied cloth bag comes to rest in her open hands', {n: 2, dur: 0.7, fi: 0.02, fo: 0.3}),
-  cue('trayTaken', under(at('good works', CUT[16]) - 0.05, at('good works', CUT[16]) + 0.35), 'basket', 14, 'shot 16: the other person takes hold of the tray of bread', {dur: 0.5, fi: 0.02, fo: 0.2}),
+  cue('giftLands', GIFT_T.land, 'cloth', 14, 'shot 15: the tied linen bundle comes to rest in her open hands', {n: 2, dur: 0.7, fi: 0.02, fo: 0.3}),
+  cue('giftOpens', GIFT_T.open, 'cloth', 17, 'shot 15: the cord slips and the cloth falls open on the loaves', {n: 1, from: 0.3, dur: 0.45, fi: 0.04, fo: 0.2}),
+  ...TAKERS.map((k, i) => cue(`loaf${i + 1}`, k.shut, 'pagesoft', 19, `shot 16: a hand closes on a loaf (${i + 1} of 3)`, {dur: 0.22, fo: 0.12, pan: k.hand === 'r' ? 0.25 : -0.25})),
   cue('lettersMeet', under(CUT[17] + 0.05, W.agrees + 0.22, 0.12), 'sheet', 14, 'shot 17: the two letters slide together', {n: 2, dur: 0.45, fi: 0.05, fo: 0.2}),
   cue('jamesUp', under(W.gives - 0.15, at('picture', 51)), 'lift', 14, 'shot 17: the letter of James is lifted to the lamp', {dur: 0.5, fi: 0.04, fo: 0.2, pan: 0.15}),
   // the door
@@ -81,10 +83,9 @@ export const cues: Cue[] = [
   cue('hinge', CUT[19] + 0.02, 'creak', 19, 'shot 19: the door swings open', {dur: 0.7, fi: 0.02, fo: 0.2, pan: 0.2}),
   cue('pat1', W.wish + 0.12, 'pat', 15, "shot 20: the householder's palm on the wet shoulder", {n: 1, dur: 0.15, fo: 0.06}),
   cue('pat2', W.wish + 0.42, 'pat', 16, 'shot 20: once more', {n: 2, dur: 0.14, fo: 0.06}),
-  cue('shut', W.door + 0.02, 'shut', 7, 'shot 20: the door meets its frame on "door"', {dur: 0.36, fi: 0.002, fo: 0.15}),
+  cue('shut', DOOR_SHUT, 'shut', 7, 'shot 20: the door meets its frame just after "door"', {dur: 0.36, fi: 0.002, fo: 0.15}),
   // the church
-  cue('raise', under(CUT[23] + 0.5, CUT[23] + 1.25), 'cloth', 17, "shot 23: the preacher's hand and sleeve go up", {n: 1, from: 0.3, dur: 0.45, fi: 0.05, fo: 0.2}),
-  cue('lower', under(W.alone24 + 0.2, at("isn't", CUT[24]) + 0.35, 0.2), 'cloth', 19, 'shot 24: his arm sinks again', {n: 2, from: 0.4, dur: 0.5, fi: 0.08, fo: 0.25}),
+  // (the preacher holds one pose through shots 23 and 24 since draft 4: no sleeve sounds)
   // Luther writes on
   cue('writes', CUT[25] + 0.02, 'write', 15, 'shot 25: his pen runs along the line', {dur: CUT[26] - CUT[25] - 0.04, fi: 0.03, fo: 0.06}),
   // the door again, open
@@ -106,9 +107,9 @@ export const beds: Bed[] = [
   {slot: 'bed.flame', from: CUT[9], to: CUT[12], db: 27, xf: 0.2, what: 'the small sounds of his candle'},
   {...ROOM, from: CUT[12], to: CUT[18], what: "the reader's quiet room and the plain home corner"},
   {slot: 'bed.rain', from: CUT[18], to: CUT[19], db: 19, xf: 0.06, what: 'rain on the yard'},
-  {slot: 'bed.rain', from: CUT[19], to: W.door + 0.05, db: 23, xf: 0.06, lp: 4500, what: 'the same rain through the open door'},
+  {slot: 'bed.rain', from: CUT[19], to: DOOR_SHUT + 0.05, db: 23, xf: 0.06, lp: 4500, what: 'the same rain through the open door'},
   {slot: 'bed.flame', from: CUT[19], to: CUT[21], db: 28, xf: 0.1, what: 'the clay lamp'},
-  {slot: 'bed.rainin', from: W.door, to: CUT[21], db: 26, xf: 0.06, what: 'the rain behind the shut door'},
+  {slot: 'bed.rainin', from: DOOR_SHUT, to: CUT[21], db: 26, xf: 0.06, what: 'the rain behind the shut door'},
   {slot: 'bed.rain', from: CUT[21], to: CUT[23], db: 19, xf: 0.06, start: 9, what: 'outside again: the full rain'},
   {slot: 'bed.wind', from: CUT[22], to: CUT[23], db: 25, xf: 0.3, start: 6, what: 'a low wind in the yard behind him'},
   {slot: 'bed.church', from: CUT[23], to: CUT[25], db: 25, xf: 0.1, what: 'the hush of a large church with people standing in it'},

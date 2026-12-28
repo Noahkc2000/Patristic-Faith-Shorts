@@ -12,7 +12,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Over, Wrap} from '../joseph/JosephScenes';
 import {LampstandStyle} from '../engine/Lampstand';
-import {PAINTED_PRESETS, PaintedWorld, paintedRig, type PaintedPreset} from '../engine/PaintedLight';
+import {PAINTED_PRESETS, PaintedWorld, paintedRig, usePaintedWorld, type PaintedPreset} from '../engine/PaintedLight';
 import {InkBox, InkCylinder, Stylized3DEnvironment, type Char3, type V3} from '../engine/Stylized3DEnvironment';
 import {FlatBox, Flame, Lathe, LightPool} from '../engine/sets/Kit';
 import {Lit} from '../engine/light/LightKit';
@@ -34,6 +34,10 @@ export const roomPx = (cam: Cam3, p: V3) => { const a = projectPoint(cam, p), b 
 /** late afternoon: cold snow light from the window wall; `eve` 0..1 the day goes and the candle takes over */
 export const roomPreset = (eve: number): PaintedPreset => ({...PAINTED_PRESETS.lamp, keyDir: [-0.35, 0.55, -0.75], keyColor: '#DCE4EE', keyI: lerp(2.5, 1.9, eve), hemiSky: '#6A6A7C', hemiGround: '#4A3626',
   litTint: [lerp(1.0, 1.1, eve), lerp(0.98, 0.94, eve), lerp(0.98, 0.76, eve)], shadowTint: [0.84, 0.78, 0.86], shadowVal: 0.5, termAmt: 0.18, rim: 0.1, fog: ['#4A382A', '#3A2B20', '#2A1F17'], fogNear: 5, fogFar: 16, fogAmt: 0.55, bg: '#1E1610'});
+
+/** the same room in WINTER LIGHT (shots 8, 9): blue-grey snow light lies on the boards and the floor, the candle is the only warm thing. Only the set is tinted: the people keep their own light */
+export const winterPreset = (eve: number): PaintedPreset => ({...roomPreset(eve), keyColor: '#C4D6EC', hemiSky: '#6C7C96', hemiGround: '#39424E', litTint: [lerp(0.5, 0.44, eve), lerp(0.74, 0.66, eve), lerp(1.28, 1.2, eve)], shadowTint: [0.46, 0.66, 1.22],
+  skyAmb: [0.86, 0.94, 1.14], groundBounce: [0.9, 0.96, 1.06], termTint: [0.8, 0.92, 1.12], fog: ['#39485C', '#2C394B', '#202A38'], bg: '#141B25'});
 
 /* ------------------------------------------------------------------------------------------------ walls */
 /** a wall of upright boards from a to b (floor plan), each board a little other in colour and depth, a rail at the height of a chair back, a foot board */
@@ -67,7 +71,7 @@ const SnowWindow: React.FC<{glow: number}> = ({glow}) => {
       {[-1, 1].map((g) => <InkBox key={g} pos={[g * (w / 2 + 0.04), 0, 0]} size={[0.09, h + 0.18, 0.16]} color={BEAM} edge={3} {...P} />)}
       <InkBox pos={[0, h / 2 + 0.05, 0]} size={[w + 0.2, 0.1, 0.16]} color={BEAM} edge={3} {...P} />
       <InkBox pos={[0, -h / 2 - 0.045, 0.04]} size={[w + 0.26, 0.08, 0.26]} color={DESKDARK} edge={3} {...P} />
-      <FlatBox pos={[0, -h / 2 + 0.025, -0.075]} size={[w - 0.03, 0.05, 0.005]} color="#EEF4F8" />
+      <FlatBox pos={[0, -h / 2 + 0.025, -0.089]} size={[w - 0.03, 0.05, 0.004]} color="#EEF4F8" />
     </group>
   );
 };
@@ -125,6 +129,8 @@ export const CandleStick: React.FC<{t: number; lit?: boolean; glow?: number}> = 
     {lit && <Flame pos={[0, 0.285, 0]} t={t} s={0.075} glow={glow} seed={4} />}
   </group>
 );
+/** paper and wax keep their own cream in the winter light (the blue tint of the boards made the Greek book and the candle blue, and the next shot shows the same page cream) */
+const Cream: React.FC<{children: React.ReactNode}> = ({children}) => { const w = usePaintedWorld(), cold = w.P.litTint[2] > 1.1; return cold ? <PaintedWorld preset={w.P} t={w.t} over={{litTint: [1.12, 1.0, 0.86], shadowTint: [0.86, 0.86, 0.92], skyAmb: [1, 1, 1], groundBounce: [1, 1, 1], termTint: [1, 0.96, 0.9]}}>{children}</PaintedWorld> : <>{children}</>; };
 /** the desk: a closed box with a wide top; `things`: what lies on it */
 export const LutherDesk: React.FC<{t: number; glow?: number}> = ({t, glow = 1}) => {
   const {x0, x1, z0, z1} = DESK, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
@@ -135,16 +141,17 @@ export const LutherDesk: React.FC<{t: number; glow?: number}> = ({t, glow = 1}) 
       {[0.27, 0.73].map((u) => <InkBox key={u} pos={[x0 + 0.05, DESK_Y / 2 - 0.05, z0 + 0.06 + (d - 0.12) * u]} size={[0.03, DESK_Y - 0.24, (d - 0.12) / 2 - 0.05]} color="#6E4D2C" edge={2.5} {...P} />)}
       <InkBox pos={[cx, DESK_Y - 0.03, cz]} size={[w, 0.06, d]} color={DESKWOOD} edge={4} {...P} />
       {/* the Greek book, open, at his left */}
-      <group position={[-0.34, DESK_Y, -0.6]} rotation={[0, 0.1, 0]}>
+      <Cream><group position={[-0.34, DESK_Y, -0.6]} rotation={[0, 0.1, 0]}>
         <InkBox pos={[0, 0.012, 0]} size={[0.5, 0.024, 0.34]} color="#5A3A22" edge={2.5} kind="painted" tex="plaster" />
         {[-1, 1].map((g) => <group key={g}><InkBox pos={[g * 0.119, 0.045, 0]} rot={[0, 0, -g * 0.07]} size={[0.232, 0.045, 0.31]} color="#E4D6B2" edge={2.5} kind="painted" tex="plaster" />
-          {Array.from({length: 7}, (_, i) => <FlatBox key={i} pos={[g * 0.12, 0.071 - 0 * i, -0.115 + i * 0.038]} rot={[0, 0, -g * 0.07]} size={[0.165 - 0.03 * h1(i, g + 3), 0.002, 0.012]} color="#8B7A5E" />)}</group>)}
+          {/* thin lines of print: seen from the side, thick ones read as the keys of a keyboard */}
+          {Array.from({length: 11}, (_, i) => <FlatBox key={i} pos={[g * 0.12, 0.071, -0.125 + i * 0.025]} rot={[0, 0, -g * 0.07]} size={[0.165 - 0.03 * h1(i, g + 3), 0.002, 0.005]} color="#A39473" />)}</group>)}
       </group>
       {/* his sheet, two more under it, the ink and the knife */}
       <InkBox pos={[0.16, DESK_Y + 0.004, -0.52]} rot={[0, -0.16, 0]} size={[0.27, 0.006, 0.34]} color="#CDBB92" edge={2} kind="painted" tex="plaster" />
-      <InkBox pos={[0.13, DESK_Y + 0.011, -0.5]} rot={[0, -0.05, 0]} size={[0.27, 0.006, 0.34]} color="#E9DCB8" edge={2} kind="painted" tex="plaster" />
+      <InkBox pos={[0.13, DESK_Y + 0.011, -0.5]} rot={[0, -0.05, 0]} size={[0.27, 0.006, 0.34]} color="#E9DCB8" edge={2} kind="painted" tex="plaster" /></Cream>
       <Lathe pos={[0.43, DESK_Y, -0.8]} profile={[[0, 0], [0.042, 0], [0.05, 0.03], [0.042, 0.055], [0.022, 0.062], [0.026, 0.072]]} color="#4A4640" tex="plaster" hull={0.008} />
-      <CandleStick t={t} glow={glow} />
+      <Cream><CandleStick t={t} glow={glow} /></Cream>
     </group>
   );
 };
@@ -186,11 +193,13 @@ export const LutherRoom3: React.FC<{hide: RoomSide[]; glow: number}> = ({hide, g
 /** THE STAGE of shots 7, 8 and 9. `figures` draw him (svg, in px): they stand between the set and `front` (3D pieces nearer than he is).
     `wash`: svg over the set and under the people (light on the boards, his shadow). `over`: svg over him and the front pieces. `top`: labels. */
 export const LutherStage: React.FC<{t: number; seed: string; cam: Cam3; hide: RoomSide[]; eve?: number; back3?: React.ReactNode; front?: React.ReactNode; wash?: React.ReactNode; figure: (p: {x: number; y: number; scale: number}) => React.ReactNode; dim?: number;
-  over?: (p: {x: number; y: number; scale: number}) => React.ReactNode; shade?: React.ReactNode; top?: React.ReactNode; /** which light he stands in */ light: 'window' | 'candle'}> = ({t, seed, cam, hide, eve = 0, back3, front, wash, figure, dim = 0.35, over, shade, top, light}) => {
-  const preset = roomPreset(eve), PL = paintedRig(preset), key3 = {...PL.light, /* a small room: a fine shadow map, so no saw teeth */ extent: 3.2, dist: 7, shadowFar: 16, /* by candle the day throws no shadows */ shadows: eve < 0.9}, plan = lightPlan3({cam, t, lamp: light === 'window' ? {kind: 'window', at: WINDOW} : {kind: 'candle', at: CANDLE, n: 3}}), at = at3(cam, [0, 0, 0], 1.75), me = roomPx(cam, [0, 0, 0]);
+  over?: (p: {x: number; y: number; scale: number}) => React.ReactNode; shade?: React.ReactNode; top?: React.ReactNode; /** blue-grey winter light on the set */ winter?: boolean; /** which light he stands in */ light: 'window' | 'candle'}> = ({t, seed, cam, hide, eve = 0, back3, front, wash, figure, dim = 0.35, over, shade, top, winter, light}) => {
+  const preset = winter ? winterPreset(eve) : roomPreset(eve), PL = paintedRig(preset), key3 = {...PL.light, /* a small room: a fine shadow map, so no saw teeth */ extent: 3.2, dist: 7, shadowFar: 16, /* by candle the day throws no shadows */ shadows: eve < 0.9}, plan = lightPlan3({cam, t, lamp: light === 'window' ? {kind: 'window', at: WINDOW} : {kind: 'candle', at: CANDLE, n: 3}}), at = at3(cam, [0, 0, 0], 1.75), me = roomPx(cam, [0, 0, 0]);
   const lit = (el: React.ReactNode) => <LampstandStyle people="2027"><Lit plan={plan} at={at} shadow={false} dim={dim} edge={2}>{el}</Lit></LampstandStyle>;
   const f = [cam.target[0] - cam.pos[0], cam.target[1] - cam.pos[1], cam.target[2] - cam.pos[2]], fl = Math.hypot(f[0], f[1], f[2]) || 1, far: V3 = [cam.pos[0] + (f[0] / fl) * 90, cam.pos[1] + (f[1] / fl) * 90, cam.pos[2] + (f[2] / fl) * 90];
-  const chars: Char3[] = [...(wash ? [{id: '_wash', pos: far, noShadow: true, render: () => wash}] : []), {id: 'luther', pos: [0, 0, 0] as V3, height: 1.75, noShadow: true, render: () => lit(figure({x: me.x, y: me.y, scale: me.scale}))}];
+  // snow light on the set only, behind the people: a cool veil, strongest by the window side, that leaves the candle's own small circle warm
+  const cn = roomPx(cam, CANDLE), snow = winter ? <g><defs><radialGradient id={`${seed}sn`} gradientUnits="userSpaceOnUse" cx={cn.x} cy={cn.y} r={1250}><stop offset="0" stopColor="#6F93BF" stopOpacity={0} /><stop offset="0.12" stopColor="#6F93BF" stopOpacity={0.06} /><stop offset="0.3" stopColor="#6F93BF" stopOpacity={0.36} /><stop offset="1" stopColor="#4E6E98" stopOpacity={0.36} /></radialGradient></defs><rect x={-300} y={-300} width={1700} height={2600} fill={`url(#${seed}sn)`} /></g> : null;
+  const chars: Char3[] = [...(snow ? [{id: '_snow', pos: far, noShadow: true, render: () => snow}] : []), ...(wash ? [{id: '_wash', pos: far, noShadow: true, render: () => wash}] : []), {id: 'luther', pos: [0, 0, 0] as V3, height: 1.75, noShadow: true, render: () => lit(figure({x: me.x, y: me.y, scale: me.scale}))}];
   return (
     <AbsoluteFill style={{background: preset.bg}}>
       <LampstandStyle people="2027">

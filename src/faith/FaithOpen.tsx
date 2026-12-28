@@ -1,6 +1,6 @@
 /* THE OPENING of "faith": shots 1, 2, 3 (0 to CUT[4], 9.50 s) and shot 31, which runs into frame 0. PRIORITY ONE.
    One Bible, one line, one hand. The first-second event in three versions (`version`):
-     1  the INDEX finger lies on NOT, already sliding; it drops under the line and slides on under FAITH ALONE: NOT stands uncovered
+     1  the INDEX finger lies on NOT, already sliding; it drops off the word and draws down off the page: NOT stands uncovered. It rests on the wood, lower than the captions
      2  a THUMB (her left hand holds the page) lies across NOT; it lifts off and draws back to the edge
      3  NOT lies in the dark; the lamp's pool of light travels from FAITH ALONE onto it while the finger arrives under it
    NO sound is laid here (the voice stands alone under the hook; sound belongs to faithSound.ts). */
@@ -63,9 +63,9 @@ export const OpenPicture: React.FC<{t: number; version?: OpenVersion}> = ({t, ve
   };
   let hand: React.ReactNode, pool: Pt = [lerp(nm[0], al[0], 0.5), nm[1] - 10], r: Pt = [980, 860];
   if (version === 1) {
-    // on NOT and moving at frame 0; it drops off the word, under the line, and slides on under FAITH ALONE; it slows at the end of the line
+    // on NOT and moving at frame 0; it drops off the word, under the line, and draws on down over the page's edge to the wood: from frame 30 its tip lies lower than the caption
     const by = P(V24.by2, 0.5, 0), y1 = by[1] + 104;
-    const tip = trackAt([[-1.1, nm[0] + 560, nm[1] + 1050], [-0.62, nm[0] + 250, nm[1] + 420], [-0.24, nm[0] + 6, nm[1] + 14], [0, nm[0] - 2, nm[1] - 18], [0.3, nm[0] + 46, nm[1] + 16], [0.62, by[0] - 20, y1 - 12], [1.0, fa[0] - 70, y1 + 4], [1.5, fa[0] + 90, y1 + 2], [2.1, al[0] - 40, y1], [2.6, al[0] + 60, y1 + 2], [3.1, al[0] + 78, y1 + 6]], t);
+    const tip = trackAt([[-1.1, nm[0] + 560, nm[1] + 1050], [-0.62, nm[0] + 250, nm[1] + 420], [-0.24, nm[0] + 6, nm[1] + 14], [0, nm[0] - 2, nm[1] - 18], [0.3, nm[0] + 46, nm[1] + 16], [0.6, by[0] - 20, y1 + 20], [0.98, fa[0] + 20, 1440], [1.5, fa[0] + 66, 1462], [2.3, fa[0] + 84, 1456], [3.1, fa[0] + 92, 1462]], t);
     const go = sm(0, 2.4, t), lift = 0.5 * (1 - sm(-0.7, -0.2, t));
     hand = <PointHand tip={tip} ang={-125 + 13 * go} L={1370} t={t} press={1 - 2 * lift} bend={-9 + 7 * go} lift={lift} uid="op1" />;
   } else if (version === 2) {
@@ -74,7 +74,7 @@ export const OpenPicture: React.FC<{t: number; version?: OpenVersion}> = ({t, ve
     hand = <RestHand tip={tip} hand="l" ang={-14 + 16 * sm(0.1, 0.9, t)} L={1330} t={t} press={1 - sm(0.05, 0.3, t)} lift={0.55 * sm(0.05, 0.5, t) - 0.35 * sm(0.8, 1.6, t)} uid="op2" />;
   } else {
     const y1 = nm[1] + 118, tip = trackAt([[-1.1, al[0] + 200, y1 + 700], [-0.3, al[0] + 30, y1 + 20], [0, al[0] - 40, y1], [0.5, fa[0] + 20, y1 + 2], [1.0, nm[0] + 120, y1 + 2], [1.35, nm[0] + 26, y1 - 2], [2.2, nm[0] + 18, y1 - 8], [3.1, nm[0] + 16, y1 - 6]], t);
-    hand = <PointHand tip={tip} ang={-112 - 8 * sm(0, 1.2, t)} L={1240} t={t} press={1} bend={-6} uid="op3" />;
+    hand = <PointHand tip={tip} ang={-112 - 8 * sm(0, 1.2, t)} L={1290} t={t} press={1} bend={-6} uid="op3" />;
     pool = [lerp(al[0] - 60, nm[0] + 150, sm(0.05, 1.0, t)), nm[1] - 10]; r = [lerp(470, 640, sm(0.3, 1.2, t)), 520];
   }
   return (
@@ -88,18 +88,19 @@ export const OpenPicture: React.FC<{t: number; version?: OpenVersion}> = ({t, ve
 
 /* ------------------------------------------------------------------------------------------------ shot 2: with NOT in front */
 const T_NOT = at('not in front', 3);
-const camTwo = (): PlaneCam => ({look: [BIBLE.x, LINE4], to: [118, 900], s: 0.94, rx: 20, ry: -7, rz: 3.2, d: 2800});
+/** from close beside NOT, along the line: NOT is the nearest, biggest and sharpest word, and the whole line runs away from it inside x 90 to 990 */
+const camTwo = (t: number): PlaneCam => ({look: [BIBLE.x, LINE4], to: [112, 826], s: 0.86 + 0.012 * c01((t - CUT[2]) / 2), rx: 12, ry: 33, rz: -0.8, d: 1500});
 const ShotTwo: React.FC<{t: number}> = ({t}) => {
   const ok = useFaithFonts();
   if (!ok) return null;
-  const cam = camTwo(), W = verseWords(), nm = planePoint(cam, wordPoint(W, V24.not, 0.56, 0.56)), hit = c01(1 - Math.abs(t - T_NOT) / 0.16);
-  // it comes back from the right, stops over the paper, taps ONCE on "not", lifts a little and stays
-  const down = sm(T_NOT - 0.16, T_NOT, t) * (1 - 0.75 * sm(T_NOT + 0.1, T_NOT + 0.42, t)), tip0 = trackAt([[2.7, nm[0] + 420, nm[1] + 190], [2.95, nm[0] + 250, nm[1] + 96], [T_NOT - 0.12, nm[0] + 26, nm[1] - 10], [T_NOT, nm[0], nm[1]], [T_NOT + 0.45, nm[0] + 8, nm[1] + 10], [5, nm[0] + 20, nm[1] + 18]], t);
-  const lift = 0.5 * (1 - down), look = (i: number): WordLook => i === V24.not ? {k: 0.8 + 0.2 * hit, glow: '#FFF6D6', bold: true, ink: RED} : i === V24.faith || i === V24.alone ? {k: 0.92, glow: ALONE_GLOW, bold: true, ink: INK, dim: 0.3, blur: 15} : {dim: i < V24.by ? 0.9 : i < V24.not ? 0.72 : 0.3, blur: 15};   // the lens is on NOT; the line around it is soft (it is whole in shots 1 and 3)
+  const cam = camTwo(t), W = verseWords(), nm = planePoint(cam, wordPoint(W, V24.not, 0.3, 0.5)), hit = c01(1 - Math.abs(t - T_NOT) / 0.16);
+  // it comes up from below, left of the caption, stops over the paper, taps ONCE on "not", lifts a little and stays
+  const down = sm(T_NOT - 0.16, T_NOT, t) * (1 - 0.75 * sm(T_NOT + 0.1, T_NOT + 0.42, t)), tip0 = trackAt([[2.7, nm[0] - 30, nm[1] + 420], [2.95, nm[0] - 22, nm[1] + 210], [T_NOT - 0.12, nm[0] - 4, nm[1] - 10], [T_NOT, nm[0], nm[1]], [T_NOT + 0.45, nm[0] - 4, nm[1] + 10], [5, nm[0] - 8, nm[1] + 18]], t);
+  const lift = 0.5 * (1 - down), look = (i: number): WordLook => i === V24.not ? {k: 0.8 + 0.2 * hit, glow: '#FFF6D6', bold: true, ink: RED} : i === V24.faith || i === V24.alone ? {k: 0.92, glow: ALONE_GLOW, bold: true, ink: INK, dim: 0.18, blur: 3.5} : i === V24.by2 ? {dim: 0.25, blur: 3} : {dim: i < V24.by ? 0.86 : 0.72, blur: 12};   // the lens is on NOT; the rest of its line is a little soft, the lines above are far
   return (
     <AbsoluteFill style={{background: '#1A100A'}}>
       <Plane cam={cam}><TableTop tone="reader" /><BiblePage look={look} quiet={0.92} blurAbove={8} num={false} /></Plane>
-      <Svg><PointHand tip={[tip0[0] - 10 * lift, tip0[1] - 46 * lift]} ang={-126 + 3 * down} L={1720} t={t} press={down} bend={-6} lift={lift} uid="op4" /></Svg>
+      <Svg><PointHand tip={[tip0[0] - 10 * lift, tip0[1] - 46 * lift]} ang={-95 + 2 * down} L={1290} t={t} press={down} bend={4} lift={lift} uid="op4" /></Svg>
       <LampPool id="opm" at={[430, 900]} r={[1020, 900]} dark={0.66} soft={0.42} top={[680, 0.62]} t={t} />
     </AbsoluteFill>
   );

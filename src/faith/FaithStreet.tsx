@@ -100,11 +100,13 @@ export const Street3: React.FC = () => (
 /* ------------------------------------------------------------------------------------------------ the passers-by */
 /** quiet clothes, so that the green jumper and the lit page stay the only strong colours of the shot */
 const wear = (c: Cast, robe: string, robeShade: string): Cast => ({...c, look: {...c.look, robe, robeShade, sleeveColor: robe}});
+const cropped = (c: Cast): Cast => ({...c, look: {...c.look, hairStyle: 'short'}});
 type Walker = {id: string; c: Cast; from: V3; to: V3; seed: number; /** he walks away from us: seen from behind */ away?: boolean};
 /** new people, cast for this video; nobody looks at her unkindly, each just goes his way */
 const WALKERS: Walker[] = [
   {id: 'w1', c: wear(who('today', 'm', 46, 911, 'african'), '#5F6C78', '#4B5661'), from: [-1.5, 0, -5.6], to: [-1.6, 0, 1.5], seed: 3},
-  {id: 'w2', c: who('today', 'f', 63, 927, 'eastAsian'), from: [1.05, 0, -4.4], to: [0.95, 0, -16], seed: 5, away: true},
+  /* her hair is short: seen from behind, a loose curtain of hair let the round shoulders and a second slab of hair stick out beside it */
+  {id: 'w2', c: cropped(who('today', 'f', 63, 927, 'eastAsian')), from: [1.05, 0, -4.4], to: [0.95, 0, -16], seed: 5, away: true},
   {id: 'w3', c: wear(who('today', 'm', 24, 933, 'southAsian'), '#B9AE98', '#9A907C'), from: [0.12, 0, -9.4], to: [0.0, 0, 2], seed: 8},
 ];
 const T0 = 6, ROUTES = WALKERS.map((w) => ({w, line: lineAt(w.from, w.to), route: planRoute({t0: T0, x0: 0, legs: [{to: 6000, style: w.c.age > 60 ? 'elder' : 'normal', maxStep: 172}], legU: 236 * FIT * w.c.heightK, seed: w.seed})}));

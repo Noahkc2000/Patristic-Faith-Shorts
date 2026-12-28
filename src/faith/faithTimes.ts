@@ -28,7 +28,7 @@ export const GREEK_AT = cut('and Luther said', 37);
 export const CUT: number[] = [
   0, // (index 0 unused)
   0, // 01 the finger uncovers NOT
-  cut('with not', 2.5), // 02 with NOT in front
+  cut('with not', 2.5) - 4 / FPS, // 02 with NOT in front (the picture leads the word by four frames: the first cut lands inside 2.8 s)
   cut('James wrote', 4), // 03 the whole sentence
   cut('But many', 9), // 04 she stops
   cut('Just believe', 11), // 05 just believe
@@ -45,7 +45,7 @@ export const CUT: number[] = [
   cut('In his very', 45), // 16 made for good works
   cut('James agrees', 49), // 17 James agrees
   cut('A hungry man', 52), // 18 the knock
-  cut('on a cold', 53.9), // 19 his face in the light
+  cut('cold', 53.9), // 19 his face in the light (on "cold": the door is already open wide enough to show him)
   cut('You wish', 55), // 20 the door shuts
   cut('What good', 58), // 21 what good is that
   cut('Even the demons', 61), // 22 they shudder

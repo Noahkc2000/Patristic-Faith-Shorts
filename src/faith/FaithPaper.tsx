@@ -227,18 +227,18 @@ export const verseWords = (): SetWord[] => typeset(VERSE_24, {x: BIBLE.x, y: BIB
 /** plane point: `u` 0..1 along word i, `v` in type sizes below (+) or above (-) its baseline */
 export const wordPoint = (words: SetWord[], i: number, u = 0.5, v = 0): Pt => { const w = words[i]; return [w.x + w.width * u, w.y + v * w.size]; };
 /** THE OPEN ENGLISH BIBLE on the reader's table, in plane units: put it inside <Plane cam>. Its right page holds the end of the page with
-    James 2:23 and 24. `look(i)` styles each word of verse 24 (light, ink, bold). `quiet` 0..1 how far the verse above is dimmed. */
-export const BiblePage: React.FC<{look?: (i: number) => WordLook | undefined; quiet?: number; blurAbove?: number; num?: boolean}> = ({look, quiet = 0.35, blurAbove = 0, num = true}) => {
+    James 2:23 and 24. `look(i)` styles each word of verse 24 (light, ink, bold). `quiet` 0..1 how far the print above is dimmed. Above verse 24 there
+    are only soft lines in the rhythm of print: words there stood under the phone's clock and icons, cut off. `header`: the page's own JAMES 2. */
+export const BiblePage: React.FC<{look?: (i: number) => WordLook | undefined; quiet?: number; blurAbove?: number; num?: boolean; header?: boolean}> = ({look, quiet = 0.35, blurAbove = 0, num = true, header = false}) => {
   const ok = useFaithFonts();
   if (!ok) return null;
-  const v24 = verseWords(), pitch = BIBLE.size * BIBLE.lead, above = ['righteousness”—and', 'he was called a', 'friend of God.'];
-  const v23 = typeset(above, {x: BIBLE.x, y: BIBLE.y24 - pitch * (above.length + 0.32), size: BIBLE.size, leading: BIBLE.lead, weight: 500});
+  const v24 = verseWords(), pitch = BIBLE.size * BIBLE.lead, rows = 5;
   return (
     <BookBody w={BIBLE.w} h={BIBLE.h} thick={86} cover="#23272E"
       left={<GreyPrint x={260} y={300} w={1900} lines={11} size={130} lead={270} seed={5} />}
       right={<>
-        <div style={{position: 'absolute', left: 0, top: 210, width: BIBLE.w, textAlign: 'center', fontFamily: SERIF, fontWeight: 600, fontSize: 130, letterSpacing: 26, color: PRINT_QUIET}}>JAMES 2</div>
-        <Words words={v23} weight={500} look={() => ({dim: quiet, blur: blurAbove})} role="far" />
+        {header && <div style={{position: 'absolute', left: 0, top: 210, width: BIBLE.w, textAlign: 'center', fontFamily: SERIF, fontWeight: 600, fontSize: 130, letterSpacing: 26, color: PRINT_QUIET}}>JAMES 2</div>}
+        <div style={{position: 'absolute', left: 0, top: 0, width: BIBLE.w, height: BIBLE.y24, opacity: 1 - quiet, ...(blurAbove ? {filter: `blur(${blurAbove}px)`} : {})}}><GreyPrint x={BIBLE.x} y={BIBLE.y24 - pitch * (rows + 0.32) - BIBLE.size * 0.52} w={1880} lines={rows} size={150} lead={pitch} seed={11} /></div>
         {num && <span style={{position: 'absolute', left: BIBLE.x - 150, width: 130, textAlign: 'right', top: BIBLE.y24 - 205, fontFamily: SERIF, fontWeight: 700, fontSize: 112, color: RED}}>24</span>}
         <Words words={v24} look={look} />
       </>} />
@@ -249,7 +249,7 @@ export const BiblePage: React.FC<{look?: (i: number) => WordLook | undefined; qu
 /** AN OPEN PICTURE BOOK (the history book of shot 6), in plane units: right page x 0 to 1500, y 0 to 2050. `picture` = the real scan printed ON
     the right page (`crop` in the scan's own px), `caption` under it in clear capitals. `turn` 0..1 turns the leaf that lay over it. */
 export const SPREAD = {w: 1500, h: 2050, pic: {x: 260, y: 170, w: 980}} as const;
-export const BookSpread: React.FC<{picture?: RealSrc; caption?: string; sub?: string; turn?: number; left?: React.ReactNode; right?: React.ReactNode; cover?: string}> = ({picture, caption, sub, turn = 1, left, right, cover = '#2F4458'}) => {
+export const BookSpread: React.FC<{picture?: RealSrc; caption?: string; sub?: string; /** where the picture comes from: one short line each */ source?: string[]; turn?: number; left?: React.ReactNode; right?: React.ReactNode; cover?: string}> = ({picture, caption, sub, source, turn = 1, left, right, cover = '#2F4458'}) => {
   useFaithFonts();
   const text = (seed: number) => <GreyPrint x={170} y={230} w={1160} lines={21} size={44} lead={78} seed={seed} />;
   const pw = SPREAD.pic.w, ph = picture ? (pw * (picture.crop[3] - picture.crop[1])) / (picture.crop[2] - picture.crop[0]) : 0;
@@ -257,7 +257,10 @@ export const BookSpread: React.FC<{picture?: RealSrc; caption?: string; sub?: st
     <BookBody w={SPREAD.w} h={SPREAD.h} thick={64} cover={cover} turn={turn} leaf={[text(9), text(12)]} left={left ?? text(4)}
       right={right ?? (picture ? <>
         <Scan src={picture} x={SPREAD.pic.x} y={SPREAD.pic.y} w={pw} frame />
-        {caption && <div data-txt="label" data-cap="0.65" style={{position: 'absolute', left: 60, width: SPREAD.w - 120, top: SPREAD.pic.y + ph + 28, textAlign: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 104, letterSpacing: 4, color: PRINT, lineHeight: 1.05}}>{caption}{sub && <div style={{fontSize: 78, fontWeight: 600, letterSpacing: 3, color: PRINT_QUIET}}>{sub}</div>}</div>}
+        {caption && <div style={{position: 'absolute', left: 60, width: SPREAD.w - 120, top: SPREAD.pic.y + ph + 28, display: 'flex', flexDirection: 'column', alignItems: 'center', whiteSpace: 'nowrap', color: PRINT, lineHeight: 1.05}}>
+          <span data-txt="label" data-cap="0.65" data-g="name" style={{fontFamily: SERIF, fontWeight: 700, fontSize: 104, letterSpacing: 4}}>{caption}</span>
+          {sub && <span data-txt="label" data-cap="0.65" data-g="name" style={{fontFamily: SERIF, fontWeight: 700, fontSize: 96, letterSpacing: 3, color: '#4E4030'}}>{sub}</span>}
+          {source?.map((s, i) => <span key={s} data-txt="note" data-cap="0.7" data-g="source" style={{fontFamily: FONT.caption, fontWeight: 800, fontSize: 66, letterSpacing: 1, lineHeight: 1.1, marginTop: i ? 0 : 14, color: '#4E4030'}}>{s}</span>)}</div>}
         {/* the page's own bend lies over the picture too: shade at the fold, a soft light where the paper rises */}
         <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(40,24,8,0.6) 0%, rgba(40,24,8,0.26) 7%, rgba(40,24,8,0) 20%, rgba(255,240,205,0.16) 34%, rgba(255,240,205,0) 56%, rgba(40,24,8,0.16) 100%)'}} />
       </> : text(7))} />
@@ -548,48 +551,47 @@ export const GreekBook: React.FC<{k?: number}> = ({k = 0}) => {
   return (
     <BookBody w={GB.w} h={GB.h} thick={80} cover="#5A3A22" paper="#EEDFBB"
       left={<><GreyPrint x={170} y={250} w={1150} lines={16} size={50} lead={99} seed={21} ink="#6B5A42" k={0.55} /></>}
-      right={<>{col(22, 250, 6)}<Words words={words} weight={600} role="far" look={() => ({k: 0.9 * k})} />{col(23, GB.y + 160, 9)}</>} />
+      right={<>{col(22, 250, 6)}{/* drawn only when it is lit: an unlit line is not on the page, and the probe must not report words nobody can see */ k > 0.01 && <Words words={words} weight={600} role="far" look={() => ({k: 0.9 * k})} />}{col(23, GB.y + 160, 9)}</>} />
   );
 };
 export const greekLinePoint = (u: number, v = 0.3): Pt => [GB.x + 1050 * u, GB.y + v * GB.size];
-/** PAUL'S LINE ON A PLAIN SHEET (second half of shot 12), plane units: x 0 to 1500, y 0 to 1180. What the viewer READS is the plain English, large, in three
-    rows; over each English word stands its Greek word, small. After BY FAITH there is a visible empty place, framed by a broken line: no word there says
-    "alone". It is clean type, never called a real image. `ring` 0..n slides a ring of light from pair to pair (a fraction = on its way); `gapK` 0..1
-    lights the empty place and its small mark. */
-export const GS = {w: 1500, h: 1180} as const;
+/** PAUL'S LINE ON A PLAIN SHEET (shot 12), plane units: x 0 to 1500, y 0 to 1000. Its head says what it is, large. What the viewer READS is the plain English, in
+    four rows; over each English word stands its Greek word, small. After BY FAITH there is a visible empty place, framed by a broken line: no word there says
+    "alone". It is clean type, never called a real image. `lit` 0..5: how many of the five pairs have been lit, one after another (a fraction = on its way);
+    `gapK` 0..1 lights the empty place and its small mark. */
+export const GS = {w: 1500, h: 1000} as const;
 type GPair = {g: string; e: string; x: number; y: number; w: number; gap?: boolean};
 const GROWS: {g: string; e: string; gap?: boolean}[][] = [[{g: 'δικαιοῦσθαι', e: 'JUSTIFIED'}], [{g: 'πίστει', e: 'BY FAITH'}, {g: '', e: '', gap: true}], [{g: 'χωρὶς', e: 'APART FROM'}, {g: 'ἔργων', e: 'WORKS'}], [{g: 'νόμου', e: 'OF THE LAW'}]];
 export const greekPairs = (): GPair[] => {
   const out: GPair[] = [], size = 104;
-  GROWS.forEach((row, r) => { let x = 130; row.forEach((q) => { const w = q.gap ? 470 : measure(q.e, size, 800, FONT.caption); out.push({...q, x, y: 262 + r * 246, w}); x += w + 70; }); });
+  GROWS.forEach((row, r) => { let x = 96; row.forEach((q) => { const w = q.gap ? 500 : measure(q.e, size, 800, FONT.caption); out.push({...q, x, y: 352 + r * 200, w}); x += w + 66; }); });
   return out;
 };
-export const GreekSheet: React.FC<{ring?: number; ringK?: number; gapK?: number; gapText?: string}> = ({ring, ringK = 1, gapK = 0, gapText = 'NO “ALONE”'}) => {
+export const GreekSheet: React.FC<{lit?: number; gapK?: number; gapText?: string}> = ({lit = 0, gapK = 0, gapText = 'NO “ALONE”'}) => {
   const ok = useFaithFonts();
   if (!ok) return null;
-  const P = greekPairs(), n = P.length - 1, i0 = Math.min(n, Math.floor(ring ?? 0)), i1 = Math.min(n, i0 + 1), u = ease((ring ?? 0) - i0), a = P[i0], b = P[i1];
-  const box = {x: lerp(a.x, b.x, u) - 40, y: lerp(a.y, b.y, u) - 178, w: lerp(a.w, b.w, u) + 80, h: 208};
+  const P = greekPairs(); let n = 0;
   return (
     <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={GS.w} height={GS.h} viewBox={`0 0 ${GS.w} ${GS.h}`}>
-      <defs><filter id="gsb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={24} /></filter><filter id="gsg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={16} /></filter>
+      <defs><filter id="gsb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={24} /></filter>
         <linearGradient id="gsp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FAF1D8" /><stop offset="1" stopColor="#E6D6AE" /></linearGradient></defs>
       <rect x={24} y={34} width={GS.w} height={GS.h} fill="#0A0604" opacity={0.5} filter="url(#gsb)" />
       <path d={`M 0 4 L 760 0 L ${GS.w} 5 L ${GS.w - 4} ${GS.h} L 640 ${GS.h - 5} L 3 ${GS.h} Z`} fill="url(#gsp)" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-      {P.map((q, i) => q.gap ? (
+      <text data-txt="label" data-cap="0.7" data-g="greekhead" x={96} y={128} fontFamily={FONT.caption} fontWeight={800} fontSize={102} fill="#7A2A1C">PAUL'S GREEK</text>
+      <text data-txt="ref" data-cap="0.7" data-g="greekhead" x={GS.w - 70} y={128} textAnchor="end" fontFamily={FONT.caption} fontWeight={800} fontSize={66} fill="#7A2A1C">ROMANS 3:28</text>
+      <path d={`M 90 160 L ${GS.w - 70} 157`} stroke="#7A2A1C" strokeWidth={6} opacity={0.55} />
+      {P.map((q, i) => { if (q.gap) return (
         <g key={i}>
-          <rect x={q.x} y={q.y - 100} width={q.w} height={116} rx={18} fill="#FFD873" fillOpacity={0.55 * gapK} stroke={mixHex('#A08A62', RED, gapK)} strokeWidth={7} strokeDasharray="26 18" />
-          {gapK > 0.02 && <text data-txt="label" data-cap="0.7" x={q.x + q.w / 2} y={q.y - 19} textAnchor="middle" fontFamily={FONT.caption} fontWeight={800} fontSize={68} fill={RED} opacity={ease(gapK * 1.6)}>{gapText}</text>}
+          <rect x={q.x} y={q.y - 102} width={q.w} height={124} rx={18} fill="#FFD873" fillOpacity={0.55 * gapK} stroke={mixHex('#A08A62', RED, gapK)} strokeWidth={7} strokeDasharray="26 18" />
+          {gapK > 0.02 && <text data-txt="label" data-cap="0.7" data-g="gap" x={q.x + q.w / 2} y={q.y - 15} textAnchor="middle" fontFamily={FONT.caption} fontWeight={800} fontSize={72} fill={RED} opacity={ease(gapK * 1.6)}>{gapText}</text>}
         </g>
-      ) : (
+      ); const k = ease(lit - n++); return (
         <g key={i}>
-          <text x={q.x + 4} y={q.y - 100} fontFamily={SERIF} fontWeight={600} fontSize={72} fill="#7C6748">{q.g}</text>
-          <text data-txt="label" data-cap="0.7" x={q.x} y={q.y} fontFamily={FONT.caption} fontWeight={800} fontSize={104} fill={INK}>{q.e}</text>
+          {k > 0.01 && <rect x={q.x - 22} y={q.y - 90} width={q.w + 44} height={112} rx={20} fill="#FFDB66" opacity={0.85 * k} />}
+          <text x={q.x + 4} y={q.y - 100} fontFamily={SERIF} fontWeight={600} fontSize={82} fill="#6B573A">{q.g}</text>
+          <text data-txt="label" data-cap="0.7" data-g="greek" x={q.x} y={q.y} fontFamily={FONT.caption} fontWeight={800} fontSize={104} fill={INK}>{q.e}</text>
         </g>
-      ))}
-      {ring !== undefined && ringK > 0.01 && <g opacity={ringK}>
-        <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={60} fill="none" stroke="#FFC031" strokeWidth={22} opacity={0.7} filter="url(#gsg)" />
-        <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={60} fill="none" stroke="#E8A81E" strokeWidth={10} />
-      </g>}
+      ); })}
     </svg>
   );
 };

@@ -11,9 +11,9 @@ import {Lit} from '../engine/light/LightKit';
 import {lightPlan} from '../engine/light/LightPlan';
 import {LightReveal} from '../fx/spectacle/Spectacle';
 import {spectacleTimes, type SpectaclePlan} from '../fx/spectacle/SpectaclePlan';
-import {FAITH_BODY, Reader} from './FaithCast';
-import {INK, c01, ease, h1, lerp, mixHex, sm, type Pt} from './FaithPaper';
-import {CUT, shotEnd} from './faithTimes';
+import {Reader} from './FaithCast';
+import {INK, c01, ease, h1, lerp, mixHex, type Pt} from './FaithPaper';
+import {CUT} from './faithTimes';
 
 const f1 = (n: number) => n.toFixed(1);
 export const Svg: React.FC<{children: React.ReactNode; blend?: 'screen'}> = ({children, blend}) => <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, ...(blend ? {mixBlendMode: blend} : {})}}>{children}</svg>;
@@ -26,8 +26,8 @@ const bands = (w: number, n: number, seed: number, t: number): Band[] => Array.f
 type LightShape = {id: string; /** the middle of the light where it lands */ x: number; y: number; /** degrees from upright; + = it comes from the upper right */ ang: number; w: number; n?: number; seed?: number; k: number; t: number; /** how much wider it is at the bottom */ open?: number; /** the height the light comes from (a rent in the cloud); above it nothing is lit */ from?: number};
 const bandPath = (b: Band, L: LightShape) => { const a = (L.ang * Math.PI) / 180, len = (L.y + 260) / Math.cos(a), ux = Math.sin(a) * len, uy = -Math.cos(a) * len, o = L.open ?? 1.35, x = L.x + b.x * o; return `M ${f1(L.x + b.x + ux - b.w / 2)} ${f1(L.y + uy)} L ${f1(L.x + b.x + ux + b.w / 2)} ${f1(L.y + uy)} L ${f1(x + (b.w * o) / 2)} ${f1(L.y)} L ${f1(x - (b.w * o) / 2)} ${f1(L.y)} Z`; };
 /** broad bands of warm light from above, strongest at the top edge of the picture, gone where they land */
-export const Shafts: React.FC<LightShape & {color?: string; blur?: number; /** over a plain dark ground: no colour steps where the light runs out */ smooth?: boolean}> = ({color = '#FFE2A6', blur = 20, smooth, ...L}) => L.k <= 0.01 ? null : (
-  <g style={{mixBlendMode: 'screen'}}>
+export const Shafts: React.FC<LightShape & {color?: string; blur?: number; /** over a plain dark ground: no colour steps where the light runs out */ smooth?: boolean; /** 'normal' keeps the rays' own colour over a blue ground ('screen' turns gold grey there) */ mode?: 'screen' | 'normal'}> = ({color = '#FFE2A6', blur = 20, smooth, mode = 'screen', ...L}) => L.k <= 0.01 ? null : (
+  <g style={{mixBlendMode: mode}}>
     <defs><linearGradient id={`${L.id}g`} gradientUnits="userSpaceOnUse" x1={0} y1={L.from ?? -60} x2={0} y2={L.y}>{L.from !== undefined && <stop offset="0" stopColor={color} stopOpacity={0} />}<stop offset={L.from !== undefined ? 0.05 : 0} stopColor={color} stopOpacity={0.95} /><stop offset="0.55" stopColor={color} stopOpacity={0.55} /><stop offset="1" stopColor={color} stopOpacity={0} /></linearGradient><filter id={`${L.id}f`} filterUnits="userSpaceOnUse" x={-400} y={-500} width={1900} height={2700} colorInterpolationFilters={smooth ? 'sRGB' : undefined}><feGaussianBlur stdDeviation={blur} /></filter></defs>
     <g filter={`url(#${L.id}f)`}>{bands(L.w, L.n ?? 5, L.seed ?? 1, L.t).map((b, i) => <path key={i} d={bandPath(b, L)} fill={`url(#${L.id}g)`} opacity={b.o * L.k} />)}</g>
   </g>
@@ -41,36 +41,109 @@ export const InLight: React.FC<LightShape & {gain?: number; children: React.Reac
   </g>
 );
 
-/* ------------------------------------------------------------------------------------------------ people from behind */
-/** short hair from behind: from ear to ear over the crown and DOWN TO THE NAPE (the rig's own short hair ends above it and leaves a blank, face-like patch) */
-const NapeHair: React.FC<{hc: string; nape: string; ink: number; seed: number; beard?: string; sx: number; sy: number}> = ({hc, nape, ink, seed, beard, sx, sy}) => {
-  const lock = mixHex(hc, '#8A6242', 0.2), hi = mixHex(hc, '#D0A878', 0.38), lk: string[] = [], sh: string[] = [], cx = 10;
-  const top = Array.from({length: 49}, (_, i) => { const a = ((-100 + (i * 200) / 48) * Math.PI) / 180, k = 3 + 3.4 * Math.abs(Math.sin(a * 3.1 + seed)); return `${f1((108.5 + k) * Math.sin(a))} ${f1(-605 - (139.5 + k) * Math.cos(a))}`; }).join(' L ');
-  const foot = Array.from({length: 11}, (_, i) => { const u = 1 - (i / 10) * 2; return `${f1(u * 70)} ${f1(-470 + 12 * u * u - (i % 2 ? 0 : 9) - 5 * h1(i, seed + 4))}`; }).join(' L ');
-  for (let r = 0; r < 5; r++) { const R0 = 16 + r * 34, m = [6, 9, 11, 10, 8][r], wide = [165, 138, 102, 72, 50][r];
-    for (let q = 0; q < m; q++) { const k = r * 17 + q * 5 + seed * 31, a = ((((q + 0.5) / m) * 2 - 1) * wide + (h1(k) - 0.5) * 12) * (Math.PI / 180), R = R0 + (h1(k, 1) - 0.5) * 14, L = 44 + 18 * h1(k, 2), b = a * 0.8 + 0.3 * (h1(k, 4) - 0.5), x0 = cx + Math.sin(a) * R, y0 = -690 + Math.cos(a) * R, x1 = x0 + Math.sin(b) * L, y1 = y0 + Math.cos(b) * L, w = 6 + 4 * h1(k, 3), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, nx = Math.cos(b), ny = -Math.sin(b);
-      if (Math.hypot(x1 / 102, (y1 + 605) / 126) > 1 || Math.hypot(x0 / 102, (y0 + 605) / 128) > 1) continue;
-      lk.push(`M ${f1(x0)} ${f1(y0)} Q ${f1(mx + nx * w)} ${f1(my + ny * w)} ${f1(x1)} ${f1(y1)} Q ${f1(mx - nx * w * 0.7)} ${f1(my - ny * w * 0.7)} ${f1(x0)} ${f1(y0)} Z`);
-      if (h1(k, 6) > 0.6) sh.push(`M ${f1(x0 + nx * 3)} ${f1(y0 + 5)} Q ${f1(mx + nx * w * 0.6)} ${f1(my)} ${f1(lerp(mx, x1, 0.5))} ${f1(lerp(my, y1, 0.5))}`); } }
+/* ------------------------------------------------------------------------------------------------ people from behind
+   The rig draws the body, the sleeves, the hands and a bare skull with its two ears. The HAIR OR THE HEAD CLOTH, the nape and the shoulder seams are drawn here (the rig's own hair from
+   behind stops above the nape and shows bits of a beard at the jaw; its sleeves end in a ball). One plain shape with a smooth hem for each head: nothing here can be read as a beard. */
+export type BackHair = 'short' | 'crop' | 'ring' | 'bob' | 'long' | 'bun' | 'puff' | 'plait' | 'plaits' | 'tail' | 'veil' | 'mantle';
+/** the skull from behind, in head units: middle 0, -605; half width 108.5, half height 139.5 */
+const skullTop = (k: number, a0: number, a1: number, n = 36) => Array.from({length: n + 1}, (_, i) => { const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180; return `${f1((108.5 + k) * Math.sin(a))} ${f1(-605 - (139.5 + k) * Math.cos(a))}`; }).join(' L ');
+/** the outline of each head of hair or cloth (closed), the lines in it, and how much of the rig's head goes (the jaw from behind; the ears too when they are covered) */
+const HAIR: Record<BackHair, {d: (len: number) => string; ears: boolean; neck: boolean}> = (() => {
+  const cap = `M ${skullTop(4, -102, 102)} C 108 -556, 101 -538, 88 -526 C 78 -517, 66 -512, 52 -509 Q 0 -500 -52 -509 C -66 -512, -78 -517, -88 -526 C -101 -538, -108 -556, -110 -575 Z`;
+  const over = (k: number, pts: string) => `M ${skullTop(k, -92, 92)} ${pts}`;
+  return {
+    short: {d: () => cap, ears: true, neck: true}, crop: {d: () => cap, ears: true, neck: true}, bun: {d: () => cap, ears: true, neck: true}, puff: {d: () => cap, ears: true, neck: true}, tail: {d: () => cap, ears: true, neck: true}, plait: {d: () => cap, ears: true, neck: true}, plaits: {d: () => cap, ears: true, neck: true},
+    ring: {d: () => `M -106 -612 C -84 -586, -44 -570, 0 -570 C 44 -570, 84 -586, 106 -612 C 111 -596, 110 -566, 102 -546 C 96 -532, 84 -522, 66 -513 Q 0 -500 -66 -513 C -84 -522, -96 -532, -102 -546 C -110 -566, -111 -596, -106 -612 Z`, ears: true, neck: true},
+    bob: {d: () => over(8, 'C 118 -560, 112 -510, 98 -470 C 92 -452, 78 -448, 62 -447 Q 30 -440 0 -441 Q -30 -440 -62 -447 C -78 -448, -92 -452, -98 -470 C -112 -510, -118 -560, -116 -601 Z'), ears: false, neck: false},
+    long: {d: (n) => over(8, `C 120 -556, 112 -500, 100 -452 C 95 -420, 92 -396, 86 ${f1(-n - 22)} C 82 ${f1(-n - 6)}, 66 ${f1(-n + 1)}, 48 ${f1(-n + 3)} Q 22 ${f1(-n + 10)} 0 ${f1(-n + 7)} Q -24 ${f1(-n + 10)} -48 ${f1(-n + 2)} C -68 ${f1(-n)}, -82 ${f1(-n - 8)}, -86 ${f1(-n - 24)} C -92 -396, -95 -420, -100 -452 C -112 -500, -120 -556, -116 -601 Z`), ears: false, neck: false},
+    veil: {d: () => over(11, 'C 118 -556, 101 -524, 102 -494 C 104 -466, 122 -440, 122 -404 C 96 -388, 74 -394, 52 -386 C 28 -378, 14 -388, -8 -381 C -34 -374, -52 -386, -74 -384 C -92 -384, -108 -392, -122 -404 C -122 -440, -104 -466, -102 -494 C -101 -524, -118 -556, -119 -601 Z'), ears: false, neck: false},
+    mantle: {d: () => over(11, 'C 118 -556, 103 -524, 105 -494 C 108 -462, 127 -430, 126 -392 C 125 -364, 121 -344, 117 -324 C 92 -308, 70 -316, 46 -307 C 22 -300, 4 -311, -18 -303 C -42 -296, -62 -308, -84 -306 C -98 -308, -108 -314, -117 -324 C -121 -344, -125 -364, -126 -392 C -127 -430, -108 -462, -105 -494 C -103 -524, -118 -556, -119 -601 Z'), ears: false, neck: false},
+  };
+})();
+/** a plait hanging from x, y: crossing strands that get thinner, a small tie, a brush of hair */
+const Plait: React.FC<{x: number; y: number; n: number; w: number; hc: string; ink: number; tie: string; lean?: number}> = ({x, y, n, w, hc, ink, tie, lean = 0}) => {
+  const h = w * 0.86, dk = mixHex(hc, '#000000', 0.25), hi = mixHex(hc, '#C79A6C', 0.35), at = (i: number): [number, number, number] => [x + lean * i * h * 0.12, y + i * h, w * (1 - 0.32 * (i / n))], [ex, ey, ew] = at(n);
+  return <g strokeLinejoin="round" strokeLinecap="round"><path d={`M ${f1(ex - ew * 0.3)} ${f1(ey - 4)} C ${f1(ex - ew * 0.62)} ${f1(ey + ew * 0.7)}, ${f1(ex - ew * 0.3)} ${f1(ey + ew * 1.2)}, ${f1(ex)} ${f1(ey + ew * 1.55)} C ${f1(ex + ew * 0.34)} ${f1(ey + ew * 1.2)}, ${f1(ex + ew * 0.6)} ${f1(ey + ew * 0.7)}, ${f1(ex + ew * 0.3)} ${f1(ey - 4)} Z`} fill={hc} stroke={INK} strokeWidth={ink * 0.8} />
+    {Array.from({length: n}, (_, i) => { const [cx, cy, cw] = at(i), g = i % 2 ? 1 : -1; return <g key={i}><path d={`M ${f1(cx + g * cw * 0.52)} ${f1(cy - h * 0.3)} C ${f1(cx + g * cw * 0.62)} ${f1(cy + h * 0.42)}, ${f1(cx + g * cw * 0.1)} ${f1(cy + h * 0.95)}, ${f1(cx - g * cw * 0.42)} ${f1(cy + h * 1.02)} C ${f1(cx - g * cw * 0.6)} ${f1(cy + h * 0.5)}, ${f1(cx - g * cw * 0.3)} ${f1(cy - h * 0.2)}, ${f1(cx + g * cw * 0.52)} ${f1(cy - h * 0.3)} Z`} fill={i % 2 ? hc : mixHex(hc, dk, 0.35)} stroke={INK} strokeWidth={ink * 0.7} /><path d={`M ${f1(cx + g * cw * 0.3)} ${f1(cy)} Q ${f1(cx + g * cw * 0.2)} ${f1(cy + h * 0.5)} ${f1(cx - g * cw * 0.16)} ${f1(cy + h * 0.76)}`} fill="none" stroke={hi} strokeWidth={ink * 0.36} opacity={0.6} /></g>; })}
+    <rect x={ex - ew * 0.36} y={ey - 6} width={ew * 0.72} height={11} rx={4} fill={tie} stroke={INK} strokeWidth={ink * 0.5} /></g>;
+};
+const RearHead: React.FC<{hair: BackHair; hc: string; cloth: string; nape: string; skin: string; ink: number; seed: number; len: number; band?: string; uid: string}> = ({hair, hc, cloth, nape, skin, ink, seed, len, band, uid}) => {
+  const H = HAIR[hair], cov = hair === 'veil' || hair === 'mantle', col = cov ? cloth : hc, d = H.d(len), dk = mixHex(col, '#120C0A', cov ? 0.3 : 0.42), hi = mixHex(col, cov ? '#FFFFFF' : '#D2A878', 0.34), bot = {bob: -452, long: -len, veil: -384, mantle: -312}[hair as 'bob'] ?? -512, pulled = hair === 'bun' ? [0, -560] : hair === 'puff' ? [0, -735] : hair === 'tail' ? [0, -596] : hair === 'plait' ? [0, -512] : null;
+  const lines = Array.from({length: cov ? 7 : 11}, (_, i) => { const n = cov ? 7 : 11, u = ((i + 0.5) / n) * 2 - 1 + 0.06 * (h1(i, seed) - 0.5), w = 0.8 + 0.4 * h1(i, seed + 2);
+    if (pulled) { const a = (u * 150 * Math.PI) / 180, x0 = Math.sin(a) * 92, y0 = -608 - Math.cos(a) * 118; return `M ${f1(x0)} ${f1(y0)} Q ${f1(lerp(x0, pulled[0], 0.5) + u * 24)} ${f1(lerp(y0, pulled[1], 0.45))} ${f1(lerp(x0, pulled[0], 0.8))} ${f1(lerp(y0, pulled[1], 0.8))}`; }
+    if (hair === 'ring') return `M ${f1(u * 104)} ${f1(-566 - 44 * u * u)} Q ${f1(u * 106)} ${f1(-546 - 20 * u * u)} ${f1(u * 92)} ${f1(-524 - 8 * u * u * w)}`;
+    if (cov) return `M ${f1(u * 100)} ${f1(-540 - 40 * w * (1 - u * u))} C ${f1(u * 80)} -500, ${f1(u * 92)} ${f1(lerp(-480, bot, 0.5))}, ${f1(u * 114)} ${f1(bot - 6 - 14 * h1(i, seed + 5))}`;
+    return `M ${f1(6 + u * 64)} ${f1(-686 + 40 * u * u)} C ${f1(u * 100)} ${f1(-656)}, ${f1(u * 112)} -590, ${f1(u * (H.neck ? 86 : 90))} ${f1((H.neck ? -522 : bot - 16) - 26 * w * u * u - 14 * w)}`; });
+  const id = `${uid}h`;
   return (
-    <g transform={`translate(0 -605) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 605)`} strokeLinejoin="round" strokeLinecap="round">
-      <path d="M -50 -505 L -46 -456 Q 0 -444 46 -456 L 50 -505 Z" fill={nape} />
-      {beard && [-1, 1].map((g) => <path key={g} d={`M ${g * 104} -572 C ${g * 113} -560, ${g * 106} -536, ${g * 84} -508 L ${g * 74} -512 L ${g * 88} -560 Z`} fill={beard} stroke={INK} strokeWidth={ink * 0.9} />)}
-      <path d={`M ${top} C 107 -552, 96 -520, 74 -484 L ${foot} L -74 -484 C -96 -520, -107 -552, -107 -580 Z`} fill={hc} stroke={INK} strokeWidth={ink} />
-      <path d={lk.join(' ')} fill={lock} /><path d={sh.join(' ')} fill="none" stroke={hi} strokeOpacity={0.5} strokeWidth={ink * 0.42} />
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <defs><clipPath id={id}><path d={d} /></clipPath></defs>
+      {H.neck && <g><path d="M -47 -522 C -44 -500, -46 -486, -58 -474 Q 0 -452 58 -474 C 46 -486, 44 -500, 47 -522 Z" fill={skin} /><path d="M -47 -520 L 47 -520 L 44 -498 Q 0 -482 -44 -498 Z M 20 -505 C 24 -490, 26 -480, 24 -464 L 57 -474 C 46 -486, 44 -500, 47 -522 Z" fill={nape} opacity={0.75} /><path d="M -46 -512 C -44 -496, -47 -484, -60 -473 M 46 -512 C 44 -496, 47 -484, 60 -473" fill="none" stroke={INK} strokeWidth={ink} /><path d="M -59 -473 Q 0 -451 59 -473" fill="none" stroke={INK} strokeWidth={ink * 0.9} /></g>}
+      {hair === 'puff' && <g><path d="M -58 -732 C -78 -770, -52 -812, 0 -812 C 52 -812, 78 -770, 58 -732 C 36 -712, -36 -712, -58 -732 Z" fill={hc} stroke={INK} strokeWidth={ink} />{Array.from({length: 16}, (_, i) => <path key={i} d={`M ${f1((h1(i, seed + 21) - 0.5) * 96)} ${f1(-732 - 66 * h1(i, seed + 22))} q 7 -8 14 0`} fill="none" stroke={hi} strokeWidth={ink * 0.4} opacity={0.5} />)}</g>}
+      <path d={d} fill={col} />
+      <g clipPath={`url(#${id})`}>
+        <path d={`M 44 -760 C 92 -690, 96 -600, 78 ${H.neck ? -500 : bot} L 74 ${bot + 20} L 170 ${bot + 20} L 170 -760 Z`} fill={dk} opacity={cov ? 0.34 : 0.42} />
+        {hair === 'crop' ? Array.from({length: 88}, (_, i) => { const a = h1(i, seed) * 6.283, r = Math.sqrt(h1(i, seed + 1)), x = Math.cos(a) * r * 98, y = -618 + Math.sin(a) * r * 112; return <path key={i} d={`M ${f1(x)} ${f1(y)} q 4 -6 9 -1`} fill="none" stroke={hi} strokeWidth={ink * 0.36} opacity={0.4} />; })
+          : <><path d={lines.join(' ')} fill="none" stroke={dk} strokeWidth={ink * (cov ? 0.62 : 0.5)} opacity={cov ? 0.7 : 0.6} /><path d={lines.filter((_, i) => i % 3 === 1).join(' ')} transform="translate(5 2)" fill="none" stroke={hi} strokeWidth={ink * 0.42} opacity={0.4} /></>}
+        {hair !== 'ring' && hair !== 'crop' && <path d="M -62 -694 Q -8 -730 48 -704" fill="none" stroke={hi} strokeWidth={11} opacity={cov ? 0.35 : 0.45} />}
+        {band && <g><path d="M -124 -630 Q 0 -596 124 -630" fill="none" stroke={INK} strokeWidth={24} /><path d="M -124 -630 Q 0 -596 124 -630" fill="none" stroke={band} strokeWidth={15} /></g>}
+      </g>
+      <path d={d} fill="none" stroke={INK} strokeWidth={ink} />
+      {hair === 'bun' && <g><ellipse cx={0} cy={-562} rx={44} ry={38} fill={hc} stroke={INK} strokeWidth={ink} /><path d="M -26 -562 C -26 -584, 22 -588, 26 -564 C 28 -546, -6 -540, -10 -558 C -10 -568, 8 -570, 10 -561 M -30 -545 Q 0 -528 30 -546" fill="none" stroke={hi} strokeWidth={ink * 0.5} opacity={0.7} /></g>}
+      {hair === 'tail' && <g><path d="M -20 -596 C -44 -556, -42 -486, -26 -432 Q -10 -404 4 -396 Q 20 -410 30 -436 C 44 -490, 44 -556, 20 -596 Z" fill={hc} stroke={INK} strokeWidth={ink} /><path d="M -10 -584 C -20 -530, -18 -480, -8 -430 M 8 -584 C 18 -530, 16 -480, 10 -424" fill="none" stroke={hi} strokeWidth={ink * 0.45} opacity={0.5} /><rect x={-22} y={-608} width={44} height={16} rx={7} fill="#A8402E" stroke={INK} strokeWidth={ink * 0.6} /></g>}
+      {hair === 'plait' && <Plait x={0} y={-516} n={6} w={38} hc={hc} ink={ink} tie="#A8402E" />}
+      {hair === 'plaits' && <g><path d="M 0 -742 C 3 -690, 2 -600, 0 -506" fill="none" stroke={skin} strokeWidth={4} opacity={0.8} />{[-1, 1].map((g) => <Plait key={g} x={g * 66} y={-528} n={4} w={34} hc={hc} ink={ink} tie="#D8503A" lean={g * 0.5} />)}</g>}
+    </g>
+  );
+};
+/** what is cut from the rig's bare skull: its jaw (from behind the head ends in the nape and a neck), and the ears when hair or cloth lies over them */
+const rearCut = (hair: BackHair) => { const H = HAIR[hair], w = (g: number) => H.neck ? `M ${g * 84} -531 L ${g * 100} -545 L ${g * 190} -545 L ${g * 190} -478 L ${g * 60} -475 L ${g * 47} -492 L ${g * 47} -505 Z` : `M ${g * 104} -640 L ${g * 190} -640 L ${g * 190} -478 L ${g * 60} -476 L ${g * 60} -520 Z`; return `M -1500 -1500 H 1500 V 900 H -1500 Z ${w(-1)} ${w(1)}`; };
+/** THE UPPER BACK, drawn over the rig's: one piece of cloth from the neck over both shoulders into the sleeves (the rig ends each sleeve in a ball with a line round it).
+    The sleeve's inner line begins at the armpit. `reach`: an arm that is not hanging keeps its own shoulder. */
+const Yoke: React.FC<{who: Cast; ink: number; hang: {l: boolean; r: boolean}; neck: boolean; /** his left arm is out from the side: the sleeve leaves the back higher up */ swung?: boolean; uid: string}> = ({who: {look, build}, ink, hang, neck, swung, uid}) => {
+  const bare = look.sleeves === 'bare', X = 58 + (build - 0.93) * 47, O = X + 64 + (build - 0.93) * 45, skinTop = bare && !!look.kilt, robe = skinTop ? look.skin : look.robe, sh = skinTop ? look.skinShade ?? robe : look.robeShade ?? robe, slv = bare ? look.skin : look.sleeveColor ?? look.robe, him = look.himation as string | undefined;
+  const edge = (g: number) => (g < 0 ? hang.l : hang.r) ? [g < 0 && swung ? `${g * (X + 6)} -398` : `${g * (X - 2)} -371`, g < 0 && swung ? `L ${g * (X + 28)} -424` : `C ${g * (X + 10)} -388 ${g * (X + 22)} -404 ${g * (X + 28)} -424`, `L ${g * O} -424`, `C ${g * (O - 2)} -452 ${g * (O - 22)} -466 ${g * (X + 16)} -470`, `L ${g * 54} -474`] : [`${g * (X - 14)} -404`, `L ${g * (X - 14)} -468`, `L ${g * 54} -474`];
+  const flip = (g: number) => { const O2 = g < 0 ? hang.l : hang.r; return O2 ? `L ${g * (X + 16)} -470 C ${g * (O - 22)} -466 ${g * (O - 2)} -452 ${g * O} -424 L ${g * (X + 28)} -424 C ${g * (X + 22)} -404 ${g * (X + 10)} -388 ${g * (X - 2)} -371` : `L ${g * (X - 14)} -468 L ${g * (X - 14)} -404`; };
+  const d = `M ${edge(-1).join(' ')} Q 0 -466 54 -474 ${flip(1)} L ${X - 14} -400 L ${-(X - 14)} -400 Z`, two = !!him && him.toLowerCase() !== robe.toLowerCase(), split = slv.toLowerCase() !== robe.toLowerCase(), outer = (g: number) => `M ${g * 54} -474 L ${g * (X + 16)} -470 C ${g * (O - 22)} -466 ${g * (O - 2)} -452 ${g * O} -420`;
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <defs><clipPath id={`${uid}y`}><path d={d} /></clipPath><filter id={`${uid}yb`} x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation={7} /></filter></defs>
+      <path d={d} fill={robe} />
+      <g clipPath={`url(#${uid}y)`}>
+        <path d={`M 40 -480 C 47 -450, 51 -425, 53 -366 L ${X + 3} -366 C ${X + 2} -410, ${X + 3} -440, ${X + 8} -480 Z`} fill={sh} opacity={0.9} />
+        {split && ([-1, 1] as const).map((g) => <g key={g}><path d={`M ${g * (X + 8)} -480 C ${g * (X + 1)} -446, ${g * (X - 2)} -412, ${g * (X - 2)} -366 L ${g * 190} -366 L ${g * 190} -480 Z`} fill={slv} /><path d={`M ${g * (X + 8)} -480 C ${g * (X + 1)} -446, ${g * (X - 2)} -412, ${g * (X - 2)} -371`} fill="none" stroke={INK} strokeWidth={ink} /></g>)}
+        {two && <g><path d={`M ${-(X + 10)} -484 L -26 -484 C -18 -460, -7 -436, 9 -396 L 9 -362 L ${-(X + 1)} -362 L ${-(X - 3)} -396 C ${-(X - 6)} -420, ${-(X + 2)} -450, ${-(X + 10)} -484 Z`} fill={him} /><path d="M -34 -484 C -26 -460, -15 -436, 1 -396" fill="none" stroke={mixHex(him!, '#1A120C', 0.35)} strokeWidth={9} opacity={0.6} /><path d="M -26 -484 C -18 -460, -7 -436, 9 -396" fill="none" stroke={INK} strokeWidth={ink} /><path d={`M ${-(X + 10)} -484 C ${-(X + 2)} -450, ${-(X - 6)} -420, ${-(X - 4)} -380`} fill="none" stroke={INK} strokeWidth={ink} /></g>}
+        {/* the shadow the head and the hair throw on the back */}
+        <path d={`M -70 -480 L 82 -480 L 74 ${neck ? -452 : -430} Q 6 ${neck ? -434 : -412} -58 ${neck ? -454 : -432} Z`} fill="#1A100A" opacity={0.26} filter={`url(#${uid}yb)`} />
+      </g>
+      {hang.l && <path d={outer(-1)} fill="none" stroke={INK} strokeWidth={ink} />}{hang.r && <path d={outer(1)} fill="none" stroke={INK} strokeWidth={ink} />}
     </g>
   );
 };
 export type Cast = {look: Look; build: number; age: number; heightK: number; headW: number};
-const COVERED = ['mantle', 'headcloth', 'turban', 'klobuk', 'veil'];
-/** one person from behind. Men and boys with short hair get hair to the nape; everybody only breathes (so the hair sits on the head). */
-export const BackPerson: React.FC<Omit<LampRigProps, 'look'> & {who: Cast; pitchUp?: number}> = ({who, ...p}) => {
-  const fit = React.useContext(CharacterStyleContext).proportion?.fit ?? FIT, short = !COVERED.includes(String(who.look.head ?? 'none')) && ['short', 'bob', 'baldSides', 'none', undefined].includes(who.look.hairStyle), child = who.age < 14;
-  const s = p.scale ?? 1, sB = s * who.heightK, t = p.t ?? 0, sd = p.seed ?? 0, long = Math.max(0.9, Math.min(1.12, who.look.face?.long ?? 1));
-  const head = `translate(${p.x ?? 0} ${p.y ?? 0}) scale(${p.flip ? -sB : sB} ${sB}) rotate(${(Math.sin(t * 0.35 + sd * 1.7) * 0.7).toFixed(3)}) rotate(${(Math.sin(t * 0.27 + sd * 2.3) * 1.6 + (p.turn ?? 0) * 3 + (p.tilt ?? 0)).toFixed(3)} 0 ${f1(-430 * fit)})`;
-  const look = short && !child ? {...who.look, hairStyle: 'short' as const} : who.look;
-  return <g><LampRig {...who} {...p} look={look} back weight={false} alive="breath" life={{groundShadow: false}} />
-    {short && !child && <g transform={head}><NapeHair hc={who.look.hair ?? '#3A2A1E'} nape={who.look.skinShade ?? '#A87850'} ink={sB > 1.2 ? 5 : 7.5} seed={sd % 13} beard={who.look.beard && who.look.beard !== 'none' ? who.look.beardColor ?? who.look.hair : undefined} sx={(who.headW * 0.975) / Math.sqrt(long) + 0.02} sy={long * 1.05 + 0.01} /></g>}
+/** which head this person has from behind, when the shot does not say it */
+const hairOf = (c: Cast): BackHair => { const h = String(c.look.head ?? 'none'), s = c.look.hairStyle; if (h === 'mantle') return 'mantle'; if (['headcloth', 'veil', 'turban', 'klobuk'].includes(h)) return 'veil'; if (s === 'womanLong') return 'long'; if (s === 'bun') return 'bun'; if (s === 'braid') return c.age < 14 ? 'plaits' : 'plait'; if (s === 'bob') return 'bob'; return 'short'; };
+/** cloth that is not burnt out white in the light from above */
+const linen = (c: string) => (/^#F/i.test(c) ? '#D9CFB8' : c);
+/** one person from behind. Everybody only breathes (so what is drawn here sits on the head exactly). `layer` 'arms': only the two arms (an arm laid round somebody who stands in front) */
+export const BackPerson: React.FC<Omit<LampRigProps, 'look'> & {who: Cast; hair?: BackHair; /** a head larger than a grown body's (a child) */ headK?: number}> = ({who: given, hair: asked, headK: headAsked, ...p}) => {
+  // (nobody with bare shoulders: everyone here wears a sleeve. A child is a grown body drawn small with a bigger head: what is drawn over the rig fits that body)
+  const child = given.age < 14, headK = headAsked ?? (child ? 1.2 : 1), who: Cast = {...given, ...(child ? {age: 20, heightK: 0.5 + 0.02 * given.age} : {}), look: {...given.look, sleeves: given.look.sleeves === 'bare' ? undefined : given.look.sleeves, kilt: undefined, stripes: undefined}};
+  const id = React.useId().replace(/[^a-zA-Z0-9]/g, ''), fit = React.useContext(CharacterStyleContext).proportion?.fit ?? FIT, hair = asked ?? hairOf(who), L = who.look;
+  const s = p.scale ?? 1, sB = s * who.heightK, t = p.t ?? 0, sd = p.seed ?? 0, long = Math.max(0.9, Math.min(1.12, L.face?.long ?? 1)), ink = sB > 1.2 ? 6 : 7.5;
+  // (alive 'breath' holds the rig's idle sway at its first moment and leaves the breath, which is given from here: so what is drawn over the rig moves with it)
+  const br = Math.sin((t * 6.283) / (3.4 + 0.9 * h1(sd, 77)) + sd * 1.3), base = `translate(${p.x ?? 0} ${p.y ?? 0}) scale(${p.flip ? -sB : sB} ${sB}) translate(0 ${(br * 2.5 * fit).toFixed(2)}) rotate(${(Math.sin(sd * 1.7) * 0.7).toFixed(3)})`, tilt = `rotate(${(Math.sin(sd * 2.3) * 1.6 + (p.turn ?? 0) * 3 + (p.tilt ?? 0)).toFixed(3)} 0 ${f1(-430 * fit)}) translate(0 ${(-br * 2 * fit).toFixed(2)})`;
+  const size = `translate(0 -605) scale(${((who.headW * 0.975) / Math.sqrt(long) + 0.02).toFixed(3)} ${(long * 1.05 + 0.01).toFixed(3)}) translate(0 605)`, head = `${base} ${tilt} ${headK === 1 ? '' : `translate(0 ${f1(-420 * fit)}) scale(${headK}) translate(0 ${f1(420 * fit)})`} ${size}`;
+  const look = {...L, hairStyle: 'none', beard: 'none', head: 'none'} as unknown as Look, rig = <LampRig {...who} {...p} {...(headK === 1 ? {} : {headScale: (proportionOf('grown')?.headScale ?? 1) * headK})} look={look} back weight={false} alive="breath" life={{groundShadow: false, breathValue: br}} />;
+  const swung = Math.abs((p.hands?.l as Pt | undefined)?.[0] ?? 0) > 150, hang = (h?: Pt) => !h || Math.abs(h[0]) < 125 || h[1] > -315, band = String(L.head) === 'band' ? ((L as unknown as {headBand?: string}).headBand ?? '#B8893A') : undefined;
+  // (an arm laid round somebody: its shoulder is part of the same back)
+  const yoke = (u: string) => <g transform={base}><Yoke who={who} ink={ink} neck={HAIR[hair].neck} swung={swung} hang={{l: hang(p.hands?.l as Pt), r: hang(p.hands?.r as Pt)}} uid={u} /></g>;
+  const top = (u: string) => <g transform={head}><RearHead hair={hair} hc={L.hair ?? '#3A2A1E'} cloth={linen(((L as unknown as {headColor?: string}).headColor) ?? '#8C7C64')} skin={L.skin} nape={L.skinShade ?? '#A87850'} ink={ink} seed={sd % 13} len={hair === 'long' ? 380 : 340} band={band} uid={u} /></g>;
+  if (p.layer === 'arms') return <g>{rig}{yoke(`${id}2`)}{top(`${id}2`)}</g>;
+  return <g>
+    <defs><clipPath id={`${id}c`} clipPathUnits="userSpaceOnUse"><path d={rearCut(hair)} clipRule="evenodd" transform={head} /></clipPath></defs>
+    <g clipPath={`url(#${id}c)`}>{rig}</g>
+    {yoke(id)}{top(id)}
   </g>;
 };
 const cache = new Map<string, Cast>();
@@ -85,28 +158,34 @@ export const who = (era: CastEra, sex: 'm' | 'f', age: number, seed: number, peo
 export const LAST_DAY: SpectaclePlan = {kind: 'lightReveal', at: 77.47, why: 'on the last day: the light comes through the cloud over everybody', holy: true, turn: 1.4, hold: 1.88, flash: 0.2, shake: 0};
 const LT = spectacleTimes(LAST_DAY);
 const HILL: LandscapeSpec = {land: 'judeanHills', seed: 6, want: 'across', season: 'equinox', month: 3, sunHour: 9.5, heading: 340, air: 'spring', wind: 'breeze', weather: 'overcast', f: 2262, horizon: 1040, camH: 2, plants: false, water: false, clouds: [{kind: 'stratocumulus', cover: 0.96, seed: 5}]};
-/** her hair is gathered INTO the braid at the nape: two sweeps of hair over the bare strip the rig leaves there */
-const ReaderNape: React.FC<{x: number; y: number; scale: number; t: number; seed: number}> = ({x, y, scale, t, seed: sd}) => { const sB = scale * FAITH_BODY.reader.heightK; return (
-  <g transform={`translate(${x} ${y}) scale(${sB}) rotate(${(Math.sin(t * 0.35 + sd * 1.7) * 0.7).toFixed(3)}) rotate(${(Math.sin(t * 0.27 + sd * 2.3) * 1.6).toFixed(3)} 0 ${f1(-430 * FIT)})`} strokeLinejoin="round" strokeLinecap="round">
-    {[-1, 1].map((g) => <g key={g}><path d={`M ${g < 0 ? -9 : 16} -520 L ${g * 88} -545 C ${g < 0 ? -84 : 95} -505, ${g < 0 ? -62 : 72} -470, ${g < 0 ? -9 : 17} -460 Z`} fill="#2B1C15" /><path d={`M ${g * 90} -548 C ${g < 0 ? -84 : 95} -505, ${g < 0 ? -62 : 72} -470, ${g < 0 ? -9 : 17} -460`} fill="none" stroke={INK} strokeWidth={5} /><path d={`M ${g * 74} -540 C ${g * 62} -512, ${g * 44} -494, ${g * 20} -482 M ${g * 52} -544 C ${g * 44} -520, ${g * 34} -508, ${g * 20} -498`} fill="none" stroke="#5A4032" strokeWidth={3} opacity={0.7} /></g>)}
-  </g>
-); };
-type Man = {x: number; /** 0 = nearest row .. 1 = the crest of the hill */ d: number; c: Cast; seed: number; hands?: {l: Pt; r: Pt}; turn?: number};
+type Man = {/** the head from behind (left out: from the look) */ hair?: BackHair; x: number; /** 0 = nearest row .. 1 = the crest of the hill */ d: number; c: Cast; seed: number; };
 /** the slope climbs away from us: where the feet of a person at depth d stand, and how big they are */
 const slopeY = (x: number, d: number) => lerp(1700, 985, Math.pow(d, 0.62)) + 46 * Math.pow((x - 560) / 540, 2) * d + 10 * Math.sin(x * 0.011 + d * 7);
 const sizeAt = (d: number) => lerp(1.0, 0.2, Math.pow(d, 0.5));
 const P = (era: CastEra, sex: 'm' | 'f', age: number, seed: number, people?: CastPeople) => who(era, sex, age, seed, people);
 const CROWD: Man[] = [
-  {x: 868, d: 0.05, c: P('herodianJudea', 'm', 68, 311, 'israelite'), seed: 2, hands: {l: [-168, -262], r: [104, -218]}},
-  {x: 90, d: 0.09, c: P('today', 'm', 34, 41, 'african'), seed: 3},
-  {x: 560, d: 0.17, c: P('medieval_west', 'f', 38, 57, 'european'), seed: 4}, {x: 250, d: 0.2, c: P('byzantium', 'm', 45, 63, 'greek'), seed: 5}, {x: 1000, d: 0.2, c: P('today', 'f', 27, 77, 'eastAsian'), seed: 6},
-  {x: 700, d: 0.27, c: P('today', 'm', 61, 85, 'southAsian'), seed: 7}, {x: 60, d: 0.3, c: P('herodianJudea', 'f', 30, 91, 'israelite'), seed: 8}, {x: 412, d: 0.31, c: P('egyptNewKingdom', 'm', 40, 103, 'egyptian'), seed: 9},
-  {x: 880, d: 0.36, c: P('c18_c19', 'm', 36, 117, 'european'), seed: 10}, {x: 586, d: 0.4, c: P('persian', 'm', 50, 121, 'persian'), seed: 11}, {x: 210, d: 0.42, c: P('today', 'f', 22, 131, 'african'), seed: 12},
-  {x: 1010, d: 0.45, c: P('hellenistic', 'f', 33, 143, 'greek'), seed: 13}, {x: 742, d: 0.48, c: P('medieval_west', 'm', 29, 151, 'european'), seed: 14}, {x: 356, d: 0.5, c: P('today', 'm', 10, 163, 'eastAsian'), seed: 15}, {x: 90, d: 0.52, c: P('byzantium', 'f', 51, 171, 'greek'), seed: 16},
+  // the front: an old man of Judea with a child of today at his side (both drawn by <ElderAndChild>), a man of today from Africa
+  {x: 868, d: 0.05, c: P('herodianJudea', 'm', 68, 311, 'israelite'), seed: 2, hair: 'ring'},
+  {x: 126, d: 0.09, c: P('today', 'm', 34, 41, 'african'), seed: 3, hair: 'crop'},
+  // a wife of the Middle Ages in her linen veil, a man of Constantinople, a student from East Asia
+  {x: 590, d: 0.17, c: P('medieval_west', 'f', 38, 57, 'european'), seed: 4, hair: 'veil'}, {x: 250, d: 0.2, c: P('byzantium', 'm', 45, 63, 'greek'), seed: 5, hair: 'short'}, {x: 992, d: 0.2, c: P('today', 'f', 27, 77, 'eastAsian'), seed: 6, hair: 'tail'},
+  // a grey man from India, a woman of Galilee in her mantle, an Egyptian of the Pharaohs' days
+  {x: 712, d: 0.27, c: P('today', 'm', 61, 85, 'southAsian'), seed: 7, hair: 'short'}, {x: 52, d: 0.3, c: P('herodianJudea', 'f', 30, 91, 'israelite'), seed: 8, hair: 'mantle'}, {x: 412, d: 0.31, c: P('egyptNewKingdom', 'm', 40, 103, 'egyptian'), seed: 9, hair: 'bob'},
+  {x: 880, d: 0.36, c: P('c18_c19', 'm', 36, 117, 'european'), seed: 10, hair: 'short'}, {x: 586, d: 0.4, c: P('persian', 'm', 50, 121, 'persian'), seed: 11, hair: 'bob'}, {x: 180, d: 0.42, c: P('today', 'f', 22, 131, 'african'), seed: 12, hair: 'puff'},
+  {x: 1000, d: 0.45, c: P('hellenistic', 'f', 33, 143, 'greek'), seed: 13, hair: 'bun'}, {x: 742, d: 0.48, c: P('medieval_west', 'm', 29, 151, 'european'), seed: 14, hair: 'short'}, {x: 356, d: 0.5, c: P('today', 'm', 10, 163, 'eastAsian'), seed: 15, hair: 'short'}, {x: 90, d: 0.52, c: P('byzantium', 'f', 51, 171, 'greek'), seed: 16, hair: 'veil'},
   ...Array.from({length: 30}, (_, i): Man => { const d = 0.56 + 0.44 * Math.pow(i / 29, 0.9), eras: CastEra[] = ['today', 'herodianJudea', 'medieval_west', 'byzantium', 'c18_c19', 'persian', 'hellenistic', 'c20'], pe: (CastPeople | undefined)[] = ['african', 'israelite', 'european', 'greek', 'european', 'persian', 'greek', 'southAsian'];
     return {x: ((i * 397 + 130 * h1(i, 3)) % 1140) - 30, d, c: P(eras[i % 8], h1(i, 5) > 0.5 ? 'f' : 'm', [24, 37, 52, 9, 66, 43, 31][i % 7], 200 + i * 13, pe[i % 8]), seed: 20 + i}; }),
 ];
-const CHILD26 = P('today', 'f', 8, 401, 'southAsian');
+/** a girl of eight: a grown body made small, with a head a little larger for it, so that she has a clear small head of her own */
+const CHILD26: Cast = {...P('today', 'f', 8, 401, 'southAsian'), age: 20, heightK: 0.66}, CHILD_HEAD = 1.2;
+/** the old man's left arm lies round the child: his body, the child a little nearer to us, then his arm over her back with the hand on her far shoulder */
+const ElderAndChild: React.FC<{m: Man; p: {x: number; y: number; scale: number}; t: number}> = ({m, p, t}) => {
+  const q = {who: m.c, hair: m.hair, ...p, t, seed: m.seed, shadow: false, tilt: -3, hands: {l: [-186, -262] as Pt, r: [104, -218] as Pt}, elbows: {l: [-112, -290] as Pt}, trueHand: {l: {kind: 'hug', mirror: true, palm: [90, -66], point: 148}}} as unknown as React.ComponentProps<typeof BackPerson>;
+  return <g><BackPerson {...q} layer="body" />
+    <ellipse cx={p.x - 176 * p.scale} cy={p.y + 12} rx={86 * p.scale} ry={15 * p.scale} fill="#1A1C10" opacity={0.4} />
+    <BackPerson who={CHILD26} hair="plaits" headK={CHILD_HEAD} x={p.x - 176 * p.scale} y={p.y + 10} scale={p.scale} t={t} seed={31} tilt={3} hands={{l: [-100, -218], r: [100, -218]}} shadow={false} />
+    <BackPerson {...q} layer="arms" /></g>;
+};
 /** the low cloud over them: soft heavy rolls, darker below, that close up toward the horizon */
 const Deck: React.FC<{k: number; t: number}> = ({k, t}) => (
   <g>
@@ -148,11 +227,10 @@ export const HillShot: React.FC<{t: number}> = ({t}) => {
                   {[...CROWD].sort((a, b) => b.d - a.d).map((m, i) => (
                     <g key={i}>{one(m, (p) => <Lit plan={plan} at={{X: 0, Y: 0, Z: 8, h: 1.75}} shadow={false} dim={0.2} edge={2}>
                       <ellipse cx={p.x} cy={p.y + 2} rx={110 * p.scale} ry={18 * p.scale} fill="#1A1C10" opacity={0.4} />
-                      {m.seed === 2 ? <BackPerson who={CHILD26} x={p.x - 178 * p.scale} y={p.y + 8} scale={p.scale} t={t} seed={31} hands={{l: [-100, -218], r: [100, -218]}} shadow={false} /> : null}
-                      <BackPerson who={m.c} {...p} t={t} seed={m.seed} hands={m.hands ?? {l: [-104, -218], r: [104, -218]}} {...(m.hands ? {trueHand: {l: {kind: 'rest', mirror: true, palm: [90, -62]}}} : {})} shadow={false} tilt={-2 + 4 * h1(m.seed, 8)} />
+                      {m.seed === 2 ? <ElderAndChild m={m} p={p} t={t} /> : <BackPerson who={m.c} hair={m.hair} {...p} t={t} seed={m.seed} hands={{l: [-104, -218], r: [104, -218]}} shadow={false} tilt={-2 + 4 * h1(m.seed, 8)} />}
                     </Lit>)}</g>))}
                   <Lit plan={plan} at={{X: 0, Y: 0, Z: 6, h: 1.75}} shadow={false} dim={0.2} edge={2}><ellipse cx={372} cy={1800} rx={150} ry={24} fill="#1A1C10" opacity={0.4} />
-                    <Reader x={372} y={1796} scale={1.18} t={t} seed={1} back hands={{l: [-104, -218], r: [104, -218]}} shadow={false} life={{groundShadow: false}} /><ReaderNape x={372} y={1796} scale={1.18} t={t} seed={1} /></Lit>
+                    <Reader x={372} y={1796} scale={1.18} t={t} seed={1} back hands={{l: [-104, -218], r: [104, -218]}} shadow={false} life={{groundShadow: false}} /></Lit>
                 </g></InLight>
                 <Shafts id="f26b" {...L} color="#FFE3A8" blur={30} k={0.2 * k} />
               </Svg>
@@ -163,4 +241,3 @@ export const HillShot: React.FC<{t: number}> = ({t}) => {
     </LampstandStyle></AbsoluteFill>
   );
 };
-void FAITH_BODY; void sm; void shotEnd;
