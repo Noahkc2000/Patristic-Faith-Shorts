@@ -65,7 +65,8 @@ N = dict(
     name_within_s=2.0,       # a person is named within this long of first sight
     says_reach_s=0.6,        # the thing named is in the picture within this long of its row
     texts_at_once=3,         # the caption and two more
-    text_hold=(0.4, 0.2),    # a text stays 0.4 s + 0.2 s a word
+    text_hold=(0.4, 0.2),    # a text stays 0.4 s + 0.2 s a word ...
+    letters_per_s=15.0,      # ... and never asks for more than 15 letters a second (20 is the fastest speed tested: law 11)
     years_apart_s=3.0,       # two different years on screen closer than this
     cause_words_per_100=2.0, # but / so / because / therefore ...
 )
@@ -587,6 +588,11 @@ def check_words(d, r):
         r.crit[6] = dict(counted=(max(0.0, got), 7), why=why)
 
 
+def read_time(txt):
+    letters = len(re.sub(r'\s+', '', txt))
+    return max(N['text_hold'][0] + N['text_hold'][1] * len(words_of(txt)), letters / N['letters_per_s'])
+
+
 def row_span(d, k):
     row = d.plan[k]
     return float(row.get('t0', 0)), float(row.get('t1', row.get('t0', 0)))
@@ -753,8 +759,9 @@ def check_plan(d, r):
                 if sum(1 for w in lw if w in heard) < math.ceil(len(lw) / 2.0):
                     off += 1
                     r.flag(15, 'LABEL-OTHER-WORDS', f'the label "{lab}" uses words the voice does not say here', row=k, crit=9, cost=0)
-                if len(words_of(str(lab))) * N['text_hold'][1] + N['text_hold'][0] > (b - a) + 0.05 and not row.get('label_stays'):
-                    r.flag(10, 'LABEL-TOO-SHORT', f'the label "{lab}" needs {len(words_of(str(lab))) * N["text_hold"][1] + N["text_hold"][0]:.1f} s and the shot is {b - a:.1f} s', row=k, crit=9, cost=0)
+                need = read_time(str(lab))
+                if need > (b - a) + 0.05 and not row.get('label_stays'):
+                    r.flag(10, 'LABEL-TOO-SHORT', f'the label "{lab}" needs {need:.1f} s and the shot is {b - a:.1f} s', row=k, crit=9, cost=0)
                     got -= 0.5
         if nlab:
             got -= 2.0 * off / nlab
@@ -812,7 +819,7 @@ def check_probe_texts(d, r):
         if nw == 0:
             continue
         nblk += 1
-        need = N['text_hold'][0] + N['text_hold'][1] * nw
+        need = read_time(txt)
         if (b - a + step) < need - 0.11 and key[1] in ('label', 'headline', 'key', 'note'):
             short += 1
             r.flag(10, 'TEXT-TOO-SHORT', f'"{txt[:40]}" is on screen {b - a + step:.1f} s and needs {need:.1f} s', t=a, crit=9, cost=0)
