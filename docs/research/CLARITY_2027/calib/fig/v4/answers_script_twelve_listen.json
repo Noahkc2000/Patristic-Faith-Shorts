@@ -1,0 +1,44 @@
+{
+ "message": "Jesus killed the tree as a warning: the Temple looked good and full, but there was no real praying in it, like a tree with leaves and no fruit.",
+ "question": "It didn't really ask one out loud. In my head it was: why did Jesus kill a tree for having no fruit when it wasn't even fig season?",
+ "answer": "The tree was a warning about the Temple. It was all leaves and no fruit, and the Temple was full of people but nobody was praying.",
+ "answer_anchor": "The tree was a warning.",
+ "whys": [
+  {"id": "S1", "why": "It was covered in leaves but had nothing on it to eat.", "anchor": "This tree was all leaves… and nothing to eat."},
+  {"id": "S2", "why": "It already had all its leaves, and little early figs are supposed to come with the leaves.", "anchor": "Those leaves come with little early figs."},
+  {"id": "S3", "why": "Because they are the same thing. The tree has leaves and no fruit, the Temple has people and no prayer.", "anchor": "A Temple full of people, with no prayer."},
+  {"id": "S4", "why": "Because it was meant to be a place to pray and they made it a place for robbers. It didn't say what the robbers were doing.", "anchor": "but you have made it a den of robbers"},
+  {"id": "S5", "why": "They trusted the building instead of God.", "anchor": "trust the building instead of God, and it will fall"},
+  {"id": "S6", "why": "I think because it was like the tree, full of people but no prayer, and they didn't listen to the warning. It didn't really say it straight.", "anchor": "A Temple full of people, with no prayer."}
+ ],
+ "five": [
+  {"i": 1, "a": "A fig tree. It had loads of leaves but no fruit.", "anchor": "Jesus killed a tree for having no fruit."},
+  {"i": 2, "a": "He knocked over the tables and said they made it a den of robbers.", "anchor": "In the middle, Jesus overturns the Temple tables"},
+  {"i": 3, "a": "Because people trusted the building and not God.", "anchor": "trust the building instead of God, and it will fall"},
+  {"i": 4, "a": "They matched. Both looked full but the thing that mattered was missing.", "anchor": "A tree full of leaves, with no fruit."},
+  {"i": 5, "a": "As a warning about what would happen to the Temple.", "anchor": "The tree was a warning."}
+ ],
+ "compared": [
+  {"what": "The tree was compared to the Temple", "showed": "that the Temple looked good from outside but had no prayer in it", "anchor": "A Temple full of people, with no prayer."},
+  {"what": "The leaves were compared to a promise", "showed": "that leaves mean there should be figs to eat", "anchor": "The leaves were a promise."},
+  {"what": "The Temple was compared to a den of robbers", "showed": "that people were using it for bad stuff, not praying", "anchor": "but you have made it a den of robbers"}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who killed the tree and turned over the tables; it didn't say who he is"},
+  {"name": "Mark", "is": "the person who wrote the story, I think"},
+  {"name": "Jeremiah", "is": "somebody from an older time who warned the Temple of his day and wrote about figs"}
+ ],
+ "lost": [
+  {"line": "\"Den of robbers\" was Jeremiah's line, to the Temple of his day", "why": "I didn't know who Jeremiah was, and suddenly there was another Temple from another time"},
+  {"line": "And that Temple burned. By morning, the tree was dead from the roots.", "why": "it jumped from the old Temple back to the tree and then to a Temple again, so I had to think which one"}
+ ],
+ "left": [
+  {"q": "Who is Mark?", "after": "Mark admits it wasn't even fig season."},
+  {"q": "What were the robbers doing in the Temple?", "after": "but you have made it a den of robbers"},
+  {"q": "Who knocked the Temple down?", "after": "Within forty years, the Temple fell."}
+ ],
+ "unknown": ["Jeremiah", "den", "overturns", "withered"],
+ "repeat": "The tree was full of leaves with no fruit, and the Temple was full of people with no prayer.",
+ "repeat_anchor": "A Temple full of people, with no prayer.",
+ "swipe": "\"Den of robbers\" was Jeremiah's line, to the Temple of his day"
+}

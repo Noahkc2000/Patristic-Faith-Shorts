@@ -1,0 +1,44 @@
+{
+ "message": "Santa comes at night because the man he started as, Nicholas, gave his gifts in secret so only God would see.",
+ "question": "Why does Santa only come at night, and how did he get caught?",
+ "answer": "He came at night so that nobody but God would see him giving.",
+ "answer_anchor": "He came at night so only God would see.",
+ "whys": [
+  {"id": "S1", "why": "He'd lost all his money.", "anchor": "His gold is gone."},
+  {"id": "S2", "why": "To help the family next door, so the daughters wouldn't be sold. It paid for a wedding.", "anchor": "It pays for a wedding. One daughter is safe."},
+  {"id": "S3", "why": "She got married instead of being sold, because the bag of gold paid for the wedding.", "anchor": "It pays for a wedding."},
+  {"id": "S4", "why": "The father wanted to see who was bringing the gold. He'd asked God to show him the angel.", "anchor": "But now he begs God: show me your angel."},
+  {"id": "S5", "why": "No reason given. I guess the father had dropped to the ground in front of him, but it didn't say.", "anchor": "But Nicholas pulls him to his feet."},
+  {"id": "S6", "why": "He wanted only God to know about it.", "anchor": "He came at night so only God would see."}
+ ],
+ "five": [
+  {"i": 1, "a": "Nicholas, the young man next door.", "anchor": "It's the young man next door, giving away his inheritance."},
+  {"i": 2, "a": "The first one was safe and got a wedding. Two more bags came, so I suppose the others were fine too, but it didn't say.", "anchor": "One daughter is safe."},
+  {"i": 3, "a": "The father wanted to catch whoever was throwing the gold.", "anchor": "So night after night, he stays awake."},
+  {"i": 4, "a": "Nicholas is who Santa was in the old legend.", "anchor": "In the old legend, he's still called Nicholas."},
+  {"i": 5, "a": "So only God would see him giving.", "anchor": "He came at night so only God would see."}
+ ],
+ "compared": [
+  {"what": "Santa was compared to Nicholas", "showed": "that they're the same person, and the coming at night started with him", "anchor": "In the old legend, he's still called Nicholas."},
+  {"what": "The secret giver was compared to an angel", "showed": "that the father thought the gold came from heaven, but it was just the neighbour", "anchor": "But now he begs God: show me your angel."}
+ ],
+ "who": [
+  {"name": "Santa", "is": "the one who comes at night, called Nicholas in the old legend"},
+  {"name": "Nicholas", "is": "a young man who gave away his inheritance by throwing gold through the neighbour's window"},
+  {"name": "the father", "is": "the man next door who lost his gold and was about to sell his three daughters"},
+  {"name": "the three daughters", "is": "the girls who were about to be sold"}
+ ],
+ "lost": [
+  {"line": "He runs. He catches him.", "why": "too many 'he's, it took me a second to know who was chasing who"},
+  {"line": "But Nicholas pulls him to his feet.", "why": "I didn't hear that anyone was on the ground"}
+ ],
+ "left": [
+  {"q": "What happened to the other two daughters?", "after": "The third bag hits the floor."},
+  {"q": "Sell them to who, and for what?", "after": "a father is about to sell his three daughters"},
+  {"q": "How did Nicholas turn into Santa?", "after": "In the old legend, he's still called Nicholas."}
+ ],
+ "unknown": [],
+ "repeat": "Santa comes at night because the real one didn't want anybody but God to see him giving.",
+ "repeat_anchor": "He came at night so only God would see.",
+ "swipe": ""
+}

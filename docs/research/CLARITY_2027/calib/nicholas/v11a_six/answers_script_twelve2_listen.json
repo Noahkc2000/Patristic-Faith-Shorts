@@ -1,0 +1,40 @@
+{
+ "message": "Santa comes at night because the real guy, Nicholas, gave gold in secret and didn't want anyone but God to know.",
+ "question": "Why does Santa only come at night?",
+ "answer": "So only God will see what he gives.",
+ "answer_anchor": "Santa comes at night so only God will see.",
+ "whys": [
+  {"id": "S1", "why": "Because he lost everything, so I guess he needed money.", "anchor": "a father next door to him has lost everything"},
+  {"id": "S2", "why": "To help the daughters so they wouldn't get sold. He was rich so he could.", "anchor": "But young Nicholas is rich."},
+  {"id": "S3", "why": "She was safe, she wasn't going to be sold any more, because of the bag of gold.", "anchor": "Now one daughter is safe."},
+  {"id": "S4", "why": "The father wanted to find out who was throwing the gold so he could thank him.", "anchor": "But the father has to know who to thank."},
+  {"id": "S5", "why": "Because the father got down at Nicholas's feet to say thank you.", "anchor": "The father falls at his feet in thanks."},
+  {"id": "S6", "why": "Because Nicholas wanted only God to see it. It says that about Santa but I think it's the same guy.", "anchor": "Santa comes at night so only God will see."}
+ ],
+ "five": [
+  {"i": 1, "a": "Nicholas, the rich young man who lived next door.", "anchor": "It's Nicholas, the young man next door."},
+  {"i": 2, "a": "Good I think. The first two got a bag each and were safe, and then a third bag came, so probably the third one too. It didn't say it about the third.", "anchor": "Now one daughter is safe."},
+  {"i": 3, "a": "The father did, to catch who was throwing the gold and thank him.", "anchor": "But the father has to know who to thank."},
+  {"i": 4, "a": "Santa Claus is really Saint Nicholas, it's the same name.", "anchor": "Santa Claus means Saint Nicholas."},
+  {"i": 5, "a": "So that nobody sees him, only God.", "anchor": "Santa comes at night so only God will see."}
+ ],
+ "compared": [
+  {"what": "Santa was compared to Nicholas", "showed": "that Santa comes at night because Nicholas gave his gold at night in secret", "anchor": "Santa Claus means Saint Nicholas."}
+ ],
+ "who": [
+  {"name": "Santa Claus", "is": "the one who comes at night, his name means Saint Nicholas"},
+  {"name": "Nicholas", "is": "a rich young man who threw gold through his neighbour's window"},
+  {"name": "the father", "is": "the man next door who lost everything and had three daughters"},
+  {"name": "God", "is": "the only one who is supposed to see the giving"}
+ ],
+ "lost": [],
+ "left": [
+  {"q": "Who was he going to sell them to?", "after": "He's about to sell his three daughters."},
+  {"q": "How does a bag of gold make her safe?", "after": "Now one daughter is safe."},
+  {"q": "If he promised to tell no one, how do we know about it?", "after": "And makes him promise: tell no one."}
+ ],
+ "unknown": [],
+ "repeat": "Santa comes at night so only God will see.",
+ "repeat_anchor": "Santa comes at night so only God will see.",
+ "swipe": ""
+}

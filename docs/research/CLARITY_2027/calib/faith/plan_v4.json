@@ -1,0 +1,809 @@
+[
+ {
+  "id": "B01",
+  "t0": 0.12,
+  "t1": 4.41,
+  "line": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
+  "picture": "FINAL VIDEO. A lit Bible page, close. A fingertip covers one word; the words 'by faith alone' are highlighted. At 3 s the camera is closer and the finger has moved: the word 'not' is seen, in red.",
+  "labels": [
+   "WHY ISN'T FAITH ALONE ENOUGH?"
+  ],
+  "says": [
+   [
+    "faith alone"
+   ],
+   [
+    "bible",
+    "page"
+   ],
+   [
+    "not"
+   ]
+  ],
+  "shows": [
+   "a Bible page",
+   "the words faith alone, highlighted",
+   "a finger that uncovers the word not"
+  ],
+  "new": [
+   "the verse"
+  ],
+  "people": [],
+  "place": "a desk with an open Bible",
+  "when": "today",
+  "device": "",
+  "hold": false
+ },
+ {
+  "id": "B02",
+  "t0": 4.86,
+  "t1": 9.09,
+  "line": "James wrote: \"justified by works and not by faith alone.\"",
+  "picture": "The same page from further back. The sentence lights up word by word: 'a person is justified by works and not by faith alone'. A hand rests at the corner.",
+  "labels": [
+   "JAMES 2:24 · ESV"
+  ],
+  "says": [
+   [
+    "james"
+   ],
+   [
+    "justified"
+   ],
+   [
+    "works"
+   ]
+  ],
+  "shows": [
+   "the Bible page",
+   "the label James 2:24",
+   "the sentence: justified by works and not by faith alone"
+  ],
+  "new": [
+   "James"
+  ],
+  "people": [],
+  "place": "a desk with an open Bible",
+  "when": "today",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B03",
+  "t0": 9.54,
+  "t1": 12.69,
+  "line": "But many Christians hear the opposite. Just believe.",
+  "picture": "A city street today. A young woman with a ponytail holds an open HOLY BIBLE to her chest; people stand behind her. Then her page, close: her thumb covers the word 'not', so the page reads 'by faith alone'.",
+  "labels": [],
+  "says": [
+   [
+    "christians",
+    "christian"
+   ],
+   [
+    "opposite"
+   ]
+  ],
+  "shows": [
+   "a Christian woman holding a Holy Bible in a street",
+   "other people behind her",
+   "her thumb hides the word not, so her page reads the opposite: by faith alone"
+  ],
+  "new": [
+   "the reader"
+  ],
+  "people": [
+   "the reader"
+  ],
+  "place": "a city street",
+  "when": "today",
+  "device": "the same verse is in her hands; the voice says many Christians",
+  "hold": false
+ },
+ {
+  "id": "B04",
+  "t0": 13.14,
+  "t1": 15.36,
+  "line": "So where did \"faith alone\" come from?",
+  "picture": "The same woman, closer. She looks down at her Bible and frowns, puzzled.",
+  "labels": [],
+  "says": [
+   [
+    "faith alone"
+   ]
+  ],
+  "shows": [
+   "the woman with the Bible, puzzled"
+  ],
+  "new": [],
+  "people": [
+   "the reader"
+  ],
+  "place": "a city street",
+  "when": "today",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B05",
+  "t0": 15.81,
+  "t1": 21.35,
+  "line": "In 1522, a monk named Martin Luther was translating the New Testament into German.",
+  "picture": "A hand opens a history book: a real painted portrait with the printed caption MARTIN LUTHER, PAINTED 1528. Then a room: a bearded man in a dark coat writes with a quill at a desk, an open book beside him.",
+  "labels": [
+   "tag: MARTIN LUTHER · PAINTED 1528",
+   "tag: LUTHER IN HIDING, 1522"
+  ],
+  "says": [
+   [
+    "martin luther",
+    "luther"
+   ],
+   [
+    "monk"
+   ],
+   [
+    "translating",
+    "writing"
+   ]
+  ],
+  "shows": [
+   "a portrait of Martin Luther in a book",
+   "Luther writing with a quill at a desk",
+   "the label Luther in hiding, 1522"
+  ],
+  "new": [
+   "Luther"
+  ],
+  "people": [
+   "Luther"
+  ],
+  "place": "a book page, then Luther's room",
+  "when": "1522",
+  "device": "a hand opens a book to his portrait; the label gives the year",
+  "hold": false
+ },
+ {
+  "id": "B06",
+  "t0": 21.8,
+  "t1": 24.72,
+  "line": "He'd once carried \"an extremely troubled conscience\".",
+  "picture": "Night, cold blue light. The same man seen from BEHIND, sitting on a chair at a dark window with one candle. His face is not seen. A label: LUTHER, LOOKING BACK IN 1545 (draft 4).",
+  "labels": [
+   "tag: LUTHER, LOOKING BACK IN 1545"
+  ],
+  "says": [
+   [
+    "troubled",
+    "conscience"
+   ]
+  ],
+  "shows": [
+   "a man seen from behind at a night window",
+   "a candle"
+  ],
+  "new": [
+   "conscience"
+  ],
+  "people": [
+   "Luther"
+  ],
+  "place": "Luther's room at night",
+  "when": "earlier in his life",
+  "device": "the voice says once; the light turns from warm to cold blue",
+  "hold": true
+ },
+ {
+  "id": "B07",
+  "t0": 25.17,
+  "t1": 27.95,
+  "line": "He was never sure he'd done enough to be right with God.",
+  "picture": "The man in profile, bent forward on his chair. A large dark shadow of himself stands on the wall above him.",
+  "labels": [],
+  "says": [
+   [
+    "never sure",
+    "unsure",
+    "doubt"
+   ]
+  ],
+  "shows": [
+   "the man sits bent",
+   "a large dark shadow of himself on the wall over him"
+  ],
+  "new": [],
+  "people": [
+   "Luther"
+  ],
+  "place": "Luther's room at night",
+  "when": "earlier in his life",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B08",
+  "t0": 28.4,
+  "t1": 32.23,
+  "line": "Then he reached Paul's line: we're \"justified by faith\".",
+  "picture": "Warm light again. A page of text; the man's finger moves down to two lines of Greek. A white card above gives the verse in English, with JUSTIFIED BY FAITH large and highlighted.",
+  "labels": [
+   "ROMANS 3:28 (ESV)",
+   "verse: For we hold that one is JUSTIFIED BY FAITH apart from works of the law."
+  ],
+  "says": [
+   [
+    "paul"
+   ],
+   [
+    "line",
+    "verse"
+   ],
+   [
+    "justified by faith"
+   ]
+  ],
+  "shows": [
+   "a finger on a line of Greek",
+   "a card with the verse Romans 3:28: justified by faith"
+  ],
+  "new": [
+   "Paul"
+  ],
+  "people": [],
+  "place": "Luther's desk",
+  "when": "1522",
+  "device": "the voice says Then he reached; the warm light of the desk returns",
+  "hold": true
+ },
+ {
+  "id": "B09",
+  "t0": 32.68,
+  "t1": 35.52,
+  "line": "He wrote in one extra word. Alone.",
+  "picture": "A slip of paper on the desk with THROUGH FAITH written on it (the German small beneath). A hand with a quill writes one more word above it, letter by letter: ALONE.",
+  "labels": [],
+  "says": [
+   [
+    "wrote",
+    "writes"
+   ],
+   [
+    "word"
+   ],
+   [
+    "alone"
+   ]
+  ],
+  "shows": [
+   "a hand with a quill writes the word ALONE above THROUGH FAITH"
+  ],
+  "new": [
+   "the added word"
+  ],
+  "people": [],
+  "place": "Luther's desk",
+  "when": "1522",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B10",
+  "t0": 35.97,
+  "t1": 39.23,
+  "line": "Paul's Greek doesn't have it there, and Luther said so himself.",
+  "picture": "A dark page of old German print with one phrase circled. Two cards over it. Card one: LUTHER'S GERMAN, 1522: ALONE THROUGH FAITH. Card two: PAUL'S GREEK · ROMANS 3:28: an EMPTY dashed box, then BY FAITH with the Greek word. Then a third small card: LUTHER, OPEN LETTER ON TRANSLATING, 1530.",
+  "labels": [
+   "source: LUTHER'S GERMAN, 1522",
+   "verse: ALONE THROUGH FAITH",
+   "source: PAUL'S GREEK · ROMANS 3:28",
+   "verse: BY FAITH",
+   "source: LUTHER, OPEN LETTER ON TRANSLATING, 1530"
+  ],
+  "says": [
+   [
+    "greek"
+   ],
+   [
+    "doesn't have",
+    "empty",
+    "missing"
+   ],
+   [
+    "luther said",
+    "letter"
+   ]
+  ],
+  "shows": [
+   "Luther's German card with the word ALONE",
+   "Paul's Greek card with an empty box where ALONE would be",
+   "Luther's open letter of 1530"
+  ],
+  "new": [
+   "the comparison of the two cards"
+  ],
+  "people": [],
+  "place": "two cards over an old printed page",
+  "when": "1522 and 1530",
+  "device": "the cards carry their own names and years",
+  "hold": true
+ },
+ {
+  "id": "B11",
+  "t0": 39.68,
+  "t1": 42.03,
+  "line": "Was Paul against James, then? No.",
+  "picture": "A wooden desk seen from above. Two paper name tags lie apart: PAUL and JAMES. A hand points at the gap between them.",
+  "labels": [
+   "PAUL",
+   "JAMES"
+  ],
+  "says": [
+   [
+    "paul"
+   ],
+   [
+    "james"
+   ],
+   [
+    "against"
+   ]
+  ],
+  "shows": [
+   "two paper name tags, PAUL and JAMES, lying apart",
+   "a finger points between them"
+  ],
+  "new": [],
+  "people": [],
+  "place": "a desk seen from above",
+  "when": "today",
+  "device": "the two names are written on the tags",
+  "hold": true
+ },
+ {
+  "id": "B12",
+  "t0": 42.48,
+  "t1": 45.2,
+  "line": "Paul's point is that nobody earns God's gift.",
+  "picture": "Two empty open hands in green sleeves, held up. A wrapped cloth bundle comes down into them from above.",
+  "labels": [
+   "A GIFT. NOT EARNED.",
+   "EPHESIANS 2:8-9"
+  ],
+  "says": [
+   [
+    "gift"
+   ],
+   [
+    "earns",
+    "earned"
+   ]
+  ],
+  "shows": [
+   "empty open hands",
+   "a wrapped gift is put into them from above",
+   "the label: a gift, not earned"
+  ],
+  "new": [
+   "the gift"
+  ],
+  "people": [],
+  "place": "open hands in window light",
+  "when": "today",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B13",
+  "t0": 45.65,
+  "t1": 49.23,
+  "line": "In his very next line, he says God made us for good works.",
+  "picture": "The same hands. The cloth has opened: it holds flat loaves of bread. Other hands, of other people, reach in from both sides and each takes a loaf.",
+  "labels": [
+   "EPHESIANS 2:10",
+   "MADE FOR GOOD WORKS"
+  ],
+  "says": [
+   [
+    "next line",
+    "next verse"
+   ],
+   [
+    "good works"
+   ]
+  ],
+  "shows": [
+   "the gift is bread",
+   "the hands give the loaves away to other hands",
+   "the label Ephesians 2:10, the next verse: made for good works"
+  ],
+  "new": [
+   "giving the bread away"
+  ],
+  "people": [],
+  "place": "open hands in window light",
+  "when": "today",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B14",
+  "t0": 49.68,
+  "t1": 51.76,
+  "line": "James agrees. He gives a picture.",
+  "picture": "The desk from above again. Two hands slide the tags PAUL and JAMES together until they touch. Then one hand lifts the JAMES tag.",
+  "labels": [
+   "PAUL",
+   "JAMES"
+  ],
+  "says": [
+   [
+    "james"
+   ],
+   [
+    "agrees",
+    "together"
+   ]
+  ],
+  "shows": [
+   "two hands slide the tags PAUL and JAMES together, side by side"
+  ],
+  "new": [],
+  "people": [],
+  "place": "a desk seen from above",
+  "when": "today",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B15",
+  "t0": 52.21,
+  "t1": 55.41,
+  "line": "A hungry man knocks at your door on a cold, wet night.",
+  "picture": "Night, heavy rain, a stone house in Bible times. A thin man in a ragged brown cloak, one hand on his stomach, knocks at a wooden door; light shows under it. Then the door has opened and we see him close, wet, from inside.",
+  "labels": [],
+  "says": [
+   [
+    "hungry man",
+    "man"
+   ],
+   [
+    "knocks",
+    "door"
+   ],
+   [
+    "wet",
+    "rain",
+    "night"
+   ]
+  ],
+  "shows": [
+   "a ragged man with a hand on his stomach knocks at a door",
+   "night and rain",
+   "the door opens on him"
+  ],
+  "new": [
+   "the hungry man"
+  ],
+  "people": [
+   "the hungry man"
+  ],
+  "place": "a house door in Bible times",
+  "when": "a night in James's picture",
+  "device": "the voice says He gives a picture; the JAMES tag is lifted away just before",
+  "hold": false
+ },
+ {
+  "id": "B16",
+  "t0": 55.86,
+  "t1": 57.62,
+  "line": "You wish him well, and shut the door.",
+  "picture": "Inside the warm house. A man in blue speaks kindly to the wet man in the doorway, a hand out to him. Bread and a lit lamp are on his table. Then the door is shut and the man in blue stands with his hand still out toward it.",
+  "labels": [],
+  "says": [
+   [
+    "wish",
+    "kindly"
+   ],
+   [
+    "shut",
+    "door"
+   ]
+  ],
+  "shows": [
+   "the man of the house speaks kindly to him",
+   "bread and a lamp on his table",
+   "then the door is shut"
+  ],
+  "new": [
+   "the man of the house"
+  ],
+  "people": [
+   "the man of the house"
+  ],
+  "place": "inside the house",
+  "when": "a night in James's picture",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B17",
+  "t0": 58.07,
+  "t1": 58.91,
+  "line": "\"What good is that?\"",
+  "picture": "Outside again. The hungry man stands alone in the rain in front of the shut door, arms folded over his stomach.",
+  "labels": [
+   "JAMES 2:16"
+  ],
+  "says": [
+   [
+    "door"
+   ]
+  ],
+  "shows": [
+   "the hungry man left outside the shut door in the rain"
+  ],
+  "new": [],
+  "people": [
+   "the hungry man"
+  ],
+  "place": "a house door in Bible times",
+  "when": "a night in James's picture",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B18",
+  "t0": 59.36,
+  "t1": 63.85,
+  "line": "Believing isn't enough: even the demons believe, and they shudder.",
+  "picture": "First the man in the rain, further off. Then a dark empty place: three black winged, horned shapes, seen only as shadows, shrink back and shake under one broad beam of light from above.",
+  "labels": [
+   "JAMES 2:19"
+  ],
+  "says": [
+   [
+    "demons"
+   ],
+   [
+    "shudder",
+    "shake"
+   ]
+  ],
+  "shows": [
+   "three dark winged demons, as shadows",
+   "they shrink back and shake under a beam of light from above"
+  ],
+  "new": [
+   "the demons"
+  ],
+  "people": [],
+  "place": "a dark place under a beam of light",
+  "when": "no time",
+  "device": "the label James 2:19; the voice says even the demons",
+  "hold": true
+ },
+ {
+  "id": "B19",
+  "t0": 64.3,
+  "t1": 70.51,
+  "line": "Around 390, John Chrysostom preached it: faith alone isn't \"sufficient to salvation\".",
+  "picture": "A warm church with arches and hanging lamps. A balding man with a short beard, in a bishop's plain robe, speaks from beside a book stand to people who stand listening, seen from behind. Then he is seen closer, one hand open.",
+  "labels": [
+   "tag: JOHN CHRYSOSTOM",
+   "tag: PREACHER IN ANTIOCH, ABOUT 390"
+  ],
+  "says": [
+   [
+    "john chrysostom",
+    "chrysostom"
+   ],
+   [
+    "preached",
+    "preacher"
+   ],
+   [
+    "390"
+   ]
+  ],
+  "shows": [
+   "a preacher speaks to people in a church",
+   "the label John Chrysostom, preacher in Antioch, about 390"
+  ],
+  "new": [
+   "Chrysostom"
+  ],
+  "people": [
+   "Chrysostom"
+  ],
+  "place": "a church in Antioch",
+  "when": "about 390",
+  "device": "the label gives his name, the place and the year",
+  "hold": false
+ },
+ {
+  "id": "B20",
+  "t0": 70.96,
+  "t1": 74.87,
+  "line": "Even Luther wrote this. Real faith never stops doing good.",
+  "picture": "A desk. A hand holds a page flat while another hand writes on it with a quill. A white card above gives the sentence in English: 'It is impossible that faith ever stop doing good.'",
+  "labels": [
+   "source: LUTHER, PREFACE TO ROMANS",
+   "verse: It is impossible that faith ever stop doing good."
+  ],
+  "says": [
+   [
+    "luther"
+   ],
+   [
+    "wrote",
+    "writes"
+   ],
+   [
+    "doing good"
+   ]
+  ],
+  "shows": [
+   "a hand writes with a quill",
+   "the label Luther, Preface to Romans",
+   "the card: it is impossible that faith ever stop doing good"
+  ],
+  "new": [],
+  "people": [],
+  "place": "Luther's desk",
+  "when": "1522",
+  "device": "the label names Luther and his book",
+  "hold": true
+ },
+ {
+  "id": "B21",
+  "t0": 75.47,
+  "t1": 78.95,
+  "line": "On the last day, Jesus tells us plainly what He'll be looking for.",
+  "picture": "A wide field under a grey sky. A great crowd of people of every age stands with their backs to us, looking up; the woman with the ponytail is among them. The clouds part and broad light pours down.",
+  "labels": [],
+  "says": [
+   [
+    "last day"
+   ],
+   [
+    "jesus"
+   ],
+   [
+    "looking"
+   ]
+  ],
+  "shows": [
+   "a great crowd stands looking up",
+   "the clouds open and broad light pours down"
+  ],
+  "new": [
+   "the last day"
+  ],
+  "people": [
+   "the reader"
+  ],
+  "place": "an open field under the sky",
+  "when": "the last day",
+  "device": "the voice says On the last day; the sky opens",
+  "hold": false
+ },
+ {
+  "id": "B22",
+  "t0": 79.4,
+  "t1": 81.64,
+  "line": "\"I was hungry and you gave Me food.\"",
+  "picture": "The same house door at night in the rain, now OPEN and lit. The man in blue stands in the doorway and puts a loaf of bread into the hungry man's hands.",
+  "labels": [
+   "MATTHEW 25:35"
+  ],
+  "says": [
+   [
+    "hungry"
+   ],
+   [
+    "gave",
+    "food"
+   ]
+  ],
+  "shows": [
+   "the man of the house gives the hungry man a loaf of bread, food, at the open door"
+  ],
+  "new": [],
+  "people": [
+   "the hungry man",
+   "the man of the house"
+  ],
+  "place": "a house door in Bible times",
+  "when": "a night in James's picture",
+  "device": "the same door and the same two men; the label Matthew 25:35",
+  "hold": true
+ },
+ {
+  "id": "B23",
+  "t0": 82.09,
+  "t1": 87.17,
+  "line": "So faith matters. But faith alone, behind a shut door, isn't alive.",
+  "picture": "The slip of paper with the one word FAITH, lit warm. Then the slip with ALONE above THROUGH FAITH: the word ALONE crumbles. Then the hungry man sits slumped against the wall beside the SHUT door in the rain.",
+  "labels": [],
+  "says": [
+   [
+    "faith"
+   ],
+   [
+    "alone"
+   ],
+   [
+    "shut door",
+    "door"
+   ]
+  ],
+  "shows": [
+   "the word FAITH on paper, lit",
+   "the word ALONE crumbling",
+   "the hungry man slumped outside the shut door in the rain"
+  ],
+  "new": [],
+  "people": [
+   "the hungry man"
+  ],
+  "place": "Luther's slip, then the house door",
+  "when": "a night in James's picture",
+  "device": "the slip is the one Luther wrote on; the door is the same door",
+  "hold": false
+ },
+ {
+  "id": "B24",
+  "t0": 87.62,
+  "t1": 90.92,
+  "line": "Faith that does nothing is a body that doesn't breathe.",
+  "picture": "Inside the house, warm light. The man in blue and the hungry man sit at the table and share the bread; both eat (draft 4).",
+  "labels": [],
+  "says": [
+   [
+    "nothing",
+    "still"
+   ],
+   [
+    "breathe"
+   ]
+  ],
+  "shows": [
+   "two living men sharing bread in warm light"
+  ],
+  "new": [],
+  "people": [
+   "the man of the house",
+   "the hungry man"
+  ],
+  "place": "inside the house",
+  "when": "a night in James's picture",
+  "device": "",
+  "hold": true,
+  "against": "the answer line says a faith that does NOTHING is dead; the picture shows two living men sharing bread"
+ },
+ {
+  "id": "B25",
+  "t0": 91.37,
+  "t1": 92.09,
+  "line": "Which is why",
+  "picture": "The Bible page of the first second again, with the word 'not' now plain to see before 'by faith alone'.",
+  "labels": [
+   "WHY ISN'T FAITH ALONE ENOUGH?"
+  ],
+  "says": [
+   [
+    "faith alone",
+    "page"
+   ]
+  ],
+  "shows": [
+   "the Bible page: not by faith alone"
+  ],
+  "new": [],
+  "people": [],
+  "place": "a desk with an open Bible",
+  "when": "today",
+  "device": "the same page as the first second",
+  "hold": true
+ }
+]

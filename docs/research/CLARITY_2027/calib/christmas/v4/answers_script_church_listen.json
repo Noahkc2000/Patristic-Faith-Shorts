@@ -1,0 +1,43 @@
+{
+ "message": "Christmas wasn't taken from a pagan feast; Christians got December 25 by counting nine months from the day they believed Jesus died.",
+ "question": "Was Christmas stolen from pagans?",
+ "answer": "No. The oldest reason Christians gave for the date was the cross, not a pagan feast.",
+ "answer_anchor": "The oldest reason Christians gave wasn't a pagan feast. It was the cross.",
+ "whys": [
+  {"id": "S1", "why": "Because of Saturnalia and the sun god's feast, which people connect with December 25.", "anchor": "Saturnalia. The sun god. December twenty-fifth."},
+  {"id": "S2", "why": "Saturnalia was already over by December 23, so the date doesn't match.", "anchor": "Saturnalia ended on December twenty-third."},
+  {"id": "S3", "why": "The first clear record of it is only from 354, in a calendar that also has Christ's birth that day, and Christians were counting long before.", "anchor": "Its first clear record comes from the year 354."},
+  {"id": "S4", "why": "Many believed righteous people die on the same day their life began.", "anchor": "Many believed the righteous die on the day their life began."},
+  {"id": "S5", "why": "To go nine months on from March 25, when His life began, and land on December 25. I took it as the nine months before a birth, it didn't say so.", "anchor": "Now count nine months on the calendar."},
+  {"id": "S6", "why": "The cross. They dated His death to March 25, said His life began that same day, and nine months later is December 25.", "anchor": "Tertullian dated Jesus' death to March twenty-fifth"},
+  {"id": "S7", "why": "When we forget whose birthday it is.", "anchor": "When we forget whose birthday it is."}
+ ],
+ "five": [
+  {"i": 1, "a": "Saturnalia and the sun god's feast.", "anchor": "Saturnalia. The sun god. December twenty-fifth."},
+  {"i": 2, "a": "Nine months, from March 25.", "anchor": "Now count nine months on the calendar."},
+  {"i": 3, "a": "They believed the righteous die on the day their life began.", "anchor": "Many believed the righteous die on the day their life began."},
+  {"i": 4, "a": "The day He died, March 25, was taken as the day His life began too, and nine months from there is Christmas.", "anchor": "So His life began on that same day."},
+  {"i": 5, "a": "No. The oldest reason they gave was the cross, and the pagan feasts don't fit: one ended the 23rd and the other is only clearly recorded in 354.", "anchor": "The oldest reason Christians gave wasn't a pagan feast."}
+ ],
+ "compared": [
+  {"what": "The date of the sun god's first record, 354, was set against Tertullian around 200", "showed": "The Christians were counting long before that feast shows up clearly", "anchor": "But Christians had been counting long before that."},
+  {"what": "The day Jesus died was matched to the day His life began", "showed": "How they got a starting day to count from", "anchor": "So His life began on that same day."}
+ ],
+ "who": [
+  {"name": "Saturnalia", "is": "a pagan feast that ended December 23"},
+  {"name": "The sun god", "is": "a pagan god with a December feast; no name given"},
+  {"name": "Tertullian", "is": "someone around the year 200 who dated Jesus' death to March 25; it didn't say who he was"},
+  {"name": "Jesus", "is": "the one whose birth and death are being dated"}
+ ],
+ "lost": [
+  {"line": "Many believed the righteous die on the day their life began.", "why": "I had to think whether 'life began' meant born or conceived. It only made sense when it said nine months."}
+ ],
+ "left": [
+  {"q": "Why would anybody believe the righteous die on the day their life began?", "after": "Many believed the righteous die on the day their life began."},
+  {"q": "Did Tertullian himself say December 25, or did somebody else do the counting?", "after": "Now count nine months on the calendar."}
+ ],
+ "unknown": ["Tertullian"],
+ "repeat": "The oldest reason Christians gave for December 25 wasn't a pagan feast, it was the cross.",
+ "repeat_anchor": "The oldest reason Christians gave wasn't a pagan feast.",
+ "swipe": ""
+}

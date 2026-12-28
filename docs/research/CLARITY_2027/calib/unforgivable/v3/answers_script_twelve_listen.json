@@ -1,0 +1,45 @@
+{
+ "message": "The one sin God won't forgive is saying God's good work is evil, and if you're scared you did it you're probably not like the men who did.",
+ "question": "What is the one sin God will never forgive, and have I done it?",
+ "answer": "Calling God's work evil, like those men did when they said the devil healed the man.",
+ "answer_anchor": "That's the sin: calling God's work evil.",
+ "whys": [
+  {"id": "S1", "why": "No reason given when they said it. At the end it says they were sure Jesus was evil, so maybe that.", "anchor": "They were certain Jesus was evil."},
+  {"id": "S2", "why": "They saw God's Spirit free a man and they said it was the devil's.", "anchor": "They saw God's Spirit free a man... and called it the devil's."},
+  {"id": "S3", "why": "Because if you call the healer evil you won't ever go to him to get healed.", "anchor": "call the Healer evil, and you'll never come to be healed"},
+  {"id": "S4", "why": "Because they were totally sure Jesus was evil, so they didn't think they did anything wrong.", "anchor": "They were certain Jesus was evil."},
+  {"id": "S5", "why": "I think no, because the men who got warned weren't afraid at all. But it didn't really say it straight out.", "anchor": "The men Jesus warned weren't afraid at all."},
+  {"id": "S6", "why": "They got forgiven, because every sin can be forgiven, even words against Jesus.", "anchor": "Every sin can be forgiven, Jesus says, even words against Him."}
+ ],
+ "five": [
+  {"i": 1, "a": "The Pharisees.", "anchor": "But the Pharisees say: He does this by Satan's power."},
+  {"i": 2, "a": "He made the demon go out, and then the man could see and talk.", "anchor": "Jesus drives the demon out. The man sees. He speaks."},
+  {"i": 3, "a": "They were sure Jesus was evil.", "anchor": "They were certain Jesus was evil."},
+  {"i": 4, "a": "That people who said bad things about Jesus still got forgiven.", "anchor": "Peter denied Him with curses. Forgiven. Paul, a blasphemer. Forgiven."},
+  {"i": 5, "a": "Saying that what God does is evil, like it's from the devil.", "anchor": "That's the sin: calling God's work evil."}
+ ],
+ "compared": [
+  {"what": "People who are afraid they did it were compared to the men Jesus warned", "showed": "that the men who really were in trouble weren't scared, so being scared means you're different from them", "anchor": "The men Jesus warned weren't afraid at all."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who drove the demon out and said which sin is never forgiven"},
+  {"name": "the Pharisees", "is": "the men who said Jesus used Satan's power. It didn't say who they are"},
+  {"name": "Satan", "is": "the devil, I think. It didn't explain"},
+  {"name": "the Holy Spirit", "is": "God's Spirit, that freed the man"},
+  {"name": "Peter", "is": "someone who denied Jesus with curses and got forgiven"},
+  {"name": "Paul", "is": "a blasphemer who got forgiven"}
+ ],
+ "lost": [
+  {"line": "But blasphemy against the Holy Spirit... never.", "why": "I didn't know what blasphemy is, and I only got it later when it said calling God's work evil"},
+  {"line": "Peter denied Him with curses.", "why": "It went really fast and I don't know who Peter and Paul are or what he denied"}
+ ],
+ "left": [
+  {"q": "So if I'm afraid, does that mean I didn't do it? It never just says so.", "after": "They were certain Jesus was evil."},
+  {"q": "What if those men changed their minds later, could they be forgiven?", "after": "you'll never come to be healed"},
+  {"q": "What bad thing did Paul say?", "after": "Paul, a blasphemer."}
+ ],
+ "unknown": ["blasphemy", "blasphemer", "Pharisees", "unclean spirit", "mute", "possessed"],
+ "repeat": "The one sin God won't forgive is calling God's work evil.",
+ "repeat_anchor": "That's the sin: calling God's work evil.",
+ "swipe": ""
+}

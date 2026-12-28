@@ -1,0 +1,39 @@
+{
+ "message": "Jesus made far too much wine on purpose, as a sign that the day God had promised to come and rescue his people was here.",
+ "question": "Why did Jesus make far too much wine?",
+ "answer": "Because it was promised that when God came to rescue his people the hills would flow with wine, and with Jesus that day had come.",
+ "answer_anchor": "With Jesus, that day had come.",
+ "whys": [
+  {"id": "S1", "why": "The wine ran out at a wedding.", "anchor": "When the wine ran out, His mother told Him"},
+  {"id": "S2", "why": "Because the wine had run out, and the water they put in the jars came out as wine.", "anchor": "The servants drew out wine."},
+  {"id": "S3", "why": "To the day God comes to rescue his people, and that it had come with Jesus.", "anchor": "John calls it a sign: it points to something."},
+  {"id": "S4", "why": "To show the promised day was here, the one when the hills flow with wine.", "anchor": "the hills will flow with wine"}
+ ],
+ "five": [
+  {"i": 1, "a": "His mother.", "anchor": "His mother told Him: \"They have no wine."},
+  {"i": 2, "a": "Fill the stone jars with water, right to the brim.", "anchor": "Jesus said: fill those jars with water."},
+  {"i": 3, "a": "As a sign that God's rescue, the promised day with wine flowing, had come with him.", "anchor": "With Jesus, that day had come."},
+  {"i": 4, "a": "That when God comes to rescue his people the hills will flow with wine.", "anchor": "when God comes to rescue His people, the hills will flow with wine"},
+  {"i": 5, "a": "Six jars, about six to nine hundred bottles.", "anchor": "six jars, six to nine hundred bottles"}
+ ],
+ "compared": [
+  {"what": "A few clay jugs were compared to six big stone jars", "showed": "How much more wine it was than a wedding needs", "anchor": "You picture a few clay jugs, enough for one wedding."},
+  {"what": "The wine at the wedding was compared to the hills flowing with wine", "showed": "That the old promise was coming true", "anchor": "the hills will flow with wine"}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who made the wine, his first miracle"},
+  {"name": "John", "is": "the one who counted the jars and calls it a sign, the writer I suppose"},
+  {"name": "His mother", "is": "the one who told him the wine had run out"},
+  {"name": "the man running the feast", "is": "the one who tasted it and said it was the good wine"},
+  {"name": "the prophets", "is": "people who had promised that God would come and the hills would flow with wine"}
+ ],
+ "lost": [],
+ "left": [
+  {"q": "Rescue his people from what?", "after": "when God comes to rescue His people"},
+  {"q": "Why wine, of all things, for that promise?", "after": "the hills will flow with wine"}
+ ],
+ "unknown": [],
+ "repeat": "Jesus' first miracle was six to nine hundred bottles of wine, and the too much was the point.",
+ "repeat_anchor": "That's why He made far too much wine",
+ "swipe": ""
+}

@@ -1,0 +1,44 @@
+{
+ "message": "The tree looked good but had no fruit, just like the Temple looked full but nobody really prayed, so killing the tree was a warning about the Temple.",
+ "question": "It didn't really ask one. It made me wonder why Jesus killed a tree for having no fruit when it wasn't even fig season.",
+ "answer": "The tree was a warning to the Temple, because both looked good and had nothing real in them.",
+ "answer_anchor": "A Temple full of people, with no prayer. The tree was a warning.",
+ "whys": [
+  {"id": "S1", "why": "It had lots of leaves but no fruit to eat.", "anchor": "This tree was all leaves… and nothing to eat."},
+  {"id": "S2", "why": "Because it had all its leaves, and leaves like that come with little early figs.", "anchor": "Those leaves come with little early figs."},
+  {"id": "S3", "why": "Because they're the same kind of problem. The tree has leaves and no fruit, the Temple has people and no prayer.", "anchor": "A Temple full of people, with no prayer."},
+  {"id": "S4", "why": "Because it was meant to be for praying and they made it a place for robbers.", "anchor": "but you have made it a den of robbers"},
+  {"id": "S5", "why": "I think because the people trusted the building and not God.", "anchor": "trust the building instead of God, and it will fall"},
+  {"id": "S6", "why": "It didn't say exactly. I guess the same thing as the old one, it was full of people but no prayer, and the tree was the warning.", "anchor": "A Temple full of people, with no prayer."}
+ ],
+ "five": [
+  {"i": 1, "a": "A fig tree. It had leaves but no fruit.", "anchor": "Jesus killed a tree for having no fruit."},
+  {"i": 2, "a": "He flipped the tables over and said they made it a den of robbers.", "anchor": "In the middle, Jesus overturns the Temple tables"},
+  {"i": 3, "a": "They trusted the building instead of God.", "anchor": "trust the building instead of God, and it will fall"},
+  {"i": 4, "a": "They were alike. Both looked full but the important thing was missing.", "anchor": "A tree full of leaves, with no fruit."},
+  {"i": 5, "a": "To be a warning, about the Temple.", "anchor": "The tree was a warning."}
+ ],
+ "compared": [
+  {"what": "The tree was compared to the Temple", "showed": "that both looked good from outside but didn't have what they were for", "anchor": "A Temple full of people, with no prayer."},
+  {"what": "The Temple in Jesus' time was compared to the Temple in Jeremiah's time", "showed": "that it happened before, so it could fall again", "anchor": "\"Den of robbers\" was Jeremiah's line, to the Temple of his day"}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who killed the tree and flipped the tables"},
+  {"name": "Mark", "is": "the person who wrote the story down, I think"},
+  {"name": "Jeremiah", "is": "someone from before who warned the Temple in his day and wrote about figs"},
+  {"name": "the Temple", "is": "a building that was supposed to be a house of prayer"}
+ ],
+ "lost": [
+  {"line": "\"Den of robbers\" was Jeremiah's line, to the Temple of his day", "why": "I don't know who Jeremiah is or when that was, and suddenly there were two Temples"},
+  {"line": "Then Mark cuts the story in half.", "why": "I wasn't sure what that meant at first, or who Mark is"}
+ ],
+ "left": [
+  {"q": "Who burned the Temple?", "after": "And that Temple burned."},
+  {"q": "Why were there tables in there, and who were the robbers?", "after": "you have made it a den of robbers"},
+  {"q": "Who knocked the Temple down the second time?", "after": "Within forty years, the Temple fell."}
+ ],
+ "unknown": ["den", "overturns", "withered", "Jeremiah"],
+ "repeat": "The tree was full of leaves with no fruit, and the Temple was full of people with no prayer.",
+ "repeat_anchor": "A Temple full of people, with no prayer.",
+ "swipe": "\"Den of robbers\" was Jeremiah's line, to the Temple of his day"
+}

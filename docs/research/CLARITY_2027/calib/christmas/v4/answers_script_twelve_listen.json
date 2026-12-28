@@ -1,0 +1,45 @@
+{
+ "message": "The date of Christmas wasn't taken from pagans, Christians worked it out by counting from the day they thought Jesus died.",
+ "question": "It said lots of people think Christmas was stolen from pagans, so was it?",
+ "answer": "No. The oldest reason was the cross, meaning the day Jesus died, and then they counted nine months.",
+ "answer_anchor": "The oldest reason Christians gave wasn't a pagan feast. It was the cross.",
+ "whys": [
+  {"id": "S1", "why": "Because of something called Saturnalia and a sun god, I think they were around the same date. It said it really fast.", "anchor": "Saturnalia. The sun god. December twenty-fifth."},
+  {"id": "S2", "why": "It was already over by December 23, so it isn't the same day.", "anchor": "Saturnalia ended on December twenty-third."},
+  {"id": "S3", "why": "The first time anyone clearly wrote it down was 354, and that same calendar already had Jesus' birthday in it too. So you can't say it came first.", "anchor": "Its first clear record comes from the year 354."},
+  {"id": "S4", "why": "They believed really good people die on the same day their life started.", "anchor": "Many believed the righteous die on the day their life began."},
+  {"id": "S5", "why": "To get from March 25 to December 25. It didn't say why nine, I guess because that's how long a baby takes.", "anchor": "Now count nine months on the calendar."},
+  {"id": "S6", "why": "The cross, so when Jesus died. They said March 25, then his life started on that day too, then nine months later is December 25.", "anchor": "So His life began on that same day."},
+  {"id": "S7", "why": "If we forget whose birthday it is.", "anchor": "When we forget whose birthday it is."}
+ ],
+ "five": [
+  {"i": 1, "a": "Saturnalia and the sun god's one.", "anchor": "Saturnalia. The sun god."},
+  {"i": 2, "a": "Nine months, from March 25.", "anchor": "Now count nine months on the calendar."},
+  {"i": 3, "a": "They thought good people die on the day their life began.", "anchor": "Many believed the righteous die on the day their life began."},
+  {"i": 4, "a": "They started counting from the day he died, and that gives you December 25.", "anchor": "Tertullian dated Jesus' death to March twenty-fifth."},
+  {"i": 5, "a": "No. Christians got the date by counting from when Jesus died, and they were doing it before the sun god thing was written down.", "anchor": "But Christians had been counting long before that."}
+ ],
+ "compared": [
+  {"what": "The year 354 for the sun god feast was compared to about the year 200 for the Christians", "showed": "that the Christians were counting first", "anchor": "But Christians had been counting long before that."},
+  {"what": "The day Jesus died was compared to the day his life began", "showed": "that they thought it was the same date, March 25", "anchor": "So His life began on that same day."}
+ ],
+ "who": [
+  {"name": "Saturnalia", "is": "some pagan feast in December that ended on the 23rd"},
+  {"name": "the sun god", "is": "a god who had a feast in December"},
+  {"name": "Tertullian", "is": "someone around the year 200 who said Jesus died on March 25; it didn't say who he was"},
+  {"name": "Jesus / Christ", "is": "the one whose birthday Christmas is"}
+ ],
+ "lost": [
+  {"line": "Many believed the righteous die on the day their life began.", "why": "that's a weird idea and it went by fast, I had to think if it meant being born or something else"},
+  {"line": "So His life began on that same day. Now count nine months", "why": "if his life began in March, why is his birthday in December? It didn't explain it"}
+ ],
+ "left": [
+  {"q": "How did Tertullian know the date Jesus died?", "after": "Tertullian dated Jesus' death to March twenty-fifth."},
+  {"q": "Why would good people die on the day their life began?", "after": "the righteous die on the day their life began"},
+  {"q": "What is Saturnalia?", "after": "Saturnalia."}
+ ],
+ "unknown": ["pagans", "Saturnalia", "Tertullian", "righteous", "Saviour", "unto"],
+ "repeat": "Christmas is on December 25 because Christians counted nine months from the day they thought Jesus died.",
+ "repeat_anchor": "Now count nine months on the calendar. December twenty-fifth.",
+ "swipe": "Its first clear record comes from the year 354."
+}

@@ -708,12 +708,15 @@ def check_plan(d, r):
         if opp:
             r.flag(16, 'PICTURE-AGAINST', f'the plan itself notes the picture goes against the line: {opp}', row=k, crit=7, cost=0)
             hit -= 1; lose7 += 2.0
+            r.gates.append(f'the picture goes against its line (row {row.get("id", k + 1)}): the point can come out backwards')
         seen = str(row.get('seen', '')).lower()
         if seen in ('small', 'hidden', 'covered', 'cut off', 'behind'):
             r.flag(13, 'CANNOT-BE-SEEN', f'the thing the line names is {seen} in this picture', row=k, crit=7, cost=0)
             hit -= 0.5; lose7 += 1.0
     frac = max(0.0, hit) / tot if tot else 0.0
-    got += max(0.0, 4 - lose7) if tot else 0.0
+    # in proportion to how much the lines name: a long video names more, and a flat 'minus one each' hit zero for every plan, so
+    # a draft and its fixed version scored the same (calibration, faith draft 4 against the final)
+    got += 4 * max(0.0, 1 - lose7 / max(3.0, 0.35 * tot)) if tot else 0.0
     if frac < 1:
         why.append(f'{int(round((1 - frac) * 100))} % of the things the lines name are not in their picture')
     many = [k for k, row in enumerate(plan) if len(row.get('new') or []) > 1]
@@ -776,8 +779,9 @@ def check_plan(d, r):
             for y in re.findall(r'\b(1\d{3}|20\d{2}|[1-9]\d{2})\b', str(lab)):
                 yrs.append((row_span(d, k)[0], y, k))
     for (t1, y1, k1), (t2, y2, k2) in zip(yrs, yrs[1:]):
-        if y1 != y2 and 0 <= t2 - t1 < N['years_apart_s']:
-            r.flag(8, 'TWO-YEARS', f'the years {y1} and {y2} are on screen {t2 - t1:.1f} s apart: which year are we in?', row=k2, crit=8, cost=0)
+        gap = 0.0 if k1 == k2 else max(0.0, t2 - row_span(d, k1)[1])     # a label may stand to the end of its row: measure from there
+        if y1 != y2 and gap < N['years_apart_s']:
+            r.flag(8, 'TWO-YEARS', f'the years {y1} and {y2} are on screen {gap:.1f} s apart: which year are we in?', row=k2, crit=8, cost=0)
             got -= 1
     r.crit[8] = dict(counted=(max(0.0, got), 4), why=why)
     # 9 words on screen
@@ -911,7 +915,14 @@ def anchor_ok(d, anchor):
 NOT_KNOWN = re.compile(r"^\s*(no reason given|i (do not|don't|could not|couldn't) (know|tell|say)|not (said|given|shown)|unclear|none|\?+)?\s*$", re.I)
 
 
-def understood(d, text, anchor, groups, need_anchor=True, floor=0.6):
+HEDGE = re.compile(r"\b(i (think|guess|suppose)|i'?m not sure|not sure|maybe|probably|it seems|seems to|kind of|sort of|"
+                   r"(didn'?t|did not|doesn'?t|does not|never) (actually |really |quite )?(say|said|spell|finish|explain|tell)|"
+                   r"had to (work|figure|guess)|worked (it )?out|my guess)\b", re.I)
+
+
+def understood(d, text, anchor, groups, need_anchor=True, floor=0.6, hedge=False):
+    """1 = the stranger has it, 0.5 = half of it, 0 = not. With hedge=True a right answer that the stranger had to WORK OUT
+    ("I think ... it didn't actually say") counts 0.6: the viewer did the video's work (calibration, Hell v2: "Same Greek word.")"""
     if not text or NOT_KNOWN.match(str(text)):
         return 0.0
     s = share(groups, str(text))
@@ -919,7 +930,10 @@ def understood(d, text, anchor, groups, need_anchor=True, floor=0.6):
         return 0.0
     if need_anchor and not anchor_ok(d, anchor):
         return 0.0
-    return 1.0 if s >= floor else (0.5 if s >= 0.34 else 0.0)
+    v = 1.0 if s >= floor else (0.5 if s >= 0.34 else 0.0)
+    if hedge and v and HEDGE.search(str(text)):
+        v *= 0.6
+    return v
 
 
 def check_strangers(d, r):
@@ -944,14 +958,14 @@ def check_strangers(d, r):
         return understood(d, a.get('message'), a.get('message_anchor'), mi, need_anchor=False, floor=0.6)
 
     def a_of(a):
-        return understood(d, a.get('answer'), a.get('answer_anchor'), ai, floor=0.6)
+        return understood(d, a.get('answer'), a.get('answer_anchor'), ai, floor=0.6, hedge=True)
 
     def w_of(a):
         steps = [s for s in sh.get('steps') or [] if s.get('why') != 'open']
         if not steps:
             return None
         by = {str(w.get('id')): w for w in a.get('whys') or []}
-        return sum(understood(d, (by.get(str(s.get('id'))) or {}).get('why'), (by.get(str(s.get('id'))) or {}).get('anchor'), s.get('why_ideas') or [], floor=0.5)
+        return sum(understood(d, (by.get(str(s.get('id'))) or {}).get('why'), (by.get(str(s.get('id'))) or {}).get('anchor'), s.get('why_ideas') or [], floor=0.5, hedge=True)
                    for s in steps) / float(len(steps))
 
     def five_of(a):
@@ -981,10 +995,25 @@ def check_strangers(d, r):
             lost.setdefault(key, set()).add(a.get('persona', '?'))
             d.stranger_rows.append((i, f'{a.get("persona", "?")} was LOST here' + (f': {ln.get("why")}' if isinstance(ln, dict) and ln.get('why') else '')))
     shared = sum(1 for v in lost.values() if len(v) >= 2); single = len(lost) - shared
-    lostpts = 2 * max(0.0, 1 - shared / 2.0 - single / 6.0)
+    people = len({a.get('persona', '?') for a in A})
+    weight = sum(len(v) for v in lost.values())                # every stranger lost at a line counts, so two versions that both lose people are still told apart
+    lostpts = 2 * max(0.0, 1 - weight / (3.0 * max(1, people)))
     r.crit[3]['strangers'] = (4 * (whys or 0) + lostpts, 6)
     if shared:
         r.crit[3]['why'].append(f'{shared} line(s) where two or more strangers were lost')
+    need = people if people <= 3 else int(math.ceil(0.67 * people))      # three strangers: all three; six (a second trio, personas twelve2 ...): four
+    d.all_lost = [k for k, v in lost.items() if people >= 3 and len(v) >= need]
+    d.wall = sum(max(0.0, len(v) / float(people) - 0.5) * 3.0 for v in lost.values()) if people >= 3 else 0.0   # 2 of 3 lost = 0.5, all lost = 1.5: no cliff between them
+    for k in d.all_lost:                                       # the strongest sign there is: nobody got past this line
+        line = d.sents[k] if isinstance(k, int) else str(k)
+        r.gates.append((f'EVERY stranger was lost at one line: "{line[:70]}"' if people <= 3 else f'{len(lost[k])} of {people} strangers were lost at one line: "{line[:70]}"')
+                       + (' (three strangers can be unlucky: if this is the only gate, let a second trio read it as twelve2, never2, church2; the wall stands when 4 of 6 are lost there)' if people <= 3 else ''))
+    for a in A:
+        for w in a.get('whys') or []:
+            if HEDGE.search(str(w.get('why') or '')):
+                st = next((s for s in sh.get('steps') or [] if str(s.get('id')) == str(w.get('id'))), None)
+                i = find_sentence(d, st.get('event_ideas') or []) if st else None
+                d.stranger_rows.append((i, f'{a.get("persona", "?")} had to WORK OUT the reason for {w.get("id")} (it was not said): "{str(w.get("why"))[:90]}"'))
     for a in A:
         for q in a.get('left') or []:
             qt = q if isinstance(q, str) else q.get('q', '')
@@ -1061,8 +1090,10 @@ def check_strangers(d, r):
         pool = full or listen or A
         fv = avg([five_of(a) for a in pool])
         rep = avg([1.0 if a.get('repeat') and anchor_ok(d, a.get('repeat_anchor') or a.get('repeat')) else 0.0 for a in pool])
-        r.crit[11] = dict(counted=(0, 0), strangers=(7 * (fv or 0) + (rep or 0), 8),
-                          why=([] if (fv or 0) >= 0.8 else [f'the five questions: {int(round((fv or 0) * 100))} % answered right, with an anchor']))
+        wall = min(4.0, getattr(d, 'wall', 0.0))                    # lines that stopped most or all strangers: the video was not followed once
+        r.crit[11] = dict(counted=(0, 0), strangers=(max(0.0, 7 * (fv or 0) + (rep or 0) - wall), 8),
+                          why=([] if (fv or 0) >= 0.8 else [f'the five questions: {int(round((fv or 0) * 100))} % answered right, with an anchor'])
+                          + ([f'{len(d.all_lost)} line(s) where EVERY stranger was lost'] if getattr(d, 'all_lost', None) else []))
     d.n_strangers = len(A)
     d.personas = sorted(set(a.get('persona', '?') for a in A)); d.packs = sorted(set(a.get('pack', '?') for a in A))
     return True

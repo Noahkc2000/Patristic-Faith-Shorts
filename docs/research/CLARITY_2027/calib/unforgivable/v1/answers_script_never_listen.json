@@ -1,0 +1,44 @@
+{
+ "message": "The one sin God won't forgive isn't a curse or a bad thought, it's seeing God do something good and being certain it is evil.",
+ "question": "What is the one sin God will never forgive, and have I done it?",
+ "answer": "Watching God's Spirit set a man free and calling it evil.",
+ "answer_anchor": "They watched God's Spirit set a man free... and called it evil.",
+ "whys": [
+  {"id": "S1", "why": "No reason given. They saw him heal the man and just said it was Satan's power.", "anchor": "He does this by Satan's power."},
+  {"id": "S2", "why": "They watched a man get healed by God's Spirit and called it evil.", "anchor": "They watched God's Spirit set a man free... and called it evil."},
+  {"id": "S3", "why": "It wasn't really said. It says what they did, not why that can never be forgiven. Maybe because they were so certain they were right.", "anchor": "Mark tells you why."},
+  {"id": "S4", "why": "Because they were certain. They were sure they were right.", "anchor": "They were certain."},
+  {"id": "S5", "why": "I think not, because the men who did it weren't afraid at all. But it never said that directly, I had to work it out.", "anchor": "The men Jesus warned weren't afraid at all."},
+  {"id": "S6", "why": "They were both forgiven. The reason I heard is that every sin can be forgiven except this one.", "anchor": "Every sin, every blasphemy, can be forgiven"}
+ ],
+ "five": [
+  {"i": 1, "a": "Religious teachers from Jerusalem.", "anchor": "But religious teachers from Jerusalem say"},
+  {"i": 2, "a": "He healed him, so he could see and speak.", "anchor": "Jesus heals him. He sees. He speaks."},
+  {"i": 3, "a": "They were certain they were right.", "anchor": "They were certain."},
+  {"i": 4, "a": "That even people who did really bad things, like cursing and denying Jesus or hunting Christians, got forgiven.", "anchor": "Paul hunted Christians, a self-confessed blasphemer."},
+  {"i": 5, "a": "Seeing God's Spirit do something good and saying it is evil.", "anchor": "They watched God's Spirit set a man free... and called it evil."}
+ ],
+ "compared": [
+  {"what": "Peter and Paul were compared to the men Jesus warned", "showed": "That awful things were forgiven, while the men in real trouble were the ones who felt sure of themselves", "anchor": "The men Jesus warned weren't afraid at all."},
+  {"what": "People who fear they've done it were compared to the men who did it", "showed": "That being afraid is the opposite of how those men were", "anchor": "Many Christians quietly fear they've done it."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who healed the man and named the sin"},
+  {"name": "Mark", "is": "someone who tells why Jesus said it, a writer I suppose"},
+  {"name": "Peter", "is": "someone who cursed and denied Him three times and was forgiven"},
+  {"name": "Paul", "is": "someone who hunted Christians and was forgiven"},
+  {"name": "religious teachers from Jerusalem", "is": "the men who said Jesus used Satan's power"}
+ ],
+ "lost": [
+  {"line": "They were saying, \"He has an unclean spirit.", "why": "For a second I thought it was about the sick man, not about Jesus"},
+  {"line": "Peter cursed and denied Him three times.", "why": "It jumped to new people and I don't know who Peter is or what he denied"}
+ ],
+ "left": [
+  {"q": "Why can that one never be forgiven when hunting people can?", "after": "But not this one."},
+  {"q": "So if I'm worried about it, am I safe?", "after": "They were certain."}
+ ],
+ "unknown": ["blasphemy", "unclean spirit"],
+ "repeat": "The men Jesus warned weren't afraid at all. They were certain.",
+ "repeat_anchor": "The men Jesus warned weren't afraid at all.",
+ "swipe": ""
+}

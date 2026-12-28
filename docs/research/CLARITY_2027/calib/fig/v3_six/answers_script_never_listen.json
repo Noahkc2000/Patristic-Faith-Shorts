@@ -1,0 +1,43 @@
+{
+ "message": "Jesus killed a tree that looked good but had no fruit, and it was a picture of the Temple, which looked busy but had no real prayer in it.",
+ "question": "Why did Jesus kill a tree for having no fruit when it wasn't even the season?",
+ "answer": "It was never said straight out. I took it that the tree stood for the Temple: all show and nothing inside, so it would end the same way.",
+ "answer_anchor": "A Temple full of people, with no prayer.",
+ "whys": [
+  {"id": "S1", "why": "It was covered in leaves but had nothing on it to eat.", "anchor": "This tree was all leaves… and nothing to eat."},
+  {"id": "S2", "why": "It was spring and the tree was in full leaf, and leaves like that come with little early figs.", "anchor": "Those leaves come with little early figs."},
+  {"id": "S3", "why": "Because the two are the same problem: the tree has leaves and no fruit, the Temple has people and no prayer. He didn't say it outright, he just put them side by side.", "anchor": "A Temple full of people, with no prayer."},
+  {"id": "S4", "why": "Because it was meant to be a place of prayer and they had made it a den of robbers. I don't know what the people at the tables were actually doing.", "anchor": "but you have made it a den of robbers"},
+  {"id": "S5", "why": "No reason given. It only says it burned, right after the line about no figs.", "anchor": "And Jeremiah's Temple burned."},
+  {"id": "S6", "why": "No reason given in so many words. I guess it was meant to go the way of the tree, because it had no prayer.", "anchor": "Within forty years, the Temple fell."}
+ ],
+ "five": [
+  {"i": 1, "a": "A fig tree. It was full of leaves but had no fruit.", "anchor": "Jesus killed a tree for having no fruit."},
+  {"i": 2, "a": "He turned over the tables and said they had made a house of prayer into a den of robbers.", "anchor": "In the middle, Jesus overturns the Temple tables"},
+  {"i": 3, "a": "No reason given, only that it burned.", "anchor": "And Jeremiah's Temple burned."},
+  {"i": 4, "a": "They were alike: the tree was full of leaves with no fruit, the Temple was full of people with no prayer.", "anchor": "A tree full of leaves, with no fruit."},
+  {"i": 5, "a": "Because it had no fruit even though its leaves said it should. And I think as a sign of what would happen to the Temple, but that was left for me to work out.", "anchor": "Jesus killed a tree for having no fruit."}
+ ],
+ "compared": [
+  {"what": "The tree was compared to the Temple", "showed": "Both looked full from the outside but had nothing real in them", "anchor": "A Temple full of people, with no prayer."},
+  {"what": "The Temple of Jesus' time was compared to Jeremiah's Temple", "showed": "I think that it had gone wrong before and ended badly before, so it would again", "anchor": "\"Den of robbers\" was Jeremiah's line."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who killed the tree and overturned the tables in the Temple"},
+  {"name": "Mark", "is": "the one telling the story, a writer I suppose; not explained"},
+  {"name": "Jeremiah", "is": "someone earlier who wrote the robbers line and the line about no figs, and whose Temple burned; not told who he was"}
+ ],
+ "lost": [
+  {"line": "\"Den of robbers\" was Jeremiah's line.", "why": "I don't know who Jeremiah is or when he lived, and it came quickly"},
+  {"line": "And Jeremiah's Temple burned.", "why": "I thought there was one Temple. Now there is another one, and I don't know who burned it or why"}
+ ],
+ "left": [
+  {"q": "Who is Jeremiah, and is his Temple a different one?", "after": "And Jeremiah's Temple burned."},
+  {"q": "Who knocked the Temple down, and why?", "after": "Within forty years, the Temple fell."},
+  {"q": "Who were the robbers?", "after": "but you have made it a den of robbers"}
+ ],
+ "unknown": ["Jeremiah", "Mark"],
+ "repeat": "A tree full of leaves with no fruit, a Temple full of people with no prayer.",
+ "repeat_anchor": "A Temple full of people, with no prayer.",
+ "swipe": ""
+}

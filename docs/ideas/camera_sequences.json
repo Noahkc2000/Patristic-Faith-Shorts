@@ -1,0 +1,1133 @@
+{
+ "_about": "THE SEQUENCE LIBRARY (camera upgrade, 2026-12-28). 12 named patterns of 3 to 5 shots and two spares, built ONLY from moves that exist in docs/ideas/camera_when.json (so every shot has a one-call recipe in src/engine/camera/Recipes.ts). Lengths are OUR proposals for a 45 to 90 s video. Read by tools/camera_pick.py (plan), tools/qa_cine.py and src/engine/camera/Sequences.ts. The page for people: .claude/skills/shot-design/references/SEQUENCES.md. Source of each: docs/research/CAMERA_2027/raw/B1_camera_craft.md. `cam` = the camera energy of the pattern at its strongest, 0 to 10. `rules` are what a tool can check; `check` is what a person looks at too. With a holy figure in frame our limits always hold: a move lasts 1.2 s or more, 2.0 m/s or less, a push of about 1.2 m at most, an arc of 15 degrees at most.",
+ "holy_limits": {
+  "min_move_s": 1.2,
+  "top_speed_mps": 2.0,
+  "max_push_m": 1.2,
+  "max_arc_deg": 15,
+  "max_low_deg": 12
+ },
+ "sequences": [
+  {
+   "id": "approach",
+   "name": "The Approach",
+   "feel": "someone or something is coming",
+   "cam": 3,
+   "words": [
+    "coming",
+    "comes",
+    "approach",
+    "approaches",
+    "arrive",
+    "arrives",
+    "arriving",
+    "far",
+    "distance",
+    "horizon",
+    "rider",
+    "messenger",
+    "returns",
+    "return",
+    "runner",
+    "watch",
+    "watches",
+    "waiting",
+    "waits",
+    "road",
+    "dust",
+    "nearer"
+   ],
+   "situations": [
+    "arrives",
+    "enters",
+    "danger",
+    "walks"
+   ],
+   "shots": [
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the watcher stops working and looks out"
+    },
+    {
+     "size": "EWS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.5,
+     "what": "a small shape far off, near the centre",
+     "tag": "far"
+    },
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.5,
+     "what": "a second watcher; the hands stop"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the same view as shot 2: the shape is 1.6 times bigger or more",
+     "same_as": 2,
+     "tag": "far"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "slow push in",
+     "seconds": 2.5,
+     "what": "from behind the watcher: they meet",
+     "turned": "140 to 180"
+    }
+   ],
+   "check": "Shots 2 and 4 share angle and lens (same_as). The shape grows 1.6 times or more between them. Camera nearly still: the growth is the energy.",
+   "rules": [
+    [
+     "same_as",
+     4,
+     2
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "The one who comes walks calmly and the lens never looks down. No swell needed.",
+   "from": "finding 29 (the well)",
+   "total": 10.5
+  },
+  {
+   "id": "look_look_there",
+   "name": "Look, Look, There",
+   "feel": "wonder",
+   "cam": 5,
+   "words": [
+    "wonder",
+    "amazed",
+    "astonished",
+    "stare",
+    "stares",
+    "staring",
+    "marvel",
+    "marvelled",
+    "sea",
+    "parted",
+    "temple",
+    "glory",
+    "behold",
+    "saw",
+    "sight",
+    "opened"
+   ],
+   "situations": [
+    "reveal",
+    "miracle"
+   ],
+   "shots": [
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "slow push in",
+     "seconds": 1.8,
+     "what": "the first face changes"
+    },
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "a second person is still busy, then is turned to look"
+    },
+    {
+     "size": "WS",
+     "angle": "low",
+     "move": "crane up",
+     "seconds": 3.5,
+     "what": "from behind both: the thing, with the people small below",
+     "holy_swap": {
+      "angle": "low",
+      "move": "slow push in"
+     },
+     "tag": "reveal"
+    }
+   ],
+   "check": "A person is in shot 3 (for size). One or two reaction shots come BEFORE the reveal. The move ends 0.5 s before the cut.",
+   "rules": [
+    [
+     "before",
+     "reveal",
+     1
+    ]
+   ],
+   "holy": "partly",
+   "holy_note": "Shots 1 and 2: yes. Shot 3 never cranes up over a holy figure: a low, level slow push instead (the plan swaps it).",
+   "from": "finding 30",
+   "total": 7.1
+  },
+  {
+   "id": "signs_first",
+   "name": "Signs First",
+   "feel": "something is near",
+   "cam": 5,
+   "words": [
+    "storm",
+    "earthquake",
+    "army",
+    "thunder",
+    "trembles",
+    "tremble",
+    "shook",
+    "shakes",
+    "rumble",
+    "wind",
+    "rising",
+    "flood",
+    "angel",
+    "appears",
+    "appeared",
+    "suddenly",
+    "sound",
+    "heard",
+    "near"
+   ],
+   "situations": [
+    "danger",
+    "miracle",
+    "reveal"
+   ],
+   "shots": [
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.3,
+     "what": "a small effect: water shivers, a lamp leans",
+     "tag": "sign"
+    },
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.5,
+     "what": "a person hears it and turns the head"
+    },
+    {
+     "size": "INSERT",
+     "angle": "low",
+     "move": "hold",
+     "seconds": 1.2,
+     "what": "a nearer, bigger sign",
+     "tag": "sign"
+    },
+    {
+     "size": "WS",
+     "angle": "low",
+     "move": "slow push in",
+     "seconds": 2.5,
+     "what": "the thing itself, with a person for size",
+     "tag": "reveal"
+    }
+   ],
+   "check": "Two or three sign shots come before the thing. Each sign is larger or nearer than the last and has its own sound, on its frame.",
+   "rules": [
+    [
+     "before",
+     "reveal",
+     2
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "For an angel: shot 4 is locked or slow, the light is broad, no ring at the head.",
+   "from": "finding 30",
+   "total": 6.5
+  },
+  {
+   "id": "map_then_march",
+   "name": "Map Then March",
+   "feel": "where, then what happens",
+   "cam": 5,
+   "words": [
+    "journey",
+    "travelled",
+    "traveled",
+    "road",
+    "miles",
+    "days",
+    "walked",
+    "crossing",
+    "crossed",
+    "wilderness",
+    "route",
+    "from",
+    "to",
+    "exodus",
+    "fled",
+    "flee",
+    "march",
+    "marched",
+    "sailed",
+    "went",
+    "up",
+    "down"
+   ],
+   "situations": [
+    "walks",
+    "leaves",
+    "time"
+   ],
+   "shots": [
+    {
+     "size": "EWS",
+     "angle": "high",
+     "move": "pull out",
+     "seconds": 3.0,
+     "what": "over the LAND only: start and goal in one frame",
+     "no_holy": true,
+     "tag": "map"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.3,
+     "what": "stop one"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.3,
+     "what": "stop two, the same direction"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "follow beside",
+     "seconds": 3.0,
+     "what": "the walk itself, as a diagonal"
+    }
+   ],
+   "check": "Travel keeps ONE screen direction in every shot. Both ends are visible in shot 1. The stops come in the order of the map.",
+   "rules": [
+    [
+     "first_tag",
+     "map"
+    ]
+   ],
+   "holy": "partly",
+   "holy_note": "Never in shot 1 (it looks down): the land alone. Allowed in shots 2 to 4.",
+   "from": "findings 19 and 31",
+   "total": 8.6
+  },
+  {
+   "id": "question_to_proof",
+   "name": "Question to Proof",
+   "feel": "an argument: why it is hard, then the proof",
+   "cam": 2,
+   "words": [
+    "proof",
+    "prove",
+    "proves",
+    "evidence",
+    "manuscript",
+    "page",
+    "written",
+    "wrote",
+    "scroll",
+    "coin",
+    "inscription",
+    "verse",
+    "says",
+    "said",
+    "word",
+    "number",
+    "counted",
+    "dated",
+    "found",
+    "line",
+    "text",
+    "greek",
+    "hebrew",
+    "letter"
+   ],
+   "situations": [
+    "thing",
+    "comparison",
+    "answer",
+    "turn"
+   ],
+   "shots": [
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "a person with an everyday thing the viewer knows"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "pull out",
+     "seconds": 3.0,
+     "what": "the problem, sized beside that person"
+    },
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.5,
+     "what": "the doubt in the face; the turn word is said"
+    },
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 3.0,
+     "what": "the proof, straight on, centred, on its spoken word",
+     "tag": "proof",
+     "key": true
+    },
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "a quiet beat: the person sees what it means"
+    }
+   ],
+   "check": "The proof shot starts from 0.2 s before to 0.3 s after its spoken word, is locked, and nothing else moves in it. It comes AFTER the shot that shows why it is hard.",
+   "rules": [
+    [
+     "locked",
+     "proof"
+    ],
+    [
+     "not_first",
+     "proof"
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "Not needed. If a holy figure is in frame: no push faster than our limit.",
+   "from": "findings 25 and 36",
+   "total": 11.5
+  },
+  {
+   "id": "twin_frames",
+   "name": "Twin Frames",
+   "feel": "a comparison",
+   "cam": 1,
+   "words": [
+    "but",
+    "unlike",
+    "like",
+    "same",
+    "different",
+    "differs",
+    "both",
+    "two",
+    "one",
+    "other",
+    "then",
+    "now",
+    "before",
+    "after",
+    "versus",
+    "against",
+    "compare",
+    "compared",
+    "instead",
+    "while",
+    "whereas",
+    "neither",
+    "either"
+   ],
+   "situations": [
+    "comparison"
+   ],
+   "shots": [
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the first thing",
+     "tag": "twin"
+    },
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the second thing: the same size, angle, height, lens and place",
+     "same_as": 1,
+     "tag": "twin"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 3.0,
+     "what": "both, lined up: wide things stacked, tall things side by side"
+    },
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "only the part that differs",
+     "key": true
+    }
+   ],
+   "check": "Shots 1 and 2 have equal size, angle and lens; the two subjects fill the frame within 5 % of each other. The differing part gets its own shot.",
+   "rules": [
+    [
+     "same_as",
+     2,
+     1
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "Never pair a holy figure with a villain as if they were equals.",
+   "from": "finding 21",
+   "total": 8.8
+  },
+  {
+   "id": "the_count",
+   "name": "The Count",
+   "feel": "counted things",
+   "cam": 1,
+   "words": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "twelve",
+    "forty",
+    "hundred",
+    "thousand",
+    "first",
+    "second",
+    "third",
+    "loaves",
+    "fish",
+    "stones",
+    "tribes",
+    "days",
+    "years",
+    "witnesses",
+    "times",
+    "count",
+    "counted",
+    "each",
+    "every"
+   ],
+   "situations": [
+    "thing",
+    "comparison"
+   ],
+   "shots": [
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.0,
+     "what": "empty places already visible: the first item lands",
+     "tag": "count"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.4,
+     "what": "the same shot goes on: each next item lands on its own spoken number",
+     "same_as": 1,
+     "tag": "count"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "pull out",
+     "seconds": 2.0,
+     "what": "a tiny pull back of 0.3 m: all of them, spaced or in equal groups"
+    },
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "the one that matters",
+     "key": true
+    }
+   ],
+   "check": "The items on a still equal the spoken number. None overlaps. More than four are in equal groups.",
+   "rules": [
+    [
+     "same_as",
+     2,
+     1
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "A holy figure stands still to one side, never as one of the items.",
+   "from": "finding 24",
+   "total": 7.2
+  },
+  {
+   "id": "who_holds_the_room",
+   "name": "Who Holds the Room",
+   "feel": "a quarrel, a trial, a temptation",
+   "cam": 3,
+   "words": [
+    "argued",
+    "argue",
+    "refused",
+    "refuse",
+    "demanded",
+    "accused",
+    "trial",
+    "judge",
+    "tempted",
+    "temptation",
+    "offered",
+    "bargain",
+    "answered",
+    "asked",
+    "stood",
+    "before",
+    "king",
+    "governor",
+    "priest",
+    "silence",
+    "said"
+   ],
+   "situations": [
+    "refuses",
+    "decides",
+    "speaks",
+    "listens"
+   ],
+   "shots": [
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.5,
+     "what": "two people, one near and one far: they are at odds",
+     "tag": "two"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.5,
+     "what": "the same shot: the far one takes two steps toward the lens and is now the bigger",
+     "same_as": 1,
+     "tag": "two"
+    },
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "the one who stepped: the cut confirms it"
+    },
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "the other, a matched frame: the answer in the face or the hands",
+     "same_as": 3
+    }
+   ],
+   "check": "The taller figure in frame changes during shot 2 (a PERSON moves, not the camera). Shot 3 goes to that person. Screen sides stay.",
+   "rules": [
+    [
+     "same_as",
+     2,
+     1
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "A holy figure does not lunge at the lens: the OTHER steps back or lowers the head.",
+   "from": "findings 8 and 32",
+   "total": 8.6
+  },
+  {
+   "id": "still_person_moving_world",
+   "name": "Still Person, Moving World",
+   "feel": "waiting, grief, thought",
+   "cam": 1,
+   "words": [
+    "waited",
+    "waiting",
+    "wait",
+    "grief",
+    "wept",
+    "mourned",
+    "alone",
+    "silence",
+    "silent",
+    "night",
+    "prayed",
+    "prays",
+    "thought",
+    "remembered",
+    "years",
+    "sat",
+    "sits",
+    "prison",
+    "exile",
+    "still"
+   ],
+   "situations": [
+    "grief",
+    "time",
+    "decides",
+    "listens"
+   ],
+   "shots": [
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 3.5,
+     "what": "the person sits still, front; the light or the land passes behind",
+     "tag": "still"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.5,
+     "what": "what they see, in three layers, the near one fastest"
+    },
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "slow push in",
+     "seconds": 2.5,
+     "what": "one small change: a breath, a hand closes"
+    }
+   ],
+   "check": "Camera speed near zero in shots 1 and 2. One background layer moves through the whole shot. A breath can be seen.",
+   "rules": [
+    [
+     "locked",
+     "still"
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "One of the best for a holy figure.",
+   "from": "finding 35",
+   "total": 8.5
+  },
+  {
+   "id": "great_to_small",
+   "name": "Great to Small",
+   "feel": "a huge event becomes one person",
+   "cam": 4,
+   "words": [
+    "empire",
+    "kingdom",
+    "nation",
+    "city",
+    "world",
+    "all",
+    "whole",
+    "thousands",
+    "crowd",
+    "people",
+    "census",
+    "exile",
+    "plague",
+    "famine",
+    "war",
+    "armies",
+    "everyone",
+    "generation",
+    "one",
+    "man",
+    "woman",
+    "child",
+    "family"
+   ],
+   "situations": [
+    "crowd",
+    "time",
+    "hook"
+   ],
+   "shots": [
+    {
+     "size": "EWS",
+     "angle": "low",
+     "move": "tilt up",
+     "seconds": 3.0,
+     "what": "from the sky down to the place (the land and the sky only)",
+     "no_holy": true
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "the crowd or the work"
+    },
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "slow push in",
+     "seconds": 2.2,
+     "what": "one family or one person"
+    },
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "one hand does one thing"
+    },
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the face, after the hand"
+    }
+   ],
+   "check": "Each size is tighter than the last, with no step back. The hand in shot 4 belongs to the person of shot 3.",
+   "rules": [
+    [
+     "tighter"
+    ]
+   ],
+   "holy": "partly",
+   "holy_note": "From shot 3 on, with a push inside our limits and MCU, never closer.",
+   "from": "finding 34",
+   "total": 11.0
+  },
+  {
+   "id": "three_farewells",
+   "name": "Three Farewells",
+   "feel": "a parting",
+   "cam": 1,
+   "words": [
+    "farewell",
+    "goodbye",
+    "left",
+    "leaving",
+    "parted",
+    "sent",
+    "away",
+    "departed",
+    "last",
+    "time",
+    "never",
+    "again",
+    "kissed",
+    "embraced",
+    "wept",
+    "looked",
+    "back",
+    "turned"
+   ],
+   "situations": [
+    "leaves",
+    "grief"
+   ],
+   "shots": [
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "two people: they part"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "a few steps away, a stop, a look back",
+     "turned": "140 to 180, then 0 to 38"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "farther off on the same line, a second look",
+     "same_as": 2
+    },
+    {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 3.0,
+     "what": "the one who stays: the longest shot of all"
+    }
+   ],
+   "check": "The one who leaves is under 0.6 times the last height at each stage. The look back is a turned drawing we have. The last shot is the longest.",
+   "rules": [
+    [
+     "last_longest"
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "Every camera is still.",
+   "from": "finding 33",
+   "total": 9.0
+  },
+  {
+   "id": "hand_and_witness",
+   "name": "The Hand and the Witness",
+   "feel": "a holy act",
+   "cam": 2,
+   "words": [
+    "healed",
+    "heal",
+    "touched",
+    "touch",
+    "forgave",
+    "forgiven",
+    "blessed",
+    "bless",
+    "gave",
+    "give",
+    "bread",
+    "water",
+    "washed",
+    "lifted",
+    "raised",
+    "hand",
+    "hands",
+    "took",
+    "broke",
+    "said",
+    "rise"
+   ],
+   "situations": [
+    "holy",
+    "miracle"
+   ],
+   "shots": [
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.5,
+     "what": "Christ or the saint, front or up to 38 degrees, near the centre; the need is in the same frame",
+     "tag": "holy"
+    },
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "the hand and what it gives or touches",
+     "key": true
+    },
+    {
+     "size": "MCU",
+     "angle": "low",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the face of the one who receives changes",
+     "tag": "witness"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.8,
+     "what": "a bystander: the hands stop, the eyes drop, the stance changes",
+     "tag": "witness"
+    },
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "slow push in",
+     "seconds": 3.0,
+     "what": "back to the holy figure, calm, with the changed person near",
+     "tag": "holy"
+    }
+   ],
+   "check": "Looking up 0 to 12 degrees, never down. No roll, no fast move. The owner of the hand was seen in shot 1. The BIGGEST movement belongs to someone else.",
+   "rules": [
+    [
+     "has_tag",
+     "witness"
+    ]
+   ],
+   "holy": "made for it",
+   "holy_note": "This is the home pattern for a holy act.",
+   "from": "findings 39 to 44",
+   "total": 11.1
+  },
+  {
+   "id": "two_rooms_one_gesture",
+   "name": "Two Rooms, One Gesture",
+   "feel": "two places joined by a matching act",
+   "cam": 3,
+   "spare": true,
+   "words": [
+    "meanwhile",
+    "same",
+    "hour",
+    "elsewhere",
+    "far",
+    "away",
+    "while",
+    "at",
+    "that",
+    "moment",
+    "both",
+    "here",
+    "there"
+   ],
+   "situations": [
+    "comparison",
+    "time"
+   ],
+   "shots": [
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the first place, wider"
+    },
+    {
+     "size": "WS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.0,
+     "what": "the second place, wider"
+    },
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.2,
+     "what": "a hand gives here",
+     "tag": "twin"
+    },
+    {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.2,
+     "what": "a hand takes there: the same size, hand place and direction",
+     "same_as": 3,
+     "tag": "twin"
+    },
+    {
+     "size": "MS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 2.5,
+     "what": "the wider result"
+    }
+   ],
+   "check": "Paired shots have the same size, hand position and direction. Each place is shown once wider first.",
+   "rules": [
+    [
+     "same_as",
+     4,
+     3
+    ]
+   ],
+   "holy": "only when both places are worthy",
+   "holy_note": "For example two people praying. Never a sacrament or a holy figure cut against violence.",
+   "from": "finding 37",
+   "total": 8.9
+  },
+  {
+   "id": "same_door_other_year",
+   "name": "Same Door, Other Year",
+   "feel": "years pass",
+   "cam": 1,
+   "spare": true,
+   "words": [
+    "years",
+    "later",
+    "year",
+    "after",
+    "every",
+    "each",
+    "again",
+    "grew",
+    "older",
+    "old",
+    "young",
+    "generation",
+    "winter",
+    "summer",
+    "still"
+   ],
+   "situations": [
+    "time"
+   ],
+   "shots": [
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.5,
+     "what": "one locked framing",
+     "tag": "twin"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.5,
+     "what": "the same framing: age and season changed",
+     "same_as": 1,
+     "tag": "twin"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 1.5,
+     "what": "the same framing again",
+     "same_as": 1,
+     "tag": "twin"
+    },
+    {
+     "size": "FS",
+     "angle": "eye",
+     "move": "hold",
+     "seconds": 3.0,
+     "what": "a fourth time, longer, with someone missing",
+     "same_as": 1
+    }
+   ],
+   "check": "The repeated shots have the same camera values. The breaking shot differs in length.",
+   "rules": [
+    [
+     "same_as",
+     2,
+     1
+    ],
+    [
+     "same_as",
+     3,
+     1
+    ],
+    [
+     "last_longest"
+    ]
+   ],
+   "holy": "yes",
+   "holy_note": "All cameras are still.",
+   "from": "finding 38",
+   "total": 7.5
+  }
+ ]
+}

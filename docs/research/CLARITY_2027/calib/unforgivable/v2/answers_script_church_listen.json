@@ -1,0 +1,45 @@
+{
+ "message": "The sin God never forgives is seeing God's Spirit do good and calling it the devil's work, and if you are afraid you did it, you are not like the men Jesus warned.",
+ "question": "What is the one sin God will never forgive, and have I done it?",
+ "answer": "Calling the work of God's Spirit the devil's work, because then you will not come to be healed.",
+ "answer_anchor": "and they called it the devil's work. That's the sin.",
+ "whys": [
+  {"id": "S1", "why": "No reason given. It only says that they said it.", "anchor": ""},
+  {"id": "S2", "why": "They watched God's Spirit free a man and said it was done by an unclean spirit, by Satan's power.", "anchor": "They said, \"He has an unclean spirit."},
+  {"id": "S3", "why": "If you call the one who heals you evil, you will not come to Him to be healed.", "anchor": "call the Healer evil, and you won't come to be healed"},
+  {"id": "S4", "why": "They were certain. I take it they were sure they were right.", "anchor": "They were certain."},
+  {"id": "S5", "why": "It hints no, because the men who were warned were not afraid at all. It never says it straight out.", "anchor": "The men Jesus warned weren't afraid at all."},
+  {"id": "S6", "why": "Both were forgiven, Peter after denying Him with curses and Paul after being a blasphemer. It was possible because every other sin can be forgiven, even words against Jesus.", "anchor": "Every sin can be forgiven, Jesus says, even words against Him"}
+ ],
+ "five": [
+  {"i": 1, "a": "The Pharisees.", "anchor": "But the Pharisees say: He does this by Satan's power."},
+  {"i": 2, "a": "He healed him, so the man could see and speak.", "anchor": "Jesus heals him. He sees. He speaks."},
+  {"i": 3, "a": "They were certain, sure of themselves.", "anchor": "weren't afraid at all. They were certain."},
+  {"i": 4, "a": "That even cursing and blasphemy got forgiven.", "anchor": "Peter denied Him with curses. Forgiven. Paul, a blasphemer. Forgiven."},
+  {"i": 5, "a": "Seeing God's Spirit do good and calling it the devil's work.", "anchor": "and they called it the devil's work. That's the sin."}
+ ],
+ "compared": [
+  {"what": "People who are afraid they did it were compared to the men Jesus warned", "showed": "that the guilty ones were not afraid, so being afraid is a good sign", "anchor": "The men Jesus warned weren't afraid at all."},
+  {"what": "Peter and Paul were set against the unforgivable sin", "showed": "that curses and blasphemy can still be forgiven", "anchor": "Peter denied Him with curses. Forgiven."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who healed the man and named the sin"},
+  {"name": "the Pharisees", "is": "the men who said He did it by Satan's power; the video does not say who they are beyond that"},
+  {"name": "the Holy Spirit", "is": "God's Spirit, who freed the man"},
+  {"name": "Peter", "is": "someone who denied Jesus with curses and was forgiven"},
+  {"name": "Paul", "is": "a blasphemer who was forgiven"},
+  {"name": "Early Christians", "is": "the people who explained why the sin is not forgiven; no names given"}
+ ],
+ "lost": [
+  {"line": "They were certain.", "why": "Certain of what? It stops there and I had to fill it in."}
+ ],
+ "left": [
+  {"q": "What if someone said that once and was sorry later, could they be forgiven?", "after": "call the Healer evil, and you won't come to be healed"},
+  {"q": "Which early Christians said that?", "after": "Early Christians explained it"},
+  {"q": "So am I safe if I am afraid? It never quite says yes.", "after": "They were certain."}
+ ],
+ "unknown": [],
+ "repeat": "The men Jesus warned about that sin weren't afraid at all, they were certain.",
+ "repeat_anchor": "The men Jesus warned weren't afraid at all. They were certain.",
+ "swipe": ""
+}

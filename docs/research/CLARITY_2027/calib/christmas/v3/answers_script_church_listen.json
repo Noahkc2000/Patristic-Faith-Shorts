@@ -1,0 +1,44 @@
+{
+ "message": "December 25 didn't come from a pagan feast, Christians got it by counting nine months from the day they believed Jesus died and was conceived.",
+ "question": "Was Christmas, December 25, stolen from pagans?",
+ "answer": "No. The oldest reason Christians gave was the cross: March 25 plus nine months is December 25.",
+ "answer_anchor": "The oldest reason Christians gave wasn't a pagan feast.",
+ "whys": [
+  {"id": "S1", "why": "Because of Saturnalia and the sun god, and December 25. It only names them, it doesn't really explain.", "anchor": "Saturnalia. The sun god. December twenty-fifth."},
+  {"id": "S2", "why": "It was already over by then, it ended on December 23.", "anchor": "Saturnalia ended on December twenty-third."},
+  {"id": "S3", "why": "The first clear record of it is only from 354, and that same calendar already has Christ's birth on that day.", "anchor": "Its first clear record comes from the year 354."},
+  {"id": "S4", "why": "No reason given. It just says many believed it.", "anchor": "And many believed He was conceived on that same day."},
+  {"id": "S5", "why": "To go nine months from when He was conceived to when He was born, and that lands on December 25.", "anchor": "Now count nine months on the calendar."},
+  {"id": "S6", "why": "The cross. They put His death on March 25, believed He was conceived the same day, and nine months on is December 25.", "anchor": "It was the cross."},
+  {"id": "S7", "why": "When we forget whose birthday it is.", "anchor": "When we forget whose birthday it is."}
+ ],
+ "five": [
+  {"i": 1, "a": "Saturnalia and the sun god's feast.", "anchor": "Saturnalia. The sun god."},
+  {"i": 2, "a": "Nine months, from March 25.", "anchor": "Now count nine months on the calendar."},
+  {"i": 3, "a": "No reason given, only that many believed it.", "anchor": "many believed He was conceived on that same day"},
+  {"i": 4, "a": "The day He died, March 25, is where the counting starts, so the date comes from the cross.", "anchor": "Tertullian dated Jesus' death to March twenty-fifth"},
+  {"i": 5, "a": "No. Saturnalia was over by the 23rd, the sun god's feast has no clear record before 354, and Christians were counting long before that.", "anchor": "But Christians had been counting long before that."}
+ ],
+ "compared": [
+  {"what": "The dates of the pagan feasts were compared to December 25", "showed": "that they don't fit as the source", "anchor": "Saturnalia ended on December twenty-third."},
+  {"what": "The year 354 was compared to around the year 200", "showed": "that the Christians were counting before the sun god's feast shows up", "anchor": "But Christians had been counting long before that."}
+ ],
+ "who": [
+  {"name": "Saturnalia", "is": "a pagan feast that ended on December 23"},
+  {"name": "the sun god", "is": "a pagan god with a December feast"},
+  {"name": "Tertullian", "is": "somebody around the year 200 who dated Jesus' death to March 25; it doesn't say who he was"},
+  {"name": "Jesus", "is": "the one whose birthday it is"}
+ ],
+ "lost": [
+  {"line": "And many believed He was conceived on that same day.", "why": "Same day as what? I had to think that it means the same date as His death, and nobody says why they'd believe that."},
+  {"line": "It was the cross.", "why": "We were just counting months for a birth, so it took me a moment to see how the cross is the reason."}
+ ],
+ "left": [
+  {"q": "Why would they think He was conceived on the day He died?", "after": "many believed He was conceived on that same day"},
+  {"q": "Who is Tertullian and how did he get March 25?", "after": "Tertullian dated Jesus' death to March twenty-fifth"}
+ ],
+ "unknown": ["Tertullian", "Saturnalia"],
+ "repeat": "Christians got December 25 by counting nine months from March 25, the day they believed Jesus died and was conceived.",
+ "repeat_anchor": "Now count nine months on the calendar.",
+ "swipe": ""
+}

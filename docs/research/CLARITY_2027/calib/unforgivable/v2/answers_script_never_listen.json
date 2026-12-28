@@ -1,0 +1,47 @@
+{
+ "message": "The one sin God won't forgive is seeing God's Spirit do something good and calling it the devil's work, and if you're worried you did it, you're probably not like the men who did.",
+ "question": "What is the one sin God will never forgive, and have I done it?",
+ "answer": "Calling the work of God's Spirit the devil's work. They watched a man get healed and said it was Satan.",
+ "answer_anchor": "and they called it the devil's work. That's the sin.",
+ "whys": [
+  {"id": "S1", "why": "No reason given. It only says that they said it, not what made them say it.", "anchor": ""},
+  {"id": "S2", "why": "They watched a man get healed and said Jesus did it with Satan's power, that he had an unclean spirit.", "anchor": "the Pharisees say: He does this by Satan's power"},
+  {"id": "S3", "why": "Because if you call the one who heals you evil, you won't go to him to be healed. So you never come and get it.", "anchor": "call the Healer evil, and you won't come to be healed"},
+  {"id": "S4", "why": "They were certain. I took it they were sure they were right.", "anchor": "weren't afraid at all. They were certain."},
+  {"id": "S5", "why": "Probably not. The men who got the warning weren't afraid at all, so being afraid means you're not like them. It hinted at that, it didn't say it straight out.", "anchor": "The men Jesus warned weren't afraid at all."},
+  {"id": "S6", "why": "They were both forgiven, even though one denied him with curses and the other was a blasphemer. It was possible because every sin can be forgiven, even words against Jesus.", "anchor": "Every sin can be forgiven, Jesus says, even words against Him"}
+ ],
+ "five": [
+  {"i": 1, "a": "The Pharisees.", "anchor": "But the Pharisees say: He does this by Satan's power"},
+  {"i": 2, "a": "He healed him. The man was blind and couldn't speak, and then he could see and talk.", "anchor": "Jesus heals him. He sees. He speaks."},
+  {"i": 3, "a": "Because they were certain, sure of themselves.", "anchor": "weren't afraid at all. They were certain."},
+  {"i": 4, "a": "That people who said really bad things against Jesus still got forgiven.", "anchor": "Peter denied Him with curses. Forgiven. Paul, a blasphemer. Forgiven."},
+  {"i": 5, "a": "Seeing God's Spirit do good and calling it the devil's work.", "anchor": "God's Spirit freed a man in front of them... and they called it the devil's work"}
+ ],
+ "compared": [
+  {"what": "Peter and Paul were compared to the men who called the healing Satan's work", "showed": "that even cursing and blasphemy can be forgiven, so the one sin is something different", "anchor": "Peter denied Him with curses. Forgiven."},
+  {"what": "Someone afraid they've done it was compared to the men Jesus warned", "showed": "that the guilty ones weren't worried, they were sure, so worrying is a good sign", "anchor": "The men Jesus warned weren't afraid at all."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who healed the man and gave the warning about the sin"},
+  {"name": "the Pharisees", "is": "the men who said he did it by Satan's power. It didn't say who they are otherwise."},
+  {"name": "the Holy Spirit", "is": "God's Spirit, which freed the man"},
+  {"name": "Satan", "is": "the devil, whose power they said Jesus was using"},
+  {"name": "Peter", "is": "someone who denied Jesus with curses and was forgiven"},
+  {"name": "Paul", "is": "a blasphemer who was forgiven"},
+  {"name": "Early Christians", "is": "people who explained why the sin isn't forgiven"}
+ ],
+ "lost": [
+  {"line": "They said, \"He has an unclean spirit.", "why": "It asked why and then gave me a quote. I had to work out who 'they' and 'he' were, and what an unclean spirit is."},
+  {"line": "Paul, a blasphemer. Forgiven.", "why": "It just said blasphemy is never forgiven, then a blasphemer is forgiven. I had to think about how that's different."}
+ ],
+ "left": [
+  {"q": "What were they certain of?", "after": "They were certain."},
+  {"q": "If one of those men changed his mind later, could he be forgiven?", "after": "call the Healer evil, and you won't come to be healed"},
+  {"q": "Why would they say that about a man who just healed someone?", "after": "He does this by Satan's power"}
+ ],
+ "unknown": ["Pharisees", "blasphemy", "unclean spirit"],
+ "repeat": "If you're afraid you did the unforgivable sin, the men Jesus warned about it weren't afraid at all.",
+ "repeat_anchor": "The men Jesus warned weren't afraid at all.",
+ "swipe": ""
+}

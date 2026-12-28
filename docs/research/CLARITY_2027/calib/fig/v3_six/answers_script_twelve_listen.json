@@ -1,0 +1,44 @@
+{
+ "message": "Jesus killed a tree that looked good but had no fruit, and the Temple was like that tree: full of people but nobody really praying.",
+ "question": "It never really asked one. It just said Jesus killed a tree for having no fruit, and I wondered why he would do that when it wasn't even fig season.",
+ "answer": "The tree was all leaves and nothing to eat, and it was like the Temple, which was full of people with no prayer. It never says straight out that this is the reason, I had to put it together.",
+ "answer_anchor": "A Temple full of people, with no prayer.",
+ "whys": [
+  {"id": "S1", "why": "It had loads of leaves but no fruit on it, nothing to eat.", "anchor": "This tree was all leaves… and nothing to eat."},
+  {"id": "S2", "why": "It was spring and the tree was full of leaves, and those leaves come with little early figs.", "anchor": "Those leaves come with little early figs."},
+  {"id": "S3", "why": "I think because the tree and the Temple are the same kind of thing, both look full but the real thing is missing. He doesn't say it's the reason, he just puts them next to each other.", "anchor": "A Temple full of people, with no prayer."},
+  {"id": "S4", "why": "Because it was supposed to be a house of prayer and they made it a den of robbers. It doesn't say what they were actually doing.", "anchor": "but you have made it a den of robbers"},
+  {"id": "S5", "why": "No reason given. It just says it burned.", "anchor": ""},
+  {"id": "S6", "why": "No reason given really. It just says it fell. I guess it's because it was like the tree.", "anchor": ""}
+ ],
+ "five": [
+  {"i": 1, "a": "A fig tree. It had no fruit, only leaves.", "anchor": "Jesus killed a tree for having no fruit."},
+  {"i": 2, "a": "He flipped the tables over and said they had made it a den of robbers.", "anchor": "In the middle, Jesus overturns the Temple tables"},
+  {"i": 3, "a": "No reason given, only that it burned.", "anchor": ""},
+  {"i": 4, "a": "They match. The tree was full of leaves with no fruit and the Temple was full of people with no prayer.", "anchor": "A tree full of leaves, with no fruit."},
+  {"i": 5, "a": "Because it had no fruit even though it looked like it should. And I think it was a kind of sign about the Temple, but nobody says that.", "anchor": "Jesus killed a tree for having no fruit."}
+ ],
+ "compared": [
+  {"what": "The tree was compared to the Temple", "showed": "that both looked full but the thing that mattered was missing", "anchor": "A Temple full of people, with no prayer."},
+  {"what": "Jeremiah's Temple was compared to the Temple Jesus was in, I think", "showed": "that the same bad ending was coming again, but I was not sure", "anchor": "And Jeremiah's Temple burned."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who killed the tree and turned over the tables"},
+  {"name": "Mark", "is": "the person who wrote the story down, it doesn't say more than that"},
+  {"name": "Jeremiah", "is": "someone who wrote the den of robbers line earlier and had a Temple that burned, I could not tell who he was"}
+ ],
+ "lost": [
+  {"line": "\"Den of robbers\" was Jeremiah's line.", "why": "I don't know who Jeremiah is or when he lived, and suddenly there is another Temple."},
+  {"line": "And Jeremiah's Temple burned.", "why": "I didn't know if it was the same Temple or a different one, or why it burned."}
+ ],
+ "left": [
+  {"q": "Why does a tree deserve to be killed if it's just a tree?", "after": "Jesus killed a tree for having no fruit."},
+  {"q": "Who were the robbers and what did they steal?", "after": "but you have made it a den of robbers"},
+  {"q": "Who is Jeremiah?", "after": "\"Den of robbers\" was Jeremiah's line."},
+  {"q": "Who knocked the Temple down?", "after": "Within forty years, the Temple fell."}
+ ],
+ "unknown": ["Jeremiah", "den", "withered", "overturns"],
+ "repeat": "Jesus killed a tree because it was all leaves and had nothing to eat, and the Temple was just like it.",
+ "repeat_anchor": "This tree was all leaves… and nothing to eat.",
+ "swipe": "\"Den of robbers\" was Jeremiah's line."
+}

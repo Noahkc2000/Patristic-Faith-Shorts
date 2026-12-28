@@ -1,0 +1,42 @@
+{
+ "message": "Jesus killed a tree that was all leaves and no fruit as a warning to a Temple that was full of people but had no real prayer in it.",
+ "question": "It never asked one out loud. The one I had in my head was: why would Jesus kill a tree for having no fruit when it wasn't even fig season?",
+ "answer": "The tree was a warning about the Temple: it looked full and alive, but there was nothing in it, and the Temple would fall too.",
+ "answer_anchor": "The tree was a warning.",
+ "whys": [
+  {"id": "S1", "why": "It was covered in leaves but had nothing on it to eat.", "anchor": "This tree was all leaves… and nothing to eat."},
+  {"id": "S2", "why": "It was spring and the tree was in full leaf, and those leaves come with little early figs, so the leaves were a promise of food.", "anchor": "Those leaves come with little early figs. The leaves were a promise."},
+  {"id": "S3", "why": "Because the tree and the Temple are the same picture: one full of leaves with no fruit, the other full of people with no prayer.", "anchor": "A Temple full of people, with no prayer."},
+  {"id": "S4", "why": "Because it was meant to be a house of prayer and they had made it a den of robbers. It didn't say what they were actually doing there.", "anchor": "but you have made it a den of robbers"},
+  {"id": "S5", "why": "I think because they trusted the building instead of God. Jeremiah had told them it would fall if they did that.", "anchor": "trust the building instead of God, and it will fall"},
+  {"id": "S6", "why": "It didn't say it straight out. I took it that it was the same thing as the tree and the older Temple: plenty on show, no prayer, so it fell as warned.", "anchor": "Within forty years, the Temple fell."}
+ ],
+ "five": [
+  {"i": 1, "a": "A fig tree. It was full of leaves but had no fruit.", "anchor": "Jesus killed a tree for having no fruit."},
+  {"i": 2, "a": "He turned over the tables and said they had made his house of prayer a den of robbers.", "anchor": "In the middle, Jesus overturns the Temple tables"},
+  {"i": 3, "a": "They trusted the building instead of God, which Jeremiah had warned them about.", "anchor": "trust the building instead of God, and it will fall"},
+  {"i": 4, "a": "They matched. The tree had leaves and no fruit, the Temple had people and no prayer.", "anchor": "A tree full of leaves, with no fruit."},
+  {"i": 5, "a": "As a warning of what would happen to the Temple.", "anchor": "The tree was a warning."}
+ ],
+ "compared": [
+  {"what": "The tree full of leaves was compared to the Temple full of people", "showed": "that both looked good from outside but were missing the thing they were for", "anchor": "A Temple full of people, with no prayer."},
+  {"what": "The Temple in Jesus' time was compared to the Temple in Jeremiah's time", "showed": "that the same warning had been given before, and that Temple burned", "anchor": "\"Den of robbers\" was Jeremiah's line, to the Temple of his day"}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who killed the tree and turned over the tables in the Temple"},
+  {"name": "Mark", "is": "the one who wrote the story down; it didn't say more than that"},
+  {"name": "Jeremiah", "is": "someone earlier who warned the Temple of his own day and wrote about figs with withered leaves"}
+ ],
+ "lost": [
+  {"line": "Then Mark cuts the story in half.", "why": "I didn't know who Mark was, and it took me a second to see we had jumped from a tree to a Temple."},
+  {"line": "And that Temple burned.", "why": "I had to work out that there were two Temples, or two times, and then we were straight back to the tree."}
+ ],
+ "left": [
+  {"q": "What were the people in the Temple doing that made it a den of robbers?", "after": "but you have made it a den of robbers"},
+  {"q": "Who destroyed the Temple?", "after": "Within forty years, the Temple fell."}
+ ],
+ "unknown": [],
+ "repeat": "The tree was all leaves and no fruit, and the Temple was full of people with no prayer.",
+ "repeat_anchor": "A Temple full of people, with no prayer.",
+ "swipe": ""
+}

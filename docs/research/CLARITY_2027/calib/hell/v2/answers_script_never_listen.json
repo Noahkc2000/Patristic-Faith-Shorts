@@ -1,0 +1,43 @@
+{
+ "message": "Hell can be fire and dark at the same time, because God splits the light of the fire from its burning, and that fire was never meant for us.",
+ "question": "Is hell flames or black night, and does it burn forever?",
+ "answer": "Both. An old bishop said God divides the fire: the saved get the light, the lost get the burning with no light. And it was made for the devil, not for you.",
+ "answer_anchor": "the light for the saved... the burning, with no light, for the lost",
+ "whys": [
+  {"id": "S2", "why": "I think it's saying yes. Jesus says eternal punishment and eternal life, and it's the same Greek word for both. It didn't spell out the rest, it moved straight on.", "anchor": "\"eternal punishment... eternal life. Same Greek word."},
+  {"id": "S3", "why": "From God. Daniel saw a river of fire flowing from him, and Hebrews calls God a consuming fire.", "anchor": "Daniel sees a river of fire flowing from God."},
+  {"id": "S4", "why": "Fire does two things, it shines and it burns. God takes the shining away and leaves only the burning.", "anchor": "the burning, with no light, for the lost"},
+  {"id": "S5", "why": "Because it was prepared for the devil and his angels. What was prepared for you is God's kingdom.", "anchor": "Who was that fire prepared for? \"The devil and his angels."}
+ ],
+ "five": [
+  {"i": 1, "a": "A bishop called Basil, in the 300s.", "anchor": "a bishop named Basil saw fire's two powers"},
+  {"i": 2, "a": "Fire and darkness.", "anchor": "Jesus called hell fire. And darkness."},
+  {"i": 3, "a": "It seems to say it does last forever, because the same Greek word is used for eternal punishment and eternal life.", "anchor": "\"eternal punishment... eternal life. Same Greek word."},
+  {"i": 4, "a": "God divides the fire, so the lost get the burning without the light.", "anchor": "God divides them, he said: the light for the saved"},
+  {"i": 5, "a": "The fire was for the devil and his angels. God's kingdom was prepared for you.", "anchor": "God's kingdom? \"Prepared for you."}
+ ],
+ "compared": [
+  {"what": "Eternal punishment was compared to eternal life", "showed": "that it's the same word, so I guess one lasts as long as the other", "anchor": "Same Greek word."},
+  {"what": "The light of a fire was compared to its burning", "showed": "that they can be split, so a fire can burn and still be dark", "anchor": "It shines. And it burns."},
+  {"what": "What the fire was prepared for was compared to what the kingdom was prepared for", "showed": "that the fire was for the devil and the kingdom is for you", "anchor": "That fire wasn't made for you."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who called hell both fire and darkness"},
+  {"name": "Daniel", "is": "someone who saw a river of fire flowing from God"},
+  {"name": "Basil", "is": "a bishop in the 300s who said fire has two powers"},
+  {"name": "Matthew 25", "is": "where Jesus' words are written, I think; it wasn't explained"},
+  {"name": "Hebrews", "is": "something that says God is a consuming fire; I couldn't tell if it was a book or people"}
+ ],
+ "lost": [
+  {"line": "Same Greek word.", "why": "It said it and moved on. I had to work out for myself what that proved about forever."},
+  {"line": "Hebrews says, \"Our God is a consuming fire.", "why": "I didn't know what Hebrews was, and I couldn't see yet why the fire coming from God mattered."}
+ ],
+ "left": [
+  {"q": "So does it burn forever, yes or no?", "after": "Same Greek word."},
+  {"q": "If it wasn't made for us, why do the lost end up in it?", "after": "That fire wasn't made for you."}
+ ],
+ "unknown": ["Matthew 25", "Hebrews"],
+ "repeat": "The fire of hell wasn't made for you, it was made for the devil.",
+ "repeat_anchor": "That fire wasn't made for you.",
+ "swipe": ""
+}

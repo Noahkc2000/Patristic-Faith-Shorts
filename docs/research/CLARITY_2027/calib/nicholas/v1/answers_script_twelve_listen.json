@@ -1,0 +1,40 @@
+{
+ "message": "Santa started as a man called Nicholas who gave gold away in secret at night, so nobody but God would know.",
+ "question": "It wasn't said as a question, but: why does Santa only come at night, and how did he get caught?",
+ "answer": "He came at night so only God would see him.",
+ "answer_anchor": "He came at night so only God would see.",
+ "whys": [
+  {"id": "S1", "why": "Because he had no money left.", "anchor": "His gold is gone."},
+  {"id": "S2", "why": "To help, it paid for a wedding so the daughter didn't get sold. He was giving away his own money.", "anchor": "It pays for a wedding. One daughter is safe."},
+  {"id": "S3", "why": "She got married and was safe, because of the bag of gold.", "anchor": "It pays for a wedding. One daughter is safe."},
+  {"id": "S4", "why": "The father wanted to see who was throwing the gold. He thought it was an angel.", "anchor": "he begs God: show me your angel"},
+  {"id": "S5", "why": "No reason given. It says Nicholas pulls him to his feet, so I guess the father was on the ground, maybe to say thank you.", "anchor": ""},
+  {"id": "S6", "why": "Because he only wanted God to see it.", "anchor": "He came at night so only God would see."}
+ ],
+ "five": [
+  {"i": 1, "a": "Nicholas, the young man next door.", "anchor": "It's the young man next door, giving away his inheritance."},
+  {"i": 2, "a": "One was safe because she got a wedding. Then there were two more bags so I think the others were safe too, but it doesn't say.", "anchor": "One daughter is safe."},
+  {"i": 3, "a": "The father wanted to catch who was bringing the gold.", "anchor": "So night after night, he stays awake."},
+  {"i": 4, "a": "He's the same person, Nicholas is what Santa was called in the old story.", "anchor": "In the old legend, he's still called Nicholas."},
+  {"i": 5, "a": "So only God would see him.", "anchor": "He came at night so only God would see."}
+ ],
+ "compared": [],
+ "who": [
+  {"name": "Santa", "is": "the one who only comes at night and got caught once"},
+  {"name": "Nicholas", "is": "Santa's name in the old legend, the young man next door who gave away gold"},
+  {"name": "the father", "is": "a man next door with three daughters and no gold left"}
+ ],
+ "lost": [
+  {"line": "He runs. He catches him.", "why": "Too many he's, I had to think which one was running."},
+  {"line": "But Nicholas pulls him to his feet.", "why": "I didn't know why he was on the ground."}
+ ],
+ "left": [
+  {"q": "Who would he sell his daughters to?", "after": "a father is about to sell his three daughters"},
+  {"q": "If he had to tell no one, how do we know about it?", "after": "And makes him swear: tell no one."},
+  {"q": "Did the other two daughters get saved?", "after": "The third bag hits the floor."}
+ ],
+ "unknown": ["inheritance", "legend"],
+ "repeat": "Santa got caught once, and he made the guy swear to tell no one.",
+ "repeat_anchor": "And makes him swear: tell no one.",
+ "swipe": ""
+}

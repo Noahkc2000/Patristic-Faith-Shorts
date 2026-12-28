@@ -1,0 +1,45 @@
+{
+ "message": "The tree that looked good but had no fruit was a picture of the Temple, which was busy and full but had no real prayer, and both ended up dead.",
+ "question": "It didn't really ask one out loud. The one in my head was: why would Jesus kill a tree for having no fruit when it wasn't even the season?",
+ "answer": "The tree looked full but had nothing to eat, and it stood for the Temple, full of people but with no prayer. It never says that straight out, I put it together.",
+ "answer_anchor": "A Temple full of people, with no prayer.",
+ "whys": [
+  {"id": "S1", "why": "It was covered in leaves but had nothing on it to eat.", "anchor": "This tree was all leaves… and nothing to eat."},
+  {"id": "S2", "why": "It was spring and it was in full leaf, and when the leaves are out there should be little early figs too.", "anchor": "Those leaves come with little early figs."},
+  {"id": "S3", "why": "Because they're the same thing: the tree has leaves and no fruit, the Temple has people and no prayer. It didn't say that's his reason, but it put them side by side.", "anchor": "A tree full of leaves, with no fruit. A Temple full of people, with no prayer."},
+  {"id": "S4", "why": "It was meant to be a house of prayer and they'd made it a den of robbers. It didn't say what they were actually doing.", "anchor": "but you have made it a den of robbers"},
+  {"id": "S5", "why": "No reason given. It only says it burned.", "anchor": ""},
+  {"id": "S6", "why": "No reason given straight out. I guess because it was like the tree, full but with no prayer.", "anchor": "Within forty years, the Temple fell."}
+ ],
+ "five": [
+  {"i": 1, "a": "A fig tree. It had lots of leaves but no fruit.", "anchor": "Jesus killed a tree for having no fruit."},
+  {"i": 2, "a": "He turned over the tables and said they'd made it a den of robbers.", "anchor": "Jesus overturns the Temple tables"},
+  {"i": 3, "a": "No reason given. It just said it burned.", "anchor": ""},
+  {"i": 4, "a": "They matched. The tree was all leaves and no fruit, the Temple was full of people and no prayer, and both came to an end.", "anchor": "A Temple full of people, with no prayer."},
+  {"i": 5, "a": "Because it had no fruit even though it looked like it should. And it seems to be a sign about the Temple.", "anchor": "Jesus killed a tree for having no fruit."}
+ ],
+ "compared": [
+  {"what": "The tree was compared to the Temple", "showed": "that both looked full and alive but had nothing real inside", "anchor": "A tree full of leaves, with no fruit. A Temple full of people, with no prayer."},
+  {"what": "Jeremiah's Temple was compared to the Temple in Jesus' time", "showed": "I think that it had happened before and would happen again", "anchor": "And Jeremiah's Temple burned."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who killed the tree and turned over the tables in the Temple"},
+  {"name": "Mark", "is": "the one telling the story, he cuts it in half"},
+  {"name": "Jeremiah", "is": "someone who wrote the den of robbers line and about figs, and had a Temple that burned. It didn't say who he was or when."},
+  {"name": "the Temple", "is": "a place that was meant to be a house of prayer"}
+ ],
+ "lost": [
+  {"line": "\"Den of robbers\" was Jeremiah's line.", "why": "I didn't know who Jeremiah was or why he suddenly came in."},
+  {"line": "And Jeremiah's Temple burned.", "why": "I couldn't tell if that was a different Temple or the same one, or why it burned."}
+ ],
+ "left": [
+  {"q": "Who is Jeremiah and when did he live?", "after": "\"Den of robbers\" was Jeremiah's line."},
+  {"q": "Why did his Temple burn?", "after": "And Jeremiah's Temple burned."},
+  {"q": "Who knocked the Temple down?", "after": "Within forty years, the Temple fell."},
+  {"q": "What were the tables, and who were the robbers?", "after": "Jesus overturns the Temple tables"}
+ ],
+ "unknown": ["Jeremiah", "den of robbers"],
+ "repeat": "The tree was full of leaves with no fruit, and the Temple was full of people with no prayer.",
+ "repeat_anchor": "A Temple full of people, with no prayer.",
+ "swipe": "\"Den of robbers\" was Jeremiah's line."
+}
