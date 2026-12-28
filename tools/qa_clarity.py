@@ -725,7 +725,9 @@ def check_plan(d, r):
         ch = [f for f in ('place', 'when') if plan[k].get(f) and plan[k - 1].get(f) and plan[k].get(f) != plan[k - 1].get(f)]
         if ch:
             njump += 1
-            if not str(plan[k].get('device', '')).strip():
+            # a cut BACK to a place and time the viewer has already been shown is not a new jump: they know where they are
+            back = any(plan[j].get('place') == plan[k].get('place') and plan[j].get('when') == plan[k].get('when') for j in range(k - 1))
+            if not str(plan[k].get('device', '')).strip() and not back:
                 jumps += 1
                 r.flag(8, 'JUMP-NO-DEVICE', f'the {" and the ".join(ch)} change at this cut and nothing carries the viewer over', row=k, crit=8, cost=0)
     got += 2 * (1 - jumps / float(njump)) if njump else 2
@@ -754,9 +756,12 @@ def check_plan(d, r):
         for k, row in enumerate(plan):
             a, b = row_span(d, k)
             heard = toks(' '.join(d.sents[i] for i, (s0, s1) in enumerate(d.times) if s1 >= a - 2 and s0 <= b + 2) + ' ' + str(row.get('line', '')))
+            quest = toks(str(sh.get('question', '')))
             for lab in row.get('labels') or []:
                 lw = content(str(lab))
-                if len(lw) < 2 or re.search(r'\d+:\d+', str(lab)) or str(lab).lower().startswith(('verse:', 'ref:', 'source:')):
+                # not judged as "a second message": a verse reference, a marked verse card, a source line, a name TAG on a person
+                # (law 3 asks for it), and the question headline (the instant question stays on screen by rule)
+                if len(lw) < 2 or re.search(r'\d+:\d+', str(lab)) or str(lab).lower().startswith(('verse:', 'ref:', 'source:', 'tag:')) or (quest and toks(str(lab)) == quest):
                     continue
                 nlab += 1
                 if sum(1 for w in lw if w in heard) < math.ceil(len(lw) / 2.0):
@@ -1461,17 +1466,27 @@ def make_sheets(mp4, out, d):
     except Exception:
         pass
     n = int(math.ceil(dur / 10.0))
+    # this PC's ffmpeg has no font config: drawtext needs a font FILE or it writes nothing (found on the first real pack, 2026-12-28)
+    font = ''
+    for fp in ('C:/Windows/Fonts/arialbd.ttf', 'C:/Windows/Fonts/arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/System/Library/Fonts/Helvetica.ttc'):
+        if os.path.exists(fp):
+            font = "fontfile='" + fp.replace(':', '\\:') + "':"
+            break
     for k in range(n):
         o = os.path.join(out, f'sheet_{k + 1:02d}.jpg')
-        vf = (f"fps=1,scale=324:576,drawtext=text='%{{eif\\:t+{k * 10}\\:d}} s':x=8:y=8:fontsize=30:fontcolor=white:box=1:boxcolor=black@0.6,"
+        vf = (f"fps=1,scale=324:576,drawtext={font}text='%{{eif\\:t+{k * 10}\\:d}} s':x=8:y=8:fontsize=30:fontcolor=white:box=1:boxcolor=black@0.6,"
               f"tile=5x2:padding=6:margin=6")
         cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(k * 10), '-t', '10', '-i', mp4, '-vf', vf, '-frames:v', '1', '-q:v', '3', o]
+        if os.path.exists(o):
+            os.remove(o)                     # never leave an older sheet standing in for this draft
         try:
             subprocess.run(cmd, capture_output=True, timeout=180)
         except Exception:
             continue
         if os.path.exists(o):
             sheets.append(o)
+    if len(sheets) < n:
+        print(f'WARNING: only {len(sheets)} of {n} picture sheets were made from {rel(mp4)}: the mute and full packs are not usable until this is fixed.')
     return sheets
 
 

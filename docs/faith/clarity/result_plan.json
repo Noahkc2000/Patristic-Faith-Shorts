@@ -1,0 +1,311 @@
+{
+ "video": "faith",
+ "stage": "plan",
+ "score": 80,
+ "passed": false,
+ "strangers": false,
+ "gates": [],
+ "criteria": [
+  {
+   "n": 1,
+   "name": "One message",
+   "counted": 5.0,
+   "counted_max": 5.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 2,
+   "name": "Question and answer",
+   "counted": 4.0,
+   "counted_max": 4.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 3,
+   "name": "The chain: every WHY, no gap",
+   "counted": 6.0,
+   "counted_max": 6.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 4,
+   "name": "Plain, exact words",
+   "counted": 8.0,
+   "counted_max": 10.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "2 word flags (see the map)"
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Load and pace",
+   "counted": 6.0,
+   "counted_max": 8.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "2 sentence(s) bring two new things at once"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Comparisons and examples",
+   "counted": 7.0,
+   "counted_max": 7.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 7,
+   "name": "The picture shows the meaning",
+   "counted": 3.0,
+   "counted_max": 7.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "16 % of the things the lines name are not in their picture"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Who, where, when",
+   "counted": 1.79,
+   "counted_max": 4.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "2 of 19 jumps in time or place have no device"
+   ]
+  },
+  {
+   "n": 9,
+   "name": "Words on screen help the voice",
+   "counted": 5.0,
+   "counted_max": 6.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "1 shot(s) with too many texts"
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The whole video, once",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  }
+ ],
+ "flags": [
+  {
+   "kind": 2,
+   "code": "TERM-NOT-EXPLAINED",
+   "text": "\"justified\": the sheet says it is explained, but no explaining word is near it",
+   "si": 2,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 3,
+   "code": "NO-TAG",
+   "text": "\"Paul's\" comes with no word that says who or what it is",
+   "si": 9,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TWO-NEW-IN-ONE",
+   "text": "two new names or hard words in one sentence: james, justified",
+   "si": 2,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TWO-NEW-IN-ONE",
+   "text": "two new names or hard words in one sentence: chrysostom, salvation",
+   "si": 23,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"faith alone\" and the picture does not show it",
+   "si": null,
+   "row": 3,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"monk\" and the picture does not show it",
+   "si": null,
+   "row": 4,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"troubled\" and the picture does not show it",
+   "si": null,
+   "row": 5,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"never sure\" and the picture does not show it",
+   "si": null,
+   "row": 6,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"paul\" and the picture does not show it",
+   "si": null,
+   "row": 7,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"against\" and the picture does not show it",
+   "si": null,
+   "row": 10,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"last day\" and the picture does not show it",
+   "si": null,
+   "row": 20,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"jesus\" and the picture does not show it",
+   "si": null,
+   "row": 20,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"breathe\" and the picture does not show it",
+   "si": null,
+   "row": 23,
+   "t": null
+  },
+  {
+   "kind": 8,
+   "code": "JUMP-NO-DEVICE",
+   "text": "the place change at this cut and nothing carries the viewer over",
+   "si": null,
+   "row": 11,
+   "t": null
+  },
+  {
+   "kind": 8,
+   "code": "JUMP-NO-DEVICE",
+   "text": "the place change at this cut and nothing carries the viewer over",
+   "si": null,
+   "row": 15,
+   "t": null
+  },
+  {
+   "kind": 8,
+   "code": "TWO-YEARS",
+   "text": "the years 1528 and 1522 are on screen 0.0 s apart: which year are we in?",
+   "si": null,
+   "row": 4,
+   "t": null
+  },
+  {
+   "kind": 8,
+   "code": "TWO-YEARS",
+   "text": "the years 1522 and 1530 are on screen 0.0 s apart: which year are we in?",
+   "si": null,
+   "row": 9,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "5 texts besides the caption in one shot (2 at most)",
+   "si": null,
+   "row": 9,
+   "t": null
+  }
+ ],
+ "guard": [
+  {
+   "name": "length inside its kind",
+   "ok": true,
+   "note": "92.1 s (the kind allows 75 to 95 s)"
+  },
+  {
+   "name": "kept: \"\"Faith alone\" is in the Bible once.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"He wrote in one extra word.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Believing isn't enough: even the demons beli\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Faith that does nothing is a body that doesn\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "the answer is the last line",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "script rule",
+   "ok": true,
+   "note": "RESULT: PASS"
+  },
+  {
+   "name": "story check",
+   "ok": true,
+   "note": "STORY SCORE: 88/100   (0 FAIL, 3 WARN)   PASS   (pass = 85 or more and no FAIL)"
+  },
+  {
+   "name": "claim ledger",
+   "ok": true,
+   "note": "SCORE 100/100 — PASS"
+  },
+  {
+   "name": "instant question",
+   "ok": true,
+   "note": "SCORE 100/100  PASS (0 FAIL, 0 WARN)"
+  }
+ ],
+ "weakest": "the picture shows the meaning (16 % of the things the lines name are not in their picture)",
+ "date": "2026-12-28",
+ "verdict": "PROVISIONAL"
+}
