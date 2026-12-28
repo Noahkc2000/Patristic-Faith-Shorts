@@ -1,0 +1,61 @@
+{
+ "video": "faith",
+ "dur": 92.4,
+ "acts": [
+  {
+   "id": "the reader's table at night: one lamp, cream page, dark brown wood, deep shade; the only bright things are the words (beats 1 and 2)",
+   "from": 0,
+   "to": 9.5,
+   "light": "lamp",
+   "dominant": "orange-brown",
+   "second": "yellow-olive",
+   "warm": 84,
+   "value": 46,
+   "change": "first"
+  },
+  {
+   "id": "a street today in soft daylight: pale stone, grey-blue shade, cool sky; the woman carries the one warm colour (beats 3 and 4)",
+   "from": 9.5,
+   "to": 15.7667,
+   "light": "overcast",
+   "dominant": "cyan-blue",
+   "second": "neutral",
+   "warm": 26,
+   "value": 64,
+   "change": "place"
+  },
+  {
+   "id": "wood, paper and ink: the Wartburg room between cold blue snow light and one candle, the evidence on the table, the two letters, the gift in a clear light from above (beats 5 to 14)",
+   "from": 15.7667,
+   "to": 52.1667,
+   "light": "window",
+   "dominant": "orange-brown",
+   "second": "cyan-blue",
+   "warm": 62,
+   "value": 44,
+   "change": "place"
+  },
+  {
+   "id": "the rain night: blue-black yard, wet stone, a thin gold line under the door; one warm look inside for two seconds (beats 15 to 18)",
+   "from": 52.1667,
+   "to": 64.2667,
+   "light": "moon",
+   "dominant": "cyan-blue",
+   "second": "orange-brown",
+   "warm": 28,
+   "value": 28,
+   "change": "weather"
+  },
+  {
+   "id": "gold: morning sun in the church, the calm candle, the light over the hill, the open door, the warm room; the last second is the lamp page of frame 0 (beats 19 to 25)",
+   "from": 64.2667,
+   "to": 92.4,
+   "light": "lowSun",
+   "dominant": "orange-brown",
+   "second": "yellow-olive",
+   "warm": 74,
+   "value": 52,
+   "change": "hour"
+  }
+ ]
+}

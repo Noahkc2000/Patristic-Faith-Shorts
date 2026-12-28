@@ -1,0 +1,1951 @@
+[
+ {
+  "id": "01 the finger uncovers NOT",
+  "t0": 0,
+  "t1": 2.9,
+  "scene": "desk",
+  "cam": {
+   "pos": [
+    0,
+    0.9557895851257134,
+    0.15386555082372314
+   ],
+   "target": [
+    0,
+    0.7719835745400305,
+    0.010260556687587527
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0,
+    0.9487580017206849,
+    0.1477109287907742
+   ],
+   "target": [
+    0,
+    0.7723042315584293,
+    0.009850134420084027
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "page",
+    "head": [
+     0,
+     0.78,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "hook",
+   "insert",
+   "proof"
+  ],
+  "move": "drift",
+  "beats": [
+   1
+  ],
+  "place": "the reader's table at home, night, one lamp (today)",
+  "who": "the woman of shots 4 and 5: only her right hand and a dark green knit cuff",
+  "size": "INSERT",
+  "why_camera": "a very slow drift with the finger, so the first second is never still; no zoom",
+  "shows": "Frame 0: the open English Bible, one large line: \"not by faith alone.\" FAITH ALONE is bright. The fingertip lies ON the word NOT and is already moving. By 1.0 s it has dropped below the line and slid right, under FAITH ALONE: NOT stands uncovered.",
+  "hands": "the right index finger slides (the other fingers loosely curled, the hand comes from the bottom right). It passes UNDER the two bright words and never covers them",
+  "words": [
+   "WHY ISN'T FAITH ALONE ENOUGH? (headline, frame 0, two lines, y 260 to 430)",
+   "the line on the page at y about 760, letters 70 px or taller"
+  ],
+  "builds": "FaithPaper.tsx BiblePage (real ESV text as live type) + TrueHand flesh hand",
+  "file": "FaithOpen"
+ },
+ {
+  "id": "02 with NOT in front",
+  "t0": 2.9,
+  "t1": 4.8333,
+  "scene": "desk",
+  "cam": {
+   "pos": [
+    -0.047799238489237186,
+    0.8759071654612371,
+    0.1114966556994483
+   ],
+   "target": [
+    -0.021820574922569183,
+    0.772207152162998,
+    0.007301927187513976
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "page",
+    "head": [
+     -0.02,
+     0.78,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "insert"
+  ],
+  "move": "hold",
+  "beats": [
+   1
+  ],
+  "place": "the reader's table",
+  "who": "the same hand",
+  "size": "INSERT",
+  "why_camera": "closer on the same finger and the same line: the first cut keeps the opening subject; locked",
+  "shows": "NOT fills a third of the width. The fingertip comes back and taps once just under it on \"not\" (3.37 s), then lifts a little off the paper and stays.",
+  "hands": "the index fingertip taps the paper under NOT, once",
+  "words": [
+   "the headline stays, same place",
+   "NOT, by, FAITH ALONE on the page"
+  ],
+  "builds": "the same BiblePage and hand",
+  "file": "FaithOpen"
+ },
+ {
+  "id": "03 the whole sentence",
+  "t0": 4.8333,
+  "t1": 9.5,
+  "scene": "desk",
+  "cam": {
+   "pos": [
+    0.18083228024234127,
+    0.9679676933846026,
+    0.2680948805344527
+   ],
+   "target": [
+    0.007817417582301102,
+    0.759274060686124,
+    0.011589798182084844
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0.18379066623022422,
+    0.9585693087153725,
+    0.25469013650773004
+   ],
+   "target": [
+    0.019426546703186047,
+    0.7603103576518178,
+    0.011010308272980602
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "page",
+    "head": [
+     0,
+     0.78,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "insert",
+   "proof"
+  ],
+  "move": "drift",
+  "beats": [
+   2
+  ],
+  "place": "the reader's table",
+  "who": "the same hand, now at the edge of the page",
+  "size": "INSERT",
+  "why_camera": "a slow sideways drift along the line in the reading direction, so the eye reads with the voice",
+  "shows": "From the side: the whole verse, James 2:24. From \"Justified\" (5.87 s) each word lights as it is said; NOT is the strongest.",
+  "hands": "the thumb presses the page flat at its lower right corner",
+  "words": [
+   "JAMES 2:24 · ESV (label, y 270)",
+   "no captions from 5.8 to 9.1 s: the page itself says the words"
+  ],
+  "builds": "BiblePage; the word-by-word light as in PapyrusEN (src/hell/HellProps.tsx)",
+  "file": "FaithOpen"
+ },
+ {
+  "id": "04 she stops",
+  "t0": 9.5,
+  "t1": 11.8333,
+  "scene": "street",
+  "cam": {
+   "pos": [
+    0.4450517173789804,
+    0.95,
+    5.378964469161775
+   ],
+   "target": [
+    0.06858252845536292,
+    0.95,
+    -0.0047957575699086145
+   ],
+   "fov": 34
+  },
+  "camEnd": {
+   "pos": [
+    0.424822093861754,
+    0.975,
+    5.134466084199877
+   ],
+   "target": [
+    0.06546514079830096,
+    0.975,
+    -0.004577768589458223
+   ],
+   "fov": 34
+  },
+  "actors": [
+   {
+    "id": "reader",
+    "head": [
+     0,
+     1.5,
+     0
+    ],
+    "gazeAt": [
+     0.25,
+     1.1,
+     0.35
+    ]
+   },
+   {
+    "id": "passer1",
+    "head": [
+     -1,
+     1.58,
+     -1.9
+    ]
+   },
+   {
+    "id": "passer2",
+    "head": [
+     0.75,
+     1.6,
+     -2.4
+    ]
+   }
+  ],
+  "subject": "reader",
+  "tags": [
+   "establishing"
+  ],
+  "move": "drift",
+  "beats": [
+   3
+  ],
+  "place": "a street today, dry autumn day, soft daylight",
+  "who": "the woman (the reader); five passers-by of different ages",
+  "size": "FS",
+  "why_camera": "a slow drift in as her steps slow and stop",
+  "shows": "People walk past. She walks with a small open Bible, slows and stops; the others go on, one glances back.",
+  "hands": "her left hand holds the small Bible open from below (thumb in the fold), her right hand holds her bag's strap",
+  "words": [],
+  "builds": "NEW small set (no hero set of today). castPerson / castCrowd era \"today\", planCrowd, planRoute + routeAt, maxStep LAMP_STEP_2027",
+  "file": "FaithShotsA"
+ },
+ {
+  "id": "05 just believe",
+  "t0": 11.8333,
+  "t1": 15.7667,
+  "scene": "street",
+  "cam": {
+   "pos": [
+    -1.2655489570825216,
+    1.171875,
+    3.010688181486176
+   ],
+   "target": [
+    -0.04225447253885097,
+    1.171875,
+    -0.017071915064527234
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "reader",
+    "head": [
+     0,
+     1.5,
+     0
+    ],
+    "gazeAt": [
+     0.5,
+     1.6,
+     2
+    ]
+   }
+  ],
+  "subject": "reader",
+  "tags": [],
+  "move": "hold",
+  "beats": [
+   3,
+   4
+  ],
+  "place": "the same street",
+  "who": "the woman",
+  "size": "MCU",
+  "why_camera": "locked; her eyes are the move",
+  "shows": "Three-quarter, head and hands in the picture. She reads the two words again, brow tight. On \"where\" (13.56 s) her eyes lift from the page and go past the camera.",
+  "hands": "the right thumb comes to rest under FAITH ALONE on the small page; the left hand carries the book",
+  "words": [
+   "FAITH ALONE readable on her page (at least 44 px high), at y 900 to 1000"
+  ],
+  "builds": "LampRig close, FaceBeats, a book on the palm drawn open in FaithPaper",
+  "file": "FaithShotsA"
+ },
+ {
+  "id": "06 the portrait in the book",
+  "t0": 15.7667,
+  "t1": 18.9667,
+  "scene": "desk",
+  "cam": {
+   "pos": [
+    0.02,
+    1.376213215906844,
+    0.6206544963147408
+   ],
+   "target": [
+    0.02,
+    0.7383187393122295,
+    0.046291729753696026
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0.05,
+    1.2466016472314432,
+    0.46572960581153633
+   ],
+   "target": [
+    0.05,
+    0.7473798829400057,
+    0.01622831024202297
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "portrait",
+    "head": [
+     0.02,
+     0.78,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "insert",
+   "proof"
+  ],
+  "move": "pushIn",
+  "beats": [
+   5
+  ],
+  "real_image": true,
+  "image": "public/faith/real/luther_cranach_1528.jpg",
+  "image_extra": "File:Lucas_Cranach_the_Elder,_Luther_as_'Junker_Jorg',_1522,_NGA_6051.jpg (proposed)",
+  "place": "the reader's table, a second book: a history book",
+  "who": "the same hand",
+  "size": "INSERT",
+  "why_camera": "a slow push toward the printed face, because the next cut goes to the living man",
+  "shows": "Her hand turns the leaf and the page lies down. The REAL 1528 portrait is printed on the right page, with paper curve, page shade and lamp light over it. Proposed: on the left page the REAL 1522 woodcut that shows him bearded, in hiding.",
+  "hands": "the hand finishes turning the leaf, then smooths it at the fold and leaves",
+  "words": [
+   "MARTIN LUTHER, PAINTED 1528 (under the portrait)",
+   "IN HIDING, 1522 (under the woodcut, if it is used)"
+  ],
+  "builds": "FaithPaper.tsx BookSpread with <Img> under a page-curve and light layer",
+  "file": "FaithShotsA"
+ },
+ {
+  "id": "07 the room in the Wartburg",
+  "t0": 18.9667,
+  "t1": 21.7667,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    2.751269308095051,
+    1.0668171009972096,
+    -2.934167905559318
+   ],
+   "target": [
+    0.08060686675204531,
+    0.7877222448874095,
+    0.03190322468050881
+   ],
+   "fov": 36
+  },
+  "camEnd": {
+   "pos": [
+    2.645451257783703,
+    1.072708750958855,
+    -2.821315293807036
+   ],
+   "target": [
+    0.07750660264619741,
+    0.8043483123917399,
+    0.030676177577412315
+   ],
+   "fov": 36
+  },
+  "actors": [
+   {
+    "id": "luther",
+    "head": [
+     0,
+     1.22,
+     0
+    ],
+    "gazeAt": [
+     0,
+     0.8,
+     -0.55
+    ]
+   }
+  ],
+  "subject": "luther",
+  "tags": [
+   "establishing"
+  ],
+  "move": "drift",
+  "beats": [
+   5
+  ],
+  "place": "the Wartburg, a wood-lined room, winter 1521 to 1522, late afternoon",
+  "who": "Luther, 38, full beard, hair grown in, plain dark doublet",
+  "size": "FS",
+  "why_camera": "a slow drift from the window side: the viewer sees the beard and the doublet before he turns his back",
+  "shows": "From beside the window: he sits at a narrow table and writes, a large open book at his left, snow light on one side of him, the candle on the other. The green stove stands in the dark behind.",
+  "hands": "right hand writes with the quill, left hand flat on the open Greek book, holding the line",
+  "words": [
+   "LUTHER IN HIDING, 1522 (label, y 270)"
+  ],
+  "builds": "NEW set FaithLutherRoom.tsx from sets/Kit.tsx (Wall, Beams, Ground, Stool); LampRig turned 0 to 38; hands: oneHand tripod + rest (HandJobsTest \"pen\")",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "08 a troubled conscience",
+  "t0": 21.7667,
+  "t1": 25.1333,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    1.101061065983081,
+    1.0904454401230637,
+    3.3212994333361854
+   ],
+   "target": [
+    0.024867646140294877,
+    0.9079282703891957,
+    0.00911666226970622
+   ],
+   "fov": 32
+  },
+  "camEnd": {
+   "pos": [
+    1.057018623343758,
+    1.0956276225181412,
+    3.188447456002738
+   ],
+   "target": [
+    0.023872940294683086,
+    0.9204111395736279,
+    0.00875199577891797
+   ],
+   "fov": 32
+  },
+  "actors": [
+   {
+    "id": "luther",
+    "head": [
+     0,
+     1.22,
+     0
+    ],
+    "gazeAt": [
+     0,
+     0.8,
+     -0.55
+    ]
+   }
+  ],
+  "subject": "luther",
+  "tags": [],
+  "move": "drift",
+  "beats": [
+   6
+  ],
+  "place": "the same room",
+  "who": "Luther, from behind",
+  "size": "MS",
+  "why_camera": "almost still; one small drift so his one slow breath is what moves",
+  "shows": "From behind, a little to the side: shoulders hunched, the pen lies down, he remembers. One slow breath.",
+  "hands": "the right hand is pressed flat on his chest (elbow and forearm seen from behind); the left hand still rests on the book",
+  "words": [
+   "LUTHER, LOOKING BACK IN 1545 (y 270)"
+  ],
+  "builds": "LampRig back or turned 150, handOnChest",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "09 the tall shadow",
+  "t0": 25.1333,
+  "t1": 28.3667,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    -4.098461920393619,
+    0.093044896356125,
+    0.0053968736157588015
+   ],
+   "target": [
+    0.05265774833093936,
+    0.9043854291611348,
+    0.44169713189336207
+   ],
+   "fov": 34
+  },
+  "actors": [
+   {
+    "id": "luther",
+    "head": [
+     0,
+     1.22,
+     0
+    ],
+    "gazeAt": [
+     0,
+     0.8,
+     -0.55
+    ]
+   }
+  ],
+  "subject": "luther",
+  "tags": [],
+  "move": "hold",
+  "beats": [
+   7
+  ],
+  "place": "the same room, the day darker, the candle stronger",
+  "who": "Luther and his shadow",
+  "size": "FS",
+  "why_camera": "locked and low, so the shadow is the big thing",
+  "shows": "From the side, low: he sits small on the left of the frame; the candle in front of him throws his shadow on the boards behind him, taller than he is.",
+  "hands": "the left hand, nearest to us, grips the table edge, knuckles pale by brightness only; the right hand stays on his chest",
+  "words": [],
+  "builds": "the same set; ShapedShadow / ShapeCaster (src/engine/light) for the wall shadow; table-edge grip (gripFor slab)",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "10 Paul's line",
+  "t0": 28.3667,
+  "t1": 32.6333,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    0.3930935127484768,
+    1.496112971287502,
+    0.47294058556698604
+   ],
+   "target": [
+    0.02248650767699304,
+    0.7231689515233447,
+    -0.44434394046942993
+   ],
+   "fov": 32
+  },
+  "camEnd": {
+   "pos": [
+    0.36033572001943703,
+    1.4381035570135436,
+    0.39186220343640393
+   ],
+   "target": [
+    0.020612632037243624,
+    0.7295715388963993,
+    -0.4489819454303107
+   ],
+   "fov": 32
+  },
+  "actors": [
+   {
+    "id": "greekBook",
+    "head": [
+     0,
+     0.8,
+     -0.5
+    ]
+   },
+   {
+    "id": "luther",
+    "head": [
+     0,
+     1.22,
+     0
+    ],
+    "gazeAt": [
+     0,
+     0.8,
+     -0.55
+    ],
+    "offscreen": true
+   }
+  ],
+  "tags": [
+   "ots",
+   "insert"
+  ],
+  "move": "drift",
+  "beats": [
+   8
+  ],
+  "place": "over his shoulder onto the table",
+  "who": "Luther's shoulder, hand",
+  "size": "INSERT",
+  "why_camera": "a slow drift down with his finger to one line",
+  "shows": "Over his dark shoulder: the open Greek book. His finger runs down and stops under one line. The verse card opens above it.",
+  "hands": "the left index finger runs down the page and taps once under the line; the right hand holds the quill off the paper",
+  "words": [
+   "ROMANS 3:28 · ESV: \"For we hold that one is justified by faith apart from works of the law.\" (VerseCard, whole verse; \"justified by faith\" lit)",
+   "captions quiet"
+  ],
+  "builds": "OtsShoulder + FaithPaper GreekBook (rows of grey strokes, never fake Greek) + VerseCard",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "11 one extra word",
+  "t0": 32.6333,
+  "t1": 35.9333,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    0.07328928398568425,
+    0.9762547337648068,
+    -0.2842881338722548
+   ],
+   "target": [
+    0.05158808621134996,
+    0.7904251428973776,
+    -0.4387001794552247
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0.07821439395557574,
+    0.9681198998987388,
+    -0.2919363738473816
+   ],
+   "target": [
+    0.05751478992467226,
+    0.7908670593790371,
+    -0.43922170963421436
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "line",
+    "head": [
+     0.05,
+     0.8,
+     -0.45
+    ]
+   },
+   {
+    "id": "luther",
+    "head": [
+     0,
+     1.22,
+     0
+    ],
+    "gazeAt": [
+     0,
+     0.8,
+     -0.55
+    ],
+    "offscreen": true
+   }
+  ],
+  "tags": [
+   "insert",
+   "hero",
+   "proof"
+  ],
+  "move": "pushIn",
+  "beats": [
+   9
+  ],
+  "place": "his sheet of paper, macro",
+  "who": "Luther's right hand",
+  "size": "INSERT",
+  "why_camera": "a push of about 4 percent that arrives three frames before the word is whole, then only breathes",
+  "shows": "HERO MOMENT. The line already reads \"der werck des gesetzs /\". The pen stops, lifts, hovers. On \"word\" it comes down and writes six wet letters: alleyn. The wet ink catches the candle.",
+  "hands": "tripod grip on the quill: the fingers tighten, wait, then write without lifting",
+  "words": [
+   "alleyn (in his ink, about 150 px high)",
+   "ALONE (small label under it, exactly on the spoken word, 34.94 s)"
+  ],
+  "builds": "FaithPaper QuillLine (letters as stroke paths, wet to dry 0..1), TrueHand tripod, QuillHeld at true size (s about 0.27)",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "12 the printed page of 1522",
+  "t0": 35.9333,
+  "t1": 37.7667,
+  "scene": "desk",
+  "cam": {
+   "pos": [
+    -0.11233810520694225,
+    1.2348718149089306,
+    0.3086464074003916
+   ],
+   "target": [
+    -0.010876857427293048,
+    0.7601280275912549,
+    0.02988392017611495
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    -0.10484889819314612,
+    1.2045470272483354,
+    0.2880699802403655
+   ],
+   "target": [
+    -0.010151733598806847,
+    0.7614528257518378,
+    0.027891658831040625
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "page1522",
+    "head": [
+     0,
+     0.78,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "insert",
+   "proof"
+  ],
+  "move": "drift",
+  "beats": [
+   10
+  ],
+  "real_image": true,
+  "image": "public/faith/real/luther_nt_1522_p245.jpg",
+  "ring_on_scan_px": {
+   "x": [
+    588,
+    912
+   ],
+   "y": [
+    555,
+    590
+   ],
+   "alleyn_x": [
+    592,
+    668
+   ]
+  },
+  "place": "the reader's table, lamp",
+  "who": "the same hand",
+  "size": "INSERT",
+  "why_camera": "a slow drift toward the marked line",
+  "shows": "The REAL page of 1522 is laid on the wood; the top edge of a second sheet, the Greek, shows below it. A ring of light closes on \"alleyn\" in the print. Show only the top half of the page, so the letters are big.",
+  "hands": "the hand lays the heavy page down and smooths its lower corner",
+  "words": [
+   "ROMANS 3:28 · 1522",
+   "ALONE (small label tied to the ringed word: nobody can read the old print)"
+  ],
+  "builds": "FaithPaper RealSheet (<Img> on a paper with thickness, shade and lamp light) + a drawn ring",
+  "file": "FaithShotsA"
+ },
+ {
+  "id": "13 no such word",
+  "t0": 37.7667,
+  "t1": 39.6333,
+  "scene": "desk",
+  "cam": {
+   "pos": [
+    0.046361338545475334,
+    0.979718083261679,
+    0.28811294923676734
+   ],
+   "target": [
+    0.003240448340153231,
+    0.7649490686400551,
+    0.08524511082929438
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "greekLine",
+    "head": [
+     0,
+     0.78,
+     0.07
+    ]
+   }
+  ],
+  "tags": [
+   "insert"
+  ],
+  "move": "hold",
+  "beats": [
+   10
+  ],
+  "real_image": true,
+  "image": "OPEN, no file yet. Best real image: the Romans 3 page of Erasmus's printed Greek New Testament (e-rara, Basel copy; page and rights not checked). Until then: the line in clean Greek type on a plain sheet, which is then NOT a real image",
+  "place": "the reader's table",
+  "who": "nobody",
+  "size": "INSERT",
+  "why_camera": "locked: the eye must search and find nothing",
+  "shows": "Closer on Paul's Greek line. The ring slides along it word by word and finds no word for alone.",
+  "hands": "none in the picture",
+  "words": [
+   "ROMANS 3:28 · PAUL'S GREEK",
+   "LUTHER, 1530: \"the word solum is not in the Greek or Latin text\""
+  ],
+  "builds": "FaithPaper RealSheet + type; VerseCard form for his words",
+  "file": "FaithShotsA"
+ },
+ {
+  "id": "14 two letters",
+  "t0": 39.6333,
+  "t1": 42.4333,
+  "scene": "letters",
+  "cam": {
+   "pos": [
+    0,
+    2.0761938381797083,
+    0.5255734109594828
+   ],
+   "target": [
+    0,
+    0.46887775613900107,
+    0.12482450228654748
+   ],
+   "fov": 32
+  },
+  "actors": [
+   {
+    "id": "letters",
+    "head": [
+     0,
+     0.5,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "insert"
+  ],
+  "move": "hold",
+  "beats": [
+   11
+  ],
+  "place": "a plain wooden table, a small clay lamp (first century)",
+  "who": "two hands",
+  "size": "INSERT",
+  "why_camera": "locked, from above, so the gap between the letters reads",
+  "shows": "Two papyrus letters are set down, a hand's width apart. The lamp lights the gap. On \"No\" the gap is still there but both letters lie in one light.",
+  "hands": "the left hand sets down PAUL and stays, palm flat; the right hand sets down JAMES and stays",
+  "words": [
+   "PAUL and JAMES, written on the outside strip of each letter (80 px high)"
+  ],
+  "builds": "FaithPaper PapyrusLetter, OilLamp (Herodian), hands kind rest",
+  "file": "FaithShotsA"
+ },
+ {
+  "id": "15 the gift",
+  "t0": 42.4333,
+  "t1": 45.6,
+  "scene": "gift",
+  "cam": {
+   "pos": [
+    1.6167933262674716,
+    1.1458333333333335,
+    2.729534853100213
+   ],
+   "target": [
+    0.030671733050698865,
+    1.1458333333333335,
+    -0.017708333333333326
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    1.521687836487032,
+    1.1666666666666667,
+    2.5689739793884354
+   ],
+   "target": [
+    0.02886751345948129,
+    1.1666666666666667,
+    -0.016666666666666663
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "reader",
+    "head": [
+     0,
+     1.5,
+     0
+    ],
+    "gazeAt": [
+     0.6,
+     2.6,
+     0.6
+    ]
+   }
+  ],
+  "subject": "reader",
+  "tags": [],
+  "move": "drift",
+  "beats": [
+   12
+  ],
+  "place": "the same home, daylight; a broad light from above",
+  "who": "the woman of shots 4 and 5; God only as light",
+  "size": "MCU",
+  "why_camera": "a slow drift in as the empty hands fill",
+  "shows": "Her palms are open and empty. A cloth-wrapped gift comes down in the light and rests in them; the cloth falls open: warm light and bread-coloured glow, no object of gold.",
+  "hands": "both palms up and empty first, then the fingers close softly round the bundle",
+  "words": [
+   "EPHESIANS 2:8-9 (y 270)"
+  ],
+  "builds": "cuppedHands; God light as a broad shaft (LightShaft pattern), never on her head as a ring",
+  "file": "FaithShotsD"
+ },
+ {
+  "id": "16 made for good works",
+  "t0": 45.6,
+  "t1": 49.6333,
+  "scene": "gift",
+  "cam": {
+   "pos": [
+    -1.5045186638515264,
+    0.9375,
+    4.462559051098457
+   ],
+   "target": [
+    0.1057154198384147,
+    0.9375,
+    0.03847726612413773
+   ],
+   "fov": 32
+  },
+  "camEnd": {
+   "pos": [
+    -1.383493415778114,
+    0.9687500000000001,
+    4.2282664689008405
+   ],
+   "target": [
+    0.1372832188179413,
+    0.9687500000000001,
+    0.04996700531398441
+   ],
+   "fov": 32
+  },
+  "actors": [
+   {
+    "id": "reader",
+    "head": [
+     0,
+     1.5,
+     0
+    ],
+    "gazeAt": [
+     2,
+     1.45,
+     0.7
+    ]
+   }
+  ],
+  "subject": "reader",
+  "tags": [],
+  "move": "truck",
+  "beats": [
+   13
+  ],
+  "place": "the same home, a table beside her",
+  "who": "the same woman; the one she gives to is out of the picture on the right",
+  "size": "FS",
+  "why_camera": "a small sideways move that goes with the basket",
+  "shows": "She sets the gift on the table, takes the basket of bread by its rim, feels its weight and holds it out to the right. Her eyes go from the light to the person in front of her.",
+  "hands": "both hands under the rim of the basket, arms loaded, then reaching forward",
+  "words": [
+   "EPHESIANS 2:10 (y 270)"
+  ],
+  "builds": "KitProp basket + breadStack, jarHold / TouchScene for the lift",
+  "file": "FaithShotsD"
+ },
+ {
+  "id": "17 James agrees",
+  "t0": 49.6333,
+  "t1": 52.1667,
+  "scene": "letters",
+  "cam": {
+   "pos": [
+    0.5221454300068803,
+    1.132106053417449,
+    0.8356073608209976
+   ],
+   "target": [
+    0.0261512349070934,
+    0.4520762815139367,
+    0.0418507241988852
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0.4916152271029887,
+    1.1128699837318896,
+    0.7547421323544495
+   ],
+   "target": [
+    0.043620470238665006,
+    0.4986495445932332,
+    0.03780065411512212
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "letters",
+    "head": [
+     0,
+     0.52,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "insert"
+  ],
+  "move": "drift",
+  "beats": [
+   14
+  ],
+  "image_extra": "File:Princeton,_Ms_AM_4117_-_P.Oxy._IX_1171_(Papyrus_20)_recto_James_2,19–3,_2.jpg (optional, not advised here: a museum sheet does not belong in a first-century picture)",
+  "place": "the same table",
+  "who": "the same two hands",
+  "size": "INSERT",
+  "why_camera": "a slow drift that follows the sheet up to the lamp",
+  "shows": "On \"agrees\" the two letters slide together until they overlap. On \"picture\" the letter of James is lifted toward the lamp and its ink glows warm.",
+  "hands": "both hands slide the letters together; then two fingers of the right hand lift the edge of JAMES",
+  "words": [
+   "PAUL, JAMES on the letters"
+  ],
+  "builds": "PapyrusLetter with a lift and a back light",
+  "file": "FaithShotsA"
+ },
+ {
+  "id": "18 the knock",
+  "t0": 52.1667,
+  "t1": 54,
+  "scene": "doorOut",
+  "cam": {
+   "pos": [
+    1.270674577509748,
+    1.1043303172464198,
+    2.2099290711762567
+   ],
+   "target": [
+    -0.923107978003269,
+    0.9159809854607159,
+    -2.7173872224555478
+   ],
+   "fov": 34
+  },
+  "camEnd": {
+   "pos": [
+    1.1720075512593051,
+    1.1223153028261281,
+    1.9844777497591548
+   ],
+   "target": [
+    -0.9220576153667568,
+    0.9425273043034107,
+    -2.7188696214348407
+   ],
+   "fov": 34
+  },
+  "actors": [
+   {
+    "id": "hungry",
+    "head": [
+     -0.9,
+     1.5,
+     -2.75
+    ],
+    "gazeAt": [
+     -0.9,
+     1.5,
+     -3.45
+    ]
+   }
+  ],
+  "subject": "hungry",
+  "tags": [
+   "establishing"
+  ],
+  "move": "drift",
+  "beats": [
+   15
+  ],
+  "place": "outside a first-century village house, winter night, rain",
+  "who": "the hungry man, about 45, thin, wet cloak",
+  "size": "FS",
+  "why_camera": "a slow drift in behind him: the viewer stands in the rain with him",
+  "shows": "From behind his shoulder: the low door, one small lit window slot, rain. He lifts his fist and knocks three times from 53.07 s.",
+  "hands": "the left hand holds the cloak shut at the neck, the right fist knocks and waits",
+  "words": [],
+  "builds": "NAZARETH_HOUSE, angle doorway, hour night; HeroSetShot; NazarethYard doorOpen, lit 1; Rain (src/fx/Weather.tsx) + RainSplashes; LampRig back / turned 150 (wet cloak: wetColour)",
+  "file": "FaithShotsC"
+ },
+ {
+  "id": "19 his face in the light",
+  "t0": 54,
+  "t1": 55.8333,
+  "scene": "doorOut",
+  "cam": {
+   "pos": [
+    0.600889461741178,
+    1.171875,
+    -5.650420768075454
+   ],
+   "target": [
+    -0.9321907976563151,
+    1.171875,
+    -2.767116150726569
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "hungry",
+    "head": [
+     -0.9,
+     1.5,
+     -2.75
+    ],
+    "gazeAt": [
+     -0.6,
+     1.5,
+     -4.2
+    ]
+   }
+  ],
+  "subject": "hungry",
+  "tags": [],
+  "move": "hold",
+  "beats": [
+   15
+  ],
+  "place": "in the doorway, seen from inside",
+  "who": "the hungry man",
+  "size": "MCU",
+  "why_camera": "locked: the opening door brings the light, not the camera",
+  "shows": "The door opens a hand's width and warm light falls down his face; rain behind him. His eyes come up.",
+  "hands": "the fist sinks open from the door; the other hand keeps the cloak shut",
+  "words": [],
+  "builds": "the same set from inside, DoorLeaf (sets/Kit.tsx), SeenThrough; FaceBeats",
+  "file": "FaithShotsC"
+ },
+ {
+  "id": "20 the door shuts",
+  "t0": 55.8333,
+  "t1": 58.0333,
+  "scene": "room",
+  "cam": {
+   "pos": [
+    -0.7227931656362394,
+    1.0989570694872426,
+    2.9718547874882946
+   ],
+   "target": [
+    0.855189630690218,
+    0.9378426598017586,
+    -1.3636173137065102
+   ],
+   "fov": 36
+  },
+  "actors": [
+   {
+    "id": "host",
+    "head": [
+     0.72,
+     1.5,
+     -1.3
+    ],
+    "gazeAt": "hungry"
+   },
+   {
+    "id": "hungry",
+    "head": [
+     1.32,
+     1.47,
+     -2.15
+    ],
+    "gazeAt": "host"
+   }
+  ],
+  "subject": "host",
+  "tags": [
+   "turn"
+  ],
+  "move": "hold",
+  "beats": [
+   16
+  ],
+  "place": "inside the one room, one clay lamp, warm",
+  "who": "the householder, about 50, sturdy; the hungry man on the threshold",
+  "size": "FS",
+  "why_camera": "locked: nothing competes with the door",
+  "shows": "THE TURN. The householder smiles with closed lips, pats the man's shoulder, and pushes the door to; it meets its frame on \"door\" (57.36 s). In front, large and lit: the bread on the low table. Nobody touches it.",
+  "hands": "his right hand pats the shoulder, his left hand is already on the door leaf and pushes; the hungry man's hand holds the cloak",
+  "words": [],
+  "builds": "HouseRoom backDoor (src/joseph/JosephSets.tsx) + DoorLeaf + RoomFront (low table, bread); TouchScene / handOnShoulder",
+  "file": "FaithShotsC"
+ },
+ {
+  "id": "21 what good is that",
+  "t0": 58.0333,
+  "t1": 61.1667,
+  "scene": "doorOut",
+  "cam": {
+   "pos": [
+    -2.8908248988414877,
+    1.191984468154228,
+    4.563058153435568
+   ],
+   "target": [
+    -1.0665886601967292,
+    0.7967983692769873,
+    -2.7535537707859743
+   ],
+   "fov": 38
+  },
+  "actors": [
+   {
+    "id": "hungry",
+    "head": [
+     -0.9,
+     1.5,
+     -2.75
+    ],
+    "gazeAt": [
+     -0.9,
+     1.5,
+     -3.45
+    ]
+   }
+  ],
+  "subject": "hungry",
+  "tags": [
+   "establishing"
+  ],
+  "move": "hold",
+  "beats": [
+   17,
+   18
+  ],
+  "place": "outside, the shut door",
+  "who": "the hungry man, small",
+  "size": "WS",
+  "why_camera": "locked: only the rain and one hand move",
+  "shows": "The shut door, a thin line of light under it, the lit window slot. He stands before it. His open hand sinks from the door; his head stays up a moment, then bends.",
+  "hands": "the open right hand sinks to his side; the left keeps the cloak shut",
+  "words": [
+   "JAMES 2:16 · ESV (y 270, until 59.3 s)"
+  ],
+  "builds": "NAZARETH_HOUSE outside, door shut, light line under the door",
+  "file": "FaithShotsC"
+ },
+ {
+  "id": "22 they shudder",
+  "t0": 61.1667,
+  "t1": 64.2667,
+  "scene": "doorOut",
+  "cam": {
+   "pos": [
+    2.9930370165869755,
+    0.9566472164034681,
+    2.5840441900209172
+   ],
+   "target": [
+    -1.1607536174991706,
+    0.8438499500536184,
+    -2.366250721035429
+   ],
+   "fov": 36
+  },
+  "camEnd": {
+   "pos": [
+    3.6274790672554076,
+    0.9825211584794933,
+    1.7912647128595773
+   ],
+   "target": [
+    -1.2222776257790626,
+    0.8750951905272555,
+    -1.9977804834630037
+   ],
+   "fov": 36
+  },
+  "actors": [
+   {
+    "id": "hungry",
+    "head": [
+     -0.9,
+     1.5,
+     -2.75
+    ],
+    "gazeAt": [
+     -0.9,
+     1.5,
+     -3.45
+    ]
+   }
+  ],
+  "subject": "hungry",
+  "tags": [],
+  "move": "truck",
+  "beats": [
+   18
+  ],
+  "place": "outside, the dark yard behind him",
+  "who": "the hungry man with his back to them; two dim shadows",
+  "size": "FS",
+  "why_camera": "a slow sideways move past the man that uncovers the dark behind him",
+  "shows": "Two shapes darker than the dark, on the left behind him, no faces. On \"shudder\" (63.49 s) one shiver runs through both and they shrink back from the line of light under the door.",
+  "hands": "the man holds the cloak shut with both hands, one above the other (not clasped)",
+  "words": [
+   "JAMES 2:19 (y 270)"
+  ],
+  "builds": "the same set; two soft flat shapes drawn in FaithDoor.tsx (edge wobble by noise, brightness only)",
+  "file": "FaithShotsC"
+ },
+ {
+  "id": "23 the church in Antioch",
+  "t0": 64.2667,
+  "t1": 67.6333,
+  "scene": "church",
+  "cam": {
+   "pos": [
+    1.579594897692425,
+    1.1258437572360633,
+    2.8654613346240003
+   ],
+   "target": [
+    -0.21475412529652882,
+    0.9963785072117949,
+    -4.331279514888767
+   ],
+   "fov": 40
+  },
+  "camEnd": {
+   "pos": [
+    1.4918396255984012,
+    1.1655191040562822,
+    2.4618245938115546
+   ],
+   "target": [
+    -0.20282334055783274,
+    1.0432463679222508,
+    -4.335097319617169
+   ],
+   "fov": 40
+  },
+  "actors": [
+   {
+    "id": "chrysostom",
+    "head": [
+     0,
+     1.84,
+     -4.4
+    ],
+    "holy": true
+   },
+   {
+    "id": "hearer1",
+    "head": [
+     -0.9,
+     1.5,
+     -1.8
+    ]
+   },
+   {
+    "id": "hearer2",
+    "head": [
+     1.1,
+     1.55,
+     -1.6
+    ]
+   }
+  ],
+  "subject": "chrysostom",
+  "tags": [
+   "establishing"
+  ],
+  "move": "drift",
+  "beats": [
+   19
+  ],
+  "place": "a church in Antioch, morning, about 390",
+  "who": "John Chrysostom, a priest about 40; about ten hearers, standing",
+  "size": "WS",
+  "why_camera": "a slow level drift past the heads of the hearers toward him",
+  "shows": "Past the backs of standing hearers: columns, a timber roof, morning sun from high windows. He raises one hand and the people grow still; a mother lifts her child to see.",
+  "hands": "his right hand is raised, open; his left rests on the stand. The mother holds the child at the waist",
+  "words": [
+   "JOHN CHRYSOSTOM, ABOUT 390 (y 270)"
+  ],
+  "builds": "Basilica (src/hell/HellSets.tsx) with a new apse window (its own shows the mountain of Caesarea) + planCrowd era constantine_fathers",
+  "file": "FaithShotsD"
+ },
+ {
+  "id": "24 faith alone is not sufficient",
+  "t0": 67.6333,
+  "t1": 70.9333,
+  "scene": "church",
+  "cam": {
+   "pos": [
+    -1.5917082933985656,
+    1.4275,
+    -0.909478785608866
+   ],
+   "target": [
+    -0.031403125106464425,
+    1.4275,
+    -4.413981572105731
+   ],
+   "fov": 32
+  },
+  "actors": [
+   {
+    "id": "chrysostom",
+    "head": [
+     0,
+     1.84,
+     -4.4
+    ],
+    "holy": true,
+    "gazeAt": [
+     1.4,
+     1.55,
+     -1
+    ]
+   }
+  ],
+  "subject": "chrysostom",
+  "tags": [],
+  "move": "hold",
+  "beats": [
+   19
+  ],
+  "place": "the same church",
+  "who": "John Chrysostom",
+  "size": "MS",
+  "why_camera": "locked and level: he is honoured",
+  "shows": "Grave and kind; his eyes go over his hearers. His mouth moves only from 67.67 to 70.51 s, on the quoted words.",
+  "hands": "the right hand comes down slowly, palm open; the left stays on the stand",
+  "words": [
+   "captions carry the quoted words; no second card"
+  ],
+  "builds": "his look from CHRYSOSTOM with halo, bishop and phelonion OFF; phoneme mouth track",
+  "file": "FaithShotsD"
+ },
+ {
+  "id": "25 Luther's own words",
+  "t0": 70.9333,
+  "t1": 75.1,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    -0.28710343069011596,
+    1.201986234867522,
+    0.13388026936105446
+   ],
+   "target": [
+    0.037767655236577415,
+    0.763729606200717,
+    -0.428812957374053
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    -0.251050886371539,
+    1.182844033207164,
+    0.1060764470105281
+   ],
+   "target": [
+    0.05835014784435945,
+    0.7654567678102067,
+    -0.42982186416576473
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "sheet",
+    "head": [
+     0.05,
+     0.8,
+     -0.45
+    ]
+   },
+   {
+    "id": "luther",
+    "head": [
+     0,
+     1.22,
+     0
+    ],
+    "gazeAt": [
+     0,
+     0.8,
+     -0.55
+    ],
+    "offscreen": true
+   }
+  ],
+  "tags": [
+   "insert",
+   "callback"
+  ],
+  "move": "drift",
+  "beats": [
+   20
+  ],
+  "place": "the desk of shot 11, another evening",
+  "who": "Luther's hand and sleeve",
+  "size": "INSERT",
+  "why_camera": "a slow drift along the new line, calmer than before",
+  "shows": "The same hand, now easy, writes a new line on a new sheet. The candle burns steady.",
+  "hands": "a loose tripod grip on the quill; the other hand holds the sheet",
+  "words": [
+   "LUTHER, PREFACE TO ROMANS: \"It is impossible that faith ever stop doing good.\""
+  ],
+  "builds": "QuillLine (grey strokes, not readable), card in WordsKit",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "26 the last day",
+  "t0": 75.1,
+  "t1": 79.3667,
+  "scene": "hill",
+  "cam": {
+   "pos": [
+    0,
+    0.0938015834284962,
+    11.091228825806743
+   ],
+   "target": [
+    0,
+    1.844349980095151,
+    0.03870123484068206
+   ],
+   "fov": 46
+  },
+  "camEnd": {
+   "pos": [
+    0,
+    0.36736803069450064,
+    12.327166675399395
+   ],
+   "target": [
+    0,
+    2.302184679641856,
+    0.1112151274895392
+   ],
+   "fov": 46
+  },
+  "actors": [
+   {
+    "id": "reader",
+    "head": [
+     -0.5,
+     1.6,
+     1.2
+    ]
+   },
+   {
+    "id": "crowd1",
+    "head": [
+     1.3,
+     2.3,
+     -3.5
+    ]
+   },
+   {
+    "id": "crowd2",
+    "head": [
+     -1.8,
+     3.1,
+     -7
+    ]
+   }
+  ],
+  "tags": [
+   "establishing",
+   "payoff"
+  ],
+  "move": "reveal",
+  "beats": [
+   21
+  ],
+  "place": "an open hillside, no named place",
+  "who": "people of every age and many nations, from behind; the woman nearest to us. Christ is NOT drawn",
+  "size": "WS",
+  "why_camera": "a slow tilt from the people up to the light; it arrives before \"plainly\"",
+  "shows": "THE SPECTACLE. A dark hillside; everyone has stopped. Broad rays come down through opening cloud and fill the hill with light. No figure, no ring, no disc in the light.",
+  "hands": "hands hang open; one old man's hand rests on a child's shoulder",
+  "words": [],
+  "builds": "LandscapeShot (land, sky, cloud) + LightReveal (src/fx/spectacle) + planCrowd; people from behind",
+  "file": "FaithShotsD"
+ },
+ {
+  "id": "27 the door opens",
+  "t0": 79.3667,
+  "t1": 82.0667,
+  "scene": "doorOut",
+  "cam": {
+   "pos": [
+    2.256184293203053,
+    1.115625,
+    -1.2718270432421184
+   ],
+   "target": [
+    -0.9,
+    1.115625,
+    -2.95
+   ],
+   "fov": 32
+  },
+  "camEnd": {
+   "pos": [
+    2.056036020951152,
+    1.1400000000000001,
+    -1.3782477673292035
+   ],
+   "target": [
+    -0.9,
+    1.1400000000000001,
+    -2.95
+   ],
+   "fov": 32
+  },
+  "actors": [
+   {
+    "id": "hungry",
+    "head": [
+     -0.95,
+     1.5,
+     -2.6
+    ],
+    "gazeAt": "host"
+   },
+   {
+    "id": "host",
+    "head": [
+     -0.85,
+     1.52,
+     -3.25
+    ],
+    "gazeAt": "hungry"
+   }
+  ],
+  "subject": "hungry",
+  "tags": [
+   "callback"
+  ],
+  "move": "drift",
+  "beats": [
+   22
+  ],
+  "place": "the door again, open, rain",
+  "who": "the hungry man and the householder",
+  "size": "MS",
+  "why_camera": "a slow drift in to the hands",
+  "shows": "The door stands open, warm light falls out into the rain. The householder looks him in the eyes and sets the bread into his hands on \"gave\" (80.84 s).",
+  "hands": "both hands of the householder give; both hands of the hungry man close round the bread",
+  "words": [
+   "MATTHEW 25:35 (y 270)"
+  ],
+  "builds": "TouchScene (a thing handed over), breadHands; nobody mouths the words",
+  "file": "FaithShotsC"
+ },
+ {
+  "id": "28 faith matters",
+  "t0": 82.0667,
+  "t1": 83.7333,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    0.075,
+    0.9288803475575304,
+    -0.3569378502121549
+   ],
+   "target": [
+    0.075,
+    0.7943696078175222,
+    -0.440989488978338
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "line",
+    "head": [
+     0.075,
+     0.8,
+     -0.45
+    ]
+   }
+  ],
+  "tags": [
+   "insert",
+   "callback"
+  ],
+  "move": "hold",
+  "beats": [
+   23
+  ],
+  "place": "the written line of shot 11 (drawn, never the real page)",
+  "who": "nobody",
+  "size": "INSERT",
+  "why_camera": "locked on the word that will stay",
+  "shows": "Close on \"glawben\" in dry dark ink, warm light on it.",
+  "hands": "none",
+  "words": [
+   "FAITH (label under glawben)"
+  ],
+  "builds": "QuillLine",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "29 the word lifts",
+  "t0": 83.7333,
+  "t1": 87.6,
+  "scene": "wartburg",
+  "cam": {
+   "pos": [
+    0.07328928398568425,
+    0.9762547337648068,
+    -0.2842881338722548
+   ],
+   "target": [
+    0.05158808621134996,
+    0.7904251428973776,
+    -0.4387001794552247
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0.08649780060217008,
+    0.9626966773213601,
+    -0.297035200497466
+   ],
+   "target": [
+    0.06646592573355381,
+    0.7911616703668102,
+    -0.4395693964202074
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "line",
+    "head": [
+     0.05,
+     0.8,
+     -0.45
+    ]
+   }
+  ],
+  "tags": [
+   "insert",
+   "callback"
+  ],
+  "move": "drift",
+  "beats": [
+   23
+  ],
+  "place": "the same line, the framing of shot 11",
+  "who": "nobody",
+  "size": "INSERT",
+  "why_camera": "the framing of the hero shot returns; then a slow drift toward the word that stays",
+  "shows": "\"alleyn durch den glawben\". From \"alone\" (84.29 s) the wet word dries and pales; from \"shut door\" it lifts off the line like dust; it is gone on \"alive\" (86.65 s). FAITH stays, dark and warm.",
+  "hands": "none",
+  "words": [
+   "ALONE (leaves with its word)",
+   "FAITH (stays)"
+  ],
+  "builds": "QuillLine wet to dry to dust (strokes break into 60 to 90 grains by seeded noise)",
+  "file": "FaithShotsB"
+ },
+ {
+  "id": "30 the breath",
+  "t0": 87.6,
+  "t1": 91.3333,
+  "scene": "room",
+  "cam": {
+   "pos": [
+    -0.2911458333333333,
+    0.7932300756998524,
+    3.6782418770797882
+   ],
+   "target": [
+    -0.2911458333333333,
+    0.6223246839086554,
+    0.41717273564221596
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    -0.2864583333333333,
+    0.8012925289495743,
+    3.5096465805442563
+   ],
+   "target": [
+    -0.2864583333333333,
+    0.6391765573076389,
+    0.4162895663806163
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "hungry",
+    "head": [
+     -0.2,
+     0.95,
+     0.4
+    ],
+    "gazeAt": [
+     -0.65,
+     0.5,
+     0.75
+    ]
+   },
+   {
+    "id": "host",
+    "head": [
+     -0.66,
+     1,
+     0.05
+    ],
+    "gazeAt": "hungry"
+   }
+  ],
+  "subject": "hungry",
+  "tags": [
+   "payoff"
+  ],
+  "move": "drift",
+  "beats": [
+   24
+  ],
+  "place": "the warm room, on mats at the low table",
+  "who": "the hungry man, dry cloak round him; the householder beside him",
+  "size": "MCU",
+  "why_camera": "a slow drift that never quite stops, so the last picture is not a held one",
+  "shows": "He swallows, then his chest rises with one long breath that is full on \"breathe\" (90.52 s). The householder pushes the bread nearer.",
+  "hands": "one hand round the bowl, the other holds torn bread; the householder's hand moves the bread",
+  "words": [],
+  "builds": "HouseRoom + RoomFront; seated on the floor (alive=\"breath\"); FaceBeats",
+  "file": "FaithShotsC"
+ },
+ {
+  "id": "31 frame 0 again",
+  "t0": 91.3333,
+  "t1": 92.4,
+  "scene": "desk",
+  "cam": {
+   "pos": [
+    0,
+    0.9557895851257134,
+    0.15386555082372314
+   ],
+   "target": [
+    0,
+    0.7719835745400305,
+    0.010260556687587527
+   ],
+   "fov": 30
+  },
+  "camEnd": {
+   "pos": [
+    0,
+    0.9557895851257134,
+    0.15386555082372314
+   ],
+   "target": [
+    0,
+    0.7719835745400305,
+    0.010260556687587527
+   ],
+   "fov": 30
+  },
+  "actors": [
+   {
+    "id": "page",
+    "head": [
+     0,
+     0.78,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "loop",
+   "insert",
+   "match"
+  ],
+  "move": "hold",
+  "beats": [
+   25
+  ],
+  "place": "the reader's table",
+  "who": "the same hand",
+  "size": "INSERT",
+  "why_camera": "the camera of frame 0, so the end runs into the start",
+  "shows": "The Bible of frame 0, 1.07 s before frame 0: the hand comes in from the bottom right and the fingertip reaches NOT, moving, on the last frame.",
+  "hands": "the right index finger comes in and slides",
+  "words": [
+   "WHY ISN'T FAITH ALONE ENOUGH?"
+  ],
+  "builds": "the same component as shot 1 with a negative time",
+  "file": "FaithOpen"
+ }
+]
