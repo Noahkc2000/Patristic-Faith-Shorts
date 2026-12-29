@@ -599,3 +599,24 @@ and dislikes (`docs/research/CAMERA_2027/02_SCORE_CHECK.md`): a measurement of t
 still more, and it CANNOT tell a shot he disliked from its mended version, because his dislikes are about what is in view,
 sharp and understood. That is the job of the clarity score and of the eye. Nothing ties the camera score to viewers staying. The planner
 works from WORDS and has seen no picture: its plan is a first draft that a person corrects.
+
+## Added 2026-12-28: never under 85, and the hand gate (the owner: "not allowing yourself to make a video settling on a score of less than 85 of 100"; "i dont want to see any hand drawn wrong ever")
+
+The faith video was handed back at clarity 79. It could not go higher because the unclear part was in the recorded words,
+and its script had never been heard by strangers before the recording. The same evening he asked that no hand ever
+comes out wrong again. Two gates follow. Both are for every video from now on, on every channel that uses the tools.
+
+| Topic | Before | Now |
+|---|---|---|
+| A clarity score under 85 | Reported with its reason; the video could still be delivered ("79, no wall left") | **Never delivered, and never given to him to record.** Under 85 is a job: change the words or the pictures and score again with NEW strangers |
+| The aim | 85 passes | **About 90.** The script goes to him only at 88 or more with no wall (three strangers swing about 3 points; this margin is Claude's reading, the 85 and the 90 are his) |
+| When the words are fixed | After the build, by labels on the picture | **Before the voice.** Rounds of three listening strangers on the script until it passes. On faith: 85 with a wall, 91 with a wall, 94, 90 (`docs/faith2/clarity/`) |
+| A finished draft under 85 | Delivered with the number | The lines that lose people are given to him to re-record at once, or the pictures are rebuilt. The bar is never lowered |
+| The opening | GOOD was reported | As before, and said again: only VERY ENGAGING is delivered (`tools/qa_opening.py`) |
+| Hands | The people card and the fresh-eyes "bodies" reviewer looked at a sample (three moments a shot, ten crops a shot at most) | **The hand gate, checklist E2H:** `python tools/hand_gate.py build <mp4> --probe ... --name <video>` cuts out EVERY hand of 40 px or more at every change of pose; two blind reviewers answer seven questions on each; the maker looks at every sheet and marks each hand; `check` must print PASS. Built again after any re-render |
+| A hand drawn by hand (insert, POV) | Looked at when someone remembered | Put into the gate with `add`, so it has a line like every other hand |
+| Saying "the hands are fine" | By eye | Only with the PASS line |
+
+Honest size: the clarity score is three language models playing strangers; it has not been tied to viewers staying. The
+hand gate was tried once, on the faith video (115 hands found); the reviewers are a model looking at stills, so a
+one-frame pop is still the job of `qa_rig.mjs --jumps` and `qa_fingers.mjs`. A clarity fix never flattens the video.

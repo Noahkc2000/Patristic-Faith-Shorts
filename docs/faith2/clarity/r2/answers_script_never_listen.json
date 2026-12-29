@@ -1,0 +1,45 @@
+{
+ "message": "Believing matters, but if it never makes you do any good for people, it's dead and it won't save you.",
+ "question": "Where did the phrase \"faith alone\" come from, if the Bible only has it with \"not\" in front?",
+ "answer": "From Martin Luther, a monk who added the word \"alone\" when he translated Paul into German. The Bible's own line, from James, says \"not by faith alone\", because faith that does nothing is dead.",
+ "answer_anchor": "He wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "He thought it was what Paul meant, even though the word wasn't there. He'd also been scared for years that he could never do enough for God.", "anchor": "but it carried Paul's meaning"},
+  {"id": "S2", "why": "Because Paul also says you're meant to do good. You don't earn the gift by it, but the gift is there so you'll do good. James says the same.", "anchor": "God made us \"for good works\""},
+  {"id": "S3", "why": "Because even demons believe, and that kind of believing does nothing. Faith that does nothing is like a body that isn't breathing.", "anchor": "even the demons believe, and tremble"},
+  {"id": "S4", "why": "You said something nice and then shut the door on him, so he got nothing. It didn't spell that out, it just asked what good it was.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it wasn't in the Greek but it was what Paul meant.", "anchor": "it's \"not in the Greek\", but it carried Paul's meaning"},
+  {"i": 3, "a": "That God saves you as a gift you can't earn, and the gift is meant to lead to you doing good.", "anchor": "Good works don't earn the gift. The gift is for good works."},
+  {"i": 4, "a": "That nice words or just believing are no use if you don't actually help.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that doesn't do anything isn't alive. Even demons believe.", "anchor": "Faith that does nothing is a body that doesn't breathe."}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Believing without doing was compared to wishing a hungry man well and shutting the door", "showed": "that it's no use to anyone", "anchor": "A hungry man knocks at your door on a cold, wet night."},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that believing on its own isn't enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that helping people is what he looks for when he judges", "anchor": "whoever feeds a hungry man feeds Him"}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote the line in the Bible that says \"not by faith alone\"; I wasn't told more about him"},
+  {"name": "Martin Luther", "is": "a monk who was translating the Bible into German in 1522 and added the word \"alone\""},
+  {"name": "Paul", "is": "another Bible writer, who wrote letters"},
+  {"name": "John Chrysostom", "is": "a famous preacher eleven hundred years before Luther, who said faith alone isn't enough to save you"},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "Good works don't earn the gift. The gift is for good works.", "why": "It went by fast and I had to turn it around in my head. If good works don't earn it, why am I then not saved without them?"},
+  {"line": "Luther never took the word back. Yet even he wrote this", "why": "I wasn't sure any more if Luther was wrong or if he agreed with the others."}
+ ],
+ "left": [
+  {"q": "If it's a gift nobody earns, how can I miss out for not doing good?", "after": "isn't \"sufficient to salvation\": not enough to save you"},
+  {"q": "So was Luther wrong to add the word or not?", "after": "Luther never took the word back."},
+  {"q": "Saved from what, exactly?", "after": "Paul says God saves us as a gift."}
+ ],
+ "unknown": ["salvation (I only got it because he said \"save you\" right after)"],
+ "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": ""
+}

@@ -228,6 +228,19 @@ Add a new line each time I correct something, with the date:
   against the palm and its tip is within a finger's width of the index finger unless it is spread on purpose; every inner line starts and ends ON
   an outline; a real photo of the same grip from the same side lies beside the drawing. Read the path numbers of the drawing to place a line:
   never guess an offset (four tries were lost that way). (Claude's reading of his words; the quoted words are his.)
+* [2026-12-28] NEVER SETTLE UNDER 85 OF 100. The owner, after the faith video came back at clarity 79: "can you make it the higher score then
+  wasn't that our goal? is the video not very engaging? how can wee get this close to 90 and up out of one hundred? use full effort do all that you
+  can to make it that way and for all videos going forward and not allowing yourself to make a video settling on a score of less than 85 of 100."
+  What was wrong: the script was recorded before any stranger had heard it, so the unclear lines could only be patched with labels. The rule: no
+  video is delivered and no script is given to him to record under 85; the aim is about 90; the script is scored with three listening strangers and
+  rewritten, with new strangers each round, BEFORE the voice; a draft under 85 means new words or new pictures, never a lower bar.
+  (`docs/RULES_CURRENT.md`, "never under 85". Claude's reading: hand the script over only at 88 or more, because three strangers swing about 3 points.)
+* [2026-12-28] EVERY HAND IN EVERY VIDEO IS LOOKED AT BEFORE HE SEES IT. The owner: "also make sure hands are completely fine everytime they are
+  drawn on any video and dont have any hand come out incorrect or bad. i really need this done right everytime i dont want to see any hand drawn
+  wrong ever so do what you can to ensure this is done as well each video." The rule: `python tools/hand_gate.py` cuts out every hand of 40 px or
+  more at every change of pose; two reviewers who saw nothing else answer seven questions on each; the maker opens every sheet and marks each hand;
+  `check` must print PASS before any delivery, and the sheets are built again after any re-render (checklist E2H). A hand drawn by hand is added
+  with `add`. (The gate and its seven questions are Claude's way of keeping his rule; the quoted words are his.)
 * [YYYY-MM-DD] [the rule]
 
 

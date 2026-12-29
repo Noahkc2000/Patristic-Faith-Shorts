@@ -1,0 +1,141 @@
+{
+ "video": "faith2",
+ "stage": "script",
+ "score": 90,
+ "passed": true,
+ "strangers": true,
+ "gates": [],
+ "criteria": [
+  {
+   "n": 1,
+   "name": "One message",
+   "counted": 5.0,
+   "counted_max": 5.0,
+   "strangers": 5.0,
+   "strangers_max": 5,
+   "why": []
+  },
+  {
+   "n": 2,
+   "name": "Question and answer",
+   "counted": 4.0,
+   "counted_max": 4.0,
+   "strangers": 1.33,
+   "strangers_max": 4,
+   "why": []
+  },
+  {
+   "n": 3,
+   "name": "The chain: every WHY, no gap",
+   "counted": 6.0,
+   "counted_max": 6.0,
+   "strangers": 4.76,
+   "strangers_max": 6,
+   "why": [
+    "1 line(s) where two or more strangers were lost"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Plain, exact words",
+   "counted": 10.0,
+   "counted_max": 10.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 5,
+   "name": "Load and pace",
+   "counted": 3.0,
+   "counted_max": 5.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "2 sentence(s) bring two new things at once",
+    "no recorded voice yet: the pace of the hard lines is not measured"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Comparisons and examples",
+   "counted": 7.0,
+   "counted_max": 7.0,
+   "strangers": 5.0,
+   "strangers_max": 5,
+   "why": []
+  },
+  {
+   "n": 11,
+   "name": "The whole video, once",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 7.5,
+   "strangers_max": 8,
+   "why": []
+  }
+ ],
+ "flags": [
+  {
+   "kind": 10,
+   "code": "TWO-NEW-IN-ONE",
+   "text": "two new names or hard words in one sentence: james, justified",
+   "si": 2,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TWO-NEW-IN-ONE",
+   "text": "two new names or hard words in one sentence: chrysostom, salvation",
+   "si": 27,
+   "row": null,
+   "t": null
+  }
+ ],
+ "guard": [
+  {
+   "name": "length inside its kind",
+   "ok": true,
+   "note": "117.3 s estimated (the kind allows 90 to 120 s)"
+  },
+  {
+   "name": "kept: \"\"Faith alone\" is in the Bible once.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Luther wrote in one extra word.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Believing isn't enough: even the demons beli\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Faith that does nothing is a body that doesn\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "the answer is the last line",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "script rule",
+   "ok": true,
+   "note": "RESULT: PASS"
+  },
+  {
+   "name": "claim ledger",
+   "ok": true,
+   "note": "SCORE 100/100 — PASS"
+  }
+ ],
+ "weakest": "load and pace (2 sentence(s) bring two new things at once)",
+ "date": "2026-12-28",
+ "verdict": "PASS"
+}

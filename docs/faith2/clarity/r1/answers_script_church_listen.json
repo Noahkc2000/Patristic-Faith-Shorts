@@ -1,0 +1,45 @@
+{
+ "message": "Faith matters, but faith that never does any good for anybody is dead, and the Bible itself says 'not by faith alone'.",
+ "question": "Where did 'faith alone' come from, if the Bible only says it with 'not' in front?",
+ "answer": "From Martin Luther, who added the word 'alone' to Paul's line when he translated the New Testament into German in 1522. And faith alone, with no good done, isn't alive.",
+ "answer_anchor": "He wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "He thought it carried what Paul meant, even though it wasn't in the Greek. He had also been afraid for years that he could never do enough to be right with God.", "anchor": "\"not in the Greek\", but it carried Paul's meaning"},
+  {"id": "S2", "why": "Because Paul says nobody earns God's gift, but in the very next line he says God made us for good works. So he wants the good works too, same as James.", "anchor": "read his very next line: God made us \"for good works\""},
+  {"id": "S3", "why": "Because even the demons believe, and it does nothing for them but make them tremble. Faith that does nothing is like a body that doesn't breathe.", "anchor": "Believing isn't enough: even the demons believe, and tremble"},
+  {"id": "S4", "why": "Because you only said nice words and shut the door. He was still hungry and out in the cold.", "anchor": "You wish him well, and shut the door"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was 'alone'.", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it carried Paul's meaning. He'd been scared he could never do enough to be right with God.", "anchor": "he'd feared he could never do enough to be right with God"},
+  {"i": 3, "a": "You can't earn God's gift, but God made you to do good works.", "anchor": "Paul says nobody earns God's gift"},
+  {"i": 4, "a": "That kind words with no help are no good, and faith is the same. Then at the end it turns out the hungry man was Jesus.", "anchor": "Jesus says the hungry man at the door was Him"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive. Even demons believe.", "anchor": "Faith that does nothing is a body that doesn't breathe"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe"},
+  {"what": "Faith without works was compared to wishing a hungry man well and shutting the door", "showed": "that it does nobody any good", "anchor": "You wish him well, and shut the door"},
+  {"what": "People who just believe were compared to the demons", "showed": "that believing by itself isn't enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "The hungry man at the door was compared to Jesus", "showed": "that how you treat him is how you treat Jesus", "anchor": "Jesus says the hungry man at the door was Him"}
+ ],
+ "who": [
+  {"name": "James", "is": "the one who wrote 'justified by works and not by faith alone'. It didn't say who he was beyond that"},
+  {"name": "Martin Luther", "is": "a monk who was translating the New Testament into German in 1522 and added 'alone'"},
+  {"name": "Paul", "is": "an apostle who wrote 'justified by faith' and other letters"},
+  {"name": "John Chrysostom", "is": "a famous preacher eleven hundred years before Luther who said faith alone isn't enough to save you"},
+  {"name": "Jesus", "is": "the one who judges the world and says the hungry man was Him"}
+ ],
+ "lost": [
+  {"line": "And Luther, the man who added \"alone\"? His own words: \"It is impossible that faith ever stop doing good.\"", "why": "I thought Luther was the one who got it wrong, and now he sounds like he agrees. It went by fast and I wasn't sure whose side he was on."},
+  {"line": "James wrote one word: \"not\".", "why": "He wrote a whole sentence, so it took me a second to see it meant the 'not' from the beginning."}
+ ],
+ "left": [
+  {"q": "If Luther also said faith always does good, was he wrong to add 'alone' or not?", "after": "It is impossible that faith ever stop doing good"},
+  {"q": "If nobody earns God's gift, how can I be justified by works?", "after": "Paul says nobody earns God's gift"},
+  {"q": "How much good is enough?", "after": "isn't \"sufficient to salvation\": not enough to save you"}
+ ],
+ "unknown": [],
+ "repeat": "Did you know 'faith alone' is in the Bible only once, and it has 'not' in front of it?",
+ "repeat_anchor": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
+ "swipe": ""
+}

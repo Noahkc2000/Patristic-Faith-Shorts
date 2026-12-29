@@ -1,0 +1,45 @@
+{
+ "message": "Believing matters, but if you believe and don't actually do any good for people, it's dead and it won't save you.",
+ "question": "Where did \"faith alone\" come from, if the Bible only says it with \"not\" in front?",
+ "answer": "From Martin Luther, a monk who added the word \"alone\" when he translated the Bible into German. The Bible itself says not by faith alone.",
+ "answer_anchor": "He wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "He thought it was what Paul really meant, even though the word wasn't there. He'd also been scared for years that he could never do enough to be right with God.", "anchor": "it's \"not in the Greek\", but it carried Paul's meaning"},
+  {"id": "S2", "why": "Because Paul says you can't earn God's gift, but right after that he says we were made to do good. So he wants the good deeds too, same as James.", "anchor": "read his very next line: God made us \"for good works\""},
+  {"id": "S3", "why": "Because even demons believe, so just believing doesn't make you okay. If it doesn't do anything, it isn't alive.", "anchor": "Believing isn't enough: even the demons believe, and tremble."},
+  {"id": "S4", "why": "Because you only said something nice and then shut the door on him. You didn't do anything for him.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it wasn't in the Greek but it was what Paul meant.", "anchor": "it's \"not in the Greek\", but it carried Paul's meaning"},
+  {"i": 3, "a": "You can't earn God's gift, but God made you to do good things.", "anchor": "Paul says nobody earns God's gift"},
+  {"i": 4, "a": "That nice words or belief with no action are no good to anyone. Later it turns out Jesus says that man was him.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that does nothing is dead, like a body that isn't breathing. Even demons believe.", "anchor": "Faith that does nothing is a body that doesn't breathe."}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Believing without doing was compared to wishing a hungry man well and shutting the door", "showed": "that it's useless if you don't help", "anchor": "You wish him well, and shut the door."},
+  {"what": "People who just believe were compared to demons, who believe too", "showed": "that believing by itself isn't enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "The hungry man at the door was compared to Jesus", "showed": "that shutting the door on him is shutting it on Jesus", "anchor": "Jesus says the hungry man at the door was Him."}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote the \"not by faith alone\" line in the Bible. I wasn't told who he was."},
+  {"name": "Martin Luther", "is": "a monk who translated the New Testament into German in 1522 and added the word \"alone\""},
+  {"name": "Paul", "is": "an apostle who wrote letters in the Bible, including \"justified by faith\""},
+  {"name": "John Chrysostom", "is": "a famous preacher who lived eleven hundred years before Luther"},
+  {"name": "Jesus", "is": "the one who judges the world one day, and who says he was the hungry man"}
+ ],
+ "lost": [
+  {"line": "And Luther, the man who added \"alone\"? His own words: \"It is impossible that faith ever stop doing good.\"", "why": "I thought he was the one on the faith alone side, so I had to stop and work out that he agrees with the others too."},
+  {"line": "Jesus says the hungry man at the door was Him.", "why": "I thought the hungry man was James's made-up example, so it was a jump that he's suddenly Jesus."}
+ ],
+ "left": [
+  {"q": "If Luther also thought faith always does good, then what was the disagreement about?", "after": "It is impossible that faith ever stop doing good."},
+  {"q": "If nobody can earn it, how come the good you do still counts for being saved?", "after": "Paul says nobody earns God's gift."},
+  {"q": "Who was James?", "after": "James wrote: \"justified by works and not by faith alone.\""}
+ ],
+ "unknown": ["apostle"],
+ "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": ""
+}

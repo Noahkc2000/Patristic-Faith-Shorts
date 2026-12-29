@@ -1,0 +1,45 @@
+{
+ "message": "Being saved is a gift you can't earn, but a faith that never does any good for anybody is dead, so faith alone isn't enough.",
+ "question": "Where did \"faith alone\" come from, if the Bible only says it once and with \"not\" in front?",
+ "answer": "Luther put the word \"alone\" into Paul's line when he translated the Bible into German in 1522. The Bible itself, in James, says \"not by faith alone\", because faith that does nothing isn't alive.",
+ "answer_anchor": "He wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear. He'd also been scared for years that he could never do enough to be right with God, and then he read Paul.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Because Paul says it's a gift nobody earns, but in the very next line he says God made us for good works. So he wants the good works too, same as James.", "anchor": "read his very next line: God made us \"for good works\""},
+  {"id": "S3", "why": "Even the demons believe. Faith that does nothing is like a body that doesn't breathe.", "anchor": "Believing isn't enough: even the demons believe, and tremble"},
+  {"id": "S4", "why": "You said something nice and shut the door on him. He was still hungry and out in the cold.", "anchor": "You wish him well, and shut the door"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "He admitted it wasn't in the Greek but said it made the meaning clear.", "anchor": "Luther admitted it's \"not in the Greek\", but said it made"},
+  {"i": 3, "a": "God saves us as a gift, you can't earn it, but the gift is there so that we do good.", "anchor": "Good works don't earn the gift. The gift is for good works."},
+  {"i": 4, "a": "That believing or kind words with nothing done is no good to anyone. It's James' picture of faith that does nothing.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that does nothing isn't alive. Even demons believe, and Jesus looks for whether you fed the hungry.", "anchor": "faith alone, behind a shut door, isn't alive"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe"},
+  {"what": "Faith without works was compared to wishing a hungry man well and shutting the door", "showed": "that nice words with no help do no good", "anchor": "A hungry man knocks at your door on a cold, wet night"},
+  {"what": "People who only believe were compared to the demons", "showed": "that believing by itself doesn't make you right with God", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that how you treat the hungry is how you treat Him", "anchor": "whoever feeds a hungry man feeds Him"}
+ ],
+ "who": [
+  {"name": "James", "is": "a Bible writer who wrote \"not by faith alone\" and gave the picture of the hungry man"},
+  {"name": "Martin Luther", "is": "a monk who translated the Bible into German in 1522 and added the word \"alone\""},
+  {"name": "Paul", "is": "another Bible writer, wrote in Greek, said \"justified by faith\" and that God saves us as a gift"},
+  {"name": "John Chrysostom", "is": "a famous preacher, about 390, long before Luther, who told his church faith alone isn't sufficient"},
+  {"name": "Jesus", "is": "the one who judges the world and says feeding the hungry is feeding Him"}
+ ],
+ "lost": [
+  {"line": "Then Jesus describes the day He judges the world", "why": "The \"then\" threw me for a second. We were just on Luther and suddenly it's Jesus, as if He came after."},
+  {"line": "The gift is for good works.", "why": "It went by fast after \"good works don't earn the gift\". I had to think a second about what \"for\" meant."}
+ ],
+ "left": [
+  {"q": "If Luther also said faith can't stop doing good, then what was he really disagreeing with James about, and was the extra word wrong or not?", "after": "It is impossible that faith ever stop doing good."},
+  {"q": "If good works don't earn it but faith without them isn't enough, how much good do I have to do?", "after": "Not enough to save you."},
+  {"q": "Which letters are these from? No book or verse was said for Paul or James.", "after": "In another letter, Paul says God saves us as a gift."}
+ ],
+ "unknown": [],
+ "repeat": "\"Faith alone\" is in the Bible only once, and it has \"not\" in front of it.",
+ "repeat_anchor": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
+ "swipe": ""
+}

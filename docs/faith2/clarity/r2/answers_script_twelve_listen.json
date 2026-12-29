@@ -1,0 +1,47 @@
+{
+ "message": "Just believing in God isn't enough, because if your faith is real you also do good things, like feeding a hungry person.",
+ "question": "Where did \"faith alone\" come from, if the Bible says \"not by faith alone\"?",
+ "answer": "A monk called Martin Luther put the word \"alone\" in when he was turning the Bible into German. But the Bible really says not faith alone, because faith that does nothing is dead.",
+ "answer_anchor": "He wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "He was scared he could never do enough to be right with God, then he read Paul saying it's by faith. He said the extra word was what Paul meant anyway.", "anchor": "it's \"not in the Greek\", but it carried Paul's meaning"},
+  {"id": "S2", "why": "Because Paul says it's a gift you can't earn, but right after that he says God made us to do good stuff. So they both want you to do good.", "anchor": "read his very next line: God made us \"for good works\""},
+  {"id": "S3", "why": "Because even demons believe, and they're still demons. If your faith doesn't do anything it's like a body that isn't breathing.", "anchor": "Believing isn't enough: even the demons believe, and tremble."},
+  {"id": "S4", "why": "Because you only said something nice and then shut the door. He's still hungry and cold.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "He thought it was what Paul really meant, even though he knew Paul didn't write it. And he'd been scared he could never do enough.", "anchor": "it's \"not in the Greek\", but it carried Paul's meaning"},
+  {"i": 3, "a": "That God saves you as a present, you don't earn it, but the present is so you go and do good things.", "anchor": "Good works don't earn the gift. The gift is for good works."},
+  {"i": 4, "a": "That saying nice things or just believing is useless if you don't actually help.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that doesn't do anything isn't alive. Even demons believe.", "anchor": "Faith that does nothing is a body that doesn't breathe."}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Just believing was compared to wishing a hungry man well and shutting the door", "showed": "that it doesn't help anybody", "anchor": "A hungry man knocks at your door on a cold, wet night"},
+  {"what": "People who only believe were compared to demons", "showed": "that believing on its own isn't special, demons do it too", "anchor": "even the demons believe, and tremble"},
+  {"what": "Being saved was compared to a gift", "showed": "that you can't earn it", "anchor": "God saves us as a gift. Nobody earns it."},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that Jesus counts it as if you did it for him", "anchor": "whoever feeds a hungry man feeds Him"}
+ ],
+ "who": [
+  {"name": "James", "is": "somebody who wrote part of the Bible, the part that says not by faith alone. It didn't say who he was apart from that."},
+  {"name": "Martin Luther", "is": "a monk in 1522 who was translating the Bible into German and added the word alone"},
+  {"name": "Paul", "is": "another Bible writer, he wrote letters"},
+  {"name": "John Chrysostom", "is": "a famous preacher from eleven hundred years before Luther who said faith alone isn't enough"},
+  {"name": "Jesus", "is": "the one who judges the world one day and looks for if you fed hungry people"}
+ ],
+ "lost": [
+  {"line": "He said it's \"not in the Greek\", but it carried Paul's meaning.", "why": "I didn't get why Greek came up, he was doing German. Nobody said the Bible was in Greek."},
+  {"line": "Eleven hundred years before Luther, the famous preacher John Chrysostom preached on this.", "why": "Another new name, and I had to work out when that was. It went back in time all of a sudden."},
+  {"line": "Luther never took the word back. Yet even he wrote this", "why": "So I wasn't sure if Luther was wrong or if he agreed with the others really."}
+ ],
+ "left": [
+  {"q": "If you can't earn it, how come it's still not enough to just believe?", "after": "Faith alone, he said, isn't \"sufficient to salvation\""},
+  {"q": "Was Luther allowed to just add a word to the Bible? Did he get in trouble?", "after": "Paul never wrote that word, and Luther knew it."},
+  {"q": "How many good things do you have to do?", "after": "what He looks for"}
+ ],
+ "unknown": ["justified (it told me: right with God)", "works (it told me: the good we do)", "Chrysostom", "sufficient (it told me: enough)", "salvation (it sort of told me: being saved)"],
+ "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": "Eleven hundred years before Luther, the famous preacher John Chrysostom preached on this."
+}

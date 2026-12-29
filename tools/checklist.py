@@ -31,6 +31,7 @@ PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
 NEW_ONLY = ('E2W',)                                    # steps that stay "not used" on a finished video even when a result file lies there
 MOUTH_TRACK = 'grep:src/{v}/**/*.tsx::\\bsays='          # the mouth on the sound (stage 3, 2026-12-25): asked where a person speaks with `says=`
 PICTURE_BANK = r'grep:docs/{v}/beats.md::(?m)^[\s*\-]*PIC:\s*\S'   # the picture bank (stage 4, 2026-12-25): asked where the beat sheet has `PIC:` lines
+HANDS_GATE = 'any:docs/{v}/hands_*.json|docs/{v}/clarity.json'   # the hand gate (2026-12-28): asked of every video made since (it has a clarity sheet) and of any older one that has a hand sheet
 CAMERA_PLAN = 'any:docs/{v}/camera_plan.json|docs/{v}/clarity.json'   # the camera plan: asked of EVERY video made since 2026-12-28 (it has a clarity sheet, step A5C) and of any older one that has a plan
 STEPS = [
     # ---------------- A
@@ -148,6 +149,10 @@ STEPS = [
      'look at every evidence picture; with walkers also qa_walk (probe --every 1 over the walk), with touch qa_contact, always qa_fingers'),
     ('qa', 'E2P', 'The people card, head to feet', 'animation-physics (PEOPLE_CARD), real-hands', 'python tools/qa_acting.py out/qa/{c}_probe.json; then part 3 of .claude/skills/animation-physics/references/PEOPLE_CARD.md on a full-size crop of every person at every change of pose', ['look'], True,
      'every WARN of qa_rig (BOARD-TILT, KNEEL-BOX, EMPTY-GRIP, BACK-VIEW, THUMB-OUT, POINT-FINGER), every LOOK line about a cut, and qa_acting (A1, A2, A3, A5, A6) is LOOKED AT as a picture, then fixed or answered in one line; some are false alarms; read the NOTES under the counts too; from behind, mirror only a hand that reaches or holds, never one that hangs'),
+    ('qa', 'E2H', 'The hand gate: EVERY hand of 40 px or more, looked at full size, and two blind reviewers (2026-12-28)', 'real-hands',
+     'python tools/hand_gate.py build out/{v}_v1.mp4 --probe out/qa/{c}_probe.json --name {v} --tag v1; two fresh reviewers (brief_a.md, brief_b.md); look at every sheet; python tools/hand_gate.py mark {v} <ids> OK|FIXED --tag v1; python tools/hand_gate.py check {v} --tag v1',
+     ['hands:{v}'], HANDS_GATE,
+     'the owner, 2026-12-28: "i dont want to see any hand drawn wrong ever". The gate passes only when every hand has a verdict, both reviewers have looked, every fault they named is answered, and the video has not changed since. A close-up hand drawn by hand is not in the probe: put it in with `add`. After any re-render: build again'),
     ('qa', 'E2L', 'Life check: are the people alive?', 'animation-physics (PEOPLE_CARD), body-language',
      'GL=angle node tools/probe_scene.mjs {c} --every 1 --out out/qa/life/{c}_probe.json; python tools/qa_life.py out/qa/life/{c}_probe.json --name {v} --words src/data/{v}_words.json --json out/qa/life/{v}_life.json',
      ['file:out/qa/life/{v}_life.json'], PEOPLE_2027,
@@ -249,6 +254,19 @@ def check(ev, v, c):
             return bool(j.get('pass')), f'python tools/qa_story.py {rest}: {j.get("score")}/100, {j.get("fail")} FAIL (85 or more and no FAIL)'
         except Exception as e:                                # the check could not run: say so, never call it done
             return False, f'python tools/qa_story.py {rest} did not run ({type(e).__name__})'
+    if kind == 'hands':      # the hand gate passes on the newest hand sheet (tools/hand_gate.py)
+        import glob as _g
+        fs = sorted(_g.glob(os.path.join(ROOT, 'docs', rest, 'hands_*.json')), key=os.path.getmtime)
+        if not fs:
+            return False, f'python tools/hand_gate.py build <mp4> --probe out/qa/<Comp>_probe.json --name {rest}, two reviewers, then check'
+        tag = os.path.basename(fs[-1])[len('hands_'):-len('.json')]
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'hand_gate.py'), 'check', rest, '--tag', tag], capture_output=True, text=True,
+                               encoding='utf-8', errors='replace', timeout=120)
+            last = [l for l in r.stdout.splitlines() if l.startswith('HAND GATE')]
+            return r.returncode == 0, (last[-1] if last else f'python tools/hand_gate.py check {rest} --tag {tag}')
+        except Exception as e:
+            return False, f'python tools/hand_gate.py check {rest} did not run ({type(e).__name__})'
     if kind == 'clarity':    # the clarity score of one stage passed (tools/qa_clarity.py writes the result file on every run)
         stage, _, vid = rest.partition(':')
         rp = os.path.join(ROOT, 'docs', vid, 'clarity', f'result_{stage}.json')
@@ -319,7 +337,7 @@ def write_md():
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
-            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'the picture check passes, a PIC line in every beat' if e.startswith('pick:') else 'the camera plan passes its check' if e.startswith('camplan:') else 'the clarity score of this stage passes' if e.startswith('clarity:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
+            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'the picture check passes, a PIC line in every beat' if e.startswith('pick:') else 'the camera plan passes its check' if e.startswith('camplan:') else 'the hand gate passes' if e.startswith('hands:') else 'the clarity score of this stage passes' if e.startswith('clarity:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
             L.append(f"| {n} | {name}{'' if req is True else ' *(new people only)*' if req == PEOPLE_2027 else ' *(where used)*' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',
