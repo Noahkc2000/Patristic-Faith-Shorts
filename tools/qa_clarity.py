@@ -42,6 +42,13 @@ HONEST LIMITS
   read the map before you believe a low number.
 - The weights are a starting set (the owner's brief of 2026-12-28). They change only with evidence from the calibration.
 - A high score has not been shown to hold more viewers. Only uploads can show that.
+- A gap of 3 points or fewer means nothing: the same version scored twice moved by up to 3 (03_CALIBRATION.md).
+
+GOOD TO KNOW (added after the calibration, 2026-12-28)
+- One more hard gate: EVERY stranger was lost at the same line. One line is a wall; the sum can hide it.
+- A plan label that starts "tag:", "source:", "verse:" or "ref:" is a name tag or a citation, not text that fights the voice.
+- A second trio of strangers is named twelve2, never2, church2. Use one when a result is within 3 points of 85.
+- Before a new round, move the old answer sheets to docs/<video>/clarity/before/: a stranger's file is overwritten.
 """
 import copy
 import glob
