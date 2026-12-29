@@ -1,5 +1,7 @@
 # Waiting text for `.claude/skills/apostolic-shorts/LESSONS.md` (the app blocks writes under `.claude/`)
 
+**DONE 2026-12-29.** The owner said yes and this section is at the end of the lessons file. The hand rules are also, in short form, in `.claude/skills/real-hands/SKILL.md` section 5. Kept as the record.
+
 Add this section at the end of the lessons file when the owner says yes. The same four rules are already in
 `docs/rules/CORRECTIONS_LOG.md` (2026-12-29), so they are in force now.
 

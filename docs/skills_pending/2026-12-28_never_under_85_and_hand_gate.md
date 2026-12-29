@@ -1,5 +1,7 @@
 # Waiting for the owner's word: three skill texts (2026-12-28)
 
+**DONE 2026-12-29.** The owner sent the sentence below and all three texts are in their files. Kept as the record.
+
 The app blocked these edits under `.claude/`. The rules already work without them: they are in `docs/RULES_CURRENT.md`
 ("never under 85, and the hand gate"), in the checklist (A5C, E4C, E2H) and in `docs/rules/CORRECTIONS_LOG.md`.
 The sentence that unlocks them: "Yes. Edit .claude/skills/clarity-master/SKILL.md, .claude/skills/real-hands/SKILL.md

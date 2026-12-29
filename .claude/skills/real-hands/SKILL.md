@@ -129,6 +129,40 @@ Before and after, six hand jobs: comps `FleshHandTest` (resting, pointing, offer
 
 ## 5. The check on every draft (by eye; the tools cannot see "wooden")
 
+**THE HAND GATE (the owner, 2026-12-28: "i dont want to see any hand drawn wrong ever"). Checklist E2H. No draft and no
+final goes to him without it.**
+- `python tools/hand_gate.py build <mp4> --probe out/qa/<Comp>_probe.json --name <video> --tag vN` cuts out EVERY hand
+  of 40 px or more at every change of pose, enlarged, six to a sheet (`out/hands/<video>_vN/`).
+- Start TWO fresh reviewers (Opus, high), one line each: read `brief_a.md` / `brief_b.md` in that folder. They are told
+  nothing about the video.
+- Open every sheet yourself. Seven questions a hand: five digits you can count; the thumb on the right side for THAT
+  hand; the side that shows (palm or back) fits the arm; the wrist joins with no step or line; a held thing is really
+  gripped and nothing shows through it; a hanging hand is curled, thumb toward the body; a pointing finger is plainly
+  the index.
+- `python tools/hand_gate.py mark <video> h001-h040 OK --tag vN`, and `FIXED --note "..."` for the ones you mended.
+- After ANY re-render: build again (the gate fails as STALE otherwise). `python tools/hand_gate.py check <video> --tag vN`
+  must print PASS. A hand drawn by hand (an insert, a POV hand) is not in the probe: `add` it.
+- Never write "the hands are fine" without the PASS line.
+
+**What the first full run of the gate taught (faith2, 2026-12-29; the full text is in
+`.claude/skills/apostolic-shorts/LESSONS.md`, "2026-12-29: faith2").**
+- A NEW RENDER GETS NEW HAND REVIEWERS. The reviews are never carried from one file to the next. Fresh reviewers on a
+  later draft named three things the earlier reviewers had passed. What they name is opened at full size before any
+  mark is written. A hand two reviewers name in two rounds is changed, not explained a second time.
+- THE CHEAP PICTURE CHECKS RUN FIRST (six proofs, phone, the FULL text-size list, stray frames). The hand gate and its
+  two reviewers come last, on the file that will be delivered: the gate is tied to the file.
+- A HAND WHOSE OWNER IS OUT OF THE FRAME IS HIS NEAR HAND, THUMB TOWARD HIS OWN ARM, fingers in line with the forearm.
+  A hand that needs the unseen body to be explained is drawn wrong for the viewer, even when anatomy allows it.
+- A THUMB LAID OVER A THING RUNS OUT INTO THE HAND. An ink line that ends inside a body ends in a point, never in a
+  blunt round cap, and the part it belongs to has no hard edge where it joins.
+- WHERE A FINGER MEETS THE PALM THE INK IS ONE LINE. Where two outline paths meet, one overlaps the other by more than
+  the line is wide. Check every such meeting place of a close-up hand at six times its size.
+- THE SKIN ENDS WHERE THE INK LINE ENDS. When a hand's outline is redrawn, its fill is redrawn from the SAME curve in
+  the same edit, and the edge is looked at enlarged against a dark and a light ground.
+- A MOVING HAND NEVER PASSES UNDER ITS OWN ELBOW. A hand that travels gets an arc; the frames in the MIDDLE of the move
+  are looked at as stills, and the forearm is as long there as at both ends.
+- A reused close-up hand is checked in EVERY shot at the edge of the frame where it enters, not only at its working tip.
+
 1. `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` (the finger counter: covered hands, mittens).
    With the flesh look the lines between fingers are dark skin, not black: a MITTEN row on a hand that plainly shows
    its fingers at full size is a false alarm. Look before changing anything.

@@ -18,6 +18,10 @@ description: BOTH channels, every script, plan and draft. How to make a video UN
 5. **Draft.** `python tools/qa_clarity.py pack draft <video> --mp4 <draft.mp4>`, the strangers (mute, full, sound only),
    then `python tools/qa_clarity.py draft <video> --probe out/qa/<Comp>_probe.json`.
 6. Pass = 85 or more and no hard gate. 92 or more = CLEAR TO ANYONE. With no strangers the score is PROVISIONAL.
+   **Never settle under 85 (the owner, 2026-12-28).** No video is delivered and no script is given to him to record
+   under 85. Aim for about 90. Give him the script only at 88 or more with no wall (three strangers swing about 3
+   points). Under the mark: rewrite, then NEW strangers, as many rounds as it takes (faith: 85, 91, 94, 90). A draft
+   under 85 means new words (he re-records those lines) or new pictures. The bar is never lowered.
 7. Fix with the REPAIR LADDER (section 5): the smallest rung that works. A beat that confused twice: change the words.
 8. After any fix, read the QUALITY GUARD under the score. A line to keep that vanished, or a story, script or hook
    check that dropped, undoes the fix.
