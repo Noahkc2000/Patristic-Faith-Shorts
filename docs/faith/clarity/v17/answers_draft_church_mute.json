@@ -1,0 +1,64 @@
+{
+ "message": "Faith matters, but faith that sits there and does nothing for anybody isn't alive, so believing alone isn't enough.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that keeps the door shut on a hungry man isn't alive, like a body that doesn't breathe.",
+ "answer_anchor": "SHUT DOOR ... ISN'T ALIVE ... A BODY THAT DOESN'T BREATHE (85 to 90 s)",
+ "whys": [
+  {"id": "S1", "why": "He had a troubled conscience and was never sure he'd done enough with God. Then he read Paul saying we're justified by faith, and he put the word in. That's how I pieced it together; I didn't see it said straight out.", "anchor": "NEVER SURE / HE'D DONE / WITH GOD / THEN HE / PAUL'S (25 to 29 s)"},
+  {"id": "S2", "why": "Paul says it's a gift you don't earn, but in the very next line he says we're made for good works. So he agrees with James.", "anchor": "THE NEXT LINE OF THAT LETTER: EPHESIANS 2:10 MADE FOR GOOD WORKS (48 s), AGREES (50 s)"},
+  {"id": "S3", "why": "Even the demons believe, and they shudder. Faith that does nothing isn't alive.", "anchor": "EVEN THE / BELIEVE / SHUDDER, JAMES 2:19 (61 to 63 s)"},
+  {"id": "S4", "why": "He got nice words and a closed door. There was bread on the table and he was still outside in the rain, hungry.", "anchor": "HIM WELL / THE DOOR (56 to 57 s), then 58 s"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the German monk. The word was 'alone'.", "anchor": "ONE EXTRA WORD (33 to 34 s), LUTHER'S GERMAN, 1522: ALONE THROUGH FAITH (36 s)"},
+  {"i": 2, "a": "His conscience bothered him, he was never sure he'd done enough for God, and Paul's line about faith seemed to settle it. I'm guessing the last bit from the order of the pictures.", "anchor": "NEVER SURE / HE'D DONE / WITH GOD (25 to 27 s)"},
+  {"i": 3, "a": "That being right with God is a gift, you don't earn it, but you're made to do good works with it.", "anchor": "A GIFT. NOT EARNED. (44 s), MADE FOR GOOD WORKS (48 s)"},
+  {"i": 4, "a": "That believing and kind words are no use if you shut the door and don't feed him.", "anchor": "IS THAT? / BELIEVING / ISN'T ENOUGH, JAMES 2:16 (58 to 60 s)"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive, it's like a body that doesn't breathe.", "anchor": "ISN'T ALIVE (86 s), A BODY THAT DOESN'T BREATHE (89 to 90 s)"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "NOTHING IS / A BODY THAT / DOESN'T BREATHE (88 to 90 s)"},
+  {"what": "Just believing was compared to wishing a hungry man well and shutting the door", "showed": "that belief with no help is no good to anyone", "anchor": "HIM WELL / THE DOOR / IS THAT? (56 to 58 s)"},
+  {"what": "God's gift was compared to a bundle of bread put into open hands, then shared out", "showed": "you don't earn it, but it's meant to be passed on", "anchor": "GOD'S GIFT (45 s), FOR GOOD WORKS (48 to 49 s)"},
+  {"what": "People who only believe were compared to demons", "showed": "even they believe, so believing can't be the whole thing", "anchor": "EVEN THE / BELIEVE / SHUDDER (61 to 63 s)"},
+  {"what": "Luther's German was compared to Paul's Greek", "showed": "that 'alone' isn't in Paul's own words", "anchor": "PAUL'S GREEK ROMANS 3:28, empty box, BY FAITH (36 to 37 s)"}
+ ],
+ "who": [
+  {"name": "Martin Luther", "is": "a German monk, in hiding in 1522, putting the New Testament into German"},
+  {"name": "Paul", "is": "the apostle who wrote Romans 3:28 and Ephesians, in Greek"},
+  {"name": "James", "is": "the one whose verse says not by faith alone; the video didn't tell me more about him"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther"},
+  {"name": "Jesus", "is": "the one who judges the world on the last day and says he was hungry and got food"}
+ ],
+ "lost": [
+  {"line": "IT / ALONE / ISN'T SUFFICIENT / SALVATION (67 to 70 s)", "why": "With the sound off I couldn't tell what 'it' was. I took it to be faith, but the screen didn't say."},
+  {"line": "THE SAME LUTHER WROTE: It is impossible that faith ever stop doing good (71 to 74 s)", "why": "First he's the one who added 'alone', then he sounds like he agrees with James. I wasn't sure if he was being blamed or cleared."}
+ ],
+ "left": [
+  {"q": "If Luther knew the word wasn't in the Greek, how did he defend putting it in?", "after": "...the word ... is not in the Greek..."},
+  {"q": "Why was Luther in hiding?", "after": "LUTHER IN HIDING, 1522"},
+  {"q": "So how much good do I have to do, if it's a gift I don't earn?", "after": "MADE FOR GOOD WORKS"}
+ ],
+ "unknown": ["the Greek words on the page", "alleyn", "glawben", "durch den"],
+ "repeat": "The Bible says 'faith alone' only once, and it has 'not' in front of it.",
+ "repeat_anchor": "FAITH / THE BIBLE / ONCE / WITH NOT / IN FRONT (0 to 4 s)",
+ "swipe": "",
+ "pictures": [
+  {"id": "sheet_01", "sees": "Fingers on a Bible page. One covers the word 'not', then moves off it, and the James verse gets highlighted.", "verdict": "shows it"},
+  {"id": "sheet_02", "sees": "A person in a green sweater reads a Bible in the street and looks puzzled, then a book with Martin Luther's picture, then Luther writing at a desk.", "verdict": "shows it"},
+  {"id": "sheet_03", "sees": "Luther translating, then alone and worried in a dark room, then a finger finding a line of Paul in Greek.", "verdict": "shows it"},
+  {"id": "sheet_04", "sees": "Romans 3:28, then a hand writes ALONE above THROUGH FAITH, then German and Greek side by side with a gap in the Greek, then Luther admitting it.", "verdict": "shows it"},
+  {"id": "sheet_05", "sees": "Name tags for Paul and James, then open hands get a bundle of bread and other people take from it.", "verdict": "shows it"},
+  {"id": "sheet_06", "sees": "The two tags fit together, then a hungry man knocks in the rain, and the man inside sends him off and shuts the door.", "verdict": "shows it"},
+  {"id": "sheet_07", "sees": "The man still outside, then demons shaking under a light, then John Chrysostom preaching in a church.", "verdict": "shows it"},
+  {"id": "sheet_08", "sees": "Chrysostom finishing, Luther writing that faith never stops doing good, a crowd on the last day, then the man at the door being given bread.", "verdict": "shows it"},
+  {"id": "sheet_09", "sees": "The hungry man gets the bread, FAITH glows on the paper, ALONE crumbles away, then the shut door again and the man sitting inside with his bread.", "verdict": "shows it"},
+  {"id": "sheet_10", "sees": "The lamp goes out, then it's back to the Bible page from the start.", "verdict": "shows it"},
+  {"id": "14", "sees": "The person's eyes are shut in the middle of a blink; for a second the face looked blank", "verdict": "something else"},
+  {"id": "22", "sees": "The back of a man's head at a window with a candle; I guessed it was Luther, but his face isn't shown", "verdict": "something else"},
+  {"id": "43", "sees": "A tied cloth bundle floating above two hands; I didn't know what it was until it opened and there was bread", "verdict": "something else"},
+  {"id": "62", "sees": "Dark winged figures with their arms up over their faces; demons, I think, but the word itself wasn't on the screen", "verdict": "shows it"},
+  {"id": "85", "sees": "The hungry man is back outside the shut door, right after I saw him get the bread; that threw me for a second", "verdict": "something else"},
+  {"id": "90", "sees": "The lamp has gone out and is smoking while the man just sits there; I took it to mean his faith is dead", "verdict": "shows it"}
+ ]
+}

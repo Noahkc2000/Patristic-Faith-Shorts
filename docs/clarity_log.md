@@ -6,4 +6,4 @@ after the upload (stayed to watch, from `docs/<video>/stats.json`). The score ha
 | Date | Video | Stage | Score | Verdict | Gates | Weakest point | Stayed to watch |
 |---|---|---|---|---|---|---|---|
 | 2026-12-28 | faith | script | 82 | NOT YET | 1 | one message |  |
-| 2026-12-28 | faith | draft | 77 | NOT YET | 1 | words on screen help the voice (4 moment(s) with too many texts at once) |  |
+| 2026-12-28 | faith | draft | 79 | NOT YET | 0 | words on screen help the voice (1 moment(s) with too many texts at once) |  |

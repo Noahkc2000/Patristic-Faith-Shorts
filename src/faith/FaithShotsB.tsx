@@ -9,7 +9,7 @@ import {frameAt, type Cam3} from '../engine/camera/Lens';
 import {oneHand, rigProps, type HandPlan} from '../engine/hands/TwoHands';
 import {Label} from '../engine/words/WordsKit';
 import {FAITH_BODY, LUTHER, Luther} from './FaithCast';
-import {CUT, FPS, T_SHUT, at, shotEnd, shotFrames} from './faithTimes';
+import {CUT, FPS, GREEK_AT, T_SHUT, at, shotEnd, shotFrames} from './faithTimes';
 import {PointHand, RestHand} from './FaithHand';
 import {BoxChair, LutherDesk, LutherStage, SEAT, roomPx} from './FaithLutherRoom';
 import {GB, GreekBook, INK, LampPool, Plane, QL, QuillLine, RED, SERIF, c01, camLerp, ease, h1, greekLinePoint, lerp, penAt, planePoint, sm, mixHex, useFaithFonts, type PlaneCam, type Pt} from './FaithPaper';
@@ -60,6 +60,22 @@ const Shot7: React.FC<{t: number}> = ({t}) => {
     figure={(p) => him(p, false)} over={(p) => him(p, true)}
     shade={<LampPool id="b7" at={[600, 860]} r={[860, 1200]} dark={0.5} soft={0.42} warm={0.05} t={t} />}
     top={<Label text="LUTHER IN HIDING, 1522" at={CUT[7] + 0.12} until={shotEnd(7)} x={540} y={300} size={58} t={t} />} />;
+};
+
+/* ============================================================================================================ SHOT 12b: he said so himself */
+/** Clarity and camera pass, 2026-12-28. "…and Luther said so himself": strangers asked "said WHAT?", and six flat pages ran in a row with no face. So the
+    last 1.9 s of shot 12 is HIM, close, at the same desk by the same candle: the quill is still, his eyes lift from the page on "himself". The camera does
+    not move (his own words are the thing to read). The card gives his words from the later letter; the picture is the man of 1522, and the label says so. */
+const Shot12b: React.FC<{t: number}> = ({t}) => {
+  const cam: Cam3 = frameAt(0, [0, 1.42, 0], 2.02, 905, 139, 7, 34, 520), up = ease(c01((t - at('himself', 38.6) + 0.12) / 0.34)), A = GREEK_AT + 0.08, k = ease(c01((t - A) * 6));
+  const plan = {...oneHand('l', [-38, -291], {kind: 'rest', size: 0.01}, {at: [150, -286], th: {kind: 'rest', palm: [90, -70]}}), elbows: {l: [-128, -321] as Pt}} as HandPlan;
+  const him = (p: Fig, arms: boolean) => <LutherFront {...p} x={p.x + 66} y={p.y + 10} arms={arms} t={t} seed={4} turn={0.62} tilt={lerp(4, 1.5, up)} pitch={lerp(0.5, 0.12, up)} lookX={lerp(0.35, 0.1, up)} lookY={lerp(0.8, 0.05, up)} {...hands(plan)} hold={{l: <WriterHand />}} />;
+  return <LutherStage t={t} seed="f12b" cam={cam} hide={['window', 'right']} light="candle" back3={<BoxChair />} front={<LutherDesk t={t} />}
+    figure={(p) => him(p, false)} over={(p) => him(p, true)}
+    shade={<LampPool id="b12b" at={[560, 900]} r={[900, 1240]} dark={0.5} soft={0.42} warm={0.05} t={t} />}
+    top={<><Label text="LUTHER, IN A LATER LETTER:" at={GREEK_AT + 0.04} until={shotEnd(12)} x={540} y={292} size={46} anchor="middle" t={t} />
+      {t >= A && <div style={{position: 'absolute', left: 110, top: 346, width: 860, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, k).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '18px 24px 22px', textAlign: 'center', fontFamily: FONT.caption, fontWeight: 800, fontSize: 68, lineHeight: 1.12, color: INK}}>
+        <span data-txt="verse" data-cap="0.7">{'\u201C\u2026the word \u2026 is'}<br /><span style={{color: RED}}>not in the Greek</span>{'\u2026\u201D'}</span></div>}</>} />;
 };
 
 /* ============================================================================================================ SHOT 8: a troubled conscience */
@@ -204,7 +220,7 @@ const PlainVerse: React.FC<{t: number; from: number}> = ({t, from}) => {
   const small: React.CSSProperties = {fontWeight: 700, fontSize: 52, lineHeight: 1.15, color: '#3A2E24'};
   return (
     <div style={{position: 'absolute', left: 90, top: 262, width: 900, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, k).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '20px 26px 24px', textAlign: 'center', fontFamily: FONT.caption, color: INK}}>
-      <div data-txt="ref" style={{fontWeight: 800, fontSize: 44, letterSpacing: 2, color: RED, marginBottom: 8}}>ROMANS 3:28 (ESV)</div>
+      <div data-txt="ref" style={{fontWeight: 800, fontSize: 44, letterSpacing: 1, color: RED, marginBottom: 8, whiteSpace: 'nowrap'}}>APOSTLE PAUL · ROMANS 3:28</div>
       <div data-txt="verse" style={small}>For we hold that one is</div>
       {W.map((row, i) => <div key={i} data-txt="verse" data-cap="0.7" style={{fontWeight: 900, fontSize: 122, lineHeight: 1.02, display: 'flex', justifyContent: 'center', gap: 30}}>{row.map(([w, a]) => { const on = c01((t - a + 0.04) * 8); return <span key={w} style={{color: INK, padding: '0 10px', backgroundImage: 'linear-gradient(#FFD24A, #FFD24A)', backgroundRepeat: 'no-repeat', backgroundPosition: '0 62%', backgroundSize: `${(100 * on).toFixed(1)}% 64%`}}>{w}</span>; })}</div>)}
       <div data-txt="verse" style={small}>apart from works of the law.</div>
@@ -279,9 +295,10 @@ const Shot25: React.FC<{t: number}> = ({t}) => {
       <Desk cam={cam} book={false} pot={false} id="b25d" candle={[-60, 560]} t={t}><QuillLine sheet alone={0} through={0} faith={0} old={0} t={t}>{L.map((q, i) => <path key={i} d={q.d} fill="none" stroke={i === 2 ? '#1D1510' : '#5A4630'} strokeWidth={6.5} strokeLinecap="round" strokeLinejoin="round" />)}</QuillLine></Desk>
       <Svg><SheetHand tip={hold} ang={-12} L={620} t={t} /><QuillHand nib={nib} k={0.6} rot={14} grip={0.15} len={900} t={t} uid="b25" /></Svg>
       <LampPool id="b25l" at={[470, 820]} r={[980, 980]} dark={0.55} soft={0.45} top={[640, 0.45]} warm={0.02} t={t} /><CandleOn id="b25c" at={[-60, 560]} t={t} />
-      <Label text="LUTHER, PREFACE TO ROMANS" at={CUT[25] + 0.1} until={shotEnd(25)} x={540} y={296} size={52} t={t} />
-      {t >= A && <div style={{position: 'absolute', left: 90, top: 352, width: 900, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, ease(k)).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '20px 30px 24px', textAlign: 'center', fontFamily: FONT.caption, fontWeight: 800, fontSize: 70, lineHeight: 1.12, color: INK}}>
-        <span data-txt="verse" data-cap="0.7">{'\u201CIt is impossible'}<br />{'that '}<span style={{color: RED}}>faith</span>{' ever stop'}<br /><span style={{color: RED}}>doing good</span>{'.\u201D'}</span></div>}
+      {/* every stranger stopped here twice: "he added ALONE, and now he is on the other side?" The label says the turn is meant (clarity round 3, 2026-12-28) */}
+      <div style={{position: 'absolute', left: 90, width: 900, top: 262, textAlign: 'center'}}><span data-txt="label" data-cap="0.7" style={{fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 50, lineHeight: 1.22, letterSpacing: 1, color: '#FFF3D2', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>LUTHER ADDED {'\u201C'}ALONE{'\u201D'}.<br />YET HE ALSO WROTE:</span></div>
+      {t >= A && <div style={{position: 'absolute', left: 90, top: 404, width: 900, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, ease(k)).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '20px 30px 24px', textAlign: 'center', fontFamily: FONT.caption, fontWeight: 800, fontSize: 70, lineHeight: 1.12, color: INK}}>
+        <span data-txt="verse" data-cap="0.7">{'\u201CIt is impossible'}<br />{'that '}<span style={{color: RED}}>faith</span>{' ever stop'}<br /><span style={{color: RED}}>doing good</span>{'.\u201D'}<br /><span style={{fontSize: 40, letterSpacing: 1, color: '#6A5A48'}}>HIS PREFACE TO ROMANS</span></span></div>}
     </AbsoluteFill>
   );
 };
@@ -317,6 +334,7 @@ export const B_RANGES: [number, number][] = [[shotFrames(7)[0], shotFrames(11)[1
 /** seconds in which a card of these shots already says the words (no caption) */
 export const B_QUIET: [number, number][] = [[at("We're", 30) - 0.1, shotEnd(10)], [at('Real', 72) - 0.1, shotEnd(25)]];
 export const FaithShotsB: React.FC<{t: number}> = ({t}) => {
+  if (t >= GREEK_AT - 1e-4 && t < shotEnd(12) - 1e-4) return <Shot12b t={t} />;
   const f = Math.round(t * FPS), s = SHOTS.find(([n]) => { const [a, b] = shotFrames(n); return f >= a && f < b; });
   if (!s || (s[0] === 29 && t >= T_SHUT - 1e-4)) return null;
   const S = s[1];

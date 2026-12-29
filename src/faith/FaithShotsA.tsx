@@ -13,7 +13,7 @@ import {at3, lightPlan3} from '../engine/light/LightPlan3';
 import {TextScan} from '../engine/words/WordsKit';
 import {FAITH_BODY, Reader, ReaderHeadClip} from './FaithCast';
 import {FIT, who, type Cast} from './FaithHill';
-import {CUT, FPS, at, endOf, shotEnd, shotFrames} from './faithTimes';
+import {CUT, FPS, GREEK_AT, at, endOf, shotEnd, shotFrames} from './faithTimes';
 import {PointHand, READER_SHADE, READER_SKIN, RestHand, type CloseHandProps} from './FaithHand';
 import {BIBLE, BiblePage, BookSpread, GreyPrint, INK, InkWordArt, LampPool, PAGE, PAGE_EDGE, PRINT_QUIET, Plane, REAL, RED, RING_1522, RealSheet, SERIF, SPREAD, TableTop, V24, c01, camLerp, ease, h1, inkWidth, lerp, mixHex, planePoint, scanPoint, sm, useFaithFonts, verseWords, wordPoint, type PlaneCam, type Pt, type RealSrc, type WordLook} from './FaithPaper';
 import {PageHand, PinchHand, ReaderHold, ReaderJumper, TagHand} from './FaithReaderHands';
@@ -133,7 +133,7 @@ const Shot6: React.FC<{t: number}> = ({t}) => {
   const left = <GreyPrint x={170} y={230} w={1160} lines={21} size={44} lead={78} seed={12} />;
   return (
     <AbsoluteFill style={{background: '#1A100A'}}>
-      <Plane cam={cam}><TableTop tone="reader" /><BookSpread picture={CRANACH} caption="MARTIN LUTHER" sub="PAINTED 1528" turn={turn} left={left} /></Plane>
+      <Plane cam={cam}><TableTop tone="reader" /><BookSpread picture={CRANACH} caption="MARTIN LUTHER" sub="A GERMAN MONK" turn={turn} left={left} /></Plane>
       <Svg><PageHand {...hand} uid="a6" arm={<RestHand {...hand} shadow={false} uid="a6s" />} /></Svg>
       <LampPool id="a6l" at={[560, 700]} r={[1050, 1150]} dark={0.6} soft={0.52} t={t} />
       <TextScan />
@@ -201,7 +201,7 @@ const Shot12: React.FC<{t: number}> = ({t}) => {
       {/* the old print runs out into shade at the top, at the bottom and at both sides: none of it lies half under the phone's clock, its icons, the channel name or the screen's edge */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 228px, rgba(20,12,8,0) 266px), linear-gradient(0deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 446px, rgba(20,12,8,0) 540px), linear-gradient(90deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 62px, rgba(20,12,8,0.5) 120px, rgba(20,12,8,0) 210px, rgba(20,12,8,0) 690px, rgba(20,12,8,0.5) 790px, rgba(20,12,8,1) 872px, rgba(20,12,8,1) 1080px)'}} />
       <Svg><defs><filter id="a12s" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur stdDeviation={15} /></filter></defs>
-        <g transform={`translate(0 ${P12_DOWN})`}><PaulCard k={lie} gap={k(PROOF.gap, 0.14)} /><LutherCard k={k(PROOF.slip, 0.16)} tip={rp[0]} beat={word} /><SourceLine k={k(PROOF.pulse, 0.22)} /></g></Svg>
+        <g transform={`translate(0 ${P12_DOWN})`}><PaulCard k={lie} gap={k(PROOF.gap, 0.14)} /><LutherCard k={k(PROOF.slip, 0.16)} tip={rp[0]} beat={word} /></g></Svg>
       <TextScan />
     </AbsoluteFill>
   );
@@ -283,7 +283,7 @@ export const A_RANGES: [number, number][] = [[shotFrames(4)[0], shotFrames(6)[1]
 export const A_QUIET: [number, number][] = [];
 export const FaithShotsA: React.FC<{t: number}> = ({t}) => {
   const f = Math.round(t * FPS), s = SHOTS.find(([n]) => { const [a, b] = shotFrames(n); return f >= a && f < b; });
-  if (!s) return null;
+  if (!s || /* shot 12b (FaithShotsB): Luther's own face on "and Luther said so himself" */ (s[0] === 12 && t >= GREEK_AT - 1e-4)) return null;
   const S = s[1];
   return <S t={t} />;
 };

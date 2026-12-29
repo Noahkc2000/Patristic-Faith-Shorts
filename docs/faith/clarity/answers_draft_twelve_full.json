@@ -1,52 +1,49 @@
 {
- "message": "Just believing in God isn't enough, because if your faith is real you also do good things, like feeding a hungry person.",
- "question": "Why isn't faith alone enough?",
- "answer": "Because faith that doesn't do anything isn't alive, it's like a body that doesn't breathe.",
- "answer_anchor": "Faith that does nothing is a body that doesn't breathe",
- "whys": [
-  {"id": "S1", "why": "I think because he used to worry a lot that he hadn't done enough for God, and then he read that you get right by faith. But the video never really says that's why he put the word in.", "anchor": "He was never sure he'd done enough to be right with God"},
-  {"id": "S2", "why": "Because Paul only means you can't earn God's gift, and right after that he says God made us to do good stuff, so he and James say the same thing.", "anchor": "In his very next line, he says God made us for good works"},
-  {"id": "S3", "why": "Because even demons believe and it doesn't make them good. You have to do something too.", "anchor": "even the demons believe, and they shudder"},
-  {"id": "S4", "why": "Because he was still hungry and out in the rain. The man just said something nice and shut the door, and he had bread on the table.", "anchor": "You wish him well, and shut the door"}
- ],
- "five": [
-  {"i": 1, "a": "Martin Luther, a monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
-  {"i": 2, "a": "It doesn't say it straight. I guess because he was always worried he hadn't done enough, and Paul's line about faith made him feel better.", "anchor": "He'd once carried \"an extremely troubled conscience\""},
-  {"i": 3, "a": "That nobody can earn God's gift, it's just given to you. But you're still meant to do good things.", "anchor": "Paul's point is that nobody earns God's gift"},
-  {"i": 4, "a": "That being nice in words but not helping is no use. Believing without doing anything is like that.", "anchor": "You wish him well, and shut the door. \"What good is that?"},
-  {"i": 5, "a": "Because faith that does nothing isn't alive.", "anchor": "faith alone, behind a shut door, isn't alive"}
- ],
- "compared": [
-  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not real faith", "anchor": "Faith that does nothing is a body that doesn't breathe"},
-  {"what": "Only believing was compared to wishing a hungry man well and shutting the door on him", "showed": "that it doesn't help anybody", "anchor": "You wish him well, and shut the door"},
-  {"what": "People who only believe were compared to demons", "showed": "that believing by itself isn't special, even bad things do it", "anchor": "even the demons believe, and they shudder"}
- ],
- "who": [
-  {"name": "James", "is": "someone who wrote a part of the Bible, the part that says not by faith alone. The video didn't say who he was."},
-  {"name": "Martin Luther", "is": "a monk in 1522 who was putting the New Testament into German and added the word alone"},
-  {"name": "Paul", "is": "someone who wrote another part of the Bible, in Greek. The video didn't say who he was."},
-  {"name": "John Chrysostom", "is": "a preacher from a really long time ago, about 390, in a place called Antioch"},
-  {"name": "Jesus", "is": "the one who tells people on the last day what he's looking for. It didn't explain more."}
- ],
- "lost": [
-  {"line": "justified by works and not by faith alone", "why": "I don't know what justified means here, or what works are. It sounded like jobs."},
-  {"line": "Around 390, John Chrysostom preached it: faith alone isn't \"sufficient to salvation\"", "why": "A new guy with a hard name and hard words, and I didn't know why he was in it."},
-  {"line": "On the last day, Jesus tells us plainly what He'll be looking for", "why": "The last day of what? It doesn't say."}
- ],
- "left": [
-  {"q": "Was Luther allowed to just add a word to the Bible? Did he get in trouble?", "after": "Paul's Greek doesn't have it there, and Luther said so himself"},
-  {"q": "If Luther said faith always does good, then why did he add alone?", "after": "Real faith never stops doing good"},
-  {"q": "What is the last day?", "after": "On the last day"},
-  {"q": "Why was Luther hiding?", "after": "the words on the picture at 19 s: Luther in hiding, 1522"}
- ],
- "unknown": ["justified", "works (the way they use it)", "conscience", "New Testament", "monk", "shudder", "sufficient", "salvation", "Chrysostom", "Antioch", "preface", "Romans", "Ephesians", "ESV"],
- "repeat": "Faith that does nothing is like a body that doesn't breathe.",
- "repeat_anchor": "Faith that does nothing is a body that doesn't breathe",
- "swipe": "In 1522, a monk named Martin Luther was translating the New Testament into German",
- "pictures": [
-  {"id": "10", "sees": "a woman on a street frowning at a Bible, with people standing behind her. I can't see anybody hearing the opposite.", "verdict": "something else"},
-  {"id": "22", "sees": "the back of a man sitting at a desk by a window. I can't tell he is troubled.", "verdict": "something else"},
-  {"id": "75", "sees": "a crowd from behind looking at a cloudy sky, then light comes through. I don't see Jesus or anyone telling them anything.", "verdict": "something else"},
-  {"id": "88", "sees": "the man in blue sitting by his bread, looking fine and alive, and then the little lamp goes out. It's not a body that doesn't breathe.", "verdict": "something else"}
- ]
+  "message": "Just believing in God isn't enough, because if your faith is real you also do good things, like feeding a hungry person.",
+  "question": "Why isn't faith alone enough?",
+  "answer": "Because faith that doesn't do anything isn't alive. It's like a body that doesn't breathe.",
+  "answer_anchor": "Faith that does nothing is a body that doesn't breathe",
+  "whys": [
+    {"id": "S1", "why": "I think because he always worried he hadn't done enough to be right with God, and then he read that faith makes you right. The video doesn't really say 'this is why', I put it together.", "anchor": "He was never sure he'd done enough to be right with God"},
+    {"id": "S2", "why": "Because Paul only means you can't earn God's gift, and he also says God made us for good works. So they agree.", "anchor": "he says God made us for good works"},
+    {"id": "S3", "why": "Because even the demons believe, and they're still demons. If you believe but do nothing, your faith isn't alive.", "anchor": "even the demons believe, and they shudder"},
+    {"id": "S4", "why": "Because he was still hungry and out in the rain. They had bread and just shut the door.", "anchor": "You wish him well, and shut the door"}
+  ],
+  "five": [
+    {"i": 1, "a": "Martin Luther, a monk. The word was 'alone'.", "anchor": "He wrote in one extra word. Alone."},
+    {"i": 2, "a": "He was scared he'd never done enough for God, and Paul's line about faith fixed that for him, I guess. It doesn't say it straight out.", "anchor": "He was never sure he'd done enough to be right with God"},
+    {"i": 3, "a": "That nobody can earn God's gift. But you're still made to do good things.", "anchor": "Paul's point is that nobody earns God's gift"},
+    {"i": 4, "a": "That nice words do nothing if you don't help. Faith is the same if you don't do anything.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+    {"i": 5, "a": "Because faith that does nothing is dead, like a body that isn't breathing.", "anchor": "Faith that does nothing is a body that doesn't breathe"}
+  ],
+  "compared": [
+    {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not real faith", "anchor": "Faith that does nothing is a body that doesn't breathe"},
+    {"what": "Believing without doing was compared to wishing a hungry man well and shutting the door", "showed": "that it doesn't help anybody", "anchor": "You wish him well, and shut the door"},
+    {"what": "People who only believe were compared to demons, who believe too", "showed": "that believing by itself doesn't make you good", "anchor": "even the demons believe, and they shudder"},
+    {"what": "Paul was compared to James", "showed": "that they sound different but agree", "anchor": "Was Paul against James, then? No."}
+  ],
+  "who": [
+    {"name": "James", "is": "someone who wrote a part of the Bible, the part that says not by faith alone. The video didn't say who he was."},
+    {"name": "Martin Luther", "is": "a German monk who put the New Testament into German in 1522 and added the word alone"},
+    {"name": "Paul", "is": "someone who wrote letters in the Bible, in Greek. A card called him Apostle Paul."},
+    {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther"},
+    {"name": "Jesus", "is": "the one who judges the world on the last day"}
+  ],
+  "lost": [
+    {"line": "In his very next line, he says God made us for good works", "why": "I thought it was the next line after 'justified by faith', but the screen said it was another letter, so I wasn't sure which line."},
+    {"line": "Around 390, John Chrysostom preached it: faith alone isn't \"sufficient to salvation\"", "why": "A new man with a hard name, and I don't know what salvation is."}
+  ],
+  "left": [
+    {"q": "Was Luther allowed to just add a word to the Bible? Did he get in trouble?", "after": "Paul's Greek doesn't have it there, and Luther said so himself"},
+    {"q": "Why was Luther hiding?", "after": "a monk named Martin Luther was translating the New Testament into German"},
+    {"q": "If you can't earn it but you have to do good things, isn't that kind of earning it?", "after": "he says God made us for good works"},
+    {"q": "Who is James?", "after": "James wrote"}
+  ],
+  "unknown": ["justified (the screen said it means made right with God)", "New Testament", "conscience", "shudder", "Chrysostom", "sufficient", "salvation", "apostle", "preface", "Ephesians"],
+  "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+  "repeat_anchor": "Faith that does nothing is a body that doesn't breathe",
+  "swipe": "Around 390, John Chrysostom preached it",
+  "pictures": [
+    {"id": "89", "sees": "the man in blue sitting on the floor by his bread and a lamp. He looks alive and fine, it's not a body that doesn't breathe. Then the lamp goes out.", "verdict": "something else"}
+  ]
 }

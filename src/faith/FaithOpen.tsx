@@ -150,6 +150,7 @@ const ShotThree: React.FC<{t: number}> = ({t}) => {
       <Svg><RestHand tip={[corner[0] + 40 * (1 - press), corner[1] + 46 * (1 - press) + 2 * Math.sin(t * 1.3)]} ang={-140} L={940} t={t} press={press} bend={-14} lift={0.4 * (1 - press)} uid="op5" /></Svg>
       <LampPool id="opn" at={[lerp(430, 540, k), 850]} r={[1000, 760]} dark={0.64} soft={0.46} top={[520, 0.6]} t={t} />
       <TopLabel text="JAMES 2:24 · ESV" y={270} />
+      {/* clarity pass 2026-12-28: no stranger knew the word; the voice says "right with God" at 26 s */ t >= at('justified', 5) - 0.05 && <div style={{position: 'absolute', left: 90, width: 900, top: 338, textAlign: 'center'}}><span data-txt="ref" data-g="ref" {...cap} style={{fontFamily: FONT.caption, fontWeight: 800, fontSize: 54, lineHeight: 1.2, letterSpacing: 1, color: '#FFE48A', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>JUSTIFIED MEANS:<br />MADE RIGHT WITH GOD</span></div>}
     </AbsoluteFill>
   );
 };

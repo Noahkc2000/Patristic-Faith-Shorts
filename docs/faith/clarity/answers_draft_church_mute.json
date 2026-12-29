@@ -1,73 +1,60 @@
 {
- "message": "Faith is a gift and it matters, but faith that never does anything for anybody isn't alive, so 'faith alone' isn't enough.",
+ "message": "Believing matters, but faith that never does anything for anybody is dead, and the word 'alone' was put into Paul's line by Luther.",
  "question": "Why isn't faith alone enough?",
- "answer": "Because faith that leaves a hungry man behind a shut door isn't alive. It's like a body that doesn't breathe.",
- "answer_anchor": "85-90: SHUT DOOR / ISN'T ALIVE / A BODY THAT / DOESN'T BREATHE",
+ "answer": "Because faith that leaves a hungry man outside a shut door isn't alive, like a body that doesn't breathe.",
+ "answer_anchor": "85 to 90: SHUT DOOR / ISN'T ALIVE / A BODY THAT / DOESN'T BREATHE",
  "whys": [
-  {"id": "S1", "why": "He had an extreme conscience and was never sure he'd done enough with God. Then he read Paul's line about being justified by faith. I put that together myself; with the sound off nothing said outright 'this is why he added it'.", "anchor": "23-29: EXTREMELY / CONSCIENCE / NEVER SURE / HE'D DONE / WITH GOD / THEN HE / PAUL'S"},
-  {"id": "S2", "why": "Paul says you can't earn it, it's God's gift, but in the next line he says we're made for good works. So he agrees with James.", "anchor": "44-50: A GIFT. NOT EARNED. / NEXT LINE HE SAYS / MADE FOR GOOD WORKS / AGREES"},
-  {"id": "S3", "why": "Even the demons believe, and they shudder. Believing that does nothing isn't alive.", "anchor": "59-63: BELIEVING ISN'T ENOUGH / EVEN THE / BELIEVE / SHUDDER (JAMES 2:19)"},
-  {"id": "S4", "why": "The man wished him well and shut the door with bread sitting on the table. He was still hungry and out in the rain.", "anchor": "56-58: HIM WELL / THE DOOR / IS THAT? (JAMES 2:16)"}
+  {"id": "S1", "why": "He had an extremely touchy conscience and was never sure he'd done enough to be right with God. Then he found Paul's line about being justified by faith. I put that together myself, it never quite says 'that is why'.", "anchor": "22 to 27: CARRIED AN / EXTREMELY / CONSCIENCE / NEVER SURE / HE'D DONE / WITH GOD"},
+  {"id": "S2", "why": "Paul says it's a gift you can't earn, but in the very next line he says we were made for good works, so he agrees with James.", "anchor": "46 to 50: THE NEXT LINE OF THAT LETTER: EPHESIANS 2:10, MADE FOR GOOD WORKS / AGREES"},
+  {"id": "S3", "why": "Even the demons believe, and they shudder. Believing with nothing done isn't alive.", "anchor": "60 to 63: ISN'T ENOUGH / EVEN THE / BELIEVE / SHUDDER, JAMES 2:19"},
+  {"id": "S4", "why": "He was still hungry and out in the rain. The man wished him well and shut the door with bread sitting on his table.", "anchor": "56 to 58: HIM WELL / THE DOOR / IS THAT?"}
  ],
  "five": [
-  {"i": 1, "a": "Martin Luther. The word was 'alone'.", "anchor": "33-36: ONE EXTRA WORD / ALONE THROUGH FAITH / LUTHER'S GERMAN, 1522"},
-  {"i": 2, "a": "He was never sure he'd done enough with God, and then he found Paul saying justified by faith. That's my guess from the pictures; I didn't see the reason stated.", "anchor": "25-32: NEVER SURE / HE'D DONE / WITH GOD / JUSTIFIED BY FAITH"},
-  {"i": 3, "a": "That nothing you do earns it, it's God's gift, and that you're then made for good works.", "anchor": "44-49: A GIFT. NOT EARNED. / GOD'S GIFT / MADE FOR GOOD WORKS"},
-  {"i": 4, "a": "That kind words with no food are useless, and believing without doing is the same.", "anchor": "52-60: A HUNGRY / AT YOUR / HIM WELL / THE DOOR / BELIEVING ISN'T ENOUGH"},
-  {"i": 5, "a": "Because faith that keeps the door shut isn't alive, like a body that doesn't breathe.", "anchor": "84-90: ALONE / SHUT DOOR / ISN'T ALIVE / A BODY THAT DOESN'T BREATHE"}
+  {"i": 1, "a": "Martin Luther, a German monk, in 1522. The word was 'alone'.", "anchor": "36: LUTHER'S GERMAN, 1522, ALONE THROUGH FAITH"},
+  {"i": 2, "a": "His conscience bothered him, he was never sure he'd done enough for God, and Paul's line about faith seemed to answer that. That is my guess from the order of the pictures.", "anchor": "25 to 28: NEVER SURE / HE'D DONE / WITH GOD / THEN HE"},
+  {"i": 3, "a": "That being saved is God's gift and you don't earn it, but you are made to do good works.", "anchor": "44 to 48: A GIFT. NOT EARNED. / MADE FOR GOOD WORKS"},
+  {"i": 4, "a": "That nice words with no help are useless, and faith with nothing done is the same.", "anchor": "56 to 60: HIM WELL / THE DOOR / IS THAT? / BELIEVING / ISN'T ENOUGH"},
+  {"i": 5, "a": "Because faith that does nothing is not alive, like a body that doesn't breathe.", "anchor": "86 to 90: ISN'T ALIVE / NOTHING IS / A BODY THAT / DOESN'T BREATHE"}
  ],
  "compared": [
-  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "86-90: ISN'T ALIVE / A BODY THAT / DOESN'T BREATHE"},
-  {"what": "Believing only was compared to wishing a hungry man well and shutting the door", "showed": "that it helps nobody", "anchor": "56-60: HIM WELL / THE DOOR / BELIEVING ISN'T ENOUGH"},
-  {"what": "People who only believe were compared to the demons", "showed": "that believing by itself is something even demons do", "anchor": "61-63: EVEN THE / BELIEVE / SHUDDER"},
-  {"what": "God's gift was compared to a bundle of bread dropped into open hands and then shared out", "showed": "that you get it free and then pass it on", "anchor": "44-49: A GIFT. NOT EARNED. / MADE FOR GOOD WORKS"},
-  {"what": "Luther's German was compared to Paul's Greek", "showed": "that 'alone' isn't there in the Greek", "anchor": "36-37: ALONE THROUGH FAITH / PAUL'S GREEK, with an empty box / THERE"}
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it is dead", "anchor": "88 to 90: NOTHING IS / A BODY THAT / DOESN'T BREATHE"},
+  {"what": "Believing without doing was compared to wishing a hungry man well and shutting the door", "showed": "that it does nobody any good", "anchor": "52 to 60: A HUNGRY / AT YOUR / HIM WELL / THE DOOR"},
+  {"what": "Just believing was compared to what the demons do", "showed": "that even they believe, so it can't be enough", "anchor": "61 to 63: EVEN THE / BELIEVE / SHUDDER"},
+  {"what": "Luther's German was put next to Paul's Greek", "showed": "that 'alone' is missing in the Greek", "anchor": "36 to 37: PAUL'S GREEK with an empty box"},
+  {"what": "God's gift was shown as a bundle of bread that gets handed out", "showed": "you get it free and then you pass it on", "anchor": "43 to 49: A GIFT. NOT EARNED. / MADE FOR GOOD WORKS"}
  ],
  "who": [
-  {"name": "Martin Luther", "is": "a monk in hiding in 1522, translating the New Testament into German, who put in the word 'alone'"},
-  {"name": "Paul", "is": "the one who wrote 'justified by faith' in Romans, in Greek"},
-  {"name": "James", "is": "the one whose verse says 'not by faith alone'; the video didn't show me who he was"},
-  {"name": "John Chrysostom", "is": "a preacher in Antioch, about 390, who said it alone isn't sufficient for salvation"}
+  {"name": "Martin Luther", "is": "a German monk who was in hiding in 1522, translating the New Testament into German"},
+  {"name": "Paul", "is": "the apostle who wrote Romans 3:28 and Ephesians"},
+  {"name": "James", "is": "whoever wrote James 2:24, 'not by faith alone'; the video didn't say who he is"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther"},
+  {"name": "Jesus", "is": "the one who judges the world on the last day"}
  ],
  "lost": [
-  {"line": "SAID SO / HIMSELF (Luther, Open Letter on Translating, 1530)", "why": "Said what himself? I guess that the word isn't in the Greek, but on screen it only gives the title of a letter."},
-  {"line": "LUTHER WROTE THIS / It is impossible that faith ever stop doing good", "why": "I had him down as the one who got it wrong, and now he seems to agree with the other side. I wasn't sure which side he's on."},
-  {"line": "PLAINLY / BE LOOKING", "why": "I couldn't tell who will be looking, or for what, until the bread came."}
+  {"line": "WHICH IS", "why": "it stops mid sentence and the opening page is back; I took it as the video starting over"},
+  {"line": "PLAINLY / BE LOOKING", "why": "with no sound I could not tell what he will be looking for until the bread came"}
  ],
  "left": [
-  {"q": "If Luther also said faith never stops doing good, what was he actually wrong about?", "after": "It is impossible that faith ever stop doing good"},
-  {"q": "Why did he keep the extra word if he knew it wasn't in the Greek?", "after": "SAID SO HIMSELF"},
-  {"q": "So how much good do I have to do for it to be enough?", "after": "ISN'T SUFFICIENT / SALVATION"}
+  {"q": "Why was Luther in hiding?", "after": "LUTHER IN HIDING, 1522"},
+  {"q": "If Luther knew the word wasn't in the Greek, what was his reason for leaving it in?", "after": "...the word ... is not in the Greek..."},
+  {"q": "So did Luther really disagree with James or not?", "after": "It is impossible that faith ever stop doing good."}
  ],
- "unknown": ["justified (it never says what it means)", "Antioch", "glawben / alleyn / durch den"],
- "repeat": "The Bible only says 'faith alone' once, and it has 'not' in front of it.",
- "repeat_anchor": "0-4: FAITH / THE BIBLE / ONCE / WITH NOT / IN FRONT",
+ "unknown": ["alleyn", "glawben", "the Greek words on the page"],
+ "repeat": "The only place the Bible says 'faith alone', it has 'not' in front of it.",
+ "repeat_anchor": "0 to 4: FAITH / THE BIBLE / ONCE / WITH NOT / IN FRONT",
  "swipe": "",
  "pictures": [
-  {"id": "12", "sees": "a Bible with a finger covering the word 'not', so it reads 'by faith alone', over JUST BELIEVE", "verdict": "shows it"},
-  {"id": "22", "sees": "the back of a man at a desk by a window, I suppose Luther; the picture alone doesn't tell me what he carried", "verdict": "something else"},
-  {"id": "25", "sees": "Luther at his desk with a big dark shadow of himself on the wall, I think his guilt", "verdict": "shows it"},
-  {"id": "38", "sees": "the two word cards again and the name of a letter; it doesn't show what he said in it", "verdict": "something else"},
-  {"id": "40", "sees": "two paper name tags, PAUL and JAMES, set apart, and a finger pointing between them: are they against each other", "verdict": "shows it"},
-  {"id": "43", "sees": "a tied cloth bundle dropping into open hands; I didn't know what it was until it opened and there was bread", "verdict": "shows it"},
-  {"id": "61", "sees": "three black winged figures around a beam of light, the demons", "verdict": "shows it"},
-  {"id": "62", "sees": "the demons with their arms up over their faces; they look like they're hiding from the light, not believing", "verdict": "something else"},
-  {"id": "76", "sees": "a crowd of old-time and modern people from behind, looking at a dark sky that starts to crack with light, the last day", "verdict": "shows it"},
-  {"id": "84", "sees": "the word ALONE crumbling off Luther's paper, leaving THROUGH FAITH", "verdict": "shows it"},
-  {"id": "89", "sees": "the man in blue sitting calmly by his bread while it says A BODY THAT; he is plainly alive, so it's a bit odd", "verdict": "something else"},
-  {"id": "90", "sees": "the lamp has gone out and is smoking, the man just sits there in the dark; I take it as his faith being dead", "verdict": "shows it"},
-  {"id": "91", "sees": "the first page again with the question back on top and WHICH IS; it seems to run into the beginning", "verdict": "shows it"}
- ],
- "sheets": [
-  {"id": "sheet_01", "happens": "Fingers on a Bible page uncover the word 'not' in front of 'faith alone', then the whole verse, James 2:24, is lit up."},
-  {"id": "sheet_02", "happens": "A woman in a green sweater reads a Bible in the street, puzzled that Christians say the opposite. Then Martin Luther's portrait in a book, and Luther at a desk translating."},
-  {"id": "sheet_03", "happens": "Luther translates the New Testament into German, sits troubled and never sure with God, then finds a Greek line of Paul's."},
-  {"id": "sheet_04", "happens": "Romans 3:28 is shown, Luther writes one extra word, ALONE, and his German is put beside Paul's Greek with an empty box."},
-  {"id": "sheet_05", "happens": "Is Paul against James? Hands receive a bundle of bread as a gift and other hands take bread from it: made for good works."},
-  {"id": "sheet_06", "happens": "Paul and James tags are put together, then a hungry man knocks in the rain, is wished well and has the door shut on him."},
-  {"id": "sheet_07", "happens": "Believing isn't enough, even the demons believe and shudder. John Chrysostom preaches that it alone isn't sufficient for salvation."},
-  {"id": "sheet_08", "happens": "Luther writes that faith can't stop doing good. A crowd waits under the sky on the last day. The man now brings bread out to the hungry man."},
-  {"id": "sheet_09", "happens": "The hungry man gets the bread. Faith matters, but ALONE crumbles away. The hungry man sits outside the shut door, and the other man sits inside with his bread."},
-  {"id": "sheet_10", "happens": "The lamp goes out on 'doesn't breathe', and the opening page comes back."}
+  {"id": "0", "sees": "two hands on a Bible page, a finger covering a word before 'by faith alone'; the covered word turns out to be 'not'", "verdict": "shows it"},
+  {"id": "12", "sees": "her thumb covering the 'not' again so it reads 'by faith alone'", "verdict": "shows it"},
+  {"id": "14", "sees": "the woman with the Bible, caught in a blink; her face looks blank for a moment", "verdict": "something else"},
+  {"id": "22", "sees": "the back of a man at a desk by a window, I suppose Luther; the words say he carried something but I only see a back", "verdict": "something else"},
+  {"id": "25", "sees": "Luther sitting with a big dark shadow behind him, his worry I think", "verdict": "shows it"},
+  {"id": "42", "sees": "empty open hands, waiting for something; I did not know what until the bundle dropped in", "verdict": "shows it"},
+  {"id": "43", "sees": "a tied cloth bundle coming down into the hands; I could not tell it was bread until it opened", "verdict": "shows it"},
+  {"id": "51", "sees": "the James slip lifted away from Paul right after they were put together; for a second it looked like they were being split again", "verdict": "something else"},
+  {"id": "61", "sees": "three black winged demons around a beam of light", "verdict": "shows it"},
+  {"id": "75", "sees": "a crowd in clothes from all times looking up at a dark sky, the last day", "verdict": "shows it"},
+  {"id": "84", "sees": "the word ALONE crumbling off Luther's paper", "verdict": "shows it"},
+  {"id": "90", "sees": "the man in blue sitting by his bread, the lamp just went out and smokes; the going out is the dead faith, I think", "verdict": "shows it"}
  ]
 }

@@ -33,8 +33,8 @@ export const FaithSheets: React.FC = () => {
       </AbsoluteFill>
     );
   }
-  if (f === 5) { const cam: PlaneCam = {look: [820, 0], to: [600, 330], s: 0.62, rx: 14, rz: -2}; return table(cam, <BookSpread picture={REAL.cranach} caption="MARTIN LUTHER" sub="PAINTED 1528" turn={1} />); }
-  if (f === 6) { const cam: PlaneCam = {look: [820, 0], to: [600, 330], s: 0.62, rx: 14, rz: -2}; return table(cam, <BookSpread picture={REAL.cranach} caption="MARTIN LUTHER" sub="PAINTED 1528" turn={0.36} />); }
+  if (f === 5) { const cam: PlaneCam = {look: [820, 0], to: [600, 330], s: 0.62, rx: 14, rz: -2}; return table(cam, <BookSpread picture={REAL.cranach} caption="MARTIN LUTHER" sub="A GERMAN MONK" turn={1} />); }
+  if (f === 6) { const cam: PlaneCam = {look: [820, 0], to: [600, 330], s: 0.62, rx: 14, rz: -2}; return table(cam, <BookSpread picture={REAL.cranach} caption="MARTIN LUTHER" sub="A GERMAN MONK" turn={0.36} />); }
   if (f === 7) { const cam: PlaneCam = {look: [0, 0], to: [50, 330], s: 1, rx: 8, rz: 0, d: 3200}; return table(cam, <RealSheet src={REAL.page1522Top} w={980} ring={{box: RING_1522, k: 1}} label="LUTHER'S NEW TESTAMENT, 1522" labelSize={46} />, <PlainLine text="ALONE THROUGH FAITH" y={1130} size={66} strong={['ALONE']} />); }
   if (f === 8) { const cam: PlaneCam = {look: [750, 0], to: [540, 420], s: 0.6, rx: 12, rz: -1.5}; return table(cam, <QuillLine alone={0.62} wet={1} old={0} t={t} />, undefined, 'wartburg'); }
   if (f === 9) { const cam: PlaneCam = {look: [750, 0], to: [540, 420], s: 0.6, rx: 12, rz: -1.5}; return table(cam, <><QuillLine alone={1} wet={0} pale={0.4} dust={0.5} faithK={1} t={t} /></>, undefined, 'wartburg'); }

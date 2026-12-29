@@ -1,0 +1,68 @@
+{
+ "message": "Believing matters, but if it never makes you do anything good for anyone, it isn't really alive.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that keeps the door shut on a hungry man isn't alive, like a body that doesn't breathe.",
+ "answer_anchor": "SHUT DOOR / ISN'T ALIVE / A BODY THAT / DOESN'T BREATHE (85 to 90 s)",
+ "whys": [
+  {"id": "S1", "why": "He had a heavy conscience and was never sure he'd done enough to be okay with God. Then he found Paul's line about being made right by faith. I put that together myself, I didn't see it said outright why he added the word.", "anchor": "CONSCIENCE / NEVER SURE / HE'D DONE / WITH GOD (24 to 27 s)"},
+  {"id": "S2", "why": "Because Paul says it's a gift you don't earn, but his very next line says people are made for good works, so he agrees with James.", "anchor": "THE NEXT LINE OF THAT LETTER: MADE FOR GOOD WORKS, then AGREES (48 to 50 s)"},
+  {"id": "S3", "why": "Because even the demons believe, and all they do is shudder. Believing by itself doesn't do anything for anybody.", "anchor": "ISN'T ENOUGH / EVEN THE / BELIEVE / SHUDDER (60 to 63 s)"},
+  {"id": "S4", "why": "Because he was still outside, hungry and wet. The man had bread on the table and shut the door anyway.", "anchor": "HIM WELL / THE DOOR / IS THAT? (56 to 58 s)"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk. The word was 'alone'.", "anchor": "ONE EXTRA WORD, then ALONE THROUGH FAITH, LUTHER'S GERMAN, 1522 (33 to 36 s)"},
+  {"i": 2, "a": "He was never sure he'd done enough for God, and then he read Paul saying it's by faith. The exact reason for adding the word I only guessed.", "anchor": "NEVER SURE / HE'D DONE / WITH GOD (25 to 27 s)"},
+  {"i": 3, "a": "That being right with God is a gift, you can't earn it, but you're then meant to do good.", "anchor": "A GIFT. NOT EARNED. and MADE FOR GOOD WORKS (44 to 49 s)"},
+  {"i": 4, "a": "That kind wishes with a shut door are worth nothing, and faith with no action is the same.", "anchor": "A HUNGRY / AT YOUR / HIM WELL / THE DOOR (52 to 57 s)"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive, like a body that doesn't breathe.", "anchor": "ISN'T ALIVE / NOTHING IS / A BODY THAT / DOESN'T BREATHE (86 to 90 s)"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "A BODY THAT / DOESN'T BREATHE (89 to 90 s)"},
+  {"what": "Just believing was compared to sending a hungry man away with nice words", "showed": "that it does nobody any good", "anchor": "HIM WELL / THE DOOR / BELIEVING / ISN'T ENOUGH (56 to 60 s)"},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that believing by itself proves nothing", "anchor": "EVEN THE / BELIEVE / SHUDDER (61 to 63 s)"},
+  {"what": "What God gives was compared to a bundle of bread put in your hands, which you then hand out", "showed": "that you get it free and then pass it on", "anchor": "GOD'S GIFT / FOR GOOD / WORKS (45 to 49 s)"},
+  {"what": "Luther's German was put next to Paul's Greek", "showed": "that the word 'alone' isn't in the original", "anchor": "PAUL'S GREEK, with an empty box where ALONE would be (36 to 37 s)"}
+ ],
+ "who": [
+  {"name": "Martin Luther", "is": "a German monk who, in hiding in 1522, translated the New Testament into German and added the word 'alone'"},
+  {"name": "Paul", "is": "an apostle who wrote letters in Greek, Romans and Ephesians, saying you're made right by faith. I don't know what an apostle is."},
+  {"name": "James", "is": "whoever wrote the line that you're made right by works and not by faith alone. The video didn't show me who he was."},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther, who said faith alone isn't sufficient for salvation"},
+  {"name": "Jesus", "is": "the one who judges the world on the last day, and who said 'I was hungry' and got food"}
+ ],
+ "lost": [
+  {"line": "CHRISTIANS / OPPOSITE / JUST BELIEVE", "why": "with no sound I only guessed that many Christians say the opposite of that line"},
+  {"line": "JOHN CHRYSOSTOM ... IT / ALONE / ISN'T SUFFICIENT", "why": "a new man popped up and for a few seconds there were no words for what he was saying"},
+  {"line": "THE SAME LUTHER WROTE: It is impossible that faith ever stop doing good", "why": "I thought he was the one who got it wrong, now he seems to agree with the video"}
+ ],
+ "left": [
+  {"q": "So was Luther wrong or not, if he also says faith always does good?", "after": "It is impossible that faith ever stop doing good"},
+  {"q": "How much good do you have to do for it to count?", "after": "ISN'T ALIVE"},
+  {"q": "Why was Luther in hiding?", "after": "LUTHER IN HIDING, 1522"}
+ ],
+ "unknown": ["apostle", "works of the law", "ESV", "salvation", "Ephesians"],
+ "repeat": "Faith that keeps the door shut is like a body that doesn't breathe.",
+ "repeat_anchor": "SHUT DOOR / ISN'T ALIVE / A BODY THAT / DOESN'T BREATHE (85 to 90 s)",
+ "swipe": "APOSTLE PAUL · ROMANS 3:28 (the Greek page, about 29 to 32 s)",
+ "pictures": [
+  {"id": "sheet_01", "sees": "A finger covers a word in a Bible line about faith alone, moves off, and the word is 'not'. Then the full line is read out.", "verdict": "shows it"},
+  {"id": "sheet_02", "sees": "A woman in a street reads her Bible, puzzled, and covers the word 'not' herself. Then a book page with Martin Luther, then him writing at a desk.", "verdict": "shows it"},
+  {"id": "sheet_03", "sees": "Luther translating, then sitting in a dark room, worried, with a big shadow behind him. Then a hand finds a line in a book.", "verdict": "shows it"},
+  {"id": "sheet_04", "sees": "Paul's line about faith, Luther writing the extra word ALONE, the German and the Greek side by side, and Luther admitting the word is not in the Greek.", "verdict": "shows it"},
+  {"id": "sheet_05", "sees": "Two labels, Paul and James, then hands given a bundle of bread, and other hands taking the bread.", "verdict": "shows it"},
+  {"id": "sheet_06", "sees": "The two labels put together, then a hungry man in the rain at a door, and a man with bread who shuts the door on him.", "verdict": "shows it"},
+  {"id": "sheet_07", "sees": "The hungry man still outside, then winged demons under a light covering their faces, then an old preacher talking to a crowd.", "verdict": "shows it"},
+  {"id": "sheet_08", "sees": "The preacher, Luther writing another line, a crowd under a sky that opens, then the man at the door bringing out bread.", "verdict": "shows it"},
+  {"id": "sheet_09", "sees": "The bread is handed over, the word ALONE crumbles off the page and FAITH stays, then the hungry man sits outside the shut door again and the other man sits inside with his bread.", "verdict": "shows it"},
+  {"id": "sheet_10", "sees": "The lamp goes out beside the man inside, then it is back to the Bible page from the start.", "verdict": "shows it"},
+  {"id": "0", "sees": "Two hands on a page, one finger over something. I didn't know yet that it was hiding a word.", "verdict": "something else"},
+  {"id": "22", "sees": "The back of a man's head at a window. I guess it's still Luther, but I couldn't tell what he was feeling.", "verdict": "something else"},
+  {"id": "25", "sees": "Luther with a huge dark shadow behind him, I take it as his guilt or fear.", "verdict": "shows it"},
+  {"id": "29", "sees": "A line in letters I can't read. I guess it's the Greek.", "verdict": "shows it"},
+  {"id": "43", "sees": "A tied cloth bag dropping into open hands. I didn't know what it was until it opened and there was bread.", "verdict": "something else"},
+  {"id": "61", "sees": "Three black winged figures in a beam of light, demons I think, the word itself wasn't on the frames I saw.", "verdict": "shows it"},
+  {"id": "85", "sees": "The hungry man is outside the shut door again, though he had just been given bread. That confused me for a second.", "verdict": "something else"},
+  {"id": "88", "sees": "The man sits calmly at home by his bread. The words are about something not alive, but he looks fine.", "verdict": "something else"},
+  {"id": "90", "sees": "The lamp flame goes out and smokes, like the life going out.", "verdict": "shows it"}
+ ]
+}

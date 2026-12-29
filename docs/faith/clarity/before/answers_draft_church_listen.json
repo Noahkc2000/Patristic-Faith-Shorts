@@ -1,0 +1,44 @@
+{
+ "message": "Faith matters, but faith that never does any good for anybody is dead, so faith alone isn't enough.",
+ "question": "Where did \"faith alone\" come from, if the Bible only says it once and with \"not\" in front?",
+ "answer": "The \"alone\" came from Martin Luther, who added it when he put Paul into German in 1522. And faith all by itself, doing nothing, isn't alive.",
+ "answer_anchor": "He wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "It never says straight out. I took it that he'd been worried sick he hadn't done enough for God, and Paul's line about faith was a relief to him.", "anchor": "He was never sure he'd done enough to be right with God"},
+  {"id": "S2", "why": "Paul only means you can't earn God's gift, and right after that he says God made us for good works. So he and James agree.", "anchor": "In his very next line, he says God made us for good works"},
+  {"id": "S3", "why": "Because even the demons believe, and it does them no good. Faith that does nothing isn't alive.", "anchor": "Believing isn't enough: even the demons believe, and they shudder"},
+  {"id": "S4", "why": "Because you only said nice words and shut the door. He was still hungry and out in the cold.", "anchor": "You wish him well, and shut the door"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "No reason given in so many words. I guessed it was his troubled conscience, never sure he'd done enough.", "anchor": "He'd once carried \"an extremely troubled conscience\""},
+  {"i": 3, "a": "That nobody earns God's gift. Not that you can skip doing good.", "anchor": "Paul's point is that nobody earns God's gift"},
+  {"i": 4, "a": "That believing or wishing well without doing anything is no use to anyone.", "anchor": "You wish him well, and shut the door. \"What good is that?"},
+  {"i": 5, "a": "Because faith that does nothing is dead, like a body not breathing. Even demons believe.", "anchor": "Faith that does nothing is a body that doesn't breathe"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, it isn't real living faith", "anchor": "Faith that does nothing is a body that doesn't breathe"},
+  {"what": "Faith without doing good was compared to wishing a hungry man well and shutting the door on him", "showed": "that kind words with no help are no good to anybody", "anchor": "A hungry man knocks at your door on a cold, wet night"},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that just believing isn't enough", "anchor": "even the demons believe, and they shudder"}
+ ],
+ "who": [
+  {"name": "James", "is": "a Bible writer who said we're justified by works and not by faith alone"},
+  {"name": "Martin Luther", "is": "a monk who was translating the New Testament into German in 1522 and added the word \"alone\""},
+  {"name": "Paul", "is": "the one who wrote that we're justified by faith, in Greek"},
+  {"name": "John Chrysostom", "is": "somebody who preached around 390 that faith alone isn't sufficient for salvation; it didn't say who he was"},
+  {"name": "Jesus", "is": "the one who tells us what He'll be looking for on the last day"}
+ ],
+ "lost": [
+  {"line": "In his very next line, he says God made us for good works", "why": "Next line after what? I thought we were still on the \"justified by faith\" line Luther changed, and it didn't say which passage this was."},
+  {"line": "Which is why", "why": "It just stops there. I had to work out that it runs back to the start."}
+ ],
+ "left": [
+  {"q": "If Luther admitted the word isn't in the Greek, what was his reason for putting it in?", "after": "Paul's Greek doesn't have it there, and Luther said so himself"},
+  {"q": "If Luther also said real faith never stops doing good, then what did he mean by \"alone\"?", "after": "Real faith never stops doing good"},
+  {"q": "So how do works count if nobody can earn God's gift?", "after": "Paul's point is that nobody earns God's gift"}
+ ],
+ "unknown": [],
+ "repeat": "\"Faith alone\" is in the Bible just once, and it's got \"not\" in front of it.",
+ "repeat_anchor": "\"Faith alone\" is in the Bible once. With \"not\" in front",
+ "swipe": ""
+}

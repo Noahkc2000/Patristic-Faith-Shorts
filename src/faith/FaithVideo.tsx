@@ -65,7 +65,8 @@ export const FaithVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({cap
       <FaithShotsB t={t} />
       <FaithShotsC t={t} />
       <FaithShotsD t={t} />
-      {t >= CUT[27] - e && t < shotEnd(27) - e && /* right of the hungry man's hair, above the householder's */ <div style={{position: 'absolute', inset: 0, transform: 'translateX(168px)'}}><RefLabel text="MATTHEW 25:35" /></div>}
+      {t >= CUT[27] - e && t < shotEnd(27) - e && /* right of the hungry man's hair, above the householder's */ <div style={{position: 'absolute', inset: 0, transform: 'translateX(168px)'}}><RefLabel text="JESUS' WORDS:" y={264} /><RefLabel text="MATTHEW 25:35" y={322} /></div>}
+      {/* clarity pass 2026-12-28: every stranger was lost at "On the last day": which day, and who is looking? */ t >= CUT[26] + 0.1 - e && t < shotEnd(26) - e && <><RefLabel text="THE LAST DAY" y={276} size={76} />{t >= at('Jesus', 76.4) - 0.08 && <RefLabel text="WHEN JESUS JUDGES THE WORLD" y={372} size={46} />}</>}
       {t >= CUT[31] - e && <FaithShot31 t={t} version={1} />}
       {captions && <div style={{position: 'absolute', inset: 0, transformOrigin: '490px 1240px', transform: `translate(${dx}px, ${dy}px) scale(${sz})`}}><LampCaptions tl={tlF} keep={KEEP} quiet={QUIET} maxChars={9} fitWidth={fit(t)} clearAt={CLEAR} questionMarks /></div>}
       {sound && <Audio src={staticFile('audio/faith.mp3')} />}

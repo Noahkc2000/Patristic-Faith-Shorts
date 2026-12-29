@@ -1,0 +1,51 @@
+{
+ "message": "Believing in God is important, but if you just believe and don't do anything good for people, your faith is kind of dead.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "whys": [
+  {"id": "S1", "why": "It doesn't really say it straight. I think it's because he was always worried he hadn't done enough for God, and then he read that you get right with God by faith, so he was relieved.", "anchor": "He was never sure he'd done enough to be right with God."},
+  {"id": "S2", "why": "Because Paul only meant you can't earn God's gift, and right after that he says God made us to do good things. So James and him say the same.", "anchor": "In his very next line, he says God made us for good works."},
+  {"id": "S3", "why": "Because even the demons believe, and that doesn't make them good. Faith that does nothing isn't alive.", "anchor": "even the demons believe, and they shudder"},
+  {"id": "S4", "why": "Because he was still hungry and outside in the rain. They said nice words, shut the door and kept the bread.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "It didn't exactly say. I guess because he felt bad all the time and was never sure he did enough, and the faith line helped him.", "anchor": "He'd once carried \"an extremely troubled conscience\"."},
+  {"i": 3, "a": "That nobody can earn God's gift. But you're still made to do good things.", "anchor": "Paul's point is that nobody earns God's gift."},
+  {"i": 4, "a": "That being nice in words but not helping is no good. Same as believing and doing nothing.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that doesn't do anything isn't alive.", "anchor": "faith alone, behind a shut door, isn't alive"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Just believing was compared to wishing a hungry man well and shutting the door", "showed": "that it doesn't help anybody", "anchor": "You wish him well, and shut the door."},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that believing by itself isn't enough", "anchor": "even the demons believe, and they shudder"},
+  {"what": "Paul was compared to James", "showed": "that they agree and aren't against each other", "anchor": "Was Paul against James, then? No."}
+ ],
+ "who": [
+  {"name": "James", "is": "a guy who wrote the part of the Bible that says not by faith alone. It didn't say who he was."},
+  {"name": "Martin Luther", "is": "a German monk who put the Bible into German in 1522 and added the word alone"},
+  {"name": "Paul", "is": "somebody who wrote another part of the Bible, in Greek. The card says Apostle Paul."},
+  {"name": "John Chrysostom", "is": "an old preacher from 1,100 years before Luther who said faith alone isn't enough"},
+  {"name": "Jesus", "is": "the one who judges the world on the last day"}
+ ],
+ "lost": [
+  {"line": "James wrote: \"justified by works and not by faith alone.\"", "why": "I didn't know what works means here, and the justified note was small and I was reading the page at the same time."},
+  {"line": "Around 390, John Chrysostom preached it: faith alone isn't \"sufficient to salvation\".", "why": "Another new name and hard words, and I don't know who he is or why he matters."}
+ ],
+ "left": [
+  {"q": "Was Luther allowed to just add a word? Did he get in trouble?", "after": "Paul's Greek doesn't have it there, and Luther said so himself."},
+  {"q": "If Luther said faith never stops doing good, why did he write alone?", "after": "Real faith never stops doing good."},
+  {"q": "What is the gift?", "after": "Paul's point is that nobody earns God's gift."}
+ ],
+ "unknown": ["justified", "works (the way they use it)", "New Testament", "conscience", "shudder", "Chrysostom", "sufficient", "salvation", "apostle", "preface", "Ephesians"],
+ "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": "Around 390, John Chrysostom preached it",
+ "pictures": [
+  {"id": "10", "sees": "a person in a green sweater reading a Bible in the street and looking confused, not lots of Christians hearing the opposite", "verdict": "something else"},
+  {"id": "88", "sees": "a man sitting on the floor next to his bread doing nothing", "verdict": "shows it"},
+  {"id": "89", "sees": "the same man sitting by a lamp. He looks alive and fine, not like a body that doesn't breathe", "verdict": "something else"},
+  {"id": "90", "sees": "the lamp went out and the man just sits there. He's not dead", "verdict": "something else"}
+ ]
+}

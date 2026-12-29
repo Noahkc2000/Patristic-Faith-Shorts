@@ -1,0 +1,49 @@
+{
+ "message": "Faith matters and you can't earn God's gift, but a faith that never does any good for anybody isn't a living faith.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing is dead, like a body that isn't breathing.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "whys": [
+  {"id": "S1", "why": "It never says it straight out. I took it that he had worried he'd never done enough for God, and Paul's line about being justified by faith was a relief to him, so he made it stronger.", "anchor": "He was never sure he'd done enough to be right with God."},
+  {"id": "S2", "why": "Paul only means you can't earn God's gift, and right after that he says God made us for good works, which is what James says too.", "anchor": "In his very next line, he says God made us for good works."},
+  {"id": "S3", "why": "Because even the demons believe, and it does them no good. Faith that does nothing isn't alive.", "anchor": "even the demons believe, and they shudder"},
+  {"id": "S4", "why": "Because he got nice words and a shut door. He was still hungry and out in the rain, and there was bread on the table inside.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk, when he was putting the New Testament into German. The word was 'alone'.", "anchor": "He wrote in one extra word."},
+  {"i": 2, "a": "No reason given outright. It hints that it was his troubled conscience, never being sure he'd done enough.", "anchor": "He'd once carried \"an extremely troubled conscience\"."},
+  {"i": 3, "a": "That nobody earns God's gift. Not that good works don't matter.", "anchor": "Paul's point is that nobody earns God's gift."},
+  {"i": 4, "a": "That believing or meaning well without doing anything helps nobody.", "anchor": "\"What good is that?\" Believing isn't enough"},
+  {"i": 5, "a": "Because faith that does nothing is dead, like a body with no breath. Even demons believe.", "anchor": "Faith that does nothing is a body that doesn't breathe."}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not real faith", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Faith alone was compared to wishing a hungry man well and shutting the door on him", "showed": "that belief with no action is no good to anyone", "anchor": "You wish him well, and shut the door."},
+  {"what": "People who only believe were compared to demons", "showed": "that just believing isn't enough, since demons do that too", "anchor": "even the demons believe, and they shudder"},
+  {"what": "Paul was compared to James", "showed": "that they agree and aren't against each other", "anchor": "Was Paul against James, then?"}
+ ],
+ "who": [
+  {"name": "James", "is": "the one who wrote in the Bible 'justified by works and not by faith alone'"},
+  {"name": "Martin Luther", "is": "a German monk who translated the New Testament into German in 1522 and added the word 'alone'"},
+  {"name": "Paul", "is": "the apostle who wrote we're justified by faith, and that God's gift isn't earned"},
+  {"name": "John Chrysostom", "is": "a preacher around 390, long before Luther, who said faith alone isn't sufficient. It didn't say more about who he was."},
+  {"name": "Jesus", "is": "the one who judges on the last day and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "In his very next line, he says God made us for good works.", "why": "The line of Paul's I had just heard was 'justified by faith', from Romans. The small label now said Ephesians, so I wasn't sure which line this was next to."},
+  {"line": "Even Luther wrote this. Real faith never stops doing good.", "why": "I had him down as the one who put 'alone' in, and now he's on the other side. It went by fast."}
+ ],
+ "left": [
+  {"q": "If Luther knew the word wasn't in the Greek, why did he put it in anyway?", "after": "Paul's Greek doesn't have it there, and Luther said so himself."},
+  {"q": "If Luther also said real faith never stops doing good, what did he mean by 'alone'?", "after": "Real faith never stops doing good."}
+ ],
+ "unknown": [],
+ "repeat": "'Faith alone' is in the Bible only once, and it has 'not' in front of it.",
+ "repeat_anchor": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
+ "swipe": "",
+ "pictures": [
+  {"id": "10", "sees": "a woman on a street frowning at her Bible, with people chatting behind her; nobody is hearing the opposite of anything", "verdict": "something else"},
+  {"id": "22", "sees": "the back of a man's head, sitting at a desk by a window; I can't see that he's troubled", "verdict": "something else"},
+  {"id": "89", "sees": "the man in blue sitting by his bread and an oil lamp, alive and well; the lamp goes out a second later", "verdict": "something else"}
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "message": "Faith matters and it is a gift, but faith that does nothing for the hungry man at your door isn't alive, so faith alone isn't enough.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that shuts the door and does nothing isn't alive, like a body that doesn't breathe.",
+ "answer_anchor": "SHUT DOOR ... ISN'T ALIVE ... A BODY THAT DOESN'T BREATHE (85 to 90 s)",
+ "whys": [
+  {"id": "S1", "why": "He had a heavy conscience and was never sure he'd done enough with God, then he found Paul's line about being justified by faith. I pieced that together; I never saw it said straight out why he put the word in.", "anchor": "CONSCIENCE / NEVER SURE / HE'D DONE / WITH GOD / THEN HE / PAUL'S (24 to 29 s)"},
+  {"id": "S2", "why": "Paul says it's a gift you can't earn, but in the very next line he says we're made for good works, so he agrees with James.", "anchor": "NEXT LINE · EPHESIANS 2:10 MADE FOR GOOD WORKS, then AGREES (48 to 50 s)"},
+  {"id": "S3", "why": "Even the demons believe, and they shudder. Believing without doing anything isn't alive.", "anchor": "BELIEVING ISN'T ENOUGH / EVEN THE / BELIEVE / SHUDDER, JAMES 2:19 (59 to 63 s)"},
+  {"id": "S4", "why": "He was still hungry and out in the rain. The man wished him well and shut the door with bread sitting on the table.", "anchor": "HIM WELL / THE DOOR / IS THAT? JAMES 2:16 (56 to 58 s)"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the German monk, and the word was 'alone'.", "anchor": "ONE EXTRA WORD, ALONE THROUGH FAITH (33 to 36 s)"},
+  {"i": 2, "a": "He was never sure he'd done enough with God, and Paul's line about faith spoke to that. The exact reason for adding the word I didn't really see.", "anchor": "NEVER SURE / HE'D DONE / WITH GOD (25 to 27 s)"},
+  {"i": 3, "a": "That it's God's gift and nothing you do earns it, but you're made for good works.", "anchor": "A GIFT. NOT EARNED. / MADE FOR GOOD WORKS (44 to 49 s)"},
+  {"i": 4, "a": "That kind words and believing are no use if you don't give the man any food.", "anchor": "HIM WELL / THE DOOR / BELIEVING ISN'T ENOUGH (56 to 60 s)"},
+  {"i": 5, "a": "Because faith that keeps the door shut isn't alive. It's like a body that doesn't breathe.", "anchor": "SHUT DOOR / ISN'T ALIVE / A BODY THAT DOESN'T BREATHE (85 to 90 s)"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it is dead, not real faith", "anchor": "NOTHING IS / A BODY THAT / DOESN'T BREATHE (88 to 90 s)"},
+  {"what": "Just believing was compared to what the demons do", "showed": "that even they believe, so believing by itself can't be enough", "anchor": "EVEN THE / BELIEVE / SHUDDER (61 to 63 s)"},
+  {"what": "Luther's German was compared to Paul's Greek", "showed": "that 'alone' has an empty space in the Greek, it isn't there", "anchor": "LUTHER'S GERMAN, 1522 / PAUL'S GREEK · ROMANS 3:28 (36 to 37 s)"},
+  {"what": "God's gift was compared to a bundle of bread put into open hands and then shared out", "showed": "you get it free, and then you pass it on", "anchor": "GOD'S GIFT / FOR GOOD WORKS (45 to 49 s)"}
+ ],
+ "who": [
+  {"name": "Martin Luther", "is": "a German monk who was in hiding in 1522 and translated the New Testament into German"},
+  {"name": "Paul", "is": "the apostle who wrote Romans and Ephesians, justified by faith"},
+  {"name": "James", "is": "the one who wrote 'not by faith alone'; the video didn't tell me more about who he was"},
+  {"name": "John Chrysostom", "is": "a preacher in a church 1,100 years before Luther who said it alone isn't sufficient for salvation"}
+ ],
+ "lost": [
+  {"line": "IT / ALONE / ISN'T SUFFICIENT / SALVATION (67 to 70 s)", "why": "I couldn't tell what 'it' was, I guessed faith. There was no verse or source on screen for him either."},
+  {"line": "THE SAME LUTHER WROTE: It is impossible that faith ever stop doing good (71 to 74 s)", "why": "I had him down as the one who got it wrong, and now he seems to agree. I had to stop and think whose side he's on."}
+ ],
+ "left": [
+  {"q": "So was Luther wrong to add the word, or did he mean the same thing as James?", "after": "It is impossible that faith ever stop doing good"},
+  {"q": "If he knew it wasn't in the Greek, what was his reason for putting it in?", "after": "...the word ... is not in the Greek..."},
+  {"q": "If it's a gift that isn't earned, how can I still need works to be right with God?", "after": "A GIFT. NOT EARNED."}
+ ],
+ "unknown": ["alleyn", "glawben", "the Greek words on the page"],
+ "repeat": "The Bible does say 'faith alone' once, and it has 'not' in front of it.",
+ "repeat_anchor": "FAITH / THE BIBLE / ONCE / WITH NOT / IN FRONT (0 to 4 s)",
+ "swipe": "",
+ "pictures": [
+  {"id": "12", "sees": "someone's finger covering up the word 'not' so the verse reads 'by faith alone', with 'just believe'", "verdict": "shows it"},
+  {"id": "22", "sees": "a man from behind at a desk by a window, I took it as Luther feeling heavy, but from the back I couldn't see what he felt", "verdict": "something else"},
+  {"id": "25", "sees": "Luther at his desk with a big dark shadow of himself on the wall, his guilt I think", "verdict": "shows it"},
+  {"id": "37", "sees": "Luther's German with 'alone' and Paul's Greek with an empty box where the word would be", "verdict": "shows it"},
+  {"id": "40", "sees": "two paper tags, Paul and James, with a finger pointing between them, asking if they're against each other", "verdict": "shows it"},
+  {"id": "43", "sees": "a tied cloth bundle dropping into open hands; I didn't know what it was until it opened and there was bread", "verdict": "something else"},
+  {"id": "61", "sees": "three black winged demons around a beam of light", "verdict": "shows it"},
+  {"id": "84", "sees": "the word 'alone' crumbling off Luther's paper while 'through faith' stays", "verdict": "shows it"},
+  {"id": "90", "sees": "the man who shut the door sitting by his bread as the lamp goes out; the words were about a body that doesn't breathe, but he looks alive and well", "verdict": "something else"}
+ ]
+}

@@ -21,6 +21,11 @@ import phonesJson from './faith_phones_D.json';
 import {CUT, at, endOf, shotEnd} from './faithTimes';
 
 type PP = {x: number; y: number; scale: number};
+/** two short lines as ONE thing to read (who, then where or when), in the look of the labels */
+const Two: React.FC<{a: string; b: string; y: number; size?: number}> = ({a, b, y, size = 46}) => (
+  <div style={{position: 'absolute', left: 90, width: 900, top: y, textAlign: 'center'}}><span data-txt="label" data-cap="0.7" style={{fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: size, lineHeight: 1.22, letterSpacing: 1, color: '#FFF3D2', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>{a}<br />{b}</span></div>
+);
+
 const place = (cam: Cam3, pos: V3, h = 1.75): PP => { const a = projectPoint(cam, pos), b = projectPoint(cam, [pos[0], pos[1] + h, pos[2]]); return {x: a.x, y: a.y, scale: (Math.max(0, a.y - b.y) / 700) * (h / 1.75)}; };
 const LampStandStyle27: React.FC<{children: React.ReactNode}> = ({children}) => <LampstandStyle people="2027">{children}</LampstandStyle>;
 const Stage: React.FC<{t: number; seed: string; cam: Cam3; preset: PaintedPreset; set: React.ReactNode; chars: Char3[]; between?: React.ReactNode; top?: React.ReactNode; /** no cast shadows on the walls */ flat?: boolean}> = ({t, seed, cam, preset, set, chars, between, top, flat}) => (
@@ -91,8 +96,9 @@ const GiftShot: React.FC<{t: number}> = ({t}) => {
       <LampPool id="d15l" at={[540, 780]} r={[960, 1000]} dark={0.42} soft={0.44} t={t} warm={0.08 + 0.07 * glow} />
       <Px><Shafts smooth id="d15b" {...L} seed={6} k={0.18} /></Px>
       {/* the words wait until the bundle has gone past them */}
-      {(first ? [['A GIFT.', 300, 88, T.words15], ['NOT EARNED.', 388, 88, T.words15], ['EPHESIANS 2:8-9', 466, 52, T.words15 + 0.35]] as const : [['MADE FOR', 300, 88, T.words16], ['GOOD WORKS', 388, 88, T.words16], ['EPHESIANS 2:10', 466, 52, CUT[16] + 0.1]] as const)
+      {(first ? [['A GIFT. NOT EARNED.', 458, 64, T.words15]] as const : [['MADE FOR GOOD WORKS', 458, 64, T.words16]] as const)
         .map(([w, y, size, from]) => t >= from && <Label key={w} text={w} at={from} until={shotEnd(first ? 15 : 16)} x={540} y={y} size={size} anchor="middle" t={t} />)}
+      {/* whose line, and where: strangers heard "his very next line" as the next line of Romans (clarity round 2, 2026-12-28) */ first ? t >= T.words15 && <Two a="PAUL, IN ANOTHER LETTER:" b="EPHESIANS 2:8-9" y={276} /> : t >= CUT[16] + 0.1 && <Two a="THE NEXT LINE OF THAT LETTER:" b="EPHESIANS 2:10" y={276} size={44} />}
     </AbsoluteFill>
   );
 };
@@ -193,7 +199,7 @@ const Shot23: React.FC<{t: number}> = ({t}) => {
       {hearerFig(h, p, t)}</g>)}; })];
   const L = {x: 720, y: 1500, ang: -24, w: 760, n: 4, seed: 6, t, open: 1.1};
   return <Stage t={t} seed="d23" flat cam={cam} preset={CHURCH} set={<Church3 t={t} />} chars={chars} between={<Over><Shafts id="d23a" {...L} k={0.26} color="#FFD58E" /></Over>}
-    top={<><Label text="JOHN CHRYSOSTOM" at={CUT[23] + 0.12} until={shotEnd(23)} x={540} y={308} size={76} anchor="middle" t={t} /><Label text="PREACHER IN ANTIOCH, ABOUT 390" at={CUT[23] + 0.12} until={shotEnd(23)} x={540} y={382} size={46} anchor="middle" t={t} /></>} />;
+    top={<><Label text="JOHN CHRYSOSTOM" at={CUT[23] + 0.12} until={shotEnd(23)} x={540} y={308} size={76} anchor="middle" t={t} />{t >= CUT[23] + 0.12 && <Two a="A FAMOUS EARLY PREACHER" b="1,100 YEARS BEFORE LUTHER" y={368} />}</>} />;
 };
 const Shot24: React.FC<{t: number}> = ({t}) => {
   const cam: Cam3 = frameAt(0, [0, BEMA + 1.5, -4.4], 2.64, 540, -22, -2, 32, 560), p = place(cam, PREACHER);
