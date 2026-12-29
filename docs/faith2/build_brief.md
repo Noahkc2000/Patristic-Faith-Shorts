@@ -60,13 +60,10 @@ Both reviewers named these. Each is opened at full size and fixed in the rebuild
 
 ## Real images
 Have (public domain, `docs/faith/images.md`): Luther by Cranach, 1528; the 1522 page with "alleyn".
-Wanted, NOT downloaded (each needs the owner's yes with file name, source and size):
-- Luther's own letter of 1530 where he says the word is not in the Greek: Wikimedia Commons has 13 scans,
-  "File:Sendbrief vom Dolmetschen, Martin Luther, 01.jpg" to "13.jpg" (public domain, 3508 x 2479, 0.83 to 1.45 MB
-  each). Scan 01 is 0.87 MB and is probably the title page (not yet seen). Which scan holds the sentence is not yet known. Use: an evidence card behind Luther's face, his sentence in
-  plain English in front.
-- A Greek copy of Paul's own line: Papyrus 40 (Heidelberg, P. Heid. Inv. G 645), 3rd century, the side holding Romans
-  3:26 to 4:8. Commons: "File:Heidelberg, Universität Heidelberg, Institut für Papyrologie Ms P. Heid. Inv. G 645
-  (Papyrus 40) Plate 1 — Fragments a & b verso Romans 3, 26–4, 8.jpg", public domain, 2664 x 2143, 3.42 MB. It is a
-  fragment: LOOK before claiming which words are on it. Label it A COPY OF PAUL'S LETTER, FROM THE 200s; the readable
-  proof stays the typeset Greek line with the empty box. Never call it "the oldest".
+Downloaded 2026-12-28 on his yes, looked at, recorded in `docs/faith2/images.md`:
+- Papyrus 40 (3rd century, a Greek copy of Romans; this side Romans 3:26 to 4:8): `public/faith2/real/papyrus40_rom3_26.jpg`.
+  Shot: on "But Paul wrote in Greek" the torn papyrus slides in on a dark card, tag A COPY OF PAUL'S LETTER, FROM THE
+  200s; then our typeset Greek line rises in front of it with the empty dashed box. Two things to read at most.
+- Scan 01 of Luther's 1530 letter turned out to be the plain cover: not used. The title page is scan 02 (0.99 MB):
+  it needs his yes. Shot, if yes: the title page behind Luther's close face on "Luther admitted it", tag LUTHER'S OWN
+  LETTER, 1530, his sentence in plain English in front.
