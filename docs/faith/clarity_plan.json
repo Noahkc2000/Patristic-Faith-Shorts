@@ -41,7 +41,8 @@
   "line": "James wrote: \"justified by works and not by faith alone.\"",
   "picture": "The same page from further back. The sentence lights up word by word: 'a person is justified by works and not by faith alone'. A hand rests at the corner.",
   "labels": [
-   "JAMES 2:24 · ESV"
+   "JAMES 2:24 · ESV",
+   "tag: JUSTIFIED = RIGHT WITH GOD"
   ],
   "says": [
    [
@@ -131,7 +132,7 @@
   "line": "In 1522, a monk named Martin Luther was translating the New Testament into German.",
   "picture": "A hand opens a history book: a real painted portrait with the printed caption MARTIN LUTHER, PAINTED 1528. Then a room: a bearded man in a dark coat writes with a quill at a desk, an open book beside him.",
   "labels": [
-   "tag: MARTIN LUTHER · PAINTED 1528",
+   "tag: MARTIN LUTHER · A GERMAN MONK",
    "tag: LUTHER IN HIDING, 1522"
   ],
   "says": [
@@ -225,7 +226,7 @@
   "line": "Then he reached Paul's line: we're \"justified by faith\".",
   "picture": "Warm light again. A page of text; the man's finger moves down to two lines of Greek. A white card above gives the verse in English, with JUSTIFIED BY FAITH large and highlighted.",
   "labels": [
-   "ROMANS 3:28 (ESV)",
+   "tag: APOSTLE PAUL · ROMANS 3:28",
    "verse: For we hold that one is JUSTIFIED BY FAITH apart from works of the law."
   ],
   "says": [
@@ -289,13 +290,14 @@
   "t0": 35.97,
   "t1": 39.23,
   "line": "Paul's Greek doesn't have it there, and Luther said so himself.",
-  "picture": "A dark page of old German print with one phrase circled. Two cards over it. Card one: LUTHER'S GERMAN, 1522: ALONE THROUGH FAITH. Card two: PAUL'S GREEK · ROMANS 3:28: an EMPTY dashed box, then BY FAITH with the Greek word. Then a third small card: LUTHER, OPEN LETTER ON TRANSLATING, 1530.",
+  "picture": "A dark page of old German print with one phrase circled. Two cards over it. Card one: LUTHER'S GERMAN, 1522: ALONE THROUGH FAITH. Card two: PAUL'S GREEK · ROMANS 3:28: an EMPTY dashed box, then BY FAITH with the Greek word. On 'and Luther said so himself' a hard cut to Luther's own face, close, at his desk by the candle, the quill still in his hand: his eyes lift from the page to us. Above him a white card with his words: '…the word … is not in the Greek…'.",
   "labels": [
    "source: LUTHER'S GERMAN, 1522",
    "verse: ALONE THROUGH FAITH",
    "source: PAUL'S GREEK · ROMANS 3:28",
    "verse: BY FAITH",
-   "source: LUTHER, OPEN LETTER ON TRANSLATING, 1530"
+   "tag: LUTHER, IN A LATER LETTER:",
+   "verse: …the word … is not in the Greek…"
   ],
   "says": [
    [
@@ -321,7 +323,7 @@
   ],
   "people": [],
   "place": "two cards over an old printed page",
-  "when": "1522 and 1530",
+  "when": "1522",
   "device": "the cards carry their own names and years",
   "hold": true
  },
@@ -364,8 +366,8 @@
   "line": "Paul's point is that nobody earns God's gift.",
   "picture": "Two empty open hands in green sleeves, held up. A wrapped cloth bundle comes down into them from above.",
   "labels": [
-   "A GIFT. NOT EARNED.",
-   "EPHESIANS 2:8-9"
+   "tag: PAUL · EPHESIANS 2:8-9",
+   "A GIFT. NOT EARNED."
   ],
   "says": [
    [
@@ -397,7 +399,7 @@
   "line": "In his very next line, he says God made us for good works.",
   "picture": "The same hands. The cloth has opened: it holds flat loaves of bread. Other hands, of other people, reach in from both sides and each takes a loaf.",
   "labels": [
-   "EPHESIANS 2:10",
+   "tag: NEXT LINE · EPHESIANS 2:10",
    "MADE FOR GOOD WORKS"
   ],
   "says": [
@@ -588,7 +590,7 @@
   "picture": "A warm church with arches and hanging lamps. A balding man with a short beard, in a bishop's plain robe, speaks from beside a book stand to people who stand listening, seen from behind. Then he is seen closer, one hand open.",
   "labels": [
    "tag: JOHN CHRYSOSTOM",
-   "tag: PREACHER IN ANTIOCH, ABOUT 390"
+   "tag: 1,100 YEARS BEFORE LUTHER"
   ],
   "says": [
    [
@@ -625,8 +627,8 @@
   "line": "Even Luther wrote this. Real faith never stops doing good.",
   "picture": "A desk. A hand holds a page flat while another hand writes on it with a quill. A white card above gives the sentence in English: 'It is impossible that faith ever stop doing good.'",
   "labels": [
-   "source: LUTHER, PREFACE TO ROMANS",
-   "verse: It is impossible that faith ever stop doing good."
+   "tag: THE SAME LUTHER WROTE:",
+   "verse: It is impossible that faith ever stop doing good. HIS PREFACE TO ROMANS"
   ],
   "says": [
    [
@@ -657,8 +659,11 @@
   "t0": 75.47,
   "t1": 78.95,
   "line": "On the last day, Jesus tells us plainly what He'll be looking for.",
-  "picture": "A wide field under a grey sky. A great crowd of people of every age stands with their backs to us, looking up; the woman with the ponytail is among them. The clouds part and broad light pours down.",
-  "labels": [],
+  "picture": "A wide field under a grey sky. A great crowd of people of every age stands with their backs to us, looking up; the woman with the ponytail is among them. The clouds part and broad light pours down. Two labels at the top: THE LAST DAY, then WHEN JESUS JUDGES THE WORLD.",
+  "labels": [
+   "tag: THE LAST DAY",
+   "tag: WHEN JESUS JUDGES THE WORLD"
+  ],
   "says": [
    [
     "last day"
@@ -672,7 +677,8 @@
   ],
   "shows": [
    "a great crowd stands looking up",
-   "the clouds open and broad light pours down"
+   "the clouds open and broad light pours down",
+   "the label names the last day and says Jesus judges the world"
   ],
   "new": [
    "the last day"
@@ -692,7 +698,8 @@
   "line": "\"I was hungry and you gave Me food.\"",
   "picture": "The same house door at night in the rain, now OPEN and lit. The man in blue stands in the doorway and puts a loaf of bread into the hungry man's hands.",
   "labels": [
-   "MATTHEW 25:35"
+   "tag: JESUS' WORDS:",
+   "ref: MATTHEW 25:35"
   ],
   "says": [
    [

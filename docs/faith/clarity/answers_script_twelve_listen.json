@@ -1,0 +1,45 @@
+{
+ "message": "Just believing isn't enough, because if your faith is real you also do good things for people.",
+ "question": "Where did \"faith alone\" come from?",
+ "answer": "A monk called Martin Luther put the word \"alone\" in when he was translating the Bible into German. The Bible itself only says it with \"not\" in front.",
+ "answer_anchor": "He wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "It didn't really say straight out. I guess because he was always worried he hadn't done enough for God, and then he read the line that said faith makes you right.", "anchor": "He was never sure he'd done enough to be right with God"},
+  {"id": "S2", "why": "Because Paul only meant you can't earn God's gift, and right after that he says God made us to do good works, so they both agree.", "anchor": "Paul's point is that nobody earns God's gift"},
+  {"id": "S3", "why": "Because even demons believe, and that doesn't make them good. Faith that does nothing is like a dead body.", "anchor": "even the demons believe, and they shudder"},
+  {"id": "S4", "why": "Because you just said something nice and shut the door, so he was still hungry and out in the cold.", "anchor": "You wish him well, and shut the door"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a monk. The word was \"alone\".", "anchor": "He wrote in one extra word. Alone."},
+  {"i": 2, "a": "No exact reason given. It sounded like it was because he felt bad and was never sure he'd done enough for God.", "anchor": "He'd once carried \"an extremely troubled conscience\""},
+  {"i": 3, "a": "That you can't earn God's gift. But you're still made to do good stuff.", "anchor": "nobody earns God's gift"},
+  {"i": 4, "a": "That saying nice things or believing is no use if you don't actually help.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because even demons believe. If your faith does nothing it isn't alive.", "anchor": "Faith that does nothing is a body that doesn't breathe"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe"},
+  {"what": "Believing without doing anything was compared to wishing a hungry man well and shutting the door", "showed": "that it doesn't help anybody", "anchor": "A hungry man knocks at your door on a cold, wet night"},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that believing by itself isn't enough", "anchor": "even the demons believe, and they shudder"}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote the part of the Bible that says not by faith alone"},
+  {"name": "Martin Luther", "is": "a monk who translated the New Testament into German in 1522 and added the word alone"},
+  {"name": "Paul", "is": "someone who wrote another part of the Bible, in Greek, about being justified by faith. It didn't say who he was"},
+  {"name": "John Chrysostom", "is": "someone who preached around 390 that faith alone isn't enough. It didn't say who he was"},
+  {"name": "Jesus", "is": "the one who will be looking for something on the last day, like if you gave Him food"}
+ ],
+ "lost": [
+  {"line": "Around 390, John Chrysostom preached it: faith alone isn't \"sufficient to salvation\"", "why": "A new name out of nowhere and hard words. I didn't know who he was."},
+  {"line": "Even Luther wrote this. Real faith never stops doing good.", "why": "I thought Luther was the one who said faith alone, so I got mixed up about whose side he was on."},
+  {"line": "Which is why", "why": "It just stopped in the middle of a sentence."}
+ ],
+ "left": [
+  {"q": "If the word wasn't there and he knew it, why was he allowed to put it in?", "after": "Paul's Greek doesn't have it there, and Luther said so himself"},
+  {"q": "When did the hungry man thing happen to Jesus? Who gave Him food?", "after": "I was hungry and you gave Me food"},
+  {"q": "What is the last day?", "after": "On the last day, Jesus tells us plainly"}
+ ],
+ "unknown": ["justified", "conscience", "sufficient", "salvation", "Chrysostom", "New Testament", "shudder"],
+ "repeat": "Faith that does nothing is a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe",
+ "swipe": "Around 390, John Chrysostom preached it"
+}

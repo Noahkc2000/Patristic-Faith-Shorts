@@ -1,0 +1,350 @@
+{
+ "video": "faith",
+ "stage": "draft",
+ "score": 77,
+ "passed": false,
+ "strangers": true,
+ "gates": [
+  "EVERY stranger was lost at one line: \"On the last day, Jesus tells us plainly what He'll be looking for.\" (three strangers can be unlucky: if this is the only gate, let a second trio read it as twelve2, never2, church2; the wall stands when 4 of 6 are lost there)"
+ ],
+ "criteria": [
+  {
+   "n": 1,
+   "name": "One message",
+   "counted": 5.0,
+   "counted_max": 5.0,
+   "strangers": 2.22,
+   "strangers_max": 5,
+   "why": []
+  },
+  {
+   "n": 2,
+   "name": "Question and answer",
+   "counted": 4.0,
+   "counted_max": 4.0,
+   "strangers": 3.56,
+   "strangers_max": 4,
+   "why": []
+  },
+  {
+   "n": 3,
+   "name": "The chain: every WHY, no gap",
+   "counted": 6.0,
+   "counted_max": 6.0,
+   "strangers": 3.87,
+   "strangers_max": 6,
+   "why": [
+    "4 line(s) where two or more strangers were lost"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Plain, exact words",
+   "counted": 10.0,
+   "counted_max": 10.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 5,
+   "name": "Load and pace",
+   "counted": 6.0,
+   "counted_max": 8.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "2 sentence(s) bring two new things at once"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Comparisons and examples",
+   "counted": 7.0,
+   "counted_max": 7.0,
+   "strangers": 4.44,
+   "strangers_max": 5,
+   "why": []
+  },
+  {
+   "n": 7,
+   "name": "The picture shows the meaning",
+   "counted": 6.0,
+   "counted_max": 7.0,
+   "strangers": 3.05,
+   "strangers_max": 5,
+   "why": [
+    "9 % of the things the lines name are not in their picture"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Who, where, when",
+   "counted": 2.79,
+   "counted_max": 4.0,
+   "strangers": 0.54,
+   "strangers_max": 2,
+   "why": [
+    "2 of 19 jumps in time or place have no device"
+   ]
+  },
+  {
+   "n": 9,
+   "name": "Words on screen help the voice",
+   "counted": 1.5,
+   "counted_max": 6.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "4 moment(s) with too many texts at once",
+    "1 text(s) on screen too briefly to read",
+    "6 text(s) say other words than the voice"
+   ]
+  },
+  {
+   "n": 10,
+   "name": "Mute, and sound only",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 5.66,
+   "strangers_max": 8,
+   "why": []
+  },
+  {
+   "n": 11,
+   "name": "The whole video, once",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 5.0,
+   "strangers_max": 8,
+   "why": [
+    "1 line(s) where EVERY stranger was lost"
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "kind": 10,
+   "code": "TWO-NEW-IN-ONE",
+   "text": "two new names or hard words in one sentence: james, justified",
+   "si": 2,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TWO-NEW-IN-ONE",
+   "text": "two new names or hard words in one sentence: chrysostom, salvation",
+   "si": 23,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"faith alone\" and the picture does not show it",
+   "si": null,
+   "row": 3,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"troubled\" and the picture does not show it",
+   "si": null,
+   "row": 5,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"never sure\" and the picture does not show it",
+   "si": null,
+   "row": 6,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"against\" and the picture does not show it",
+   "si": null,
+   "row": 10,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"breathe\" and the picture does not show it",
+   "si": null,
+   "row": 23,
+   "t": null
+  },
+  {
+   "kind": 8,
+   "code": "JUMP-NO-DEVICE",
+   "text": "the place change at this cut and nothing carries the viewer over",
+   "si": null,
+   "row": 11,
+   "t": null
+  },
+  {
+   "kind": 8,
+   "code": "JUMP-NO-DEVICE",
+   "text": "the place change at this cut and nothing carries the viewer over",
+   "si": null,
+   "row": 15,
+   "t": null
+  },
+  {
+   "kind": 8,
+   "code": "TWO-YEARS",
+   "text": "the years 390 and 100 are on screen 0.0 s apart: which year are we in?",
+   "si": null,
+   "row": 18,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "more than 2 texts besides the caption on screen for 1.8 s",
+   "si": null,
+   "row": null,
+   "t": 36.0
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "more than 2 texts besides the caption on screen for 1.9 s",
+   "si": null,
+   "row": null,
+   "t": 43.7
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "more than 2 texts besides the caption on screen for 2.1 s",
+   "si": null,
+   "row": null,
+   "t": 47.6
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "more than 2 texts besides the caption on screen for 3.3 s",
+   "si": null,
+   "row": null,
+   "t": 64.4
+  },
+  {
+   "kind": 10,
+   "code": "TEXT-TOO-SHORT",
+   "text": "\"PAUL'S GREEK · ROMANS 3:28 LUTHER'S GERM\" is on screen 1.8 s and needs 2.7 s",
+   "si": null,
+   "row": null,
+   "t": 36.0
+  },
+  {
+   "kind": 15,
+   "code": "TEXT-OTHER-WORDS",
+   "text": "\"PAUL'S GREEK · ROMANS 3:28 LUTHER'S GERM\" uses words the voice does not say within 2 s",
+   "si": null,
+   "row": null,
+   "t": 36.0
+  },
+  {
+   "kind": 15,
+   "code": "TEXT-OTHER-WORDS",
+   "text": "\"LUTHER, IN A LATER LETTER:\" uses words the voice does not say within 2 s",
+   "si": null,
+   "row": null,
+   "t": 37.9
+  },
+  {
+   "kind": 15,
+   "code": "TEXT-OTHER-WORDS",
+   "text": "\"PAUL, IN ANOTHER LETTER:\" uses words the voice does not say within 2 s",
+   "si": null,
+   "row": null,
+   "t": 43.7
+  },
+  {
+   "kind": 15,
+   "code": "TEXT-OTHER-WORDS",
+   "text": "\"EPHESIANS 2:8-9\" uses words the voice does not say within 2 s",
+   "si": null,
+   "row": null,
+   "t": 44.1
+  },
+  {
+   "kind": 15,
+   "code": "TEXT-OTHER-WORDS",
+   "text": "\"A FAMOUS PREACHER, ABOUT 390\" uses words the voice does not say within 2 s",
+   "si": null,
+   "row": null,
+   "t": 64.4
+  },
+  {
+   "kind": 15,
+   "code": "TEXT-OTHER-WORDS",
+   "text": "\"1,100 YEARS BEFORE LUTHER\" uses words the voice does not say within 2 s",
+   "si": null,
+   "row": null,
+   "t": 64.4
+  }
+ ],
+ "guard": [
+  {
+   "name": "length inside its kind",
+   "ok": true,
+   "note": "92.1 s (the kind allows 75 to 95 s)"
+  },
+  {
+   "name": "kept: \"\"Faith alone\" is in the Bible once.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"He wrote in one extra word.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Believing isn't enough: even the demons beli\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Faith that does nothing is a body that doesn\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "the answer is the last line",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "script rule",
+   "ok": true,
+   "note": "RESULT: PASS"
+  },
+  {
+   "name": "story check",
+   "ok": true,
+   "note": "STORY SCORE: 88/100   (0 FAIL, 3 WARN)   PASS   (pass = 85 or more and no FAIL)"
+  },
+  {
+   "name": "claim ledger",
+   "ok": true,
+   "note": "SCORE 100/100 — PASS"
+  },
+  {
+   "name": "instant question",
+   "ok": true,
+   "note": "SCORE 100/100  PASS (0 FAIL, 0 WARN)"
+  }
+ ],
+ "weakest": "words on screen help the voice (4 moment(s) with too many texts at once)",
+ "date": "2026-12-28",
+ "verdict": "NOT YET"
+}

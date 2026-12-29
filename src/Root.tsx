@@ -149,6 +149,7 @@ import {WorldStage6, stage6Frames, type Stage6Shot} from './sheets/stage6/WorldS
 import {PhysicsStage6, STAGE6_PHYS_FRAMES, type Stage6Phys} from './sheets/stage6/PhysicsClips';
 import {PiecesStage6} from './sheets/stage6/PiecesSheet';
 import {Stage7Comps} from './sheets/stage7/Stage7Comps';
+import {CameraSheetComps} from './sheets/camera/CameraSheetComps';
 import {LifeEngineTest} from './engine/life/LifeEngineTest';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {ProcessionWalkTest, PROCESSION_WALK_FRAMES} from './sheets/toptier/people/ProcessionWalkTest';
@@ -421,6 +422,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Stage6Pieces" component={PiecesStage6} durationInFrames={30} fps={30} width={W} height={H} />
       {/* stage 7 (2026-12-26), turned views: turnaround rows and proof clips for NEW videos; used by no video */}
       {Stage7Comps(Composition)}
+      {CameraSheetComps(Composition)}
       <Composition id="LifeStage2Clip" component={LifeStage2Clip} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{shot: 1, side: 'both', label: true}} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="ProcessionWalkTest" component={ProcessionWalkTest} durationInFrames={PROCESSION_WALK_FRAMES} fps={FPS} width={W} height={H} />

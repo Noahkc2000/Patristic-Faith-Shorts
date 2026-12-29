@@ -1,18 +1,20 @@
 {
  "video": "faith",
  "stage": "script",
- "score": 90,
+ "score": 82,
  "passed": false,
- "strangers": false,
- "gates": [],
+ "strangers": true,
+ "gates": [
+  "EVERY stranger was lost at one line: \"Real faith never stops doing good.\" (three strangers can be unlucky: if this is the only gate, let a second trio read it as twelve2, never2, church2; the wall stands when 4 of 6 are lost there)"
+ ],
  "criteria": [
   {
    "n": 1,
    "name": "One message",
    "counted": 5.0,
    "counted_max": 5.0,
-   "strangers": 0.0,
-   "strangers_max": 0.0,
+   "strangers": 1.67,
+   "strangers_max": 5,
    "why": []
   },
   {
@@ -20,8 +22,8 @@
    "name": "Question and answer",
    "counted": 4.0,
    "counted_max": 4.0,
-   "strangers": 0.0,
-   "strangers_max": 0.0,
+   "strangers": 2.67,
+   "strangers_max": 4,
    "why": []
   },
   {
@@ -29,9 +31,11 @@
    "name": "The chain: every WHY, no gap",
    "counted": 6.0,
    "counted_max": 6.0,
-   "strangers": 0.0,
-   "strangers_max": 0.0,
-   "why": []
+   "strangers": 4.09,
+   "strangers_max": 6,
+   "why": [
+    "2 line(s) where two or more strangers were lost"
+   ]
   },
   {
    "n": 4,
@@ -60,8 +64,8 @@
    "name": "Comparisons and examples",
    "counted": 7.0,
    "counted_max": 7.0,
-   "strangers": 0.0,
-   "strangers_max": 0.0,
+   "strangers": 5.0,
+   "strangers_max": 5,
    "why": []
   },
   {
@@ -69,9 +73,11 @@
    "name": "The whole video, once",
    "counted": 0.0,
    "counted_max": 0.0,
-   "strangers": 0.0,
-   "strangers_max": 0.0,
-   "why": []
+   "strangers": 6.0,
+   "strangers_max": 8,
+   "why": [
+    "1 line(s) where EVERY stranger was lost"
+   ]
   }
  ],
  "flags": [
@@ -160,7 +166,7 @@
    "note": "SCORE 100/100  PASS (0 FAIL, 0 WARN)"
   }
  ],
- "weakest": "load and pace (2 sentence(s) bring two new things at once)",
+ "weakest": "one message",
  "date": "2026-12-28",
- "verdict": "PROVISIONAL"
+ "verdict": "NOT YET"
 }

@@ -376,7 +376,7 @@ def probe_cuts(d):
     """a cut is also where the 3D camera jumps between two probe frames, or appears or disappears"""
     cams = d.get('cams') or {}
     pf = float(d.get('fps') or 30)
-    keys = sorted(int(k) for k in (d.get('frames') or cams))
+    keys = sorted({int(k) for k in (d.get('frames') or {})} | {int(k) for k in cams})
     out, prev, pk = [], None, None
     for k in keys:
         e = cams.get(str(k))
@@ -386,7 +386,7 @@ def probe_cuts(d):
             out.append(k / pf)
         elif c and prev:
             jump = math.sqrt(sum((c['pos'][i] - prev['pos'][i]) ** 2 for i in range(3)))
-            if jump > 1.2 or abs((c.get('fov') or 35) - (prev.get('fov') or 35)) > 6:
+            if jump >= 0.9 or abs((c.get('fov') or 35) - (prev.get('fov') or 35)) >= 5:
                 out.append(k / pf)
         prev, pk = c, k
     return out
@@ -418,7 +418,7 @@ def measure(mp4, t_from=None, t_to=None, more_cuts=()):
             dh = float(np.abs(h - prev_h).sum())
             dp = float(np.mean(np.abs(g.astype(np.int16) - prev.astype(np.int16))))
             cut = (dh > 0.45 and dp > 12) or dp > 38
-            if not cut and any(abs(i - c) <= 1 for c in forced) and dp > 4:      # a cut another reader found, and the picture does change here
+            if not cut and any(abs(i - c) <= 3 for c in forced) and dp > 4:      # a cut another reader found, and the picture does change here
                 cut = True
         t = i / fps
         if cur is None or (cut and t - cur['t0'] >= 0.4):
@@ -476,7 +476,8 @@ def probe_shots(d, shots, fps):
     really drawn (the heads of the rig, with their size on screen). Rain, jars and statues are not rigs: they are not counted."""
     cams = d.get('cams') or {}
     frames = d.get('frames') or {}
-    keys = sorted(int(k) for k in frames) or sorted(int(k) for k in cams)
+    keys = sorted({int(k) for k in frames} | {int(k) for k in cams})
+    any_cam = bool(cams)
     pf = float(d.get('fps') or fps)
     W_, H_ = (d.get('viewport') or [1080, 1920])[:2]
     for s in shots:
@@ -505,9 +506,10 @@ def probe_shots(d, shots, fps):
             if len(hs) > len(best) or (hs and len(hs) == len(best) and max(h['px'] for h in hs) > max(h['px'] for h in best)):
                 best = hs
         s['people'] = len(best)
-        s['flat'] = not ent
+        s['flat'] = not ent and any_cam
         if best:
-            big = max(best, key=lambda h: h['px'])
+            front = [h for h in best if not h['back']]
+            big = max(front or best, key=lambda h: h['px'])
             s['head_px'] = round(big['px']); s['size'] = head_size(big['px'])
             s['face'] = big['px'] >= 560 and not big['back']
             s['layers'] = round(max(h['px'] for h in best) / max(12.0, min(h['px'] for h in best)), 2)
@@ -547,7 +549,7 @@ def probe_shots(d, shots, fps):
                     da, db = aim(a), aim(b)
                     s['kind'] = 'tilt' if abs(db[1] - da[1]) > math.hypot(db[0] - da[0], db[2] - da[2]) else 'pan'
             set_cam_energy(s, v)
-        elif s['kind'] not in ('held', 'drift'):
+        elif any_cam and s['kind'] not in ('held', 'drift'):
             # a flat shot has no camera: what moved is a hand, a page or a person. It is motion IN the frame, not a camera move.
             s['kind'] = 'drift'; s['note'] = 'motion in a flat shot (no 3D camera)'; s['cam'] = min(s['cam'], 3.0)
     return shots
@@ -719,7 +721,7 @@ def report(R, title, as_json=False, say=False):
         k, c = min(seen, key=lambda kc: kc[1]['got'] / kc[1]['of'])
         weakest = f"{NAMES[k].lower()} ({c['got']:.1f} of {c['of']})" + (': ' + c['why'][0] if c['why'] else '')
     if as_json:
-        print(json.dumps({'score': round(sc), 'of_points': of, 'verdict': verdict, 'gates': R.gates, 'weakest': weakest,
+        print(json.dumps({'score': None if getattr(R, 'measured_only', False) else round(sc), 'points': round(sum(c['got'] for c in R.crit.values() if not c['skip']), 1), 'of_points': of, 'verdict': verdict, 'gates': R.gates, 'weakest': weakest,
                           'criteria': {NAMES[k]: (None if c['skip'] else round(c['got'], 1)) for k, c in R.crit.items()}, 'facts': getattr(R, 'facts', None)}, ensure_ascii=False))
         return sc, verdict, weakest
     if say:
