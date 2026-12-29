@@ -1,0 +1,49 @@
+{
+ "message": "Just believing in God isn't enough: if your belief never makes you do any good for people, it's dead.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing is dead, like a body that doesn't breathe. Real faith does good, like feeding the hungry man.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns being right with God. He'd been scared for years that he could never do enough.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Because Paul also says God made us to do good. The good doesn't earn the gift, it's what the gift is for, and James agrees with that.", "anchor": "God gives it so we'll do good. James agrees."},
+  {"id": "S3", "why": "Because even demons believe, so believing by itself doesn't prove anything. If it does nothing, it isn't alive.", "anchor": "Believing isn't enough: even the demons believe, and tremble."},
+  {"id": "S4", "why": "Because he was still hungry and out in the rain. Nice words, then the door shut, and the bread stayed on the table inside.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk. The word was 'alone'.", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "To make the meaning clear, he said: nobody earns it.", "anchor": "but said it made the meaning clear"},
+  {"i": 3, "a": "That God saves you as a gift you can't earn, and he gives it so that you'll go and do good.", "anchor": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"i": 4, "a": "That believing without doing anything is as useless as wishing a hungry man well and shutting the door on him.", "anchor": "You wish him well, and shut the door. What good is that?"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive.", "anchor": "faith alone, behind a shut door, isn't alive"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Faith alone was compared to wishing a hungry man well and shutting the door", "showed": "that belief with no action helps nobody", "anchor": "faith alone, behind a shut door, isn't alive"},
+  {"what": "People who only believe were compared to demons", "showed": "that even the bad ones believe, so believing can't be enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that Jesus counts what you do for the hungry as done for him", "anchor": "Jesus says whoever feeds a hungry man feeds Him."}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote part of the Bible; he wrote the 'not by faith alone' line"},
+  {"name": "Martin Luther", "is": "a German monk who translated the Bible into German in 1522 and added the word 'alone'"},
+  {"name": "Paul", "is": "another Bible writer, who wrote letters in Greek"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, about 1,100 years before Luther (his name was only on the screen)"},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "That warning is old.", "why": "For a second I wasn't sure which warning. I had just heard about demons. The words on screen, 'faith alone: not enough', sorted it out."}
+ ],
+ "left": [
+  {"q": "If nobody earns it, but Jesus judges you on whether you fed people, isn't that sort of earning it?", "after": "the day He judges the world, and what He looks for"},
+  {"q": "What are the demons trembling at?", "after": "even the demons believe, and tremble"},
+  {"q": "Saved from what?", "after": "Paul says God saves us as a gift"}
+ ],
+ "unknown": [],
+ "repeat": "Faith that does nothing is a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": "",
+ "pictures": [
+  {"id": "0", "sees": "A sad, wet man at a door in the rain, and someone's hand shutting the door on him. The voice is talking about a phrase in the Bible.", "verdict": "something else"},
+  {"id": "1", "sees": "The same man, the door closing on him. Nothing to do with the Bible yet.", "verdict": "something else"},
+  {"id": "108", "sees": "The hungry man holding the bread he was given. That is doing good; the voice says 'Faith matters'.", "verdict": "something else"}
+ ]
+}

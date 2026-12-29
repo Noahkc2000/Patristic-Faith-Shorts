@@ -1,0 +1,44 @@
+{
+ "message": "Being right with God is a gift you can't earn, but a faith that never does any good isn't a living faith, so faith alone isn't enough.",
+ "question": "Where did \"faith alone\" come from, if the Bible only says it once and with \"not\" in front?",
+ "answer": "From Martin Luther. He added the word \"alone\" to Paul's line when he put the Bible into German in 1522. The Bible's own line, from James, is \"not by faith alone\".",
+ "answer_anchor": "Luther wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "He said it made Paul's meaning clear, even though it wasn't in the Greek. He had also been scared for years that he could never do enough for God.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Because Paul says the same thing in the end: you're saved as a gift, but God made us to do good works. James agrees with that.", "anchor": "read his very next line: God made us \"for good works\""},
+  {"id": "S3", "why": "Because even the demons believe. A faith that does nothing is like a body that isn't breathing.", "anchor": "even the demons believe, and tremble"},
+  {"id": "S4", "why": "Because you only said something nice and then shut the door. He was still hungry and out in the cold.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was \"alone\".", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it made the meaning clear, and he admitted it wasn't in the Greek.", "anchor": "Luther admitted it's \"not in the Greek\", but said it made the meaning clear"},
+  {"i": 3, "a": "That God saves us as a gift nobody earns, and He gives it so that we'll do good.", "anchor": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"i": 4, "a": "That faith with only kind words and no help is no good to anybody. Later Jesus says feeding a hungry man is feeding Him.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because even demons believe, and a faith that does nothing isn't alive.", "anchor": "Faith that does nothing is a body that doesn't breathe."}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not a real living faith", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Just believing was compared to wishing a hungry man well and shutting the door", "showed": "that faith with no action helps nobody", "anchor": "You wish him well, and shut the door."},
+  {"what": "People who only believe were compared to the demons", "showed": "that believing by itself isn't enough, since they do it too", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that what you do for him counts as done for Jesus", "anchor": "whoever feeds a hungry man feeds Him"}
+ ],
+ "who": [
+  {"name": "James", "is": "the one who wrote \"justified by works and not by faith alone\" in the Bible"},
+  {"name": "Martin Luther", "is": "a monk who was translating the Bible into German in 1522 and added the word \"alone\""},
+  {"name": "Paul", "is": "another Bible writer, who wrote in Greek that we're justified by faith"},
+  {"name": "a famous preacher", "is": "someone long before Luther who said faith alone isn't enough to save you. I didn't hear a name."},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "James put \"not\" in front.", "why": "It took me a second to connect this back to the very first lines. It ends suddenly."}
+ ],
+ "left": [
+  {"q": "Who was the famous preacher, and when did he say it?", "after": "Long before Luther, a famous preacher said"},
+  {"q": "If the gift can't be earned, how can faith without works be \"not enough to save you\"?", "after": "In plain words: not enough to save you."},
+  {"q": "If Luther also thought faith always does good, what is the actual disagreement?", "after": "Even he never meant a faith that does nothing."}
+ ],
+ "unknown": [],
+ "repeat": "\"Faith alone\" is in the Bible only once, and it has \"not\" in front of it.",
+ "repeat_anchor": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
+ "swipe": ""
+}

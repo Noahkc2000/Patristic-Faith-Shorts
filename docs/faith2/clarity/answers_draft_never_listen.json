@@ -1,0 +1,43 @@
+{
+ "message": "Being right with God is a gift you can't earn, but just believing and doing nothing for people isn't real faith.",
+ "question": "Where did \"faith alone\" come from, if the Bible only says it once and with \"not\" in front?",
+ "answer": "From Martin Luther, a monk who added the word \"alone\" when he put the Bible into German in 1522. The Bible's own line says \"not by faith alone\".",
+ "answer_anchor": "Luther wrote in one extra word. Alone.",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear. He'd also been scared for years that he could never do enough to be right with God.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Because Paul says it's a gift you can't earn, but in the very next line he says God made us to do good. James wants the good too.", "anchor": "But read his very next line: God made us \"for good works\""},
+  {"id": "S3", "why": "Because even demons believe, so believing by itself doesn't prove much. Faith that does nothing is like a body that isn't breathing.", "anchor": "even the demons believe, and tremble"},
+  {"id": "S4", "why": "Because you only said something nice and shut the door. He's still out there hungry and cold.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was \"alone\".", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it made the meaning clear, even though he admitted it wasn't in the Greek.", "anchor": "Luther admitted it's \"not in the Greek\", but said it made the meaning clear"},
+  {"i": 3, "a": "That God saves you as a gift, you can't earn it, but he gives it so you'll go and do good.", "anchor": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"i": 4, "a": "That believing, or kind words, with no actual help is no good to anybody.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because even demons believe. Faith that doesn't do anything isn't alive.", "anchor": "Believing isn't enough: even the demons believe, and tremble."}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not real faith", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Just believing was compared to wishing a hungry man well and shutting the door", "showed": "that it helps nobody if you don't act", "anchor": "A hungry man knocks at your door on a cold, wet night."},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that believing on its own isn't enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that what you do for people counts as done for him", "anchor": "Jesus says whoever feeds a hungry man feeds Him."}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote part of the Bible, the one who said \"not by faith alone\""},
+  {"name": "Martin Luther", "is": "a monk who translated the Bible into German in 1522 and added the word \"alone\""},
+  {"name": "Paul", "is": "another Bible writer, he wrote in Greek and said \"justified by faith\""},
+  {"name": "a famous preacher", "is": "somebody long before Luther who said faith alone isn't enough to save you; I didn't hear a name"},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "In plain words: not enough to save you.", "why": "A minute in they said it's a gift nobody earns, so for a moment I wasn't sure if doing good is needed to be saved or not."}
+ ],
+ "left": [
+  {"q": "If it's a free gift, what happens to someone who believes but doesn't do any good?", "after": "In plain words: not enough to save you."},
+  {"q": "Who was the famous preacher?", "after": "a famous preacher said faith alone isn't \"sufficient to salvation\""}
+ ],
+ "unknown": [],
+ "repeat": "Faith that does nothing is a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": ""
+}

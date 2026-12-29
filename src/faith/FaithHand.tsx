@@ -15,6 +15,7 @@ export type CloseHandProps = {
   /** the way the touching digit points (degrees: 0 right, -90 up, -180 left); the forearm comes from the other side */ ang: number;
   /** hand length, px (wrist to index fingertip); the finger is about 0.11 of it wide */ L: number;
   /** the person's right hand (default) or left */ hand?: 'r' | 'l';
+  /** RestHand only, opt-in (faith2, 2026-12-29): the ball of the thumb is drawn with its ink line running into the thumb's outer edge. Use it where the ROOT of the thumb is in the frame; without it the first cut's drawing is unchanged */ joined?: boolean;
   skin?: string; shade?: string; sleeve?: Sleeve;
   /** degrees the forearm turns at the wrist */ bend?: number;
   /** 0 = the digit touches the paper, 1 = a hand's breadth above it (the shadow parts from the hand) */ lift?: number;
@@ -176,6 +177,8 @@ const THUMB_B: Pt = [-128, -236], THUMB_N = 372, THUMB_A = -56;
 export const RestHand: React.FC<CloseHandProps> = (p) => {
   const {skin = READER_SKIN, shade = READER_SHADE, sleeve = KNIT, bend = 0, t = 0, press = 0, uid = 'clh'} = p, c = tone(skin, shade), id = `${uid}r`;
   const a = (THUMB_A * Math.PI) / 180, pad = THUMB_N - 52, tx = THUMB_B[0] + pad * Math.sin(a), ty = THUMB_B[1] - pad * Math.cos(a), lf = (i: number) => 0.7 * Math.sin(t * (1.1 + i * 0.23) + i * 2.1);
+  const jP: Pt = [THUMB_B[0] - 58 * Math.cos(a) - 2 * Math.sin(a), THUMB_B[1] - 58 * Math.sin(a) + 2 * Math.cos(a)], jQ: Pt = [THUMB_B[0] - 60 * Math.cos(a) + 64 * Math.sin(a), THUMB_B[1] - 60 * Math.sin(a) - 64 * Math.cos(a)], jC: Pt = [jP[0] - 62 * Math.sin(a), jP[1] + 62 * Math.cos(a)];
+  const ball = p.joined ? `C -112 -44, ${N(jC[0])} ${N(jC[1])}, ${N(jP[0])} ${N(jP[1])}` : '';
   return (
     <Placed p={p} tip0={THUMB_A}>
       <defs><filter id="rhF" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={7} /></filter><filter id="rhG" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={13} /></filter></defs>
@@ -186,11 +189,11 @@ export const RestHand: React.FC<CloseHandProps> = (p) => {
         <LongFinger id={`${id}2`} x={-4} y={-508} n={424} w={104} a={0 + lf(2)} c={c} />
         <LongFinger id={`${id}1`} x={-98} y={-480} n={376} w={100} a={-7 + lf(1)} c={c} />
         <LongFinger id={`${id}5`} x={THUMB_B[0]} y={THUMB_B[1]} n={THUMB_N} w={116} a={THUMB_A} c={c} thumb press={press} />
-        <path d="M -108 20 C -112 -44, -134 -96, -176 -158 C -190 -184, -150 -262, -98 -276 C -130 -330, -148 -400, -148 -478 C -110 -520, -60 -530, -40 -520 C -10 -545, 30 -540, 46 -516 C 80 -530, 120 -512, 138 -482 C 176 -480, 206 -450, 208 -410 C 204 -260, 134 -120, 108 20 Z" fill={c.skin} />
+        <path d={`M -108 20 ${p.joined ? `${ball} L -98 -276` : 'C -112 -44, -134 -96, -176 -158 C -190 -184, -150 -262, -98 -276'} C -130 -330, -148 -400, -148 -478 C -110 -520, -60 -530, -40 -520 C -10 -545, 30 -540, 46 -516 C 80 -530, 120 -512, 138 -482 C 176 -480, 206 -450, 208 -410 C 204 -260, 134 -120, 108 20 Z`} fill={c.skin} />
         <path d="M 208 -410 C 204 -260, 134 -120, 108 20 L 44 20 C 60 -120, 130 -250, 150 -420 Z" fill={c.shade} opacity={0.66} filter="url(#rhF)" />
         {[[-98, -470, 40], [-2, -496, 42], [92, -474, 38], [164, -412, 32]].map(([x, y, r], i) => <g key={i}><ellipse cx={x + 8} cy={y + 24} rx={r} ry={r * 0.72} fill={c.shade} opacity={0.5} filter="url(#rhG)" /><ellipse cx={x - 4} cy={y} rx={r * 0.6} ry={r * 0.45} fill={c.hi} opacity={0.5} filter="url(#rhG)" /></g>)}
         <path d="M -84 -410 C -66 -310, -46 -230, -30 -150 M 0 -430 C 2 -330, 0 -240, 2 -150 M 82 -410 C 66 -310, 48 -230, 34 -150" fill="none" stroke={c.shade} strokeWidth={11} strokeLinecap="round" opacity={0.4} filter="url(#rhF)" />
-        <path d="M -108 20 C -112 -44, -134 -96, -170 -152 M -106 -292 C -132 -340, -147 -400, -148 -458 M 210 -424 C 206 -260, 134 -120, 108 20" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+        <path d={`M -108 20 ${p.joined ? `${ball} L ${N(jQ[0])} ${N(jQ[1])}` : 'C -112 -44, -134 -96, -170 -152'} M -106 -292 C -132 -340, -147 -400, -148 -458${p.joined ? ' L -150 -492' : ''} M 210 -424 C 206 -260, 134 -120, 108 20`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
         <path d="M -49 -520 L -50 -488 M 44 -514 L 43 -482 M 135 -478 L 132 -448" fill="none" stroke={c.line} strokeWidth={6} strokeLinecap="round" />
       </g>
     </Placed>

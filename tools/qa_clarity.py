@@ -784,7 +784,9 @@ def check_plan(d, r):
     yrs = []
     for k, row in enumerate(plan):
         for lab in row.get('labels') or []:
-            for y in re.findall(r'\b(1\d{3}|20\d{2}|[1-9]\d{2})\b', str(lab)):
+            # 2026-12-29 (faith2): "1,100 YEARS" is a length of time, not a year the viewer is in: a number followed by YEARS, or one that
+            # is the tail of a number with a comma, is not counted
+            for y in re.findall(r'(?<![\d,])\b(1\d{3}|20\d{2}|[1-9]\d{2})\b(?!,\d)(?!\s*years)', str(lab), flags=re.I):
                 yrs.append((row_span(d, k)[0], y, k))
     for (t1, y1, k1), (t2, y2, k2) in zip(yrs, yrs[1:]):
         gap = 0.0 if k1 == k2 else max(0.0, t2 - row_span(d, k1)[1])     # a label may stand to the end of its row: measure from there
@@ -1076,8 +1078,15 @@ def check_strangers(d, r):
         sc = []
         for a in A:
             by = {str(w.get('name', '')).lower(): w.get('is', '') for w in a.get('who') or []}
-            if names and by:
-                sc.append(avg([1.0 if (v and has_alt(v, toks(by.get(k.lower(), '')))) or not v else 0.0 for k, v in names.items()]))
+            # 2026-12-29 (faith2): a stranger writes "Martin Luther" where the sheet says "Luther": the name is matched as a part of
+            # the stranger's name, not letter for letter. A ROLE ("the reader", "the hungry man") is not a name the "who" question asks
+            # for (it asks for "a name I met"), so a role is not counted here; the picture check (PERSON-NOT-NAMED) still covers it.
+            def told(k):
+                k = k.lower()
+                return ' '.join(v for n, v in by.items() if n == k or k in n.split() or k in n)
+            real = {k: v for k, v in names.items() if not k.lower().startswith('the ')}
+            if real and by:
+                sc.append(avg([1.0 if (v and has_alt(v, toks(told(k)))) or not v else 0.0 for k, v in real.items()]))
         r.crit[8]['strangers'] = (2 * (avg(sc) or 0), 2) if sc else None
     if 10 in r.crit:
         mm = avg([avg([m_of(a), a_of(a), w_of(a)]) for a in mute])

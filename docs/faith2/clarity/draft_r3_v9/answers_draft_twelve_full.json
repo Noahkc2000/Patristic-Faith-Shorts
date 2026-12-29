@@ -1,0 +1,47 @@
+{
+ "message": "Just believing in God isn't enough, because if your faith is real you actually do good stuff, like feeding a hungry person.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that doesn't do anything isn't alive, it's like a body that doesn't breathe.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it. He'd also been scared for years that he could never do enough.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Because they both say you should do good. Paul says it's a gift you can't earn, but God gives it so we'll do good, and James agrees.", "anchor": "God gives it so we'll do good. James agrees."},
+  {"id": "S3", "why": "Because even the demons believe, and faith that does nothing isn't alive.", "anchor": "even the demons believe, and tremble"},
+  {"id": "S4", "why": "Because they just said something nice and shut the door. He was still hungry and out in the rain, and there was bread on the table.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was 'alone'.", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it made the meaning clear, like nobody earns it.", "anchor": "but said it made the meaning clear"},
+  {"i": 3, "a": "That God saves you as a gift and you can't earn it, but he made us to do good things.", "anchor": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"i": 4, "a": "That saying nice things or believing is no use if you don't actually help.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that does nothing isn't alive.", "anchor": "faith alone, behind a shut door, isn't alive"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not real faith", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Just believing was compared to wishing a hungry man well and shutting the door", "showed": "that it doesn't help anybody if you don't do something", "anchor": "You wish him well, and shut the door."},
+  {"what": "People who only believe were compared to demons", "showed": "that even bad things believe, so believing can't be enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that Jesus counts it as if you did it for him", "anchor": "whoever feeds a hungry man feeds Him"}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote part of the Bible, the one who put 'not' in front of 'faith alone'"},
+  {"name": "Martin Luther", "is": "a German monk who was putting the Bible into German in 1522 and added the word 'alone'"},
+  {"name": "Paul", "is": "another Bible writer, he wrote letters in Greek"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther (his name was only on the screen)"},
+  {"name": "Jesus", "is": "the one who judges the world one day and looks for who fed the hungry"}
+ ],
+ "lost": [
+  {"line": "Even he never meant a faith that does nothing.", "why": "I thought Luther was the one who got it wrong, then it says he agreed too, so I had to think about whose side he was on."}
+ ],
+ "left": [
+  {"q": "If it's a gift and you can't earn it, what happens if you don't do good things? Do you lose it?", "after": "God gives it so we'll do good."},
+  {"q": "Was Luther allowed to just add a word to the Bible? Did he get in trouble?", "after": "Luther admitted it's \"not in the Greek\""}
+ ],
+ "unknown": ["justified (it told me: right with God)", "works (it told me: the good we do)", "sufficient", "salvation", "Chrysostom", "Ephesians", "preface"],
+ "repeat": "Faith that does nothing is a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": "That warning is old.",
+ "pictures": [
+  {"id": "0", "sees": "a sad wet man at a door and somebody shutting it on him, while the voice talks about words in the Bible", "verdict": "something else"},
+  {"id": "1", "sees": "the door closing on the man, no Bible anywhere", "verdict": "something else"}
+ ]
+}

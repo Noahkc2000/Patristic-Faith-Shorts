@@ -14,6 +14,7 @@ import {TextScan} from '../engine/words/WordsKit';
 import {FAITH_BODY, Reader, ReaderHeadClip} from './FaithCast';
 import {FIT, who, type Cast} from './FaithHill';
 import {CUT, FPS, GREEK_AT, at, endOf, shotEnd, shotFrames} from './faithTimes';
+import {useV2} from './FaithV2';
 import {PointHand, READER_SHADE, READER_SKIN, RestHand, type CloseHandProps} from './FaithHand';
 import {BIBLE, BiblePage, BookSpread, GreyPrint, INK, InkWordArt, LampPool, PAGE, PAGE_EDGE, PRINT_QUIET, Plane, REAL, RED, RING_1522, RealSheet, SERIF, SPREAD, TableTop, V24, c01, camLerp, ease, h1, inkWidth, lerp, mixHex, planePoint, scanPoint, sm, useFaithFonts, verseWords, wordPoint, type PlaneCam, type Pt, type RealSrc, type WordLook} from './FaithPaper';
 import {PageHand, PinchHand, ReaderHold, ReaderJumper, TagHand} from './FaithReaderHands';
@@ -59,24 +60,24 @@ const Holding: React.FC<{cam: Cam3; t: number; down: number; rig: Partial<LampRi
 /* THE PEOPLE BEHIND HER (the same four as before, FaithStreet): no row of faces that look at the lens. A young man and an older woman stand and talk, turned to each other; a man walks away from us on the
    left, a boy further off. Real time runs on from shot 4 into 5b: nobody jumps back */
 const inCloth = (c: Cast, robe: string, robeShade: string): Cast => ({...c, look: {...c.look, robe, robeShade, sleeveColor: robe}});
-const TALK: {id: string; c: Cast; pos: V3; turn: number; seed: number; hands?: (t: number) => LampRigProps['hands']}[] = [
+const TALK: {id: string; c: Cast; pos: V3; turn: number; seed: number; hands?: (t: number, v2?: boolean) => LampRigProps['hands']}[] = [
   {id: 'w3', c: inCloth(who('today', 'm', 24, 933, 'southAsian'), '#B9AE98', '#9A907C'), pos: [0.5, 0, -4.7], turn: 0.95, seed: 8},
-  {id: 'w2', c: ((c: Cast): Cast => ({...c, look: {...c.look, hairStyle: 'short'}}))(who('today', 'f', 63, 927, 'eastAsian')), pos: [1.13, 0, -4.35], turn: -0.95, seed: 5, hands: (t) => ({l: [-58 + 5 * Math.sin(t * 2.3), -318 + 9 * Math.sin(t * 3.1 + 1)], r: [96, -226]})},
+  {id: 'w2', c: ((c: Cast): Cast => ({...c, look: {...c.look, hairStyle: 'short'}}))(who('today', 'f', 63, 927, 'eastAsian')), pos: [1.13, 0, -4.35], turn: -0.95, seed: 5, /* version 2: her talking hand is held out to him, so the whole forearm is seen (it lay against her chest, the forearm lost) */ hands: (t, v2) => ({l: v2 ? [-124 + 5 * Math.sin(t * 2.3), -322 + 9 * Math.sin(t * 3.1 + 1)] : [-58 + 5 * Math.sin(t * 2.3), -318 + 9 * Math.sin(t * 3.1 + 1)], r: [96, -226]})},
 ];
 const GO = CUT[4] - 1, AWAY = [
   {id: 'w1', c: inCloth(who('today', 'm', 46, 911, 'african'), '#5F6C78', '#4B5661'), from: [-1.62, 0, -2.2] as V3, to: [-1.0, 0, -20] as V3, seed: 3},
   {id: 's2', c: inCloth(who('today', 'm', 11, 963, 'european'), '#7E93A3', '#66798A'), from: [-0.19, 0, -6.4] as V3, to: [-0.75, 0, -24] as V3, seed: 9},
 ].map((w) => ({w, line: lineAt(w.from, w.to), route: planRoute({t0: GO, x0: 0, legs: [{to: 6400, style: 'normal', maxStep: 172}], legU: 236 * FIT * w.c.heightK, seed: w.seed})}));
-const townsfolk = (cam: Cam3, t: number, soft = 0): Char3[] => {
+const townsfolk = (cam: Cam3, t: number, soft = 0, v2 = false): Char3[] => {
   const plan = lightPlan3({cam, key: STREET.keyDir, kind: 'sun', t}), wrap = (pos: V3, el: React.ReactNode) => <g style={soft ? {filter: `blur(${soft}px)`} : undefined}><LampstandStyle people="2027"><Lit plan={plan} at={at3(cam, pos)} shadow={false} dim={0.15} edge={2}>{el}</Lit></LampstandStyle></g>;
   return [
     ...AWAY.map(({w, line, route}): Char3 => { const f = routeAt(route, t), pos = line(f.x); return {id: w.id, pos, render: () => wrap(pos, <LampRig {...w.c} {...locoRig(f, {place: routePlace3(cam, line)})} back t={t} seed={w.seed} pose="idle" autoPose={false} weight={false} shadow={false} />)}; }),
-    ...TALK.map((w): Char3 => ({id: w.id, pos: w.pos, render: (p) => wrap(w.pos, <LampRig {...w.c} {...p} turn={w.turn} lookX={w.turn} acting={[[-1, 'neutral', 0.3]]} {...(w.hands ? {hands: w.hands(t)} : {})} t={t} seed={w.seed} shadow={false} />)})),
+    ...TALK.map((w): Char3 => ({id: w.id, pos: w.pos, render: (p) => wrap(w.pos, <LampRig {...w.c} {...p} turn={w.turn} lookX={w.turn} acting={[[-1, 'neutral', 0.3]]} {...(w.hands ? {hands: w.hands(t, v2)} : {})} t={t} seed={w.seed} shadow={false} />)})),
   ];
 };
 const Shot4: React.FC<{t: number}> = ({t}) => {
-  const u = ease((t - CUT[4]) / (shotEnd(4) - CUT[4])), cam: Cam3 = frameAt(0, [0, 1.45, 0], lerp(2.72, 2.62, u), 600, 6, 3, 34, lerp(350, 358, u)), re = 0.5 + 0.5 * Math.sin((t - CUT[4]) * 3.4 - 1.2);
-  return <StreetStage t={t} seed="a4" cam={cam} people={townsfolk(cam, t)}
+  const u = ease((t - CUT[4]) / (shotEnd(4) - CUT[4])), cam: Cam3 = frameAt(0, [0, 1.45, 0], lerp(2.72, 2.62, u), 600, 6, 3, 34, lerp(350, 358, u)), re = 0.5 + 0.5 * Math.sin((t - CUT[4]) * 3.4 - 1.2), v2 = useV2();
+  return <StreetStage t={t} seed="a4" cam={cam} people={townsfolk(cam, t, 0, v2)}
     front={<Holding cam={cam} t={t} down={1} rig={{turn: 0.6, tilt: 11, pitch: 0.95, lookX: lerp(0.32, 0.6, re), lookY: 1.4}} />} />;
 };
 
@@ -115,10 +116,11 @@ const PageInHands: React.FC<{t: number}> = ({t}) => {
   );
 };
 const Shot5: React.FC<{t: number}> = ({t}) => {
+  const v2 = useV2();
   if (t < LOOKUP_AT - 1e-4) return <PageInHands t={t} />;
   // 5b: her face in three-quarter; on "where" the eyes leave the page first, then the head, past the camera
   const w = at('where', 13), eyes = sm(w - 0.08, w + 0.16, t), head = sm(w, w + 0.5, t), cam: Cam3 = frameAt(0, [0, 1.45, 0], 1.98, 590, 7, 1, 30, 420);
-  return <StreetStage t={t} seed="a5" cam={cam} people={townsfolk(cam, t, 3)} blur={3}
+  return <StreetStage t={t} seed="a5" cam={cam} people={townsfolk(cam, t, 3, v2)} blur={3}
     front={<Holding cam={cam} t={t} down={1 - eyes} rig={{turn: 0.6, tilt: lerp(6, 0, head), pitch: lerp(0.95, -0.14, head), lookX: lerp(0.45, 0.62, eyes), lookY: lerp(1.4, -0.22, eyes)}} />} />;
 };
 
@@ -167,19 +169,21 @@ const HEAD = '#6E2418', T8 = {fontFamily: FONT.caption, fontWeight: 800} as cons
 const ProofCard: React.FC<{y: number; h: number; tip?: number; children: React.ReactNode}> = ({y, h, tip, children}) => { const d = `M ${PR.x + 16} ${y} ${tip ? `L ${tip - 32} ${y} L ${tip} ${y - 34} L ${tip + 32} ${y} ` : ''}L ${PR.r - 16} ${y} Q ${PR.r} ${y} ${PR.r} ${y + 16} L ${PR.r} ${y + h - 16} Q ${PR.r} ${y + h} ${PR.r - 16} ${y + h} L ${PR.x + 16} ${y + h} Q ${PR.x} ${y + h} ${PR.x} ${y + h - 16} L ${PR.x} ${y + 16} Q ${PR.x} ${y} ${PR.x + 16} ${y} Z`;
   return <g><path d={d} transform="translate(0 16)" fill="#0A0604" opacity={0.5} filter="url(#a12s)" /><path d={d} fill="#FBF5E4" stroke={INK} strokeWidth={6} strokeLinejoin="round" />{children}</g>; };
 /** Luther's line. `beat` 0..1: the word ALONE beats once */
-const LutherCard: React.FC<{k: number; tip: number; beat: number}> = ({k, tip, beat}) => { const y = PR.top; return k <= 0 ? null : (
+const LutherCard: React.FC<{k: number; tip: number; beat: number}> = ({k, tip, beat}) => { const y = PR.top, v2 = useV2(), row = v2 ? {'data-g': 'ger'} : {}; return k <= 0 ? null : (
   <g transform={`translate(${tip} ${y - 34}) scale(${lerp(0.92, 1, ease(k)).toFixed(4)}) translate(${-tip} ${34 - y})`}><ProofCard y={y} h={248} tip={tip}>
-    <text data-txt="label" {...cap} x={PR.col} y={y + 52} fontSize={PR.head} {...T8} fill="#5E5242">LUTHER'S GERMAN, 1522</text>
+    {/* version 2: one short name a card, and it belongs to its line (a two-second shot: ten words in all, not nineteen) */}
+    <text data-txt="label" {...row} {...cap} x={PR.col} y={y + (v2 ? 61 : 52)} fontSize={v2 ? 57 : PR.head} {...T8} fill="#5E5242">{v2 ? 'LUTHER:' : "LUTHER'S GERMAN, 1522"}</text>
     <rect x={PR.col - 8} y={y + 84} width={414} height={132} rx={20} fill="#FFDB66" opacity={0.95 * beat} />
-    <text data-txt="key" {...cap} x={PR.col} y={y + 189} fontSize={108} {...T8} fill={RED}>ALONE</text>
+    <text data-txt="key" {...row} {...cap} x={PR.col} y={y + 189} fontSize={108} {...T8} fill={RED}>ALONE</text>
     <text data-txt="key" {...cap} data-g="ger" x={PR.two} y={y + 140} fontSize={PR.F} letterSpacing={-1.5} {...T8} fill={INK}>THROUGH</text><text data-txt="key" {...cap} data-g="ger" x={PR.two} y={y + 218} fontSize={PR.F} {...T8} fill={INK}>FAITH</text>
   </ProofCard></g>); };
 /** Paul's line in plain English, and the empty place. It stays EMPTY; `gap` 0..1 turns its frame red with one beat. One Greek word stays as the proof */
-const PaulCard: React.FC<{k: number; gap: number}> = ({k, gap}) => { const y = PR.low, beat = 1 + 0.06 * Math.sin(Math.PI * c01(gap)), S = {x: PR.col - 2, y: y + 74, w: 406, h: 164}; return k <= 0 ? null : (
+const PaulCard: React.FC<{k: number; gap: number}> = ({k, gap}) => { const v2 = useV2(), y = PR.low, beat = 1 + 0.06 * Math.sin(Math.PI * c01(gap)), S = {x: PR.col - 2, y: y + 74, w: 406, h: 164}; return k <= 0 ? null : (
   <g transform={`translate(0 ${(70 * (1 - k)).toFixed(2)})`} opacity={c01(k * 4)}><ProofCard y={y} h={258}>
-    <text data-txt="label" {...cap} x={PR.col} y={y + 52} fontSize={PR.head} {...T8} fill={HEAD}>PAUL'S GREEK · ROMANS 3:28</text>
+    <text data-txt="label" {...(v2 ? {'data-g': 'grk'} : {})} {...cap} x={PR.col} y={y + (v2 ? 61 : 52)} fontSize={v2 ? 57 : PR.head} {...T8} fill={HEAD}>{v2 ? 'PAUL:' : "PAUL'S GREEK · ROMANS 3:28"}</text>
     <rect {...{x: S.x, y: S.y, width: S.w, height: S.h}} transform={`translate(${S.x + S.w / 2} ${S.y + S.h / 2}) scale(${beat.toFixed(4)}) translate(${-S.x - S.w / 2} ${-S.y - S.h / 2})`} rx={22} fill={mixHex('#EFE3C4', '#FFE3A0', gap)} stroke={mixHex('#8E7850', RED, c01(gap * 2))} strokeWidth={6} strokeDasharray="22 14" />
-    <text data-txt="key" {...cap} data-g="grk" x={PR.two} y={y + 142} fontSize={PR.F} {...T8} fill={INK}>BY</text><text x={PR.two + 148} y={y + 138} fontFamily={SERIF} fontWeight={600} fontSize={70} fill="#6B573A">πίστει</text>
+    {v2 && <g {...T8} fill={mixHex('#8E7850', RED, c01(gap * 2))} textAnchor="middle" fontSize={58}><text data-txt="label" {...cap} data-g="grk" x={S.x + S.w / 2} y={S.y + 70}>NO WORD</text><text data-txt="label" {...cap} data-g="grk" x={S.x + S.w / 2} y={S.y + 130}>HERE</text></g>}
+    <text data-txt="key" {...cap} data-g="grk" x={PR.two} y={y + 142} fontSize={PR.F} {...T8} fill={INK}>BY</text>{!v2 && <text x={PR.two + 148} y={y + 138} fontFamily={SERIF} fontWeight={600} fontSize={70} fill="#6B573A">πίστει</text>}
     <text data-txt="key" {...cap} data-g="grk" x={PR.two} y={y + 220} fontSize={PR.F} {...T8} fill={INK}>FAITH</text>
   </ProofCard></g>); };
 /** where Luther said so: it comes when the voice says it, by then the two lines have been read */
@@ -190,7 +194,7 @@ const SourceLine: React.FC<{k: number}> = ({k}) => k <= 0 ? null : (
 /** the ringed line of the old print and the three cards under it sit this much lower: the print's line ABOVE the ring then starts under the phone's two top icons, not behind them */
 const P12_DOWN = 24;
 const Shot12: React.FC<{t: number}> = ({t}) => {
-  const ok = useFaithFonts(); if (!ok) return null;
+  const ok = useFaithFonts(), v2 = useV2(); if (!ok) return null;
   const k = (a: number, d: number) => c01((t - a) / d), beat = Math.sin(Math.PI * k(PROOF.pulse, 0.62)), word = Math.sin(Math.PI * k(PROOF.drop, 0.42)), lie = 1 - Math.pow(1 - k(PROOF.sheet, PROOF.lies - PROOF.sheet), 3);
   // the page lies at its full size from the first frame; only a slow breath closer. Nothing else moves but the two marks and the one source line
   const u = (t - CUT[12]) / (shotEnd(12) - CUT[12]), rc = scanPoint(P22, PW, [750, 572]), cam: PlaneCam = {look: rc, to: [480, 286 + P12_DOWN], s: lerp(1.12, 1.2, u), rx: 6, rz: -0.9, d: 3200}, rp = planePoint(cam, rc);
@@ -200,6 +204,7 @@ const Shot12: React.FC<{t: number}> = ({t}) => {
       <LampPool id="a12l" at={[500, 520]} r={[1050, 1080]} dark={0.55} soft={0.5} warm={0.08} t={t} />
       {/* the old print runs out into shade at the top, at the bottom and at both sides: none of it lies half under the phone's clock, its icons, the channel name or the screen's edge */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 228px, rgba(20,12,8,0) 266px), linear-gradient(0deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 446px, rgba(20,12,8,0) 540px), linear-gradient(90deg, rgba(20,12,8,1) 0px, rgba(20,12,8,1) 62px, rgba(20,12,8,0.5) 120px, rgba(20,12,8,0) 210px, rgba(20,12,8,0) 690px, rgba(20,12,8,0.5) 790px, rgba(20,12,8,1) 872px, rgba(20,12,8,1) 1080px)'}} />
+      {v2 && <AbsoluteFill style={{background: 'rgba(20,12,8,0.62)'}} />}
       <Svg><defs><filter id="a12s" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur stdDeviation={15} /></filter></defs>
         <g transform={`translate(0 ${P12_DOWN})`}><PaulCard k={lie} gap={k(PROOF.gap, 0.14)} /><LutherCard k={k(PROOF.slip, 0.16)} tip={rp[0]} beat={word} /></g></Svg>
       <TextScan />

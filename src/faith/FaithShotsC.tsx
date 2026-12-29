@@ -14,6 +14,7 @@ import {AbsoluteFill} from 'remotion';
 import type {V3} from '../engine/Stylized3DEnvironment';
 import {projectPoint, type Cam3} from '../engine/camera/Lens';
 import {CUT, T_SHUT, at, shotEnd} from './faithTimes';
+import {useV2} from './FaithV2';
 import {FAITH_BODY, HUNGRY, HungryMan} from './FaithCast';
 import {INK, h1, lerp, mixHex, type Pt} from './FaithPaper';
 import type {Look} from '../characters/Person';
@@ -52,15 +53,15 @@ const NearCape: React.FC<{id: string; st: Stand}> = ({id, st}) => {
 /** THE HUNGRY MAN IN THREE QUARTERS (`deg` + faces the picture's right, - left). His FAR arm is one bent arm that comes out from under the cloak on his shoulder (Limb);
  *  the near arm, the fist and the head are laid over it again, cut to their own outline, so nothing grows out of the beard. `near`, `far` as they LOOK on him (OnBody units). */
 type ManProps = Omit<React.ComponentProps<typeof HungryMan>, 'hold'> & {t: number; seed: number; acting: [number, string, number?][]};
-const Man: React.FC<{id: string; p: PP; t: number; deg: number; near: Arm; far: Arm; acting: [number, string, number?][]; pitch?: number; hold?: React.ReactNode; farOver?: React.ReactNode; wet?: number; bare?: boolean}> = ({id, p, t, deg, near, far, acting, pitch, hold, wet = 1, bare}) => {
+const Man: React.FC<{id: string; p: PP; t: number; deg: number; near: Arm; far: Arm; acting: [number, string, number?][]; pitch?: number; hold?: React.ReactNode; farOver?: React.ReactNode; wet?: number; bare?: boolean; /** version 2: the cover that lays the near arm over the far one follows the sleeve and the fist closely, so no strip of robe is laid over the far hand */ tight?: boolean}> = ({id, p, t, deg, near, far, acting, pitch, hold, wet = 1, bare, tight}) => {
   const sf: 1 | -1 = deg > 0 ? 1 : -1, sn: 1 | -1 = deg > 0 ? -1 : 1, st: Stand = {...rigP(p), t, seed: 5, turned: deg, acting}, d = asDrawn(deg, sn, near), Sf: Pt = [sf * 94 * Math.cos(deg * Math.PI / 180), -405], hk = FAITH_BODY.hungry.heightK;
   const A = deg > 0 ? arms(near, tuck(1)) : arms(tuck(-1), near), H = deg > 0 ? {l: hold} : {r: hold}, props = {...rigP(p), t, seed: 5, wet, turned: deg, pitch, acting: acting as never, alive: 'breath' as const, life: {breathValue: breathOf(t, 5)}} as ManProps;
-  const a = Math.atan2(d.H[1] - d.E[1], d.H[0] - d.E[0]), tip: Pt = [d.H[0] + 34 * Math.cos(a), d.H[1] + 34 * Math.sin(a)];
+  const a = Math.atan2(d.H[1] - d.E[1], d.H[0] - d.E[0]), tl = tight ? 30 : 34, tip: Pt = [d.H[0] + tl * Math.cos(a), d.H[1] + tl * Math.sin(a)];
   return <g>
     <HungryMan {...props} {...A} hold={H as never} />
     <OnBody p={st} heightK={hk}><Limb id={`${id}f`} t={t} seed={5} side={sf} S={Sf} arm={far} look={WET} cloth={WET.robe} cape={CLOAKC} /></OnBody>
     <defs><mask id={`${id}m`} maskUnits="userSpaceOnUse" x={-900} y={-900} width={2900} height={3800}>
-      {!bare && <OnBody p={st} heightK={hk}><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round"><path d={`M ${d.S.map(f1).join(' ')} L ${d.E.map(f1).join(' ')} L ${d.H.map(f1).join(' ')}`} strokeWidth={56} /><path d={`M ${d.H.map(f1).join(' ')} L ${tip.map(f1).join(' ')}`} strokeWidth={64} /></g></OnBody>}
+      {!bare && <OnBody p={st} heightK={hk}><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round"><path d={`M ${d.S.map(f1).join(' ')} L ${d.E.map(f1).join(' ')} L ${d.H.map(f1).join(' ')}`} strokeWidth={tight ? 46 : 56} /><path d={`M ${d.H.map(f1).join(' ')} L ${tip.map(f1).join(' ')}`} strokeWidth={tight ? 50 : 64} /></g></OnBody>}
       <OnHead p={st} heightK={hk} long={1.1}><path d={BEARD} transform={deg > 0 ? undefined : 'scale(-1 1)'} fill="#fff" /></OnHead></mask></defs>
     <g mask={`url(#${id}m)`}><HungryMan {...props} shadow={false} {...A} hold={H as never} /></g>
     {deg < 0 && <NearCape id={id} st={st} />}
@@ -103,17 +104,31 @@ const ThroughDoor: React.FC<{id: string; cam: Cam3; open: number; children: Reac
     </g>
   );
 };
-const Shot19: React.FC<{t: number}> = ({t}) => {
-  const cam = aim([1.0, 1.5, -4.3], [-0.12, 1.32, 0.56], 560, 660, 23.5), open = lerp(1.03, 1.12, sm(CUT[19] - 0.12, CUT[19] + 0.75, t)), lit = sm(CUT[19], CUT[19] + 0.6, t);
-  const up = sm(CUT[19] + 0.25, CUT[19] + 0.7, t);
+const Shot19: React.FC<{t: number; /** version 2, the opening: the door's own swing, his face and the second his face falls (the shot's own clock) */ o?: {open: number; up: number; lit: number; sad: number; cy?: number; /** his open hand: where it is now (it sinks and comes in as the door closes) */ far?: number[]; /** his fist on the cloak: [elbow x, elbow y, hand x, hand y] */ near?: number[]; /** where he stands across the doorway, in metres (he leans to stay in the gap) */ mx?: number; /** his near hand on the door's edge: [how far the fingers are round the edge 0..1, metres up, how far the hand has gone from the cloak to the edge 0..1, where the wrist goes (his own units)] */ grip?: number[]; /** the second he takes alarm */ alarm?: number; /** the householder's hand on the leaf: [metres from the hinge, metres up, roll, side, the leaf angle at which the door leaves his hand] */ push?: number[]}}> = ({t, o}) => {
+  const cam = aim([1.0, 1.5, -4.3], [-0.12, 1.32, 0.56], 560, o?.cy ?? 660, 23.5), open = o ? o.open : lerp(1.03, 1.12, sm(CUT[19] - 0.12, CUT[19] + 0.75, t)), lit = o ? o.lit : sm(CUT[19], CUT[19] + 0.6, t);
+  const up = o ? o.up : sm(CUT[19] + 0.25, CUT[19] + 0.7, t);
+  const gp = o?.grip, eg = gp ? px(cam, leafPoint(open, 0.983, gp[1], -1)) : null;
   return (
     <DoorStage t={t} cam={cam} seed="f19" open={open} light="lamp" inside noTable
       people={[
         {id: 'rainB', pos: [-0.1, 0, 3], raw: true, draw: () => <ThroughDoor id="td19a" cam={cam} open={open}><RainFall t={t} seed={3} slant={9} /><RainFall t={t} seed={7} slant={9} near o={0.7} /></ThroughDoor>},
-        {id: 'man', pos: [-0.12, 0, 0.56], bright: lerp(0.66, 1, lit), draw: (p) => <ThroughDoor id="td19b" cam={cam} open={open}>
-          <Man id="m19" p={p} t={t} deg={-30} near={{E: [74, -312], H: [-6, -330], roll: 30, pose: FIST}} hold={<g transform="scale(-1 1)">{bunch({inkOut: true, wide: true})}</g>} pitch={lerp(0.5, -0.12, up)} acting={[[0, 'concern'], [CUT[19] + 0.5, 'gentle']]}
-            far={farTo(-30, [-172, -340], {roll: -150, pose: ASK}, -1)} />
-          <Drips p={p} t={t} hem={false} dir={-1} /></ThroughDoor>},
+        {id: 'man', pos: [o?.mx ?? -0.12, 0, 0.56], bright: lerp(0.66, 1, lit), draw: (p) => { const c0: number[] = o?.near ?? [74, -312, -6, -330], tg: Pt | null = gp && eg ? [gp[3], gp[4]] : null, r = tg && gp ? gp[2] : 0, H: Pt = tg ? [lerp(c0[2], tg[0], r), lerp(c0[3], tg[1], r)] : [c0[2], c0[3]], E: Pt = tg ? [lerp(c0[0], (81 + tg[0]) / 2 + 12, r), lerp(c0[1], (-405 + tg[1]) / 2 + 46, r)] : [c0[0], c0[1]]; return <ThroughDoor id="td19b" cam={cam} open={open}>
+          <Man id="m19" p={p} t={t} deg={-30} near={{E, H, roll: lerp(30, 80, r), pose: FIST}} hold={r > 0.15 ? undefined : <g transform="scale(-1 1)">{bunch({inkOut: true, wide: true})}</g>} pitch={lerp(0.5, -0.12, up)} acting={o ? (o.alarm !== undefined ? [[-1, 'gentle'], [o.alarm, 'concern'], [o.sad, 'sad']] : [[-1, 'gentle'], [o.sad, 'sad']]) : [[0, 'concern'], [CUT[19] + 0.5, 'gentle']]}
+            far={farTo(-30, o?.far ? [o.far[0], o.far[1]] : [-172, -340], {roll: o?.far?.[2] ?? -150, pose: ASK}, -1)} />
+          <Drips p={p} t={t} hem={false} dir={-1} /></ThroughDoor>; }},
+        ...(gp && eg && gp[0] > 0.01 ? [{id: 'grip', pos: [-0.3, 0, -0.5] as V3, raw: true, draw: () => {
+          const e1 = px(cam, leafPoint(open, 0.983, gp[1] - 0.1, -1)), h0 = px(cam, leafPoint(open, 0.883, gp[1], -1)), s = Math.hypot(e1[0] - eg[0], e1[1] - eg[1]) / 0.1, hl = Math.hypot(h0[0] - eg[0], h0[1] - eg[1]);
+          const dn: Pt = [(e1[0] - eg[0]) / (s * 0.1), (e1[1] - eg[1]) / (s * 0.1)], di: Pt = [(h0[0] - eg[0]) / hl, (h0[1] - eg[1]) / hl], sc = hl / 0.1, Wf = 0.036 * s, skin = WET.skin as string, shade = (WET.skinShade ?? '#94643E') as string;
+          return <g strokeLinecap="round">{[0.07, 0.083, 0.077, 0.06].map((L, i) => { const b: Pt = [eg[0] + dn[0] * i * Wf * 1.04 - di[0] * Wf * 0.3, eg[1] + dn[1] * i * Wf * 1.04 - di[1] * Wf * 0.3], n = Math.max(2, L * sc * gp[0]), q: Pt = [b[0] + di[0] * (n + Wf * 0.3), b[1] + di[1] * (n + Wf * 0.3)], m = (k: number): Pt => [lerp(b[0], q[0], k), lerp(b[1], q[1], k)], kn = m(0.42), nl = m(0.8);
+            return <g key={i}><line x1={b[0]} y1={b[1]} x2={q[0]} y2={q[1]} stroke={INK} strokeWidth={Wf + 9} /><line x1={b[0]} y1={b[1]} x2={q[0]} y2={q[1]} stroke={skin} strokeWidth={Wf} /><line x1={b[0] + dn[0] * Wf * 0.24} y1={b[1] + dn[1] * Wf * 0.24} x2={q[0] + dn[0] * Wf * 0.24} y2={q[1] + dn[1] * Wf * 0.24} stroke={shade} strokeWidth={Wf * 0.3} opacity={0.55} />
+              {gp[0] > 0.6 && <><line x1={kn[0] - dn[0] * Wf * 0.26} y1={kn[1] - dn[1] * Wf * 0.26} x2={kn[0] + dn[0] * Wf * 0.2} y2={kn[1] + dn[1] * Wf * 0.2} stroke={shade} strokeWidth={2.6} /><line x1={nl[0]} y1={nl[1]} x2={q[0]} y2={q[1]} stroke={mixHex(skin, '#FFF3E2', 0.45)} strokeWidth={Wf * 0.52} /></>}</g>; })}</g>;
+        }}] : []),
+        ...(o?.push ? [{id: 'host', pos: [o.push[5], 0, o.push[6]] as V3, bright: 1, draw: (p: PP) => {
+          // version 2, the opening: only his arm is in the picture. The palm lies on the leaf and goes with it until the arm is straight; then the door leaves the hand
+          const [u, v, roll, sd, free] = o.push!, side = (sd < 0 ? -1 : 1) as 1 | -1, hp = px(cam, leafPoint(Math.max(open, free), u, v, -1)), q = loc(hp, p, HK.host), H: Pt = [q[0] / FITK, q[1] / FITK], S: Pt = [-8 + (o.push![8] ?? 0), -400];
+          const press = {...FLAT, f: FLAT.f.map((x, i) => ({...x, spr: [8, 2, -4, -10][i]}))} as typeof FLAT, arm: Arm = {E: elbowOf(S, H), H, roll, dev: o.push![7] ?? 0, pose: press}, st: Stand = {...rigP(p), t, seed: 9, turned: 92, acting: [[0, 'warm']]};
+          return <OnBody p={st} heightK={FAITH_BODY.householder.heightK}><g transform="translate(9 13)" opacity={0.34} style={{filter: 'brightness(0) blur(7px)'}}><Limb id="l19s" t={t} seed={9} side={side} S={S} arm={arm} look={HOST} open={0.2} /></g><Limb id="l19" t={t} seed={9} side={side} S={S} arm={arm} look={HOST} open={0.2} /></OnBody>;
+        }}] : []),
       ]} />
   );
 };
@@ -125,6 +140,7 @@ export const DOOR_SHUT = Math.round((W.door + 0.107) * 30) / 30;
  *  free edge of the leaf and pulls it to; the leaf sweeps over the opening from the hinge at the right and covers the man until only boards are left. The lamp
  *  and the bread stand on the table beside him all the time. */
 const Shot20: React.FC<{t: number}> = ({t}) => {
+  const v2 = useV2(); // version 2: the palm is planted on the boards, fingers spread and up (it lay along the door like a hand held out)
   const cam = aim([1.0, 1.1, -4.3], [-0.12, 1.1, 0.56], 705, 668, 54), DEG = 92, HX = 0.52, OPEN = 1.0;
   // his weight: he leans in for the edge of the leaf, then steps back and draws it with him
   const reachIn = sm(W.well + 0.1, W.well + 0.56, t), T0 = W.well + 0.55, u = clamp01((t - T0) / (DOOR_SHUT - T0)), swing = 1 - Math.pow(1 - Math.pow(u, 1.7), 1.2), open = OPEN * (1 - swing), draw = sm(T0 - 0.02, DOOR_SHUT + 0.04, t);
@@ -148,7 +164,8 @@ const Shot20: React.FC<{t: number}> = ({t}) => {
           const un = (q: Pt): Pt => { const c = Math.cos(-lean * Math.PI / 180), s2 = Math.sin(-lean * Math.PI / 180), dx = q[0] - p.x, dy = q[1] - p.y; return loc([p.x + dx * c - dy * s2, p.y + dx * s2 + dy * c], p, HK.host); };
           const sh = un([m.x - 100 * k0, m.y - 350 * k0]), ed = un(px(cam, leafPoint(open, lerp(0.96, 0.88, swing), 0.98, -1)));
           const go = sm(W.well + 0.1, T0 - 0.02, t), inOn = (q: Pt): Pt => [q[0] / FITK, q[1] / FITK], S: Pt = [-8, -400], way = mixP([sh[0] - 80 - 14 * pat, sh[1] + 20 - 10 * pat], ed, go), H = inOn([way[0], way[1] + 26 * Math.sin(Math.PI * go)]);
-          const arm: Arm = {E: elbowOf(S, H), H, roll: lerp(-30, -6, go), flex: 14 * (1 - go), dev: -6 * (1 - go), pose: [[-1, OVER], [T0 - 0.2, FLAT]]}, st: Stand = {...rigP(p), t, seed: 9, turned: DEG, acting: [[0, 'warm']]};
+          const press = {...FLAT, f: FLAT.f.map((x, i) => ({...x, spr: [8, 2, -4, -10][i]}))} as typeof FLAT;
+          const arm: Arm = {E: elbowOf(S, H), H, roll: lerp(-30, -6, go), flex: 14 * (1 - go), dev: v2 ? lerp(-6, 36, go) : -6 * (1 - go), pose: [[-1, OVER], [T0 - 0.2, v2 ? press : FLAT]]}, st: Stand = {...rigP(p), t, seed: 9, turned: DEG, acting: [[0, 'warm']]};
           return <g transform={`rotate(${lean.toFixed(3)} ${f1(p.x)} ${f1(p.y)})`}><Host {...rigP(p)} t={t} seed={9} turned={DEG} life={{feet: {l: foot(nearF, 0), r: foot(farF, 0)}, handsGround: true}} {...arms(hang(-1), hang(1))} armsBehind={{l: true}} acting={[[0, 'warm']]} />
             <OnBody p={st} heightK={FAITH_BODY.householder.heightK}>{/* the rig's own near sleeve, painted out */}<path d="M -46 -392 L 34 -392 L 34 -262 L -46 -262 Z" fill={HOST.robe} /><Limb id="l20" t={t} seed={9} side={-1} S={S} arm={arm} look={HOST} open={0.2} /></OnBody></g>;
         }},
@@ -159,14 +176,16 @@ const Shot20: React.FC<{t: number}> = ({t}) => {
 /* ============================================================================================================ SHOT 21 */
 const Shot21: React.FC<{t: number}> = ({t}) => {
   const cam = aim([6.6, 1.75, 6.9], [0, 1.05, 0.4], 560, 760, 32);
-  const sink = sm(CUT[21] - 0.16, CUT[21] + 0.5, t), bow = sm(W.that + 0.5, W.that + 1.5, t), touch = px(cam, leafPoint(0, 0.36, 0.98));
+  const sink = sm(CUT[21] - 0.16, CUT[21] + 0.5, t), bow = sm(W.that + 0.5, W.that + 1.5, t), touch = px(cam, leafPoint(0, 0.36, 0.98)), v2 = useV2();
   return (
     <DoorStage t={t} cam={cam} seed="f21" open={0} light="night"
       ground={<><Puddle id="pu21" cam={cam} at={[1.35, 0, 1.45]} rx={0.6} rz={0.55} t={t} warm={0.8} /><Puddle id="pv21" cam={cam} at={[0.3, 0, 3.1]} rx={0.42} rz={0.3} t={t} /><UnderDoorLight cam={cam} k={1} /><GroundSplash t={t} cam={cam} x={[-4, 3]} z={[0.7, 5]} n={64} /><RainFall t={t} seed={6} /></>}
       people={[{id: 'man', pos: MAN_AT, bright: 0.74, draw: (p) => {
         // the open hand slides off the boards and comes to his chest, under the fist that holds the cloak: the upper arm swings down, the forearm folds in
-        const S: Pt = [94 * Math.cos(34 * Math.PI / 180), -405], on = onMan(touch, p), a = lerp(24, 62, sink) * Math.PI / 180, E: Pt = [S[0] + lerp(88, 86, sink) * Math.cos(a), S[1] + lerp(88, 86, sink) * Math.sin(a)], H = mixP(on, [60, -290], sink); H[1] += 26 * Math.sin(Math.PI * sink);
-        return <><Man id="m21" p={p} t={t} deg={34} near={CLOAK} hold={bunch()} pitch={0.75 * bow} acting={[[0, 'sad']]} far={{E, H, roll: lerp(0, 4, sink), dev: lerp(-14, 0, sink), pose: [[-1, FLAT], [CUT[21] + 0.1, HANG]]}} /><Drips p={p} t={t} /></>;
+        const S: Pt = [94 * Math.cos(34 * Math.PI / 180), -405], on = onMan(touch, p), a = lerp(24, 62, sink) * Math.PI / 180, E: Pt = [S[0] + lerp(88, 86, sink) * Math.cos(a), S[1] + lerp(88, 86, sink) * Math.sin(a)], H0 = mixP(on, [60, -290], sink); H0[1] += 26 * Math.sin(Math.PI * sink);
+        // version 2: the hand leaves the boards in a wider arc, so the forearm keeps its length on the way down (the first cut's path passed right under the elbow: for a few frames the hand seemed to hang from it)
+        const kq = sink, Cq: Pt = [on[0] + 4, on[1] + 150], H: Pt = v2 ? [(1 - kq) * (1 - kq) * on[0] + 2 * kq * (1 - kq) * Cq[0] + kq * kq * 60, (1 - kq) * (1 - kq) * on[1] + 2 * kq * (1 - kq) * Cq[1] + kq * kq * -290] : H0;
+        return <><Man id="m21" p={p} t={t} deg={34} tight={v2} near={CLOAK} hold={bunch()} pitch={0.75 * bow} acting={[[0, 'sad']]} far={{E, H, roll: lerp(0, 4, sink), dev: lerp(-14, 0, sink), pose: [[-1, FLAT], [CUT[21] + 0.1, HANG]]}} /><Drips p={p} t={t} /></>;
       }}]}
       over={<RainFall t={t} near seed={8} />}>
       {t < W.enough - 0.1 && <RefLabel text="JAMES 2:16" />}
@@ -263,6 +282,7 @@ const Shot27: React.FC<{t: number}> = ({t}) => {
 /* ============================================================================================================ SHOT 30 */
 /** SITTING ON THE MAT: the rig's body lowered to the floor, cut at the seat, and the crossed legs drawn as one lap of cloth. `drop` rig units. */
 const Seated: React.FC<{id: string; p: PP; hk: number; drop?: number; cloth: string; breath?: number; lapFlip?: boolean; children: (q: PP) => React.ReactNode}> = ({id, p, hk, drop = 172, cloth, breath = 0, lapFlip, children}) => {
+  const v2 = useV2(); // version 2: the folded legs are drawn in the lap (a knee at each end, the near shin across the front)
   const S = p.scale * hk, dark = mixHex(cloth, '#1B1410', 0.34), light = mixHex(cloth, '#E8C9A0', 0.18), g = `translate(${f1(p.x)} ${f1(p.y)}) scale(${lapFlip ? -S : S} ${S})`, w = 1 + 0.02 * breath, hh = 1 + 0.046 * breath, wy = p.y - 60 * S;
   return (
     <g>
@@ -274,6 +294,7 @@ const Seated: React.FC<{id: string; p: PP; hk: number; drop?: number; cloth: str
         <path d="M -178 -8 C -120 -34 -40 -40 20 -30 C 90 -26 150 -30 186 -38 C 190 -18 184 -8 170 -4 C 110 6 -120 8 -178 -8 Z" fill={dark} opacity={0.7} />
         <path d="M -30 -98 C -20 -70 10 -46 62 -34 M 70 -102 C 50 -78 10 -58 -44 -46 M -138 -82 C -120 -66 -96 -56 -66 -52 M 178 -58 C 150 -52 126 -50 104 -52" fill="none" stroke={dark} strokeWidth={6} />
         <path d="M -128 -80 C -104 -92 -78 -96 -52 -94 M 84 -96 C 112 -96 140 -84 158 -68" fill="none" stroke={light} strokeWidth={6} opacity={0.7} />
+        {v2 && <path d="M -160 -52 C -112 -60 -52 -52 6 -38 C 52 -27 100 -22 146 -24 M 166 -50 C 128 -62 84 -62 44 -50 C 30 -46 18 -41 6 -38 M -160 -52 C -168 -40 -166 -26 -152 -18 M 146 -24 C 158 -20 170 -24 176 -34" fill="none" stroke={INK} strokeWidth={5} opacity={0.72} />}
       </g>
     </g>
   );
@@ -295,6 +316,7 @@ const Shot29b: React.FC<{t: number}> = ({t}) => {
  *  The flame gutters on "a body that" and goes out on "doesn't": a thread of smoke, and the warm light leaves the room. He does not move. */
 export const LAMP_OUT = Math.round((W.doesnt + 0.2) * 30) / 30;
 const Shot30: React.FC<{t: number}> = ({t}) => {
+  const v2 = useV2(), curled = {...REST, f: REST.f.map((x) => ({...x, mcp: x.mcp + 14, pip: x.pip + 22}))} as typeof REST; // version 2: his two hands are no longer one hand twice (the far one lies more closed, a little turned)
   const k = sm(CUT[30] - 1.2, CUT[31] + 1.2, t), cam = aim([lerp(0.62, 0.6, k), 1.12, lerp(-4.12, -3.97, k)], [0.45, 0.62, -0.8], 490, 705, 42);
   const by: V3 = [0.06, 0, 0], TX = TABLE[0] + by[0], TZ = TABLE[2] + by[2], loaves: V3[] = [[TX + 0.18, TABLE_H, TZ - 0.12], [TX - 0.09, TABLE_H, TZ - 0.2], [TX + 0.04, TABLE_H + 0.055, TZ - 0.15]];
   const gut = sm(W.body - 0.25, W.body + 0.15, t), size = t >= LAMP_OUT ? 0 : lerp(1, 0.5, sm(W.body, LAMP_OUT - 0.12, t)) * (1 - 0.8 * sm(LAMP_OUT - 0.16, LAMP_OUT, t)), cold = sm(LAMP_OUT - 0.12, LAMP_OUT + 0.45, t);
@@ -307,13 +329,15 @@ const Shot30: React.FC<{t: number}> = ({t}) => {
         const c30 = 94 * Math.cos(34 * Math.PI / 180), near = asDrawn(-34, 1, hang(1));
         return <><Seated id="st30" p={p} hk={HK.host} drop={drop} cloth={HOST.robe} lapFlip>{(q) => <Host {...rigP(q)} t={t} seed={9} turned={-34} shadow={false} pitch={0.18} {...arms(tuck(-1), hang(1))} acting={[[0, 'neutral']]} />}</Seated>
           <OnBody p={st} heightK={FAITH_BODY.householder.heightK}>
-            <Limb id="l30f" t={t} seed={9} side={-1} S={[-c30 + 1, -402]} arm={{E: [-112, -318], H: [-76, -268], roll: 0, pose: REST}} look={HOST} w={[31, 24, 18]} open={[0, 0.2]} />
+            <Limb id="l30f" t={t} seed={9} side={-1} S={[-c30 + 1, -402]} arm={{E: [-112, -318], H: v2 ? [-71, -263] : [-76, -268], roll: v2 ? 9 : 0, pose: v2 ? curled : REST}} look={HOST} w={[31, 24, 18]} open={[0, 0.2]} />
             <Limb id="l30n" t={t} seed={9} side={1} S={[near.S[0] + 5, near.S[1] + 4]} arm={{E: near.E, H: [48, -262], roll: 0, pose: REST}} look={HOST} w={[29, 24, 18]} open={[0, 0]} />
           </OnBody></>;
       }}]} />
   );
 };
 
+/** version 2 (src/faith2) draws single shots */
+export {Shot19, Shot20, Shot27, Shot29b, Shot30};
 /** draws the right shot of group C for the video second `t`; nothing outside its shots */
 export const C_SHOTS: [number, React.FC<{t: number}>][] = [[18, Shot18], [19, Shot19], [20, Shot20], [21, Shot21], [22, Shot22], [27, Shot27], [30, Shot30]];
 export const FaithShotsC: React.FC<{t: number}> = ({t}) => {

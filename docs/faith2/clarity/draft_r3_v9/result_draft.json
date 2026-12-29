@@ -1,0 +1,248 @@
+{
+ "video": "faith2",
+ "stage": "draft",
+ "score": 89,
+ "passed": true,
+ "strangers": true,
+ "gates": [],
+ "criteria": [
+  {
+   "n": 1,
+   "name": "One message",
+   "counted": 5.0,
+   "counted_max": 5.0,
+   "strangers": 5.0,
+   "strangers_max": 5,
+   "why": []
+  },
+  {
+   "n": 2,
+   "name": "Question and answer",
+   "counted": 4.0,
+   "counted_max": 4.0,
+   "strangers": 4.0,
+   "strangers_max": 4,
+   "why": []
+  },
+  {
+   "n": 3,
+   "name": "The chain: every WHY, no gap",
+   "counted": 6.0,
+   "counted_max": 6.0,
+   "strangers": 3.87,
+   "strangers_max": 6,
+   "why": [
+    "2 line(s) where two or more strangers were lost"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Plain, exact words",
+   "counted": 10.0,
+   "counted_max": 10.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 5,
+   "name": "Load and pace",
+   "counted": 5.67,
+   "counted_max": 8.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "1 sentence(s) bring two new things at once",
+    "a hard line is spoken faster than the rest",
+    "a hard line is spoken faster than the rest"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Comparisons and examples",
+   "counted": 7.0,
+   "counted_max": 7.0,
+   "strangers": 3.89,
+   "strangers_max": 5,
+   "why": []
+  },
+  {
+   "n": 7,
+   "name": "The picture shows the meaning",
+   "counted": 6.34,
+   "counted_max": 7.0,
+   "strangers": 2.98,
+   "strangers_max": 5,
+   "why": [
+    "6 % of the things the lines name are not in their picture"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Who, where, when",
+   "counted": 4.0,
+   "counted_max": 4.0,
+   "strangers": 1.83,
+   "strangers_max": 2,
+   "why": []
+  },
+  {
+   "n": 9,
+   "name": "Words on screen help the voice",
+   "counted": 5.3,
+   "counted_max": 6.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "1 text(s) say other words than the voice"
+   ]
+  },
+  {
+   "n": 10,
+   "name": "Mute, and sound only",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 6.93,
+   "strangers_max": 8,
+   "why": []
+  },
+  {
+   "n": 11,
+   "name": "The whole video, once",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 7.0,
+   "strangers_max": 8,
+   "why": []
+  }
+ ],
+ "flags": [
+  {
+   "kind": 10,
+   "code": "TWO-NEW-IN-ONE",
+   "text": "two new names or hard words in one sentence: james, justified",
+   "si": 2,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "HARD-LINE-FAST",
+   "text": "the hard line is spoken at 3.6 words a second (the middle of the script is 3.1)",
+   "si": 12,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "HARD-LINE-FAST",
+   "text": "the hard line is spoken at 3.5 words a second (the middle of the script is 3.1)",
+   "si": 19,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"faith alone\" and the picture does not show it",
+   "si": null,
+   "row": 4,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"meant\" and the picture does not show it",
+   "si": null,
+   "row": 25,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"nothing\" and the picture does not show it",
+   "si": null,
+   "row": 25,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"alive\" and the picture does not show it",
+   "si": null,
+   "row": 31,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"body\" and the picture does not show it",
+   "si": null,
+   "row": 32,
+   "t": null
+  },
+  {
+   "kind": 15,
+   "code": "TEXT-OTHER-WORDS",
+   "text": "\"LUTHER: ALONE THROUGH FAITH\" uses words the voice does not say within 2 s",
+   "si": null,
+   "row": null,
+   "t": 40.2
+  }
+ ],
+ "guard": [
+  {
+   "name": "length inside its kind",
+   "ok": true,
+   "note": "118.2 s (the kind allows 90 to 120 s)"
+  },
+  {
+   "name": "kept: \"\"Faith alone\" is in the Bible once.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Luther wrote in one extra word.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Believing isn't enough: even the demons beli\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"Faith that does nothing is a body that doesn\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "the answer is the last line",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "script rule",
+   "ok": true,
+   "note": "RESULT: PASS"
+  },
+  {
+   "name": "story check",
+   "ok": true,
+   "note": "STORY SCORE: 88/100   (0 FAIL, 3 WARN)   PASS   (pass = 85 or more and no FAIL)"
+  },
+  {
+   "name": "claim ledger",
+   "ok": true,
+   "note": "SCORE 100/100 — PASS"
+  },
+  {
+   "name": "instant question",
+   "ok": true,
+   "note": "SCORE 100/100  PASS (0 FAIL, 0 WARN)"
+  }
+ ],
+ "weakest": "load and pace (1 sentence(s) bring two new things at once)",
+ "date": "2026-12-29",
+ "verdict": "PASS"
+}

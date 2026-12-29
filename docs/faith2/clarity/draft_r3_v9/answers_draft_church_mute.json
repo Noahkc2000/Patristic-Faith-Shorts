@@ -1,0 +1,61 @@
+{
+ "message": "Being saved is a gift you can't earn, but a faith that never does any good for anybody is dead, so faith alone isn't enough.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe.",
+ "answer_anchor": "112-115 s: ISN'T ALIVE / DOES NOTHING / IS A BODY / DOESN'T BREATHE",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it. Before that he had been scared for years that he was never enough for God.", "anchor": "45 s: HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT"},
+  {"id": "S2", "why": "Because Paul says it's a gift nobody earns, but his very next line says we were made for good works. James wants the good works too, so they agree.", "anchor": "58 s: THE NEXT LINE: EPHESIANS 2:10 FOR GOOD WORKS; 64 s: JAMES AGREES"},
+  {"id": "S3", "why": "Even the demons believe, and they tremble. Believing that does nothing isn't alive.", "anchor": "76 s: JAMES 2:19 EVEN THE DEMONS BELIEVE"},
+  {"id": "S4", "why": "Because the man in blue only said nice words and shut the door. He had bread on the table and the other man was still out in the rain with nothing.", "anchor": "70-73 s: HIM WELL / THE DOOR / WHAT GOOD IS THAT? (JAMES 2:16)"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the German monk, in his German Bible in 1522. The word was 'alone'.", "anchor": "35-37 s: WROTE IN ONE EXTRA WORD, the pen writes ALONE; 40 s: LUTHER'S GERMAN, 1522"},
+  {"i": 2, "a": "To make the meaning clear, that nobody earns it. He admitted it's not in the Greek.", "anchor": "45 s: HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT"},
+  {"i": 3, "a": "That God gives it as a gift, you can't earn it with good works, but He gives it so we'll do good.", "anchor": "62 s: GOD GIVES IT SO WE'LL DO GOOD"},
+  {"i": 4, "a": "That faith with only kind words and no help is no good to anyone. The shut door is faith alone.", "anchor": "109 s: THE SHUT DOOR AGAIN: FAITH ALONE"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive, like a body that doesn't breathe. And Jesus looks for whether you fed the hungry.", "anchor": "112-115 s: ISN'T ALIVE / DOES NOTHING / IS A BODY / DOESN'T BREATHE"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "113-115 s: DOES NOTHING / IS A BODY / DOESN'T BREATHE"},
+  {"what": "Faith alone was compared to a man shutting his door on a hungry man in the rain", "showed": "that wishing someone well without helping is worth nothing", "anchor": "109 s: THE SHUT DOOR AGAIN: FAITH ALONE"},
+  {"what": "People who only believe were compared to demons", "showed": "that believing by itself doesn't make you right with God", "anchor": "76 s: EVEN THE DEMONS BELIEVE"},
+  {"what": "Being saved was compared to a bundle of bread put into open hands and then shared out", "showed": "that it's a gift you didn't earn, and you're meant to do good with it", "anchor": "54 s: A GIFT. NOBODY EARNS IT.; 58 s: FOR GOOD WORKS"},
+  {"what": "Luther's German line was compared to Paul's line", "showed": "that the word 'alone' is not in Paul's", "anchor": "40 s: PAUL'S LINE - ROMANS 3:28, NO WORD HERE"}
+ ],
+ "who": [
+  {"name": "James", "is": "wrote the line in the Bible that says not by faith alone. The video didn't show who he was beyond that."},
+  {"name": "Martin Luther", "is": "a German monk who put the Bible in German in 1522 and added the word alone"},
+  {"name": "Paul", "is": "a Bible writer who wrote letters in Greek, Romans and Ephesians"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, about 390, 1,100 years before Luther, who said faith alone is not sufficient to salvation"},
+  {"name": "Jesus", "is": "the one who judges the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "101 s: WHAT JESUS LOOKS FOR", "why": "The same man who shut the door is now giving bread, then at 109 s the door is shut again. For a second I thought he had changed his mind."}
+ ],
+ "left": [
+  {"q": "If Luther said faith always does good, was he really wrong, or did he agree with James all along?", "after": "It is impossible that faith ever stop doing good."},
+  {"q": "What about somebody who believes but never gets the chance to do any good?", "after": "DOES NOTHING / IS A BODY / DOESN'T BREATHE"}
+ ],
+ "unknown": [],
+ "repeat": "'Faith alone' is in the Bible once, and it has 'not' in front of it.",
+ "repeat_anchor": "0-4 s: ALONE IS IN THE BIBLE ONCE / WITH NOT IN FRONT",
+ "swipe": "",
+ "pictures": [
+  {"id": "sheet_01", "sees": "A door is pushed shut on a sad wet man in the rain, then a finger on the Bible words 'not by faith alone', then the whole James 2:24 verse and what justified means.", "verdict": "shows it"},
+  {"id": "sheet_02", "sees": "What works means. Then a woman with a Bible in the street, puzzled, because Christians are told 'just believe'. A finger covers the word 'not'.", "verdict": "shows it"},
+  {"id": "sheet_03", "sees": "A portrait of Martin Luther, 1522, a page of his German Bible, then Luther at a desk worried he is never enough for God.", "verdict": "shows it"},
+  {"id": "sheet_04", "sees": "Luther reads Paul, 'justified by faith', and writes the extra word ALONE. Then an old torn copy of Paul's letter in Greek.", "verdict": "shows it"},
+  {"id": "sheet_05", "sees": "The two lines side by side with the word missing in Paul's. Luther admits it is not in the Greek and gives his reason. Then the question whether Paul was against James: no.", "verdict": "shows it"},
+  {"id": "sheet_06", "sees": "Open hands get a bundle, it is bread, a gift. Then other hands take the bread: for good works.", "verdict": "shows it"},
+  {"id": "sheet_07", "sees": "Good works don't earn the gift, God gives it so we'll do good. James agrees with Paul. Then a man knocks at a door on a wet night.", "verdict": "shows it"},
+  {"id": "sheet_08", "sees": "The man in blue wishes him well and shuts the door, with bread on his table. Then demons who believe and tremble, then a timeline back to about 390.", "verdict": "shows it"},
+  {"id": "sheet_09", "sees": "John Chrysostom preaches in a church that faith alone is not enough to save you. Then back to Luther.", "verdict": "shows it"},
+  {"id": "sheet_10", "sees": "Luther writes that faith can't stop doing good. Then a big crowd looks at the sky on the day Jesus judges the world.", "verdict": "shows it"},
+  {"id": "sheet_11", "sees": "The man in blue gives the hungry man bread, and Jesus says you did it to me. Then the hungry man sits outside the shut door again.", "verdict": "shows it"},
+  {"id": "sheet_12", "sees": "The hungry man is outside, the man in blue sits inside by his bread doing nothing, his lamp goes out. Then back to the finger on 'not by faith alone'.", "verdict": "shows it"},
+  {"id": "24", "sees": "A dark shape comes over the right side of the German page. I could not tell what it was, maybe just the next scene coming in.", "verdict": "something else"},
+  {"id": "26", "sees": "The back of a man's head with a note that he wore a beard then. An odd thing to tell me when I can't see his face yet.", "verdict": "something else"},
+  {"id": "101", "sees": "The man who shut the door is now outside giving bread. I took it as what he should have done, but nothing says that.", "verdict": "something else"}
+ ]
+}

@@ -10,6 +10,7 @@ import {oneHand, rigProps, type HandPlan} from '../engine/hands/TwoHands';
 import {Label} from '../engine/words/WordsKit';
 import {FAITH_BODY, LUTHER, Luther} from './FaithCast';
 import {CUT, FPS, GREEK_AT, T_SHUT, at, shotEnd, shotFrames} from './faithTimes';
+import {useV2} from './FaithV2';
 import {PointHand, RestHand} from './FaithHand';
 import {BoxChair, LutherDesk, LutherStage, SEAT, roomPx} from './FaithLutherRoom';
 import {GB, GreekBook, INK, LampPool, Plane, QL, QuillLine, RED, SERIF, c01, camLerp, ease, h1, greekLinePoint, lerp, penAt, planePoint, sm, mixHex, useFaithFonts, type PlaneCam, type Pt} from './FaithPaper';
@@ -36,6 +37,7 @@ const LutherFront: React.FC<Partial<LampRigProps> & Fig & {t: number; arms?: boo
     Order from the far side (right) to the near side (left): THUMB, the quill, FIRST FINGER, MIDDLE FINGER under the shaft, the last two curled = five digits. The shaft is held between
     the pad of the thumb and the first two fingers and rests in the web of the hand. The rig's own hand could not close its thumb on a pen. */
 const WriterHand: React.FC = () => {
+  const v2 = useV2(); // version 2: the pen is pinched between the thumb and the first finger, its point comes out at the fingertips and its shaft rises behind the thumb (it ran through the fist and came out at the little finger)
   const D: Record<string, {p: Pt[]; w: number}> = {thumb: {p: [[6, -4], [27, -10], [48, 0], [58, 18]], w: 13}, small: {p: [[10, 19], [19, 34], [27, 41]], w: 12}, ring: {p: [[16, 15], [28, 30], [37, 38]], w: 13}, middle: {p: [[22, 8], [36, 23], [48, 35]], w: 13.5}, index: {p: [[27, 1], [40, 12], [49, 27]], w: 13.5}};
   const line = (q: Pt[]) => q.length === 4 ? `M ${q[0]} C ${q[1]} ${q[2]} ${q[3]}` : `M ${q[0]} Q ${q[1]} ${q[2]}`, palm = 'M -10 -13 L 8 -13 C 20 -11, 32 -5, 34 3 C 32 13, 24 22, 15 26 C 6 24, -2 18, -10 15 Z', brown = mixHex(LUTHER_SHADE, '#4A1E10', 0.5);
   const digit = (k: string) => <g key={k}><path d={line(D[k].p)} stroke={brown} strokeWidth={D[k].w + 5} /><path d={line(D[k].p)} stroke={LUTHER_SKIN} strokeWidth={D[k].w} /></g>;
@@ -44,7 +46,7 @@ const WriterHand: React.FC = () => {
       {Object.values(D).map((q, i) => <path key={i} d={line(q.p)} stroke={INK} strokeWidth={q.w + 14} />)}<path d={palm} fill={INK} stroke={INK} strokeWidth={14} />
       {digit('thumb')}
       <path d={palm} fill={LUTHER_SKIN} stroke={brown} strokeWidth={5} />
-      <g transform="translate(62 46) rotate(-116) scale(0.105)"><Quill /></g>
+      <g transform={v2 ? 'translate(64 34) rotate(-124) scale(0.105)' : 'translate(62 46) rotate(-116) scale(0.105)'}><Quill /></g>{v2 && digit('thumb')}
       {['small', 'ring', 'middle', 'index'].map(digit)}
       <path d={palm} fill={LUTHER_SKIN} /><path d="M -10 15 C -2 18, 6 24, 15 26" stroke={LUTHER_SHADE} strokeWidth={5} />
       <path d="M 24 -2 Q 31 1 32 6 M 19 6 Q 26 9 27 14" stroke={LUTHER_SHADE} strokeWidth={2.6} />
@@ -66,14 +68,14 @@ const Shot7: React.FC<{t: number}> = ({t}) => {
 /** Clarity and camera pass, 2026-12-28. "…and Luther said so himself": strangers asked "said WHAT?", and six flat pages ran in a row with no face. So the
     last 1.9 s of shot 12 is HIM, close, at the same desk by the same candle: the quill is still, his eyes lift from the page on "himself". The camera does
     not move (his own words are the thing to read). The card gives his words from the later letter; the picture is the man of 1522, and the label says so. */
-const Shot12b: React.FC<{t: number}> = ({t}) => {
-  const cam: Cam3 = frameAt(0, [0, 1.42, 0], 2.02, 905, 139, 7, 34, 520), up = ease(c01((t - at('himself', 38.6) + 0.12) / 0.34)), A = GREEK_AT + 0.08, k = ease(c01((t - A) * 6));
+const Shot12b: React.FC<{t: number; /** version 2: how far his eyes are up (0..1) and his own spoken words; no card of the first cut */ v2?: {up: number; says?: unknown; push?: number}}> = ({t, v2}) => {
+  const cam: Cam3 = frameAt(0, [0, 1.42, 0], 2.02 - 0.1 * (v2?.push ?? 0), 905, 139, 7, 34, 520), up = v2 ? v2.up : ease(c01((t - at('himself', 38.6) + 0.12) / 0.34)), A = GREEK_AT + 0.08, k = ease(c01((t - A) * 6));
   const plan = {...oneHand('l', [-38, -291], {kind: 'rest', size: 0.01}, {at: [150, -286], th: {kind: 'rest', palm: [90, -70]}}), elbows: {l: [-128, -321] as Pt}} as HandPlan;
-  const him = (p: Fig, arms: boolean) => <LutherFront {...p} x={p.x + 66} y={p.y + 10} arms={arms} t={t} seed={4} turn={0.62} tilt={lerp(4, 1.5, up)} pitch={lerp(0.5, 0.12, up)} lookX={lerp(0.35, 0.1, up)} lookY={lerp(0.8, 0.05, up)} {...hands(plan)} hold={{l: <WriterHand />}} />;
+  const him = (p: Fig, arms: boolean) => <LutherFront {...p} x={p.x + 66} y={p.y + 10} arms={arms} t={t} seed={4} turn={0.62} tilt={lerp(4, 1.5, up)} pitch={lerp(0.5, 0.12, up)} lookX={lerp(0.35, 0.1, up)} lookY={lerp(0.8, 0.05, up)} {...hands(plan)} hold={{l: <WriterHand />}} {...(v2?.says ? {says: v2.says as never} : {})} />;
   return <LutherStage t={t} seed="f12b" cam={cam} hide={['window', 'right']} light="candle" back3={<BoxChair />} front={<LutherDesk t={t} />}
     figure={(p) => him(p, false)} over={(p) => him(p, true)}
     shade={<LampPool id="b12b" at={[560, 900]} r={[900, 1240]} dark={0.5} soft={0.42} warm={0.05} t={t} />}
-    top={<><Label text="LUTHER, IN A LATER LETTER:" at={GREEK_AT + 0.04} until={shotEnd(12)} x={540} y={292} size={46} anchor="middle" t={t} />
+    top={v2 ? null : <><Label text="LUTHER, IN A LATER LETTER:" at={GREEK_AT + 0.04} until={shotEnd(12)} x={540} y={292} size={46} anchor="middle" t={t} />
       {t >= A && <div style={{position: 'absolute', left: 110, top: 346, width: 860, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, k).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '18px 24px 22px', textAlign: 'center', fontFamily: FONT.caption, fontWeight: 800, fontSize: 68, lineHeight: 1.12, color: INK}}>
         <span data-txt="verse" data-cap="0.7">{'\u201C\u2026the word \u2026 is'}<br /><span style={{color: RED}}>not in the Greek</span>{'\u2026\u201D'}</span></div>}</>} />;
 };
@@ -104,13 +106,14 @@ const RearNeck: React.FC<{ink: number}> = ({ink}) => (
 );
 /** from behind: his arms are IN FRONT of him, so his back is drawn over them. "Extremely troubled": the head sinks, the shoulders drop, the hand on the desk closes on its edge. */
 const Shot8: React.FC<{t: number}> = ({t}) => {
+  const v2 = useV2(); // version 2: his right elbow lies nearer his side, so no sharp corner of sleeve stands out past his back
   const u = (t - CUT[8]) / (shotEnd(8) - CUT[8]), k = ease(u), b = breath(t - CUT[8] + 0.2, 3.4), cam: Cam3 = frameAt(0, [0, 1.42, 0], lerp(2.62, 2.54, k), 800, lerp(17, 15, k), 8, 34, lerp(630, 640, k));
   const sink = sm(at('extremely', 22) - 0.1, at('troubled', 23) + 0.25, t), grip = sm(at('troubled', 23) - 0.15, at('conscience', 24) + 0.15, t);
   // the shoulders drop: the figure gets a little shorter from the seat up; the hand is lifted by as much, so it stays on the desk
   const sy = 1 - 0.04 * sink, hy = (y: number) => -196 + (y + 196) / sy, c = (v: number) => v * grip;
   // his left arm: the elbow a little out, the forearm forward on the desk, the back of the hand up, the thumb on the side of his middle
-  const plan = oneHand('r', [52, hy(-350) - 3 * b], {kind: 'rest', palm: [90, -74], mirror: true} as never, {at: [-188, hy(-330) + 3.7 * b], th: {kind: 'rest', palm: [90, -65], pitch: -35, flex: c(14), curl: [c(34), c(38), c(42), c(44)], mirror: true} as never});
-  const nod = 15 * sink, tilt = -4 - 3 * sink, fig = (p: Fig, layer: 'arms' | 'body') => <LampRig look={LUTHER} {...FAITH_BODY.luther} weight={false} alive="breath" {...p} t={t} seed={4} back tilt={tilt} headOffset={[0, nod]} shadow={false} layer={layer} {...hands(plan)} elbows={{l: [-146, hy(-325) + 2 * b], r: [136, -319]}} />;
+  const plan = oneHand('r', [v2 ? 66 : 52, hy(v2 ? -344 : -350) - 3 * b], {kind: 'rest', palm: [90, -74], mirror: true} as never, {at: [-188, hy(-330) + 3.7 * b], th: {kind: 'rest', palm: [90, -65], pitch: -35, flex: c(14), curl: [c(34), c(38), c(42), c(44)], mirror: true} as never});
+  const nod = 15 * sink, tilt = -4 - 3 * sink, fig = (p: Fig, layer: 'arms' | 'body') => <LampRig look={LUTHER} {...FAITH_BODY.luther} weight={false} alive="breath" {...p} t={t} seed={4} back tilt={tilt} headOffset={[0, nod]} shadow={false} layer={layer} {...hands(plan)} elbows={{l: [-146, hy(-325) + 2 * b], r: v2 ? [116, -310] : [136, -319]}} />;
   const rear = (p: Fig) => {
     const s = p.scale * FAITH_BODY.luther.heightK, ink = s > 1.4 ? 5 : 7.5, body = `translate(${p.x} ${p.y}) scale(${s}) rotate(${(Math.sin(t * 0.35 + 6.8) * 0.7).toFixed(3)})`, head = `${body} rotate(${(Math.sin(t * 0.27 + 9.2) * 1.6 + tilt).toFixed(3)} 0 -464.6) translate(0 ${nod.toFixed(2)})`;
     return <g><g transform={head}><ShortRear ink={ink} beard /></g><g transform={`${body} scale(1.0805)`}><RearNeck ink={ink} /></g><g transform={head}><ShortRear ink={ink} /></g></g>;
@@ -215,15 +218,16 @@ const OldWords: React.FC<{alleyn: number; dust?: number; faint?: number}> = ({al
 /* ============================================================================================================ SHOT 10: Paul's line */
 /** Romans 3:28 (ESV) in plain English, the words he says in big bold capitals; each lights as it is spoken. The Greek under it is only the proof */
 const PlainVerse: React.FC<{t: number; from: number}> = ({t, from}) => {
+  const v2 = useV2();
   if (t < from) return null;
   const k = ease(c01((t - from) * 6)), W: [string, number][][] = [[['JUSTIFIED', at('justified', 30)]], [['BY', at('by', 31.4)], ['FAITH', at('faith', 31.7)]]];
   const small: React.CSSProperties = {fontWeight: 700, fontSize: 52, lineHeight: 1.15, color: '#3A2E24'};
   return (
     <div style={{position: 'absolute', left: 90, top: 262, width: 900, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, k).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '20px 26px 24px', textAlign: 'center', fontFamily: FONT.caption, color: INK}}>
-      <div data-txt="ref" style={{fontWeight: 800, fontSize: 44, letterSpacing: 1, color: RED, marginBottom: 8, whiteSpace: 'nowrap'}}>APOSTLE PAUL · ROMANS 3:28</div>
-      <div data-txt="verse" style={small}>For we hold that one is</div>
-      {W.map((row, i) => <div key={i} data-txt="verse" data-cap="0.7" style={{fontWeight: 900, fontSize: 122, lineHeight: 1.02, display: 'flex', justifyContent: 'center', gap: 30}}>{row.map(([w, a]) => { const on = c01((t - a + 0.04) * 8); return <span key={w} style={{color: INK, padding: '0 10px', backgroundImage: 'linear-gradient(#FFD24A, #FFD24A)', backgroundRepeat: 'no-repeat', backgroundPosition: '0 62%', backgroundSize: `${(100 * on).toFixed(1)}% 64%`}}>{w}</span>; })}</div>)}
-      <div data-txt="verse" style={small}>apart from works of the law.</div>
+      <div data-txt="ref" {...(v2 ? {'data-g': 'rom'} : {})} style={{fontWeight: 800, fontSize: 44, letterSpacing: 1, color: RED, marginBottom: 8, whiteSpace: 'nowrap'}}>{v2 ? 'PAUL · ROMANS 3:28' : 'APOSTLE PAUL · ROMANS 3:28'}</div>
+      {!v2 && <div data-txt="verse" style={small}>For we hold that one is</div>}
+      {W.map((row, i) => <div key={i} data-txt="verse" {...(v2 ? {'data-g': 'rom'} : {})} data-cap="0.7" style={{fontWeight: 900, fontSize: 122, lineHeight: 1.02, display: 'flex', justifyContent: 'center', gap: 30}}>{row.map(([w, a]) => { const on = c01((t - a + 0.04) * 8); return <span key={w} style={{color: INK, padding: '0 10px', backgroundImage: 'linear-gradient(#FFD24A, #FFD24A)', backgroundRepeat: 'no-repeat', backgroundPosition: '0 62%', backgroundSize: `${(100 * on).toFixed(1)}% 64%`}}>{w}</span>; })}</div>)}
+      {!v2 && <div data-txt="verse" style={small}>apart from works of the law.</div>}
     </div>
   );
 };
@@ -286,7 +290,7 @@ const SheetHand: React.FC<{tip: Pt; ang: number; L: number; t: number}> = ({tip,
     <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${ang + 34}) scale(${-L / 950} ${L / 950}) translate(393.3 414.9)`}><path d="M -179 -197 Q -181 -172 -170 -152" fill="#DBAD84" stroke={INK} strokeWidth={8} strokeLinecap="round" /></g></g>
 );
 const Shot25: React.FC<{t: number}> = ({t}) => {
-  const ok = useFaithFonts(); if (!ok) return null;
+  const v2 = useV2(), ok = useFaithFonts(); if (!ok) return null;
   const u = ease((t - CUT[25]) / (shotEnd(25) - CUT[25])), cam: PlaneCam = {...LINE_CAM, s: 0.655, look: [184, 560], to: [lerp(150, 112, u), 860], rz: -3.4}, w = c01((t - CUT[25] + 1.2) / (shotEnd(25) - CUT[25] + 2.2));
   const L = [running(545, 330, 810, 1, 1), running(545, 450, 760, 1, 2), running(545, 570, 820, w, 3)], nib = planePoint(cam, L[2].pen), A = at('Real', 72) - 0.1, k = c01((t - A) * 6);
   const hold = planePoint(cam, [545, 1005]);
@@ -296,8 +300,8 @@ const Shot25: React.FC<{t: number}> = ({t}) => {
       <Svg><SheetHand tip={hold} ang={-12} L={620} t={t} /><QuillHand nib={nib} k={0.6} rot={14} grip={0.15} len={900} t={t} uid="b25" /></Svg>
       <LampPool id="b25l" at={[470, 820]} r={[980, 980]} dark={0.55} soft={0.45} top={[640, 0.45]} warm={0.02} t={t} /><CandleOn id="b25c" at={[-60, 560]} t={t} />
       {/* every stranger stopped here twice: "he added ALONE, and now he is on the other side?" The label says the turn is meant (clarity round 3, 2026-12-28) */}
-      <div style={{position: 'absolute', left: 90, width: 900, top: 262, textAlign: 'center'}}><span data-txt="label" data-cap="0.7" style={{fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 50, lineHeight: 1.22, letterSpacing: 1, color: '#FFF3D2', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>LUTHER ADDED {'\u201C'}ALONE{'\u201D'}.<br />YET HE ALSO WROTE:</span></div>
-      {t >= A && <div style={{position: 'absolute', left: 90, top: 404, width: 900, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, ease(k)).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '20px 30px 24px', textAlign: 'center', fontFamily: FONT.caption, fontWeight: 800, fontSize: 70, lineHeight: 1.12, color: INK}}>
+      {!v2 && <div style={{position: 'absolute', left: 90, width: 900, top: 262, textAlign: 'center'}}><span data-txt="label" data-cap="0.7" style={{fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 50, lineHeight: 1.22, letterSpacing: 1, color: '#FFF3D2', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>LUTHER ADDED {'\u201C'}ALONE{'\u201D'}.<br />YET HE ALSO WROTE:</span></div>}
+      {!v2 && t >= A && <div style={{position: 'absolute', left: 90, top: 404, width: 900, boxSizing: 'border-box', transform: `scale(${lerp(0.93, 1, ease(k)).toFixed(4)})`, background: '#FBF5E4', borderRadius: 14, boxShadow: `0 0 0 5px ${INK}, 0 16px 34px rgba(0,0,0,0.5)`, padding: '20px 30px 24px', textAlign: 'center', fontFamily: FONT.caption, fontWeight: 800, fontSize: 70, lineHeight: 1.12, color: INK}}>
         <span data-txt="verse" data-cap="0.7">{'\u201CIt is impossible'}<br />{'that '}<span style={{color: RED}}>faith</span>{' ever stop'}<br /><span style={{color: RED}}>doing good</span>{'.\u201D'}<br /><span style={{fontSize: 40, letterSpacing: 1, color: '#6A5A48'}}>HIS PREFACE TO ROMANS</span></span></div>}
     </AbsoluteFill>
   );
@@ -327,6 +331,8 @@ const Shot29: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+/** version 2 (src/faith2) draws single shots */
+export {Shot7, Shot8, Shot9, Shot10, Shot11, Shot12b, Shot25, LutherFront, WriterHand};
 /* ============================================================================================================ what the video mounts */
 const SHOTS: [number, React.FC<{t: number}>][] = [[7, Shot7], [8, Shot8], [9, Shot9], [10, Shot10], [11, Shot11], [25, Shot25], [28, Shot28], [29, Shot29]];
 /** the frames of this group: [from, to) */

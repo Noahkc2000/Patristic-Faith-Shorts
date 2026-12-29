@@ -1,0 +1,60 @@
+{
+ "message": "God saves you as a gift you can't earn, but faith that never does any good for anybody isn't living faith, so faith alone isn't enough.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing is dead, like a body that doesn't breathe. God gives the gift so we'll do good.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe",
+ "whys": [
+  {"id": "S1", "why": "He said it made Paul's meaning clear, that nobody earns it. He'd also been scared for years that he could never do enough.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Paul says it's a gift nobody earns, but his very next line says God made us for good works. So he and James want the same thing.", "anchor": "read his very next line: God made us \"for good works\""},
+  {"id": "S3", "why": "Even the demons believe, and it does them no good. Faith that does nothing isn't alive.", "anchor": "Believing isn't enough: even the demons believe, and tremble"},
+  {"id": "S4", "why": "Because you shut the door and he was still hungry and out in the rain. Nice words, but nobody gave him anything.", "anchor": "You wish him well, and shut the door"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk translating the Bible into German. The word was 'alone'.", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it made the meaning clear, that nobody earns it, even though he admitted it's not in the Greek.", "anchor": "Luther admitted it's \"not in the Greek\", but said it made the meaning clear"},
+  {"i": 3, "a": "That being saved is a gift you can't earn, and God gives it so we'll go and do good.", "anchor": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"i": 4, "a": "That faith with only kind words and no help is no good to anyone. Believing by itself isn't enough.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that does nothing isn't alive. It's like a body that isn't breathing.", "anchor": "faith alone, behind a shut door, isn't alive"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not real living faith", "anchor": "Faith that does nothing is a body that doesn't breathe"},
+  {"what": "Believing and doing nothing was compared to wishing a hungry man well and shutting the door", "showed": "that words or belief with no action help nobody", "anchor": "You wish him well, and shut the door"},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that just believing God is real isn't enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that He counts what you do for the hungry as done for Him", "anchor": "whoever feeds a hungry man feeds Him"}
+ ],
+ "who": [
+  {"name": "James", "is": "the Bible writer who said 'justified by works and not by faith alone' and gave the hungry man picture"},
+  {"name": "Martin Luther", "is": "a monk who was translating the Bible into German in 1522 and added the word 'alone'"},
+  {"name": "Paul", "is": "another Bible writer, wrote in Greek, said 'justified by faith' and that it's a gift"},
+  {"name": "John Chrysostom", "is": "a famous preacher from about 390, long before Luther, who said faith alone isn't enough. His name was only on the screen."},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "And Luther? Even he never meant a faith that does nothing.", "why": "I had him down as the one who got it wrong, then he's suddenly on the same side. I had to catch up on whether the video was against him or not."}
+ ],
+ "left": [
+  {"q": "If it's a gift nobody earns, how can James say we're justified by works? Is it both?", "after": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"q": "So was Luther wrong to put the word in, or not?", "after": "Even he never meant a faith that does nothing."}
+ ],
+ "unknown": [],
+ "repeat": "The only place the Bible says 'faith alone', it has 'not' in front of it.",
+ "repeat_anchor": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
+ "swipe": "",
+ "pictures": [
+  {"id": "0", "sees": "a sad, wet man at a door while somebody's hand pushes it shut on him; the voice is talking about words in the Bible", "verdict": "something else"},
+  {"id": "1", "sees": "the same man being shut out, no Bible in sight yet", "verdict": "something else"},
+  {"id": "3", "sees": "a finger pointing at the word 'not' before 'faith alone' in a Bible", "verdict": "shows it"},
+  {"id": "15", "sees": "a woman with a Bible on a street looking puzzled, with 'just believe' written by her", "verdict": "shows it"},
+  {"id": "28", "sees": "Luther at his desk with a big dark shadow behind him, worried", "verdict": "shows it"},
+  {"id": "37", "sees": "a hand with a quill writing ALONE above 'through faith'", "verdict": "shows it"},
+  {"id": "41", "sees": "Luther's line and Paul's line, with an empty box where the word isn't", "verdict": "shows it"},
+  {"id": "53", "sees": "a cloth bundle of bread landing in open hands, a gift", "verdict": "shows it"},
+  {"id": "58", "sees": "other people's hands taking the bread, so it's being shared", "verdict": "shows it"},
+  {"id": "71", "sees": "a man with bread on his table shutting the door on the hungry man", "verdict": "shows it"},
+  {"id": "77", "sees": "dark winged demons cowering around a beam of light", "verdict": "shows it"},
+  {"id": "79", "sees": "a timeline going back from Luther to a question mark at about 390", "verdict": "shows it"},
+  {"id": "99", "sees": "a crowd looking up at light breaking through the clouds, judgement day", "verdict": "shows it"},
+  {"id": "103", "sees": "the man in blue has given the hungry man bread", "verdict": "shows it"},
+  {"id": "115", "sees": "the man sitting still by his bread and the lamp gone out", "verdict": "shows it"}
+ ]
+}

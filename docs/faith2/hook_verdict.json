@@ -1,0 +1,43 @@
+{
+ "_how": "Look at out/qa/faith2_opening_strip.jpg (top row 0 to 0.73 s, every 2nd frame; bottom row 0.8 to 1.9 s; each frame is 216 px wide: multiply by 5 for picture pixels). Answer as a stranger with a thumb on the screen. Only VERY ENGAGING passes.",
+ "frames": [
+  "007e9bb8f8fc0000",
+  "007e9eb9fc7c0000",
+  "007ebeb9fc7c0000",
+  "007ebcf3f83c5000"
+ ],
+ "happens": "A hand from inside pushes a wooden door shut on a soaked, hungry man in the rain who holds out his open hand.",
+ "mover": "the door leaf, pushed by the householder's hand",
+ "mover_from": [
+  900,
+  220,
+  1080,
+  1920
+ ],
+ "mover_to": [
+  600,
+  220,
+  1080,
+  1920
+ ],
+ "alive": "the door keeps closing over his face until it slams at 2.5 s; his begging hand lifts and then sinks; rain falls; the pushing arm shoves twice",
+ "face_change": "the hungry man: hopeful to worried at 0.2 s, to sad at 1.35 s",
+ "unfinished": "the door is half shut at 1 s: will it close on him, and what has a shut door to do with the question",
+ "clear": "The door and the pushing hand are whole and in clear air against the dark room; the man is whole until the door covers him, which is the event. His open hand sits near the left edge (x about 100 to 230). The caption sits on his chest and partly on the hand that holds his cloak. Looked at again on the final file (draft 15, 2026-12-29): the door leaf itself runs out to the right edge of the picture, so the box where it rests lies partly under the phone's buttons (the gate's row M4 says so); its leading edge and the fingers of the pushing hand are in clear view left of the buttons. Draft 18 (2026-12-29): the hand that pushes the door was redrawn as the householder's near hand (thumb up, in line with his forearm) after two blind hand reviewers read the old one as flipped; the event, its timing and the framing are the same, so the verdict GOOD of the 18 blind viewers stands and was not judged again.",
+ "beats_best": "No. Joseph's opening has one clear, fast event tied to its words. Here the event is clear (18 blind viewers in six rounds all said the same sentence) but the door moves evenly from 0.4 to 1.3 s and the picture and the question only join at the cut to the Bible page at 2.6 s.",
+ "weakest": "Picture and question do not join until the cut to the Bible page; the door moves slowly and evenly from 0.4 to 1.3 s; the pushing hand reads flat ('like a sticker') to all viewers. A door-edge grab was built and tried in round 5 and dropped: the fingers on the edge read as drawn wrong.",
+ "verdict": "GOOD",
+ "_fields": {
+  "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",
+  "mover": "what moves, e.g. \"the sling stone\"",
+  "mover_from": "its box on FRAME 0 in the finished 1080x1920 picture: [left, top, right, bottom]. If the event is a face changing: the face",
+  "mover_to": "its box at 1.0 s: [left, top, right, bottom] (the same box for a face)",
+  "alive": "what still moves between 1 s and 2 s besides the camera (a creep, a count, a second change). \"nothing\" is a fail",
+  "face_change": "whose face changes because of it and when (\"scorn to alarm at 0.4 s\"), or \"\" if none",
+  "unfinished": "what is NOT finished at 1 s: what the viewer waits to see",
+  "clear": "is the moving thing whole in frame, in clear air (nothing between it and what it acts on), outside YouTube's cover zones? Say what is behind it",
+  "beats_best": "beside the strip of the best opening so far (Joseph, 70.3 % stayed): would this one stop a thumb at least as well, and why",
+  "weakest": "the weakest thing still in it (there always is one; an empty answer is not honest)",
+  "verdict": "VERY ENGAGING | GOOD | NOT YET"
+ }
+}

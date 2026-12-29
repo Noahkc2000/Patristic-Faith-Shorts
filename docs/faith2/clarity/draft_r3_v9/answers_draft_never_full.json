@@ -1,0 +1,50 @@
+{
+ "message": "Believing in God is a gift you can't earn, but if your believing never makes you do any good for people, it isn't real, living faith.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing is dead, like a body that isn't breathing. Real faith does good, like feeding the hungry man instead of shutting the door on him.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns being right with God. He had also spent years scared he could never do enough.", "anchor": "said it made the meaning clear"},
+  {"id": "S2", "why": "Because Paul says it's a gift you don't earn, but his very next line says God made us for good works. So both of them want the good to be there.", "anchor": "But read his very next line: God made us \"for good works\"."},
+  {"id": "S3", "why": "Because even the demons believe, and that obviously doesn't make them good. Believing that does nothing isn't alive.", "anchor": "Believing isn't enough: even the demons believe, and tremble."},
+  {"id": "S4", "why": "Because he was still hungry and out in the rain. Nice words and a shut door gave him nothing, and there was bread on the table.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk who was putting the Bible into German. The word was \"alone\".", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it made the meaning clear, that you can't earn it.", "anchor": "but said it made the meaning clear"},
+  {"i": 3, "a": "That God saves you as a gift, you don't earn it with good deeds, but he gives it so that you'll go and do good.", "anchor": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"i": 4, "a": "That believing without doing anything is like wishing a hungry man well and shutting the door. It's no use to anyone.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that does nothing isn't alive.", "anchor": "faith alone, behind a shut door, isn't alive"}
+ ],
+ "compared": [
+  {"what": "Faith alone was compared to wishing a hungry man well and shutting the door on him", "showed": "that believing without helping does no good", "anchor": "You wish him well, and shut the door."},
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that just believing something is true doesn't make you right with God", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that what you do for a person in need counts as done to him", "anchor": "Jesus says whoever feeds a hungry man feeds Him."}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote part of the Bible, the one who wrote \"not by faith alone\". It didn't say more about who he was."},
+  {"name": "Martin Luther", "is": "a German monk who translated the Bible into German in 1522 and added the word \"alone\""},
+  {"name": "Paul", "is": "another Bible writer, who wrote letters in Greek and said \"justified by faith\""},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther, who said faith alone isn't enough. I only saw his name on the screen."},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "even the demons believe, and tremble", "why": "It jumped from the man at the door to demons. I got the point, but not what they believe or why they shake."}
+ ],
+ "left": [
+  {"q": "If it's a free gift, how can I still miss out by not doing good?", "after": "Good works don't earn the gift."},
+  {"q": "How much good is enough?", "after": "Faith that does nothing is a body that doesn't breathe."},
+  {"q": "Who was James?", "after": "James wrote: \"justified by works and not by faith alone.\""}
+ ],
+ "unknown": ["Ephesians", "Romans", "Chrysostom"],
+ "repeat": "Faith that does nothing is a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": "That warning is old.",
+ "pictures": [
+  {"id": "0", "sees": "a sad, wet man in the rain and someone closing a door on him, while the voice talks about words in the Bible", "verdict": "something else"},
+  {"id": "1", "sees": "the same door closing on the wet man, nothing to do with a phrase being in the Bible once", "verdict": "something else"},
+  {"id": "2", "sees": "the door nearly shut", "verdict": "something else"},
+  {"id": "114", "sees": "the man in blue sitting calmly beside his bread and lamp, clearly alive, while the voice says a body that doesn't breathe", "verdict": "something else"}
+ ]
+}

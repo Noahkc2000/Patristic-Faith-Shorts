@@ -6,6 +6,7 @@ import React from 'react';
 import {Loaf2} from './FaithDoor';
 import {INK, h1, mixHex, type Pt} from './FaithPaper';
 import {READER_KNIT, READER_SHADE, READER_SKIN, type Sleeve} from './FaithHand';
+import {useV2} from './FaithV2';
 
 const N = (v: number) => v.toFixed(1), D2 = Math.PI / 180;
 const KNIT: Sleeve = {kind: 'knit', color: READER_KNIT};
@@ -40,6 +41,7 @@ const Shadowed: React.FC<{id: string; dx: number; dy: number; blur: number; o: n
 const fingerPath = (n: number, w: number) => `M ${N(-w * 0.5)} 30 C ${N(-w * 0.5)} ${N(-n * 0.2)}, ${N(-w * 0.54)} ${N(-n * 0.36)}, ${N(-w * 0.54)} ${N(-n * 0.45)} C ${N(-w * 0.54)} ${N(-n * 0.55)}, ${N(-w * 0.47)} ${N(-n * 0.62)}, ${N(-w * 0.47)} ${N(-n * 0.74)} C ${N(-w * 0.46)} ${N(-n * 0.92)}, ${N(-w * 0.28)} ${N(-n)}, 0 ${N(-n)} C ${N(w * 0.28)} ${N(-n)}, ${N(w * 0.46)} ${N(-n * 0.92)}, ${N(w * 0.47)} ${N(-n * 0.74)} C ${N(w * 0.47)} ${N(-n * 0.62)}, ${N(w * 0.54)} ${N(-n * 0.55)}, ${N(w * 0.54)} ${N(-n * 0.45)} C ${N(w * 0.54)} ${N(-n * 0.36)}, ${N(w * 0.5)} ${N(-n * 0.2)}, ${N(w * 0.5)} 30`;
 export type PalmProps = {/** the wrist, px */ wrist: Pt; /** the way the fingers point (degrees, -90 = up) */ ang: number; /** hand length, px */ L: number; hand?: 'l' | 'r'; skin?: string; shade?: string; sleeve?: Sleeve; /** degrees the forearm turns at the wrist */ bend?: number; /** 0 flat .. 1 the fingers close a little round what lies in the hand */ curl?: number; /** 0 the fingers spread .. 1 they lie side by side */ close?: number; t?: number; uid: string; /** the thumb against the middle finger, degrees (- = away from the hand, + = in over the palm). Default -41 */ thumb?: number; /** 'thumb' = only the thumb, for a second copy in front of what lies in the hand; 'shade' = the same without its root, for the shadow it throws */ layer?: 'all' | 'thumb' | 'shade'};
 export const PalmHand: React.FC<PalmProps> = ({wrist, ang, L, hand = 'l', skin = READER_SKIN, shade = READER_SHADE, sleeve = KNIT, bend = 0, curl = 0, close = 0, t = 0, uid: uid0, thumb: ta, layer = 'all'}) => {
+  const v2 = useV2();
   const uid = layer === 'thumb' ? `${uid0}T` : layer === 'shade' ? `${uid0}S` : uid0, thumbEl = (): React.ReactNode => finger(5, -122, -222, 350, 122, ta ?? -41 + 9 * curl, true);
   const k = L / 950, g = hand === 'l' ? 1 : -1, line = mixHex(shade, '#4A1E10', 0.5), hi = mixHex(skin, '#FFF1DC', 0.42), f = `${uid}f`, s = `${uid}s`, life = (i: number) => 0.8 * Math.sin(t * (1.1 + i * 0.23) + i * 2.1);
   const finger = (i: number, x: number, y: number, n0: number, w: number, a: number, thumb = false) => {
@@ -58,7 +60,9 @@ export const PalmHand: React.FC<PalmProps> = ({wrist, ang, L, hand = 'l', skin =
       </g>
     );
   };
-  const PALM = 'M -108 0 C -112 -50, -134 -96, -176 -158 C -190 -184, -150 -262, -98 -276 C -130 -330, -148 -400, -148 -478 C -110 -514, -60 -524, -40 -514 C -10 -538, 30 -534, 46 -510 C 80 -524, 120 -506, 138 -476 C 176 -474, 206 -446, 208 -410 C 210 -270, 146 -110, 108 0 Z';
+  // version 2 (2026-12-29): the skin of the palm ends at the SAME curve as its ink line at the ball of the thumb (the first cut's fill bulged past the line there)
+  const palmV2 = (() => { const ar = (ta ?? -41 + 9 * curl) * D2, cs = Math.cos(ar), sn = Math.sin(ar), P: Pt = [-122 - 61 * cs - 2 * sn, -222 - 61 * sn + 2 * cs], c2: Pt = [P[0] - 62 * sn, P[1] + 62 * cs]; return `M -108 0 C -112 -50, ${N(c2[0])} ${N(c2[1])}, ${N(P[0])} ${N(P[1])} L -98 -276 C -130 -330,`; })();
+  const PALM = (v2 ? palmV2 : 'M -108 0 C -112 -50, -134 -96, -176 -158 C -190 -184, -150 -262, -98 -276 C -130 -330,') + ' -148 -400, -148 -478 C -110 -514, -60 -524, -40 -514 C -10 -538, 30 -534, 46 -510 C 80 -524, 120 -506, 138 -476 C 176 -474, 206 -446, 208 -410 C 210 -270, 146 -110, 108 0 Z';
   const art = (
     <g transform={`translate(${N(wrist[0])} ${N(wrist[1])}) rotate(${(ang + 90).toFixed(3)}) scale(${(g * k).toFixed(4)} ${k.toFixed(4)})`}>
       <g transform={`translate(0 -6) rotate(${bend})`}><Arm sleeve={sleeve} skin={skin} shade={shade} f={f} /></g>
@@ -77,7 +81,10 @@ export const PalmHand: React.FC<PalmProps> = ({wrist, ang, L, hand = 'l', skin =
         <path d="M -122 -372 C -52 -366, 2 -290, -2 -190 C -4 -130, -22 -84, -36 -50" strokeWidth={6} opacity={0.72} /><path d="M -112 -376 C -40 -374, 52 -336, 116 -262" strokeWidth={5} opacity={0.62} /><path d="M 190 -356 C 130 -392, 50 -400, -34 -458" strokeWidth={5} opacity={0.62} />
         <path d="M -132 -494 Q -98 -480 -64 -492 M -42 -522 Q -2 -508 36 -520 M 56 -500 Q 92 -486 126 -494 M 138 -440 Q 168 -424 194 -428" strokeWidth={4.6} opacity={0.6} /><path d="M -78 -2 Q 0 14 78 -4" strokeWidth={4} opacity={0.5} />
       </g>
-      <path d="M -108 -4 C -112 -50, -134 -96, -176 -158 C -180 -167, -181 -176, -179 -186 M -104 -288 C -130 -336, -146 -396, -148 -456 M 209 -420 C 210 -270, 146 -110, 108 -2" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      {v2 ? (() => { // version 2: the ball's line runs INTO the thumb's outer edge (the first cut left a small hook where the two missed each other)
+        const ar = (ta ?? -41 + 9 * curl) * D2, cs = Math.cos(ar), sn = Math.sin(ar), on = (x: number, y: number): Pt => [-122 + x * cs - y * sn, -222 + x * sn + y * cs], P = on(-61, 2), Q = on(-63, -64), c2: Pt = [P[0] - 62 * sn, P[1] + 62 * cs];
+        return <path d={`M -108 -4 C -112 -50, ${N(c2[0])} ${N(c2[1])}, ${N(P[0])} ${N(P[1])} L ${N(Q[0])} ${N(Q[1])} M -104 -288 C -130 -336, -146 -396, -148 -456 M 209 -420 C 210 -270, 146 -110, 108 -2`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />;
+      })() : <path d="M -108 -4 C -112 -50, -134 -96, -176 -158 C -180 -167, -181 -176, -179 -186 M -104 -288 C -130 -336, -146 -396, -148 -456 M 209 -420 C 210 -270, 146 -110, 108 -2" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />}
       <path d="M -49 -516 L -50 -490 M 44 -510 L 43 -484 M 135 -474 L 132 -448" fill="none" stroke={line} strokeWidth={6} strokeLinecap="round" />
     </g>
   );

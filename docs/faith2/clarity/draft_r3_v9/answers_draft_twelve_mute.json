@@ -1,0 +1,63 @@
+{
+ "message": "Just believing in God isn't enough: it's a free gift, but if your faith is real you do good things, like feeding a hungry person.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe.",
+ "answer_anchor": "ISN'T ALIVE / DOES NOTHING / IS A BODY / DOESN'T BREATHE (112 to 115 s)",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it. He had also been scared for years that he was never good enough for God.", "anchor": "HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45 s)"},
+  {"id": "S2", "why": "Because Paul also says God made us for good works. You don't earn the gift, but you get it so you'll do good, and James agrees.", "anchor": "GOD GIVES IT SO WE'LL DO GOOD, then JAMES AGREES (62 to 64 s)"},
+  {"id": "S3", "why": "Because even the demons believe, and they just tremble. Believing without doing anything is dead.", "anchor": "EVEN THE DEMONS BELIEVE (76 s)"},
+  {"id": "S4", "why": "Because he shut the door and the man was still outside, wet, with no food. There was bread right there on the table.", "anchor": "HIM WELL / THE DOOR / WHAT GOOD IS THAT? (70 to 73 s)"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk. The word was ALONE.", "anchor": "WROTE IN ONE EXTRA WORD, and he writes ALONE (35 to 37 s)"},
+  {"i": 2, "a": "To make the meaning clear, that nobody earns it.", "anchor": "IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45 s)"},
+  {"i": 3, "a": "Being saved is a gift you can't earn, but God gives it so you'll do good things.", "anchor": "A GIFT. NOBODY EARNS IT. / FOR GOOD WORKS (54 to 59 s)"},
+  {"i": 4, "a": "That nice words and believing are no use if you don't actually help. Faith by itself is like shutting the door on him.", "anchor": "THE SHUT DOOR AGAIN: FAITH ALONE (109 s)"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive, like a body that doesn't breathe.", "anchor": "ISN'T ALIVE / DOES NOTHING / IS A BODY / DOESN'T BREATHE (112 to 115 s)"}
+ ],
+ "compared": [
+  {"what": "Faith alone was compared to a shut door with a hungry man outside", "showed": "that believing without helping does no good to anybody", "anchor": "THE SHUT DOOR AGAIN: FAITH ALONE (109 s)"},
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "DOES NOTHING / IS A BODY / DOESN'T BREATHE (113 to 115 s)"},
+  {"what": "Being saved was compared to a bundle of bread dropped into your hands", "showed": "that you get it free and then you share it with other people", "anchor": "A GIFT. NOBODY EARNS IT. (54 s), hands taking the bread (56 to 59 s)"},
+  {"what": "People who only believe were compared to demons", "showed": "that demons believe too, so believing can't be enough", "anchor": "EVEN THE DEMONS BELIEVE (76 s)"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that helping someone counts as doing it to Jesus", "anchor": "JESUS: \"...you did it to me.\" (106 s)"}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote a part of the Bible, the part that says not by faith alone"},
+  {"name": "Martin Luther", "is": "a German monk who put the Bible in German in 1522 and added the word alone"},
+  {"name": "Paul", "is": "a writer in the Bible who wrote letters in Greek"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther, who said faith alone is not enough"},
+  {"name": "Jesus", "is": "the one who judges the world and looks for whether you fed hungry people"}
+ ],
+ "lost": [
+  {"line": "PAUL · ROMANS 3:28 JUSTIFIED BY FAITH", "why": "James just said not by faith alone and now Paul says by faith. I thought they were fighting until later."},
+  {"line": "EVEN LUTHER SAID: FAITH ALWAYS DOES GOOD", "why": "I thought Luther was the one who was wrong, then he sort of agrees. I had to think about whose side he is on."}
+ ],
+ "left": [
+  {"q": "Did Luther get in trouble for adding a word to the Bible?", "after": "IT MADE THE MEANING CLEAR: NOBODY EARNS IT"},
+  {"q": "How much good do you have to do for it to be enough?", "after": "WHAT JESUS LOOKS FOR:"}
+ ],
+ "unknown": ["justified (it told me: right with God)", "works (it told me: the good we do)", "monk", "Romans", "Ephesians", "Chrysostom", "sufficient", "salvation", "preface"],
+ "repeat": "Even the demons believe, so just believing isn't enough.",
+ "repeat_anchor": "EVEN THE DEMONS BELIEVE (76 s)",
+ "swipe": "LUTHER'S GERMAN, 1522 / PAUL'S LINE · ROMANS 3:28 (40 s), it got like school there with old papers and lots of small writing",
+ "pictures": [
+  {"id": "2", "sees": "someone in a blue sleeve shuts the door on a sad wet man; I didn't know who they were yet or what it had to do with faith", "verdict": "shows it"},
+  {"id": "16", "sees": "a finger slides over the word not and hides it, so it says by faith alone", "verdict": "shows it"},
+  {"id": "24", "sees": "an old page in German that I can't read, and a dark shadow comes over it from the side, I don't know why", "verdict": "something else"},
+  {"id": "26", "sees": "the back of a man's head at a desk; the words say it's Luther with a beard but you can't see a beard, and he looks different from the painting", "verdict": "something else"},
+  {"id": "27", "sees": "Luther sitting with a big dark shadow behind him, he's scared he's not good enough", "verdict": "shows it"},
+  {"id": "31", "sees": "a finger on writing in letters I can't read, I guess it's Paul's words", "verdict": "shows it"},
+  {"id": "38", "sees": "torn gold scraps on black, I couldn't tell what it was until the words said a copy of Paul's letter", "verdict": "something else"},
+  {"id": "40", "sees": "two cards one above the other: Luther's has ALONE, Paul's has an empty box", "verdict": "shows it"},
+  {"id": "47", "sees": "two little paper tags with PAUL and JAMES and a hand pointing between them, asking if they disagree", "verdict": "shows it"},
+  {"id": "56", "sees": "different people's hands taking the bread out of the cloth; at first it looked like they were grabbing it off the person, then I got that it's sharing", "verdict": "shows it"},
+  {"id": "76", "sees": "three black demons with wings standing under a light, then they duck and cover their heads", "verdict": "shows it"},
+  {"id": "79", "sees": "a line with marks, Luther at one end and a question mark box at the other, somebody from long before him", "verdict": "shows it"},
+  {"id": "97", "sees": "a big crowd seen from behind looking at grey clouds, with only the word HIMSELF; I didn't know what it was until the next words", "verdict": "something else"},
+  {"id": "101", "sees": "the man in blue comes out and gives the hungry man bread; I thought he had shut the door, so did he change his mind?", "verdict": "shows it"},
+  {"id": "109", "sees": "the hungry man is outside the shut door again after he just got bread, it was confusing for a second", "verdict": "something else"},
+  {"id": "115", "sees": "the man in blue sits by his bread doing nothing, and the lamp goes out and it gets dark, like his faith died", "verdict": "shows it"}
+ ]
+}

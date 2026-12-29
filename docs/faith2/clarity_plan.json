@@ -1,10 +1,10 @@
 [
  {
   "id": "P01",
-  "t0": 0.0,
-  "t1": 4.3,
+  "t0": 0,
+  "t1": 4.67,
   "line": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
-  "picture": "An open Bible in lamplight, very close. A woman's fingertip slides along one line toward two bright words: FAITH ALONE. Her finger moves on and uncovers the small word in front of them: NOT. One question stays at the top of the screen.",
+  "picture": "Night and rain, seen from inside a house through its open door. A thin, wet, grey-bearded man stands outside and holds out one open hand to us. From the right a hand in a blue sleeve lies flat on the door and pushes it. The door closes steadily across him; his open hand lifts, his face falls, his hand sinks. Then the door goes over his last eye and shuts. One question stands at the top of the screen. Then an open Bible in lamplight, very close: a woman's thumb slides off the small word in front of two bright words, FAITH ALONE. The small word is NOT.",
   "labels": [
    "WHY ISN'T FAITH ALONE ENOUGH?"
   ],
@@ -20,6 +20,7 @@
    ]
   ],
   "shows": [
+   "a hand pushing a door shut on a hungry man in the rain",
    "an open Bible",
    "the bright words FAITH ALONE",
    "the word NOT, uncovered in front of them"
@@ -35,12 +36,12 @@
  },
  {
   "id": "P02",
-  "t0": 4.3,
-  "t1": 8.1,
+  "t0": 4.67,
+  "t1": 9.23,
   "line": "James wrote: \"justified by works and not by faith alone.\"",
   "picture": "The same page, seen along the line and held still. The whole sentence lights up word by word: 'a person is justified by works and not by faith alone'. Her hand rests at the edge of the page.",
   "labels": [
-   "JAMES 2:24 · ESV"
+   "JAMES 2:24 · THE BIBLE"
   ],
   "says": [
    [
@@ -69,13 +70,13 @@
  },
  {
   "id": "P03",
-  "t0": 8.1,
-  "t1": 12.8,
+  "t0": 9.23,
+  "t1": 13.97,
   "line": "Justified means right with God, and works means the good we do.",
-  "picture": "The same page, still. A small paper note unfolds beside the lit word JUSTIFIED. The note says: RIGHT WITH GOD. Then a second note unfolds beside the lit word WORKS. It says: WHAT WE DO. Her fingertip rests under the first word, then drops to the second.",
+  "picture": "The same page, still. A paper note comes up under the lit sentence. It says: JUSTIFIED MEANS: RIGHT WITH GOD. Then a second note takes its place: WORKS MEANS: THE GOOD WE DO. Her fingertip rests at the edge of the page.",
   "labels": [
-   "RIGHT WITH GOD",
-   "WHAT WE DO"
+   "JUSTIFIED MEANS: RIGHT WITH GOD",
+   "WORKS MEANS: THE GOOD WE DO"
   ],
   "says": [
    [
@@ -89,8 +90,8 @@
    ]
   ],
   "shows": [
-   "a note beside JUSTIFIED: right with God",
-   "a note beside WORKS: what we do"
+   "a note: justified means right with God",
+   "a note: works means the good we do"
   ],
   "new": [
    "the two plain notes"
@@ -103,12 +104,13 @@
  },
  {
   "id": "P04",
-  "t0": 12.8,
-  "t1": 15.9,
+  "t0": 13.97,
+  "t1": 17.8,
   "line": "But many Christians hear the opposite. Just believe.",
-  "picture": "A city street today, in daylight. Many people of different ages walk past. A poster on the wall behind them says JUST BELIEVE. One young woman with a ponytail has stopped with a small Bible open in her hand. She is the reader whose hand we saw. She reads the line again and her brow tightens.",
+  "picture": "A city street today, in daylight. Many people of different ages walk past. One young woman with a ponytail has stopped with a small Bible open in her hands. She is the reader whose hand we saw. Beside her, over the street, a tag and two big words say what she was told: MANY CHRISTIANS ARE TOLD: \"JUST BELIEVE\". Then her page from above, in her two hands: her thumb slides over the small word NOT and covers it, so the line now reads 'by faith alone'.",
   "labels": [
-   "JUST BELIEVE"
+   "tag: MANY CHRISTIANS ARE TOLD:",
+   "\"JUST BELIEVE\""
   ],
   "says": [
    [
@@ -123,8 +125,8 @@
   ],
   "shows": [
    "many people on a street",
-   "a poster: JUST BELIEVE",
-   "the reader, stopped, with her Bible open"
+   "the reader, stopped, with her Bible open",
+   "her thumb covering the word NOT: just believe"
   ],
   "new": [
    "the reader"
@@ -139,13 +141,11 @@
  },
  {
   "id": "P05",
-  "t0": 15.9,
-  "t1": 18.6,
+  "t0": 17.8,
+  "t1": 20.43,
   "line": "So where did \"faith alone\" come from?",
-  "picture": "Close on her face. Her thumb rests under two lit words on her page: FAITH ALONE. Her eyes lift from the page and search past us, lips closed. She wants to know where those two words come from.",
-  "labels": [
-   "FAITH ALONE"
-  ],
+  "picture": "Close on her face in the street, her Bible open in both hands. Her eyes lift from the page and search past us, her lips a little open. She wants to know where those two words come from.",
+  "labels": [],
   "says": [
    [
     "faith alone"
@@ -157,7 +157,7 @@
   ],
   "shows": [
    "the reader's face, searching",
-   "the words FAITH ALONE under her thumb"
+   "her open Bible"
   ],
   "new": [],
   "people": [
@@ -170,12 +170,12 @@
  },
  {
   "id": "P06a",
-  "t0": 18.6,
-  "t1": 21.2,
+  "t0": 20.43,
+  "t1": 23.63,
   "line": "In 1522, a monk named Martin Luther",
-  "picture": "The reader's table again, by lamplight. Her hand lays down a real old painting of a man in black with a soft dark cap, and draws back. A tag names him, and a big year stands beside the painting: 1522.",
+  "picture": "The reader's table again, by lamplight. Her thumb lays down a real old painting of a man in black with a soft dark cap, and draws back. His name stands under it, MARTIN LUTHER, and a big year above it: 1522.",
   "labels": [
-   "tag: MARTIN LUTHER · A GERMAN MONK",
+   "MARTIN LUTHER",
    "1522"
   ],
   "says": [
@@ -207,12 +207,12 @@
  },
  {
   "id": "P06b",
-  "t0": 21.2,
-  "t1": 23.6,
+  "t0": 23.63,
+  "t1": 26.0,
   "line": "was translating the Bible into German.",
-  "picture": "Her hand lays a second real paper under the painting: a printed page from long ago, in old German letters, held still. Its tag says what it is.",
+  "picture": "A step nearer on her table. Her hand lays down a second real paper: a printed page from long ago, in old German letters, held still. Big plain words say what it is: HIS BIBLE IN GERMAN.",
   "labels": [
-   "tag: HIS BIBLE IN GERMAN"
+   "HIS BIBLE IN GERMAN"
   ],
   "says": [
    [
@@ -237,12 +237,12 @@
  },
  {
   "id": "P07",
-  "t0": 23.6,
-  "t1": 29.0,
+  "t0": 26.0,
+  "t1": 30.23,
   "line": "For years he'd feared he could never do enough to be right with God.",
-  "picture": "A narrow room on a winter night. Luther sits at his desk, seen from behind, head bent, one hand flat on the page. He has a full beard now and a plain dark coat; a tag names him: LUTHER, 1522. A row of candles burnt down to stubs stands beside him: he has sat like this for many nights, for years. A shaft of cold light from the small high window falls beside him; the light stands for God, and he keeps his head out of it. Then close: his other hand grips the edge of the desk, the knuckles pale. On the wall his own shadow stands taller than he does, and in the shadow hangs a pair of scales: one pan is heaped up and still it does not come level. He is afraid it is NEVER ENOUGH.",
+  "picture": "A narrow room on a winter night, snow at the window. Luther sits at his desk, seen from behind, head bent, one hand on the edge of the desk; a tag names him and explains the beard: LUTHER IN 1522 (HE WORE A BEARD THEN). His head sinks lower. Then from the side: he has a full dark beard and a plain dark coat, he grips the desk, and on the wall behind him his own shadow stands far taller than he is. Two big words stand over him: NEVER ENOUGH.",
   "labels": [
-   "tag: LUTHER, 1522",
+   "tag: LUTHER IN 1522 (HE WORE A BEARD THEN)",
    "NEVER ENOUGH"
   ],
   "says": [
@@ -261,9 +261,8 @@
   ],
   "shows": [
    "Luther bent over his desk, seen from behind",
-   "candles burnt down: many nights, for years",
-   "scales in his shadow that never come level: never enough",
-   "light that stands for God, and he stays out of it"
+   "his head sinking: afraid",
+   "his tall shadow over him and the words NEVER ENOUGH"
   ],
   "new": [],
   "people": [
@@ -276,8 +275,8 @@
  },
  {
   "id": "P08",
-  "t0": 29.0,
-  "t1": 32.9,
+  "t0": 30.23,
+  "t1": 35.0,
   "line": "Then he read Paul, another Bible writer: \"justified by faith\".",
   "picture": "Over Luther's shoulder onto a page of Greek print on his desk. His finger runs down the page and stops under one line. Beside that line a card brings Paul's words in English, only the three the voice reads: '...justified by faith...'. His shoulders come down a little and he breathes out: this line speaks to his fear.",
   "labels": [
@@ -313,8 +312,8 @@
  },
  {
   "id": "P09",
-  "t0": 32.9,
-  "t1": 35.6,
+  "t0": 35.0,
+  "t1": 38.43,
   "line": "Luther wrote in one extra word. Alone.",
   "picture": "Very close on the tip of a quill, held still. It stops in the middle of a line of German handwriting and waits. Then Luther writes six more letters in wet, shining ink: alleyn. Beside the wet word the plain English appears: ALONE. It is one extra word.",
   "labels": [
@@ -348,8 +347,8 @@
  },
  {
   "id": "P10a",
-  "t0": 35.6,
-  "t1": 38.0,
+  "t0": 38.43,
+  "t1": 40.2,
   "line": "But Paul wrote in Greek,",
   "picture": "The reader's table again. Her hand lays down a real, torn, brown piece of papyrus, held close and still: rows of old Greek capital letters in ink can be seen on it. Big plain words beside it say why we look at it: PAUL WROTE IN GREEK. Its small tag says what the paper is.",
   "labels": [
@@ -379,13 +378,13 @@
  },
  {
   "id": "P10b",
-  "t0": 38.0,
-  "t1": 40.3,
+  "t0": 40.2,
+  "t1": 42.17,
   "line": "and that word isn't in his line.",
-  "picture": "Two lines, one above the other, held still, in clean print. The upper line is Luther's printed German page: a ring of ink closes round the word alleyn, with the small word ALONE beside it. The lower line is Paul's Greek, whole and clean, nothing torn. Right under the ringed word an EMPTY dashed box opens: the word is not there in his line.",
+  "picture": "Two plain cards, one above the other, held still, over Luther's printed German page, which is dimmed far back. The upper card says LUTHER: and holds his line in English: ALONE THROUGH FAITH, with ALONE in red. The lower card says PAUL: and holds his line in English: BY FAITH, and in front of it an EMPTY dashed box that says NO WORD HERE. The box turns red: the word is not there in his line.",
   "labels": [
-   "source: LUTHER, 1522",
-   "source: PAUL'S GREEK"
+   "LUTHER: ALONE THROUGH FAITH",
+   "PAUL: (NO WORD HERE) BY FAITH"
   ],
   "says": [
    [
@@ -398,8 +397,8 @@
    ]
   ],
   "shows": [
-   "Luther's line with the word ALONE ringed",
-   "Paul's Greek line, whole, with an empty box in the same place"
+   "Luther's line with the word ALONE in red",
+   "Paul's line, with an empty box in the same place: NO WORD HERE"
   ],
   "new": [
    "the empty box"
@@ -412,8 +411,8 @@
  },
  {
   "id": "P11",
-  "t0": 40.3,
-  "t1": 45.7,
+  "t0": 42.17,
+  "t1": 47.0,
   "line": "Luther admitted it's \"not in the Greek\", but said it made the meaning clear.",
   "picture": "Luther's face, close, in candlelight. He has put the quill down and looks straight at us, calm, with no guilt and no pride. His lips move only for four words. A white card settles over him with those words of his own: '...not in the Greek...'. Under it his reason, and the meaning he meant in plain words: HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT. Nobody earns being right with God: that is what he wanted the word to say.",
   "labels": [
@@ -448,8 +447,8 @@
  },
  {
   "id": "P12",
-  "t0": 45.7,
-  "t1": 48.0,
+  "t0": 47.0,
+  "t1": 50.0,
   "line": "Was Paul against James, then? No.",
   "picture": "A lamp-lit table, seen level with its top and held still. Two old letters lie side by side, a hand's width apart. The name PAUL is written on one and JAMES on the other. The lamp lights the gap between them: are they against each other? On the word No, two hands slide the letters together until their edges touch.",
   "labels": [
@@ -484,18 +483,17 @@
  },
  {
   "id": "P13",
-  "t0": 48.0,
-  "t1": 53.4,
+  "t0": 50.0,
+  "t1": 54.97,
   "line": "In another letter, Paul says God saves us as a gift. Nobody earns it.",
-  "picture": "The same table, held still. A second scroll unrolls beside the first; its tag says it is another letter of Paul. One word on it lights: GIFT. Then the reader, seen from a little below: her open, empty palms. A tied cloth bundle comes to rest in them out of the light overhead. Her eyes lift to the light, lips closed. She did nothing to earn it; nobody could.",
+  "picture": "The reader's two open, empty palms, seen from above in warm light. A tag says whose words these are: PAUL, ANOTHER LETTER: EPHESIANS 2:8–9. A tied cloth bundle comes down out of the light and comes to rest in her hands. The cloth falls open: bread. One line stands over it: A GIFT. NOBODY EARNS IT.",
   "labels": [
-   "tag: PAUL, ANOTHER LETTER: EPHESIANS 2:8",
+   "tag: PAUL, ANOTHER LETTER: EPHESIANS 2:8–9",
    "A GIFT. NOBODY EARNS IT."
   ],
   "says": [
    [
-    "letter",
-    "scroll"
+    "letter"
    ],
    [
     "gift"
@@ -506,9 +504,9 @@
    ]
   ],
   "shows": [
-   "a second scroll: another letter of Paul",
-   "the word GIFT",
-   "the reader's empty hands receive a bundle from the light"
+   "the tag: another letter of Paul",
+   "her empty hands receive a bundle from the light: a gift",
+   "the line: nobody earns it"
   ],
   "new": [
    "the gift"
@@ -523,10 +521,10 @@
  },
  {
   "id": "P14",
-  "t0": 53.4,
-  "t1": 58.1,
+  "t0": 54.97,
+  "t1": 59.67,
   "line": "But read his very next line: God made us \"for good works\".",
-  "picture": "The same scroll. A fingertip drops ONE row, to the very next line, and its words light: FOR GOOD WORKS. Then the reader opens the bundle. There is bread in it. She holds the loaf out, and an old man and a child each take a piece.",
+  "picture": "The same two hands with the open bundle of bread. The tag changes: THE NEXT LINE: EPHESIANS 2:10. Three other hands come in, one after another, and each takes a loaf from her hands. One line stands over them: FOR GOOD WORKS.",
   "labels": [
    "tag: THE NEXT LINE: EPHESIANS 2:10",
    "FOR GOOD WORKS"
@@ -541,9 +539,9 @@
    ]
   ],
   "shows": [
-   "the next line of the same letter",
+   "the tag: the next line of the same letter",
    "the words FOR GOOD WORKS",
-   "the reader gives the bread to others"
+   "her bread is taken by other hands: she gives it away"
   ],
   "new": [
    "the bread"
@@ -558,13 +556,13 @@
  },
  {
   "id": "P15",
-  "t0": 58.1,
-  "t1": 63.1,
+  "t0": 59.67,
+  "t1": 64.1,
   "line": "Good works don't earn the gift. God gives it so we'll do good.",
-  "picture": "Two plain cards side by side, held still. The left card says EARNED BY GOOD WORKS. A pencil line strikes it through and it goes dim: good works do not earn the gift. The right card says GIVEN SO WE DO GOOD, and it lights up. Then a row of people of every age: the loaf goes from hand to hand, each one breaks off a piece and passes it on.",
+  "picture": "Two plain cards on the table, one above the other, held still. The upper card says GOOD WORKS EARN THE GIFT. A red line strikes it through and it goes dim: good works do not earn the gift. The lower card says GOD GIVES IT SO WE'LL DO GOOD, and it lights up.",
   "labels": [
-   "EARNED BY GOOD WORKS",
-   "GIVEN SO WE DO GOOD"
+   "GOOD WORKS EARN THE GIFT (struck through)",
+   "GOD GIVES IT SO WE'LL DO GOOD"
   ],
   "says": [
    [
@@ -581,9 +579,8 @@
    ]
   ],
   "shows": [
-   "the card EARNED BY GOOD WORKS, struck through",
-   "the card GIVEN SO WE DO GOOD, lit",
-   "the bread passed from hand to hand"
+   "the card GOOD WORKS EARN THE GIFT, struck through",
+   "the card GOD GIVES IT SO WE'LL DO GOOD, lit"
   ],
   "new": [
    "the two cards"
@@ -596,10 +593,10 @@
  },
  {
   "id": "P16",
-  "t0": 63.1,
-  "t1": 65.4,
+  "t0": 64.1,
+  "t1": 66.63,
   "line": "James agrees. He gives a picture.",
-  "picture": "The table of the two letters again, in the same frame; the letters lie together now. A hand lays the letter marked JAMES squarely on top of the letter marked PAUL: they fit, one stack. A plain line says it: JAMES AGREES. Then the top letter's flap opens toward the lamp and its ink glows warm: the picture James gives comes out of it next.",
+  "picture": "The table of the two letters again. Two hands slide the letter marked PAUL and the letter marked JAMES together until they touch: they fit. A plain line says it: JAMES AGREES. Then one hand lifts the letter of JAMES toward the lamp: the picture James gives comes out of it next.",
   "labels": [
    "JAMES AGREES"
   ],
@@ -617,9 +614,9 @@
    ]
   ],
   "shows": [
-   "the letter of James laid on the letter of Paul: they fit",
+   "the letters of Paul and James pushed together: they fit",
    "the line JAMES AGREES",
-   "the letter of James opening to the lamp"
+   "the letter of James lifted to the lamp"
   ],
   "new": [],
   "people": [],
@@ -630,8 +627,8 @@
  },
  {
   "id": "P17",
-  "t0": 65.4,
-  "t1": 70.1,
+  "t0": 66.63,
+  "t1": 70.17,
   "line": "A hungry man knocks at your door on a cold, wet night.",
   "picture": "Night, and heavy rain. From behind the shoulder of a thin man in a soaked cloak: he lifts his fist and knocks three times on a wooden door. Then we are inside, looking out through the door as it opens a hand's width. Lamplight falls on his wet, hungry face, and his eyes come up to us. It is our door.",
   "labels": [],
@@ -667,8 +664,8 @@
  },
  {
   "id": "P18",
-  "t0": 70.1,
-  "t1": 73.2,
+  "t0": 70.17,
+  "t1": 72.27,
   "line": "You wish him well, and shut the door.",
   "picture": "Inside the house, at the doorway, seen from the side. A table with a loaf of bread stands in front of us. The man of the house smiles kindly and pats the hungry man's shoulder: he wishes him well. Then he pushes the door shut, and the hungry man is gone behind the wood. We turn a little to the table: the bread has not moved.",
   "labels": [],
@@ -702,8 +699,8 @@
  },
  {
   "id": "P19",
-  "t0": 73.2,
-  "t1": 74.7,
+  "t0": 72.27,
+  "t1": 75.53,
   "line": "\"What good is that?\"",
   "picture": "Outside again, wide and still. The door is shut. The hungry man stands small in the rain and lowers his hand from the wood. A lit window glows beside him.",
   "labels": [
@@ -729,13 +726,13 @@
  },
  {
   "id": "P20",
-  "t0": 74.7,
-  "t1": 78.2,
+  "t0": 75.53,
+  "t1": 78.23,
   "line": "Believing isn't enough: even the demons believe, and tremble.",
-  "picture": "The same wide frame of the shut door. We slide slowly past the man into the dark behind him. Two dim shapes of shadow, with no faces, flinch and shrink back from the thin line of light under the door. A shiver runs through them: the demons believe, and tremble.",
+  "picture": "A dark, empty place under one shaft of light from above. Three winged shapes of shadow, with no faces, look up into the light: EVEN THE DEMONS BELIEVE GOD IS REAL. Then they cower down and a shiver runs through them: they tremble. A tag gives the verse: JAMES 2:19.",
   "labels": [
    "JAMES 2:19",
-   "EVEN THE DEMONS BELIEVE"
+   "EVEN THE DEMONS BELIEVE GOD IS REAL"
   ],
   "says": [
    [
@@ -748,8 +745,8 @@
    ]
   ],
   "shows": [
-   "two shadow shapes behind him: the demons",
-   "they flinch and tremble at the light"
+   "three shadow shapes in a shaft of light: the demons",
+   "they look up, then cower and tremble"
   ],
   "new": [
    "the shadows"
@@ -764,13 +761,13 @@
  },
  {
   "id": "P21a",
-  "t0": 78.2,
-  "t1": 79.8,
+  "t0": 78.23,
+  "t1": 80.0,
   "line": "That warning is old.",
-  "picture": "Luther's painted face, the real portrait we saw, small at the right end of a long ribbon of years, with his year 1522. Over his portrait hangs the warning we have just heard, in plain words: FAITH ALONE: NOT ENOUGH. The warning slides backward along the ribbon, far to the left, and stop at the lamp-lit door of an old church. A stamp lands on the ribbon and stays: LONG BEFORE LUTHER: 1,100 YEARS. The warning is old: it was already said by someone who lived long before him. The stamp stays on screen over the first second of the church.",
+  "picture": "A long ribbon of years. At its right end hangs Luther's painted face, the real portrait we saw. Over the ribbon stands the warning we have just heard, in plain words: FAITH ALONE: NOT ENOUGH. The warning slides backward along the ribbon, far to the left, and the notches light one by one. At the far end hangs an empty frame of the same make with a question mark in it, under a year: ABOUT 390, 1,100 YEARS EARLIER. Who said it then?",
   "labels": [
    "FAITH ALONE: NOT ENOUGH",
-   "LONG BEFORE LUTHER: 1,100 YEARS"
+   "ABOUT 390 · 1,100 YEARS EARLIER"
   ],
   "says": [
    [
@@ -783,9 +780,9 @@
    ]
   ],
   "shows": [
-   "a ribbon of years running back from Luther's portrait to an old church door",
+   "a ribbon of years running back from Luther's portrait to about 390",
    "the warning FAITH ALONE: NOT ENOUGH carried back along it",
-   "the stamp: 1,100 years before Luther"
+   "an empty frame with a question mark at the old end"
   ],
   "new": [
    "the jump back in time"
@@ -793,18 +790,18 @@
   "people": [],
   "place": "a crowded church long ago",
   "when": "long before Luther",
-  "device": "a ribbon of years runs backward from Luther's portrait to a church door and a stamp says how far",
+  "device": "a ribbon of years runs backward from Luther's portrait to an empty frame with a question mark; the next shot fills the frame",
   "hold": true,
   "label_stays": true
  },
  {
   "id": "P21b",
-  "t0": 79.8,
-  "t1": 84.8,
+  "t0": 80.0,
+  "t1": 85.5,
   "line": "Long before Luther, a famous preacher said faith alone isn't \"sufficient to salvation\".",
-  "picture": "A crowded church lit by lamps. We stand among the people and look past their heads to a thin, balding preacher with a short beard at the reading desk. A mother lifts her child to see him. A tag names him. A card holds his words: FAITH ALONE IS NOT 'SUFFICIENT TO SALVATION'.",
+  "picture": "A crowded church lit by lamps. We stand among the people and look past their heads to a thin, balding preacher with a short beard at the reading desk. His name stands over him from the first moment, the answer to the question mark: JOHN CHRYSOSTOM, A FAMOUS PREACHER, ABOUT 390. Then close on him: one open hand out toward the people, his lips move, and a card over his head holds his words: FAITH ALONE IS NOT \"SUFFICIENT TO SALVATION\".",
   "labels": [
-   "tag: JOHN CHRYSOSTOM · A FAMOUS EARLY PREACHER",
+   "tag: JOHN CHRYSOSTOM · A FAMOUS PREACHER · ABOUT 390",
    "verse: FAITH ALONE IS NOT \"SUFFICIENT TO SALVATION\""
   ],
   "says": [
@@ -837,10 +834,10 @@
  },
  {
   "id": "P22",
-  "t0": 84.8,
-  "t1": 87.9,
+  "t0": 85.5,
+  "t1": 88.43,
   "line": "In plain words: not enough to save you.",
-  "picture": "Chrysostom from the waist up, seen a little from below and held still. One open palm is raised toward the people; his lips are closed. The people grow quiet. A plain card beside his hand puts his old words in plain words: NOT ENOUGH TO SAVE YOU.",
+  "picture": "Chrysostom from the waist up, held still, his lips closed, one hand on his chest and one on the open book. Over his head his old words stand in plain words: IN PLAIN WORDS: NOT ENOUGH TO SAVE YOU.",
   "labels": [
    "NOT ENOUGH TO SAVE YOU"
   ],
@@ -853,8 +850,8 @@
    ]
   ],
   "shows": [
-   "Chrysostom with one hand raised",
-   "the plain card: not enough to save you"
+   "Chrysostom, still, lips closed",
+   "the plain words: not enough to save you"
   ],
   "new": [],
   "people": [
@@ -867,12 +864,13 @@
  },
  {
   "id": "P23",
-  "t0": 87.9,
-  "t1": 92.2,
+  "t0": 88.43,
+  "t1": 92.23,
   "line": "And Luther? Even he never meant a faith that does nothing.",
-  "picture": "Luther's face again at his desk: the same calm, straight look, lips closed. Then his desk from above his hand: the sheet with his extra word, alleyn, still lies there, and he does not cross it out. He lays a clean sheet right beside it and brings the same quill over it. A plain line stands over the two sheets: LUTHER'S 'ALONE' NEVER MEANT 'DOES NOTHING'. He kept his word, and he never meant a faith that does nothing.",
+  "picture": "Luther's face again at his desk: the same calm, straight look, lips closed, under the words AND LUTHER? Then his desk from above his hands: one hand lies flat on a clean sheet and the other writes with the quill. A plain line stands over the sheet: EVEN LUTHER SAID: FAITH ALWAYS DOES GOOD.",
   "labels": [
-   "LUTHER'S 'ALONE' NEVER MEANT 'DOES NOTHING'"
+   "AND LUTHER?",
+   "EVEN LUTHER SAID: FAITH ALWAYS DOES GOOD"
   ],
   "says": [
    [
@@ -887,9 +885,8 @@
    ]
   ],
   "shows": [
-   "Luther's face, then the sheet with his extra word, kept",
-   "a clean sheet beside it and the same quill",
-   "the line: Luther's 'alone' never meant 'does nothing'"
+   "Luther's face, then his hand writing on a clean sheet",
+   "the line: even Luther said faith always does good"
   ],
   "new": [],
   "people": [
@@ -902,10 +899,10 @@
  },
  {
   "id": "P24",
-  "t0": 92.2,
-  "t1": 96.4,
+  "t0": 92.23,
+  "t1": 96.6,
   "line": "He wrote: \"It is impossible that faith ever stop doing good.\"",
-  "picture": "Close on the clean sheet, with the edge of the first sheet and its word alleyn still in view. His hand, easy now, writes a fresh line in long even strokes; the candle burns steady. A card brings what he wrote in plain English: 'It is impossible that faith ever stop doing good.'",
+  "picture": "Close on the sheet, held: his hand writes a fresh line in long even strokes. A card brings what he wrote in plain English: 'It is impossible that faith ever stop doing good.'",
   "labels": [
    "tag: LUTHER, PREFACE TO ROMANS",
    "verse: It is impossible that faith ever stop doing good."
@@ -935,10 +932,10 @@
  },
  {
   "id": "P25",
-  "t0": 96.4,
-  "t1": 101.8,
+  "t0": 96.6,
+  "t1": 101.3,
   "line": "Jesus Himself describes the day He judges the world, and what He looks for.",
-  "picture": "All sound stops. A dark hillside with a great crowd of every age, seen from low on the slope: the whole world. Broad rays of light pour down over them, and every head comes up. Nobody is drawn in the light: the light stands for Jesus, the judge. Then the crowd nearer, held still: faces lifted, waiting to hear what He looks for. A father's hand tightens on his son's.",
+  "picture": "All sound stops. A grey hillside with a great crowd of every age, seen from behind: the whole world, and the reader stands among them. The clouds open and broad rays of light pour down over them. Nobody is drawn in the light: the light stands for Jesus, the judge. One line names the day: THE DAY JESUS JUDGES THE WORLD.",
   "labels": [
    "THE DAY JESUS JUDGES THE WORLD"
   ],
@@ -960,7 +957,7 @@
   "shows": [
    "a great crowd on a hillside: the world",
    "broad light over them: Jesus, the judge",
-   "faces lifted, waiting"
+   "the line: the day Jesus judges the world"
   ],
   "new": [
    "the last day"
@@ -973,13 +970,13 @@
  },
  {
   "id": "P26",
-  "t0": 101.8,
-  "t1": 104.9,
+  "t0": 101.3,
+  "t1": 103.93,
   "line": "\"I was hungry and you gave Me food.\"",
-  "picture": "The same doorway as before, in the same frame, seen from the side and held still. This time the door opens. Light falls in on the wet, hungry man, and the man of the house takes the bread from the table and gives it into his hands: food. He is not smiling now; he looks him in the eyes.",
+  "picture": "The same doorway as before, seen from outside and held still. This time the door stands open. Warm light falls on the wet, hungry man, and the man of the house gives the bread into his hands: food. A line at the top says what this is: WHAT JESUS LOOKS FOR. A card below holds His words: JESUS, MATTHEW 25:35: 'I was hungry and you gave me food.'",
   "labels": [
-   "tag: JESUS' WORDS",
-   "ref: MATTHEW 25:35"
+   "WHAT JESUS LOOKS FOR:",
+   "verse: JESUS · MATTHEW 25:35: I was hungry and you gave me food."
   ],
   "says": [
    [
@@ -996,7 +993,8 @@
   ],
   "shows": [
    "the same door, open this time",
-   "the man of the house gives the hungry man bread: food"
+   "the man of the house gives the hungry man bread: food",
+   "the card with Jesus' words"
   ],
   "new": [],
   "people": [
@@ -1010,10 +1008,10 @@
  },
  {
   "id": "P27",
-  "t0": 104.9,
-  "t1": 108.4,
+  "t0": 103.93,
+  "t1": 107.53,
   "line": "Jesus says whoever feeds a hungry man feeds Him.",
-  "picture": "Very close and still: the hungry man's fingers close round the loaf, and the giver's hands are slow to let go. Then the fed man from the chest up: his shoulders come down, he lifts his face, and the light from over the doorway rests on him. He is a man, not Jesus. The light is what stands for Jesus: whoever feeds this hungry man feeds Him.",
+  "picture": "Nearer to the two men at the open door, held still: the loaf is in the hungry man's two hands now, and the man of the house stands beside him and looks at him. A card over them gives Jesus' own words about it: JESUS: \"...you did it to me.\" MATTHEW 25:40. The fed man is a man, not Jesus: the card says whose words these are.",
   "labels": [
    "verse: JESUS: \"...you did it to me.\" · MATTHEW 25:40"
   ],
@@ -1027,13 +1025,13 @@
     "hungry"
    ],
    [
-    "jesus",
-    "light"
+    "jesus"
    ]
   ],
   "shows": [
-   "hands giving bread to the hungry man",
-   "the light, which stands for Jesus, resting on the fed man"
+   "the hungry man holding the bread he was given",
+   "the man of the house beside him",
+   "the card: Jesus says you did it to me"
   ],
   "new": [],
   "people": [
@@ -1046,21 +1044,18 @@
  },
  {
   "id": "P28a",
-  "t0": 108.4,
-  "t1": 110.0,
+  "t0": 107.53,
+  "t1": 108.93,
   "line": "Faith matters.",
-  "picture": "Inside the house, the door still open, warm lamplight, held still. The fed man eats at the table and the man of the house pushes the bread closer. The fed man's chest rises with one long, easy breath. One word stands over them in warm light: FAITH.",
-  "labels": [
-   "FAITH"
-  ],
+  "picture": "The open door once more, wide and warm: lamplight pours out, the fed man holds the bread, the man of the house stands with him.",
+  "labels": [],
   "says": [
    [
     "faith"
    ]
   ],
   "shows": [
-   "the fed man breathing at the warm table",
-   "the word FAITH over them"
+   "the open door, the bread given: faith that acts"
   ],
   "new": [],
   "people": [
@@ -1074,11 +1069,12 @@
  },
  {
   "id": "P28b",
-  "t0": 110.0,
+  "t0": 108.93,
   "t1": 112.7,
   "line": "But faith alone, behind a shut door, isn't alive.",
-  "picture": "Hard cut to the same house from outside, as on the first night: cold, blue, raining. The door is shut. Two words lie across the shut door: FAITH, and beside it ALONE in Luther's own wet ink. The ink dries and goes dull, and the lit window beside the door goes dark. Nothing here is alive.",
+  "picture": "Hard cut to the same house from outside, as on the first night: cold, blue, raining. The door is shut. The hungry man sits on the wet ground against the wall, his cloak held shut, his head down. A small line says where we are: THE SHUT DOOR AGAIN. Two big words stand over the shut door and go dim: FAITH ALONE.",
   "labels": [
+   "THE SHUT DOOR AGAIN:",
    "FAITH ALONE"
   ],
   "says": [
@@ -1096,8 +1092,8 @@
   ],
   "shows": [
    "the shut door from outside, cold",
-   "the words FAITH ALONE on the door, the ink going dull",
-   "the window going dark: not alive"
+   "the hungry man left outside in the rain",
+   "the words FAITH ALONE going dim"
   ],
   "new": [],
   "people": [],
@@ -1109,12 +1105,10 @@
  {
   "id": "P29",
   "t0": 112.7,
-  "t1": 116.6,
+  "t1": 116.33,
   "line": "Faith that does nothing is a body that doesn't breathe.",
-  "picture": "The screen is split in two halves, the same table in each, held still. On the left, the warm table: the fed man's chest rises and falls, steam rises from his bowl, the lamp flame moves. On the right, the same table inside the shut house, grey and cold: the man of the house sits alone by his untouched bread, and that half is frozen like a photograph. No chest rises, no steam, the lamp is out: nothing there breathes. A plain line stands over the frozen half: FAITH THAT DOES NOTHING. It is a body that does not breathe.",
-  "labels": [
-   "FAITH THAT DOES NOTHING"
-  ],
+  "picture": "Inside the shut house, held still: the man of the house sits alone on his mat beside the table, the bread untouched, his hands in his lap. He does nothing. The lamp flame flickers, shrinks and goes out; a thread of smoke rises and the warm light leaves the room.",
+  "labels": [],
   "says": [
    [
     "breathe",
@@ -1128,9 +1122,8 @@
    ]
   ],
   "shows": [
-   "two halves: a table that breathes and the same table frozen",
-   "the man of the house alone, not moving, no breath",
-   "the line FAITH THAT DOES NOTHING over the frozen half"
+   "the man of the house alone, doing nothing, the bread untouched",
+   "the lamp going out: no breath, no life"
   ],
   "new": [],
   "people": [
@@ -1144,7 +1137,7 @@
  },
  {
   "id": "P30",
-  "t0": 116.6,
+  "t0": 116.33,
   "t1": 118.5,
   "line": "James put \"not\" in front.",
   "picture": "The open Bible of the first second, in the same frame, held still. Her thumb slides off the one small word it covered, the word in front: NOT. The question is back at the top of the screen, and the video starts again from here.",

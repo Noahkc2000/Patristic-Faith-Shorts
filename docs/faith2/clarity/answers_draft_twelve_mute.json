@@ -1,0 +1,57 @@
+{
+ "message": "Just believing in God isn't enough, because if your faith is real you do good things, like feeding a hungry man instead of shutting the door on him.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe.",
+ "answer_anchor": "picture 112 to 115: ISN'T ALIVE / DOES NOTHING / IS A BODY / DOESN'T BREATHE",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it. Before that he was scared he was never good enough for God.", "anchor": "picture 45: HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT"},
+  {"id": "S2", "why": "Because they say the same thing. Paul says it's a gift you can't earn, but his next line says we're made for good works, and James agrees.", "anchor": "picture 58: THE NEXT LINE: EPHESIANS 2:10 FOR GOOD WORKS, then picture 64: JAMES AGREES"},
+  {"id": "S3", "why": "Even the demons believe God is real, and they just shake. So believing by itself doesn't make you good, you have to do something.", "anchor": "picture 76: EVEN THE DEMONS BELIEVE GOD IS REAL"},
+  {"id": "S4", "why": "Because the man in blue had bread on his table and still shut the door. The hungry man was still wet and had no food.", "anchor": "picture 70 to 73: HIM WELL / THE DOOR / WHAT GOOD IS THAT?"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther. The word was 'alone'.", "anchor": "picture 37: WORD, the hand writes ALONE over THROUGH FAITH; picture 40: LUTHER: ALONE THROUGH FAITH"},
+  {"i": 2, "a": "To make the meaning clear, that nobody earns it.", "anchor": "picture 45: IT MADE THE MEANING CLEAR: NOBODY EARNS IT"},
+  {"i": 3, "a": "Being saved is a gift. You don't earn it by doing good, God gives it to you so you'll do good.", "anchor": "picture 62: GOD GIVES IT SO WE'LL DO GOOD"},
+  {"i": 4, "a": "That nice words with no help are no good, and faith is like that if you don't do anything.", "anchor": "picture 72 to 75: WHAT GOOD IS THAT? / ISN'T ENOUGH"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive, like a body that doesn't breathe.", "anchor": "picture 113 to 115: DOES NOTHING / IS A BODY / DOESN'T BREATHE"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "picture 114 and 115: IS A BODY / DOESN'T BREATHE, and the lamp goes out"},
+  {"what": "Faith alone was compared to shutting the door on a hungry man", "showed": "that it doesn't help anybody", "anchor": "picture 109: BUT IF THE DOOR STAYS SHUT: FAITH ALONE"},
+  {"what": "What God gives was compared to a bag of bread", "showed": "you get it for free and then you share it with other people", "anchor": "picture 54: A GIFT. NOBODY EARNS IT."},
+  {"what": "People who only believe were compared to demons", "showed": "that believing God is real isn't special, even bad things do it", "anchor": "picture 76: EVEN THE DEMONS BELIEVE GOD IS REAL"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that when you help somebody, Jesus counts it as helping him", "anchor": "picture 106: JESUS: \"...you did it to me.\""}
+ ],
+ "who": [
+  {"name": "James", "is": "somebody who wrote a part of the Bible, the part that says not by faith alone"},
+  {"name": "Martin Luther", "is": "a man in 1522 who made a Bible in German and added the word alone"},
+  {"name": "Paul", "is": "another Bible writer, he wrote letters in Greek"},
+  {"name": "John Chrysostom", "is": "a famous preacher from about 390"},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed people"}
+ ],
+ "lost": [
+  {"line": "FAITH ALONE: NOT ENOUGH / ABOUT 390 (78 and 79)", "why": "a line with little marks, a question mark and Luther's face. I got that it was a timeline only when the preacher came."},
+  {"line": "FAITH ALONE IS NOT \"SUFFICIENT TO SALVATION\"", "why": "hard words, but then it said it in plain words so I got it"},
+  {"line": "AND LUTHER? / EVEN LUTHER SAID: FAITH ALWAYS DOES GOOD", "why": "I thought Luther was the one who said faith alone, so now I'm not sure if he was wrong or right"}
+ ],
+ "left": [
+  {"q": "So was Luther wrong to put the word in, or not?", "after": "It is impossible that faith ever stop doing good."},
+  {"q": "How much good do you have to do for it to be enough?", "after": "WHAT JESUS LOOKS FOR"}
+ ],
+ "unknown": ["justified (it told me: right with God)", "works (it told me: the good we do)", "sufficient", "salvation", "preface", "Ephesians", "Romans", "Chrysostom"],
+ "repeat": "Even the demons believe God is real.",
+ "repeat_anchor": "picture 76: EVEN THE DEMONS BELIEVE GOD IS REAL",
+ "swipe": "around 24 and 25, HIS BIBLE IN GERMAN, the old page I can't read",
+ "pictures": [
+  {"id": "24", "sees": "an old page in German with a finger on it. I can't read it and I don't know which part I should look at.", "verdict": "shows it"},
+  {"id": "31", "sees": "a finger under a line in weird letters, I guess it's Greek. I can't read it but the card on top tells me.", "verdict": "shows it"},
+  {"id": "38", "sees": "torn up gold paper bits on black. I didn't know what it was until the words came a second later.", "verdict": "shows it"},
+  {"id": "51", "sees": "a tied up bag floating down into somebody's hands. I didn't know what was in it until it opened and it was bread.", "verdict": "shows it"},
+  {"id": "57", "sees": "different people's hands taking the bread out of the green sweater person's hands. I think it means share it.", "verdict": "shows it"},
+  {"id": "78", "sees": "a line with marks like a ruler and Luther's face at the end. I couldn't tell what it was for.", "verdict": "something else"},
+  {"id": "88", "sees": "Luther just sitting there with his feather looking to the side, same picture as before", "verdict": "shows it"},
+  {"id": "113", "sees": "the man in blue sitting by his bread doing nothing. He looks calm and fine, not dead, but then the lamp goes out.", "verdict": "shows it"},
+  {"id": "116", "sees": "two big fingers on top of each other covering the word not. Looked weird for a second.", "verdict": "something else"}
+ ]
+}

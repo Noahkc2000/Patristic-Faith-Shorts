@@ -63,6 +63,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('video')
 ap.add_argument('--every', type=float, default=0.3)
 ap.add_argument('--conf', type=float, default=60, help='least confidence of the reader, 0 to 100')
+ap.add_argument('--prints', default=None, help='docs/<video>/phone_prints.json: old prints shown as proof, whose words are pictures (2026-12-29)')
 a = ap.parse_args()
 
 if not os.path.exists(a.video):
@@ -72,5 +73,9 @@ try:
 except Exception as e:      # numpy, opencv or Pillow missing: say so loudly, do not pass
     print(f'WARN  NOT RUN  UI-zone check: the phone engine could not be loaded ({str(e)[:120]}): python -m pip install numpy opencv-python pillow rapidocr-onnxruntime')
     sys.exit(0)
-rep = checks.ui_zone_scan(a.video, every=a.every, min_conf=a.conf / 100.0 if a.conf > 1 else a.conf)
+prints = None
+if a.prints and os.path.exists(a.prints):
+    import json
+    prints = json.load(open(a.prints, encoding='utf-8'))
+rep = checks.ui_zone_scan(a.video, every=a.every, min_conf=a.conf / 100.0 if a.conf > 1 else a.conf, prints=prints)
 sys.exit(1 if rep.fails else 0)

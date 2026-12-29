@@ -1,0 +1,836 @@
+{
+ "dur": 118.5,
+ "hookEnd": 2.42,
+ "hush": [
+  96.6,
+  97.74117647058836
+ ],
+ "cues": [
+  {
+   "id": "shutOpen",
+   "at": 2.533333333333333,
+   "t": 2.533333333333333,
+   "slot": "shut",
+   "db": 10,
+   "seen": "the opening: the door meets its frame on the hungry man",
+   "dur": 0.36,
+   "fi": 0.002,
+   "fo": 0.15
+  },
+  {
+   "id": "pageHand",
+   "at": 4.783183708467371,
+   "t": 4.8,
+   "slot": "pagesoft",
+   "db": 17,
+   "seen": "shot 3: her hand comes to rest on the corner of the page",
+   "dur": 0.3,
+   "fo": 0.15,
+   "pan": 0.2
+  },
+  {
+   "id": "thumb",
+   "at": 16.221620000000076,
+   "t": 16.233333333333334,
+   "slot": "tap",
+   "db": 20,
+   "seen": "shot 5: her thumb comes to rest under the two words",
+   "dur": 0.15,
+   "fo": 0.08,
+   "lp": 2500
+  },
+  {
+   "id": "portraitDown",
+   "at": 20.553333333333335,
+   "t": 20.566666666666666,
+   "slot": "sheet",
+   "db": 14,
+   "seen": "her hand lays the portrait of Luther on the table",
+   "n": 1,
+   "dur": 0.46,
+   "fi": 0.02,
+   "fo": 0.18,
+   "pan": [
+    0.5,
+    0.1
+   ]
+  },
+  {
+   "id": "pageDown",
+   "at": 23.773333333333333,
+   "t": 23.8,
+   "slot": "sheet",
+   "db": 14,
+   "seen": "she lays the page of his German Bible under it",
+   "n": 2,
+   "dur": 0.45,
+   "fi": 0.03,
+   "fo": 0.2,
+   "pan": [
+    0.5,
+    0.1
+   ]
+  },
+  {
+   "id": "sinks",
+   "at": 26.5699584742952,
+   "t": 26.6,
+   "slot": "cloth",
+   "db": 17,
+   "seen": "shot 8: his head sinks and his shoulders drop; the wool of the coat moves",
+   "dur": 0.5,
+   "fi": 0.08,
+   "fo": 0.25
+  },
+  {
+   "id": "grip",
+   "at": 27.638965197215796,
+   "t": 27.666666666666668,
+   "slot": "grip",
+   "db": 20,
+   "seen": "shot 9: his fingers press on the edge of the desk on \"never sure\"; the wood takes it",
+   "dur": 0.3,
+   "fo": 0.12
+  },
+  {
+   "id": "fingerDown",
+   "at": 30.49126752688187,
+   "t": 30.5,
+   "slot": "skin",
+   "db": 15,
+   "seen": "shot 10: his finger runs down the Greek page to Paul's line",
+   "dur": 0.75,
+   "fi": 0.08,
+   "fo": 0.25
+  },
+  {
+   "id": "fingerTap",
+   "at": 31.666206896551742,
+   "t": 31.666666666666668,
+   "slot": "tap",
+   "db": 16,
+   "seen": "shot 10: one tap on \"line\"",
+   "dur": 0.18,
+   "fo": 0.1
+  },
+  {
+   "id": "penAL",
+   "at": 36.81333333333336,
+   "t": 36.833333333333336,
+   "slot": "scratch",
+   "db": 9,
+   "seen": "shot 11: the pen comes down and writes A and L",
+   "n": 1,
+   "dur": 0.25,
+   "fi": 0.004,
+   "fo": 0.05
+  },
+  {
+   "id": "penO",
+   "at": 37.067500000000024,
+   "t": 37.1,
+   "slot": "scratch",
+   "db": 8,
+   "seen": "shot 11: O",
+   "n": 2,
+   "dur": 0.18,
+   "fi": 0.01,
+   "fo": 0.05
+  },
+  {
+   "id": "penN",
+   "at": 37.24250000000002,
+   "t": 37.266666666666666,
+   "slot": "scratch",
+   "db": 8,
+   "seen": "shot 11: N",
+   "n": 3,
+   "dur": 0.14,
+   "fi": 0.01,
+   "fo": 0.05
+  },
+  {
+   "id": "penE",
+   "at": 37.359166666666766,
+   "t": 37.36666666666667,
+   "slot": "scratch",
+   "db": 9,
+   "seen": "shot 11: E; the pen lifts as the voice says the word",
+   "n": 1,
+   "dur": 0.17,
+   "fi": 0.01,
+   "fo": 0.06
+  },
+  {
+   "id": "papyrusDown",
+   "at": 38.53333333333333,
+   "t": 38.53333333333333,
+   "slot": "sheet",
+   "db": 14,
+   "seen": "she lays the photograph of the Greek copy on the table",
+   "n": 1,
+   "dur": 0.42,
+   "fi": 0.02,
+   "fo": 0.18,
+   "pan": [
+    0.5,
+    0.1
+   ]
+  },
+  {
+   "id": "greekIn",
+   "at": 40.20000000000012,
+   "t": 40.2,
+   "slot": "sheet",
+   "db": 13,
+   "seen": "shot 12: the sheet with Paul's Greek slides in and lies down",
+   "n": 1,
+   "dur": 0.46,
+   "fi": 0.02,
+   "fo": 0.18,
+   "pan": [
+    0.5,
+    0.1
+   ]
+  },
+  {
+   "id": "giftLands",
+   "at": 53.040000000000234,
+   "t": 53.06666666666667,
+   "slot": "cloth",
+   "db": 14,
+   "seen": "shot 15: the tied linen bundle comes to rest in her open hands",
+   "n": 2,
+   "dur": 0.7,
+   "fi": 0.02,
+   "fo": 0.3
+  },
+  {
+   "id": "giftOpens",
+   "at": 53.88333333333348,
+   "t": 53.9,
+   "slot": "cloth",
+   "db": 17,
+   "seen": "shot 15: the cord slips and the cloth falls open on the loaves",
+   "n": 1,
+   "from": 0.3,
+   "dur": 0.45,
+   "fi": 0.04,
+   "fo": 0.2
+  },
+  {
+   "id": "loaf1",
+   "at": 56.53591836734712,
+   "t": 56.56666666666667,
+   "slot": "pagesoft",
+   "db": 19,
+   "seen": "shot 16: a hand closes on a loaf (1 of 3)",
+   "dur": 0.22,
+   "fo": 0.12,
+   "pan": 0.25
+  },
+  {
+   "id": "loaf2",
+   "at": 57.4926315789476,
+   "t": 57.5,
+   "slot": "pagesoft",
+   "db": 19,
+   "seen": "shot 16: a hand closes on a loaf (2 of 3)",
+   "dur": 0.22,
+   "fo": 0.12,
+   "pan": -0.25
+  },
+  {
+   "id": "loaf3",
+   "at": 58.7428571428574,
+   "t": 58.766666666666666,
+   "slot": "pagesoft",
+   "db": 19,
+   "seen": "shot 16: a hand closes on a loaf (3 of 3)",
+   "dur": 0.22,
+   "fo": 0.12,
+   "pan": 0.25
+  },
+  {
+   "id": "strike",
+   "at": 59.99666666666666,
+   "t": 60,
+   "slot": "scratch",
+   "db": 11,
+   "seen": "a line is drawn through the first card",
+   "n": 2,
+   "dur": 0.3,
+   "fi": 0.01,
+   "fo": 0.08
+  },
+  {
+   "id": "lettersMeet",
+   "at": 64.29976254545454,
+   "t": 64.3,
+   "slot": "sheet",
+   "db": 14,
+   "seen": "shot 17: the two letters slide together",
+   "n": 2,
+   "dur": 0.45,
+   "fi": 0.05,
+   "fo": 0.2
+  },
+  {
+   "id": "jamesUp",
+   "at": 65.38676000000012,
+   "t": 65.4,
+   "slot": "lift",
+   "db": 14,
+   "seen": "shot 17: the letter of James is lifted to the lamp",
+   "dur": 0.5,
+   "fi": 0.04,
+   "fo": 0.2,
+   "pan": 0.15
+  },
+  {
+   "id": "knock1",
+   "at": 67.52000000000007,
+   "t": 67.53333333333333,
+   "slot": "knock",
+   "db": 8,
+   "seen": "shot 18: his knuckles on the shut door",
+   "n": 1,
+   "dur": 0.18,
+   "fi": 0.002,
+   "fo": 0.06,
+   "pan": -0.1
+  },
+  {
+   "id": "knock2",
+   "at": 67.78193548387097,
+   "t": 67.8,
+   "slot": "knock",
+   "db": 9,
+   "seen": "shot 18: his knuckles on the shut door",
+   "n": 2,
+   "dur": 0.18,
+   "fi": 0.002,
+   "fo": 0.06,
+   "pan": -0.1
+  },
+  {
+   "id": "knock3",
+   "at": 68.04387096774204,
+   "t": 68.06666666666666,
+   "slot": "knock",
+   "db": 8,
+   "seen": "shot 18: his knuckles on the shut door",
+   "n": 3,
+   "dur": 0.18,
+   "fi": 0.002,
+   "fo": 0.06,
+   "pan": -0.1
+  },
+  {
+   "id": "hinge",
+   "at": 68.71963636363637,
+   "t": 68.73333333333333,
+   "slot": "creak",
+   "db": 19,
+   "seen": "shot 19: the door swings open",
+   "dur": 0.7,
+   "fi": 0.02,
+   "fo": 0.2,
+   "pan": 0.2
+  },
+  {
+   "id": "pat1",
+   "at": 70.41368421052641,
+   "t": 70.43333333333334,
+   "slot": "pat",
+   "db": 15,
+   "seen": "shot 20: the householder's palm on the wet shoulder",
+   "n": 1,
+   "dur": 0.15,
+   "fo": 0.06
+  },
+  {
+   "id": "pat2",
+   "at": 70.6976470588236,
+   "t": 70.7,
+   "slot": "pat",
+   "db": 16,
+   "seen": "shot 20: once more",
+   "n": 2,
+   "dur": 0.14,
+   "fo": 0.06
+  },
+  {
+   "id": "shut",
+   "at": 71.71962774957706,
+   "t": 71.73333333333333,
+   "slot": "shut",
+   "db": 7,
+   "seen": "shot 20: the door meets its frame just after \"door\"",
+   "dur": 0.36,
+   "fi": 0.002,
+   "fo": 0.15
+  },
+  {
+   "id": "writes",
+   "at": 89.55,
+   "t": 89.56666666666666,
+   "slot": "write",
+   "db": 15,
+   "seen": "his pen runs along the line",
+   "dur": 6.999999999999995,
+   "fi": 0.03,
+   "fo": 0.06
+  },
+  {
+   "id": "bread",
+   "at": 102.49807450980397,
+   "t": 102.5,
+   "slot": "cloth",
+   "db": 15,
+   "seen": "shot 27: his arm goes out with the loaf",
+   "n": 1,
+   "dur": 0.5,
+   "fi": 0.05,
+   "fo": 0.25,
+   "pan": [
+    0.2,
+    -0.1
+   ]
+  },
+  {
+   "id": "taken",
+   "at": 103.25888901408457,
+   "t": 103.26666666666667,
+   "slot": "cloth",
+   "db": 18,
+   "seen": "shot 27: the loaf lies in the hungry man's hands",
+   "n": 2,
+   "dur": 0.35,
+   "fi": 0.02,
+   "fo": 0.2,
+   "pan": -0.2
+  },
+  {
+   "id": "thumbOff",
+   "at": 117.10000000000001,
+   "t": 117.1,
+   "slot": "skin",
+   "db": 14,
+   "seen": "the last page: her thumb slides off the small word in front",
+   "from": 0.4,
+   "dur": 0.3,
+   "fi": 0.02,
+   "fo": 0.08
+  }
+ ],
+ "beds": [
+  {
+   "slot": "bed.street",
+   "db": 31,
+   "lp": 700,
+   "xf": 0.12,
+   "from": 2.6333333333333333,
+   "to": 13.966666666666667,
+   "start": 14,
+   "what": "the reader's quiet room"
+  },
+  {
+   "slot": "bed.street",
+   "from": 13.966666666666667,
+   "to": 20.433333333333334,
+   "db": 21,
+   "xf": 0.06,
+   "start": 5,
+   "what": "a street of today, people walking by",
+   "shape": [
+    [
+     13.966666666666667,
+     0
+    ],
+    [
+     15.9,
+     0
+    ],
+    [
+     16.2,
+     -3
+    ],
+    [
+     17.8,
+     -3
+    ],
+    [
+     18.1,
+     0
+    ],
+    [
+     20.433333333333334,
+     0
+    ]
+   ]
+  },
+  {
+   "slot": "bed.street",
+   "db": 31,
+   "lp": 700,
+   "xf": 0.12,
+   "from": 20.433333333333334,
+   "to": 26,
+   "start": 10,
+   "what": "the reader's quiet room"
+  },
+  {
+   "slot": "bed.chimney",
+   "hp": 300,
+   "db": 24,
+   "xf": 0.1,
+   "from": 26,
+   "to": 38.43333333333333,
+   "what": "wind at the window of the winter room"
+  },
+  {
+   "slot": "bed.flame",
+   "from": 27.4,
+   "to": 38.43333333333333,
+   "db": 27,
+   "xf": 0.2,
+   "what": "the small sounds of his candle"
+  },
+  {
+   "slot": "bed.street",
+   "db": 31,
+   "lp": 700,
+   "xf": 0.12,
+   "from": 38.43333333333333,
+   "to": 42.166666666666664,
+   "start": 18,
+   "what": "the reader's quiet room"
+  },
+  {
+   "slot": "bed.chimney",
+   "hp": 300,
+   "db": 24,
+   "xf": 0.1,
+   "from": 42.166666666666664,
+   "to": 47,
+   "start": 6,
+   "what": "his winter room: he looks up"
+  },
+  {
+   "slot": "bed.flame",
+   "from": 42.166666666666664,
+   "to": 47,
+   "db": 27,
+   "xf": 0.15,
+   "start": 3,
+   "what": "his candle"
+  },
+  {
+   "slot": "bed.street",
+   "db": 31,
+   "lp": 700,
+   "xf": 0.12,
+   "from": 47,
+   "to": 66.63333333333334,
+   "what": "the reader's quiet room and the plain home corner"
+  },
+  {
+   "slot": "bed.rain",
+   "from": 66.63333333333334,
+   "to": 68.7,
+   "db": 19,
+   "xf": 0.06,
+   "what": "rain on the yard"
+  },
+  {
+   "slot": "bed.rain",
+   "from": 68.7,
+   "to": 71.78333333333333,
+   "db": 23,
+   "xf": 0.06,
+   "lp": 4500,
+   "what": "the same rain through the open door"
+  },
+  {
+   "slot": "bed.flame",
+   "from": 68.7,
+   "to": 72.26666666666667,
+   "db": 28,
+   "xf": 0.1,
+   "what": "the clay lamp"
+  },
+  {
+   "slot": "bed.rainin",
+   "from": 71.73333333333333,
+   "to": 72.26666666666667,
+   "db": 26,
+   "xf": 0.06,
+   "what": "the rain behind the shut door"
+  },
+  {
+   "slot": "bed.rain",
+   "from": 72.26666666666667,
+   "to": 75.53333333333333,
+   "db": 19,
+   "xf": 0.06,
+   "start": 9,
+   "what": "outside again: the full rain"
+  },
+  {
+   "slot": "bed.wind",
+   "from": 75.53333333333333,
+   "to": 78.23333333333333,
+   "db": 25,
+   "xf": 0.3,
+   "start": 6,
+   "what": "the dark empty place of the three shadows: a low wind, no rain"
+  },
+  {
+   "slot": "bed.street",
+   "db": 31,
+   "lp": 700,
+   "xf": 0.12,
+   "from": 78.23333333333333,
+   "to": 80,
+   "start": 22,
+   "what": "the ribbon of years: a quiet room"
+  },
+  {
+   "slot": "bed.church",
+   "from": 80,
+   "to": 88.43333333333334,
+   "db": 25,
+   "xf": 0.1,
+   "what": "the hush of a large church with people standing in it"
+  },
+  {
+   "slot": "bed.chimney",
+   "hp": 300,
+   "db": 26,
+   "xf": 0.1,
+   "from": 88.43333333333334,
+   "to": 96.6,
+   "start": 12,
+   "what": "his winter room again"
+  },
+  {
+   "slot": "bed.flame",
+   "from": 88.43333333333334,
+   "to": 96.6,
+   "db": 27,
+   "xf": 0.1,
+   "start": 5,
+   "what": "the candle on the desk"
+  },
+  {
+   "slot": "bed.wind",
+   "from": 97.74117647058836,
+   "to": 101.3,
+   "db": 22,
+   "xf": 0.9,
+   "start": 14,
+   "what": "wind over the hill as the light comes; the crowd stands still"
+  },
+  {
+   "slot": "bed.rain",
+   "from": 101.3,
+   "to": 108.93333333333334,
+   "db": 20,
+   "xf": 0.06,
+   "start": 3,
+   "what": "the rain at the open door, easing as the bread is given",
+   "shape": [
+    [
+     101.3,
+     1
+    ],
+    [
+     102.74,
+     0
+    ],
+    [
+     103.93333333333334,
+     -3
+    ],
+    [
+     108.93333333333334,
+     -4
+    ]
+   ]
+  },
+  {
+   "slot": "bed.flame",
+   "from": 103.93333333333334,
+   "to": 108.93333333333334,
+   "db": 28,
+   "xf": 0.1,
+   "start": 7,
+   "what": "the lamp in the doorway"
+  },
+  {
+   "slot": "bed.rain",
+   "from": 108.93333333333334,
+   "to": 112.7,
+   "db": 19,
+   "xf": 0.06,
+   "start": 12,
+   "what": "the full rain at the shut door"
+  },
+  {
+   "slot": "bed.flame",
+   "from": 112.7,
+   "to": 115.29333333333338,
+   "db": 25,
+   "xf": 0.08,
+   "start": 2,
+   "what": "the clay lamp; its small crackle STOPS when the flame goes out"
+  },
+  {
+   "slot": "bed.rainin",
+   "from": 112.7,
+   "to": 116.33333333333333,
+   "db": 26,
+   "xf": 0.1,
+   "start": 11,
+   "what": "rain, far off, behind the shut door"
+  },
+  {
+   "slot": "bed.street",
+   "db": 31,
+   "lp": 700,
+   "xf": 0.12,
+   "from": 116.33333333333333,
+   "to": 118.5,
+   "start": 20,
+   "what": "the reader's quiet room; the end runs into frame 0"
+  }
+ ],
+ "bedShape": [
+  [
+   0,
+   0
+  ],
+  [
+   36.97,
+   0
+  ],
+  [
+   37.169999999999995,
+   -14
+  ],
+  [
+   38.04,
+   -14
+  ],
+  [
+   38.43333333333333,
+   -4
+  ],
+  [
+   38.73333333333333,
+   0
+  ],
+  [
+   118.5,
+   0
+  ]
+ ],
+ "score": {
+  "dir": "C:/Users/user/SFX_Library/music_scott_buckley_intervention",
+  "full": "sb_intervention.mp3",
+  "bare": "sb_intervention_nomelody.mp3",
+  "segs": [
+   {
+    "v0": 4.4,
+    "v1": 66.63333333333334,
+    "T0": 2.8666666666666654,
+    "mix": "full",
+    "fi": 1.4,
+    "fo": 0.3
+   },
+   {
+    "v0": 66.63333333333334,
+    "v1": 80,
+    "T0": 54.63333333333334,
+    "mix": "bare",
+    "fi": 0.3,
+    "fo": 0.3
+   },
+   {
+    "v0": 80,
+    "v1": 96.6,
+    "T0": 68,
+    "mix": "full",
+    "fi": 0.3,
+    "fo": 0.14
+   },
+   {
+    "v0": 97.74117647058836,
+    "v1": 108.93333333333334,
+    "T0": 84.6,
+    "mix": "full",
+    "fi": 0.012,
+    "fo": 0.2
+   },
+   {
+    "v0": 108.93333333333334,
+    "v1": 118.5,
+    "T0": 95.79215686274497,
+    "mix": "bare",
+    "fi": 0.2,
+    "fo": 0.25
+   }
+  ],
+  "shape": [
+   [
+    0,
+    4
+   ],
+   [
+    19.433333333333334,
+    4
+   ],
+   [
+    21.933333333333334,
+    0
+   ],
+   [
+    66.63333333333334,
+    0
+   ],
+   [
+    67.23333333333333,
+    -1
+   ],
+   [
+    80,
+    -1
+   ],
+   [
+    80.6,
+    0
+   ],
+   [
+    96.6,
+    0
+   ],
+   [
+    97.74117647058836,
+    -2
+   ],
+   [
+    108.93333333333334,
+    -2
+   ],
+   [
+    109.43333333333334,
+    -3.5
+   ],
+   [
+    118.5,
+    -3.5
+   ]
+  ]
+ }
+}

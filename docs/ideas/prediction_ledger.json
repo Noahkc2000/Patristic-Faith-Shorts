@@ -384,6 +384,33 @@
     "sd": 3.98
    },
    "result": null
+  },
+  {
+   "id": "faith2",
+   "folder": "faith2",
+   "title": "Why isn't faith alone enough? (version 2)",
+   "predicted_on": "2026-12-29",
+   "lo": 54.0,
+   "hi": 66.0,
+   "mid": 60.0,
+   "method": "by hand",
+   "why": "The second version of the faith video (it replaces faith; only one is uploaded). The opening is judged GOOD, not VERY ENGAGING, by 19 blind lookers: a door shuts on a hungry man while the question stands on screen, and the two join only at the Bible page at 2.6 s. So the band sits a little under the plain guess (57 to 70). Two minutes is long for a Short: the average viewed is expected under our usual.",
+   "change": "A cold open on the story's own picture (the door) instead of the page and finger; every hard word explained on screen; clarity scored with strangers at every stage",
+   "factors": {
+    "question": "on"
+   },
+   "idea_score": null,
+   "hook_score": null,
+   "source": "",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
   }
  ]
 }

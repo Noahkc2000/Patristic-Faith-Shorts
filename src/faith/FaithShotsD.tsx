@@ -19,6 +19,7 @@ import {Gift, LOAVES, OneLoaf, PalmHand, Shadowed, TakeHand, type TakeProps} fro
 import {INK, LampPool, TableTop, c01, ease, lerp, sm, type Pt} from './FaithPaper';
 import phonesJson from './faith_phones_D.json';
 import {CUT, at, endOf, shotEnd} from './faithTimes';
+import {useV2} from './FaithV2';
 
 type PP = {x: number; y: number; scale: number};
 /** two short lines as ONE thing to read (who, then where or when), in the look of the labels */
@@ -62,6 +63,7 @@ export const TAKERS: Taker[] = [
   {i: 2, from: at('made', CUT[16]) + 0.15, shut: at('good', CUT[16]) + 0.14, away: shotEnd(16) + 0.27, hand: 'r', ang: 178, L: 244, way: [620, 34], skin: '#B47E55', shade: '#8A5A38', sleeve: {kind: 'knit', color: '#B5483A'}, uid: 'tkC'},
 ];
 const GiftShot: React.FC<{t: number}> = ({t}) => {
+  const v2 = useV2();
   const T = GIFT_T, u = c01((t - T.come) / (T.land - T.come)), dn = 1 - Math.pow(1 - u, 2.1), a = Math.max(0, t - T.land), dip = t > T.land ? 26 * Math.exp(-a * 5) * Math.sin(a * 13) : 0, sag = Math.min(1, a * 12) * Math.exp(-a * 8), br = 3 * Math.sin(t * 1.6), on = t >= T.land ? 1 : 0, near = sm(T.land - 0.3, T.land + 0.12, t);
   const loose = sm(T.untie, T.open, t), open = c01((t - T.open) / (T.opened - T.open + 0.12)), lift = 7 * Math.sin(Math.PI * c01((t - T.open) / 0.5));
   const e = ease((t - T.out) / (T.held - T.out)), taken = TAKERS.map((k) => sm(k.shut, k.shut + 0.4, t)), G: Pt = [540, lerp(884, 806, e) + br + dip - 5 * (taken[0] + taken[1] + taken[2]) - 16 * Math.sin(Math.PI * e)], s = lerp(1, 0.87, e);
@@ -97,8 +99,8 @@ const GiftShot: React.FC<{t: number}> = ({t}) => {
       <Px><Shafts smooth id="d15b" {...L} seed={6} k={0.18} /></Px>
       {/* the words wait until the bundle has gone past them */}
       {(first ? [['A GIFT. NOT EARNED.', 458, 64, T.words15]] as const : [['MADE FOR GOOD WORKS', 458, 64, T.words16]] as const)
-        .map(([w, y, size, from]) => t >= from && <Label key={w} text={w} at={from} until={shotEnd(first ? 15 : 16)} x={540} y={y} size={size} anchor="middle" t={t} />)}
-      {/* whose line, and where: strangers heard "his very next line" as the next line of Romans (clarity round 2, 2026-12-28) */ first ? t >= T.words15 && <Two a="PAUL, IN ANOTHER LETTER:" b="EPHESIANS 2:8-9" y={276} /> : t >= CUT[16] + 0.1 && <Two a="THE NEXT LINE OF THAT LETTER:" b="EPHESIANS 2:10" y={276} size={44} />}
+        .map(([w, y, size, from]) => !v2 && t >= from && <Label key={w} text={w} at={from} until={shotEnd(first ? 15 : 16)} x={540} y={y} size={size} anchor="middle" t={t} />)}
+      {/* whose line, and where: strangers heard "his very next line" as the next line of Romans (clarity round 2, 2026-12-28) */ v2 ? null : first ? t >= T.words15 && <Two a="PAUL, IN ANOTHER LETTER:" b="EPHESIANS 2:8-9" y={276} /> : t >= CUT[16] + 0.1 && <Two a="THE NEXT LINE OF THAT LETTER:" b="EPHESIANS 2:10" y={276} size={44} />}
     </AbsoluteFill>
   );
 };
@@ -191,6 +193,7 @@ export const preacher = (t: number, p: PP, turn: number, speak: boolean) => {
     <g transform={body}><Capes up={o} /></g><g clipPath={`url(#${id}b)`}><g transform={body}><Collar /></g></g><g transform={head}><GraveBrow turn={turn} />{(() => { const m = speak ? SAYS.at(t) : null; return <GraveMouth turn={turn} jaw={m ? m.jaw * m.line : 0} round={m ? m.round : 0} />; })()}</g></g>;
 };
 const Shot23: React.FC<{t: number}> = ({t}) => {
+  const v2 = useV2();
   const u = ease((t - CUT[23]) / (shotEnd(23) - CUT[23])), a: Cam3 = {pos: [1.5796 - 1.35, 1.3, 3.5], target: [0.02, 1.38, -4.33], fov: 38}, z: Cam3 = {pos: [0.12, 1.31, 3.15], target: [0.02, 1.4, -4.33], fov: 38};
   const mix3 = (p: V3, q: V3): V3 => [lerp(p[0], q[0], u), lerp(p[1], q[1], u), lerp(p[2], q[2], u)], cam: Cam3 = {pos: mix3(a.pos, z.pos), target: mix3(a.target, z.target), fov: 38};
   const plan = lightPlan3({cam, key: CHURCH.keyDir, kind: 'lowSun', t}), lit = (pos: V3, el: React.ReactNode, dim = 0.2) => <LampStandStyle27><Lit plan={plan} at={at3(cam, pos)} shadow={false} dim={dim} edge={2}>{el}</Lit></LampStandStyle27>;
@@ -199,15 +202,17 @@ const Shot23: React.FC<{t: number}> = ({t}) => {
       {hearerFig(h, p, t)}</g>)}; })];
   const L = {x: 720, y: 1500, ang: -24, w: 760, n: 4, seed: 6, t, open: 1.1};
   return <Stage t={t} seed="d23" flat cam={cam} preset={CHURCH} set={<Church3 t={t} />} chars={chars} between={<Over><Shafts id="d23a" {...L} k={0.26} color="#FFD58E" /></Over>}
-    top={<><Label text="JOHN CHRYSOSTOM" at={CUT[23] + 0.12} until={shotEnd(23)} x={540} y={308} size={76} anchor="middle" t={t} />{t >= CUT[23] + 0.12 && <Two a="A FAMOUS EARLY PREACHER" b="1,100 YEARS BEFORE LUTHER" y={368} />}</>} />;
+    top={v2 ? null : <><Label text="JOHN CHRYSOSTOM" at={CUT[23] + 0.12} until={shotEnd(23)} x={540} y={308} size={76} anchor="middle" t={t} />{t >= CUT[23] + 0.12 && <Two a="A FAMOUS EARLY PREACHER" b="1,100 YEARS BEFORE LUTHER" y={368} />}</>} />;
 };
 const Shot24: React.FC<{t: number}> = ({t}) => {
-  const cam: Cam3 = frameAt(0, [0, BEMA + 1.5, -4.4], 2.64, 540, -22, -2, 32, 560), p = place(cam, PREACHER);
+  const v2 = useV2();   // version 2: he stands lower in the picture, so his name fits above his head and no word lies on his face
+  const cam: Cam3 = frameAt(0, [0, BEMA + 1.5, -4.4], 2.64, v2 ? 740 : 540, -22, -2, 32, v2 ? 600 : 560), p = place(cam, PREACHER);
   const plan = lightPlan3({cam, key: CHURCH.keyDir, kind: 'lowSun', t}), L = {x: 800, y: 1560, ang: -26, w: 700, n: 4, seed: 8, t, open: 1.1};
   return <Stage t={t} seed="d24" flat cam={cam} preset={CHURCH} set={<Church3 t={t} />} chars={[]}
     between={<Over><Shafts id="d24a" {...L} k={0.3} color="#FFD58E" /><LampStandStyle27><Lit plan={plan} at={at3(cam, PREACHER)} shadow={false} dim={0} edge={2}>{preacher(t, p, headAt(t), true)}</Lit></LampStandStyle27></Over>} />;
 };
 
+export {GiftShot, Shot23, Shot24};
 /** shots 15, 16, 23, 24 and 26 at the video's own second `t`; nothing outside them */
 export const FaithShotsD: React.FC<{t: number}> = ({t}) => {
   const e = 1e-4, is = (n: number) => t >= CUT[n] - e && t < shotEnd(n) - e;

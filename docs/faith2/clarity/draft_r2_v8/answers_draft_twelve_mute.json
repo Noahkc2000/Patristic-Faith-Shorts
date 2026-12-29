@@ -1,0 +1,61 @@
+{
+ "message": "Just believing in God isn't enough: if your faith is real you do good things, like actually feeding a hungry man and not shutting the door on him.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe.", "answer_anchor": "ISN'T ALIVE / DOES NOTHING / IS A BODY / DOESN'T BREATHE (112 s to 115 s)",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it. He had also been scared for years that he was never good enough for God.", "anchor": "HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45 s)"},
+  {"id": "S2", "why": "Because Paul also says God made us to do good works. The good stuff doesn't earn the gift, but God gives the gift so we'll do good. So they agree.", "anchor": "GOD GIVES IT SO WE'LL DO GOOD, then JAMES AGREES (62 s, 64 s)"},
+  {"id": "S3", "why": "Because even the demons believe, and they're still demons. If your faith does nothing it isn't alive.", "anchor": "EVEN THE DEMONS BELIEVE (76 s); ISN'T ALIVE (112 s)"},
+  {"id": "S4", "why": "Because the man in blue said something nice and then shut the door. He had bread on the table and didn't give him any, so the man was still hungry out in the rain.", "anchor": "HIM WELL / THE DOOR / WHAT GOOD IS THAT? (70 s to 73 s)"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk. The word was 'alone'.", "anchor": "WROTE IN ONE EXTRA WORD, and the hand writes ALONE (35 s to 37 s)"},
+  {"i": 2, "a": "To make the meaning clear, that nobody earns it.", "anchor": "IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45 s)"},
+  {"i": 3, "a": "Being right with God is a gift you can't earn, but God gives it so you'll do good things.", "anchor": "A GIFT. NOBODY EARNS IT. (54 s); FOR GOOD WORKS (58 s)"},
+  {"i": 4, "a": "That saying nice things and not helping is no good, and that's what faith alone is like.", "anchor": "WHAT GOOD IS THAT? (72 s); THE SHUT DOOR AGAIN: FAITH ALONE (109 s)"},
+  {"i": 5, "a": "Because faith that does nothing is like a body that doesn't breathe. It's not alive.", "anchor": "DOES NOTHING IS A BODY DOESN'T BREATHE (113 s to 115 s)"}
+ ],
+ "compared": [
+  {"what": "Faith alone was compared to a shut door with a hungry man left outside", "showed": "believing but not helping does nobody any good", "anchor": "THE SHUT DOOR AGAIN: FAITH ALONE (109 s)"},
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "it's dead, and the lamp goes out too", "anchor": "IS A BODY / DOESN'T BREATHE (114 s, 115 s)"},
+  {"what": "What God gives was compared to a bundle of bread dropped in your hands", "showed": "it's a free gift, and then you share it with other people", "anchor": "A GIFT. NOBODY EARNS IT. (54 s), then hands take the bread (56 s to 59 s)"},
+  {"what": "People who only believe were compared to demons", "showed": "demons believe too, so believing isn't enough by itself", "anchor": "EVEN THE DEMONS BELIEVE (76 s)"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "helping him counts as helping Jesus", "anchor": "JESUS: \"...you did it to me.\" (106 s)"}
+ ],
+ "who": [
+  {"name": "Martin Luther", "is": "a German monk in 1522 who made a Bible in German and put in the extra word 'alone'"},
+  {"name": "Paul", "is": "a Bible writer who wrote letters in Greek"},
+  {"name": "James", "is": "somebody who wrote in the Bible that it's not by faith alone. It didn't say who he was apart from that"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther, who said faith alone isn't enough"},
+  {"name": "Jesus", "is": "the one who judges the world and looks for who gave food"},
+  {"name": "the demons", "is": "dark things with wings that believe and tremble"}
+ ],
+ "lost": [
+  {"line": "LUTHER'S GERMAN, 1522 / PAUL'S GREEK / NO WORD HERE", "why": "too many little words at once, two languages. I got that one word was missing in Paul's but it went by quick"},
+  {"line": "AND LUTHER? / FAITH ALWAYS DOES GOOD", "why": "I thought Luther was the one saying faith alone is enough, then he says faith always does good. So I wasn't sure if he was wrong or right"}
+ ],
+ "left": [
+  {"q": "So was Luther wrong to put the word in or not?", "after": "It is impossible that faith ever stop doing good."},
+  {"q": "What do the demons tremble at?", "after": "TREMBLE"},
+  {"q": "How much good do you have to do?", "after": "GOD GIVES IT SO WE'LL DO GOOD"}
+ ],
+ "unknown": ["justified (it told me: right with God)", "works (it told me: the good we do)", "Chrysostom", "sufficient", "salvation", "preface", "Ephesians", "Romans", "monk"],
+ "repeat": "Even the demons believe.", "repeat_anchor": "EVEN THE DEMONS BELIEVE (76 s)",
+ "swipe": "LUTHER'S GERMAN, 1522 / PAUL'S GREEK · ROMANS 3:28 (40 s)",
+ "pictures": [
+  {"id": "0-9", "sees": "Sheet 1: somebody shuts a door on a sad wet man in the rain, then a finger points at 'not by faith alone' in a Bible and it says what justified means", "verdict": "shows it"},
+  {"id": "10-19", "sees": "Sheet 2: it says what works means, then a girl in a green jumper reads a Bible in the street and looks confused. Her finger covers the word 'not'", "verdict": "shows it"},
+  {"id": "20-29", "sees": "Sheet 3: an old painting of Martin Luther, a page of his German Bible, then him sitting at a desk with a big shadow, worried he's never good enough", "verdict": "shows it"},
+  {"id": "30-39", "sees": "Sheet 4: he reads Paul in a book, then writes the extra word ALONE with a feather. Then a photo of old ripped paper, a copy of Paul's letter", "verdict": "shows it"},
+  {"id": "40-49", "sees": "Sheet 5: two cards show the word isn't in Paul's one, Luther says why he put it in, then a hand points at two little letters called Paul and James", "verdict": "shows it"},
+  {"id": "50-59", "sees": "Sheet 6: a bundle drops into the girl's hands, it's bread, and other people's hands take pieces", "verdict": "shows it"},
+  {"id": "60-69", "sees": "Sheet 7: 'earn the gift' gets crossed out, the Paul and James notes are put together, then the wet man knocks on a door at night", "verdict": "shows it"},
+  {"id": "70-79", "sees": "Sheet 8: the man in blue talks to him and shuts the door with bread on the table. Then demons in a light, then a line with years on it", "verdict": "shows it"},
+  {"id": "80-89", "sees": "Sheet 9: a bald preacher talks to people in a church and says faith alone isn't enough, then back to Luther", "verdict": "shows it"},
+  {"id": "90-99", "sees": "Sheet 10: Luther writes that faith always does good, then a big crowd looks at the sky opening up on the day Jesus judges", "verdict": "shows it"},
+  {"id": "100-109", "sees": "Sheet 11: this time the man in blue comes out and gives the wet man bread, then it goes back to the door being shut and him sitting outside", "verdict": "shows it"},
+  {"id": "110-118", "sees": "Sheet 12: the wet man sits outside, the man in blue just sits by his bread and the lamp goes out, then back to the finger on 'not'", "verdict": "shows it"},
+  {"id": "24", "sees": "a page in old German letters. I can't read any of it and I don't know what I'm meant to look at", "verdict": "something else"},
+  {"id": "78", "sees": "a line with little marks and a blurry smudge on the left, and Luther's picture. I didn't know what it was until the 1,100 years came up. 'Faith alone: not enough' is right over Luther so it looks like he said it", "verdict": "something else"}
+ ]
+}

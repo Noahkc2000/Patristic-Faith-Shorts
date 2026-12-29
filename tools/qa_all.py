@@ -87,7 +87,7 @@ if mode in ('full', 'final') and plan:
 if mode in ('full', 'final'):
     # owner 2026-12-12 (Forgive v6): a key prop's writing sat under YouTube's title/buttons and every check passed —
     # read the words on screen and flag any in the bottom 22 % / right 15 % (both channels)
-    checks.append(('UI zones', ['python3', 'tools/qa_ui_zone.py', v], None))
+    checks.append(('UI zones', ['python3', 'tools/qa_ui_zone.py', v] + (['--prints', f'docs/{name}/phone_prints.json'] if os.path.exists(f'docs/{name}/phone_prints.json') else []), None))   # 2026-12-29: old prints shown as proof
     # owner 2026-12-23 (Nicholas): "whenever they are outside the floor seems to be flashing". Two surfaces at one height: the
     # whole floor jumped brighter for single frames and every other check passed. A part of the picture that flashes for one
     # frame and comes back, three times or more in a shot, is a FAIL (both channels). tools/qa_flicker.py --self-test (8 checks).
@@ -157,7 +157,7 @@ if mode == 'final' and has_audio:
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):
         # the story score is the channel's standard: a video that has one (docs/<name>/score_prompt.txt, or SCORE set by hand) is checked
         # with SCORE=1, or its own music fails the "sustained tones" row (Nicholas v2: FAIL here, PASS when run by hand with SCORE=1)
-        sc = {'SCORE': os.environ.get('SCORE') or '1'} if (os.environ.get('SCORE') or os.path.exists(f'docs/{name}/score_prompt.txt')) else None
+        sc = {'SCORE': os.environ.get('SCORE') or '1'} if (os.environ.get('SCORE') or os.path.exists(f'docs/{name}/score_prompt.txt') or os.path.exists(f'docs/{name}/music.md')) else None   # music.md (2026-12-29): a people-made track cut to the story is a score too
         checks.append(('audio', ['python3', 'tools/qa_audio.py', v, pfx], sc))
     # PHONE MIX (Ultra T30): most Shorts are heard on a phone's own speaker. When the mix stems exist, the final is run through
     # a phone model: the voice over the world, every word readable, mono safe. No stems = the row is not run (older mixes).

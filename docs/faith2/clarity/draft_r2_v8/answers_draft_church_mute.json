@@ -1,0 +1,60 @@
+{
+ "message": "Being right with God is a gift you can't earn, but faith that never does any good for anybody is dead, so faith alone isn't enough.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe. God gives the gift so we'll do good.",
+ "answer_anchor": "ISN'T ALIVE / DOES NOTHING / IS A BODY / DOESN'T BREATHE (112 to 115 s)",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it. Before that he'd been scared for years he was never good enough for God.", "anchor": "HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45 s)"},
+  {"id": "S2", "why": "Because Paul says it's a gift nobody earns, but his very next line says God made us for good works. So he and James agree.", "anchor": "THE NEXT LINE: EPHESIANS 2:10 FOR GOOD WORKS (58 s); JAMES AGREES (64 s)"},
+  {"id": "S3", "why": "Even the demons believe, and they just tremble. Believing with nothing done is dead.", "anchor": "JAMES 2:19 EVEN THE DEMONS BELIEVE (76 s)"},
+  {"id": "S4", "why": "The man in blue had bread right there on the table, gave him nothing and shut the door. He was still out in the rain, hungry.", "anchor": "HIM WELL / THE DOOR / WHAT GOOD IS THAT? (70 to 73 s)"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk, in his German Bible in 1522. The word was 'alone'.", "anchor": "LUTHER'S GERMAN, 1522 ALONE THROUGH FAITH (40 s)"},
+  {"i": 2, "a": "To make the meaning clear: nobody earns it. He admitted it's not in the Greek.", "anchor": "HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45 s)"},
+  {"i": 3, "a": "That being right with God is a gift you don't earn, and God gives it so we'll do good.", "anchor": "GOD GIVES IT SO WE'LL DO GOOD (62 s)"},
+  {"i": 4, "a": "That kind words and a shut door do nobody any good. That's what faith alone looks like.", "anchor": "THE SHUT DOOR AGAIN: FAITH ALONE (109 s)"},
+  {"i": 5, "a": "Because faith that does nothing isn't alive, like a body that doesn't breathe.", "anchor": "DOES NOTHING / IS A BODY / DOESN'T BREATHE (113 to 115 s)"}
+ ],
+ "compared": [
+  {"what": "Faith alone was compared to a shut door with a hungry man left outside", "showed": "faith that doesn't help anyone is no good", "anchor": "THE SHUT DOOR AGAIN: FAITH ALONE (109 s)"},
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "it's dead", "anchor": "IS A BODY / DOESN'T BREATHE (114 to 115 s)"},
+  {"what": "Being saved was compared to a bundle of bread dropped into open hands, then shared out", "showed": "it's a gift, and it's meant to be passed on as good works", "anchor": "A GIFT. NOBODY EARNS IT. (54 s); FOR GOOD WORKS (58 s)"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "what you do for him counts as done to Jesus", "anchor": "JESUS: \"...you did it to me.\" MATTHEW 25:40 (106 s)"},
+  {"what": "Just believing was compared to what demons do", "showed": "believing on its own isn't enough", "anchor": "EVEN THE DEMONS BELIEVE (76 s)"}
+ ],
+ "who": [
+  {"name": "James", "is": "the one who wrote in the Bible 'not by faith alone' (James 2:24). It doesn't say more about him."},
+  {"name": "Martin Luther", "is": "a German monk who put the Bible into German in 1522 and added 'alone'"},
+  {"name": "Paul", "is": "a Bible writer who wrote letters in Greek: Romans and Ephesians"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, about 390, 1,100 years before Luther"},
+  {"name": "Jesus", "is": "the one who judges the world and looks for who fed the hungry"}
+ ],
+ "lost": [
+  {"line": "CHRISTIANS / OPPOSITE (14 to 15 s)", "why": "With the sound off I only got 'Christians' and 'opposite'. I guessed some Christians say the opposite, just believe, but not who."},
+  {"line": "THAT / OLD, FAITH ALONE: NOT ENOUGH, ABOUT 390 (78 to 79 s)", "why": "A time line with Luther on it came up fast and I didn't know what was old until the preacher came on."}
+ ],
+ "left": [
+  {"q": "If Luther said faith always does good, then did he really disagree with James at all?", "after": "\"It is impossible that faith ever stop doing good.\""},
+  {"q": "How much good is enough?", "after": "WHAT JESUS LOOKS FOR:"}
+ ],
+ "unknown": [],
+ "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+ "repeat_anchor": "DOES NOTHING / IS A BODY / DOESN'T BREATHE (113 to 115 s)",
+ "swipe": "",
+ "pictures": [
+  {"id": "14", "sees": "a woman with a Bible on a modern street, looking puzzled, people talking behind; I couldn't tell who the other people are meant to be", "verdict": "something else"},
+  {"id": "17", "sees": "her finger covers the word 'not' so it reads 'by faith alone', just believe", "verdict": "shows it"},
+  {"id": "24", "sees": "an old printed page in German, his Bible; I can't read it or see the extra word there", "verdict": "shows it"},
+  {"id": "28", "sees": "Luther at his desk with a big dark shadow behind him, afraid he's never enough for God", "verdict": "shows it"},
+  {"id": "48", "sees": "two little letters marked Paul and James lying apart, a finger pointing between them: were they against each other? No", "verdict": "shows it"},
+  {"id": "52", "sees": "a tied cloth bundle drops into open hands, a gift; it turns out to be bread", "verdict": "shows it"},
+  {"id": "58", "sees": "other people's hands taking the bread, sharing the gift, good works", "verdict": "shows it"},
+  {"id": "71", "sees": "the man in blue shuts the door on the wet man while bread sits on his table", "verdict": "shows it"},
+  {"id": "76", "sees": "three black winged demons around a beam of light, shaking", "verdict": "shows it"},
+  {"id": "78", "sees": "a line with marks, Luther's small picture at one end and an empty blurry spot at the other; I couldn't name it at first", "verdict": "something else"},
+  {"id": "98", "sees": "a big crowd from behind looking at light breaking through clouds, judgment day", "verdict": "shows it"},
+  {"id": "102", "sees": "the same man in blue now gives the hungry man bread at the open door", "verdict": "shows it"},
+  {"id": "115", "sees": "the man in blue just sits by his bread, the lamp goes out and it turns grey: dead faith", "verdict": "shows it"}
+ ]
+}

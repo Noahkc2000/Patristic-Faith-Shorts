@@ -12,6 +12,7 @@ import {TextScan} from '../engine/words/WordsKit';
 import {CUT, FAITH_SEC, FPS, at} from './faithTimes';
 import {BIBLE, BiblePage, INK, LampPool, Plane, RED, TableTop, V24, camLerp, c01, ease, lerp, planePoint, sm, useFaithFonts, verseWords, wordPoint, type PlaneCam, type Pt, type WordLook} from './FaithPaper';
 import {PointHand, RestHand} from './FaithHand';
+import {useV2} from './FaithV2';
 
 export type OpenVersion = 1 | 2 | 3;
 const LINE4 = BIBLE.y24 + 3 * BIBLE.size * BIBLE.lead;   // the baseline of "not by faith alone."
@@ -28,10 +29,10 @@ export const OpenHeadline: React.FC<{pop?: number}> = ({pop = 1}) => (
     ))}
   </div>
 );
-const TopLabel: React.FC<{text: string; y: number; size?: number}> = ({text, y, size = 50}) => (
+const TopLabel: React.FC<{text: string; y: number; size?: number; g?: string}> = ({text, y, size = 50, g = 'ref'}) => (
   <div style={{position: 'absolute', left: 90, width: 900, top: y, textAlign: 'center'}}>
     <TextScan />
-    <span data-txt="ref" data-g="ref" {...cap} style={{fontFamily: FONT.caption, fontWeight: 800, fontSize: size, letterSpacing: 2, color: '#FFF3D2', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>{text}</span>
+    <span data-txt="ref" data-g={g} {...cap} style={{fontFamily: FONT.caption, fontWeight: 800, fontSize: size, letterSpacing: 2, color: '#FFF3D2', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>{text}</span>
   </div>
 );
 const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>{children}</svg>;
@@ -110,11 +111,11 @@ const T_NOT = at('not in front', 3);
 /** shot 2 is the same two hands from about twice as near: the share by which they grow, and how far the thumb draws back */
 const TWO_K = 2.0, TWO_BACK = 150;
 /** from close beside NOT, along the line: NOT is the nearest, biggest and sharpest word, and the whole line runs away from it inside x 90 to 990 */
-const camTwo = (t: number): PlaneCam => ({look: [BIBLE.x, LINE4], to: [112, 826], s: 0.86 + 0.012 * c01((t - CUT[2]) / 2), rx: 12, ry: 33, rz: -0.8, d: 1500});
+const camTwo = (t: number, v2 = false): PlaneCam => ({look: [BIBLE.x, LINE4], to: [v2 ? 74 : 112, 826], s: 0.86 + 0.012 * c01((t - CUT[2]) / 2), rx: 12, ry: 33, rz: -0.8, d: 1500});
 export const ShotTwo: React.FC<{t: number}> = ({t}) => {
-  const ok = useFaithFonts();
+  const ok = useFaithFonts(), v2 = useV2();   // version 2: the page sits 38 px further left, so "alone." is clear of the phone's buttons
   if (!ok) return null;
-  const cam = camTwo(t), W = verseWords(), nm = planePoint(cam, wordPoint(W, V24.not, 0.5, -0.2)), hit = c01(1 - Math.abs(t - T_NOT) / 0.16);
+  const cam = camTwo(t, v2), W = verseWords(), nm = planePoint(cam, wordPoint(W, V24.not, 0.5, -0.2)), hit = c01(1 - Math.abs(t - T_NOT) / 0.16);
   // the SAME two hands, from nearer. The finger pushes in along under the line and the thumb gives way before it: "t", "ot", then the whole red word, on its own sound.
   // The finger ends under "not"; the thumb lies back at the page's edge
   const back = sm(T_NOT - 0.42, T_NOT - 0.03, t), settle = sm(T_NOT, T_NOT + 0.8, t), thumb = thumbAt(nm, THUMB_GIVE + 30 + 4 * sm(CUT[2], T_NOT - 0.42, t) + TWO_BACK * back + 8 * settle, TWO_K);
@@ -132,8 +133,8 @@ export const ShotTwo: React.FC<{t: number}> = ({t}) => {
 /* ------------------------------------------------------------------------------------------------ shot 3: the whole sentence */
 /** each word of the page lights when it is said */
 const LIT_AT: Partial<Record<number, number>> = {[V24.justified]: at('justified', 5), [V24.by]: at('by works', 5), [V24.works]: at('works', 5), [V24.and]: at('and not', 5), [V24.not]: at('not by', 5), [V24.by2]: at('by faith', 5), [V24.faith]: at('faith alone', 6), [V24.alone]: at('alone', 6)};
-const ShotThree: React.FC<{t: number}> = ({t}) => {
-  const ok = useFaithFonts();
+export const ShotThree: React.FC<{t: number}> = ({t}) => {
+  const v2 = useV2(), ok = useFaithFonts();
   if (!ok) return null;
   const k = c01((t - CUT[3]) / (CUT[4] - CUT[3])), A: PlaneCam = {look: [BIBLE.x, LINE4], to: [150, 1010], s: 0.415, rx: 24, ry: 11, rz: -5.5, d: 2600};
   const cam = camLerp(A, {...A, to: [116, 1000], ry: 8, rz: -4.6}, k), corner = planePoint(cam, [BIBLE.w - 250, BIBLE.h - 150]), press = sm(CUT[3] - 0.1, CUT[3] + 0.3, t);
@@ -149,8 +150,8 @@ const ShotThree: React.FC<{t: number}> = ({t}) => {
       <Plane cam={cam}><TableTop tone="reader" /><BiblePage look={look} quiet={0.5} blurAbove={8} num={false} /></Plane>
       <Svg><RestHand tip={[corner[0] + 40 * (1 - press), corner[1] + 46 * (1 - press) + 2 * Math.sin(t * 1.3)]} ang={-140} L={940} t={t} press={press} bend={-14} lift={0.4 * (1 - press)} uid="op5" /></Svg>
       <LampPool id="opn" at={[lerp(430, 540, k), 850]} r={[1000, 760]} dark={0.64} soft={0.46} top={[520, 0.6]} t={t} />
-      <TopLabel text="JAMES 2:24 · ESV" y={270} />
-      {/* clarity pass 2026-12-28: no stranger knew the word; the voice says "right with God" at 26 s */ t >= at('justified', 5) - 0.05 && <div style={{position: 'absolute', left: 90, width: 900, top: 338, textAlign: 'center'}}><span data-txt="ref" data-g="ref" {...cap} style={{fontFamily: FONT.caption, fontWeight: 800, fontSize: 54, lineHeight: 1.2, letterSpacing: 1, color: '#FFE48A', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>JUSTIFIED MEANS:<br />MADE RIGHT WITH GOD</span></div>}
+      <TopLabel text={v2 ? "JAMES 2:24 · THE BIBLE" : "JAMES 2:24 · ESV"} y={270} g={v2 ? 'page' : 'ref'} />
+      {/* clarity pass 2026-12-28: no stranger knew the word; the voice says "right with God" at 26 s */ !v2 && t >= at('justified', 5) - 0.05 && <div style={{position: 'absolute', left: 90, width: 900, top: 338, textAlign: 'center'}}><span data-txt="ref" data-g="ref" {...cap} style={{fontFamily: FONT.caption, fontWeight: 800, fontSize: 54, lineHeight: 1.2, letterSpacing: 1, color: '#FFE48A', WebkitTextStroke: '9px #141110', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>JUSTIFIED MEANS:<br />MADE RIGHT WITH GOD</span></div>}
     </AbsoluteFill>
   );
 };

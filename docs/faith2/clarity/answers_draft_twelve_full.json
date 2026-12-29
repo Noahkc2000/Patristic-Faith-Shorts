@@ -1,0 +1,47 @@
+{
+ "message": "Just believing in God isn't enough, because if your faith is real you do good things like feeding a hungry person.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it. He had also been scared he could never do enough for God.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Because Paul says it's a gift you can't earn, but then right after he says God made us to do good. So they both want you to do good.", "anchor": "God made us \"for good works\""},
+  {"id": "S3", "why": "Because even the demons believe, and they're still bad. Faith that does nothing isn't alive.", "anchor": "even the demons believe, and tremble"},
+  {"id": "S4", "why": "Because he was still hungry and wet outside. The man said something nice but shut the door and gave him nothing.", "anchor": "You wish him well, and shut the door"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, the monk. The word was \"alone\".", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "He said it made the meaning clear, that nobody earns it.", "anchor": "but said it made the meaning clear"},
+  {"i": 3, "a": "God saves you as a gift and you can't earn it, but He gives it so you'll do good.", "anchor": "God gives it so we'll do good"},
+  {"i": 4, "a": "That just believing or saying nice things is no good if you don't actually help.", "anchor": "You wish him well, and shut the door. \"What good is that?\""},
+  {"i": 5, "a": "Because faith that does nothing is dead, like a body not breathing.", "anchor": "Faith that does nothing is a body that doesn't breathe"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead, not real faith", "anchor": "Faith that does nothing is a body that doesn't breathe"},
+  {"what": "Only believing was compared to wishing a hungry man well and shutting the door", "showed": "that it doesn't help anybody", "anchor": "You wish him well, and shut the door"},
+  {"what": "People who only believe were compared to demons", "showed": "that demons believe too, so believing can't be enough", "anchor": "even the demons believe, and tremble"},
+  {"what": "Being saved was compared to a gift", "showed": "that you don't earn it", "anchor": "Paul says God saves us as a gift"}
+ ],
+ "who": [
+  {"name": "James", "is": "a guy who wrote part of the Bible, the \"not by faith alone\" part"},
+  {"name": "Martin Luther", "is": "a monk who was putting the Bible into German in 1522 and added the word alone"},
+  {"name": "Paul", "is": "another Bible writer, he wrote letters in Greek"},
+  {"name": "John Chrysostom", "is": "a famous preacher from about 390, long before Luther. The name was only on the screen"},
+  {"name": "Jesus", "is": "the one who judges the world one day and looks for people who fed the hungry"}
+ ],
+ "lost": [
+  {"line": "That warning is old.", "why": "I had to think which warning. Then it was a new old guy with a hard name and I wasn't sure why we needed him."}
+ ],
+ "left": [
+  {"q": "If it's a gift and nobody earns it, how can you still not get saved if you don't do good things?", "after": "not enough to save you"},
+  {"q": "How much good do you have to do?", "after": "what He looks for"}
+ ],
+ "unknown": ["justified (it told me: right with God)", "monk", "sufficient", "salvation", "Chrysostom", "Ephesians", "preface"],
+ "repeat": "Faith that does nothing is a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe",
+ "swipe": "That warning is old.",
+ "pictures": [
+  {"id": "0", "sees": "a sad wet man at a door and somebody shutting it on him, while the voice talks about words in the Bible", "verdict": "something else"},
+  {"id": "115", "sees": "the man sitting by his bread doing nothing and the lamp goes out. He is still sitting up with his eyes open, but the lamp going out is like dying", "verdict": "shows it"}
+ ]
+}

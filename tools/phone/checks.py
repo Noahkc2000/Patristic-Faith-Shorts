@@ -1103,8 +1103,28 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
                     if lf < f and f - lf <= scan_every * step_f * 1.5 and iou(lb, wd['box']) > 0.3:
                         tr['hits'].append((f, wd['box'], zh[0][0], zh[0][1])); tr['conf'] = max(tr['conf'], wd.get('conf', 0.0)); tr['cap'] = max(tr['cap'], wd.get('cap', 30)); break
                 else: tracks.append(dict(text=wd['text'], conf=wd.get('conf', 0.0), cap=wd.get('cap', 30), hits=[(f, wd['box'], zh[0][0], zh[0][1])]))
+        # 2026-12-29 (faith2): an old printed page or manuscript that the video shows as PROOF, with plain English beside
+        # it, is a picture and not words for the viewer to read. A video may name such pictures in
+        # docs/<video>/phone_prints.json: [{"from": s, "to": s, "box": [x0, y0, x1, y1], "why": "..."}]. Words read inside
+        # one are still reported, as a row to look at. No file: nothing changes.
+        prints = []
+        try:
+            if md and os.path.exists(os.path.join(os.path.dirname(md), 'phone_prints.json')):
+                prints = json.load(open(os.path.join(os.path.dirname(md), 'phone_prints.json'), encoding='utf-8'))
+        except Exception: prints = []
+        def _in_print(tsec, b):
+            cx, cy = b[0] + b[2] / 2.0, b[1] + b[3] / 2.0
+            for pz in prints:
+                x0, y0, x1, y1 = pz['box']
+                if pz['from'] - 0.05 <= tsec + t0 <= pz['to'] + 0.05 and x0 <= cx <= x1 and y0 <= cy <= y1: return pz
+            return None
         for tr in tracks:
             n = len(tr['hits']); f0 = tr['hits'][0][0]; _, b0, nm, d = max(tr['hits'], key=lambda q: q[3])
+            pz = _in_print(f0 / fps, b0)
+            if pz:
+                rep.warn('COVER', f'words inside a picture of an old print, "{_short(tr["text"])}", are {_where(nm)} at {f0 / fps:.1f} s ({d:.0f} px of them): '
+                                  f'the print is shown as proof and is not for reading ({pz.get("why", "see phone_prints.json")})', t=f0 / fps, box=b0)
+                continue
             tail = (tr['hits'][-1][0] - tr['hits'][-2][0]) / fps if n >= 2 else 0.0
             lost = lost_on(b0, nm, lose_px(tr['cap']))
             msg = (f'words in the picture that the words kit did not draw, "{_short(tr["text"])}", are {_where(nm)} at {f0 / fps:.1f} s '
@@ -1140,7 +1160,7 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
     return rep
 
 
-def ui_zone_scan(video, every=0.3, min_conf=0.6, say=_say):
+def ui_zone_scan(video, every=0.3, min_conf=0.6, say=_say, prints=None):
     """The UI-zone check alone (tools/qa_ui_zone.py): read the words in the picture and name those under the app's furniture."""
     P = media.probe(video); fps = P['fps'] or 30.0; rep = Report(say)
     size = None if (P['w'], P['h']) == (W, H) else (W, H)
@@ -1151,6 +1171,22 @@ def ui_zone_scan(video, every=0.3, min_conf=0.6, say=_say):
     step_f = max(1, int(round(fps * every))); by_f = {}
     for i, (t, fr) in enumerate(media.stream(video, fps=fps / step_f, size=size)): by_f[i * step_f] = ocr_items(fr, 0.5, min_conf) or []
     apps = group_ocr(by_f, step_f, fps); memo = second_looks(apps, video, size, fps, P['dur'])
+    # 2026-12-29 (faith2): an old printed page shown as PROOF is a picture, not words to read (see run(): docs/<video>/phone_prints.json).
+    # Words read inside a named print are reported as ONE row to look at and are not judged against the buttons. No list: nothing changes.
+    if prints:
+        def _pr(a):
+            s = (a.get('samples') or [None])[0]
+            if not s: return None
+            cx, cy = s['box'][0] + s['box'][2] / 2.0, s['box'][1] + s['box'][3] / 2.0
+            for pz in prints:
+                x0, y0, x1, y1 = pz['box']
+                if pz['from'] - 0.05 <= s['t'] <= pz['to'] + 0.05 and x0 <= cx <= x1 and y0 <= cy <= y1: return pz
+            return None
+        inside = [a for a in apps if _pr(a)]
+        if inside:
+            apps = [a for a in apps if all(a is not b for b in inside)]
+            rep.warn('COVER', f'{len(inside)} line(s) of words read inside a picture of an old print (from {min(a["samples"][0]["t"] for a in inside):.1f} s) are not judged against the buttons: '
+                              f'the print is shown as proof and is not for reading ({_pr(inside[0]).get("why", "see phone_prints.json")})')
     n_cap = cover_eval(apps, rep, step_f / fps)
     rep.info('COVER', f'{len(apps)} lines of words read by {ocr.engine_name()} in {len(by_f)} samples, one every {every} s'
                       + (f'; {len(memo)} more frames read for a second look at words seen once under a cover' if memo else ''))

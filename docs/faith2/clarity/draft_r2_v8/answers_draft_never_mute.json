@@ -1,0 +1,52 @@
+{
+ "message": "Believing in God is a free gift you can't earn, but if your belief never makes you do any good for anyone, it's dead and it isn't enough.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe. Real faith feeds the man at the door.",
+ "answer_anchor": "ISN'T ALIVE ... DOES NOTHING ... IS A BODY ... DOESN'T BREATHE (112 to 115)",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear: nobody earns it. Before that he had been scared for years that he was never good enough for God.", "anchor": "HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45)"},
+  {"id": "S2", "why": "Because Paul also says we're made for good works. The good doesn't earn the gift, God gives the gift so we'll do good, and James agrees with that.", "anchor": "GOD GIVES IT SO WE'LL DO GOOD (62), then JAMES AGREES (64)"},
+  {"id": "S3", "why": "Even the demons believe, and it only makes them tremble. Belief that does nothing for anybody isn't alive.", "anchor": "EVEN THE DEMONS BELIEVE (76), ISN'T ALIVE (112), DOES NOTHING (113)"},
+  {"id": "S4", "why": "He got nice words and then the door was shut on him. There was bread on the table and he was still out in the rain with nothing.", "anchor": "HIM WELL (70), THE DOOR (71), WHAT GOOD IS THAT? (72 to 73)"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk, when he put the Bible into German in 1522. The word was 'alone'.", "anchor": "WROTE IN ONE EXTRA WORD, the pen writing ALONE above THROUGH FAITH (35 to 37)"},
+  {"i": 2, "a": "To make the meaning clear, that nobody earns it.", "anchor": "HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45)"},
+  {"i": 3, "a": "That being right with God is a gift you can't earn, and that you're given it so you'll do good.", "anchor": "A GIFT. NOBODY EARNS IT. (54), GOD GIVES IT SO WE'LL DO GOOD (62)"},
+  {"i": 4, "a": "That kind words with a shut door are no use to anyone, and faith with nothing done is the same.", "anchor": "THE SHUT DOOR AGAIN: FAITH ALONE (109)"},
+  {"i": 5, "a": "Because faith that does nothing is dead, like a body that doesn't breathe.", "anchor": "DOES NOTHING ... IS A BODY ... DOESN'T BREATHE (113 to 115)"}
+ ],
+ "compared": [
+  {"what": "Faith alone was compared to a shut door with a man left out in the rain", "showed": "that belief without helping leaves people with nothing", "anchor": "THE SHUT DOOR AGAIN: FAITH ALONE (109)"},
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead", "anchor": "IS A BODY ... DOESN'T BREATHE (114 to 115), the lamp goes out"},
+  {"what": "Being saved was compared to a bundle of bread put in your hands", "showed": "that you get it free, and then you share it out", "anchor": "A GIFT. NOBODY EARNS IT. (54), hands taking the bread (56 to 59)"},
+  {"what": "People who only believe were compared to demons", "showed": "that just believing isn't special, even demons do it", "anchor": "EVEN THE DEMONS BELIEVE (76)"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that what you do for the man counts as done for Jesus", "anchor": "JESUS: \"...you did it to me.\" (106)"}
+ ],
+ "who": [
+  {"name": "James", "is": "someone who wrote a part of the Bible, the part that says 'not by faith alone'. It didn't tell me more than that."},
+  {"name": "Martin Luther", "is": "a German monk who made a German Bible in 1522 and added the word 'alone'"},
+  {"name": "Paul", "is": "a writer in the Bible who wrote letters in Greek"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther, who said faith alone is not enough to save you"},
+  {"name": "Jesus", "is": "the one who will judge the world one day and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "NO WORD HERE / BY FAITH (40 to 41)", "why": "Two cards, old German print and a Greek word all at once, gone in about two seconds. I got that the word wasn't in the original but only just."},
+  {"line": "FAITH ALONE: NOT ENOUGH, LUTHER, 1522, ABOUT 390 (78 to 79)", "why": "A line with ticks, a date and a stamp came up together. I didn't know who the 'about 390' was until the preacher showed up after."}
+ ],
+ "left": [
+  {"q": "If Luther himself said faith always does good, then was he wrong or did he agree with James all along?", "after": "\"It is impossible that faith ever stop doing good.\""},
+  {"q": "How much good do you have to do for it to count?", "after": "THE DAY JESUS JUDGES THE WORLD"}
+ ],
+ "unknown": ["Ephesians", "Romans (as the name of a book)", "Preface to Romans"],
+ "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+ "repeat_anchor": "DOES NOTHING ... IS A BODY ... DOESN'T BREATHE (113 to 115)",
+ "swipe": "NO WORD HERE (40 to 41)",
+ "pictures": [
+  {"id": "17", "sees": "A finger slides over the word 'not' so the page reads 'by faith alone'. I think it means people skip that word, but it was quick.", "verdict": "shows it"},
+  {"id": "38", "sees": "Torn yellow scraps on black. I had no idea what it was until the label a second later said it was a copy of Paul's letter.", "verdict": "shows it"},
+  {"id": "78", "sees": "A ruler or timeline with Luther's picture at one end and a blurry empty blob at the other. I could not tell what the blob was.", "verdict": "something else"},
+  {"id": "97", "sees": "A big crowd seen from behind under a grey sky, with only the word HIMSELF. I couldn't tell what they were waiting for until the next words came up.", "verdict": "shows it"},
+  {"id": "114", "sees": "The man in blue sitting calmly at home by his bread while the words say IS A BODY. He looks fine and alive, so the words and the picture felt odd until the lamp went out.", "verdict": "something else"}
+ ]
+}

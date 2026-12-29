@@ -1,0 +1,74 @@
+{
+  "message": "Just believing isn't enough: God gives you the gift for free, but if your faith is real you do good things, like feeding a hungry man.",
+  "question": "Why isn't faith alone enough?",
+  "answer": "Because faith that does nothing isn't alive. It's like a body that doesn't breathe.",
+  "answer_anchor": "DOES NOTHING / IS A BODY / DOESN'T BREATHE (113, 114, 115)",
+  "whys": [
+    {"id": "S1", "why": "He said it made the meaning clear, that nobody earns it.", "anchor": "HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45)"},
+    {"id": "S2", "why": "Paul says it's a gift you can't earn, but his next line says God made us for good works. So he wants people to do good too, same as James.", "anchor": "GOD GIVES IT SO WE'LL DO GOOD (62), JAMES AGREES (64)"},
+    {"id": "S3", "why": "Even the demons believe, and they're still demons. And faith that does nothing isn't alive.", "anchor": "EVEN THE DEMONS BELIEVE (76), ISN'T ALIVE (112)"},
+    {"id": "S4", "why": "The man in blue had bread on the table but shut the door, so the hungry man was still outside in the rain with no food.", "anchor": "HIM WELL (70), THE DOOR (71), WHAT GOOD IS THAT? (72, 73)"}
+  ],
+  "five": [
+    {"i": 1, "a": "Martin Luther, a German monk. The word was 'alone'.", "anchor": "WROTE IN ONE EXTRA WORD (35 to 37), LUTHER'S GERMAN, 1522: ALONE THROUGH FAITH (40)"},
+    {"i": 2, "a": "To make the meaning clear, that nobody earns it. He was also scared he was never good enough for God.", "anchor": "IT MADE THE MEANING CLEAR: NOBODY EARNS IT (45), NEVER ENOUGH (28)"},
+    {"i": 3, "a": "Being right with God is a gift you can't earn, and God gives it so we'll do good.", "anchor": "A GIFT. NOBODY EARNS IT. (54), GOD GIVES IT SO WE'LL DO GOOD (62)"},
+    {"i": 4, "a": "That saying nice things and doing nothing doesn't help anybody. Faith with no doing is like that.", "anchor": "WHAT GOOD IS THAT? (72, 73), ISN'T ENOUGH (74)"},
+    {"i": 5, "a": "Because faith that does nothing isn't alive, like a body that doesn't breathe.", "anchor": "ISN'T ALIVE (112), IS A BODY (114), DOESN'T BREATHE (115)"}
+  ],
+  "compared": [
+    {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it's dead. The lamp goes out at the same time.", "anchor": "DOES NOTHING, IS A BODY, DOESN'T BREATHE (113 to 115)"},
+    {"what": "Faith alone was compared to the man who wishes the hungry man well and shuts the door", "showed": "that nice words with no help are no good", "anchor": "HIM WELL, THE DOOR, WHAT GOOD IS THAT? (70 to 73)"},
+    {"what": "Being right with God was compared to a bag of bread put in your hands", "showed": "that it's a present, and then you share it with other people", "anchor": "A GIFT. NOBODY EARNS IT. (54), FOR GOOD WORKS (58)"},
+    {"what": "People who only believe were compared to demons", "showed": "that even bad guys believe, so believing isn't enough", "anchor": "EVEN THE DEMONS BELIEVE (76)"},
+    {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that when you help him you're helping Jesus", "anchor": "JESUS: ...you did it to me. (106)"}
+  ],
+  "who": [
+    {"name": "James", "is": "somebody who wrote part of the Bible, the part that says not by faith alone. It didn't say more about him."},
+    {"name": "Martin Luther", "is": "a German monk who put the Bible in German in 1522 and wrote in the word alone"},
+    {"name": "Paul", "is": "a writer in the Bible who wrote letters in Greek"},
+    {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther"},
+    {"name": "Jesus", "is": "the one who judges the world one day and says feeding hungry people is like feeding him. It didn't explain who he is more than that."},
+    {"name": "The demons", "is": "black monsters with wings and horns who believe and shake"},
+    {"name": "The girl in the green sweater", "is": "no name given. She's reading the Bible and she's confused, so I think she's meant to be me."}
+  ],
+  "lost": [
+    {"line": "PAUL'S GREEK · ROMANS 3:28 BY FAITH (40)", "why": "Two cards, an empty box and tiny old writing all at once. I got that the empty box means the word isn't there, but it went fast."},
+    {"line": "AND LUTHER? (88)", "why": "I thought he was the one who was wrong, then it says he agreed that faith does good things. So I wasn't sure if he was wrong or not."},
+    {"line": "LONG BEFORE LUTHER: 1,100 YEARS (79)", "why": "There's a line with marks and a little door with a light on it. I didn't know what the door was."}
+  ],
+  "left": [
+    {"q": "So was Luther wrong to put the word in, or was it okay?", "after": "It is impossible that faith ever stop doing good. (93)"},
+    {"q": "If it's a free gift, what happens to you if you don't do good things? Do you lose it?", "after": "GOD GIVES IT SO WE'LL DO GOOD (62)"},
+    {"q": "Who is James?", "after": "JAMES 2:24 · ESV (5)"}
+  ],
+  "unknown": ["justified (it told me: right with God)", "works (it told me: the good we do)", "ESV", "Ephesians", "Romans", "preface", "Chrysostom", "sufficient", "salvation", "monk (only sort of)"],
+  "repeat": "Faith that does nothing is like a body that doesn't breathe.",
+  "repeat_anchor": "DOES NOTHING, IS A BODY, DOESN'T BREATHE (113 to 115)",
+  "swipe": "PAUL'S GREEK · ROMANS 3:28 (40), after all the old papers and pages in a row",
+  "pictures": [
+    {"id": "0", "sees": "Sheet 1. A wet sad man at a door in the rain, the door shuts on him, then a finger on a Bible page that says not by faith alone.", "verdict": "shows it"},
+    {"id": "14", "sees": "Sheet 2. The Bible line with two words explained, then a girl in the street reading a Bible and looking confused.", "verdict": "shows it"},
+    {"id": "17", "sees": "Her finger covers the word not, so it only says by faith alone. I think that's people skipping the word.", "verdict": "shows it"},
+    {"id": "20", "sees": "Sheet 3. An old painting of Martin Luther, an old German Bible page, then him at a desk worried he's never good enough.", "verdict": "shows it"},
+    {"id": "27", "sees": "Luther sitting with a giant shadow of himself behind him. I think it means he's scared.", "verdict": "shows it"},
+    {"id": "31", "sees": "Sheet 4. A hand pointing at writing I can't read, then a hand with a feather pen adding ALONE above THROUGH FAITH, then a ripped up old paper.", "verdict": "shows it"},
+    {"id": "38", "sees": "Some torn gold-brown scraps on black. I didn't know what it was until the words said a copy of Paul's letter.", "verdict": "shows it"},
+    {"id": "40", "sees": "Sheet 5. Two cards, Luther's has ALONE and Paul's has an empty box there. Then Luther with a pen, then two folded notes that say PAUL and JAMES.", "verdict": "shows it"},
+    {"id": "47", "sees": "Two little folded papers with names on, and a finger. I guess they're the letters, asking if the two men disagree.", "verdict": "shows it"},
+    {"id": "51", "sees": "Sheet 6. A white bag comes down into the girl's hands. For a second it looked like a dumpling. Then it opens and it's flat bread or cookies, and other people take some.", "verdict": "shows it"},
+    {"id": "56", "sees": "Hands coming in from the sides and taking her bread. I think she's sharing, but it could look like they're grabbing it.", "verdict": "shows it"},
+    {"id": "60", "sees": "Sheet 7. Good works earn the gift gets crossed out, then God gives it so we'll do good. The Paul and James notes get put together. Then the wet man knocks on a door.", "verdict": "shows it"},
+    {"id": "70", "sees": "Sheet 8. A man in blue with bread on his table talks to the wet man and shuts the door on him. Then demons under a light, then a time line.", "verdict": "shows it"},
+    {"id": "76", "sees": "Three black monsters with wings standing around a beam of light. It says demons so okay.", "verdict": "shows it"},
+    {"id": "78", "sees": "A line with marks, a tiny arch door with a light on top and Luther's face. I didn't know what the little door was meant to be.", "verdict": "something else"},
+    {"id": "80", "sees": "Sheet 9. A bald preacher talking to people in a church, saying faith alone is not enough to save you. Then Luther again.", "verdict": "shows it"},
+    {"id": "90", "sees": "Sheet 10. Luther's hands writing that faith can't stop doing good. Then a big crowd looking at the sky while it opens up with light.", "verdict": "shows it"},
+    {"id": "97", "sees": "The girl and lots of people from behind, looking at grey clouds. It just said HIMSELF so I didn't know what was going on until the next words.", "verdict": "something else"},
+    {"id": "101", "sees": "Sheet 11. The man in blue gives bread to the wet man this time. Then the wet man is sitting outside a shut door again.", "verdict": "shows it"},
+    {"id": "102", "sees": "It says JESUS' WORDS, I was hungry, while the wet man gets bread. For a second I thought the wet man was Jesus.", "verdict": "something else"},
+    {"id": "109", "sees": "The wet man is back outside with no bread after he just got some. It mixed me up for a second, then I got it's the shut door version.", "verdict": "something else"},
+    {"id": "113", "sees": "Sheet 12. The man in blue sits by his bread doing nothing and his lamp goes out, so it's like his faith died. Then the finger and the Bible page from the start.", "verdict": "shows it"},
+    {"id": "116", "sees": "A thumb and a finger over the word not, then they move and you can see it again. Same page as the start.", "verdict": "shows it"}
+  ]
+}

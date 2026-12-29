@@ -22,6 +22,7 @@ import {FONT} from '../theme';
 import {CAP_RATIO} from '../engine/words/WordsStd';
 import {TextScan} from '../engine/words/WordsKit';
 import {INK, h1, lerp, mixHex, type Pt} from './FaithPaper';
+import {useV2} from './FaithV2';
 
 export type PP = {x: number; y: number; scale: number};
 export const DOOR = {w: 1, h: 1.98, t: 0.4, hinge: [-0.5, 0, -0.02] as V3};
@@ -290,7 +291,23 @@ export const Loaf2: React.FC<{x: number; y: number; r: number; rot?: number; tor
   );
 };
 /** a thumb laid over the rim of the loaf (the fingers are under it). (x, y) = its tip, `rot` = the way it points, `L` px long */
-export const Thumb: React.FC<{x: number; y: number; rot: number; L: number; skin: string; shade: string}> = ({x, y, rot, L, skin, shade}) => (
+/** version 2 (2026-12-29, two blind hand reviewers: "the thumb looks laid on top; its thick lines stop dead mid-hand"): the root of the thumb runs out into
+ *  the hand. Its skin fades into the hand's skin, and each ink line thins to a point instead of ending blunt. The first cut draws the old thumb. */
+const ThumbSoft: React.FC<{x: number; y: number; rot: number; L: number; skin: string; shade: string}> = ({x, y, rot, L, skin, shade}) => {
+  const id = `thb${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  return (
+    <g transform={`translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${(L / 100).toFixed(3)})`} strokeLinejoin="round" strokeLinecap="round">
+      <defs><linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1={-114} y1={0} x2={-70} y2={0}><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" stopOpacity="1" /></linearGradient>
+        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x={-130} y={-50} width={160} height={100}><rect x={-130} y={-50} width={160} height={100} fill={`url(#${id}g)`} /></mask></defs>
+      <g mask={`url(#${id}m)`}><path d="M -114 -21 C -70 -30 -34 -26 -10 -18 C 6 -12 6 12 -10 17 C -34 25 -72 28 -114 23 Z" fill={skin} /><path d="M -90 18 C -64 21 -34 18 -12 11" fill="none" stroke={shade} strokeWidth={9} /></g>
+      <path d="M -78.3 -25.9 C -52.75 -27.75 -28 -24 -10 -18 C 6 -12 6 12 -10 17 C -28 23 -53.9 26.2 -79.2 25.7" fill="none" stroke={INK} strokeWidth={9} />
+      <path d="M -78.3 -30.4 C -92 -28.6 -104 -25 -116 -19.6 C -103 -20.6 -91 -21.2 -78.3 -21.4 Z M -79.2 30.2 C -93 30 -105 27.6 -116 22.6 C -104 22.4 -92 21.8 -79.2 21.2 Z" fill={INK} stroke="none" />
+      <path d="M -50 -20 q 5 8 1 17" fill="none" stroke={shade} strokeWidth={5} /><path d="M -16 -9 C -6 -9 -5 5 -16 6 C -26 5 -26 -8 -16 -9 Z" fill={mixHex(skin, '#FFE6D0', 0.4)} stroke={shade} strokeWidth={3} />
+    </g>
+  );
+};
+export const Thumb: React.FC<{x: number; y: number; rot: number; L: number; skin: string; shade: string}> = (p) => (useV2() ? <ThumbSoft {...p} /> : <ThumbOld {...p} />);
+const ThumbOld: React.FC<{x: number; y: number; rot: number; L: number; skin: string; shade: string}> = ({x, y, rot, L, skin, shade}) => (
   <g transform={`translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${(L / 100).toFixed(3)})`} strokeLinejoin="round" strokeLinecap="round"><path d="M -104 -22 C -70 -30 -34 -26 -10 -18 C 6 -12 6 12 -10 17 C -34 25 -72 28 -104 24 Z" fill={skin} /><path d="M -104 -22 C -70 -30 -34 -26 -10 -18 C 6 -12 6 12 -10 17 C -34 25 -72 28 -104 24" fill="none" stroke={INK} strokeWidth={9} /><path d="M -96 17 C -66 21 -34 18 -12 11" fill="none" stroke={shade} strokeWidth={9} /><path d="M -50 -20 q 5 8 1 17" fill="none" stroke={shade} strokeWidth={5} /><path d="M -16 -9 C -6 -9 -5 5 -16 6 C -26 5 -26 -8 -16 -9 Z" fill={mixHex(skin, '#FFE6D0', 0.4)} stroke={shade} strokeWidth={3} /></g>
 );
 /** WATER ON HIM, in rig units round his feet: drops that gather at the hair ends, the beard, the elbow and the hem and fall; wet beads on the cloak. */

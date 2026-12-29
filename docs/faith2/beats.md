@@ -47,7 +47,7 @@ B26 and B28. The reader's hand in B01, B02, B03 and B28 belongs to the woman of 
 ## THE BEATS
 
 ### B01 · THE HOOK
-[TIME / BEAT] 0.00-4.30
+[TIME / BEAT] 0.00-4.67
 - link: HOOK
 - plants: STAKE (the question on screen: what you were counting on may not be enough), CLUE (the one word "alone")
 - opens: why would the Bible say NOT in front of it?
@@ -69,7 +69,7 @@ With "not" in front.
 - silence: none
 
 ### B02 · THE WHOLE SENTENCE
-[TIME / BEAT] 4.30-8.10
+[TIME / BEAT] 4.67-9.23
 - link: BUT (the two words everyone knows are the end of a sentence that says no)
 - pays: PROOF (the verse itself, on the card: James 2:24)
 - opens: what do its two big words mean?
@@ -89,7 +89,7 @@ James wrote: "justified by works and not by faith alone."
 - silence: none
 
 ### B03 · TWO PLAIN NOTES
-[TIME / BEAT] 8.10-12.80
+[TIME / BEAT] 9.23-13.97
 - link: THEREFORE (a sentence this sharp has to be plain before anyone can weigh it)
 - plants: WANT (what everyone in this story hopes for: to be right with God)
 - pays: STEP (what do the two big words mean? Right with God, and the good we do)
@@ -110,7 +110,7 @@ Justified means right with God, and works means the good we do.
 - silence: none
 
 ### B04 · JUST BELIEVE
-[TIME / BEAT] 12.80-18.60
+[TIME / BEAT] 13.97-20.43
 - link: BUT (many people were given the same two words with the "not" left out)
 - pays: STEP (is that what most of us were told? No: many hear that believing is all it takes)
 - opens: where did "faith alone" come from?
@@ -132,7 +132,7 @@ So where did "faith alone" come from?
 - silence: none
 
 ### B05 · THE MAN
-[TIME / BEAT] 18.60-23.60
+[TIME / BEAT] 20.43-26.00
 - link: THEREFORE (to see how "alone" came to stand by itself, go to the man who put it in Romans)
 - pays: STEP (where does it come from? A real man and a real year: Martin Luther, 1522)
 - opens: what kind of man was he?
@@ -152,7 +152,7 @@ In 1522, a monk named Martin Luther was translating the Bible into German.
 - silence: none
 
 ### B06 · THE FEAR
-[TIME / BEAT] 23.60-29.00
+[TIME / BEAT] 26.00-30.23
 - link: BUT (this is no villain: he is a man who was afraid he could never be good enough)
 - pays: INSIGHT (his own memory of himself, written in 1545: a troubled conscience that was never sure)
 - holds: how did "alone" get into the line?
@@ -173,7 +173,7 @@ For years he'd feared he could never do enough to be right with God.
 - silence: none
 
 ### B07 · PAUL'S LINE
-[TIME / BEAT] 29.00-32.90
+[TIME / BEAT] 30.23-35.00
 - link: THEREFORE (a man with that past reads every word about being right with God with great care)
 - pays: STEP (the line itself: Romans 3:28)
 - opens: will he leave it as Paul wrote it?
@@ -193,7 +193,7 @@ Then he read Paul, another Bible writer: "justified by faith".
 - silence: none
 
 ### B08 · ONE EXTRA WORD
-[TIME / BEAT] 32.90-35.60
+[TIME / BEAT] 35.00-38.43
 - link: BUT (he does not leave the line as it stands: his pen adds to it)
 - pays: REVEAL (the word itself, in wet ink: ALLEYN, "alone")
 - opens: was it in Paul's own line?
@@ -214,7 +214,7 @@ Alone.
 - silence: 0.4 s before "Alone" (the quill has stopped; the room tone stays)
 
 ### B09 · THE EMPTY BOX
-[TIME / BEAT] 35.60-40.30
+[TIME / BEAT] 38.43-42.17
 - link: BUT (the verse he was translating has nothing in that place)
 - pays: PROOF (the printed page of 1522 beside the Greek of Romans 3:28: a word here, a gap there)
 - opens: did he know?
@@ -234,7 +234,7 @@ But Paul wrote in Greek, and that word isn't in his line.
 - silence: none
 
 ### B10 · HIS REASON
-[TIME / BEAT] 40.30-45.70
+[TIME / BEAT] 42.17-47.00
 - link: BUT (this was no trick: he said it openly, and he gave a reason)
 - pays: INSIGHT (his own letter of 1530: the word is not in the Greek, and he says why he put it there)
 - opens: then do Paul and James disagree?
@@ -254,7 +254,7 @@ Luther admitted it's "not in the Greek", but said it made the meaning clear.
 - silence: none
 
 ### B11 · THE TWO LETTERS
-[TIME / BEAT] 45.70-48.00
+[TIME / BEAT] 47.00-50.00
 - link: THEREFORE (if Paul speaks for faith and James for works, they look like enemies)
 - opens: if they agree, where do the works belong?
 [VOICEOVER]
@@ -274,7 +274,7 @@ No.
 - silence: none
 
 ### B12 · THE GIFT
-[TIME / BEAT] 48.00-53.40
+[TIME / BEAT] 50.00-54.97
 - link: BECAUSE (Paul is answering another question: can anyone earn it?)
 - pays: STEP (what Paul means: Ephesians 2:8-9, a gift, not a wage)
 - holds: then where do the works belong?
@@ -296,7 +296,7 @@ Nobody earns it.
 - silence: none
 
 ### B13 · THE NEXT LINE
-[TIME / BEAT] 53.40-58.10
+[TIME / BEAT] 54.97-59.67
 - link: BUT (the gift does not stay in her lap: the next sentence gives it work to do)
 - pays: INSIGHT (the gift and the good works stand side by side: Ephesians 2:10)
 - opens: so which comes first, the gift or the good?
@@ -316,7 +316,7 @@ But read his very next line: God made us "for good works".
 - silence: none
 
 ### B14 · THE TWO CARDS
-[TIME / BEAT] 58.10-63.10
+[TIME / BEAT] 59.67-64.10
 - link: THEREFORE (put the two lines together and the order is plain: first the gift, then the good)
 - pays: STEP (which comes first? The gift; the good is what it is for)
 - opens: does James say the same?
@@ -337,7 +337,7 @@ God gives it so we'll do good.
 - silence: none
 
 ### B15 · JAMES AGREES
-[TIME / BEAT] 63.10-65.40
+[TIME / BEAT] 64.10-66.63
 - link: THEREFORE (with Paul understood, James stops sounding like his enemy)
 - pays: STEP (do they disagree? No: James stands beside Paul)
 - opens: what is his picture?
@@ -358,7 +358,7 @@ He gives a picture.
 - silence: none
 
 ### B16 · THE KNOCK
-[TIME / BEAT] 65.40-70.10
+[TIME / BEAT] 66.63-70.17
 - link: THEREFORE (to show it, James puts someone in need in front of you)
 - plants: STAKE (now it has a face: a hungry man in the rain)
 - opens: will you let him in?
@@ -378,7 +378,7 @@ A hungry man knocks at your door on a cold, wet night.
 - silence: none
 
 ### B17 · THE DOOR
-[TIME / BEAT] 70.10-73.20
+[TIME / BEAT] 70.17-72.27
 - link: BUT (all he gets is a kind word)
 - turn: yes
 - pays: INSIGHT (James's own example, James 2:15-16: the kind words feed nobody)
@@ -399,7 +399,7 @@ You wish him well, and shut the door.
 - silence: none
 
 ### B18 · WHAT GOOD IS THAT
-[TIME / BEAT] 73.20-74.70
+[TIME / BEAT] 72.27-73.60
 - link: THEREFORE (the man is as hungry as before, so James asks the plain question)
 - holds: then why is faith alone not enough?
 [VOICEOVER]
@@ -418,7 +418,7 @@ You wish him well, and shut the door.
 - silence: none
 
 ### B19 · EVEN THEY BELIEVE
-[TIME / BEAT] 74.70-78.20
+[TIME / BEAT] 73.60-78.23
 - link: THEREFORE (if believing is all it takes, look who else believes)
 - pays: INSIGHT (the demons believe too: James 2:19)
 - opens: did the early Church read it this way?
@@ -438,7 +438,7 @@ Believing isn't enough: even the demons believe, and tremble.
 - silence: none
 
 ### B20 · THE PREACHER
-[TIME / BEAT] 78.20-84.80
+[TIME / BEAT] 78.23-85.50
 - link: THEREFORE (this reading is not new: a preacher says it outright 1,100 years before Luther)
 - pays: PROOF (John Chrysostom, Homily 31 on John, about 390)
 - opens: what do those old words mean in plain English?
@@ -461,7 +461,7 @@ Long before Luther, a famous preacher said faith alone isn't "sufficient to salv
 - silence: none
 
 ### B21 · IN PLAIN WORDS
-[TIME / BEAT] 84.80-87.90
+[TIME / BEAT] 85.50-88.43
 - link: THEREFORE (old words help nobody until they are said simply)
 - pays: STEP (what do they mean? Not enough to save you)
 - opens: and what would Luther say to that?
@@ -482,7 +482,7 @@ In plain words: not enough to save you.
 - silence: none
 
 ### B22 · AND LUTHER
-[TIME / BEAT] 87.90-92.20
+[TIME / BEAT] 88.43-92.23
 - link: BUT (it would be unfair to leave Luther there: an idle faith is not what he meant)
 - pays: INSIGHT (what he meant by faith was never an idle one)
 - opens: what did he write about it?
@@ -503,7 +503,7 @@ Even he never meant a faith that does nothing.
 - silence: none
 
 ### B23 · LUTHER'S OWN WORDS
-[TIME / BEAT] 92.20-96.40
+[TIME / BEAT] 92.23-96.60
 - link: THEREFORE (if that is what he meant, his own pen should say so, and it does)
 - pays: PROOF (his own Preface to Romans)
 - opens: and what does Jesus say?
@@ -523,7 +523,7 @@ He wrote: "It is impossible that faith ever stop doing good."
 - silence: none
 
 ### B24 · THE DAY
-[TIME / BEAT] 96.40-101.80
+[TIME / BEAT] 96.60-101.30
 - link: BUT (preachers and teachers can be argued with; the last word belongs to the Judge)
 - opens: what will He look for?
 [VOICEOVER]
@@ -543,7 +543,7 @@ Jesus Himself describes the day He judges the world, and what He looks for.
 - silence: 0.5 s before "Jesus Himself" (HARD SILENCE: music and effects stop and stay out under the whole line; the room tone stays)
 
 ### B25 · THE DOOR OPENS
-[TIME / BEAT] 101.80-104.90
+[TIME / BEAT] 101.30-103.93
 - link: THEREFORE (He looks for the bread, so the same door opens)
 - pays: REVEAL (what He looks for: the shut door open, and bread in the man's hands, Matthew 25:35)
 - opens: why does He say "Me"?
@@ -564,7 +564,7 @@ Jesus Himself describes the day He judges the world, and what He looks for.
 - silence: none
 
 ### B26 · FEEDS HIM
-[TIME / BEAT] 104.90-108.40
+[TIME / BEAT] 103.93-107.53
 - link: THEREFORE (He says "Me", so the one at the door was never only a stranger)
 - pays: INSIGHT (Matthew 25:40: what is done for the least is done for Him)
 - holds: then what is a faith that keeps the door shut?
@@ -585,7 +585,7 @@ Jesus says whoever feeds a hungry man feeds Him.
 - silence: none
 
 ### B27 · ALIVE, AND NOT ALIVE
-[TIME / BEAT] 108.40-112.70
+[TIME / BEAT] 107.53-112.70
 - link: THEREFORE (He asks for faith that opens the door, so faith behind a shut door is the other thing)
 - pays: REVEAL (the wet word of B08 comes back on the shut door and dries there: "alone" is a man alone behind his door)
 - holds: what is faith without the open door?
