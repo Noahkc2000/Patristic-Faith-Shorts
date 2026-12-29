@@ -5,6 +5,7 @@
                                     drafts docs/<video>/camera_plan.json: one row a shot with size, height, lens, move, the story and camera energy,
                                     one named sequence or more (docs/ideas/camera_sequences.json), the thing to SEE on each key word. A draft from
                                     words: it has seen no picture. For EVERY new video (checklist step B3W).
+  python tools/camera_pick.py sequences [--md]      the named patterns of 3 to 5 shots (--md rewrites docs/ideas/CAMERA_SEQUENCES.md from the data)
   python tools/camera_pick.py check <docs/<video>/camera_plan.json | a video name> [--json]
   python tools/camera_pick.py view <id of a view picture>        the camera of one of the 68 view ideas of the picture bank
   python tools/camera_pick.py stats | situations
@@ -646,6 +647,39 @@ def self_test():
     return 0 if not bad else 1
 
 
+SEQ_MD = os.path.join(ROOT, 'docs', 'ideas', 'CAMERA_SEQUENCES.md')
+SEQ_HEAD = """# Camera sequences: the named patterns of three to five shots
+
+This page is MADE from `docs/ideas/camera_sequences.json` by `python tools/camera_pick.py sequences --md`. Change the data, never the page.
+How to use a pattern: skill shot-design, `references/SEQUENCES.md`. Where each comes from, with sources:
+`docs/research/CAMERA_2027/raw/B1_camera_craft.md`, lines 300 to 392.
+"""
+
+
+def cmd_sequences(a):
+    """python tools/camera_pick.py sequences [--md]: the named patterns (data: docs/ideas/camera_sequences.json)"""
+    import cine_lib as cl
+    lib = cl.load_sequences()
+    out = [SEQ_HEAD]
+    for n, q in enumerate(lib['sequences'], 1):
+        out.append(f"\n## {n}. {q['name']} (`{q['id']}`){' · a spare' if q.get('spare') else ''}\n")
+        out.append(f"**Use it when:** {q['feel']}  \n**Total:** about {q['total']:g} s · **strongest camera:** {q['cam']:g} of 10 · **situations:** {', '.join(q['situations'])}\n")
+        out.append('| # | Size | Height | Move | Seconds | What is in it |\n|---|---|---|---|---|---|')
+        for k, s in enumerate(q['shots'], 1):
+            extra = ''.join(f" ({t})" for t in ([s['tag']] if s.get('tag') else []) + ([f"framed like shot {s['same_as']}"] if s.get('same_as') else []) + (['no holy figure in this frame'] if s.get('no_holy') else []))
+            out.append(f"| {k} | {s['size']} | {s['angle']} | {s['move']} | {s['seconds']:g} | {s['what']}{extra} |")
+        out.append(f"\n**Check:** {q['check']}  \n**Holy figure:** {q['holy_note']}  \n**From:** {q['from']}")
+    text = '\n'.join(out) + '\n'
+    if '--md' in a:
+        with open(SEQ_MD, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+        print('written: ' + os.path.relpath(SEQ_MD, ROOT)); return 0
+    for q in lib['sequences']:
+        print(f"{q['id'].ljust(26)} {q['name'].ljust(30)} {len(q['shots'])} shots, {q['total']:g} s   {q['feel'][:90]}")
+    print("\nThe full page: docs/ideas/CAMERA_SEQUENCES.md")
+    return 0
+
+
 def cmd_plan(a):
     """python tools/camera_pick.py plan <video> [--force] [--print] [--log]: the whole camera plan, drafted from the beat sheet"""
     import datetime
@@ -722,6 +756,8 @@ def main():
         return cmd_check(a[1], '--json' in a)
     if a[0] == 'plan':
         return cmd_plan(a[1:])
+    if a[0] == 'sequences':
+        return cmd_sequences(a[1:])
     if a[0] == 'for' and len(a) > 1:
         o = {'line': a[1], 'holy': '--holy' in a, 'ordinary': '--ordinary' in a, 'walks': '--walks' in a, 'json': '--json' in a, 'n': 2, 'as': None}
         for k, key in (('--n', 'n'), ('--as', 'as')):

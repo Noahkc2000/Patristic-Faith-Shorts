@@ -31,7 +31,7 @@ PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
 NEW_ONLY = ('E2W',)                                    # steps that stay "not used" on a finished video even when a result file lies there
 MOUTH_TRACK = 'grep:src/{v}/**/*.tsx::\\bsays='          # the mouth on the sound (stage 3, 2026-12-25): asked where a person speaks with `says=`
 PICTURE_BANK = r'grep:docs/{v}/beats.md::(?m)^[\s*\-]*PIC:\s*\S'   # the picture bank (stage 4, 2026-12-25): asked where the beat sheet has `PIC:` lines
-CAMERA_PLAN = 'file:docs/{v}/camera_plan.json'            # the camera plan (stage 5, 2026-12-25): asked where the video has one
+CAMERA_PLAN = 'any:docs/{v}/camera_plan.json|docs/{v}/clarity.json'   # the camera plan: asked of EVERY video made since 2026-12-28 (it has a clarity sheet, step A5C) and of any older one that has a plan
 STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
@@ -77,10 +77,14 @@ STEPS = [
      'opt-in: asked only where the beat sheet has PIC lines. The literal picture comes first and is often right. Humour never on a holy figure or in a solemn beat. Then the one-second test by a person: the tool cannot see a picture'),
     ('plan', 'B3', 'Camera checks on the plan', 'shot-design (CAMERA_LANGUAGE_CARD)', 'python tools/qa_camera_plan.py --name {v}', ['file:docs/{v}/shots.json'], True,
      'continuity, the camera card, eye trace'),
-    ('plan', 'B3W', 'The camera plan: for every shot a size, an angle, a move and its WHY', 'shot-design (the WHEN table and the recipes)',
-     'python tools/camera_pick.py for "<the beat>" [--walks]; python tools/camera_pick.py check --template > docs/{v}/camera_plan.json, fill one row a shot; python tools/camera_pick.py check {v}',
+    ('plan', 'B3W', 'The camera plan: for every shot a size, a height, a move and its WHY; one designed sequence or more (every new video since 2026-12-28)', 'shot-design (SEQUENCES, DYNAMIC_WITH_REVERENCE, CAMERA_FOR_UNDERSTANDING)',
+     'python tools/camera_pick.py plan {v}   (drafts the whole plan from beats.md); rewrite every `why` in the story\'s own words and delete `why_from`; python tools/camera_pick.py check {v}',
      ['camplan:{v}'], CAMERA_PLAN,
-     'opt-in: asked only where docs/{v}/camera_plan.json exists. The table often says HOLD: that is a choice, not a gap. A beat with only he, she or a title is treated as holy until the row says "holy": "none". DONE means every row has a reason of 12 letters or more and no forbidden move or angle on a holy figure: the tool matches words, it cannot tell a good reason from a bad one. Build each moving shot with its recipe (src/engine/camera/Recipes.ts) and read its report'),
+     'for every NEW video; an older video is asked only where it has a plan. The draft is made from WORDS and has seen no picture: correct the story energy, the key things and the sequence by eye. A beat with only he, she or a title is treated as holy until the row says "holy": "none". No reason for a move means HOLD. DONE means every row has a reason and no forbidden move or angle on a holy figure. On the fast path this step is kept: it costs minutes'),
+    ('plan', 'B3S', 'The camera score on the PLAN, out of 100 (2026-12-28)', 'shot-design',
+     'python tools/qa_cine.py plan {v} --log',
+     [r'grep:docs/{v}/camera_score.json::"gates": \[\]'], CAMERA_PLAN,
+     'DONE means it was run and no hard gate failed. 80 or more is PASS; under 80 is WEAK: read the weakest point, then fix it or say why it stands. Movement alone earns nothing: a held frame on the key word is right. The number is ours and is not tied to viewers staying (docs/research/CAMERA_2027/02_SCORE_CHECK.md)'),
     ('plan', 'B3C', 'The first cut on the plan keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py docs/{v}/shots.json --json docs/{v}/firstcut_plan.json   (before shots.json exists: python tools/qa_firstcut.py docs/{v}/animatic.json)', [r'grep:docs/{v}/firstcut_plan.json::"verdict": "FIRST CUT[^"]*PASS'], True,
      'FAIL = shot 2 leaves the frame-0 person: change shot 2. NOT JUDGED = the cut goes to an insert or to nobody: say who it is (--same goliath=coat) or judge by eye. "The two sizes could not be compared" beside a PASS means the named person was never measured in the frame: look at shot 2. It does not judge a LATE cut: the hook score row M6 does'),
     ('plan', 'B3E', 'Era card: which time and place this is', 'object-truth (section 0), scene-detail (references/WORLD_CARD.md)', 'python tools/era_card.py find "<story, verse, year or {v}>"; python tools/era_card.py show <id>; python tools/era_card.py traps <id>',
@@ -160,6 +164,10 @@ STEPS = [
      'npx tsx tools/qa_camera_draft.ts --video {v} --comp {c} --probe out/qa/life/{c}_probe.json --out out/qa/camera/{v}_camera.json',
      ['file:out/qa/camera/{v}_camera.json'], CAMERA_PLAN,
      'DONE here means the check was run, not that it passed: read its RESULT line. It FAILS a moving shot with no reason in the plan (REASON), a holy shot that is fast, punched, whipped or shaken (HOLY-MOVE) or looked down on (HOLY-HIGH), the main person, who was whole, cut by the edge during a move or at its end (CUT), a planted foot that slides under a following camera (SLIDE); it WARNS when a person comes in over the edge for 0.4 s or more (ENTERS), when most shots stand still or one move carries the video. It cannot see a tilted camera, and it does not judge whether the move helps: look at the clip. Uses the every-frame probe of step E2L; a video without a camera plan prints "not used"'),
+    ('qa', 'E2S', 'The camera score on the DRAFT: what the picture really does (2026-12-28)', 'shot-design',
+     'python tools/qa_cine.py draft {v} --mp4 <draft.mp4> --probe out/qa/life/{c}_probe.json --shots; the CAMERA: line goes in the delivery (--say)',
+     [r'grep:out/qa/camera/{v}_cine.json::"gates": \[\]'], CAMERA_PLAN,
+     'DONE means it was run and no hard gate failed. It MEASURES the picture: the cuts, the real moves of the 3D camera, the people and how large their heads are, the heights. A planned move that was never made is named. It cannot see whether a thing is in view, sharp or understood: the clarity score and the eye do that. Read the shot list it prints as places to LOOK'),
     ('qa', 'E2W', 'World check: empty, dark, a person who blends in, zones, flicker, period', 'frame-critic (the world check), object-truth',
      'python tools/qa_world.py check out/{v}_v1.mp4 --video {v} --probe out/qa/life/{c}_probe.json --json out/qa/world/{v}_world.json --sheet out/qa/world/{v}_world.jpg',
      ['file:out/qa/world/{v}_world.json'], PEOPLE_2027,

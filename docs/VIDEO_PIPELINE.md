@@ -16,6 +16,11 @@ on the script before the voice (checklist A5C, inside C1), on the plan before sc
 the draft before delivery (E4C, inside C9). 85 or more, no hard gate, three strangers. `docs/RULES_CURRENT.md`, "Added
 2026-12-28: clarity is scored".
 
+**Since 2026-12-28 the camera is planned for every new video** (skill `shot-design`): `python tools/camera_pick.py plan <video>` drafts
+the whole `docs/<video>/camera_plan.json` from the beat sheet (sizes, heights, moves, the energy map, one named sequence or more);
+`python tools/qa_cine.py plan <video>` scores it out of 100 before scene code, and `python tools/qa_cine.py draft <video> --mp4 <draft>`
+measures what the picture really does. Rules: `docs/RULES_CURRENT.md`, "Added 2026-12-28: the camera is planned for every new video".
+
 | # | Stage | Load / run (in order) | Evidence it was done |
 |---|---|---|---|
 | C0 | Any video request | `HOOK_MASTER_SKILL.md` (mandatory) · `docs/RULES_CURRENT.md` · ✝ `apostolic-shorts` (+ its LESSONS.md) | `[3-SECOND HOOK AUDIT]` printed first |

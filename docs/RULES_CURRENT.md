@@ -565,5 +565,37 @@ strangers and three fixed moments. Skill: clarity-master. Tool: `python tools/qa
 | Finished videos | | They do not change and are not asked for a score. `tools/qa_all.py` warns, never fails, where a video has no meaning sheet |
 
 Honest size: the strangers are language models reading text and stills; no real twelve-year-old has been asked. The
-weights are a starting set. Whether the score agrees with our own history is in
-`docs/research/CLARITY_2027/03_CALIBRATION.md`. Nothing ties the score to viewers staying: only uploads can show that.
+weights are a starting set. Checked against our own history (`docs/research/CLARITY_2027/03_CALIBRATION.md`): six of seven
+unclear scripts scored below their fixed version, and the same script read twice moved three points at most, so **a gap of
+three points or fewer means nothing**. A line where EVERY stranger was lost is a hard gate; when it is the only gate, a
+second trio reads it and the gate stands at four of six. Nothing ties the score to viewers staying: only uploads can show that.
+
+## Added 2026-12-28: the camera is planned for every new video (the owner's brief `docs/prompts/CLARITY_AND_CAMERA_UPGRADE_2026-12-28.md`)
+
+Measured first (`docs/research/CAMERA_2027/00_AUDIT.md`): in the six newest videos the camera stands or creeps 75 % of
+the time; the faith video has two real moves in 31 shots and no close shot of a face. The tools existed. They were
+"opt-in" in every text, the checklist never asked for them, and the planner needed one call a shot. Of the owner's seven
+dislikes on record, four were about not SEEING or not UNDERSTANDING something. None was "boring". So the camera is now
+planned for understanding first, and for energy second. Skill: shot-design (`references/SEQUENCES.md`,
+`DYNAMIC_WITH_REVERENCE.md`, and `docs/skills_pending/shot-design/CAMERA_FOR_UNDERSTANDING.md` until it is moved in).
+
+| Topic | Before | Now |
+|---|---|---|
+| The camera plan `docs/<video>/camera_plan.json` | Opt-in, "where used"; no finished video has one | **For every NEW video** (checklist B3W is a real step for every video that has a clarity sheet). One command drafts it: `python tools/camera_pick.py plan <video>` reads `beats.md` and writes one row a shot: size, height, lens, move, the story energy, the camera energy, the thing to SEE on each key word, one named sequence or more |
+| A move with no reason | The skill said "slow drift only"; the doctrine said "hold" | **HOLD.** A drift with no reason is a move with no reason. It also hides the one shot that matters |
+| A reason | 12 letters or more | In the STORY'S own words. A reason copied from the table, the planner or a sequence (`why_from`) earns half in the camera score until it is rewritten |
+| What the camera is FOR | A feeling for each move | **Understanding first**: for every line, the thing the viewer must SEE is named (`key`), it is in the frame when its word is said, and the camera is at rest on it. Compared things are framed alike. Four things at most in one look. After three flat shots (pages, hands), a face |
+| Designed runs of shots | None | **A sequence in every new video**: twelve named patterns of three to five shots, each with its own check (`docs/ideas/CAMERA_SEQUENCES.md`, data `docs/ideas/camera_sequences.json`, scene code `src/engine/camera/Sequences.ts`). Never the same one in two videos running (`docs/camera_log.md`) |
+| Energy | The camera language card, used once | **An energy map**: a story number 0 to 10 for every beat, the camera's number beside it. One peak. A quiet shot beside the peak. The answer is held. A gap of 4 or more needs a note |
+| Energy with a holy figure | The forbidden list | The same list, and how to be strong inside it: the fast camera goes on the WITNESS, the world moves, the cut gets faster, the light changes. Camera energy stops at 5 of 10 with a holy figure in frame. A move lasts 1.2 s or more, 2.0 m/s at most, a push of 1.2 m, an arc of 15 degrees, level or up to 12 degrees low |
+| Camera heights | Not planned (5 of 145 shots looked up) | Three heights or more in a video with eight real shots or more |
+| How camera work is judged | By eye | **The camera score out of 100 is a score of the PLAN**: `python tools/qa_cine.py plan <video>` (checklist B3S). On the draft, `python tools/qa_cine.py draft <video> --mp4 ...` (E2S) MEASURES the picture (cuts, real camera moves, faces, heights) and names every planned move that was never made; with no plan beside it, it gives measurements and no verdict. Purpose 20, a clear frame 20, variety 15, depth 15, energy fits the story 15, rhythm 10, a designed sequence 5. Hard gates: a forbidden camera on a holy figure, phone truth, a crossed line, a lens through a wall. **Movement alone earns nothing.** 80 or more is PASS; under 80 is WEAK and is fixed or explained |
+| The fast path (2026-12-27) | Said nothing about the camera | The camera plan and its score are kept on the fast path. They cost minutes |
+| The delivery message | The CLARITY line | Also ONE line: `CAMERA: 84/100. Weakest point: ...` (`qa_cine.py --say`) |
+| Finished videos | | They do not change and are not asked for a plan. Everything here is for new videos |
+
+Honest size: the camera score is our own judgement in numbers. Checked against 26 finished videos and the owner's likes
+and dislikes (`docs/research/CAMERA_2027/02_SCORE_CHECK.md`): a measurement of the picture can say which video stands
+still more, and it CANNOT tell a shot he disliked from its mended version, because his dislikes are about what is in view,
+sharp and understood. That is the job of the clarity score and of the eye. Nothing ties the camera score to viewers staying. The planner
+works from WORDS and has seen no picture: its plan is a first draft that a person corrects.

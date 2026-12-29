@@ -67,7 +67,7 @@
      "what": "a second watcher; the hands stop"
     },
     {
-     "size": "WS",
+     "size": "EWS",
      "angle": "eye",
      "move": "hold",
      "seconds": 2.0,

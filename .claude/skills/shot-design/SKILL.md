@@ -1,6 +1,6 @@
 ---
 name: shot-design
-description: The "director's eye" for the Christian channel — load it before planning, building or re-cutting ANY shot, and whenever the owner says camera, angles, zoom, pans, cinematography, staging, "boring", "flat", "engagement" or "versatility". Covers coverage planning (which shots each beat needs — two-shot, over-the-shoulder, POV, insert, reveal), staging people in DEPTH instead of a line, the angle + lens table for our 3D camera (frameOn / overShoulder / camPath), the camera-move library with a reason for every move, composition around the caption band, the hook frame, a per-video coverage budget, the automated check tools/qa_shots.py, and copy-paste professional prompts (references/PRO_PROMPTS.md).
+description: The "director's eye" for the Christian channel — load it before planning, building or re-cutting ANY shot, and whenever the owner says camera, angles, zoom, pans, cinematography, staging, "boring", "flat", "dynamic", "energy", "sequence", "camera plan", "camera score", "engagement" or "versatility". Since 2026-12-28 every NEW video gets a whole camera plan from one command (tools/camera_pick.py plan), an energy map, one designed shot sequence or more, and a camera score out of 100 (tools/qa_cine.py). Covers coverage planning (which shots each beat needs — two-shot, over-the-shoulder, POV, insert, reveal), staging people in DEPTH instead of a line, the angle + lens table for our 3D camera (frameOn / overShoulder / camPath), the camera-move library with a reason for every move, composition around the caption band, the hook frame, a per-video coverage budget, the automated check tools/qa_shots.py, and copy-paste professional prompts (references/PRO_PROMPTS.md).
 ---
 
 Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
@@ -10,8 +10,8 @@ Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD
 2. Block the people in depth, on a diagonal, never in a row (section 2).
 3. Take every camera number from `src/engine/camera/CameraStd.ts` (section 3b). Older numbers in this file lose to it.
 4. An over-the-shoulder camera stands 3 m or more back with a long lens. The far face is clear on the first and last frame.
-5. Give every move a reason that lands on its word (section 4). No reason means a slow drift only.
-6. Fill the camera language card and run `npx tsx tools/plan_camera.ts docs/<video>/camera_card.json` (no FAIL).
+5. Give every move a reason that lands on its word (section 4). No reason means HOLD (since 2026-12-28; the older "slow drift only" loses: see the last section).
+6. For every NEW video: `python tools/camera_pick.py plan <video>` drafts the whole camera plan (sizes, heights, moves, energy, one named sequence or more). Rewrite each reason in the story's words, then `python tools/qa_cine.py plan <video>` (the camera score, out of 100). The last section of this file says how. The camera language card (`npx tsx tools/plan_camera.ts docs/<video>/camera_card.json`) stays for videos that use it.
 7. Make the animatic BEFORE any scene code: `npx tsx tools/make_animatic.ts docs/<video>/animatic.json --render`. Look at it, change it, write it up.
 8. Check the plan: `python tools/qa_camera_plan.py --name <video>`.
 9. Read the first and last frame of every move: thirds, caption band, nothing cut, nothing behind a head (section 5).
@@ -159,7 +159,7 @@ section 3b (it has the numbers for the older figure and for a 2027 person).
 - A walk toward the lens is framed from the knees up.
 - One person drawn by two rigs in a shot: the same face plan and head turn, handed over on the first frame of a big movement.
 
-## 4. Camera moves — every move needs a reason (no reason = slow drift only)
+## 4. Camera moves — every move needs a reason (no reason = HOLD since 2026-12-28; "slow drift only" is the older line and loses)
 | Move | Meaning | Recipe (30 fps) |
 |---|---|---|
 | **Push-in** | a thought lands, attention tightens | H shrinks 15–30 % over 1.5–3 s, `camAt` 2 keys, lands ON the key word |
@@ -286,7 +286,7 @@ Before the coverage menu, ask what the picture could be: `python tools/picture_p
 `python tools/camera_pick.py view <id>` proposes a move, a lens and a reason for each (stage 5, last section). The rig cannot be drawn from straight above or below: those views are new drawings, and
 never of a holy figure.
 
-## The WHEN table and the recipes (stage 5, 2026-12-25): opt-in, per shot, for every NEW Christian video
+## The WHEN table and the recipes (stage 5, 2026-12-25): per shot, for every NEW Christian video (no longer opt-in since 2026-12-28: see the last section)
 WHY: in 21 finished videos (422 shots) the camera pushes in on 72 % of the shots, 381 moves have no reason written, and a
 walker is followed in 7 shots. The camera language card and `shots.json` stay; this adds the WHEN and the WHY of each shot.
 1. Ask, for every beat: `python tools/camera_pick.py for "<what happens>" [--walks]`. It prints a FIRST CHOICE and ONE
@@ -330,3 +330,32 @@ For NEW videos whose people are drawn with `turned=` (apostolic-shorts, "Turned 
   or to the back. A turned person is for a medium or wide shot, for a short time: close up the shoulder still reads as a
   piece that is laid on.
 - The reverence rules are unchanged: no arc over 15 degrees round a holy figure, no fast move, no high angle.
+
+## The camera plan for every new video: dynamic, with energy, in sequences (2026-12-28)
+
+WHY: measured in the six newest videos (`docs/research/CAMERA_2027/00_AUDIT.md`), the camera stands or creeps 75 % of the
+time. The tools above existed and no video used them, because every text said "opt-in", the checklist never asked, and the
+planner needed one call a shot. Of the owner's seven dislikes on record, four were about not seeing or not understanding
+something. So: understanding first, energy second, and one command for the whole video. Where this section and an older
+line of this file disagree, this section wins (rows in `docs/RULES_CURRENT.md`, "the camera is planned for every new video").
+
+1. **Draft the whole plan:** `python tools/camera_pick.py plan <video>` (after `docs/<video>/beats.md` passes the story check).
+   It writes `docs/<video>/camera_plan.json`, one row a shot, and prints the energy graph. `--print` shows it without writing.
+2. **Correct it by eye.** It is made from WORDS and has seen no picture. Check: the story energy of each beat (`story`), the
+   thing to SEE on each key word (`key`), the sequence it proposes, who is holy in each picture (`holy`).
+3. **Understanding first.** For every line: what must the viewer SEE? It is in the frame when its word is said, and the
+   camera is at rest on it. The full card: `docs/skills_pending/shot-design/CAMERA_FOR_UNDERSTANDING.md` (it moves to
+   `references/` when the owner allows that write).
+4. **Energy.** Each beat has a story number 0 to 10; each move has a camera number. One peak. A quiet shot beside the peak.
+   The answer is held. A gap of 4 or more gets a `note`. No reason means HOLD.
+5. **A sequence in every video:** a named pattern of three to five shots with its own check. `references/SEQUENCES.md`.
+6. **With a holy figure:** `references/DYNAMIC_WITH_REVERENCE.md`. The fast camera goes on the witness.
+7. **Rewrite every reason** in the story's own words and delete `why_from`. A borrowed reason earns half.
+8. **Check and score:** `python tools/camera_pick.py check <video>`, then `python tools/qa_cine.py plan <video> --log`.
+   80 or more is PASS. Under 80: read the weakest point, fix it or say why it stands. Movement alone earns nothing.
+9. **Which views our rig can draw:** `docs/research/CAMERA_2027/03_ANGLE_SHEET.md` (every size and height with a verdict).
+10. **On the draft:** `python tools/qa_cine.py draft <video> --mp4 <draft.mp4> --probe out/qa/life/<Comp>_probe.json --shots`
+    measures what the picture really does and names every planned move that was never made. The `CAMERA:` line goes in the delivery.
+
+Not proven: the camera score is our own judgement in numbers, checked only against our own finished videos
+(`docs/research/CAMERA_2027/02_SCORE_CHECK.md`). No upload has yet shown that a higher score keeps more viewers.
