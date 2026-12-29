@@ -1,0 +1,19 @@
+{
+ "video": "faith2",
+ "ask": "WHY ISN'T FAITH ALONE ENOUGH?",
+ "hook": "\"Faith alone\" is in the Bible once. With \"not\" in front.",
+ "door": "really",
+ "form": "claim",
+ "guess": "But the Bible teaches faith alone: believing is all that is needed.",
+ "crack": "The verse card JAMES 2:24 (ESV) at about 4.3 s, with the whole sentence lit word by word: \"justified by works and not by faith alone\".",
+ "steps": [
+  "Where did \"faith alone\" come from? (Luther wrote the word \"alone\" into Romans 3:28 in 1522. He admitted it is \"not in the Greek\" and said it made the meaning clear: about 16 to 46 s.)",
+  "Was Paul against James, then? (No. Nobody earns the gift, and God gives it so we'll do good, Ephesians 2:8-10: about 46 to 65 s.)",
+  "What is wrong with a faith that only believes? (The hungry man is still outside the shut door, and even the demons believe, James 2:15-19: about 65 to 78 s.)",
+  "What does Jesus look for? (\"I was hungry and you gave Me food\": whoever feeds a hungry man feeds Him, Matthew 25:35-40: about 95 to 107 s.)"
+ ],
+ "last": "Faith that does nothing is a body that doesn't breathe.",
+ "loop_tail": "James put \"not\" in front. (The last spoken line, five words after the answer. It runs into line 1: \"Faith alone\" is in the Bible once. With \"not\" in front.)",
+ "length": "about 118 s (an estimate at 155 words a minute; no voice is recorded yet)",
+ "stake": "Many Christians hear that believing is all that is needed, and many of them carry the fear of never being good enough. If James is right, a faith that does nothing is dead, and a hungry man stays out in the rain."
+}

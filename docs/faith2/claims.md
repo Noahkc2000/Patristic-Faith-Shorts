@@ -47,7 +47,7 @@ Write "ESV" on the cards, and "me" on the ESV card of Matthew 25:35.
 13. The knock, the rain, the night, the door and the bread are our picture. James speaks of a "brother or sister" without clothes and
     food who is told "be warmed and filled". Never put our words on screen as a quotation from James.
 14. "What good is that?" is the end of James 2:16 in the ESV ("what good is that?"). It is not the NKJV ("what does it profit?").
-15. "they shudder" is a paraphrase of James 2:19 (ESV: "Even the demons believe—and shudder!"). No quotation marks on our wording.
+15. (v2: the voice now says "and tremble", the NKJV's word; the cards stay ESV, and this one line is labelled JAMES 2:19 with no version.) "they shudder" was a paraphrase of James 2:19 (ESV: "Even the demons believe—and shudder!"). No quotation marks on our wording.
 16. Chrysostom is also quoted by the other side (Homily 7 on Romans, "looking for faith only"). So we say what he preached
     in this one homily. We never say "all the Fathers".
 17. "about 390" is the usual date of the homilies on John, not an exact year (the Catholic Encyclopedia says "c. 389"). He was a priest

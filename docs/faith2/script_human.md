@@ -34,7 +34,7 @@ AUDIO: In 1522, a monk named Martin Luther was translating the Bible into German
 [SFX: Wood creaks under the grip]
 AUDIO: For years he'd feared he could never do enough to be right with God.
 
-[VISUAL: Over his shoulder, the Greek page. His finger stops under one line, and the whole verse shows in English beside it: "justified by faith apart from the deeds of the law". Label: ROMANS 3:28.]
+[VISUAL: Over his shoulder, the Greek page. His finger stops under one line, and the whole verse shows in English beside it: "justified by faith apart from works of the law". Label: ROMANS 3:28.]
 [SFX: Finger taps paper once]
 AUDIO: Then he read Paul, another Bible writer: "justified by faith".
 
