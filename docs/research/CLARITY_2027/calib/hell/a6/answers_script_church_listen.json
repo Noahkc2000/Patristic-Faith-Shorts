@@ -1,0 +1,42 @@
+{
+ "message": "Hell can be fire and darkness at once, because the lost get the burning without the light, but that fire was made for the devil and not for you.",
+ "question": "Is hell flames or black night, and does it burn forever?",
+ "answer": "Both. God splits the fire: the light goes to the saved, and the burning with no light goes to the lost. And yes, the punishment is as eternal as the life.",
+ "answer_anchor": "the burning, with no light, for the lost",
+ "whys": [
+  {"id": "S2", "why": "Yes. Jesus uses the same Greek word for the punishment and for the life, so if the life is forever, so is the punishment.", "anchor": "Whatever \"eternal\" means for the life... it means for the punishment."},
+  {"id": "S3", "why": "From God Himself. Daniel saw a river of fire flowing out from God, and a letter in the Bible calls God a consuming fire.", "anchor": "The prophet Daniel saw a river of fire flowing out from God."},
+  {"id": "S4", "why": "Fire shines and it burns, and God divides the two. The lost get the burning with no light.", "anchor": "the burning, with no light, for the lost"},
+  {"id": "S5", "why": "Because it was prepared for the devil and his angels. What was prepared for you is God's kingdom.", "anchor": "\"The devil and his angels.\" God's kingdom? \"Prepared for you.\""}
+ ],
+ "five": [
+  {"i": 1, "a": "A bishop named Basil, in the 300s.", "anchor": "in the 300s, a bishop named Basil saw fire's two powers"},
+  {"i": 2, "a": "Fire and darkness.", "anchor": "Jesus called hell fire. And darkness."},
+  {"i": 3, "a": "It lasts as long as the eternal life does, because it's the same Greek word for both.", "anchor": "Same Greek word. Whatever \"eternal\" means for the life"},
+  {"i": 4, "a": "God splits the fire in two. The saved get the light, the lost get the burning without any light.", "anchor": "God divides them, he said: the light for the saved"},
+  {"i": 5, "a": "The fire was for the devil and his angels. God's kingdom was prepared for you.", "anchor": "\"The devil and his angels.\" God's kingdom? \"Prepared for you.\""}
+ ],
+ "compared": [
+  {"what": "Eternal punishment was compared to eternal life", "showed": "that one lasts as long as the other, since it's the same word", "anchor": "Whatever \"eternal\" means for the life... it means for the punishment."},
+  {"what": "The light of the fire was set against the burning of it", "showed": "how the same fire can be light for the saved and dark for the lost", "anchor": "It shines. And it burns."},
+  {"what": "The fire prepared for the devil was compared to the kingdom prepared for you", "showed": "that God meant you for the kingdom, not the fire", "anchor": "God's kingdom? \"Prepared for you.\""}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who called hell fire and darkness"},
+  {"name": "Daniel", "is": "a prophet who saw a river of fire flowing out from God"},
+  {"name": "Basil", "is": "a bishop in the 300s who said fire has two powers"},
+  {"name": "the devil and his angels", "is": "the ones the fire was prepared for"}
+ ],
+ "lost": [
+  {"line": "But in the 300s, a bishop named Basil saw fire's two powers.", "why": "we jumped from the Bible to some bishop, and I didn't get what the 'but' was arguing against until he explained the light and the burning"}
+ ],
+ "left": [
+  {"q": "Which letter in the Bible?", "after": "And a letter in the Bible says"},
+  {"q": "Is the dividing of the fire in the Bible, or just Basil's idea?", "after": "God divides them, he said"},
+  {"q": "If it wasn't made for me, can people still end up there?", "after": "That fire wasn't made for you."}
+ ],
+ "unknown": [],
+ "repeat": "Hell's fire was prepared for the devil and his angels. It wasn't made for you.",
+ "repeat_anchor": "That fire wasn't made for you.",
+ "swipe": ""
+}

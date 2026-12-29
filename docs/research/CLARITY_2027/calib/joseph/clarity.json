@@ -1,0 +1,268 @@
+{
+ "video": "joseph",
+ "kind": "story",
+ "length": [
+  40,
+  60
+ ],
+ "message": "Joseph never says a word in the Bible. He gets up and does it.",
+ "message_ideas": [
+  [
+   "never",
+   "not"
+  ],
+  [
+   "speaks",
+   "say",
+   "word",
+   "sentence"
+  ],
+  [
+   "gets up",
+   "got up"
+  ]
+ ],
+ "question": "DID JOSEPH EVER SAY A WORD?",
+ "answer_ideas": [
+  [
+   "name",
+   "named"
+  ],
+  [
+   "Jesus"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "the man who raised Jesus never speaks",
+   "ask": "Why does he never speak?",
+   "event_ideas": [
+    [
+     "raised"
+    ],
+    [
+     "speaks"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "gets up"
+    ]
+   ],
+   "why": "open"
+  },
+  {
+   "id": "S2",
+   "event": "he plans to call the wedding off",
+   "ask": "Why did he plan to call it off?",
+   "event_ideas": [
+    [
+     "plans"
+    ],
+    [
+     "call"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "pregnant"
+    ],
+    [
+     "not by him"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "he wakes up and takes Mary as his wife",
+   "ask": "Why did he change his mind?",
+   "event_ideas": [
+    [
+     "wakes"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "angel"
+    ],
+    [
+     "take",
+     "wife",
+     "says"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "he leaves for Egypt the same night",
+   "ask": "Why did he have to leave that night?",
+   "event_ideas": [
+    [
+     "gets up"
+    ],
+    [
+     "night"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "Herod"
+    ],
+    [
+     "dead",
+     "kill"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "he goes home again",
+   "ask": "Why could he go home?",
+   "event_ideas": [
+    [
+     "go"
+    ],
+    [
+     "home"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "Herod"
+    ],
+    [
+     "dies",
+     "died",
+     "dead"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "event": "the Bible gives him one word",
+   "ask": "What is the one word, and why is it his?",
+   "event_ideas": [
+    [
+     "give"
+    ],
+    [
+     "word"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "name",
+     "named"
+    ],
+    [
+     "gave",
+     "boy",
+     "son"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Joseph": [
+   "raised Jesus",
+   "father",
+   "husband",
+   "carpenter",
+   "bride"
+  ],
+  "Mary": [
+   "wife",
+   "mother",
+   "bride"
+  ],
+  "Herod": [
+   "king"
+  ],
+  "Matthew": [
+   "gospel",
+   "writes",
+   "wrote",
+   "writer"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God",
+  "Bible",
+  "Egypt"
+ ],
+ "terms": {},
+ "needs": [
+  [
+   "Joseph"
+  ],
+  [
+   "Mary"
+  ],
+  [
+   "angel"
+  ],
+  [
+   "Herod"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Who is the man who never speaks?",
+   "ideas": [
+    [
+     "Joseph"
+    ]
+   ]
+  },
+  {
+   "q": "Why did he plan to call the wedding off?",
+   "ideas": [
+    [
+     "pregnant",
+     "baby",
+     "child"
+    ]
+   ]
+  },
+  {
+   "q": "What did he do each time he was told something?",
+   "ideas": [
+    [
+     "got up",
+     "gets up",
+     "obeyed",
+     "did"
+    ]
+   ]
+  },
+  {
+   "q": "Who wanted the child dead?",
+   "ideas": [
+    [
+     "Herod"
+    ]
+   ]
+  },
+  {
+   "q": "What one word does the Bible give him?",
+   "ideas": [
+    [
+     "Jesus"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "The man who raised Jesus never speaks.",
+  "He gets up.",
+  "He just gets up.",
+  "But the Bible does give him one word."
+ ],
+ "hard_lines": [
+  "Three times, Matthew writes the same words: he got up.",
+  "Even when Jesus goes missing at twelve, it's Mary who speaks."
+ ]
+}

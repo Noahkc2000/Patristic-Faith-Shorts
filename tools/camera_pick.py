@@ -1,6 +1,10 @@
 """THE WHEN TABLE: which camera for this beat? (stage 5, the camera, 2026-12-25). Opt-in, for NEW videos, at the plan.
 
   python tools/camera_pick.py for "<the beat: what happens, or the line>" [--holy | --ordinary] [--walks] [--as <situation>] [--n 2] [--json]
+  python tools/camera_pick.py plan <video> [--print] [--force] [--log]      THE WHOLE VIDEO in one command (2026-12-28): reads docs/<video>/beats.md and
+                                    drafts docs/<video>/camera_plan.json: one row a shot with size, height, lens, move, the story and camera energy,
+                                    one named sequence or more (docs/ideas/camera_sequences.json), the thing to SEE on each key word. A draft from
+                                    words: it has seen no picture. For EVERY new video (checklist step B3W).
   python tools/camera_pick.py check <docs/<video>/camera_plan.json | a video name> [--json]
   python tools/camera_pick.py view <id of a view picture>        the camera of one of the 68 view ideas of the picture bank
   python tools/camera_pick.py stats | situations
@@ -148,7 +152,7 @@ def violations(T, c):
     return v
 
 
-KNOWN = set('id beat holy situation size angle lens move seconds why at recipe pic line note notes'.split())
+KNOWN = set('id beat holy situation size angle lens move seconds why at recipe pic line note notes story cam seq seq_shot same_as tag key turned why_from'.split())   # the last nine: the whole-video plan (2026-12-28)
 WHO = ('subject', 'who', 'person', 'people', 'character', 'line', 'pic', 'note', 'notes', 'picture')     # other places where a name may stand
 
 
@@ -642,6 +646,62 @@ def self_test():
     return 0 if not bad else 1
 
 
+def cmd_plan(a):
+    """python tools/camera_pick.py plan <video> [--force] [--print] [--log]: the whole camera plan, drafted from the beat sheet"""
+    import datetime
+    import cine_lib as cl
+    vids = [x for x in a if not x.startswith('--')]
+    if not vids:
+        print('say the video: python tools/camera_pick.py plan <video>   (it reads docs/<video>/beats.md)'); return 2
+    v = vids[0]
+    out = os.path.join(ROOT, 'docs', v, 'camera_plan.json')
+    keys = {}
+    cj = os.path.join(ROOT, 'docs', v, 'clarity.json')
+    if os.path.exists(cj):
+        try:
+            sh = json.load(open(cj, encoding='utf-8'))
+            keys = {k: 1 for k in list((sh.get('names') or {}).keys()) + list((sh.get('terms') or {}).keys())}
+        except Exception:
+            pass
+    plan = cl.draft_plan(v, sys.modules[__name__], keys)
+    rows = plan['shots']
+    print(f"CAMERA PLAN (draft): {v} · {len(rows)} shots · {plan['length']} s · from docs/{v}/beats.md")
+    print('  ' + 'id'.ljust(7) + 'at'.rjust(6) + '  s   ' + 'size'.ljust(7) + 'angle'.ljust(8) + 'move'.ljust(19) + 'story cam  ' + 'seq / key')
+    for r in rows:
+        print('  ' + str(r['id']).ljust(7) + f"{r['at']:6.1f} {r['seconds']:4.1f}  " + r['size'].ljust(7) + r['angle'].ljust(8) + r['move'].ljust(19) + f"{r['story']:4.1f} {r['cam']:4.1f}  "
+              + (r.get('seq', '') + (' #' + str(r['seq_shot']) if r.get('seq') else '')) + ('  KEY: ' + str(r['key']) if r.get('key') else '') + ('  [' + r['tag'] + ']' if r.get('tag') else '')
+              + ('  holy: ' + r['holy'] if r.get('holy') not in (None, 'none') else ''))
+    print()
+    print(cl.energy_graph(rows))
+    mv = {}
+    for r in rows:
+        mv[r['move']] = mv.get(r['move'], 0) + r['seconds']
+    tot = sum(mv.values()) or 1
+    print('\n  time by move: ' + ' · '.join(f"{k} {100 * x / tot:.0f} %" for k, x in sorted(mv.items(), key=lambda kv: -kv[1])))
+    print('  heights: ' + ' · '.join(f"{k} {sum(1 for r in rows if r['angle'] == k)}" for k in sorted({r['angle'] for r in rows})) + '   sizes: ' + ' · '.join(f"{k} {sum(1 for r in rows if r['size'] == k)}" for k in ('EWS', 'WS', 'FS', 'MS', 'MCU', 'CU', 'INSERT') if any(r['size'] == k for r in rows)))
+    for q in plan['sequences']:
+        print(f"  SEQUENCE {q['name']} ({q['from']} to {q['to']}){' (a weak fit: look at it)' if q['weak_fit'] else ''}\n     check: {q['check']}\n     holy: {q['holy']}")
+    for n in plan['notes']:
+        print('  NOTE ' + n)
+    borrowed = sum(1 for r in rows if r.get('why_from'))
+    print(f"\n  {borrowed} of {len(rows)} reasons are borrowed (from the table, the planner or the sequence). Rewrite each in the story's own words and delete `why_from`.")
+    print('  HONEST: this is a first draft from WORDS. It has not seen one picture. Story energy is counted from words: correct `story` where it is wrong.')
+    if '--print' in a:
+        return 0
+    if os.path.exists(out) and '--force' not in a:
+        print(f"\n  NOT WRITTEN: docs/{v}/camera_plan.json exists already. Add --force to replace it (the old one is kept as camera_plan.old.json)."); return 1
+    if os.path.exists(out):
+        os.replace(out, out.replace('.json', '.old.json'))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(plan, f, ensure_ascii=False, indent=1)
+    print(f"\n  written: docs/{v}/camera_plan.json\n  next: python tools/camera_pick.py check {v}   then   python tools/qa_cine.py plan {v}")
+    if '--log' in a:
+        pk = next((r for r in rows if r.get('tag') == 'peak'), None)
+        cl.log_plan(v, datetime.date.today().isoformat(), [q['id'] for q in plan['sequences']], f"{pk['cam']:.0f} at {pk['at']:.0f} s" if pk else '?')
+    return 0
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] in ('-h', '--help'):
@@ -660,6 +720,8 @@ def main():
         if len(a) < 2:
             print('give a plan file or a video name'); return 2
         return cmd_check(a[1], '--json' in a)
+    if a[0] == 'plan':
+        return cmd_plan(a[1:])
     if a[0] == 'for' and len(a) > 1:
         o = {'line': a[1], 'holy': '--holy' in a, 'ordinary': '--ordinary' in a, 'walks': '--walks' in a, 'json': '--json' in a, 'n': 2, 'as': None}
         for k, key in (('--n', 'n'), ('--as', 'as')):

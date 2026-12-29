@@ -1,0 +1,73 @@
+CLARITY SCORE: prayer · script (the words alone)
+script: docs/research/CLARITY_2027/calib/prayer/final.txt · 15 sentences · 51.6 s (recorded voice)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script prayer
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        5.2 / 6     counted 5.2/6  strangers NOT RUN
+        - 1 of 5 steps have no reason beside them
+   4  Plain, exact words                  1.5 / 10    counted 1.5/10  
+        - 9 word flags (see the map)
+   5  Load and pace                       4.0 / 8     counted 4.0/8  
+        - 1 stretch(es) bring more than 3 new names or hard words in 10 s
+        - 3 sentence(s) bring two new things at once
+        - a hard line is spoken faster than the rest
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY: "that no is the reason you can be saved"
+
+CLARITY: 60/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: plain, exact words (1.5 of 10): 9 word flags (see the map)
+
+CLARITY MAP (only the beats with something to fix)
+  [  0.1 s] 1: "God said no to Jesus."
+  [  2.3 s] 2: "The night before the cross, in Gethsemane, He fell on His face and begged: "Father, i…"
+            ! NO-TAG (kind 3, a stranger with no tag): "Gethsemane" comes with no word that says who or what it is
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "cup": the sheet says it is explained, but no explaining word is near it
+            ! LONG-SENTENCE (kind 10, too much at once): 25 words in one sentence (16 at most)
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: gethsemane, cup
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 11.1 s] 3: "Nevertheless, not as I will, but as You will.""
+            ! HARD-WORD (kind 2, a word that points at nothing): "Nevertheless" may be unknown to a stranger: explain it, swap it, or list it as known
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 14.7 s] 4: "Three times He prayed it."
+  [ 16.6 s] 5: "Years later, Paul begged God three times to take away his "thorn in the flesh.""
+            ! NO-TAG (kind 3, a stranger with no tag): "Paul" comes with no word that says who or what it is
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "thorn": the sheet says it is explained, but no explaining word is near it
+            ! TOO-MANY-NEW (kind 10, too much at once): 4 new names or hard words in 10 s: paul, thorn, grace, sufficient
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: paul, thorn
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 22.0 s] 6: "Same answer: no."
+  [ 23.9 s] 7: "Instead, God told him: "My grace is sufficient for you, for My power is made perfect …"
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "grace": the sheet says it is explained, but no explaining word is near it
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "sufficient": the sheet says it is explained, but no explaining word is near it
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: grace, sufficient
+            fix: put the noun back: say WHAT (rung 4: one word)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 30.9 s] 8: "So was Jesus ignored?"
+  [ 32.8 s] 9: "Hebrews says He prayed with loud cries and tears, and He was heard."
+            ! NO-TAG (kind 3, a stranger with no tag): "Hebrews" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 38.1 s] 10: "Yet hours later, they nailed Him to a cross."
+  [ 41.3 s] 11: "God didn't save Him from death."
+            ! HARD-LINE-FAST (kind 10, too much at once): the hard line is spoken at 3.5 words a second (the middle of the script is 3.0)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 43.4 s] 12: "He saved Him out of it."
+  [ 45.2 s] 13: ""Let this cup pass from Me.""
+  [ 47.5 s] 14: "It didn't."
+  [ 48.4 s] 15: "And that "no" is the reason you can be saved."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "that no is the reason you can be saved"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  51.6 s (the kind allows 40 to 60 s)
+  PASS  kept: "God said no to Jesus."  ·  still in the script
+  PASS  kept: "God didn't save Him from death."  ·  still in the script
+  PASS  kept: "He saved Him out of it."  ·  still in the script
+  PASS  kept: "And that "no" is the reason you can be saved"  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

@@ -1,0 +1,276 @@
+{
+ "video": "canon",
+ "kind": "story",
+ "length": [
+  40,
+  60
+ ],
+ "message": "Nobody picked the Bible's books by vote: churches had already been reading them.",
+ "message_ideas": [
+  [
+   "vote",
+   "voted",
+   "picked",
+   "chose"
+  ],
+  [
+   "churches",
+   "Christians"
+  ],
+  [
+   "reading",
+   "read"
+  ]
+ ],
+ "question": "WHO CHOSE THE BOOKS OF THE BIBLE?",
+ "answer_ideas": [
+  [
+   "churches"
+  ],
+  [
+   "reading",
+   "read"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "Constantine and Nicaea did not pick the books",
+   "ask": "The video says the famous story is wrong. How does it know?",
+   "event_ideas": [
+    [
+     "Constantine"
+    ],
+    [
+     "picked"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "Nicaea"
+    ],
+    [
+     "creed",
+     "rules",
+     "not one word"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "a few books were debated for a while",
+   "ask": "Why were a few books debated?",
+   "event_ideas": [
+    [
+     "debated"
+    ],
+    [
+     "books"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "wrote",
+     "written",
+     "author"
+    ],
+    [
+     "doubt",
+     "unsure",
+     "sure",
+     "agree",
+     "apostle"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "most books never needed a vote",
+   "ask": "Why did most of the books not need a vote?",
+   "event_ideas": [
+    [
+     "needed"
+    ],
+    [
+     "vote"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "read",
+     "reading"
+    ],
+    [
+     "churches",
+     "worship",
+     "Sunday"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "a bishop lists the twenty-seven books",
+   "ask": "How did the bishop know which books to put on his list?",
+   "event_ideas": [
+    [
+     "Athanasius"
+    ],
+    [
+     "listed"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "churches"
+    ],
+    [
+     "reading",
+     "read"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Constantine": [
+   "emperor",
+   "Roman",
+   "ruler"
+  ],
+  "Nicaea": [
+   "council",
+   "city",
+   "meeting",
+   "bishops"
+  ],
+  "Justin": [
+   "Christian"
+  ],
+  "Peter": [
+   "apostle",
+   "disciple"
+  ],
+  "Paul": [
+   "apostle",
+   "missionary",
+   "preacher"
+  ],
+  "Athanasius": [
+   "bishop"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God",
+  "Bible",
+  "Testament",
+  "Egypt"
+ ],
+ "terms": {
+  "creed": [
+   "belief",
+   "believe",
+   "statement",
+   "faith"
+  ],
+  "memoirs": [
+   "Gospels",
+   "memories"
+  ],
+  "Scripture": [
+   "Bible",
+   "holy",
+   "God's word"
+  ]
+ },
+ "needs": [
+  [
+   "Constantine"
+  ],
+  [
+   "Nicaea"
+  ],
+  [
+   "Athanasius"
+  ],
+  [
+   "churches"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Who do many people think picked the books?",
+   "ideas": [
+    [
+     "Constantine",
+     "emperor",
+     "bishops"
+    ]
+   ]
+  },
+  {
+   "q": "What did the meeting at Nicaea write?",
+   "ideas": [
+    [
+     "creed",
+     "rules"
+    ]
+   ]
+  },
+  {
+   "q": "What did Christians do on Sundays around the year 155?",
+   "ideas": [
+    [
+     "read",
+     "reading"
+    ],
+    [
+     "gospels",
+     "memoirs",
+     "apostles",
+     "prophets"
+    ]
+   ]
+  },
+  {
+   "q": "What did the bishop in Egypt do?",
+   "ideas": [
+    [
+     "list",
+     "listed",
+     "wrote down"
+    ],
+    [
+     "books",
+     "27",
+     "twenty-seven"
+    ]
+   ]
+  },
+  {
+   "q": "So how were the books chosen?",
+   "ideas": [
+    [
+     "churches",
+     "Christians"
+    ],
+    [
+     "reading",
+     "read",
+     "using",
+     "used"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "He didn't.",
+  "Not one word about the books.",
+  "He didn't vote the books in.",
+  "He wrote down what the churches had already been reading for two hundred years."
+ ],
+ "hard_lines": [
+  "They read the memoirs of the apostles, the Gospels, right beside the prophets.",
+  "He wrote down what the churches had already been reading for two hundred years."
+ ]
+}

@@ -33,7 +33,8 @@ NEVER_AUTO = ('whip pan', 'dolly zoom')            # a person may write them in;
 ACTION = set('''run runs ran running fall falls fell falling strike strikes struck storm storms fire burns burning shout shouts shouted cried
 cries breaks broke slam slams slammed chase chased flee fled fight fights fought throws threw hurls hurled crash crashes burst bursts rush
 rushes rushed attack attacks charge charges tears tore drowns sinks sank earthquake army armies sword swords kill killed dies died
-knock knocks pounds seize seized grabs grabbed'''.split())
+knock knocks pounds seize seized grabs grabbed shut shuts slams hungry starving dead death judgment shudder shudders demons
+betrayed denied crucified tomb blood'''.split())
 QUIET = set('''pray prays prayed praying wait waits waited waiting sit sits sat write writes wrote writing read reads reading sleep sleeps
 slept alone still quiet quietly wept weeps grief silence silent thinks thought remember remembered listens listened breath breathes whisper
 whispers kneels knelt'''.split())
@@ -118,12 +119,12 @@ def story_energy(beats):
         e, why = 4.0, []
         a = len(w & ACTION); q = len(w & QUIET)
         if a: e += min(3.0, 1.5 * a); why.append('action words')
-        if q: e -= min(2.5, 1.2 * q); why.append('quiet words')
+        if q: e -= min(1.6, 0.8 * q); why.append('quiet words')
         if s & PACE_UP: e += 1.5; why.append('fast pacing')
-        if s & PACE_DOWN: e -= 1.5; why.append('held pacing')
+        if s & PACE_DOWN: e -= 1.0; why.append('held pacing')
         if b['vo'].strip().endswith('?'): e += 0.5
         if i == 0: e = max(e, 6.0); why.append('the hook')
-        raw.append([max(0.0, min(9.0, e)), why])
+        raw.append([max(1.5, min(9.0, e)), why])
     # the peak: the strongest beat between 45 % and 88 % of the time (the turn usually sits at 60 to 75 %)
     cand = [i for i, b in enumerate(beats) if 0.45 * dur <= (b['t0'] + b['t1']) / 2 <= 0.88 * dur] or list(range(n))
     peak = max(cand, key=lambda i: (raw[i][0], -abs((beats[i]['t0'] + beats[i]['t1']) / 2 / dur - 0.68)))
@@ -153,7 +154,10 @@ def place_sequences(beats, sits, holy, lib, avoid, want):
                     break
                 text = ' '.join(b['vo'] + ' ' + b['vis'] for b in beats[i:j])
                 hits = len(set(W(text)) & qw)
-                sc = hits + (2 if any(s in q['situations'] for s in sits[i:j]) else 0) - abs(T - q['total']) / q['total']
+                sit_ok = any(s in q['situations'] for s in sits[i:j])
+                if hits < (2 if sit_ok else 3):
+                    continue
+                sc = hits + (2 if sit_ok else 0) - abs(T - q['total']) / q['total']
                 if any(holy[i:j]) and q['holy'].startswith('only'):
                     continue
                 if q['id'] == 'hand_and_witness' and not any(holy[i:j]):
@@ -169,9 +173,9 @@ def place_sequences(beats, sits, holy, lib, avoid, want):
             break
         if q['id'] in ids or any(k in used for k in range(i, j)):
             continue
-        if sc < 3.0 and out:
+        if sc < 4.0 and out:
             break
-        out.append((i, j, q, round(sc, 1), sc < 3.0)); used |= set(range(i, j)); ids.add(q['id'])
+        out.append((i, j, q, round(sc, 1), sc < 4.0)); used |= set(range(i, j)); ids.add(q['id'])
     return sorted(out, key=lambda x: x[0])
 
 
@@ -200,10 +204,11 @@ def draft_plan(video, cp, keys=None):
     sits, holy, hname = [], [], []
     for b in beats:
         text = b['vo'] + ' ' + b['vis']
-        hw = cp.holy_in(text)
-        hl = holy_rx.findall(text) if holy_rx else []
+        seen = b['vis'] or text                      # holy = who is IN THE PICTURE, not who the voice speaks about
+        hw = cp.holy_in(seen)
+        hl = holy_rx.findall(seen) if holy_rx else []
         is_h = bool(hw or hl)
-        holy.append(is_h); hname.append((sorted(set(hl or hw))[:2]) if is_h else [])
+        holy.append(is_h); hname.append(sorted({re.sub(r"['’]s?$", '', x.lower()).title() for x in (hl or hw)})[:2] if is_h else [])
         m = T.match(b['vis'] or b['vo'])
         sits.append(m[0][1]['id'] if m else ('holy' if is_h else 'speaks'))
     sits[0] = 'hook'
@@ -245,7 +250,8 @@ def draft_plan(video, cp, keys=None):
             span_h = any(holy[a:j]); hn = sorted({n for k in range(a, j) for n in hname[k]})
             for n_, s in enumerate(q['shots']):
                 d = (t1 - t0) * s['seconds'] / tot
-                st = max(story[a:j]) if s.get('tag') in ('reveal', 'proof') else round(sum(story[a:j]) / (j - a), 1)
+                bi = next((k for k in range(a, j) if beats[k]['t0'] <= t + d / 2 < beats[k]['t1']), j - 1)
+                st = story[bi]
                 shot_h = span_h and not s.get('no_holy') and s.get('tag') != 'witness'
                 r = base_row(f"{beats[a]['id']}{'abcdefgh'[n_]}", texts[n_], s['what'], t, t + d, sits[a], shot_h, hn, st)
                 c = {'size': s['size'], 'angle': s['angle'], 'lens': {'EWS': 24, 'WS': 28, 'FS': 35, 'MS': 50, 'MCU': 65, 'CU': 85, 'INSERT': 50}[s['size']], 'move': s['move']}
@@ -261,6 +267,7 @@ def draft_plan(video, cp, keys=None):
                 if s.get('key'): r['key'] = key_of(texts[n_]) or 'the thing named in the line'
                 r['why'] = f"{q['name']}, shot {n_ + 1}: {s['what']}."
                 r['why_from'] = 'sequence'
+                r['_i'] = bi
                 rows.append(r); t += d
             i = j
             continue
@@ -296,7 +303,19 @@ def draft_plan(video, cp, keys=None):
                 c2, ch = cp.guarded(T, c)
                 if ch:
                     r.update({k: c2[k] for k in ('size', 'angle', 'lens', 'move')}); r['note'] = (r.get('note', '') + ' reverence: ' + '; '.join(ch)).strip()
+            fixed = r.get('tag') in ('proof', 'twin', 'count', 'still', 'map') or r.get('key') or r.get('same_as')
+            near_pk = any(0 <= x < len(rows) and rows[x].get('_peak') for x in (n_ - 1, n_ + 1))
+            if r.get('_peak') and not fixed and r['seconds'] >= 1.2:
+                # the story's peak falls inside the pattern: its strongest allowed move goes here
+                mv = 'arc' if (is_h or unsaid) else 'punch in'
+                if mv in T.moves and (not (is_h or unsaid) or T.moves[mv].get('holy', False)):
+                    r['move'] = mv; r['note'] = (r.get('note', '') + " the story's peak: the strongest move this frame may have.").strip()
+            elif near_pk and not r.get('_peak') and MOVE_ENERGY.get(r['move'], 3) > 2.0:
+                r['move'] = 'hold'; r['note'] = (r.get('note', '') + ' held: the peak needs stillness beside it.').strip()
+            elif not fixed and r['move'] == 'hold' and r['story'] >= 6.0 and r['seconds'] >= 1.5 and not near_pk:
+                r['move'] = 'slow push in'
             r['cam'] = MOVE_ENERGY.get(r['move'], 3)
+            if r.get('_peak'): r['tag'] = 'peak'
             prev_moves.append(r['move']); prev_sizes.append(r['size']); count[r['move']] = count.get(r['move'], 0) + 1
             continue
         text = r['line'] + ' ' + r['beat']
@@ -320,7 +339,7 @@ def draft_plan(video, cp, keys=None):
         elif w & WALK and not second:
             cands = ['follow behind', 'follow lead', 'follow beside', 'pan with', 'hold']
         else:
-            cands = ['hold', 'slow push in', 'pull out', 'rack focus', 'tilt up', 'arc', 'pan reveal']
+            cands = ['hold', 'slow push in'] if second else ['hold', 'slow push in', 'pull out', 'rack focus', 'tilt up', 'arc', 'pan reveal']
             if w & DOOR: cands.append('enter by a doorway')
             if not is_h and not unsaid: cands += ['crane up'] + (['punch in'] if pk else []) + (['handheld'] if r['situation'] == 'danger' else [])
         if r['seconds'] < 1.2:
@@ -332,7 +351,7 @@ def draft_plan(video, cp, keys=None):
             if (is_h or unsaid) and not T.moves[mv].get('holy', False):
                 continue
             cost = abs(MOVE_ENERGY[mv] - target)
-            if mv in (first['move'], alt['move']): cost -= 1.0
+            if mv in (first['move'], alt['move']): cost -= 0.5
             if prev_moves and mv == prev_moves[-1]: cost += 1.5 if mv != 'hold' else 0.6
             if len(prev_moves) > 1 and mv == prev_moves[-2] == prev_moves[-1]: cost += 2.0
             if n_ >= 5 and count.get(mv, 0) / float(n_) > 0.38: cost += 1.2
@@ -343,7 +362,7 @@ def draft_plan(video, cp, keys=None):
         # size
         size = 'INSERT' if flat else (src or first)['size']
         if second:
-            size = 'MCU' if flat or True else size
+            size = 'MCU'
             if prev_sizes and prev_sizes[-1] in ('MCU', 'CU'): size = 'MS'
         if pk and not flat: size = 'MCU' if (is_h or unsaid) else 'CU'
         if not flat and prev_sizes and size == prev_sizes[-1] and size in SIZES_WIDE_TO_TIGHT:

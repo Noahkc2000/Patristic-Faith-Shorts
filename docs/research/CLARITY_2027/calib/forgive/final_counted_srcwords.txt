@@ -1,0 +1,64 @@
+CLARITY SCORE: forgive · script (the words alone)
+script: docs/research/CLARITY_2027/calib/forgive/final.txt · 15 sentences · 49.0 s (recorded voice)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script forgive
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        6.0 / 6     counted 6.0/6  strangers NOT RUN
+   4  Plain, exact words                  4.0 / 10    counted 4.0/10  
+        - 6 word flags (see the map)
+   5  Load and pace                       6.0 / 8     counted 6.0/8  
+        - 1 sentence(s) bring two new things at once
+        - no quiet after a hard line
+        - no quiet after a hard line
+   6  Comparisons and examples            5.1 / 7     counted 5.1/7  strangers NOT RUN
+        - a comparison card is not filled in
+        - a comparison has no link sentence
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES: none failed (the two stranger gates are not tested yet)
+
+CLARITY: 75/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: plain, exact words (4.0 of 10): 6 word flags (see the map)
+
+CLARITY MAP (only the beats with something to fix)
+  [  0.1 s] 1: "Couldn't God just forgive us?"
+  [  1.9 s] 2: "Try it yourself."
+  [  3.0 s] 3: "A man owes you a year's wages in silver."
+  [  5.9 s] 4: "His hands are empty, so you wipe his tablet clean."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "tablet": the sheet says it is explained, but no explaining word is near it
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [  9.2 s] 5: "He walks out free, but the silver didn't vanish."
+  [ 12.5 s] 6: "The debt moved off his tablet... onto you."
+  [ 15.9 s] 7: "Jesus told this story."
+  [ 17.3 s] 8: "A servant owes a king ten thousand talents, a mountain of silver, sixty million days …"
+            ! LONG-SENTENCE (kind 10, too much at once): 17 words in one sentence (16 at most)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 24.1 s] 9: "The king forgives all of it, and takes the whole loss himself."
+  [ 28.2 s] 10: "But our debt isn't silver."
+  [ 30.1 s] 11: "Paul says sin pays one wage... death."
+            ! NO-TAG (kind 3, a stranger with no tag): "Paul" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 33.2 s] 12: "So forgiving us means someone has to take... death."
+            ! NO-GAP-AFTER (kind 10, too much at once): only 0.08 s of quiet after the hard line
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 37.0 s] 13: "Jesus said He came to give His life as a ransom for many, but Hebrews says He went in…"
+            ! NO-TAG (kind 3, a stranger with no tag): "Hebrews" comes with no word that says who or what it is
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "ransom": the sheet says it is explained, but no explaining word is near it
+            ! LONG-SENTENCE (kind 10, too much at once): 26 words in one sentence (16 at most)
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: hebrews, ransom
+            ! NO-GAP-AFTER (kind 10, too much at once): only 0.06 s of quiet after the hard line
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 45.1 s] 14: "God did just forgive."
+  [ 46.8 s] 15: "The cross is what it costs to forgive."
+  [whole video] ! NO-LINK-LINE: the comparison "a king who forgives ten thousand talents" is never tied to "God" in one spoken line
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  49.0 s (the kind allows 40 to 60 s)
+  PASS  kept: "Couldn't God just forgive us?"  ·  still in the script
+  PASS  kept: "The debt moved off his tablet... onto you."  ·  still in the script
+  PASS  kept: "But our debt isn't silver."  ·  still in the script
+  PASS  kept: "The cross is what it costs to forgive."  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

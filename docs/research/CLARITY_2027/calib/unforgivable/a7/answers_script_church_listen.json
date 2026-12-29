@@ -1,0 +1,47 @@
+{
+ "message": "The sin God won't forgive is looking at God's work and calling it evil, not one bad word, and if you're scared you did it, you haven't.",
+ "question": "What is the one sin God will never forgive, and have I done it?",
+ "answer": "Calling God's work evil, saying the Holy Spirit's work is the devil's. If you're afraid you've done it, you haven't.",
+ "answer_anchor": "That's the sin: calling God's work evil.",
+ "whys": [
+  {"id": "S1", "why": "No reason given for why they said it at that moment. Only at the end it says they were certain Jesus was evil.", "anchor": "They were certain Jesus was evil."},
+  {"id": "S2", "why": "They saw God's Spirit free a man from a demon and said it was the devil's work. They said Jesus had an unclean spirit.", "anchor": "They saw God's Spirit free a man... and called it the devil's."},
+  {"id": "S3", "why": "Because if you call the one who heals you evil, you'll never come to Him to be healed.", "anchor": "Call the Healer evil... and you'll never come to be healed."},
+  {"id": "S4", "why": "They were sure they were right, sure that Jesus was evil.", "anchor": "They were certain Jesus was evil."},
+  {"id": "S5", "why": "No. If you're afraid you did it, you haven't. The men who were warned weren't afraid at all.", "anchor": "Afraid you've done it? Then you haven't."},
+  {"id": "S6", "why": "They were both forgiven, because they came back.", "anchor": "He came back. Forgiven."}
+ ],
+ "five": [
+  {"i": 1, "a": "The Pharisees.", "anchor": "But the Pharisees say: He does this by Satan's power."},
+  {"i": 2, "a": "He drove the demon out, and the man could see and speak.", "anchor": "Jesus drives the demon out. The man sees. He speaks."},
+  {"i": 3, "a": "They were certain Jesus was evil, so they saw nothing to be afraid of.", "anchor": "They were certain Jesus was evil."},
+  {"i": 4, "a": "That you can do really bad things, even speak against Jesus, and be forgiven if you come back.", "anchor": "Paul spoke against Jesus and jailed His people. He came back."},
+  {"i": 5, "a": "Seeing God's work and calling it evil, saying it's from the devil.", "anchor": "That's the sin: calling God's work evil."}
+ ],
+ "compared": [
+  {"what": "Peter and Paul were set against the men Jesus warned", "showed": "that people who did bad things but came back got forgiven, while those men were sure Jesus was evil", "anchor": "He came back. Forgiven."},
+  {"what": "People afraid they did this sin were compared to the Pharisees, who weren't afraid", "showed": "that being afraid means you haven't done it", "anchor": "The men Jesus warned weren't afraid."},
+  {"what": "Jesus was called the Healer", "showed": "that if you think the healer is evil you won't go to him to get healed", "anchor": "Call the Healer evil... and you'll never come to be healed."}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who drove the demon out and named the sin"},
+  {"name": "the blind and mute man", "is": "a man possessed by a demon who was brought to Jesus and freed"},
+  {"name": "the Pharisees", "is": "the men who said Jesus did it by Satan's power; the video didn't say who they are beyond that"},
+  {"name": "the Holy Spirit", "is": "God's Spirit, who freed the man"},
+  {"name": "Peter", "is": "someone who lied and cursed, came back and was forgiven"},
+  {"name": "Paul", "is": "someone who spoke against Jesus and jailed His people, came back and was forgiven"}
+ ],
+ "lost": [
+  {"line": "A demon.", "why": "For a second I wasn't sure what that was about, then I got that it explained 'unclean spirit'."},
+  {"line": "Every sin can be forgiven, Jesus says, even words against Him. But blasphemy against the Holy Spirit... never.", "why": "Words against Jesus can be forgiven, but then the sin is saying Jesus has a demon. That sounds like words against Him too, and it went by fast."}
+ ],
+ "left": [
+  {"q": "What if someone called Jesus evil and later changed his mind? Could he still be forgiven?", "after": "Call the Healer evil... and you'll never come to be healed."},
+  {"q": "Paul was against Jesus too, so why wasn't that the same sin?", "after": "Paul spoke against Jesus and jailed His people."},
+  {"q": "Is it really that simple, that being afraid proves you haven't done it?", "after": "Afraid you've done it? Then you haven't."}
+ ],
+ "unknown": [],
+ "repeat": "If you're afraid you've done the unforgivable sin, you haven't. The men Jesus warned weren't afraid.",
+ "repeat_anchor": "Afraid you've done it? Then you haven't.",
+ "swipe": ""
+}

@@ -259,8 +259,6 @@
     "crossed",
     "wilderness",
     "route",
-    "from",
-    "to",
     "exodus",
     "fled",
     "flee",
@@ -338,14 +336,10 @@
     "coin",
     "inscription",
     "verse",
-    "says",
-    "said",
-    "word",
     "number",
     "counted",
     "dated",
     "found",
-    "line",
     "text",
     "greek",
     "hebrew",
@@ -418,26 +412,14 @@
    "feel": "a comparison",
    "cam": 1,
    "words": [
-    "but",
     "unlike",
-    "like",
-    "same",
     "different",
     "differs",
-    "both",
-    "two",
-    "one",
-    "other",
-    "then",
-    "now",
-    "before",
-    "after",
     "versus",
     "against",
     "compare",
     "compared",
     "instead",
-    "while",
     "whereas",
     "neither",
     "either"
@@ -498,8 +480,6 @@
    "feel": "counted things",
    "cam": 1,
    "words": [
-    "one",
-    "two",
     "three",
     "four",
     "five",
@@ -509,9 +489,6 @@
     "forty",
     "hundred",
     "thousand",
-    "first",
-    "second",
-    "third",
     "loaves",
     "fish",
     "stones",
@@ -521,9 +498,7 @@
     "witnesses",
     "times",
     "count",
-    "counted",
-    "each",
-    "every"
+    "counted"
    ],
    "situations": [
     "thing",
@@ -597,12 +572,10 @@
     "answered",
     "asked",
     "stood",
-    "before",
     "king",
     "governor",
     "priest",
-    "silence",
-    "said"
+    "silence"
    ],
    "situations": [
     "refuses",
@@ -681,8 +654,7 @@
     "sat",
     "sits",
     "prison",
-    "exile",
-    "still"
+    "exile"
    ],
    "situations": [
     "grief",
@@ -737,8 +709,6 @@
     "nation",
     "city",
     "world",
-    "all",
-    "whole",
     "thousands",
     "crowd",
     "people",
@@ -750,7 +720,6 @@
     "armies",
     "everyone",
     "generation",
-    "one",
     "man",
     "woman",
     "child",
@@ -907,7 +876,6 @@
     "hands",
     "took",
     "broke",
-    "said",
     "rise"
    ],
    "situations": [
@@ -976,18 +944,13 @@
    "spare": true,
    "words": [
     "meanwhile",
-    "same",
     "hour",
     "elsewhere",
     "far",
     "away",
-    "while",
     "at",
     "that",
-    "moment",
-    "both",
-    "here",
-    "there"
+    "moment"
    ],
    "situations": [
     "comparison",
@@ -1056,9 +1019,6 @@
     "years",
     "later",
     "year",
-    "after",
-    "every",
-    "each",
     "again",
     "grew",
     "older",
@@ -1066,8 +1026,7 @@
     "young",
     "generation",
     "winter",
-    "summer",
-    "still"
+    "summer"
    ],
    "situations": [
     "time"

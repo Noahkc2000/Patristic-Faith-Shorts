@@ -432,8 +432,8 @@ def check_words(d, r):
             r.flag(1, 'WHY-FAR', f'the reason for "{st.get("event", "?")}" is said more than two sentences before it', si=where, crit=3, cost=0)
         elif ok == 'late':                     # at the event the viewer asks "why?" and gets nothing: still a gate, said truthfully
             late_by = min(j for j in spots if j >= ev) - ev
-            r.flag(1, 'NO-WHY', f'the reason for "{st.get("event", "?")}" comes only {late_by} sentences later: say it beside the event, or mark the step "why": "open" if it is the ONE question the video is built on', si=where, crit=3, cost=0)
-            r.gates.append(f'an event with no WHY beside it (the reason comes {late_by} sentences later): "{st.get("event", "?")}"')
+            r.flag(1, 'NO-WHY', f'the reason for "{st.get("event", "?")}" comes only about {late_by} sentences later: say it beside the event, or mark the step "why": "open" if it is the ONE question the video is built on', si=where, crit=3, cost=0)
+            r.gates.append(f'an event with no WHY beside it (the reason comes about {late_by} sentences later): "{st.get("event", "?")}"')
         else:
             r.flag(1, 'NO-WHY', f'no reason is said for "{st.get("event", "?")}"', si=where, crit=3, cost=0)
             r.gates.append(f'an event with no WHY: "{st.get("event", "?")}"')
@@ -473,7 +473,8 @@ def check_words(d, r):
                     r.flag(3, 'NO-TAG', f'"{w}" comes with no word that says who or what it is', si=i, crit=4)
             elif j > 0 and w[0].isupper() and lw not in names and lw not in known and lw not in terms and not inq \
                     and re.split(r"['’]", lw)[0] not in STOP \
-                    and len(w) > 2 and not ws[j - 1].endswith(('.', '?', '!')) and lw not in first_use:
+                    and len(w) > 2 and not ws[j - 1].endswith(('.', '?', '!')) and lw not in first_use \
+                    and not (lw in ('new', 'old') and j + 1 < len(ws) and ws[j + 1].lower().startswith('testament')) and lw != 'testament':
                 if not re.match(r'^[A-Z]+$', w) or len(w) > 3:
                     first_use[lw] = i
                     r.flag(3, 'NAME-NOT-IN-SHEET', f'"{w}" is a name the sheet does not list: tag it or mark it known', si=i, crit=4, cost=0.5)

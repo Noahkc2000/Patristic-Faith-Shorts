@@ -1,0 +1,44 @@
+{
+ "message": "A shepherd beat a heavily armored giant with one stone, but he said the win belonged to the Lord, not to his weapon.",
+ "question": "It wasn't really asked as a question. I wondered: what was the spot the armor missed?",
+ "answer": "His forehead. It was the one place the bronze left bare, and the stone went in there.",
+ "answer_anchor": "all that bronze left one spot bare: his forehead",
+ "whys": [
+  {"id": "S2", "why": "No reason given. It just says nobody went. I'd guess they were scared of all that armor, but it doesn't say so.", "anchor": "Nobody went."},
+  {"id": "S3", "why": "It was King Saul's own armor. He gave it to David.", "anchor": "King Saul gave him his own armor."},
+  {"id": "S4", "why": "He refused to wear it and picked a sling and stones instead. No reason given for why he refused.", "anchor": "David wouldn't wear it. He chose a sling"},
+  {"id": "S5", "why": "Because David came at him with what looked like sticks, not a real weapon.", "anchor": "Am I a dog, that you come at me with sticks?"},
+  {"id": "S6", "why": "Because his forehead wasn't covered by the armor.", "anchor": "all that bronze left one spot bare: his forehead"},
+  {"id": "S7", "why": "Because he believed the fight was the Lord's, so the sling didn't get the credit.", "anchor": "he had shouted across the valley: \"The battle is the Lord's.\""}
+ ],
+ "five": [
+  {"i": 1, "a": "David's side, I think, since he gave him his armor. It never says outright what he was king of.", "anchor": "King Saul gave him his own armor."},
+  {"i": 2, "a": "The king gave him his armor and David wouldn't wear it. He took a sling and five stones.", "anchor": "King Saul gave him his own armor. David wouldn't wear it."},
+  {"i": 3, "a": "It hit his bare forehead, the one spot with no armor, and sank in.", "anchor": "all that bronze left one spot bare: his forehead"},
+  {"i": 4, "a": "Because Goliath laughed at it as sticks, but a sling is a really accurate weapon. Good slingers could hit a hair.", "anchor": "Israel's best slingers could hit a hair and not miss."},
+  {"i": 5, "a": "The Lord. He said the battle was the Lord's.", "anchor": "The battle is the Lord's."}
+ ],
+ "compared": [
+  {"what": "David's sling was compared to sticks you'd use on a dog", "showed": "that Goliath thought David's weapon was a joke, and he was wrong", "anchor": "Am I a dog, that you come at me with sticks?"}
+ ],
+ "who": [
+  {"name": "Goliath", "is": "a giant in heavy bronze armor who dared Israel to send one man to fight him"},
+  {"name": "David", "is": "a young shepherd who fought Goliath with a sling"},
+  {"name": "King Saul", "is": "a king who gave David his armor; I took him to be Israel's king but it didn't say"},
+  {"name": "Israel", "is": "the side Goliath was daring to send a man"},
+  {"name": "the Lord", "is": "God, I assume; the one David said the battle belonged to"}
+ ],
+ "lost": [
+  {"line": "Am I a dog, that you come at me with sticks?", "why": "He had a sling and stones, so I wondered for a second what sticks he meant."}
+ ],
+ "left": [
+  {"q": "Why did nobody go?", "after": "Nobody went."},
+  {"q": "Why wouldn't David wear the armor?", "after": "David wouldn't wear it."},
+  {"q": "Who was Goliath fighting for, and what was the fight about?", "after": "he dared Israel to send one man"},
+  {"q": "Why five stones if he only needed one?", "after": "He chose a sling and five smooth stones."}
+ ],
+ "unknown": [],
+ "repeat": "All that bronze armor left one spot bare, his forehead, and that's where the stone hit.",
+ "repeat_anchor": "all that bronze left one spot bare: his forehead",
+ "swipe": ""
+}

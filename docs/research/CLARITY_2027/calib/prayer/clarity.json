@@ -1,0 +1,300 @@
+{
+ "video": "prayer",
+ "kind": "story",
+ "length": [
+  40,
+  60
+ ],
+ "message": "God said no to Jesus, and that no is why you can be saved.",
+ "message_ideas": [
+  [
+   "no"
+  ],
+  [
+   "saved",
+   "save"
+  ],
+  [
+   "you",
+   "us",
+   "people"
+  ]
+ ],
+ "question": "WHY DID GOD SAY NO TO JESUS?",
+ "answer_ideas": [
+  [
+   "no"
+  ],
+  [
+   "saved",
+   "save"
+  ],
+  [
+   "you",
+   "us",
+   "people"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "God said no to Jesus",
+   "ask": "Why did God say no?",
+   "event_ideas": [
+    [
+     "God"
+    ],
+    [
+     "no"
+    ],
+    [
+     "Jesus"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "saved",
+     "save"
+    ],
+    [
+     "you",
+     "us"
+    ]
+   ],
+   "why": "open"
+  },
+  {
+   "id": "S2",
+   "event": "Jesus begs that the cup passes from Him",
+   "ask": "Why did Jesus beg that night?",
+   "event_ideas": [
+    [
+     "begged"
+    ],
+    [
+     "cup"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "cross",
+     "death",
+     "die"
+    ],
+    [
+     "night before",
+     "coming",
+     "hours"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "God says no to Paul too",
+   "ask": "What reason did God give Paul?",
+   "event_ideas": [
+    [
+     "Paul"
+    ],
+    [
+     "begged"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "grace"
+    ],
+    [
+     "power",
+     "weakness"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "Jesus was heard, and still they nailed Him to a cross",
+   "ask": "The video says His prayer was heard. How can that be true, after what happened next?",
+   "event_ideas": [
+    [
+     "nailed"
+    ],
+    [
+     "cross"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "death",
+     "dead",
+     "grave"
+    ],
+    [
+     "out of",
+     "raised",
+     "rose",
+     "resurrection",
+     "alive"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "that no is the reason you can be saved",
+   "ask": "How does that answer help you?",
+   "event_ideas": [
+    [
+     "no"
+    ],
+    [
+     "reason"
+    ],
+    [
+     "saved"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "died",
+     "death",
+     "cross"
+    ],
+    [
+     "sin",
+     "sins",
+     "forgiven",
+     "our place",
+     "defeated",
+     "broke"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Gethsemane": [
+   "garden",
+   "place",
+   "olive"
+  ],
+  "Paul": [
+   "apostle",
+   "missionary",
+   "preacher",
+   "follower"
+  ],
+  "Hebrews": [
+   "letter",
+   "Bible",
+   "book"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God",
+  "Father"
+ ],
+ "terms": {
+  "cup": [
+   "suffering",
+   "pain",
+   "death"
+  ],
+  "thorn": [
+   "pain",
+   "illness",
+   "sickness",
+   "trouble"
+  ],
+  "grace": [
+   "kindness",
+   "gift",
+   "help",
+   "love"
+  ],
+  "sufficient": [
+   "enough"
+  ]
+ },
+ "needs": [
+  [
+   "Jesus"
+  ],
+  [
+   "Paul"
+  ],
+  [
+   "cross"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "Who prayed three times on the night before the cross?",
+   "ideas": [
+    [
+     "Jesus"
+    ]
+   ]
+  },
+  {
+   "q": "What did Jesus ask His Father for?",
+   "ideas": [
+    [
+     "cup",
+     "suffering",
+     "death"
+    ],
+    [
+     "pass",
+     "take away",
+     "taken",
+     "avoid",
+     "not"
+    ]
+   ]
+  },
+  {
+   "q": "Who else asked three times, and what was the answer?",
+   "ideas": [
+    [
+     "Paul"
+    ],
+    [
+     "no",
+     "grace"
+    ]
+   ]
+  },
+  {
+   "q": "How did God save Jesus, if not from death?",
+   "ideas": [
+    [
+     "out of",
+     "raised",
+     "rose",
+     "resurrection",
+     "through"
+    ]
+   ]
+  },
+  {
+   "q": "Why does that no matter to you?",
+   "ideas": [
+    [
+     "saved",
+     "save",
+     "salvation"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "God said no to Jesus.",
+  "God didn't save Him from death.",
+  "He saved Him out of it.",
+  "And that \"no\" is the reason you can be saved."
+ ],
+ "hard_lines": [
+  "He saved Him out of it.",
+  "Hebrews says He prayed with loud cries and tears, and He was heard."
+ ]
+}

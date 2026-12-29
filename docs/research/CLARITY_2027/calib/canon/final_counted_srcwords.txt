@@ -1,0 +1,76 @@
+CLARITY SCORE: canon · script (the words alone)
+script: docs/research/CLARITY_2027/calib/canon/final.txt · 15 sentences · 52.6 s (estimated at 155 words a minute)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script canon
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        2.0 / 6     counted 2.0/6  strangers NOT RUN
+        - 4 of 4 steps have no reason beside them
+        - few joining words (but, so, because): 1.5 in 100 words
+   4  Plain, exact words                  4.0 / 10    counted 4.0/10  
+        - 8 word flags (see the map)
+   5  Load and pace                       3.0 / 5     counted 3.0/5  
+        - 1 stretch(es) bring more than 3 new names or hard words in 10 s
+        - 1 sentence(s) bring two new things at once
+        - no recorded voice yet: the pace of the hard lines is not measured
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES FAILED:
+  X  an event with no WHY beside it (the reason comes 2 sentences later): "Constantine and Nicaea did not pick the books"
+  X  an event with no WHY: "a few books were debated for a while"
+  X  an event with no WHY beside it (the reason comes 2 sentences later): "a bishop lists the twenty-seven books"
+
+CLARITY: 60/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: the chain: every why, no gap (2.0 of 6): 4 of 4 steps have no reason beside them
+
+CLARITY MAP (only the beats with something to fix)
+  [  0.0 s] 1: "You've probably heard Constantine picked the books of the Bible."
+            ! NO-WHY (kind 1, no WHY): the reason for "Constantine and Nicaea did not pick the books" comes only 2 sentences later: say it beside the event, o…
+            ! NO-TAG (kind 3, a stranger with no tag): "Constantine" comes with no word that says who or what it is
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [  3.9 s] 2: "He didn't."
+  [  4.7 s] 3: "The story says bishops voted on them at Nicaea, in three twenty-five."
+  [  9.7 s] 4: "But Nicaea wrote a creed and twenty rules."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "creed": the sheet says it is explained, but no explaining word is near it
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 12.8 s] 5: "Not one word about the books."
+  [ 15.1 s] 6: "So who chose them?"
+  [ 16.6 s] 7: "Around the year one fifty-five, a Christian named Justin described Sunday worship."
+  [ 21.7 s] 8: "They read the memoirs of the apostles, the Gospels, right beside the prophets."
+            ! NAME-NOT-IN-SHEET (kind 3, a stranger with no tag): "Gospels" is a name the sheet does not list: tag it or mark it known
+            ! HARD-WORD (kind 2, a word that points at nothing): "apostles" may be unknown to a stranger: explain it, swap it, or list it as known
+            ! HARD-WORD (kind 2, a word that points at nothing): "prophets" may be unknown to a stranger: explain it, swap it, or list it as known
+            ! TOO-MANY-NEW (kind 10, too much at once): 4 new names or hard words in 10 s: memoirs, paul, peter, scripture
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+            fix: put the noun back: say WHAT (rung 4: one word)
+  [ 26.7 s] 9: "Peter had already called Paul's letters Scripture."
+            ! TERM-NOT-EXPLAINED (kind 2, a word that points at nothing): "Scripture": the sheet says it is explained, but no explaining word is near it
+            ! TWO-NEW-IN-ONE (kind 10, too much at once): two new names or hard words in one sentence: peter, paul, scripture
+            fix: put the noun back: say WHAT (rung 4: one word)
+            fix: one new thing in this beat: move the other to the next (rung 1), or cut a side idea (rung 6)
+  [ 29.4 s] 10: "A few books were debated for a while."
+            ! NO-WHY (kind 1, no WHY): no reason is said for "a few books were debated for a while"
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 32.5 s] 11: "Most never needed a vote."
+            ! WHY-FAR (kind 1, no WHY): the reason for "most books never needed a vote" is said more than two sentences before it
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+  [ 34.5 s] 12: "Then, in three sixty-seven, a bishop in Egypt named Athanasius listed the twenty-seve…"
+            ! NO-WHY (kind 1, no WHY): the reason for "a bishop lists the twenty-seven books" comes only 2 sentences later: say it beside the event, or mark t…
+            ! NAME-NOT-IN-SHEET (kind 3, a stranger with no tag): "New" is a name the sheet does not list: tag it or mark it known
+            ! LONG-SENTENCE (kind 10, too much at once): 20 words in one sentence (16 at most)
+            fix: say the reason in the same sentence or the one before (rung 5: one short line)
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 42.2 s] 13: "The same twenty-seven you have today..."
+  [ 44.9 s] 14: "He didn't vote the books in."
+  [ 47.2 s] 15: "He wrote down what the churches had already been reading for two hundred years."
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  52.6 s estimated (the kind allows 40 to 60 s)
+  PASS  kept: "He didn't."  ·  still in the script
+  PASS  kept: "Not one word about the books."  ·  still in the script
+  PASS  kept: "He didn't vote the books in."  ·  still in the script
+  PASS  kept: "He wrote down what the churches had already "  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)

@@ -1,0 +1,350 @@
+{
+ "video": "forgive",
+ "kind": "argument",
+ "length": [
+  40,
+  60
+ ],
+ "message": "Forgiving always costs the one who forgives. The cross is what it cost God.",
+ "message_ideas": [
+  [
+   "forgive",
+   "forgiving"
+  ],
+  [
+   "costs",
+   "cost",
+   "loss"
+  ],
+  [
+   "cross"
+  ]
+ ],
+ "question": "COULDN'T GOD JUST FORGIVE US?",
+ "answer_ideas": [
+  [
+   "forgive"
+  ],
+  [
+   "cross"
+  ],
+  [
+   "costs",
+   "cost"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "God could not simply forgive us",
+   "ask": "Couldn't God just forgive us?",
+   "event_ideas": [
+    [
+     "God"
+    ],
+    [
+     "forgive"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "cross"
+    ],
+    [
+     "costs"
+    ]
+   ],
+   "why": "open"
+  },
+  {
+   "id": "S2",
+   "event": "the debt moves onto you",
+   "ask": "You wiped the debt away. Why are you the one who pays?",
+   "event_ideas": [
+    [
+     "debt"
+    ],
+    [
+     "moved"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "silver",
+     "money",
+     "loss"
+    ],
+    [
+     "vanish",
+     "disappear",
+     "gone"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "the king takes the whole loss himself",
+   "ask": "Why did the king lose something?",
+   "event_ideas": [
+    [
+     "king"
+    ],
+    [
+     "loss"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "forgives",
+     "forgave"
+    ],
+    [
+     "all",
+     "debt",
+     "silver"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "someone has to take death",
+   "ask": "Why must someone take death?",
+   "event_ideas": [
+    [
+     "someone"
+    ],
+    [
+     "death"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "sin"
+    ],
+    [
+     "wage",
+     "pays"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "event": "Jesus gives His life and goes into death",
+   "ask": "Why did Jesus go into death?",
+   "event_ideas": [
+    [
+     "Jesus"
+    ],
+    [
+     "life"
+    ],
+    [
+     "ransom"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "death"
+    ],
+    [
+     "break",
+     "broke",
+     "power"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Paul": [
+   "apostle",
+   "missionary",
+   "letter",
+   "preacher"
+  ],
+  "Hebrews": [
+   "letter",
+   "Bible",
+   "book"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "God"
+ ],
+ "terms": {
+  "tablet": [
+   "clay",
+   "debt",
+   "record",
+   "written"
+  ],
+  "talents": [
+   "silver",
+   "money"
+  ],
+  "ransom": [
+   "price",
+   "paid",
+   "payment",
+   "set free"
+  ]
+ },
+ "needs": [
+  [
+   "debt"
+  ],
+  [
+   "king"
+  ],
+  [
+   "servant"
+  ],
+  [
+   "cross"
+  ]
+ ],
+ "comparisons": [
+  {
+   "target": "God forgiving us",
+   "base": "a lender who wipes out a debt and carries the loss",
+   "base_known": "yes: anyone has lent something and not got it back",
+   "point": "the one who forgives takes the loss himself",
+   "point_ideas": [
+    [
+     "debt",
+     "silver",
+     "money",
+     "king"
+    ],
+    [
+     "loss",
+     "cost",
+     "costs",
+     "moved",
+     "onto",
+     "pays"
+    ]
+   ],
+   "link": "So forgiving us means someone has to take... death.",
+   "link_ideas": [
+    [
+     "forgiving"
+    ],
+    [
+     "someone"
+    ],
+    [
+     "take"
+    ]
+   ],
+   "breaks": "our debt is not money: it is death",
+   "false_if_pushed": "somebody was paid, as a lender is paid",
+   "limit_ideas": [
+    [
+     "isn't silver"
+    ]
+   ],
+   "true_if_limit_forgotten": "yes: the one who forgives still carries the loss",
+   "picture": "the tablet wiped clean, the weight on the lender",
+   "extended": true
+  },
+  {
+   "target": "God",
+   "base": "a king who forgives ten thousand talents",
+   "base_known": "yes",
+   "point": "the king forgives and takes the loss",
+   "point_ideas": [
+    [
+     "king"
+    ],
+    [
+     "loss",
+     "forgives",
+     "forgave"
+    ]
+   ],
+   "link": "",
+   "link_ideas": [
+    [
+     "king"
+    ],
+    [
+     "God"
+    ]
+   ],
+   "breaks": "",
+   "false_if_pushed": "none",
+   "picture": "the king and the servant",
+   "extended": false
+  }
+ ],
+ "five_questions": [
+  {
+   "q": "What did the man owe you?",
+   "ideas": [
+    [
+     "silver",
+     "money",
+     "wages"
+    ]
+   ]
+  },
+  {
+   "q": "When you wipe out the debt, where does it go?",
+   "ideas": [
+    [
+     "you",
+     "onto you",
+     "me"
+    ]
+   ]
+  },
+  {
+   "q": "What does the king in Jesus' story do?",
+   "ideas": [
+    [
+     "forgives",
+     "forgave"
+    ],
+    [
+     "loss",
+     "debt",
+     "all"
+    ]
+   ]
+  },
+  {
+   "q": "What does Paul say sin pays?",
+   "ideas": [
+    [
+     "death"
+    ]
+   ]
+  },
+  {
+   "q": "Couldn't God just forgive? What is the video's answer?",
+   "ideas": [
+    [
+     "forgive",
+     "forgave",
+     "did"
+    ],
+    [
+     "cross",
+     "cost",
+     "costs"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "Couldn't God just forgive us?",
+  "The debt moved off his tablet... onto you.",
+  "But our debt isn't silver.",
+  "The cross is what it costs to forgive."
+ ],
+ "hard_lines": [
+  "Jesus said He came to give His life as a ransom for many, but Hebrews says He went into death to break its power over us.",
+  "So forgiving us means someone has to take... death."
+ ]
+}

@@ -1,0 +1,51 @@
+CLARITY SCORE: joseph · script (the words alone)
+script: docs/research/CLARITY_2027/calib/joseph/final.txt · 20 sentences · 41.2 s (recorded voice)
+strangers: NOT RUN. Make the packs: python tools/qa_clarity.py pack script joseph
+
+   1  One message                         5.0 / 5     counted 5.0/5  strangers NOT RUN
+   2  Question and answer                 4.0 / 4     counted 4.0/4  strangers NOT RUN
+   3  The chain: every WHY, no gap        4.9 / 6     counted 4.9/6  strangers NOT RUN
+        - few joining words (but, so, because): 0.9 in 100 words
+   4  Plain, exact words                  9.0 / 10    counted 9.0/10  
+        - 1 word flags (see the map)
+   5  Load and pace                       8.0 / 8     counted 8.0/8  
+   6  Comparisons and examples           not scored    no comparison is used: nothing to mislead, nothing to help (not score…
+  11  The whole video, once               0.0 / 0     strangers NOT RUN
+
+HARD GATES: none failed (the two stranger gates are not tested yet)
+
+CLARITY: 94/100 of what this stage can see. RESULT: PROVISIONAL (no strangers yet: it cannot pass)
+Weakest point: the chain: every why, no gap (4.9 of 6): few joining words (but, so, because): 0.9 in 100 words
+
+CLARITY MAP (only the beats with something to fix)
+  [  0.1 s] 1: "The man who raised Jesus never speaks."
+  [  2.9 s] 2: "Not one sentence, anywhere in the Bible."
+  [  5.9 s] 3: "Joseph's bride-to-be is pregnant."
+  [  8.2 s] 4: "Not by him."
+  [  9.2 s] 5: "He plans to quietly call it off."
+  [ 11.4 s] 6: "An angel says: take Mary as your wife."
+  [ 14.6 s] 7: "He wakes up and does it."
+  [ 16.5 s] 8: "Herod wants the child dead."
+            ! NO-TAG (kind 3, a stranger with no tag): "Herod" comes with no word that says who or what it is
+            fix: say who they are before the name, or put a label on them (rung 3 or 4)
+  [ 18.0 s] 9: "Flee to Egypt."
+  [ 19.8 s] 10: "He gets up that same night."
+  [ 21.6 s] 11: "Herod dies."
+  [ 22.4 s] 12: "Go home."
+  [ 23.7 s] 13: "He gets up."
+  [ 24.7 s] 14: "Three times, Matthew writes the same words: he got up."
+  [ 28.9 s] 15: "Even when Jesus goes missing at twelve, it's Mary who speaks."
+  [ 32.9 s] 16: "He doesn't say what he believes."
+  [ 34.8 s] 17: "He just gets up."
+  [ 36.2 s] 18: "But the Bible does give him one word."
+  [ 38.7 s] 19: "The name he gave the boy..."
+  [ 40.7 s] 20: "Jesus."
+
+QUALITY GUARD (a clarity edit may never lower these)
+  PASS  length inside its kind  ·  41.2 s (the kind allows 40 to 60 s)
+  PASS  kept: "The man who raised Jesus never speaks."  ·  still in the script
+  PASS  kept: "He gets up."  ·  still in the script
+  PASS  kept: "He just gets up."  ·  still in the script
+  PASS  kept: "But the Bible does give him one word."  ·  still in the script
+  PASS  the answer is the last line
+  ----  the other checks (script rule, story, claims, question)  ·  NOT RUN (--no-guard)
