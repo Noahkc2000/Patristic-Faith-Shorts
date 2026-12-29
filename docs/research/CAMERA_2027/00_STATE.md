@@ -26,3 +26,12 @@ end report in the order of the brief's section 10; then the owner's follow-up: s
 What the check of the camera score found (first run): the draft measure put our flattest old videos on top and did not separate
 the owner's liked and disliked shots. It was mended: no verdict without a plan, moves read from the 3D camera, people from the rig
 heads, three cut readers. The plan score is the score; the draft mode is a measurement.
+
+## Closed, 2026-12-28 (late)
+
+B3 is done: the proof clip and its page (`04_PROOF.md`: plan score 51 to 56, both weak; the measure sees no difference),
+the angle sheet (`03_ANGLE_SHEET.md`), and all the wiring, also the three edits the app had blocked (the owner named the
+files): the camera bullet in `CLAUDE.md` section E, `shot-design/references/CAMERA_FOR_UNDERSTANDING.md`, the skill router.
+Open, for the owner to pick, nothing built: the angle sheet's proposal to warn at 15 degrees and refuse at 30 for a full
+or medium shot from above, and a mend of the engine's `overShoulder()` (it hides the speaker). The first full use of the
+planner is the next new video.
