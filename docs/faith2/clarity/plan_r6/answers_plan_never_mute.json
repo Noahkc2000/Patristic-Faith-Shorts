@@ -1,0 +1,80 @@
+{
+ "message": "You can't earn being right with God, it's a gift, but if your faith never makes you do anything good for anyone then it's dead.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing is dead, like a body that doesn't breathe. Real faith feeds the hungry man.",
+ "answer_anchor": "P29",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear: nobody earns being right with God. He also looked scared that he was never doing enough.", "anchor": "P11"},
+  {"id": "S2", "why": "Their letters fit together. Paul says it's a gift nobody earns, but his next line says it's for doing good works, and James agrees with that.", "anchor": "P16"},
+  {"id": "S3", "why": "Even the demons believe, and it does them no good. Faith that does nothing is dead.", "anchor": "P20"},
+  {"id": "S4", "why": "The man smiled and patted him, then shut the door. The bread never moved, so he was still hungry in the rain.", "anchor": "P18"}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk, in 1522. The word was 'alone' (alleyn).", "anchor": "P09"},
+  {"i": 2, "a": "To make the meaning clear that nobody earns it. He admitted it wasn't in the Greek.", "anchor": "P11"},
+  {"i": 3, "a": "Being right with God is a gift you can't earn, and you're given it so that you do good.", "anchor": "P15"},
+  {"i": 4, "a": "That kind wishes without giving the bread are useless, that's what faith with no action looks like. And feeding him counts as feeding Jesus.", "anchor": "P27"},
+  {"i": 5, "a": "Because on its own, doing nothing, it's dead. Like a body that doesn't breathe.", "anchor": "P29"}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a frozen, grey room and a body that does not breathe", "showed": "that it's dead", "anchor": "P29"},
+  {"what": "Believing without doing was compared to a man who smiles at a hungry man and shuts the door", "showed": "nice feelings with no help do nothing", "anchor": "P18"},
+  {"what": "Being right with God was compared to a bundle put into open hands", "showed": "it's a gift, you didn't earn it", "anchor": "P13"},
+  {"what": "Paul's letter was compared to James's letter, one laid on top of the other", "showed": "they agree", "anchor": "P16"}
+ ],
+ "who": [
+  {"name": "Martin Luther", "is": "a German monk who made a Bible in German in 1522 and wrote in the word 'alone'"},
+  {"name": "Paul", "is": "someone who wrote letters in Greek that are in the Bible"},
+  {"name": "James", "is": "another letter writer in the Bible, the one with the 'not by faith alone' line"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, about 1,100 years before Luther"},
+  {"name": "Jesus", "is": "the one who judges the world one day, shown only as light"}
+ ],
+ "lost": [
+  {"line": "LONG BEFORE LUTHER: 1,100 YEARS", "why": "I was with the hungry man and the demons, then suddenly a timeline and another old preacher. Took me a second to see why."},
+  {"line": "AND LUTHER? EVEN HE SAID:", "why": "I thought Luther was the one saying faith alone, so I had to work out that he agreed too."}
+ ],
+ "left": [
+  {"q": "If it's a gift nobody earns, what happens to someone who believes but doesn't do good? Do they lose it?", "after": "GIVEN SO WE DO GOOD"},
+  {"q": "Was he allowed to just add a word to the Bible?", "after": "...not in the Greek..."}
+ ],
+ "unknown": ["Ephesians", "Chrysostom", "alleyn (until it said ALONE)"],
+ "repeat": "Even the demons believe, so just believing isn't enough.",
+ "repeat_anchor": "P20",
+ "swipe": "PAUL WROTE IN GREEK",
+ "pictures": [
+  {"id": "P01", "sees": "A finger on a Bible line, 'faith alone', and then a hidden 'not' in front of it", "verdict": "shows it"},
+  {"id": "P02", "sees": "The full Bible sentence lighting up: works, not faith alone", "verdict": "shows it"},
+  {"id": "P03", "sees": "Little notes explaining the two hard words", "verdict": "shows it"},
+  {"id": "P04", "sees": "A young woman in a street puzzled by her Bible, a poster says just believe", "verdict": "shows it"},
+  {"id": "P05", "sees": "She's wondering about the words 'faith alone'", "verdict": "shows it"},
+  {"id": "P06a", "sees": "An old painting of Martin Luther, a German monk, 1522", "verdict": "shows it"},
+  {"id": "P06b", "sees": "A page from his German Bible", "verdict": "shows it"},
+  {"id": "P07", "sees": "Luther up at night, scared he's never good enough", "verdict": "shows it"},
+  {"id": "P08", "sees": "He finds a line by Paul that calms him down", "verdict": "shows it"},
+  {"id": "P09", "sees": "He writes in an extra word, 'alone'", "verdict": "shows it"},
+  {"id": "P10a", "sees": "A very old scrap of Paul's letter in Greek", "verdict": "shows it"},
+  {"id": "P10b", "sees": "Luther's line next to Paul's line, the word is missing in Paul's", "verdict": "shows it"},
+  {"id": "P11", "sees": "Luther admits it's not in the Greek and gives his reason", "verdict": "shows it"},
+  {"id": "P12", "sees": "Two letters, Paul and James, pushed together, so they're not against each other", "verdict": "shows it"},
+  {"id": "P13", "sees": "The woman is given a bundle from the light, a gift she didn't earn", "verdict": "shows it"},
+  {"id": "P14", "sees": "The next line says for good works, and she shares the bread", "verdict": "shows it"},
+  {"id": "P15", "sees": "Not earned by doing good, but given so we do good, people passing bread along", "verdict": "shows it"},
+  {"id": "P16", "sees": "James's letter fits on top of Paul's, they agree", "verdict": "shows it"},
+  {"id": "P17", "sees": "A hungry soaked man knocking at a door at night", "verdict": "shows it"},
+  {"id": "P18", "sees": "The man inside is friendly but shuts the door and gives no bread", "verdict": "shows it"},
+  {"id": "P19", "sees": "The hungry man left out in the rain", "verdict": "shows it"},
+  {"id": "P20", "sees": "Demons in the dark, scared of the light, they believe too", "verdict": "shows it"},
+  {"id": "P21a", "sees": "A timeline going back 1,100 years before Luther to an old church", "verdict": "shows it"},
+  {"id": "P21b", "sees": "An old preacher in a packed church saying faith alone isn't sufficient", "verdict": "shows it"},
+  {"id": "P22", "sees": "The same preacher, his words in plain words: not enough to save you", "verdict": "shows it"},
+  {"id": "P23", "sees": "Luther starts a new sheet next to the old one, about to say something else", "verdict": "shows it"},
+  {"id": "P24", "sees": "Luther writes that faith can't stop doing good", "verdict": "shows it"},
+  {"id": "P25", "sees": "A huge crowd in light, the day Jesus judges the world", "verdict": "shows it"},
+  {"id": "P26", "sees": "The door opens this time and the man gives him the bread", "verdict": "shows it"},
+  {"id": "P27", "sees": "The hungry man gets the bread, and Jesus says you did it to me", "verdict": "shows it"},
+  {"id": "P28a", "sees": "The fed man eating in the warm house, that's faith", "verdict": "shows it"},
+  {"id": "P28b", "sees": "The shut dark house in the rain, that's faith alone, dead", "verdict": "shows it"},
+  {"id": "P29", "sees": "Warm living table next to a frozen grey one, faith that does nothing is lifeless", "verdict": "shows it"},
+  {"id": "P30", "sees": "Back to the Bible page and the word 'not', the question again", "verdict": "shows it"}
+ ]
+}

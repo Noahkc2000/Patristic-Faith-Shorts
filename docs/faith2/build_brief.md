@@ -67,3 +67,43 @@ Downloaded 2026-12-28 on his yes, looked at, recorded in `docs/faith2/images.md`
 - Scan 01 of Luther's 1530 letter turned out to be the plain cover: not used. The title page is scan 02 (0.99 MB):
   it needs his yes. Shot, if yes: the title page behind Luther's close face on "Luther admitted it", tag LUTHER'S OWN
   LETTER, 1530, his sentence in plain English in front.
+
+
+## Added 2026-12-28, late: the plan stage is done on paper (before any scene code)
+
+- `docs/faith2/camera_plan.json`: 42 shots, written by hand from the beat sheet. `python tools/camera_pick.py check faith2`: PASS. `python tools/qa_cine.py plan faith2`: 93/100 (a plan from words; it has seen no picture). Do NOT run `camera_pick.py plan faith2 --force`.
+- `docs/faith2/clarity_plan.json`: 34 pictures, one for every line (some lines have two). The LABELS in it are the newest: where this brief or an older note says another label, the clarity plan wins.
+- `docs/faith2/cards.md`: WHEN / WHERE / WHO, with a table of everything that is new in v2.
+- Real papers lie on the READER'S TABLE (today), laid there by her hand: never on a wall, never in Luther's room.
+- The ending changed after the plan test: see cards.md, "The ending". The word ALONE no longer lifts off Luther's page.
+- Paul's verse card (B07) keeps the whole verse, with "justified by faith" large and lit and the rest small: one stranger stumbled on "works of the law", and it stays for fairness to Paul and to Luther.
+
+## Added 2026-12-28, night: what the plan test changed (six rounds of strangers), and the scores
+
+**Scores, all before any scene code.** Script by ear: 93/100, no wall. Picture plan with the voice: 96/100, no wall. Picture plan with the
+sound-off trio counted in: 92/100, and ONE wall that is named, not hidden: with the sound off, all three strangers stop for about a second
+when Luther comes back ("whose side is he on?"). Every one of them ends with the right meaning. Four different pictures and labels were
+tried for that moment; with the voice only 1 of 3 still pauses there. It is tested again on the draft, where the rule stays: 85 or more and no wall.
+Camera plan: 94/100. Story 88, ledger 100, question 100, script rule PASS.
+
+**The spoken script changed in ONE place (he has not recorded yet).** Old: "Long before Luther, the preacher John Chrysostom said faith
+alone isn't 'sufficient to salvation'." New, two lines: "That warning is old." and "Long before Luther, a famous preacher said faith alone
+isn't 'sufficient to salvation'." Why: five strangers of six needed a second to see why the video went back to an old preacher, and a child
+could not hold a fourth hard name. His name stays on screen. 306 words, about 119 s. The paste file is `voiceover/scripts/faith2.txt`.
+
+**Picture changes from the test (all in `clarity_plan.json`, `camera_plan.json`, `beats.md`, `cards.md`):**
+1. The ending. Three of three said the old ending showed the OPPOSITE of its line. Now: the warm table (the fed man breathes, FAITH over
+   them), then the shut door of the first night with FAITH ALONE on it and the window going dark, then a split frame: the breathing table
+   beside the same table frozen and grey, under FAITH THAT DOES NOTHING. The word no longer lifts off Luther's page.
+2. Luther's fear: scales in his shadow that never come level, NEVER ENOUGH, and a shaft of light he keeps out of. The tag is LUTHER, 1522 (not "in hiding").
+3. Paul's card shows only the three words the voice reads: "...justified by faith...".
+4. Under Luther's admission: HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (ledger row 17, read again in his letter).
+5. The papyrus has big plain words beside it: PAUL WROTE IN GREEK.
+6. JAMES AGREES: a hand lays James's letter on Paul's, one stack.
+7. EVEN THE DEMONS BELIEVE stands with JAMES 2:19.
+8. The jump back in time: a ribbon of years from Luther's small portrait to a church door, with FAITH ALONE: NOT ENOUGH sliding back along it.
+9. Luther's return: his first sheet is kept, not crossed out; a clean sheet beside it; the line LUTHER'S 'ALONE' NEVER MEANT 'DOES NOTHING'.
+   In the edit, 0.4 to 0.5 s of room tone goes in after "And Luther?" while his face is held.
+10. The bread given: the card reads JESUS: "...you did it to me." · MATTHEW 25:40.
+
+The builders of the two plan files are not in the repo (they were scratch scripts): edit the JSON files directly from here on.

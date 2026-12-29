@@ -7,4 +7,5 @@ after the upload (stayed to watch, from `docs/<video>/stats.json`). The score ha
 |---|---|---|---|---|---|---|---|
 | 2026-12-28 | faith | script | 82 | NOT YET | 1 | one message |  |
 | 2026-12-28 | faith | draft | 79 | NOT YET | 0 | words on screen help the voice (1 moment(s) with too many texts at once) |  |
-| 2026-12-28 | faith2 | script | 90 | PASS | 0 | load and pace (2 sentence(s) bring two new things at once) |  |
+| 2026-12-28 | faith2 | plan | 92 | NOT YET | 1 | the whole video, once (1 line(s) where EVERY stranger was lost) |  |
+| 2026-12-28 | faith2 | script | 93 | CLEAR TO ANYONE | 0 | load and pace (1 sentence(s) bring two new things at once) |  |

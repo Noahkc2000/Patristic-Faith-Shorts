@@ -1,0 +1,81 @@
+{
+ "message": "Believing on its own is not enough: being saved is a gift you can't earn, but if the faith is real it makes you do good, like feeding a hungry man.",
+ "question": "Why isn't faith alone enough?",
+ "answer": "Because faith that does nothing isn't alive. It is like a body that doesn't breathe.",
+ "answer_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "whys": [
+  {"id": "S1", "why": "He said it made the meaning clear. He had also been scared for years that he could never do enough to be right with God.", "anchor": "but said it made the meaning clear"},
+  {"id": "S2", "why": "Because Paul also says we were made to do good. The good doesn't earn the gift, but the gift is given so we'll do good, and James agrees with that.", "anchor": "God made us \"for good works\""},
+  {"id": "S3", "why": "Because even the demons believe, and it only makes them shake.", "anchor": "even the demons believe, and tremble"},
+  {"id": "S4", "why": "Because the door was shut and he got nothing. He was still hungry out in the rain, and the bread never left the table.", "anchor": "You wish him well, and shut the door."}
+ ],
+ "five": [
+  {"i": 1, "a": "Martin Luther, a German monk. The word was 'alone'.", "anchor": "Luther wrote in one extra word. Alone."},
+  {"i": 2, "a": "To make the meaning clear, he said. He admitted it wasn't in the Greek.", "anchor": "but said it made the meaning clear"},
+  {"i": 3, "a": "That God saves you as a gift you can't earn, and He gives it so you'll do good.", "anchor": "Good works don't earn the gift. God gives it so we'll do good."},
+  {"i": 4, "a": "That kind words or just believing are no use if you don't actually help. Faith with no action does nobody any good.", "anchor": "You wish him well, and shut the door."},
+  {"i": 5, "a": "Because faith that does nothing isn't alive. Even demons believe.", "anchor": "Faith that does nothing is a body that doesn't breathe."}
+ ],
+ "compared": [
+  {"what": "Faith that does nothing was compared to a body that doesn't breathe", "showed": "that it is dead, not real faith", "anchor": "Faith that does nothing is a body that doesn't breathe."},
+  {"what": "Faith without good deeds was compared to wishing a hungry man well and shutting the door on him", "showed": "that it is useless if you don't do anything", "anchor": "You wish him well, and shut the door."},
+  {"what": "People who only believe were compared to demons, who believe too", "showed": "that believing by itself doesn't prove anything", "anchor": "even the demons believe, and tremble"},
+  {"what": "Feeding a hungry man was compared to feeding Jesus", "showed": "that what you do for a person in need counts as done for Him", "anchor": "Jesus says whoever feeds a hungry man feeds Him."}
+ ],
+ "who": [
+  {"name": "James", "is": "a Bible writer who said faith alone is not enough"},
+  {"name": "Paul", "is": "another Bible writer, who wrote letters in Greek and said you are made right with God by faith, as a gift"},
+  {"name": "Martin Luther", "is": "a German monk who translated the Bible into German in 1522 and added the word 'alone'"},
+  {"name": "John Chrysostom", "is": "a famous early preacher, 1,100 years before Luther, who said faith alone won't save you"},
+  {"name": "Jesus", "is": "the one who will judge the world and looks for whether you fed the hungry"}
+ ],
+ "lost": [
+  {"line": "Believing isn't enough: even the demons believe, and tremble.", "why": "We were with the hungry man at the door and suddenly there are demons. I got the point but not where they came from."},
+  {"line": "Then he read Paul, another Bible writer: \"justified by faith\".", "why": "The words on screen also said 'apart from works of the law', which sounded like the opposite of James. I didn't know what 'the law' was and it went by fast."}
+ ],
+ "left": [
+  {"q": "If it's a gift nobody earns, what happens to someone who believes but doesn't do good? Do they lose it?", "after": "God gives it so we'll do good."},
+  {"q": "Is the extra word still in the German Bible today?", "after": "but said it made the meaning clear"},
+  {"q": "What are the demons believing, and why are they shaking?", "after": "even the demons believe, and tremble"}
+ ],
+ "unknown": ["works of the law", "Ephesians", "ESV", "Preface to Romans"],
+ "repeat": "Faith that does nothing is a body that doesn't breathe.",
+ "repeat_anchor": "Faith that does nothing is a body that doesn't breathe.",
+ "swipe": "In another letter, Paul says God saves us as a gift.",
+ "pictures": [
+  {"id": "P01", "sees": "someone reading a Bible, finger on 'faith alone', then the word 'not' shows up in front", "verdict": "shows it"},
+  {"id": "P02", "sees": "the full Bible sentence lighting up, not by faith alone", "verdict": "shows it"},
+  {"id": "P03", "sees": "little notes explaining two hard words on the page", "verdict": "shows it"},
+  {"id": "P04", "sees": "a busy street with a 'just believe' poster, and a young woman puzzled by her Bible", "verdict": "shows it"},
+  {"id": "P05", "sees": "the woman wondering about the words 'faith alone'", "verdict": "shows it"},
+  {"id": "P06a", "sees": "an old portrait of Martin Luther, a German monk, 1522", "verdict": "shows it"},
+  {"id": "P06b", "sees": "an old printed page from his German Bible", "verdict": "shows it"},
+  {"id": "P07", "sees": "a worried man at a desk at night, hiding, with scales in his shadow that never balance; he feels he is never enough", "verdict": "shows it"},
+  {"id": "P08", "sees": "Luther finding a line in an old book that says 'justified by faith', and relaxing", "verdict": "shows it"},
+  {"id": "P09", "sees": "a quill adding one word, 'alone', to a line", "verdict": "shows it"},
+  {"id": "P10a", "sees": "a very old torn piece of Paul's letter in Greek letters", "verdict": "shows it"},
+  {"id": "P10b", "sees": "two lines compared: 'alone' is in Luther's and there is an empty box in Paul's", "verdict": "shows it"},
+  {"id": "P11", "sees": "Luther telling us himself that it is not in the Greek, and his reason", "verdict": "shows it"},
+  {"id": "P12", "sees": "two letters, Paul and James, pushed together, so they belong together", "verdict": "shows it"},
+  {"id": "P13", "sees": "the word 'gift' on a scroll, then a woman being handed a bundle from above", "verdict": "shows it"},
+  {"id": "P14", "sees": "the next line says 'for good works', and she shares out bread", "verdict": "shows it"},
+  {"id": "P15", "sees": "'earned' crossed out, 'given so we do good' lit up, and people passing bread along", "verdict": "shows it"},
+  {"id": "P16", "sees": "someone picking up James's letter to read it", "verdict": "shows it"},
+  {"id": "P17", "sees": "a soaked, hungry man knocking at my door at night", "verdict": "shows it"},
+  {"id": "P18", "sees": "a man smiles, pats the hungry man and shuts him out, with the bread still on the table", "verdict": "shows it"},
+  {"id": "P19", "sees": "the man left outside in the rain at a shut door", "verdict": "shows it"},
+  {"id": "P20", "sees": "creepy shadow shapes shaking in the dark behind the man; ghosts maybe, I would not know they were demons or that they believe anything", "verdict": "something else"},
+  {"id": "P21a", "sees": "a timeline going back 1,100 years before Luther", "verdict": "shows it"},
+  {"id": "P21b", "sees": "an old preacher in a full church, with his words that faith alone is not sufficient", "verdict": "shows it"},
+  {"id": "P22", "sees": "the same preacher with his hand up, and 'not enough to save you'", "verdict": "shows it"},
+  {"id": "P23", "sees": "Luther again, about to write, with 'real faith does good'", "verdict": "shows it"},
+  {"id": "P24", "sees": "Luther writing that faith can't stop doing good", "verdict": "shows it"},
+  {"id": "P25", "sees": "a huge crowd looking up at light from the sky, the day Jesus judges the world", "verdict": "shows it"},
+  {"id": "P26", "sees": "this time the man opens the door and gives the hungry man bread", "verdict": "shows it"},
+  {"id": "P27", "sees": "the hungry man gets the loaf and light falls on him; I would think he feels blessed or relieved, not that he stands for Jesus", "verdict": "something else"},
+  {"id": "P28a", "sees": "the two men at the table eating, warm, with the word 'faith'", "verdict": "shows it"},
+  {"id": "P28b", "sees": "the shut house in the rain with 'faith alone' on the door and the light going out", "verdict": "shows it"},
+  {"id": "P29", "sees": "a lonely man sitting by his bread, frozen and grey; I would think he is sad or guilty, not a body that has stopped breathing", "verdict": "something else"},
+  {"id": "P30", "sees": "back to the Bible page, a thumb moves and shows the word 'not'", "verdict": "shows it"}
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "stage": "plan",
+ "video": "faith2",
+ "score": 94,
+ "of_points": 100,
+ "verdict": "PASS",
+ "gates": [],
+ "weakest": "variety (12.0 of 15): 2 time(s) the same size three shots running",
+ "criteria": {
+  "Purpose": 20.0,
+  "A clear frame": 19.5,
+  "Variety": 12.0,
+  "Depth and staging": 15.0,
+  "Energy fits the story": 12.2,
+  "Rhythm": 9.8,
+  "A designed sequence": 5.0
+ },
+ "facts": null
+}

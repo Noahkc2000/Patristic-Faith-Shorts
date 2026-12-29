@@ -3,7 +3,7 @@
 Format and every allowed word: .claude/skills/christian-storytelling-master/references/BEAT_SHEET.md
 Check: python tools/qa_story.py faith2
 
-Made on 2026-12-28 FROM the script `docs/faith2/script_human.md` (30 script beats, 303 words, about 118 s). The spoken words are the
+Made on 2026-12-28 FROM the script `docs/faith2/script_human.md` (31 script beats, 306 words, about 119 s). The spoken words are the
 script's, in order, with nothing changed. Two pairs of script beats are joined (4 + 5, 29 + 30), which makes 28 sheet beats. The times
 are the script checker's estimate at 155 words a minute; no voice is recorded yet. The script's planned pauses and the silences are not
 added to them.
@@ -29,7 +29,7 @@ B26 and B28. The reader's hand in B01, B02, B03 and B28 belongs to the woman of 
 - script rule: human
 - video: faith2
 - title: Why Isn't Faith Alone Enough?
-- length: 117.3
+- length: 118.5
 - message: Faith is God's gift and nobody earns it, but a faith that does nothing is dead, as James says.
 - question: WHY ISN'T FAITH ALONE ENOUGH?
 - tension: misread
@@ -125,7 +125,7 @@ So where did "faith alone" come from?
 - seen: people walk past; one woman stops with a small Bible open and reads the line again; her thumb comes to rest under two words and she looks up past the camera
 - acting: the woman: her brow tightens as she reads, her lips stay closed; her thumb holds the place; her eyes lift from the page and search; the people behind her: different ages, walking on, one glances back
 - contrast: a moving street / one still reader
-- text: the words FAITH ALONE on her page
+- text: JUST BELIEVE on a poster behind the walkers; then the words FAITH ALONE on her page
 [SFX & PACING]
 - pace: FAST
 - sound: street air, footsteps slow and stop; a page corner flicks
@@ -141,11 +141,11 @@ In 1522, a monk named Martin Luther was translating the Bible into German.
 - adds: WHEN, WHO
 - read: script beat 6; unhurried; the name clear and respectful
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert, level: EVIDENCE CARD, a REAL IMAGE (Lucas Cranach's portrait of Luther, 1528, Veste Coburg), on a dark wooden wall; a slow drift closer, then a cut to his eyes in the same portrait
-- seen: a hand presses the pin in and draws back; the candle beside the portrait leans and rights itself
+- shot: insert, level: EVIDENCE CARD, a REAL IMAGE (Lucas Cranach's portrait of Luther, 1528, Veste Coburg), on the reader's table of frame 0 (today: real papers never lie in Luther's room); held still; then a cut to a REAL IMAGE laid under it (the printed page of his German New Testament, 1522), held still
+- seen: the reader's hand lays the portrait down on her table and draws back; then lays the printed page under it
 - acting: only the hand: the thumb pushes the pin, then the fingers let go of the paper's edge
 - contrast: a lit face / a dark wall
-- text: MARTIN LUTHER, PAINTED 1528
+- text: MARTIN LUTHER · A GERMAN MONK, and the year 1522; then HIS BIBLE IN GERMAN under the real printed page of 1522
 [SFX & PACING]
 - pace: STEADY
 - sound: a pin pressed into wood; the hiss of a candle
@@ -161,11 +161,11 @@ For years he'd feared he could never do enough to be right with God.
 - adds: THOUGHT, UNSEEN (the years before)
 - read: script beat 7; with sympathy, quiet, because the viewer may know this fear; the weight on "never"
 [2D VISUAL & CHARACTER ACTING]
-- shot: MS from behind him, eye level, still; the room in winter; then a cut to a CU of his hand on the desk, with his shadow on the wall behind
-- seen: Luther draws one slow breath at a narrow desk; his other hand closes on the edge of the wood; his shadow stands taller than he does
+- shot: MS from behind him, eye level, a slow drift closer past a row of candles burnt down to stubs; the room in winter; then a cut to a CU of his hand on the desk, with his shadow on the wall behind
+- seen: Luther draws one slow breath at a narrow desk; his other hand closes on the edge of the wood; his shadow stands taller than he does; a shaft of cold light from the small high window falls beside him and he keeps his head out of it; in his shadow on the wall hangs a pair of scales, one pan heaped up and still not level
 - acting: Luther: seen from behind, bearded, in a knight's plain dark doublet, for he is in hiding (never a monk's robe); head bent, one hand pressed flat on the page, the knuckles of the other pale on the desk; he remembers, he does not panic
 - contrast: a small man / his tall shadow
-- text: LUTHER, LOOKING BACK IN 1545
+- text: LUTHER, 1522 (the tag names the bearded man as the man of the painting), and NEVER ENOUGH beside the scales in his shadow
 - place: a room in the Wartburg castle, early 1522
 [SFX & PACING]
 - pace: HOLD (one breath, one hand; the shadow barely moves)
@@ -183,10 +183,10 @@ Then he read Paul, another Bible writer: "justified by faith".
 - read: script beat 8; a little lighter; "another Bible writer" quick and helpful; the quoted words clear
 [2D VISUAL & CHARACTER ACTING]
 - shot: OTS over his shoulder onto the Greek page, a slow drift down to one line
-- seen: his finger runs down the page and stops under one line, and the English of the verse appears beside it
+- seen: his finger runs down the page and stops under one line, and a card brings the three words the voice reads
 - acting: Luther: from behind; the finger taps the line once and stays; his shoulders come down a little
 - contrast: a crowded page / one line
-- text: ROMANS 3:28, with the verse: "justified by faith apart from works of the law"
+- text: PAUL · ROMANS 3:28, with only the words the voice reads: "...justified by faith..." (the whole verse stands on the source sheet)
 [SFX & PACING]
 - pace: FAST
 - sound: a finger taps paper once
@@ -223,11 +223,11 @@ But Paul wrote in Greek, and that word isn't in his line.
 - adds: WHERE (his line), UNSEEN (what is missing)
 - read: script beat 10; matter of fact; no gotcha in the voice
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert, level, locked: the German line with its wet ink above, the Greek line below; then a cut to the EVIDENCE CARD beside them, a REAL IMAGE (the printed page of 1522 with Romans 3)
-- seen: an empty dashed box opens in the lower line, right under the wet letters; a ring of ink closes round "alleyn" on the printed page
-- acting: only a hand: it lays the heavy page down and smooths its corner
+- shot: insert, level: an EVIDENCE CARD, a REAL IMAGE (Papyrus 40, a Greek copy of Romans from the 200s), a slow draw back from its letters to the whole torn sheet; then a cut to a locked insert: the printed line of 1522 (a REAL IMAGE) above, the Greek line below
+- seen: the torn papyrus is seen whole, with its tag; then a ring of ink closes round "alleyn" in the printed line, and an empty dashed box opens in the Greek line right under it
+- acting: only a hand: it lays the printed page down under the papyrus card and smooths its corner
 - contrast: a word there / a gap here
-- text: ROMANS 3:28 · 1522, and ROMANS 3:28 · PAUL'S GREEK
+- text: PAUL WROTE IN GREEK, with the small tag A COPY OF PAUL'S LETTER, FROM THE 200s; then LUTHER, 1522 and PAUL'S GREEK
 [SFX & PACING]
 - pace: STEADY
 - sound: heavy paper laid on wood
@@ -247,7 +247,7 @@ Luther admitted it's "not in the Greek", but said it made the meaning clear.
 - seen: his eyes lift from the page to us as he puts the quill down
 - acting: Luther: calm and direct, brow level, no guilt and no defiance; his mouth moves on the four quoted words only, then closes; his fingers let the quill go and rest on the sheet
 - contrast: lowered eyes / a straight look
-- text: a card: "...not in the Greek..." LUTHER, 1530, and small under it: HIS REASON: IT GIVES THE SENSE
+- text: a card: LUTHER, IN A LATER LETTER: "...not in the Greek...", and under it: HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT (his meaning in plain words; the gift card of B12 says the same two words)
 [SFX & PACING]
 - pace: STEADY
 - sound: a quill set down on wood
@@ -263,8 +263,8 @@ No.
 - adds: QUESTION
 - read: script beat 12; the question is the viewer's own; the pause of 0.3 s; "No" short and warm
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert from above on a table, a slow drift inward
-- seen: two old letters are set down side by side, a hand's width apart, and the lamp finds the gap between them
+- shot: insert, level with the table top, still (B15 comes back to this framing)
+- seen: two old letters are set down side by side, a hand's width apart, and the lamp finds the gap between them; on "No" the two hands slide them together until their edges touch
 - acting: two hands: each sets one letter down and stays on it, palm flat
 - contrast: two letters / one table
 - text: PAUL, JAMES (written on the letters)
@@ -284,11 +284,11 @@ Nobody earns it.
 - adds: WHERE (another letter), MEANING
 - read: script beat 13; warm; the weight on "gift"; the pause of 0.2 s; the second line simple and kind
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert on the table as a second scroll opens; then a cut to a CU on a pair of hands, eye level, a slow drift closer
+- shot: insert on the table as a second scroll opens, a slow drift closer; then a cut to an MCU of a woman from a little below, her open palms and her face, still
 - seen: a scroll unrolls beside the first; below it two open, empty palms wait, and a tied cloth bundle comes to rest in them out of the light above
-- acting: a woman: her palms are up and empty first, then they dip a little under the weight and her fingers close round the cloth
+- acting: the reader (the woman of B04): her palms are up and empty first, then they dip a little under the weight and her fingers close round the cloth; her eyes lift to the light it came out of, lips closed
 - contrast: empty hands / full hands
-- text: PAUL, ANOTHER LETTER: EPHESIANS 2:8-9
+- text: PAUL, ANOTHER LETTER: EPHESIANS 2:8, with the word GIFT lit; then A GIFT. NOBODY EARNS IT.
 - holy: God (light from above only, never a figure)
 [SFX & PACING]
 - pace: STEADY
@@ -305,11 +305,11 @@ But read his very next line: God made us "for good works".
 - adds: WHERE (the very next line), QUOTE
 - read: script beat 14; a light lift on "very next line"; the quoted words carry the weight
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert on the scroll, then a cut to an MCU of the same hands, eye level, still
+- shot: insert on the scroll; then a cut to an MS of the woman and the two who take, eye level, a slow drift closer
 - seen: a fingertip drops ONE row on the same scroll; the bundle opens and there is bread in it, and other hands reach in and take some
-- acting: the woman: she folds the cloth back with one hand and holds the loaf out with the other; the others: an old hand, a child's hand, each closes on a piece
+- acting: the reader: she folds the cloth back with one hand and holds the loaf out with the other; the others: an old hand, a child's hand, each closes on a piece
 - contrast: hands that receive / hands that give
-- text: EPHESIANS 2:10
+- text: THE NEXT LINE: EPHESIANS 2:10, and FOR GOOD WORKS
 [SFX & PACING]
 - pace: FAST
 - sound: a basket creaks; two sheets of paper slide together
@@ -326,7 +326,7 @@ God gives it so we'll do good.
 - adds: MEANING, WHY
 - read: script beat 15; two even lines with a pause of 0.2 s; the weight on "earn", then on "so"
 [2D VISUAL & CHARACTER ACTING]
-- shot: split frame, MCU, eye level: a plain card on each side above the open hands, still; then a slow drift toward the right half
+- shot: insert, level: a plain card on each side, still; then a cut to an MS along a row of people, eye level, and the camera turns with the loaf as it goes from hand to hand
 - seen: a pencil line strikes the left card through and it dims; the right card lights, and below it the bread goes on from one person to the next
 - acting: the hands: each one takes the loaf, breaks a piece and passes it on; no hand stays empty for long
 - contrast: a crossed-out card / a lit card
@@ -347,9 +347,9 @@ He gives a picture.
 - adds: MEANING
 - read: script beat 16; two short lines with a pause of 0.2 s; an invitation
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert on the one letter, level, a slow drift closer
-- seen: the letter lifts toward the lamp and its ink glows warm
-- acting: only a hand: two fingers lift the edge of the sheet and tilt it to the light
+- shot: the SAME framing as B11: insert, level with the table top, still
+- seen: a hand lays the letter of JAMES squarely on the letter of PAUL, one stack, under the line JAMES AGREES; then the top letter's flap opens toward the lamp and its ink glows warm
+- acting: only a hand: it sets one letter on the other and squares the edges with two fingertips, then two fingers lift the flap and tilt it to the light
 - contrast: a dark table / a glowing page
 - text: JAMES (written on the letter)
 [SFX & PACING]
@@ -388,8 +388,8 @@ You wish him well, and shut the door.
 - adds: WHO (the one inside is "you"), MEANING
 - read: script beat 18; "wish him well" friendly, which is what makes it hurt; "shut the door" flat
 [2D VISUAL & CHARACTER ACTING]
-- shot: a two-shot inside at the threshold, eye level, the table with the bread in front, still
-- seen: the householder pats the man's shoulder and pushes the door to; the bread on the table stays where it was
+- shot: a two-shot inside at the threshold, from the side, the table with the bread in front; still while the door shuts, then one small turn to the bread on the table
+- seen: the householder pats the man's shoulder and pushes the door to, and the man is gone behind the wood; the bread on the table stays where it was
 - acting: the householder: a pleasant closed-mouth smile, one hand on the man's shoulder, the other already on the latch; the hungry man: he looks past him to the bread, then down
 - contrast: a kind face / a closing door
 - text: none (our wording, never shown as a quotation from James)
@@ -431,27 +431,28 @@ Believing isn't enough: even the demons believe, and tremble.
 - seen: two dim shapes in the dark flinch and shrink back from the thin line of light under the door
 - acting: the hungry man: he stands with his back to them, cloak held closed, eyes on the door; the shapes: shadow only, no faces, one shiver runs through them
 - contrast: one man waiting / two shadows drawing back
-- text: JAMES 2:19
+- text: JAMES 2:19, and EVEN THE DEMONS BELIEVE
 [SFX & PACING]
 - pace: STEADY
 - sound: rain, a low thin wind
 - silence: none
 
 ### B20 · THE PREACHER
-[TIME / BEAT] 78.20-83.60
+[TIME / BEAT] 78.20-84.80
 - link: THEREFORE (this reading is not new: a preacher says it outright 1,100 years before Luther)
 - pays: PROOF (John Chrysostom, Homily 31 on John, about 390)
 - opens: what do those old words mean in plain English?
 [VOICEOVER]
-Long before Luther, the preacher John Chrysostom said faith alone isn't "sufficient to salvation".
-- adds: WHEN, WHO, QUOTE
-- read: script beat 21; the name clear and unhurried; the quoted words measured
+That warning is old.
+Long before Luther, a famous preacher said faith alone isn't "sufficient to salvation".
+- adds: WHY, WHEN, WHO, QUOTE
+- read: script beats 21 + 22; the first line short and flat, a fact; then the quoted words measured (his name is on screen, not in the voice)
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert on a ribbon of years that runs backward from 1522 and stops at ABOUT 390; then a cut to a WS past the heads of the hearers in a crowded, lamp-lit church, eye level, still
+- shot: insert on a ribbon of years that runs backward from Luther's small painted portrait (1522) to the lamp-lit door of an old church, and the words FAITH ALONE: NOT ENOUGH slide back along it (no second year is shown); then a cut to a WS past the heads of the hearers in a crowded, lamp-lit church, eye level, still
 - seen: the years stop and a stamp lands on them; in the church the people press close to the reading desk and a mother lifts her child to see
 - acting: John Chrysostom: grave and kind, thin, high balding forehead, no halo; one hand rests on the reading desk, his eyes move over his hearers; his mouth moves on the quoted words only. The hearers: faces up, one man cups a hand behind his ear
 - contrast: one voice / a crowd that listens
-- text: 1,100 YEARS BEFORE LUTHER
+- text: FAITH ALONE: NOT ENOUGH and LONG BEFORE LUTHER: 1,100 YEARS; then JOHN CHRYSOSTOM · A FAMOUS EARLY PREACHER, and a card: FAITH ALONE IS NOT "SUFFICIENT TO SALVATION"
 - holy: John Chrysostom
 - place: a church in Antioch, about 390; he is a priest there, not yet a bishop, so no bishop's stole
 [SFX & PACING]
@@ -460,7 +461,7 @@ Long before Luther, the preacher John Chrysostom said faith alone isn't "suffici
 - silence: none
 
 ### B21 · IN PLAIN WORDS
-[TIME / BEAT] 83.60-86.70
+[TIME / BEAT] 84.80-87.90
 - link: THEREFORE (old words help nobody until they are said simply)
 - pays: STEP (what do they mean? Not enough to save you)
 - opens: and what would Luther say to that?
@@ -473,7 +474,7 @@ In plain words: not enough to save you.
 - seen: he raises one hand and the hearers grow quiet
 - acting: John Chrysostom: a priest's plain robes, gaunt narrow face, short sparse beard, no halo; lips closed now, his raised palm open toward the people, the other hand on the desk. The hearers: one man lowers his eyes, a woman draws her child closer
 - contrast: a raised hand / bowed heads
-- text: JOHN CHRYSOSTOM, ABOUT 390
+- text: NOT ENOUGH TO SAVE YOU
 - holy: John Chrysostom
 [SFX & PACING]
 - pace: HOLD (the raised hand stays; only breath and candle flames move)
@@ -481,7 +482,7 @@ In plain words: not enough to save you.
 - silence: none
 
 ### B22 · AND LUTHER
-[TIME / BEAT] 86.70-91.00
+[TIME / BEAT] 87.90-92.20
 - link: BUT (it would be unfair to leave Luther there: an idle faith is not what he meant)
 - pays: INSIGHT (what he meant by faith was never an idle one)
 - opens: what did he write about it?
@@ -491,18 +492,18 @@ Even he never meant a faith that does nothing.
 - adds: QUESTION, THOUGHT
 - read: script beat 23; the question open and fair; the pause of 0.2 s; the second line warm, in his defence
 [2D VISUAL & CHARACTER ACTING]
-- shot: CU on the desk of B08, level, the same quill, still; then a slow drift down to the fresh sheet
+- shot: MCU, still: Luther looks up from the desk of B08 with the straight look of B10, lips closed; then a cut to a close insert of the same quill, and the focus goes from the inkwell to the fresh sheet
 - seen: the same hand taps the quill on the rim of the inkwell and brings it over a clean page
 - acting: Luther: only his hand and sleeve; the fingers are loose on the quill, the other palm holds the sheet flat
 - contrast: the full page before / a clean page now
-- text: LUTHER: REAL FAITH DOES GOOD
+- text: LUTHER'S 'ALONE' NEVER MEANT 'DOES NOTHING' (over two sheets: the one with his extra word, kept and not crossed out, and a clean one beside it)
 [SFX & PACING]
 - pace: STEADY
 - sound: a quill tip taps the rim of an inkwell
 - silence: none
 
 ### B23 · LUTHER'S OWN WORDS
-[TIME / BEAT] 91.00-95.20
+[TIME / BEAT] 92.20-96.40
 - link: THEREFORE (if that is what he meant, his own pen should say so, and it does)
 - pays: PROOF (his own Preface to Romans)
 - opens: and what does Jesus say?
@@ -522,7 +523,7 @@ He wrote: "It is impossible that faith ever stop doing good."
 - silence: none
 
 ### B24 · THE DAY
-[TIME / BEAT] 95.20-100.60
+[TIME / BEAT] 96.40-101.80
 - link: BUT (preachers and teachers can be argued with; the last word belongs to the Judge)
 - opens: what will He look for?
 [VOICEOVER]
@@ -530,11 +531,11 @@ Jesus Himself describes the day He judges the world, and what He looks for.
 - adds: WHO, UNSEEN
 - read: script beat 25; drop the tone; slow and quiet, with room round the words
 [2D VISUAL & CHARACTER ACTING]
-- shot: EWS, a low angle up the hillside, a slow drift from the crowd to the light; then the light alone
+- shot: EWS, a low angle up the hillside, a slow tilt from the crowd to the light; then a WS of the crowd from below, still: faces lifted, waiting
 - seen: broad rays from above pour over a hillside crowd, and everyone stops where they stand
 - acting: the crowd: every age, heads come up one after another; a father's hand tightens on his son's, an old woman's hand rests on her stick; nobody runs and nobody points
 - contrast: a dark hillside / broad light
-- text: none
+- text: THE DAY JESUS JUDGES THE WORLD
 - holy: Christ (light from above only, no figure in the light)
 [SFX & PACING]
 - pace: HOLD (all have stopped; only the light moves)
@@ -542,7 +543,7 @@ Jesus Himself describes the day He judges the world, and what He looks for.
 - silence: 0.5 s before "Jesus Himself" (HARD SILENCE: music and effects stop and stay out under the whole line; the room tone stays)
 
 ### B25 · THE DOOR OPENS
-[TIME / BEAT] 100.60-103.70
+[TIME / BEAT] 101.80-104.90
 - link: THEREFORE (He looks for the bread, so the same door opens)
 - pays: REVEAL (what He looks for: the shut door open, and bread in the man's hands, Matthew 25:35)
 - opens: why does He say "Me"?
@@ -551,11 +552,11 @@ Jesus Himself describes the day He judges the world, and what He looks for.
 - adds: QUOTE, MEANING (whose hunger it was)
 - read: script beat 26; gentle, no acting of a voice; the weight on "I"
 [2D VISUAL & CHARACTER ACTING]
-- shot: MCU at the rain door, eye level, hands and both faces in frame; a slow drift closer
-- seen: the door opens, light falls out on the wet man, and the householder sets bread into his hands
+- shot: the SAME framing as B17: the two-shot inside at the threshold, from the side, the table in front, still
+- seen: the door opens, light falls in on the wet man, and the householder takes the bread from the table and sets it into his hands
 - acting: the householder: no smile now, he looks the man in the eyes, both his hands offer the loaf; the hungry man: his palms come up under it, lips closed; nobody mouths the quoted words
 - contrast: a shut door before / an open door now
-- text: MATTHEW 25:35
+- text: JESUS' WORDS · MATTHEW 25:35
 - holy: Christ (light from above only, He is not drawn; the words are His)
 [SFX & PACING]
 - pace: STEADY
@@ -563,7 +564,7 @@ Jesus Himself describes the day He judges the world, and what He looks for.
 - silence: none
 
 ### B26 · FEEDS HIM
-[TIME / BEAT] 103.70-107.20
+[TIME / BEAT] 104.90-108.40
 - link: THEREFORE (He says "Me", so the one at the door was never only a stranger)
 - pays: INSIGHT (Matthew 25:40: what is done for the least is done for Him)
 - holds: then what is a faith that keeps the door shut?
@@ -572,21 +573,21 @@ Jesus says whoever feeds a hungry man feeds Him.
 - adds: MEANING, WHO (the one who is really fed)
 - read: script beat 27; slow and simple; the weight on the last word, "Him"
 [2D VISUAL & CHARACTER ACTING]
-- shot: CU on the man from the shoulders up, the loaf in the lower part of the frame, eye level, still
+- shot: insert, still: his fingers close round the loaf; then an MCU on the man, the loaf in the lower part of the frame, eye level, still
 - seen: his fingers close round the bread and he lifts his face; light from above the doorway comes to rest on him and on the giver's hands
 - acting: the hungry man: his shoulders come down, his brow loosens, lips closed, wet eyes on the one who gave; the householder: only his hands, still under the loaf, slow to let go
 - contrast: a bent head before / a lifted face now
-- text: MATTHEW 25:40
+- text: JESUS: "...you did it to me." · MATTHEW 25:40
 - holy: Christ (light from above only, no figure in the light; the man is a man, never drawn as Him)
 [SFX & PACING]
 - pace: HOLD (the hands and the lifted face; the rain thins)
 - sound: the rain thins to single drops
 - silence: none
 
-### B27 · THE WORD LIFTS
-[TIME / BEAT] 107.20-111.50
-- link: THEREFORE (He asks for faith that opens the door, so "alone" cannot stay beside it)
-- pays: REVEAL (the wet word of B08 leaves the line, and FAITH stays)
+### B27 · ALIVE, AND NOT ALIVE
+[TIME / BEAT] 108.40-112.70
+- link: THEREFORE (He asks for faith that opens the door, so faith behind a shut door is the other thing)
+- pays: REVEAL (the wet word of B08 comes back on the shut door and dries there: "alone" is a man alone behind his door)
 - holds: what is faith without the open door?
 [VOICEOVER]
 Faith matters.
@@ -594,19 +595,19 @@ But faith alone, behind a shut door, isn't alive.
 - adds: MEANING
 - read: script beat 28; the first line firm and warm; the pause of 0.3 s; "isn't alive" quiet, not a slogan
 [2D VISUAL & CHARACTER ACTING]
-- shot: insert on Luther's line, the framing of B08, still; then a slow drift closer on the word that stays
-- seen: the wet ink of one word dries, pales and lifts off the line like dust; the word beside it stays
-- acting: nobody on screen
-- contrast: a word that goes / a word that stays
-- text: ALLEYN, and small under it: ALONE (both leave together), beside FAITH
+- shot: MCU at the warm table inside, eye level, still; then a hard cut to the SAME wide framing of the shut door as B18, cold, and a slow drift toward its window
+- seen: the fed man's chest rises with one easy breath and the word FAITH stands over the table in warm light; then the shut door of the first night: the word ALONE, in the wet ink of B08, lies across the door beside FAITH, dries and goes dull, and the lit window goes dark
+- acting: the hungry man: he eats, breathes in, and his face loosens; the householder: beside him, he pushes the bread closer; outside: nobody, only the door
+- contrast: a warm breathing room / a dark shut door
+- text: FAITH over the warm table; then FAITH ALONE on the shut door, the second word in the wet ink of B08
 [SFX & PACING]
 - pace: STEADY
-- sound: a faint breath over paper
+- sound: one slow breath in and a spoon on a bowl; then the rain, muffled, and a lamp wick that hisses out
 - silence: none
 
-### B28 · THE BREATH
-[TIME / BEAT] 111.50-117.30
-- link: THEREFORE (with the word gone, faith and what it does are one living thing)
+### B28 · NO BREATH
+[TIME / BEAT] 112.70-118.50
+- link: THEREFORE (behind that door nothing is given, so nothing lives)
 - pays: MAIN (faith that does nothing is a body that doesn't breathe)
 [VOICEOVER]
 Faith that does nothing is a body that doesn't breathe.
@@ -614,13 +615,13 @@ James put "not" in front.
 - adds: MEANING, WHO
 - read: script beats 29 + 30; the first line slow, the weight on "breathe"; the last line light and plain, no fall in the voice, so that it runs straight into line 1
 [2D VISUAL & CHARACTER ACTING]
-- shot: MCU on the man at the table, eye level, a slow drift closer; then a match cut to frame 0's own framing of the page
-- seen: his chest rises with one long breath as he eats, and lamplight warms the whole room; then the open Bible, where a thumb slides off the one small word it covered
-- acting: the hungry man: he swallows, breathes in, and his face loosens; one hand round the bowl, the other with the spoon; the householder: beside him, he pushes the bread closer; the reader: only her hand, the thumb slides aside and the fingertip goes back to the line
-- contrast: a cold still man in the rain / a warm breathing man at a table
-- text: WHY ISN'T FAITH ALONE ENOUGH? (from the match cut on)
+- shot: a split frame, still: the warm table of B27 on the left, and the SAME framing inside the shut house on the right; then a match cut to frame 0's own framing of the page
+- seen: on the left the fed man's chest rises, steam lifts from his bowl and the flame moves; on the right the householder sits alone by his untouched bread, and that half stops like a photograph and drains to grey: no chest rises, no steam, the lamp is out; then the open Bible, where a thumb slides off the one small word it covered
+- acting: the householder: seated, hands flat on the table, eyes on the door, lips closed; he does not move at all (he is a warning, never a corpse: no wound, no fallen body); the reader: only her hand, the thumb slides aside and the fingertip goes back to the line
+- contrast: the breathing table of B27 / the same table with no breath in it
+- text: FAITH THAT DOES NOTHING over the frozen half; then WHY ISN'T FAITH ALONE ENOUGH? (from the match cut on)
 [SFX & PACING]
-- pace: STEADY (one long breath; the camera never quite stops)
-- sound: one slow breath in; a spoon on a bowl; then the same brush of skin on paper as the opening
+- pace: HOLD (nothing moves at all; the stillness is the picture)
+- sound: the room tone only, no breath; then the same brush of skin on paper as the opening
 - silence: none
-- loop: the match cut to frame 0's page lands just before "James put" (115.4 s)
+- loop: the match cut to frame 0's page lands just before "James put" (116.6 s)

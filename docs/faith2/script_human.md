@@ -1,6 +1,6 @@
 CHANNEL: christian
 MODE: short
-LENGTH: 117
+LENGTH: 119
 [TONE: REVERENT]
 PAYOFF: Faith that does nothing is a body that doesn't breathe.
 PROP: the one word "alone", in wet ink
@@ -26,7 +26,7 @@ AUDIO: But many Christians hear the opposite. (pause 0.2s) Just believe.
 [SFX: A page corner flicks]
 AUDIO: So where did "faith alone" come from?
 
-[VISUAL: EVIDENCE CARD, the real 1528 portrait of Luther by Cranach, pinned to a dark wooden wall, candle to one side. Label: MARTIN LUTHER, PAINTED 1528.]
+[VISUAL: EVIDENCE CARD, the real 1528 portrait of Luther by Cranach, laid on the reader's table of frame 0 by her hand. Label: MARTIN LUTHER · A GERMAN MONK, and the year 1522.]
 [SFX: Pin pressed into wood, candle hiss]
 AUDIO: In 1522, a monk named Martin Luther was translating the Bible into German.
 
@@ -34,7 +34,7 @@ AUDIO: In 1522, a monk named Martin Luther was translating the Bible into German
 [SFX: Wood creaks under the grip]
 AUDIO: For years he'd feared he could never do enough to be right with God.
 
-[VISUAL: Over his shoulder, the Greek page. His finger stops under one line, and the whole verse shows in English beside it: "justified by faith apart from works of the law". Label: ROMANS 3:28.]
+[VISUAL: Over his shoulder, the Greek page. His finger stops under one line, and a card brings the three words in English: "...justified by faith...". Label: PAUL · ROMANS 3:28.]
 [SFX: Finger taps paper once]
 AUDIO: Then he read Paul, another Bible writer: "justified by faith".
 
@@ -46,7 +46,7 @@ AUDIO: Luther wrote in one extra word. (pause 0.4s) *Alone*.
 [SFX: Heavy paper laid down]
 AUDIO: But Paul wrote in Greek, and that word isn't in his line.
 
-[VISUAL: Close on Luther's face in candlelight, eyes lifting from the page to us. Above him, a card with his own words: "...not in the Greek..." and under it, small: HIS REASON: IT GIVES THE SENSE.]
+[VISUAL: Close on Luther's face in candlelight, eyes lifting from the page to us. Above him, a card with his own words: "...not in the Greek..." and under it: HIS REASON: IT MADE THE MEANING CLEAR: NOBODY EARNS IT.]
 [SFX: quill set down on wood]
 AUDIO: Luther admitted it's "not in the Greek", but said it made the meaning clear.
 
@@ -66,7 +66,7 @@ AUDIO: But read his very next line: God made us "for good works".
 [SFX: one soft wooden tick as the left card is struck through]
 AUDIO: Good works don't earn the gift. (pause 0.2s) God gives it so we'll do good.
 
-[VISUAL: The letter of JAMES, alone, lifts toward the lamp; its ink glows warm.]
+[VISUAL: A hand lays the letter of JAMES squarely on the letter of PAUL: one stack. Line: JAMES AGREES. The top letter's flap opens toward the lamp; its ink glows warm.]
 [SFX: Paper lifts]
 AUDIO: James agrees. (pause 0.2s) He gives a picture.
 
@@ -86,15 +86,19 @@ AUDIO: "What good is that?"
 [SFX: Rain, a low wind]
 AUDIO: Believing isn't enough: even the demons believe, and tremble.
 
-[VISUAL: A ribbon of years runs backward from 1522 to 390 and stops at ABOUT 390 and stamps: 1,100 YEARS BEFORE LUTHER. It lands on a crowded church in Antioch; a thin, balding preacher stands at the reading desk, the people pressed close.]
-[SFX: a low room murmur, then one voice over it]
-AUDIO: Long before Luther, the preacher John Chrysostom said faith alone isn't "sufficient to salvation".
+[VISUAL: A ribbon of years runs backward from Luther's small portrait to the lamp-lit door of an old church; the words FAITH ALONE: NOT ENOUGH slide back along it, and a stamp lands: LONG BEFORE LUTHER: 1,100 YEARS.]
+[SFX: Paper ribbon runs, one soft stamp]
+AUDIO: That warning is old.
 
-[VISUAL: A golden-lit church of about 390. A balding, gaunt preacher with a short sparse beard, in a priest's plain robes, one hand raised, eyes on his hearers. Label: JOHN CHRYSOSTOM, ABOUT 390.]
+[VISUAL: Inside that church in Antioch, crowded, lamp-lit. Past the heads of the hearers a thin, balding preacher stands at the reading desk. Label: JOHN CHRYSOSTOM · A FAMOUS EARLY PREACHER. A card: FAITH ALONE IS NOT "SUFFICIENT TO SALVATION".]
+[SFX: a low room murmur, then one voice over it]
+AUDIO: Long before Luther, a famous preacher said faith alone isn't "sufficient to salvation".
+
+[VISUAL: A golden-lit church of about 390. A balding, gaunt preacher with a short sparse beard, in a priest's plain robes, one hand raised, eyes on his hearers. His name tag stays. A plain card: NOT ENOUGH TO SAVE YOU.]
 [SFX: A large room's hush, cloth shifting]
 AUDIO: In plain words: (pause 0.2s) not enough to save you.
 
-[VISUAL: Back at Luther's desk. The SAME hand, the SAME quill that wrote ALONE, hovers over a fresh sheet. A small tag: LUTHER: REAL FAITH DOES GOOD.]
+[VISUAL: Back at Luther's desk. The SAME hand, the SAME quill that wrote ALONE, hovers over a fresh sheet laid beside the first; his extra word is still there, not crossed out. Line: LUTHER'S 'ALONE' NEVER MEANT 'DOES NOTHING'.]
 [SFX: quill tip taps the inkwell rim]
 AUDIO: And Luther? (pause 0.2s) Even he never meant a faith that does nothing.
 
@@ -114,12 +118,12 @@ AUDIO: "I was hungry and you gave Me food."
 [SFX: the rain thins to single drops]
 AUDIO: Jesus says whoever feeds a hungry man feeds Him.
 
-[VISUAL: Back on the 1522 page. The wet ink of ALONE dries, pales, and lifts off the line like dust. FAITH stays.]
-[SFX: Paper breath, faint]
+[VISUAL: The warm table inside: the fed man's chest rises, and FAITH stands over them in warm light. Hard cut to the shut door of the first night, cold: the wet-ink word ALONE lies across it beside FAITH, dries dull, and the window goes dark.]
+[SFX: One slow breath in, then a lamp wick hisses out]
 AUDIO: Faith matters. (pause 0.3s) But faith alone, behind a shut door, isn't alive.
 
-[VISUAL: The wet man at the table, chest rising with one long breath as he eats; lamplight warms the whole room.]
-[SFX: One slow breath in, spoon on bowl]
+[VISUAL: A split frame of the same table. Left, warm: the fed man's chest rises, steam lifts from his bowl. Right, inside the shut house: the householder alone by untouched bread, frozen like a photograph, grey, the lamp out. Over the frozen half: FAITH THAT DOES NOTHING.]
+[SFX: Room tone only, no breath]
 AUDIO: Faith that does nothing is a body that doesn't breathe.
 
 [VISUAL: The page from the first frame. Her thumb slides off the one small word it covered: "not".]

@@ -1,7 +1,7 @@
 {
  "video": "faith2",
  "stage": "script",
- "score": 90,
+ "score": 93,
  "passed": true,
  "strangers": true,
  "gates": [],
@@ -20,7 +20,7 @@
    "name": "Question and answer",
    "counted": 4.0,
    "counted_max": 4.0,
-   "strangers": 1.33,
+   "strangers": 2.67,
    "strangers_max": 4,
    "why": []
   },
@@ -29,10 +29,10 @@
    "name": "The chain: every WHY, no gap",
    "counted": 6.0,
    "counted_max": 6.0,
-   "strangers": 4.76,
+   "strangers": 4.53,
    "strangers_max": 6,
    "why": [
-    "1 line(s) where two or more strangers were lost"
+    "2 line(s) where two or more strangers were lost"
    ]
   },
   {
@@ -47,12 +47,12 @@
   {
    "n": 5,
    "name": "Load and pace",
-   "counted": 3.0,
+   "counted": 4.0,
    "counted_max": 5.0,
    "strangers": 0.0,
    "strangers_max": 0.0,
    "why": [
-    "2 sentence(s) bring two new things at once",
+    "1 sentence(s) bring two new things at once",
     "no recorded voice yet: the pace of the hard lines is not measured"
    ]
   },
@@ -70,7 +70,7 @@
    "name": "The whole video, once",
    "counted": 0.0,
    "counted_max": 0.0,
-   "strangers": 7.5,
+   "strangers": 7.0,
    "strangers_max": 8,
    "why": []
   }
@@ -83,21 +83,13 @@
    "si": 2,
    "row": null,
    "t": null
-  },
-  {
-   "kind": 10,
-   "code": "TWO-NEW-IN-ONE",
-   "text": "two new names or hard words in one sentence: chrysostom, salvation",
-   "si": 27,
-   "row": null,
-   "t": null
   }
  ],
  "guard": [
   {
    "name": "length inside its kind",
    "ok": true,
-   "note": "117.3 s estimated (the kind allows 90 to 120 s)"
+   "note": "118.5 s estimated (the kind allows 90 to 120 s)"
   },
   {
    "name": "kept: \"\"Faith alone\" is in the Bible once.\"",
@@ -130,12 +122,22 @@
    "note": "RESULT: PASS"
   },
   {
+   "name": "story check",
+   "ok": true,
+   "note": "STORY SCORE: 88/100   (0 FAIL, 3 WARN)   PASS   (pass = 85 or more and no FAIL)"
+  },
+  {
    "name": "claim ledger",
    "ok": true,
    "note": "SCORE 100/100 — PASS"
+  },
+  {
+   "name": "instant question",
+   "ok": true,
+   "note": "SCORE 100/100  PASS (0 FAIL, 0 WARN)"
   }
  ],
- "weakest": "load and pace (2 sentence(s) bring two new things at once)",
+ "weakest": "load and pace (1 sentence(s) bring two new things at once)",
  "date": "2026-12-28",
- "verdict": "PASS"
+ "verdict": "CLEAR TO ANYONE"
 }
