@@ -146,6 +146,14 @@ options; its default output never changes. A change the owner asks for on one vi
 - **Script and hook card.** One page with every number that wins: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. A prediction
   before every build (`python tools/predict_log.py add`), `python tools/qa_firstcut.py` on every draft. Never promise a
   percent: the plain guess for any video is 57 to 70 % stayed to watch.
+- **Clarity is scored.** A stranger understands the video the first time, and a number proves it: on the script before
+  the voice, on the plan before scene code, on the draft before delivery. 85 or more, no hard gate, three strangers; the
+  delivery says `CLARITY: 91/100. Weakest point: ...`. A clarity fix never flattens the video. Skill clarity-master;
+  `python tools/qa_clarity.py script|plan|draft <video>`.
+- **The camera is planned.** `python tools/camera_pick.py plan <video>` drafts the whole camera plan: what the viewer must
+  SEE on each key word, the energy map, one named sequence or more. No reason for a move means HOLD. The fast camera goes
+  on the witness, never on a holy figure. `python tools/qa_cine.py plan <video>` scores the plan (80 or more, no gate);
+  `draft` measures the picture. Skill shot-design.
 
 ## F. The kits: never draw from nothing, never place by eye
 

@@ -2266,3 +2266,20 @@ What the sin build taught, each one cost a fix round:
   level, and is still 21 dB under the voice.
 - The stills tool takes the render lock itself: never wrap it in the lock. In a join of patches a narrow patch inside a
   wide one must win: sort the wide one first.
+
+## The faith video's clarity round (2026-12-28): what strangers taught, for every argument video
+
+- Score the SCRIPT with three strangers before the voice is recorded (`python tools/qa_clarity.py pack script <video>`).
+  The faith script scored 82 after the recording. Every wall that stayed in the finished video was in those words, and
+  labels moved the finished video only from 73 to the high seventies. Words are fixed in the script, not on the screen.
+- A person who is on one side and then is quoted for the other side ("Even Luther wrote this") needs the turn SAID in
+  the line: "Even Luther, who added the word, wrote this". All three strangers stopped there, three times.
+- A church word the argument stands on ("justified", "works", "salvation") is said in plain words the first time it is
+  heard. A small gloss on screen does not carry it for a child.
+- "His very next line", "the last day", "he said so himself": say WHICH letter, WHAT day, said WHAT. A pointing word
+  with nothing named beside it lost a stranger every time.
+- A new name (a preacher of the year 390) gets five words on who he is and why he counts, in the voice.
+- When the voice says a man said something, show HIS face and his words. A source box on a full page was read by nobody.
+- Two things to read at once is the limit. Whose line it is and where it stands go together as ONE two-line label.
+- A label that comes in a few frames after a cut reads as a jump to the motion check. Bring it in on the cut.
+- Before a new round of strangers, move the old answer sheets away (`docs/<video>/clarity/<version>/`).

@@ -344,8 +344,7 @@ line of this file disagree, this section wins (rows in `docs/RULES_CURRENT.md`, 
 2. **Correct it by eye.** It is made from WORDS and has seen no picture. Check: the story energy of each beat (`story`), the
    thing to SEE on each key word (`key`), the sequence it proposes, who is holy in each picture (`holy`).
 3. **Understanding first.** For every line: what must the viewer SEE? It is in the frame when its word is said, and the
-   camera is at rest on it. The full card: `docs/skills_pending/shot-design/CAMERA_FOR_UNDERSTANDING.md` (it moves to
-   `references/` when the owner allows that write).
+   camera is at rest on it. The full card: `references/CAMERA_FOR_UNDERSTANDING.md`.
 4. **Energy.** Each beat has a story number 0 to 10; each move has a camera number. One peak. A quiet shot beside the peak.
    The answer is held. A gap of 4 or more gets a `note`. No reason means HOLD.
 5. **A sequence in every video:** a named pattern of three to five shots with its own check. `references/SEQUENCES.md`.

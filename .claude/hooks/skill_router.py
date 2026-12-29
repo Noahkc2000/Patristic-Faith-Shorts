@@ -147,6 +147,13 @@ C['qa'] += (' · PHONE: `python tools/qa_phone.py <mp4> --name <video>` on every
             '(skill phone-screen) · FRESH EYES (skill fresh-eyes): a blind review of the draft by a reader who has not seen the plan, `python tools/review_pack.py`')
 C['thumb'] = ('skill thumbnail-lab FIRST (`python tools/thumb_lab.py <final.mp4> --name <video>` watches the video and proposes; `--check <png>` must PASS; '
               'for a Short the cover is usually a picked frame) · ' + C['thumb'])
+# owner 2026-12-28 (the clarity and camera upgrade): clarity is scored, the camera is planned.
+_CL = ' · CLARITY: skill clarity-master (clarity is SCORED: `python tools/qa_clarity.py script|plan|draft <video>`, 85 or more, no hard gate, three strangers; /clarity)'
+_CAM = (' · CAMERA: `python tools/camera_pick.py plan <video>` (the whole plan, a sequence, the energy map), '
+        '`python tools/qa_cine.py plan <video>` 80 or more (skill shot-design)')
+C['idea'] += _CL + _CAM
+C['build'] += _CAM
+C['qa'] += _CL
 S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',
  'idea': 'skill retention-script (`python3 tools/qa_script.py <script.txt> --stickman` ≥ 85) · skill original-shorts-storyteller (claim ledger, 2 sources per claim, the Fork) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md`',
@@ -208,6 +215,10 @@ if not (x3d or jobs or stick) and re.search(r'\b(upload|title|description|pinned
     lines.append('• growth/sound/upload: skill channel-growth (SOUND_UPGRADE.md levels; SoundKit / music_carve.py / make_score_plan.py opt-in; PACKAGING_CHECKLIST.md → `python3 tools/make_srt.py` + `python3 tools/qa_package.py docs/<video>/youtube.md` no FAIL; SERIES_FORMATS.md; PLAN_90_DAYS.md)')
 if not (x3d or jobs or stick) and 'idea' not in stages and re.search(r"\b(story ?telling|storyteller|beat sheet|beats\.md|but ?/ ?therefore|and[- ]then|stakes|preachy|reads like a list|weak ending|ending (is|feels) weak|over-?narrat\w*|show,? don'?t tell|the story (is|feels|drags|makes|doesn))", p):
     lines.append('• story: skill christian-storytelling-master (the beat sheet docs/<video>/beats.md and `python tools/qa_story.py <video>`: the hook, BUT / THEREFORE links, a want and a stake, four fields a beat, rhythm and payoffs, the answer as the last line)')
+if re.search(r"\b(clear|clearer|clarity|unclear|confus\w*|understand\w*|make sense|makes sense|explain\w*|explanation|depict\w*|comparison|analogy|metaphor|i don'?t get|what is this|who is that|lost|follow)\b", p):
+    lines.append('• clarity (any channel): skill clarity-master (`python tools/qa_clarity.py script|plan|draft <video>`: a score out of 100 with three strangers, the map of unclear moments, the repair ladder; a clarity fix never flattens the video)')
+if not (x3d or jobs or stick) and re.search(r'\b(dynamic|energy|sequences?|camera plan|camera score)\b', p):
+    lines.append('• camera: skill shot-design (`python tools/camera_pick.py plan <video>`, references/SEQUENCES.md, DYNAMIC_WITH_REVERENCE.md, CAMERA_FOR_UNDERSTANDING.md; `python tools/qa_cine.py plan <video>`)')
 if ambiguous_new:
     lines.append('NOTE: "new channel" can mean the JOBS channel (2026-12-12) or the 3D EXPLAINER channel (2026-12-14, skill zack-style-3d) — decide from the conversation.')
 lines.append('On this PC run Python as `python` with PYTHONUTF8=1 (where a row says `python3`, read `python`).')

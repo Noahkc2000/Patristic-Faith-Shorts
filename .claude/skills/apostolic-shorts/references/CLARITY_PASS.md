@@ -1,5 +1,11 @@
 # CLARITY PASS — does the viewer GET THE MESSAGE? (owner, 2026-12-08)
 
+> **NEWER RULE, 2026-12-28: clarity is now SCORED.** This page stays as the writer's own first read: its eight questions
+> are unchanged and still asked. But a read by the writer is no longer proof. The proof is the score out of 100 with three
+> strangers, run on the script, the plan and the draft: skill `clarity-master` (`.claude/skills/clarity-master/SKILL.md`),
+> tool `python tools/qa_clarity.py`. Where this page and that skill differ, that skill wins
+> (`docs/RULES_CURRENT.md`, "Added 2026-12-28: clarity is scored").
+
 > Owner, after fig tree v4: "really go back and see if these scripts are engaging but just as importantly make sense and are
 > clearly understood by the audience. That is probably the most important because people need to get the message."
 

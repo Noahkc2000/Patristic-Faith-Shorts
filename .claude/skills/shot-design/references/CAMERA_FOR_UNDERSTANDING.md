@@ -1,8 +1,5 @@
 # Camera for understanding: the frame that makes the line clear
 
-(Waiting: this page belongs at `.claude/skills/shot-design/references/CAMERA_FOR_UNDERSTANDING.md`. The app's safety check blocked
-the write on 2026-12-28. Until it is moved, read it here.)
-
 ## What to do (ten lines)
 
 1. Before any move is chosen, ask of every line: WHAT MUST THE VIEWER SEE to understand this sentence? Write it in the plan as `key`.

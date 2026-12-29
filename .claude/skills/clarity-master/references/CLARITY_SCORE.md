@@ -81,6 +81,16 @@ stage can see", scaled to 100.
 | A person, place or thing the argument needs is never shown or named | the chain has a hole |
 | The picture shows the OPPOSITE of its line (two strangers, or on the last lines) | the point comes out backwards |
 | A row of the quality guard failed | clarity may not cost the video |
+| EVERY stranger was lost at the same line (added after the calibration, 2026-12-28) | one line is a wall; the sum can hide it |
+
+Added after the calibration and the first real video (2026-12-28):
+- A plan label that starts `tag:`, `source:`, `verse:` or `ref:` is a name tag or a citation. It is not counted as
+  "the text says other words than the voice".
+- A hedge word in the answer ("maybe", "some say") lowers the answer criterion only when the script's own source is sure.
+- A second trio of strangers is named `twelve2`, `never2`, `church2`. Use one when a result is within 3 points of 85.
+- Results are kept in `docs/<video>/clarity/result_<stage>.json`. `--log` adds a row to `docs/clarity_log.md`.
+- **A gap of 3 points or fewer means nothing.** The same version scored twice moved by up to 3 (`03_CALIBRATION.md`).
+- Before a new round, move the old answer sheets to `docs/<video>/clarity/<version>/`: a stranger's file is overwritten.
 
 ## 4. The strangers' answer sheet
 

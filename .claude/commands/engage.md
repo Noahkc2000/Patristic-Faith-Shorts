@@ -92,6 +92,11 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    or symbol NAMED in a plain line (and shown with a match cut); every name/place/date tagged; the argument as a numbered chain
    with no skipped step; the payoff understood, not just felt. Fix gaps with short plain lines (cut setup to make room) and
    include the "Clarity check" block in the message to the owner. Clarity wins over a clever line.
+   **Clarity is scored (2026-12-28).** Load skill `clarity-master`. `python tools/qa_clarity.py template <video>`, fill
+   `docs/<video>/clarity.json` BEFORE any reader sees the script, then `python tools/qa_clarity.py script <video>`, fix the
+   map, `python tools/qa_clarity.py pack script <video>`, three fresh readers, and the score again with `--log`. 85 or
+   more and no hard gate before the owner records. Its three listening strangers are the cold read. Show the owner the
+   line `--say` prints.
 5d. ACCURACY (owner 2026-12-14): load `.claude/skills/scholar-script/SKILL.md` — research brief, COMMON_TRAPS pass, the
    claim ledger `docs/<video>/claims.md` and `python tools/qa_claims.py <script.txt> docs/<video>/claims.md --sources`
    → 100/100 (wording as strong as the evidence: debated = hedged, tradition = labelled), the fact-illustration plan

@@ -577,7 +577,7 @@ the time; the faith video has two real moves in 31 shots and no close shot of a 
 "opt-in" in every text, the checklist never asked for them, and the planner needed one call a shot. Of the owner's seven
 dislikes on record, four were about not SEEING or not UNDERSTANDING something. None was "boring". So the camera is now
 planned for understanding first, and for energy second. Skill: shot-design (`references/SEQUENCES.md`,
-`DYNAMIC_WITH_REVERENCE.md`, and `docs/skills_pending/shot-design/CAMERA_FOR_UNDERSTANDING.md` until it is moved in).
+`DYNAMIC_WITH_REVERENCE.md`, `CAMERA_FOR_UNDERSTANDING.md`).
 
 | Topic | Before | Now |
 |---|---|---|
