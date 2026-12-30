@@ -240,7 +240,15 @@ class Human:
     def __init__(self, name="Person", gender=0.5, age=0.5, muscle=0.5, weight=0.5, height=0.5, proportions=0.6,
                  ancestry=(1 / 3, 1 / 3, 1 / 3), face=None, seed=0, skin="skin_light", lip=None,
                  eye_color=None, hair="short", hair_color="#2A1E17", brows=True, outfit=None, loc=(0, 0, 0),
-                 subdiv=1):
+                 subdiv=1, look=None, job=None, head2=None):
+        from . import looks as _looks
+        self.L = _looks.get(look)      # None = the people as they always were (finished videos); see looks.py
+        self.h2 = None
+        if self.L and self.L.get("head2"):          # look only: the self-made stylised head brings its own hair and brows
+            hair, brows = "bald", False
+        self.job = job
+        if self.L and self.L.get("rest"):
+            self.REST_FACE = dict(self.L["rest"])
         if not (DATA / "3dobjs" / "base.obj").exists():
             raise FileNotFoundError("CC0 human data missing → run: bash tools/get_human_assets.sh")
         self.name = name
@@ -265,6 +273,14 @@ class Human:
         V[:, 2] -= ground[2]
         V[:, 0] -= ground[0]
         V[:, 1] -= ground[1]
+        self._hs = None
+        if self.L and abs(self.L.get("head", 1.0) - 1.0) > 1e-6:
+            V, self._hs = self._big_head(V, groups, float(self.L["head"]))
+        if self.L and self.L.get("eye_big", 1.0) != 1.0:
+            V = self._big_eyes(V, groups, float(self.L["eye_big"]))
+        self._adj = None
+        if self.L and self.L.get("soften"):
+            V = self._soften_skin(V, groups, faces, fgroup, self.L["soften"])
         self.V = V
         self.ancestry = {"african": af, "asian": as_, "caucasian": ca}
         self.joints = {g: V[_group_indices(groups, g)].mean(axis=0) for g in groups if g.startswith("joint-")}
@@ -290,7 +306,8 @@ class Human:
                     roots = self.V[ids][d_body <= np.percentile(d_body, 30)]
                     _, nn = cKDTree(roots).query(self.V[ids])
                     root = roots[nn]
-                    self.V[ids] = root + (self.V[ids] - root) * (self.LASH_LEN + 0.12 * float(np.clip(1 - 2 * gender, 0, 1)))
+                    lash_len = float(self.L.get("lash_len", self.LASH_LEN)) if self.L else self.LASH_LEN
+                    self.V[ids] = root + (self.V[ids] - root) * (lash_len + 0.12 * float(np.clip(1 - 2 * gender, 0, 1)))
                 ob = self._mesh(f"{name}_{part.split('-', 1)[1]}", ids, [faces[i] for i in fi], None, None)
                 self.parts[part] = ob
         self._unit_keys()
@@ -306,7 +323,10 @@ class Human:
             eye_color = pool[int(rng_e.integers(len(pool)))]
         self._materials(skin, lip)
         self._eyes(eye_color)
-        self.hair = self._hair(hair, hair_color) if hair and hair != "bald" else None
+        hcol_ = _shade_hex(hair_color, self.L.get("hair_shade", 1.0)) if self.L else hair_color   # look: deeper hair
+        self.hair = self._hair(hair, hcol_) if hair and hair != "bald" else None
+        if self.L and self.L.get("root_shade") and self.hair is not None and getattr(self, "_hair_grid", None):
+            self._hairline_shade(hcol_, skin, float(self.L["root_shade"]))
         if brows:
             # brows stay a touch darker than grey/blond hair (white brows on an older man washed the face out) and
             # women get the thinner, higher-arched profile
@@ -315,9 +335,19 @@ class Human:
             self.brows = self._brows(bcol, "thin" if gender < 0.35 else "natural")
         else:
             self.brows = None
+        if self.L and self.job and not outfit:
+            from . import wardrobe                   # look only: a real outfit for the job
+            outfit = wardrobe.outfit_for(self.job)
         self.clothes = self._outfit(outfit or {})
+        if self.L and self.job:
+            from . import wardrobe
+            self.wardrobe = wardrobe.dress(self)
+        if self.L and self.L.get("head2"):
+            from . import head2 as _h2               # look only: the new head on the same skeleton and controls
+            self.h2 = _h2.attach(self, self.L["head2"], head2, M.PAL.get(self._tone_used, self._tone_used))
         for ob in self.coll.objects:
-            if ob.type == "MESH" and subdiv and ob not in (self.eye_l, self.eye_r, self.cornea_l, self.cornea_r):
+            if ob.type == "MESH" and subdiv and ob not in (self.eye_l, self.eye_r, self.cornea_l, self.cornea_r) \
+                    and not ob.get("no_subdiv"):
                 s = ob.modifiers.new("Subdiv", "SUBSURF")
                 s.levels = 0
                 s.render_levels = subdiv
@@ -353,6 +383,11 @@ class Human:
                               ("cheek/l-cheek-volume-decr", 0.25), ("cheek/r-cheek-volume-decr", 0.25),
                               ("eyes/l-eye-scale-incr", -0.12), ("eyes/r-eye-scale-incr", -0.12)):
                 out[path] = out.get(path, 0.0) + val * fem
+        L = getattr(self, "L", None)
+        if L:
+            for path, val in {**L.get("face", {}), **L.get("body", {})}.items():
+                for p_ in ([path.replace("{s}", "l"), path.replace("{s}", "r")] if "{s}" in path else [path]):
+                    out[p_] = out.get(p_, 0.0) + val
         out.update(face or {})
         if seed:
             rng = np.random.default_rng(seed)
@@ -377,10 +412,139 @@ class Human:
                 if fem > 0 and paths[0] in manly:          # women draw only the softer half of these ranges
                     hi = lo + (hi - lo) * (1 - 0.7 * fem)
                 v = float(rng.uniform(lo, hi))
+                if L:
+                    v *= L.get("variety", 1.0)
+                    if "eye-bag" in paths[0]:
+                        v = 0.0
                 for p in paths:
                     if (DATA / "targets" / (p + ".target.gz")).exists() and p not in (face or {}):
                         out[p] = out.get(p, 0.0) + v
         return {k + ("" if k.endswith(".gz") else ".target.gz"): v for k, v in out.items()}
+
+    def _big_head(self, V, groups, s):
+        """Look only: the head grows by `s` about the base of the neck, blended in smoothly up the neck, so the same
+        body carries a bigger, friendlier head. Returns the new vertices and the per-vertex scale (the face units are
+        scaled by it too, or a smile on a bigger head would be a smaller smile)."""
+        neck = V[_group_indices(groups, "joint-neck")].mean(axis=0)
+        head = V[_group_indices(groups, "joint-head")].mean(axis=0)
+        # starts ABOVE the collar line (lower, the shoulders grew too and skin showed beside the neckband)
+        z0, z1 = neck[2] + 0.03, neck[2] + 0.8 * (head[2] - neck[2]) + 0.02
+        t = np.clip((V[:, 2] - z0) / max(1e-6, z1 - z0), 0, 1)
+        w = t * t * (3 - 2 * t)
+        near = np.abs(V[:, 0] - neck[0]) < 0.16          # never the raised hand of a posed helper: the head only
+        k = 1.0 + (s - 1.0) * w * near
+        piv = np.array([neck[0], neck[1], z0])
+        return piv + (V - piv) * k[:, None], k
+
+    def _big_eyes(self, V, groups, k):
+        """Look only: each eye, with its lids, lashes and socket, grows by `k` about its own centre, fading out over
+        the brow and cheek. (The CC0 'eye scale' target barely changes the size once the head itself is bigger; a
+        designed face needs eyes that are clearly a size up.) The face units there are scaled with it."""
+        V = V.copy()
+        mid_x = (V[_group_indices(groups, "helper-l-eye")].mean(axis=0)[0]
+                 + V[_group_indices(groups, "helper-r-eye")].mean(axis=0)[0]) / 2
+        for side in ("l", "r"):
+            ids = _group_indices(groups, f"helper-{side}-eye")
+            c = V[ids].mean(axis=0)
+            r_eye = float(np.linalg.norm(V[ids] - c, axis=1).mean())
+            rel = V - c
+            d = np.linalg.norm(rel * np.array([1.0, 0.7, 1.0]), axis=1)
+            r0, r1 = r_eye * 1.45, r_eye * 3.0
+            t = np.clip((r1 - d) / (r1 - r0), 0, 1)
+            w = t * t * (3 - 2 * t)
+            sgn = 1.0 if c[0] > mid_x else -1.0
+            w = w * np.clip(((V[:, 0] - mid_x) * sgn + 0.004) / 0.008, 0, 1)      # stops at the middle of the nose
+            f = 1.0 + (k - 1.0) * w
+            V = c + rel * f[:, None]
+            # the eye also moves OUT by about what it grew, so the inner corners stay where they were (grown in
+            # place, the two eyes closed in on the nose and pinched the bridge into creases)
+            V[:, 0] += sgn * (k - 1.0) * r_eye * 0.95 * w
+            # and a little FORWARD: a deep-set enlarged eye sat in a shadowed hollow (dark rings on deep skin)
+            V[:, 1] -= float(self.L.get("eye_fwd", 0.0)) * w
+            if self._hs is not None:
+                self._hs = self._hs * f
+            else:
+                self._hs = f
+        return V
+
+    def _soften_skin(self, V, groups, faces, fgroup, cfg):
+        """Look only: the head and neck lose the small REAL forms (the hollow under the eye, the fold from nose to
+        mouth, neck sinews) and keep the big designed ones. Blind review 2026-12-29: the hollow under an enlarged eye
+        read as bruised rings on deep skin, and a lined neck read as old. A weighted Laplacian pass on the body
+        vertices; the lid rims, the lips and the ears are held so eyes still close and the mouth keeps its line."""
+        import scipy.sparse as sp
+        V = V.copy()
+        nb = BODY_END
+        rows, cols = [], []
+        for i, f in enumerate(faces):
+            if fgroup[i] != "body" or max(f) >= nb:
+                continue
+            n = len(f)
+            for k in range(n):
+                a_, b_ = f[k], f[(k + 1) % n]
+                rows += [a_, b_]
+                cols += [b_, a_]
+        A = sp.coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(nb, nb)).tocsr()
+        A.data[:] = 1.0
+        deg = np.asarray(A.sum(axis=1)).ravel()
+        deg[deg == 0] = 1.0
+        A = sp.diags(1.0 / deg) @ A
+        self._adj = A
+        B = V[:nb]
+        ce = [V[_group_indices(groups, f"helper-{sd}-eye")].mean(axis=0) for sd in ("l", "r")]
+        r_eye = float(np.linalg.norm(V[_group_indices(groups, "helper-l-eye")] - ce[0], axis=1).mean())
+        neck = V[_group_indices(groups, "joint-neck")].mean(axis=0)
+        mouth = V[np.r_[_group_indices(groups, "helper-upper-teeth"), _group_indices(groups, "helper-lower-teeth")]]
+        mc = mouth.mean(axis=0)
+        mc[1] = mouth[:, 1].min()
+        eye_z = (ce[0][2] + ce[1][2]) / 2
+        cx = (ce[0][0] + ce[1][0]) / 2
+
+        def ss(x):
+            x = np.clip(x, 0, 1)
+            return x * x * (3 - 2 * x)
+
+        w = np.full(nb, float(cfg.get("base", 0.0)))
+        # stronger where the real small forms sit: under the eyes, the cheeks, round the mouth, the neck
+        low = np.zeros(nb)
+        for c in ce:
+            rel = B - c
+            u = ss((2.1 * r_eye - np.abs(rel[:, 0])) / (0.7 * r_eye)) * ss((-rel[:, 2] - 0.55 * r_eye) / (0.5 * r_eye)) \
+                * ss((rel[:, 2] + 3.6 * r_eye) / (1.0 * r_eye)) * (rel[:, 1] < 1.6 * r_eye)
+            low = np.maximum(low, u)
+        w = np.maximum(w, low * float(cfg.get("under_eye", 1.0)))
+        front = (np.abs(B[:, 0] - cx) < 0.8 * r_eye) & (B[:, 1] < mc[1] + 0.02) & (B[:, 2] > neck[2]) & (B[:, 2] < mc[2])
+        chin_z = float(B[front, 2].min()) if front.any() else eye_z - 6.5 * r_eye
+        nk = ss((chin_z - 0.012 - B[:, 2]) / 0.012)                            # clearly below the chin: the neck
+        w = np.maximum(w, nk * float(cfg.get("neck", 0.9)))
+        # held: lid rims, lips, ears, and everything below the base of the neck
+        for c in ce:
+            d = np.linalg.norm(B - c, axis=1)
+            w *= ss((d - 1.12 * r_eye) / (0.4 * r_eye))
+        dm = np.linalg.norm((B - mc) * np.array([0.8, 1.0, 1.6]), axis=1)
+        w *= float(cfg.get("lips", 0.3)) + (1 - float(cfg.get("lips", 0.3))) * ss((dm - 1.6 * r_eye) / (0.9 * r_eye))
+        band = (B[:, 2] > eye_z + 2.4 * r_eye) & (B[:, 2] < eye_z + 3.6 * r_eye)
+        hw = float(np.abs(B[band, 0] - cx).max()) if band.any() else 0.08
+        ear = ss((np.abs(B[:, 0] - cx) - 0.96 * hw) / (0.06 * hw)) * (B[:, 2] > eye_z - 4.5 * r_eye) \
+            * (B[:, 2] < eye_z + 2.4 * r_eye)
+        w *= 1 - 0.85 * ear
+        w *= ss((B[:, 2] - (neck[2] - 0.02)) / 0.03)
+        lam = float(cfg.get("lam", 0.5))
+        for _ in range(int(cfg.get("passes", 14))):
+            B = B + (w * lam)[:, None] * (A @ B - B)
+        fill = float(cfg.get("under_fill", 0.0))
+        if fill:
+            # the groove under the lower lid is FILLED (moved forward). Measured 2026-12-29: with all skin paint off
+            # the dark ring on deep skin was still there, so it is the shadow of the lid rim over a groove, not colour.
+            for c in ce:
+                rel = B - c
+                g = np.exp(-0.5 * ((rel[:, 2] + 1.6 * r_eye) / (0.68 * r_eye)) ** 2) \
+                    * ss((2.3 * r_eye - np.abs(rel[:, 0])) / (0.9 * r_eye)) * (rel[:, 1] < 1.6 * r_eye)
+                B[:, 1] -= fill * g
+        moved = np.linalg.norm(B - V[:nb], axis=1)
+        log(f"soften: {int((w > 0.05).sum())} vertices, moved max {moved.max() * 1000:.1f} mm, mean {moved[w > 0.05].mean() * 1000:.2f} mm")
+        V[:nb] = B
+        return V
 
     def _mesh(self, name, vids, faces, fuv, vt):
         vids = np.asarray(list(vids))
@@ -419,6 +583,15 @@ class Human:
                     continue
                 for i, d in zip(t[0], t[1]):
                     acc[int(i)] = acc.get(int(i), 0) + d * rw
+            if self.L and self._adj is not None and u.startswith("mouth-") and self.L.get("unit_soften", 0):
+                D = np.zeros((BODY_END, 3))
+                for gi, d in acc.items():
+                    if gi < BODY_END:
+                        D[gi] = d
+                for _ in range(int(self.L["unit_soften"])):
+                    D = D + 0.5 * (self._adj @ D - D)
+                for gi in np.where(np.linalg.norm(D, axis=1) > 2e-5)[0]:
+                    acc[int(gi)] = D[gi]
             for ob in objs:
                 ids = ob["mh_ids"]
                 lookup = {v: i for i, v in enumerate(ids)}
@@ -426,6 +599,8 @@ class Human:
                 for gi, d in acc.items():
                     li = lookup.get(gi)
                     if li is not None:
+                        if self._hs is not None:
+                            d = d * float(self._hs[gi])
                         kb.data[li].co = Vector(kb.data[li].co) + Vector(d)
                 kb.slider_min, kb.slider_max = -1.0, 1.5
                 kb.value = 0.0     # bpy 5.2: a new key starts at 1.0 (all 34 units fully on = eyes shut, mouth open)
@@ -495,13 +670,40 @@ class Human:
         self.dominant = dom
 
     def _materials(self, tone, lip):
+        self._tone = tone
+        if self.L and self.L.get("skin_rich"):
+            # look only: living skin is a little deeper and more coloured than the base tones, which washed out to
+            # pale wax under the soft key; deep tones gain saturation instead of going grey
+            import colorsys
+            hx = M.PAL.get(tone, tone).lstrip("#")
+            r_, g_, b_ = (int(hx[i:i + 2], 16) / 255 for i in (0, 2, 4))
+            hh, ss, vv = colorsys.rgb_to_hsv(r_, g_, b_)
+            k = float(self.L["skin_rich"])
+            # deep tones (blind review 2026-12-29: "muddy", "over-saturated red-orange"): no extra colour, and a
+            # little LIGHTER, so the face keeps its form in the same light as everyone else
+            deep_ = float(np.clip((0.72 - vv) / 0.3, 0, 1))
+            ss = min(1.0, ss * (1 + 0.2 * k * (1 - deep_) - 0.1 * k * deep_))
+            hh = (hh - 0.012 * k * vv) % 1.0          # light tones a little pinker, never yellow
+            vv = min(1.0, vv * (1 - 0.13 * k * vv) * (1 + 0.2 * k * deep_))
+            tone = "#%02X%02X%02X" % tuple(int(round(c * 255)) for c in colorsys.hsv_to_rgb(hh, ss, vv))
+        self._tone_used = tone
         sk = M.skin(f"{self.name}_skin", tone)
         nt = sk.node_tree
         bsdf = nt.nodes["Principled BSDF"]
+        if self.L and self.L.get("skin"):          # softer, less glossy skin: gloss is what reads as plastic
+            sp = self.L["skin"]
+            for key, inp in (("rough", "Roughness"), ("coat", "Coat Weight"), ("sss", "Subsurface Weight")):
+                if key in sp and inp in bsdf.inputs and not bsdf.inputs[inp].is_linked:
+                    val = sp[key]
+                    if key == "rough":       # the same gloss reads far stronger on a dark tone
+                        hx = M.PAL.get(tone, tone).lstrip("#")
+                        val = min(0.8, val + 0.22 * (1 - sum(int(hx[i:i + 2], 16) for i in (0, 2, 4)) / 765))
+                    bsdf.inputs[inp].default_value = val
         # lips + nails from the CC0 UV masks (multiply a little colour into the skin)
         base_link = bsdf.inputs["Base Color"].links[0].from_socket if bsdf.inputs["Base Color"].is_linked else None
         col = base_link
-        for mask, colour, amt in (("mpfb_lips.jpg", lip, 0.55), ("mpfb_fingernails.jpg", "#F0C8BE", 0.6),
+        for mask, colour, amt in (("mpfb_lips.jpg", lip, (self.L.get("lip_amt", 0.55) if self.L else 0.55)),
+                                  ("mpfb_fingernails.jpg", "#F0C8BE", 0.6),
                                   ("mpfb_toenails.jpg", "#F0C8BE", 0.6)):
             p = DATA / "textures" / mask
             if not p.exists():
@@ -535,6 +737,8 @@ class Human:
             _, fac2, A2, B2, res2 = M.mix_rgb(nt)
             nt.links.new(res, A2)
             B2.default_value = hex_lin("#6E4440")          # shadowed conjunctiva pink, never a red SSS glow
+            if self.L:      # look only: the lid rim is the skin, a shade deeper (a dark ring read as tired eyes)
+                B2.default_value = hex_lin(_mix_hex(M.PAL.get(tone, tone), "#7A4A44", 0.38))
             nt.links.new(sa.outputs["Fac"], fac2)
             col = res2
             # no subsurface glow inside the socket
@@ -548,8 +752,17 @@ class Human:
             nt.links.new(col, bsdf.inputs["Base Color"])
         M.assign(self.body, sk)
         teeth = M.tactile("teeth", "#F3EEE3", roughness=0.25, sss=0.2, coat=0.3, variation=0)
+        if self.L and self.L.get("teeth_glow"):
+            # look only: inside an open mouth the teeth get almost no light and the mouth read as a black, toothless
+            # slot (blind review 2026-12-29). A little light of their own keeps them a clean off-white row.
+            teeth = M.tactile("teeth_look", "#F3EEE3", roughness=0.3, sss=0.0, coat=0.2, variation=0)
+            for n_ in teeth.node_tree.nodes:
+                if n_.type == "BSDF_PRINCIPLED":
+                    n_.inputs["Emission Color"].default_value = (0.9, 0.86, 0.78, 1)
+                    n_.inputs["Emission Strength"].default_value = float(self.L["teeth_glow"])
         tongue = M.tactile("tongue", "#8E4148", roughness=0.45, sss=0.1, coat=0.1, variation=0)   # (bright red = a "bean")
-        lash = M.plastic("lashes", "#3B2B22", roughness=0.7, coat=0.0, spec=0.1)
+        lash = M.plastic("lashes", (self.L.get("lash_color", "#3B2B22") if self.L else "#3B2B22"), roughness=0.7,
+                         coat=0.0, spec=0.1)
         for k, ob in self.parts.items():
             if "teeth" in k:
                 M.assign(ob, teeth)
@@ -569,7 +782,14 @@ class Human:
         tint = np.ones((len(V), 3))
         sock = np.zeros(len(V))
         red = np.array([1.0, 0.80, 0.78])           # multiply toward this = warmer, redder
+        blush = float(self.L.get("blush", 1.0)) if self.L else 1.0
+        if self.L and self.L.get("blush_bright"):
+            # look only: a multiply toward red also DARKENS; on deep skin the cheek blush under the eye read as a
+            # bruise (blind review 2026-12-29). Keep most of the brightness: the cheek gets redder, not darker.
+            lum = 0.2126 * red[0] + 0.7152 * red[1] + 0.0722 * red[2]
+            red = red / (1 - float(self.L["blush_bright"]) * (1 - lum))
         def warm(center, radius, amount):
+            amount = min(0.95, amount * blush)
             w = np.exp(-np.sum((V - center) ** 2, axis=1) / (2 * radius ** 2)) * amount
             tint[:] = tint * (1 - w[:, None]) + tint * red * w[:, None]
         eyes = []
@@ -578,14 +798,42 @@ class Human:
             eyes.append(c0)
             rel = V - c0
             d = np.linalg.norm(rel, axis=1)
+            if self.L:
+                # look only: bigger heads and eyes — measure everything in units of THIS eye (the fixed millimetres
+                # below were tuned on the base head and landed on the cheek of a bigger one)
+                lid_now = float(np.sort(d)[:8].mean())
+                d = d * (self.LID0 / max(1e-6, lid_now))
+                tl_ = hex_lin(M.PAL.get(self._tone, self._tone))
+                deep_e = float(np.clip((0.22 - (0.2126 * tl_[0] + 0.7152 * tl_[1] + 0.0722 * tl_[2])) / 0.16, 0, 1))
+                if self.L.get("crease"):
+                    up_ = rel[:, 2] > 0.002
+                    band = np.exp(-((d - 0.0235) / 0.0022) ** 2) * up_ * (np.abs(rel[:, 0]) < 0.03)
+                    # (on deep skin every darkening round the eye adds up to a ring: almost none there)
+                    tint *= 1 - (band * float(self.L["crease"]) * (1 - 0.8 * deep_e))[:, None] * np.array([1.0, 1.15, 1.2])
             near = d < 0.021
             inward = np.einsum("ij,ij->i", N, -rel / (d[:, None] + 1e-9))
-            sock = np.maximum(sock, near * np.clip((inward - 0.05) / 0.35, 0, 1))
+            sk_ = near * np.clip((inward - 0.05) / 0.35, 0, 1)
+            if self.L:      # look only: under the eye the socket shade drew a tired ring (tested with it off)
+                sk_ = sk_ * np.where(rel[:, 2] < 0.0, float(self.L.get("socket_low", 1.0)), 1.0) * (1 - 0.7 * deep_e)
+            sock = np.maximum(sock, sk_)
             # eyelids: a soft, slightly cooler darkening just above and below the opening
             lid = np.exp(-((d - 0.017) / 0.004) ** 2) * (d < 0.024)
-            tint *= 1 - (lid * 0.07)[:, None] * np.array([1.0, 1.25, 1.1])
+            tint *= 1 - (lid * (0.07 * (1 - 0.9 * deep_e) if self.L else 0.07))[:, None] * np.array([1.0, 1.25, 1.1])
             out = 1 if c0[0] > 0 else -1
-            warm(c0 + np.array([out * 0.016, -0.004, -0.034]), 0.017, 0.55)      # cheek
+            kk = (lid_now / self.LID0) if self.L else 1.0
+            if self.L and self.L.get("blush_bright"):
+                warm(c0 + np.array([out * 0.018, -0.004, -0.041]) * kk, 0.02 * kk, 0.55)      # cheek apple, clear of the eye
+                if self.L.get("under_eye_lift"):
+                    # the skin right under the eye a little LIGHTER (what a make-up artist does): the shaded hollow
+                    # there read as tired rings, most of all on deep skin, where it gets a bigger lift
+                    tl = hex_lin(M.PAL.get(self._tone, self._tone))
+                    deep = float(np.clip((0.22 - (0.2126 * tl[0] + 0.7152 * tl[1] + 0.0722 * tl[2])) / 0.16, 0, 1))
+                    ce_ = c0 + np.array([out * 0.002, -0.006, -0.0185]) * kk
+                    q_ = (V - ce_) / (np.array([0.019, 0.02, 0.0095]) * kk)
+                    wl = np.exp(-0.5 * np.sum(q_ ** 2, axis=1)) * float(self.L["under_eye_lift"]) * (1 + 2.4 * deep)
+                    tint *= (1 + wl)[:, None] * np.array([1.0, 0.985, 0.97])
+            else:
+                warm(c0 + np.array([out * 0.016, -0.004, -0.034]) * kk, (0.023 if self.L else 0.017) * kk, 0.55)      # cheek
         # MOUTH interior (lining behind the lips): faces whose normal points back toward the middle of the mouth,
         # behind the front of the teeth. Lit by SSS it glowed bright red in every open mouth (2026-12-14).
         tids = np.r_[_group_indices(self.groups, "helper-upper-teeth"), _group_indices(self.groups, "helper-lower-teeth")]
@@ -608,7 +856,7 @@ class Human:
                 e = ear[np.argmax(np.abs(ear[:, 0] - mid[0]))]
                 warm(e, 0.02, 0.45)
         ca = me.color_attributes.new("skin_tint", "FLOAT_COLOR", "POINT")
-        ca.data.foreach_set("color", np.c_[np.clip(tint, 0, 1), np.ones(len(V))].ravel())
+        ca.data.foreach_set("color", np.c_[np.clip(tint, 0, 1.6 if self.L else 1), np.ones(len(V))].ravel())
         sa = me.attributes.new("eye_socket", "FLOAT", "POINT")
         sa.data.foreach_set("value", sock)
         return tint, sock
@@ -619,6 +867,8 @@ class Human:
         self.coll.objects.link(self.look_target)
         mat = self._eye_material(iris_hex)
         cor = M.glass("cornea", tint="#FFFFFF", roughness=0.02, ior=1.376, transmission=1.0)
+        if self.L and self.L.get("catch"):
+            cor = self._cornea_look(self.L["catch"])
         out = []
         for side in ("l", "r"):
             ids = _group_indices(self.groups, f"helper-{side}-eye")
@@ -630,7 +880,18 @@ class Human:
             # A bigger ball whose centre sits further BACK: the front (cornea) stays where it was, but the sides fill
             # the outer corner of the socket (2026-12-14 close-up: a red sliver of the head's inside showed there
             # once the lids were opened). The pivot also moves back toward a real eyeball's centre.
-            grow = self.EYE_GROW
+            grow = float(self.L.get("eye_grow", self.EYE_GROW)) if self.L else self.EYE_GROW
+            if self.L:
+                # look only: enlarged eyes open the LOWER lid away from the ball on some faces; a dark gap showed
+                # under the eye (read as tired rings). Lower the ball toward the lower lid by part of that gap.
+                B_ = self.V[:BODY_END] - c
+                dB = np.linalg.norm(B_, axis=1)
+                low = (B_[:, 2] < -0.55 * dB) & (B_[:, 1] < 0.004) & (dB < 0.03)
+                if low.sum() >= 6:
+                    lid_low = float(np.sort(dB[low])[:6].mean())
+                    drop_ = float(np.clip(0.8 * (lid_low - lid), 0.0, 0.0028))
+                    log(f"eye {side}: lid {lid * 1000:.1f} mm, lower lid {lid_low * 1000:.1f} mm, ball lowered {drop_ * 1000:.2f} mm")
+                    c = c + np.array([0.0, 0.0, -drop_])
             c = c + np.array([0.0, r * (grow - 1.0), 0.0])
             r = r * grow
             me = bpy.data.meshes.new(f"{self.name}_eye_{side}")
@@ -668,7 +929,65 @@ class Human:
         self.eye_center = Vector((cl + cr) / 2)
         self.look_target.location = self.eye_center + Vector((0, -3.0, 0))
 
+    def _cornea_look(self, c):
+        """Look only: the clear cornea plus a PAINTED catchlight, the way animated films do it. A small bright spot sits
+        at one fixed place on each eye as the camera sees it (up and to the left), in every shot and under any light:
+        an eye without a catchlight is the 'dead stare'. Only the camera sees it (it lights nothing)."""
+        m = M.glass(f"{self.name}_cornea", tint="#FFFFFF", roughness=0.02, ior=1.376, transmission=1.0)
+        nt = m.node_tree
+        out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+        surf = out.inputs["Surface"].links[0].from_socket
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+
+        def vm(op, a, b=None, scale=None):
+            n = nt.nodes.new("ShaderNodeVectorMath")
+            n.operation = op
+            for sock, val in ((n.inputs[0], a), (n.inputs[1], b)):
+                if val is None:
+                    continue
+                if hasattr(val, "is_linked") or hasattr(val, "node"):
+                    nt.links.new(val, sock)
+                else:
+                    sock.default_value = val
+            if scale is not None:
+                n.inputs["Scale"].default_value = scale
+            return n.outputs["Value"] if op == "DOT_PRODUCT" else n.outputs["Vector"]
+
+        inc, nor = geo.outputs["Incoming"], geo.outputs["Normal"]
+        right = vm("NORMALIZE", vm("CROSS_PRODUCT", (0.0, 0.0, 1.0), inc))       # screen right, whatever the camera
+        up = vm("CROSS_PRODUCT", inc, right)
+        cz = (max(0.0, 1.0 - c["x"] ** 2 - c["y"] ** 2)) ** 0.5
+        hdir = vm("NORMALIZE", vm("ADD", vm("ADD", vm("SCALE", right, scale=c["x"]), vm("SCALE", up, scale=c["y"])),
+                                  vm("SCALE", inc, scale=cz)))
+        d = vm("DOT_PRODUCT", nor, hdir)
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.interpolation_type = "SMOOTHSTEP"
+        mr.inputs["From Min"].default_value = c.get("size", 0.9935)
+        mr.inputs["From Max"].default_value = min(0.9999, c.get("size", 0.9935) + 0.0022)
+        nt.links.new(d, mr.inputs["Value"])
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        mu = nt.nodes.new("ShaderNodeMath")
+        mu.operation = "MULTIPLY"
+        nt.links.new(mr.outputs["Result"], mu.inputs[0])
+        nt.links.new(lp.outputs["Is Camera Ray"], mu.inputs[1])
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = (1.0, 0.98, 0.95, 1.0)
+        em.inputs["Strength"].default_value = c.get("strength", 3.0)
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(mu.outputs[0], mx.inputs["Fac"])
+        nt.links.new(surf, mx.inputs[1])
+        nt.links.new(em.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
+        return m
+
     def _eye_material(self, iris_hex):
+        if self.L and self.L.get("iris_gain"):
+            # look only: a lighter, more coloured iris (a very dark iris is a black hole at phone size)
+            g = float(self.L["iris_gain"])
+            rgb = [int(iris_hex.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+            mx_ = max(rgb)
+            rgb = [min(255, int((mx_ - (mx_ - v) * 1.15) * g + 10)) for v in rgb]
+            iris_hex = "#%02X%02X%02X" % tuple(max(0, v) for v in rgb)
         m, b = M._new(f"{self.name}_eye")
         nt = m.node_tree
         tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -688,8 +1007,11 @@ class Human:
         # iris a touch larger than anatomy (≈32° half-angle) and a generous pupil: friendlier, more alive at phone size
         dk = "#%02X%02X%02X" % tuple(int(int(iris_hex[i:i + 2], 16) * 0.45) for i in (1, 3, 5))
         lt = "#%02X%02X%02X" % tuple(min(255, int(int(iris_hex[i:i + 2], 16) * 1.22 + 12)) for i in (1, 3, 5))
+        ik = float(self.L.get("iris", 1.0)) if self.L else 1.0
+        ip = (lambda p: p) if ik == 1.0 else (lambda p: float(np.cos(min(1.2, np.arccos(p) * ik))))
         for pos, colr in ((0.83, "#E9E1D8"), (0.842, "#1B2024"),        # soft sclera edge + dark limbal ring
                           (0.856, dk), (0.90, iris_hex), (0.935, lt), (0.948, lt), (0.953, "#07090B")):
+            pos = ip(pos)
             e = cr.elements.new(pos)
             e.color = hex_lin(colr)
         nt.links.new(dot.outputs["Value"], ramp.inputs["Fac"])
@@ -717,13 +1039,13 @@ class Human:
         nt.links.new(cmb.outputs[0], fib.inputs["Vector"])
         band = nt.nodes.new("ShaderNodeMapRange")              # 1 inside the iris band, 0 elsewhere
         band.interpolation_type = "SMOOTHSTEP"
-        band.inputs["From Min"].default_value = 0.842
-        band.inputs["From Max"].default_value = 0.86
+        band.inputs["From Min"].default_value = ip(0.842)
+        band.inputs["From Max"].default_value = ip(0.86)
         nt.links.new(dot.outputs["Value"], band.inputs["Value"])
         cut = nt.nodes.new("ShaderNodeMapRange")
         cut.interpolation_type = "SMOOTHSTEP"
-        cut.inputs["From Min"].default_value = 0.953
-        cut.inputs["From Max"].default_value = 0.948
+        cut.inputs["From Min"].default_value = ip(0.953)
+        cut.inputs["From Max"].default_value = ip(0.948)
         nt.links.new(dot.outputs["Value"], cut.inputs["Value"])
         m2 = nt.nodes.new("ShaderNodeMath")
         m2.operation = "MULTIPLY"
@@ -739,7 +1061,20 @@ class Human:
         nt.links.new(ramp.outputs["Color"], mul.inputs[0])
         nt.links.new(amp.outputs["Result"], mul.inputs["Scale"])
         nt.links.new(ramp.outputs["Color"], A)
-        nt.links.new(mul.outputs[0], B)
+        if self.L and self.L.get("iris_depth"):
+            gr = nt.nodes.new("ShaderNodeMapRange")       # eye-local Z: top of the iris darker, bottom lighter
+            gr.inputs["From Min"].default_value = -0.5
+            gr.inputs["From Max"].default_value = 0.5
+            gr.inputs["To Min"].default_value = 1.0 + float(self.L["iris_depth"])
+            gr.inputs["To Max"].default_value = 1.0 - 0.8 * float(self.L["iris_depth"])
+            nt.links.new(sep.outputs["Z"], gr.inputs["Value"])
+            mul2 = nt.nodes.new("ShaderNodeVectorMath")
+            mul2.operation = "SCALE"
+            nt.links.new(mul.outputs[0], mul2.inputs[0])
+            nt.links.new(gr.outputs["Result"], mul2.inputs["Scale"])
+            nt.links.new(mul2.outputs[0], B)
+        else:
+            nt.links.new(mul.outputs[0], B)
         nt.links.new(m2.outputs[0], fac)
         nt.links.new(res, b.inputs["Base Color"])
         b.inputs["Roughness"].default_value = 0.35
@@ -1017,6 +1352,7 @@ class Human:
 
     # ---- hair: a dense shell wrapped onto the skull, cut along a smooth hairline, styled, then given volume
     REST_FACE = {"mouth-corner-puller": 0.14, "mouth-upward-retraction": 0.04}   # never a blank, flat mouth
+    LID0 = 0.0129       # base distance eye centre → nearest lid points (m); looks rescale their eye paint by it
     LASH_LEN = 0.35     # lash cards shortened to this fraction (see __init__)
     EYE_GROW = 1.12     # eyeball radius × this, centre moved back by the same amount (see _eyes)
 
@@ -1045,6 +1381,13 @@ class Human:
     def _hair(self, style, color):
         import bmesh
         cfg_full = self.HAIR.get(style, self.HAIR["short"])
+        if self.L:
+            hm = self.L.get("hair", {})
+            cfg_full = dict(cfg_full)
+            cfg_full["side_thick"] = cfg_full.get("side_thick", min(cfg_full["thick"], 0.005)) * hm.get("side", 1.0)
+            cfg_full["thick"] = cfg_full["thick"] * hm.get("thick", 1.0)
+            cfg_full["lift"] = cfg_full["lift"] * hm.get("lift", 1.0)
+            cfg_full.update(self.L.get("hair_styles", {}).get(style, {}))
         # hanging styles: the solid shell is only the scalp cap; the STRANDS fall from it and drape around the jaw,
         # neck and shoulders (a hanging shell read as a box / cape with a hollow plate under the chin, 2026-12-14)
         cfg = dict(cfg_full, drop=0.0, hang=cfg_full["drop"])
@@ -1148,18 +1491,30 @@ class Human:
             # or a sideburn (the short-hair knots gave the bun woman a square, mannish cap, 2026-12-14)
             kz = [front_z, front_z - 0.003, front_z - 0.014, side_z + 0.012, side_z + 0.004, ear_top + 0.006,
                   ear_top + 0.002, eye[2] - 0.05, nape_z]
+        if self.L and getattr(self, "gender", 0.5) < 0.35 and not cfg.get("hang"):
+            # look only: one unbroken arch from the forehead down to the ear (the knots above left a square corner
+            # at the temple, which with the hair tied back read as a swimming cap)
+            kz = [front_z, front_z - 0.007, front_z - 0.028, side_z + 0.022, side_z + 0.006, ear_top + 0.006,
+                  ear_top + 0.002, eye[2] - 0.05, nape_z]
         order = np.argsort(kt)
         g = np.linspace(0, np.pi, 721)
         lg = np.interp(g, np.array(kt)[order], np.array(kz)[order])
         # round every knot (the linear segments left hard corners at the temples): gaussian along the angle,
         # mirrored at 0 and π so the front centre and the nape stay level
-        sig = 0.10 / (np.pi / 720)
+        hl = (self.L.get("hairline") or {}) if self.L else {}
+        rnd_ = hl.get("round", 0.10)
+        if hl and getattr(self, "gender", 0.5) < 0.35:
+            rnd_ = hl.get("round_f", 0.11)
+        sig = rnd_ / (np.pi / 720)
         kk = np.arange(-int(3 * sig), int(3 * sig) + 1)
         ker = np.exp(-0.5 * (kk / sig) ** 2)
         ker /= ker.sum()
         pad = len(kk) // 2
         lg = np.convolve(np.r_[lg[pad:0:-1], lg, lg[-2:-pad - 2:-1]], ker, mode="valid")
         line = np.interp(ath, g, lg)
+        self._hair_grid = (g.copy(), lg.copy(), float(cx), float(cy_s), float(eye[2]))
+        if hl.get("wobble"):      # look only: a living, slightly uneven edge (a ruler-straight fringe reads as a wig)
+            line = line + hl["wobble"] * (0.6 * np.sin(theta * 7 + 1.3) + 0.4 * np.sin(theta * 15 + 0.4)) * (ath < 2.4)
         if cfg["drop"] > 0:   # hanging styles: sides and back go down to the drop line, the face stays open
             face_open = ath < cfg.get("open", 1.05)
             line = np.where(face_open, line, ear_z - cfg["drop"])
@@ -1176,10 +1531,17 @@ class Human:
         taper = np.clip(h_above / cfg.get("taper", 0.012), 0, 1)
         taper = taper * taper * (3 - 2 * taper)
         vol = vol * taper + 0.0004
+        if self.L and cfg.get("quiff"):
+            # look only: the front of the hair stands up and forward a little (a fringe with body), fading over the top
+            vol = vol + cfg["quiff"] * np.exp(-(ath / 0.9) ** 2) * np.clip(h_above / 0.025, 0, 1) \
+                * np.exp(-np.clip(h_above - 0.025, 0, None) / 0.045)
         # sculpted flow (only faint: the strand layer carries the texture now)
         if cfg.get("curl"):
-            g = (np.sin(W[:, 0] * 260) * np.sin(W[:, 1] * 240) * np.sin(W[:, 2] * 250))
-            vol = vol * (1 + 0.3 * g)
+            cf = cfg.get("curl_freq", 1.0)
+            g = (np.sin(W[:, 0] * 260 * cf) * np.sin(W[:, 1] * 240 * cf) * np.sin(W[:, 2] * 250 * cf))
+            if cfg.get("curl_round"):      # look only: round soft clumps (the product of sines dug holes: a sponge)
+                g = np.abs(g) ** 0.6
+            vol = vol * (1 + cfg.get("curl_amp", 0.3) * g)
         elif cfg["thick"] > 0.006 and not (self.STRANDS and cfg.get("strands", 1)):
             # (grooves only on shell-only hair: they all meet at the whorl and piled up into a knot on the crown)
             crown = np.array([cx, cy + 0.045, top])        # the whorl sits at the back of the crown
@@ -1190,10 +1552,28 @@ class Human:
             vol = vol * (1 + 0.08 * g * topw)
         if cfg.get("part"):
             vol *= 1 + 0.35 * np.clip(rel[:, 0] / 0.06, -1, 1) * topw
+        lk = cfg.get("locks") if self.L else None
+        if lk:
+            # look only: the hair is SCULPTED into big clear locks (rounded ridges with a sharp valley between them),
+            # the way animated films design hair. One smooth cap with fine combed lines is the 'helmet'.
+            if lk.get("mode", "back") == "crown":     # hair that falls from the whorl: locks run down, round the head
+                rc = W - np.array([cx, cy + 0.045, top])
+                u = np.arctan2(rc[:, 0], -rc[:, 1])
+                sl = np.linalg.norm(rc, axis=1)
+            else:                                     # combed back: locks run from the front to the back
+                u = np.arctan2(W[:, 0] - cx - lk.get("off", 0.0), W[:, 2] - (eye[2] + 0.02))
+                sl = W[:, 1]
+            u2 = u + lk.get("wave", 0.05) * np.sin(sl * 55 + u * 2.0) + 0.09 * np.sin(u * 2.3 + 1.1)
+            ridge = np.abs(np.sin(u2 * lk.get("n", 16) * 0.5 + 0.7)) ** lk.get("sharp", 0.7)
+            vol = vol * (1 - lk.get("amp", 0.4) + lk.get("amp", 0.4) * ridge) \
+                + lk.get("depth", 0.003) * (ridge - 0.45) * taper * (0.35 + 0.65 * topw)
         self._hair_line = (theta, line)
         W = W + nrm * vol[:, None]
         for i, v in enumerate(me.vertices):
             v.co = W[i] - loc
+        if hl.get("feather"):     # look only: 0 at the hairline → 1 a little above it; the shell fades out there
+            fa = me.attributes.new("hair_edge", "FLOAT", "POINT")
+            fa.data.foreach_set("value", np.clip(h_above / hl["feather"], 0, 1).astype(np.float32))
         bm = bmesh.new()
         bm.from_mesh(me)
         bm.verts.ensure_lookup_table()
@@ -1229,7 +1609,9 @@ class Human:
         sol.offset = -1
         sol.use_rim = True
         # under strands the shell is the shadowed depth of the hair (darker); without strands it is the hair itself
-        mat = self._hair_mat(color if self.hair_strands is None else _shade_hex(color, 0.6), cfg)
+        # (a look keeps the shell close to the hair colour: where the hairs thin out at the hairline a dark shell
+        # showed between them as a black star)
+        mat = self._hair_mat(color if self.hair_strands is None else _shade_hex(color, 0.88 if self.L else 0.6), cfg)
         M.assign(ob, mat)
         _bone_parent(ob, self.arm, "head")
         if self.hair_strands is not None:
@@ -1259,6 +1641,30 @@ class Human:
                 _bone_parent(bs, self.arm, "head")
                 self.bun_strands = bs
         return ob
+
+    def _hairline_shade(self, hair_hex, skin, amount):
+        """Look only: the skin just under the hairline is tinted toward the hair colour, fading out over 1.5 cm (the
+        way a designed character's hairline is painted: soft roots). A solid hair edge straight onto bare skin read
+        as a wig cap on tied-back hair (blind review 2026-12-29); thin separate hairs there read as balding."""
+        g, lg, cx, cy, eye_z = self._hair_grid
+        V = self.V[:BODY_END]
+        me = self.body.data
+        ca = me.color_attributes.get("skin_tint")
+        if ca is None:
+            return
+        col = np.zeros(len(V) * 4, dtype=np.float32)
+        ca.data.foreach_get("color", col)
+        col = col.reshape(-1, 4)
+        th = np.abs(np.arctan2(V[:, 0] - cx, -(V[:, 1] - cy)))
+        below = np.interp(th, g, lg) - V[:, 2]
+        w = np.clip(1 - below / 0.016, 0, 1) ** 1.6 * (below > -0.006) * (V[:, 2] > eye_z) * (th < 2.3)
+        hair = np.array(hex_lin(hair_hex)[:3])
+        base = np.array(hex_lin(M.PAL.get(skin, skin))[:3])
+        ratio = np.clip(hair / np.maximum(base, 1e-4), 0.2, 1.3)
+        a_ = (w * amount)[:, None]
+        col[:, :3] = col[:, :3] * (1 - a_) + col[:, :3] * ratio * a_
+        ca.data.foreach_set("color", col.ravel())
+        log(f"hairline shade: {int((w > 0.05).sum())} vertices")
 
     def _coil_strands(self, c, R, head_c, color, cfg, tail=False, tilt=0.0):
         """Strands lying ON a bun (concentric twisted loops around the axis that points away from the head) or along
@@ -1352,6 +1758,9 @@ class Human:
         F = [list(p.vertices) for p in me.polygons]
         tree = BVHTree.FromPolygons([Vector(x) for x in P], F)
         rng = np.random.default_rng(abs(hash(self.name)) % (2 ** 31))
+        if self.L:      # look only: the same hair on every run (Python's hash of a name changes per run)
+            import zlib
+            rng = np.random.default_rng(zlib.crc32(self.name.encode()))
         # ---- roots: area-weighted samples on the shell (triangulated quads)
         tris = []
         for f in F:
@@ -1361,6 +1770,13 @@ class Human:
         A, B, C = P[tris[:, 0]], P[tris[:, 1]], P[tris[:, 2]]
         area = 0.5 * np.linalg.norm(np.cross(B - A, C - A), axis=1)
         n = int(cfg.get("strands", 9000) * self.STRAND_DENSITY)
+        he = me.attributes.get("hair_edge")
+        if he is not None and self.L:
+            # look only: fewer hairs right at the hairline, so the hair starts as fine separate hairs and thickens
+            # over a centimetre (every hair starting at full density on one line is the brim of a helmet)
+            ev = np.zeros(len(P), dtype=np.float32)
+            he.data.foreach_get("value", ev)
+            area = area * (0.18 + 0.82 * ev[tris].mean(axis=1) ** 1.5)
         pick = rng.choice(len(tris), size=n, p=area / area.sum())
         u, v = rng.random(n), rng.random(n)
         flip = u + v > 1
@@ -1379,6 +1795,15 @@ class Human:
                     d = d * (1 - 0.85 * w) + np.array([sg * 1.0, 0.45, -0.15]) * w
             elif style == "back" and bun_at is not None:
                 d = bun_at - p
+            elif style == "swept":
+                # look only: at the front the hair grows UP and BACK from the hairline (and a little to one side), so
+                # the hairline is roots with skin between them; combed forward from the crown, every tip stopped on
+                # one line and that line was the brim of a helmet. Sides and back still fall from the crown.
+                d = p - crown
+                d = d / (np.linalg.norm(d) + 1e-9)
+                wf = float(np.clip((cy + 0.01 - p[1]) / 0.05, 0, 1) * np.clip((p[2] - eye[2] - 0.025) / 0.03, 0, 1))
+                if wf > 0:
+                    d = d * (1 - wf) + np.array([cfg.get("sweep", 0.3), 0.75, 0.55]) * wf
             else:
                 d = p - crown
                 if part_x is not None and p[2] > eye[2] + 0.04 and p[1] < cy + 0.02:
@@ -1398,7 +1823,7 @@ class Human:
             z_end_base = ear_z - cfg["drop"]
             r_at = self._radial_profile(cx, cy, z_end_base - 0.12, ear_z + 0.03)
             layer = rng.uniform(0.004, 0.013, n)          # each strand rests at its own depth → volume
-            z_end = z_end_base + rng.normal(0, 0.006, n)
+            z_end = z_end_base + rng.normal(0, cfg.get("end_var", 0.006), n)
         for i in range(n):
             p = roots[i]
             loc_n = tree.find_nearest(Vector(p))
@@ -1499,7 +1924,7 @@ class Human:
         cv.add_curves([segs + 1] * n)
         cv.position_data.foreach_set("vector", out.astype(np.float32).ravel())
         r0 = cfg.get("strand_r", 0.00026)
-        rad = np.tile(r0 * (1 - 0.7 * (np.arange(segs + 1) / segs) ** 1.5), n).astype(np.float32)
+        rad = np.tile(r0 * (1 - cfg.get("tip_taper", 0.7) * (np.arange(segs + 1) / segs) ** 1.5), n).astype(np.float32)
         ra = cv.attributes.get("radius") or cv.attributes.new("radius", "FLOAT", "POINT")
         ra.data.foreach_set("value", rad)
         ob = bpy.data.objects.new(f"{self.name}_Strands", cv)
@@ -1573,6 +1998,34 @@ class Human:
         nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
         nt.links.new(mr.outputs["Result"], hsv.inputs["Value"])
         nt.links.new(hsv.outputs["Color"], b.inputs["Base Color"])
+        hl = (self.L.get("hairline") or {}) if self.L else {}
+        if hl.get("feather"):
+            # a soft hairline: the solid shell fades into fine streaks at its edge instead of ending in a hard brim
+            # (the hard brim is what made the hair a helmet); the strand layer keeps real hairs across the fade
+            at = nt.nodes.new("ShaderNodeAttribute")
+            at.attribute_name = "hair_edge"
+            mp2 = nt.nodes.new("ShaderNodeMapping")
+            mp2.inputs["Scale"].default_value = (260, 260, 14)
+            nz2 = nt.nodes.new("ShaderNodeTexNoise")
+            nz2.inputs["Scale"].default_value = 1.0
+            nz2.inputs["Detail"].default_value = 2.0
+            nt.links.new(tc.outputs["Object"], mp2.inputs["Vector"])
+            nt.links.new(mp2.outputs["Vector"], nz2.inputs["Vector"])
+            ad = nt.nodes.new("ShaderNodeMath")
+            ad.operation = "MULTIPLY_ADD"                  # edge + (noise − 0.5) × 0.7
+            ad.inputs[1].default_value = 0.7
+            nt.links.new(nz2.outputs["Fac"], ad.inputs[0])
+            sb = nt.nodes.new("ShaderNodeMath")
+            sb.operation = "SUBTRACT"
+            sb.inputs[1].default_value = 0.35
+            nt.links.new(at.outputs["Fac"], sb.inputs[0])
+            nt.links.new(sb.outputs[0], ad.inputs[2])
+            al = nt.nodes.new("ShaderNodeMapRange")
+            al.interpolation_type = "SMOOTHSTEP"
+            al.inputs["From Min"].default_value = 0.2
+            al.inputs["From Max"].default_value = 0.7
+            nt.links.new(ad.outputs[0], al.inputs["Value"])
+            nt.links.new(al.outputs["Result"], b.inputs["Alpha"])
         b.inputs["Roughness"].default_value = 0.58
         b.inputs["Sheen Weight"].default_value = cfg.get("sheen", 0.3)
         b.inputs["Sheen Tint"].default_value = hex_lin(color)
@@ -1714,11 +2167,17 @@ class Human:
         bv = [Vector(v) for v in self.V[:BODY_END]]
         tree = BVHTree.FromPolygons(bv, [list(p.vertices) for p in self.body.data.polygons])
         r = float(getattr(self, "eye_r_radius", 0.012))
+        if self.L:      # a brow is sized to the face, not to the enlarged eye (it wrapped round the temple)
+            r = r / float(self.L.get("eye_big", 1.0)) ** 0.7
         mat = self._brow_mat(color)
         out = []
         prof = {"natural": (1.42, 0.30, 0.55, 0.14), "straight": (1.45, 0.12, 0.5, 0.16),
                 "thick": (1.40, 0.26, 0.72, 0.2), "thin": (1.5, 0.32, 0.36, 0.1)}[shape]
         base_h, arch_h, thick, tail = prof
+        if self.L and self.L.get("brow"):          # look only: fuller, lower brows that carry the feeling
+            bw = self.L["brow"]
+            thick, tail = thick * bw.get("thick", 1.0), tail * bw.get("tail", 1.0)
+            base_h, arch_h = base_h * bw.get("height", 1.0), arch_h * bw.get("arch", 1.0)
         for side in ("l", "r"):
             e = self.joints[f"joint-{side}-eye"]
             sgn = 1 if e[0] > 0 else -1
@@ -1763,6 +2222,16 @@ class Human:
             sol.offset = 1.0
             M.assign(ob, mat)
             self._skin_bind(ob)
+            if self.L and self.L.get("brow_gain") and ob.data.shape_keys:
+                # look only: a brow travels further than the skin under it (the units move the skin a few
+                # millimetres; at phone size the brows "did not change" in fear: blind review 2026-12-29)
+                kbs = ob.data.shape_keys.key_blocks
+                g_ = float(self.L["brow_gain"])
+                for kb in kbs[1:]:
+                    if kb.name.startswith("eyebrows-"):
+                        for i_ in range(len(kb.data)):
+                            b0 = kbs[0].data[i_].co
+                            kb.data[i_].co = b0 + (kb.data[i_].co - b0) * g_
             out.append(ob)
         return out
 
@@ -1827,6 +2296,11 @@ class Human:
         b.inputs["Roughness"].default_value = 0.6
         b.inputs["Sheen Weight"].default_value = 0.3
         b.inputs["Sheen Tint"].default_value = hex_lin(lift)
+        if self.L:       # look only: matt brows in the hair's own colour (the sheen turned black brows blue-grey)
+            b.inputs["Base Color"].default_value = hex_lin(color)
+            b.inputs["Roughness"].default_value = 0.9
+            b.inputs["Sheen Weight"].default_value = 0.0
+            b.inputs["Specular IOR Level"].default_value = 0.05
         try:
             m.surface_render_method = "DITHERED"
         except Exception:
@@ -1937,7 +2411,7 @@ class Human:
         top_kind = o.get("top", "tshirt")
         if o.get("shirt"):
             torso = np.isin(dom, ["spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r", "neck_01"])
-            hem = waist_z - 0.12
+            hem = waist_z - o.get("hem", 0.12)
             pelvis_up = (dom == "pelvis") & (V[:, 2] > hem)
             thighs_up = np.isin(dom, ["thigh_l", "thigh_r"]) & (V[:, 2] > hem)
             arms = np.zeros(BODY_END, dtype=bool)
@@ -1963,6 +2437,10 @@ class Human:
             neck = o.get("neck", "crew")
             if neck == "v":
                 drop = 0.012 + 0.03 * front + 0.07 * np.clip(1 - np.abs(th) / 0.6, 0, 1)
+            elif neck == "open":         # a buttoned shirt with the top button undone (wardrobe.py adds the collar)
+                drop = 0.012 + 0.03 * front + 0.035 * np.clip(1 - np.abs(th) / 0.35, 0, 1)
+            elif neck == "high":         # a wetsuit or roll neck
+                drop = 0.004 + 0.012 * front
             else:
                 drop = 0.012 + 0.045 * front ** 1.5
             rad = np.linalg.norm(rel[:, :2], axis=1)
@@ -2013,7 +2491,8 @@ class Human:
                                           # arm into a puffed "balloon" sleeve (2026-12-14); a real sleeve is an
                                           # open tube
                                           smooth=8, straighten=8, taper=lambda c: c[:, 2] > sh_z + 0.03,
-                                          rest_smooth=60, relax=(chest, 0.035), edit=loose_tee)
+                                          rest_smooth=60, relax=(chest, 0.035),
+                                          edit=None if o.get("fit") == "tight" else loose_tee)
             if made["shirt"] is not None:
                 made["shirt_hems"] = self._hem_bands(made["shirt"], o.get("rib", o["shirt"]),
                                                      want=lambda P: P[:, 2] > hem + 0.05)
@@ -2088,6 +2567,11 @@ class Human:
     def face(self, frame, expr, amount=1.0, frames=6, ease_name="outCubic", hold_from=None):
         """Blend to a named expression (or dict of units) over `frames`, ending at `frame + frames`.
         Faces change 4–8 frames BEFORE the line that motivates them (biomechanical-acting rule)."""
+        if self.h2 is not None:
+            self.h2.face_to(frame, expr if isinstance(expr, str) else "neutral", frames)
+            return self
+        if isinstance(expr, str) and self.L and expr in self.L.get("expr", {}):
+            expr = self.L["expr"][expr]
         target = EXPRESSIONS[expr] if isinstance(expr, str) else expr
         target = {**self.REST_FACE, **target}      # a relaxed, pleasant resting face under every expression
         objs = self._keyed_objects()
@@ -2113,6 +2597,9 @@ class Human:
 
     def blink(self, frame, close=2, open_=5):
         """One blink: lids shut in 2–3 frames, reopen in 4–6 (never a symmetric linear blink)."""
+        if self.h2 is not None:
+            self.h2.blink(frame, close, open_)
+            return self
         for ob in self._keyed_objects():
             kbs = ob.data.shape_keys.key_blocks
             for u in ("eye-left-closure", "eye-right-closure"):
