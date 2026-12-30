@@ -19,7 +19,7 @@ import {Gift, LOAVES, OneLoaf, PalmHand, Shadowed, TakeHand, type TakeProps} fro
 import {INK, LampPool, TableTop, c01, ease, lerp, sm, type Pt} from './FaithPaper';
 import phonesJson from './faith_phones_D.json';
 import {CUT, at, endOf, shotEnd} from './faithTimes';
-import {useV2} from './FaithV2';
+import {useV2, useV2Preacher} from './FaithV2';
 
 type PP = {x: number; y: number; scale: number};
 /** two short lines as ONE thing to read (who, then where or when), in the look of the labels */
@@ -148,8 +148,8 @@ const GraveBrow: React.FC<{turn: number}> = ({turn}) => {
   </g>;
 };
 /** his mouth: a quiet closed line; on his own words the lips part, always wider than high (never a round hole). It lies over the rig's small mouth */
-const GraveMouth: React.FC<{turn: number; jaw: number; round: number}> = ({turn, jaw, round}) => {
-  const x = headX(3, turn, 52), w = 17 - 3 * round, h = 9 * Math.min(1, jaw / 0.42), y = -516, L = CHRYSOSTOM_PRIEST;
+const GraveMouth: React.FC<{turn: number; jaw: number; round: number; /** version 2: the lips widen on E and S sounds, narrow on O and W, and meet on M, B and P */ spread?: number; press?: number}> = ({turn, jaw, round, spread, press}) => {
+  const v2 = spread !== undefined, x = headX(3, turn, 52), w = v2 ? 16 + 3 * spread! - 6 * round : 17 - 3 * round, h = v2 ? 10.5 * Math.min(1, jaw / 0.34) * (1 - 0.9 * Math.min(1, press ?? 0)) : 9 * Math.min(1, jaw / 0.42), y = -516, L = CHRYSOSTOM_PRIEST;
   return <g strokeLinecap="round" strokeLinejoin="round"><ellipse cx={x} cy={-513} rx={26} ry={15} fill={L.skin} />
     <path d={`M ${x - 9} ${y + 8 + h} Q ${x} ${y + 11.5 + h} ${x + 9} ${y + 8 + h}`} fill="none" stroke={L.skinShade} strokeWidth={3.6} opacity={0.8} />
     <path d={`M ${x - w} ${y + 0.6} Q ${x - w * 0.4} ${y - 1.8} ${x} ${y - 0.4} Q ${x + w * 0.4} ${y - 1.8} ${x + w} ${y + 0.6} Q ${x} ${y + 0.6 + 2 * h} ${x - w} ${y + 0.6} Z`} fill="#3A1712" stroke="#2B1A12" strokeWidth={3.4} /></g>;
@@ -175,14 +175,15 @@ const Capes: React.FC<{up: number}> = ({up}) => {
 };
 /** him, the same in the wide and the close shot: a preacher's open hand (the elbow bent, the forearm up toward the people, palm up, the thumb on the upper side) that later comes to his breast.
     The other hand lies flat on the open book, fingers forward, thumb toward his body */
-export const preacher = (t: number, p: PP, turn: number, speak: boolean) => {
+export const preacher = (t: number, p: PP, turn: number, speak: boolean, /** version 2: his mouth from the new recording (null = closed) */ over?: {says: unknown | null}) => {
+  const SAY = (over ? over.says : speak ? SAYS : null) as typeof SAYS | null;
   const sway = Math.sin(t * 0.35 + 5 * 1.7) * 0.7, th = sway * (Math.PI / 180), lay: Pt = [STAND_X - 30, -298], held: Pt = [lay[0] * Math.cos(th) + lay[1] * Math.sin(th), lay[1] * Math.cos(th) - lay[0] * Math.sin(th)], b = Math.sin(t * 1.5), b2 = Math.sin(t * 0.9 + 1), o = handOut(t), mid = Math.sin(Math.PI * o);
   // between the two poses the forearm swings down past his side (never up in front of the shoulder), the elbow a little out
   const El: Pt = [lerp(-112, -104, o) - 12 * mid, lerp(-296, -302, o) - 6 * mid], fa = lerp(-24, 217, o) * (Math.PI / 180), rad = 96 - 10 * mid;
   const R: Pt = [El[0] + rad * Math.cos(fa) + 1.5 * b2 * o, El[1] + rad * Math.sin(fa) + 2.4 * b * o], pose = {hands: {l: R, r: held}, elbows: {l: El}, trueHand: {l: {kind: 'open', palm: [-90, lerp(-62, 40, o)], point: lerp(-18, 215, o)}, r: {kind: 'rest', palm: [90, -58], point: 62}}} as Partial<LampRigProps>;
   // (`held`: he sways a very little; the hand on the book stays where it lies)
   // still: false = the rig sways with the same clock as his drawn face (FaithCast.Chrysostom), so the two never part
-  const q = {...p, t, seed: 5, turn, pitch: 0.08, lookX: turn, lookY: 0.12, acting: [[-1, 'gentle']] as never, ...pose, shadow: false, life: {groundShadow: false, still: false}, ...(speak ? {says: SAYS} : {})} as Partial<LampRigProps> & PP;
+  const q = {...p, t, seed: 5, turn, pitch: 0.08, lookX: turn, lookY: 0.12, acting: [[-1, 'gentle']] as never, ...pose, shadow: false, life: {groundShadow: false, still: false}, ...(SAY ? {says: SAY} : {})} as Partial<LampRigProps> & PP;
   const el = q as unknown as React.ComponentProps<typeof Chrysostom>, to = `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) scale(${(p.scale * FIT).toFixed(4)})`, id = `jhn${Math.round(p.scale * 1000)}`;
   const base = `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) scale(${p.scale.toFixed(4)}) rotate(${sway.toFixed(3)})`, head = `${base} rotate(${(Math.sin(t * 0.27 + 5 * 2.3) * 1.6 + turn * 3).toFixed(3)} 0 ${(-430 * FIT).toFixed(1)})`, body = `${base} scale(${FIT})`;
   // the whole figure, the breast of the cloak (round the beard), his arms, the stand, once more the forearm and the hand that lie over the stand, then the cloak over both shoulders
@@ -190,7 +191,7 @@ export const preacher = (t: number, p: PP, turn: number, speak: boolean) => {
     <defs><clipPath id={id}><path transform={to} d="M 52 -350 H 260 V -200 H 52 Z" /></clipPath><clipPath id={`${id}b`}><path transform={head} clipRule="evenodd" d={`M -400 -900 H 400 V 200 H -400 Z M ${headX(-60, turn, 40)} -520 L ${headX(-44, turn, 40)} -478 L ${headX(-24, turn, 40)} -455 L ${headX(-12, turn, 40)} -440 Q ${headX(4, turn, 40)} -432 ${headX(20, turn, 40)} -440 L ${headX(25, turn, 40)} -458 L ${headX(39, turn, 40)} -480 L ${headX(60, turn, 40)} -520 Z`} /></clipPath></defs>
     <g clipPath={`url(#${id}b)`}><g transform={body}><Breast /></g></g><Chrysostom {...el} layer="arms" />
     <g transform={to}><BookStand x={STAND_X} /></g><g clipPath={`url(#${id})`}><Chrysostom {...el} layer="arms" /></g>
-    <g transform={body}><Capes up={o} /></g><g clipPath={`url(#${id}b)`}><g transform={body}><Collar /></g></g><g transform={head}><GraveBrow turn={turn} />{(() => { const m = speak ? SAYS.at(t) : null; return <GraveMouth turn={turn} jaw={m ? m.jaw * m.line : 0} round={m ? m.round : 0} />; })()}</g></g>;
+    <g transform={body}><Capes up={o} /></g><g clipPath={`url(#${id}b)`}><g transform={body}><Collar /></g></g><g transform={head}><GraveBrow turn={turn} />{(() => { const m = SAY ? SAY.at(t) : null; return <GraveMouth turn={turn} jaw={m ? m.jaw * m.line : 0} round={m ? m.round : 0} {...(over && m ? {spread: m.spread, press: m.press} : {})} />; })()}</g></g>;
 };
 const Shot23: React.FC<{t: number}> = ({t}) => {
   const v2 = useV2();
@@ -205,11 +206,11 @@ const Shot23: React.FC<{t: number}> = ({t}) => {
     top={v2 ? null : <><Label text="JOHN CHRYSOSTOM" at={CUT[23] + 0.12} until={shotEnd(23)} x={540} y={308} size={76} anchor="middle" t={t} />{t >= CUT[23] + 0.12 && <Two a="A FAMOUS EARLY PREACHER" b="1,100 YEARS BEFORE LUTHER" y={368} />}</>} />;
 };
 const Shot24: React.FC<{t: number}> = ({t}) => {
-  const v2 = useV2();   // version 2: he stands lower in the picture, so his name fits above his head and no word lies on his face
+  const v2 = useV2(), v2p = useV2Preacher();   // version 2: he stands lower in the picture, so his name fits above his head and no word lies on his face; his mouth follows the new recording
   const cam: Cam3 = frameAt(0, [0, BEMA + 1.5, -4.4], 2.64, v2 ? 740 : 540, -22, -2, 32, v2 ? 600 : 560), p = place(cam, PREACHER);
   const plan = lightPlan3({cam, key: CHURCH.keyDir, kind: 'lowSun', t}), L = {x: 800, y: 1560, ang: -26, w: 700, n: 4, seed: 8, t, open: 1.1};
   return <Stage t={t} seed="d24" flat cam={cam} preset={CHURCH} set={<Church3 t={t} />} chars={[]}
-    between={<Over><Shafts id="d24a" {...L} k={0.3} color="#FFD58E" /><LampStandStyle27><Lit plan={plan} at={at3(cam, PREACHER)} shadow={false} dim={0} edge={2}>{preacher(t, p, headAt(t), true)}</Lit></LampStandStyle27></Over>} />;
+    between={<Over><Shafts id="d24a" {...L} k={0.3} color="#FFD58E" /><LampStandStyle27><Lit plan={plan} at={at3(cam, PREACHER)} shadow={false} dim={0} edge={2}>{preacher(t, p, v2p?.turn ?? headAt(t), true, v2p)}</Lit></LampStandStyle27></Over>} />;
 };
 
 export {GiftShot, Shot23, Shot24};

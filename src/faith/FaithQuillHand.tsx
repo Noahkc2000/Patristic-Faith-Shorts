@@ -5,6 +5,7 @@
    the back of the hand follows late and less, as in life. Hand units: a finger is about 100 wide; `k` = px per unit. Pure functions of the props. */
 import React from 'react';
 import {WoolFibres} from './FaithHand';
+import {useV2} from './FaithV2';
 import {INK, INK_WET, h1, lerp, mixHex, type Pt} from './FaithPaper';
 
 export const LUTHER_SKIN = '#E2B38C', LUTHER_SHADE = '#C08F68', DOUBLET = '#4A4644';
@@ -85,6 +86,7 @@ const PEN = 9;
 /** the whole drawing is turned this much, so that with the shots' own `rot` the forearm comes up from the lower right, as a writer's does */
 const TURN = 16;
 export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot = 0, lift = 0, grip = 0.5, t = 0, skin = LUTHER_SKIN, shade = LUTHER_SHADE, pen = 0, len = 1180, uid = 'qh'}) => {
+  const v2 = useV2();   // version 2 (the owner, 2026-12-29): the gap between the thumb and the first finger shows the PAPER, not a patch of skin (it read as a webbed hand)
   const c = toneOf(skin, shade), r = (-(rot + TURN) * Math.PI) / 180, lm = Math.hypot(lag[0], lag[1]), lq = 1 / (1 + lm / (70 * k)) /* a soft limit: a jump of the nib never pulls the hand out of shape */, lx = ((lag[0] * Math.cos(r) - lag[1] * Math.sin(r)) / k) * lq, ly = ((lag[0] * Math.sin(r) + lag[1] * Math.cos(r)) / k) * lq;
   // u: how much of the lag a joint takes (0 = a fingertip on the pen, 1 = the back of the hand)
   const p = (x: number, y: number, w: number, u: number): P3 => [x + lx * u, y + ly * u, w], life = (i: number) => 2.4 * Math.sin(t * (1.3 + 0.21 * i) + i * 2.2), g = grip * 6;
@@ -130,7 +132,7 @@ export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot =
       <path d={topEdge} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
       <path d={lowEdge} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
       {/* the hollow of the grip, seen between the thumb and the first finger: skin in deep shade, never the paper */}
-      <path d={`M ${o(252, 26)} L ${o(372, -12)} L ${o(490, -6)} L ${o(522, 44)} L ${o(465, 82)} L ${o(390, 70)} L ${o(280, 50)} Z`} fill={mixHex(c.skin, c.shade, 0.9)} />
+      {!v2 && <path d={`M ${o(252, 26)} L ${o(372, -12)} L ${o(490, -6)} L ${o(522, 44)} L ${o(465, 82)} L ${o(390, 70)} L ${o(280, 50)} Z`} fill={mixHex(c.skin, c.shade, 0.9)} />}
       {/* the two curled fingers on the far side, then the middle finger, each over the one behind it */}
       <Digit id={`${uid}s`} j={small} c={c} dark={-1} deep={0.55} />
       <Digit id={`${uid}r`} j={ring} c={c} dark={-1} deep={0.55} />
@@ -140,7 +142,8 @@ export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot =
       <g clipPath={`url(#${uid}b)`}><path d={`M ${o(512, 50)} C ${o(560, 48)}, ${o(610, 62)}, ${o(640, 84)} L ${o(628, 126)} L ${o(540, 164)} C ${o(512, 160)}, ${o(504, 100)}, ${o(512, 50)} Z`} fill={c.skin} filter="url(#qhF)" /></g>
       <path d={`M ${o(640, 128)} C ${o(590, 142)}, ${o(550, 168)}, ${o(498, 166)}`} fill="none" stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
       {/* the web between the thumb and the first finger */}
-      <path d={web} fill="none" stroke={c.line} strokeWidth={5.5} strokeLinecap="round" opacity={0.7} />
+      {/* version 2: the ink line starts on the pen's far side, so no end of it shows on the thumb under the pen (both blind reviewers of draft 19 saw a black tick there) */}
+      <path d={v2 ? `M ${o(496, 45)} Q ${o(504, 22)} ${o(480, -4)}` : web} fill="none" stroke={v2 ? INK : c.line} strokeWidth={v2 ? 8.5 : 5.5} strokeLinecap="round" opacity={v2 ? 1 : 0.7} />
       {/* the pen: over the web and the middle finger, under the tip of the first finger */}
       <g clipPath={`url(#${uid}b)`} opacity={0.26}><path d={`M ${o(520, 104)} L ${o(L + 10, 104 + (L - 510) * 0.19)}`} stroke="#3A1E10" strokeWidth={34} strokeLinecap="round" filter="url(#qhF)" /></g>
       <g transform={`rotate(${PEN + pen})`}><Quill len={L} vane={0.36} wide={1.45} /></g>
@@ -155,9 +158,12 @@ export const QuillHand: React.FC<QuillHandProps> = ({nib, k, lag = [0, 0], rot =
     <g>
       <defs>
         <filter id="qhF" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={8} /></filter><filter id="qhG" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={14} /></filter>
+        {/* version 2: the hand's own shadow is held back in the gap between the thumb and the first finger, so the paper there keeps its colour */}
+        {v2 && <mask id={`${uid}gm`} maskUnits="userSpaceOnUse" x={-3000} y={-3000} width={8000} height={8000}><rect x={-3000} y={-3000} width={8000} height={8000} fill="#fff" /><g transform={`translate(${f1(nib[0])} ${f1(nib[1])}) rotate(${(rot + TURN).toFixed(2)}) scale(${k.toFixed(4)})`}><path d={`M ${o(236, 30)} L ${o(372, -22)} L ${o(500, -14)} L ${o(534, 44)} L ${o(470, 92)} L ${o(390, 80)} L ${o(270, 60)} Z`} fill="#000" opacity={0.8} filter="url(#qhF)" /></g></mask>}
         <filter id={`${uid}sh`} filterUnits="userSpaceOnUse" x={-300} y={-300} width={1900} height={2600} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 1 0" /><feGaussianBlur stdDeviation={7 + 14 * lift} /></filter>
       </defs>
-      <g filter={`url(#${uid}sh)`} opacity={0.5 - 0.16 * lift} transform={`translate(${f1(14 + 46 * lift)} ${f1(20 + 70 * lift)})`}>{body}</g>
+      {v2 ? <g mask={`url(#${uid}gm)`}><g filter={`url(#${uid}sh)`} opacity={0.5 - 0.16 * lift} transform={`translate(${f1(14 + 46 * lift)} ${f1(20 + 70 * lift)})`}>{body}</g></g>
+        : <g filter={`url(#${uid}sh)`} opacity={0.5 - 0.16 * lift} transform={`translate(${f1(14 + 46 * lift)} ${f1(20 + 70 * lift)})`}>{body}</g>}
       {body}
     </g>
   );

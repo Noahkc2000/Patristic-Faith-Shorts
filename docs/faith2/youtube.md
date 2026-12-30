@@ -138,3 +138,21 @@ The owner's-eye look on a real phone is the owner's.
   proofs) were first run after a hand gate had already passed. Both are written as rules now (corrections log, 2026-12-29).
 - Against the fast path (5 to 8 hours): over. The fast path's one review round was not kept, because the hand rule
   ("never a wrong hand") came first.
+
+## The owner's note on the final, 2026-12-29 afternoon (final = draft 20)
+
+The file to upload is `out/faith2/faith2_final_upload.mp4` (142.5 MB). A smaller copy for posting from a phone is
+`out/faith2/faith2_post_this.mp4` (28 MB, 1080 x 1920, 30 fps, same sound untouched; against the upload file SSIM 0.991, PSNR 44.5 dB).
+
+What changed (five parts rendered again, about 930 frames; the rest of the picture is draft 18):
+- 1:30, the flat left hand: the thumb is redrawn as a thumb (shorter, thicker, from the side of the palm).
+- 0:35 and 1:30, the pen hand: the paper shows between the thumb and the first finger.
+- 0:54, the bread hands: one ink hook under the left thumb is gone.
+- 1:26 to 1:28: the hold plays at real speed, the preacher's lips are closed while the narrator explains, and he shakes his head once on "not enough".
+- Both quoted speakers (Luther at 0:43, the preacher at 1:22) move their lips to the sounds of the new recording. Luther's lips had not moved at all in draft 18.
+
+Checks on draft 20: hand gate PASS (164 hands, two new blind reviewers, 26 fixed; one small hanging fist at 1:06 named by one reviewer
+and left, see the record `hands_v20.json`), phone check PASS (0 to fix), text size PASS, cut flash PASS, sound -14.0 LUFS and -1.9 dBTP,
+no digital silence, upload file PASS, the first cut unchanged (OLDCHECK). The opening verdict is as before: GOOD, the opening gate is not passed.
+Not run again in this fast round: the 38-minute full check (`qa_all.py --final`), the clarity and camera scores (words and camera did not change), fresh eyes.
+One check was repaired: the phone check now asks 18 more samples before it refuses a probe file (it had refused the video's own on two of six).

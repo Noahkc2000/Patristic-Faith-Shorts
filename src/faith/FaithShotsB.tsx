@@ -285,7 +285,13 @@ const running = (x0: number, y: number, w: number, k: number, seed: number) => {
   return {d: parts.join(' '), pen: pt(end)};
 };
 /** his LEFT hand, flat on the sheet: four fingers side by side, the thumb on the right (toward his middle), the forearm from the lower left. RestHand, and one line it lacks: the edge of the ball of the thumb */
-const SheetHand: React.FC<{tip: Pt; ang: number; L: number; t: number}> = ({tip, ang, L, t}) => (
+const SheetHand: React.FC<{tip: Pt; ang: number; L: number; t: number}> = ({tip, ang, L, t}) => (useV2() ? <SheetHand2 tip={tip} ang={ang} L={L} t={t} /> : <SheetHand1 tip={tip} ang={ang} L={L} t={t} />);
+/** version 2 (the owner, 2026-12-29: "make the thumb actually a thumb, it's totally wrong"): the first cut's thumb was as long and thin as a finger and stood out from the foot of the palm at a right angle.
+    Here it is shorter and thicker and leaves the side of the palm at about 40 degrees, and the ball of the thumb runs into it. The palm and the fingers lie where they lay */
+const SheetHand2: React.FC<{tip: Pt; ang: number; L: number; t: number}> = ({tip, ang, L, t}) => (
+  <RestHand tip={[tip[0] - 88.2, tip[1] - 15.3]} ang={ang - 18} hand="l" L={L} t={t} press={0.6} bend={6} joined thumb={{b: [-85, -163], n: 335, a: -38, w: 122, web: [-110, -296]}} skin={LUTHER_SKIN} shade={LUTHER_SHADE} sleeve={{kind: 'doublet', color: DOUBLET}} uid="b25r" />
+);
+const SheetHand1: React.FC<{tip: Pt; ang: number; L: number; t: number}> = ({tip, ang, L, t}) => (
   <g><RestHand tip={tip} ang={ang} hand="l" L={L} t={t} press={0.6} bend={6} skin={LUTHER_SKIN} shade={LUTHER_SHADE} sleeve={{kind: 'doublet', color: DOUBLET}} uid="b25r" />
     <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${ang + 34}) scale(${-L / 950} ${L / 950}) translate(393.3 414.9)`}><path d="M -179 -197 Q -181 -172 -170 -152" fill="#DBAD84" stroke={INK} strokeWidth={8} strokeLinecap="round" /></g></g>
 );

@@ -16,7 +16,7 @@ import {LampPool, Plane, REAL, RealSheet, TableTop, planePoint, useFaithFonts, t
 import {RestHand} from '../faith/FaithHand';
 import {Shot12b} from '../faith/FaithShotsB';
 import {Shot24} from '../faith/FaithShotsD';
-import {OC, S, at, endOf, endOfShot, type ShotId} from './faith2Times';
+import {FPS, OC, S, at, endOf, endOfShot, oldT, type ShotId} from './faith2Times';
 import {Big, Card, Tag, popK} from './Faith2Words';
 import phones2 from '../data/faith2_phones.json';
 import {DOOR_SHOTS} from './Faith2Door';
@@ -105,7 +105,8 @@ const TablePapyrus: NewShot = ({t}) => {
 };
 
 /* ============================================================================================================ Luther's face */
-const SAYS_GREEK = makePhonemeMouth(phones2 as unknown as PhoneTrack, {from: at('not', 43.4) - 0.02, to: endOf('Greek', 44) + 0.04});
+/* the shot is drawn at the first cut's clock (OC[12] + 2 + the time since this shot began), so his words are laid at THAT clock: before 2026-12-29 they lay at the new video's clock and his lips stayed shut on his own words */
+const SAYS_GREEK = makePhonemeMouth(phones2 as unknown as PhoneTrack, {from: at('not', 43.4) - 0.02, to: endOf('Greek', 44) + 0.04, at: at('not', 43.4) - 0.02 + (OC[12] + 2 - S.B08d)});
 /** B08d: he looks up and says it himself. The card brings his four words, then his reason takes its place */
 const LutherAdmits: NewShot = ({t}) => {
   const up = sm(S.B08d + 0.05, at('admitted', 42.3) + 0.3, t), push = sm(S.B08d, endOfShot('B08d'), t), a = at('not', 43.4) - 0.1, b = at('but', 44.6) - 0.06;
@@ -170,6 +171,8 @@ const Ribbon: NewShot = ({t}) => {
 
 /* ============================================================================================================ B21: the plain words */
 /** the close shot of the preacher, after his own words: he is still, lips closed, the hand open to the people */
-const PlainWords: NewShot = ({t}) => <Shot24 t={OC[24] + 2.35 + 0.12 * (t - S.B21)} />;
+/* one take with the shot before it: the first cut's clock runs on from where B20c left it, at its real speed (he breathes and sways as before; at 0.12 of the speed he stood frozen) */
+const T21 = oldT('B20c', S.B21 - 1 / FPS) + 1 / FPS;
+const PlainWords: NewShot = ({t}) => <Shot24 t={T21 + (t - S.B21)} />;
 
 export const NEW_SHOTS: Partial<Record<ShotId, NewShot>> = {B05a: TableLuther, B05b: TableLuther, B08b: TablePapyrus, B08d: LutherAdmits, B22a: LutherAgain, B14: TwoCards, B20a: Ribbon, B21: PlainWords, ...DOOR_SHOTS};

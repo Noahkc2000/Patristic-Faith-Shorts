@@ -1022,6 +1022,11 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
     heads_ok = bool(pr and pr['heads'])
     if pr and pr['texts']:
         al = align_check(video, pr, fps, dur, size)
+        # 2026-12-29 (faith2 draft 19): six samples are few. Two of six were found on a draft whose probe WAS its own (three of the six
+        # sat on words still popping in), and the whole check fell back to reading the picture. Before a probe is refused, ask 18 more.
+        if al is not None and al[0] / al[1] < 0.5:
+            al2 = align_check(video, pr, fps, dur, size, n=18)
+            if al2 is not None and al2[0] / al2[1] >= 0.5: al = al2
         if al is not None and al[0] / al[1] < 0.5:
             rep.warn('READER', f'the probe file does not describe this video: only {al[0]} of {al[1]} of its texts were found in the picture where it says. '
                                f'The words are read off the picture instead, and faces are not checked')

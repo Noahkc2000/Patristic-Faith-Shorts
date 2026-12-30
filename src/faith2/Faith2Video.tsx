@@ -6,7 +6,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {LampCaptions} from '../engine/words/WordsKit';
-import {FaithV2} from '../faith/FaithV2';
+import {FaithV2, FaithV2Preacher, type V2Preacher} from '../faith/FaithV2';
+import {makePhonemeMouth, type PhoneTrack} from '../engine/face/PhonemeMouth';
+import phones2 from '../data/faith2_phones.json';
 import {OpenHeadline, ShotThree, ShotTwo} from '../faith/FaithOpen';
 import {FaithShotsA} from '../faith/FaithShotsA';
 import {FaithShotsB, Shot12b} from '../faith/FaithShotsB';
@@ -37,16 +39,25 @@ const Kept: React.FC<{id: ShotId; t: number}> = ({id, t}) => {
 /** a slow breath closer on the shots that would stand dead still, and one step nearer on "his very next line": [scale at the start, at the end, the point that stays] */
 const DRIFT: Partial<Record<ShotId, number[]>> = {B02: [1, 1.04, 200, 270, at('not', 7), 0.05], B03: [1.09, 1.12, 200, 270], B08b: [1, 1.04, 540, 900], B08d: [1, 1.012, 540, 700], B12: [1, 1.02, 540, 1010, at('Nobody', 53), 0.06], B13: [1.13, 1.15, 540, 1010, at('good', 57.5), 0.05], B14: [1, 1.04, 540, 700], B20a: [1, 1.03, 540, 900], B21: [1, 1.025, 540, 440], B27b: [1, 1.05, 540, 900]};
 /** the picture of version 2 at second `t`, without captions */
+/** THE PREACHER'S OWN WORDS, from this recording (the first cut's mouth was made from the first recording and ran on, slowed, into the next shot).
+    B20c: his lips follow "Faith alone isn't sufficient to salvation" sound by sound. B21: the narrator explains, so his lips are closed; on "not enough" he shakes his head once, slowly */
+const SAYS_JOHN = makePhonemeMouth(phones2 as unknown as PhoneTrack, {from: at('Faith alone', 82.4) - 0.02, to: endOf('salvation', 84.4) + 0.04, holy: true});
+const NOT_ENOUGH = at('not enough', 86);
+const preacherAt = (id: ShotId, t: number): V2Preacher | undefined => {
+  if (id === 'B20c') return {says: {...SAYS_JOHN, at: () => SAYS_JOHN.at(t)}};
+  if (id === 'B21') { const u = Math.min(1, Math.max(0, (t - (NOT_ENOUGH - 0.1)) / 1.35)); return {says: null, turn: 0.02 + 0.1 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u)}; }
+  return undefined;
+};
 export const Faith2Picture: React.FC<{t: number; open?: 1 | 2 | 3}> = ({t, open = 2}) => {
   const id = shotAt(Math.min(t, F2_SEC - 1e-3)), New = NEW_SHOTS[id], dr = DRIFT[id], pic = New ? <New t={t} open={open} /> : <Kept id={id} t={t} />;
   const du = dr ? Math.min(1, Math.max(0, (t - S[id]) / Math.max(0.1, endOfShot(id) - S[id]))) : 0;
   return (
-    <FaithV2.Provider value={true}>
+    <FaithV2.Provider value={true}><FaithV2Preacher.Provider value={preacherAt(id, t)}>
       <AbsoluteFill style={{background: '#000'}}>
         {dr ? <AbsoluteFill style={{transform: `scale(${(dr[0] + (dr[1] - dr[0]) * du + (dr.length > 5 ? dr[5] * (1 - Math.pow(1 - Math.min(1, Math.max(0, (t - dr[4]) / 0.13)), 3)) : 0)).toFixed(5)})`, transformOrigin: `${dr[2]}px ${dr[3]}px`}}>{pic}</AbsoluteFill> : pic}
         {LABELS(id, t)}
       </AbsoluteFill>
-    </FaithV2.Provider>
+    </FaithV2Preacher.Provider></FaithV2.Provider>
   );
 };
 

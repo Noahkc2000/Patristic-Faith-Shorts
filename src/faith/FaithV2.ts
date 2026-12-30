@@ -4,3 +4,9 @@
 import React from 'react';
 export const FaithV2 = React.createContext(false);
 export const useV2 = () => React.useContext(FaithV2);
+/** version 2 only (2026-12-29): the preacher's mouth and head for THIS frame, given by the new video from its own recording.
+    `says`: his own words, already set to this frame (its `at` ignores the time it is given); null = his lips are closed.
+    `turn`: his head turn, when the new video acts it. undefined = nothing given: the first cut's own mouth and head */
+export type V2Preacher = {says: unknown | null; turn?: number};
+export const FaithV2Preacher = React.createContext<V2Preacher | undefined>(undefined);
+export const useV2Preacher = () => React.useContext(FaithV2Preacher);
