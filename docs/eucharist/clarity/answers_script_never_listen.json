@@ -1,0 +1,46 @@
+{
+ "message": "Jesus really meant it when he said the bread was his flesh, he let people walk out rather than call it a symbol, and the first Christians took him at his word.",
+ "question": "No question was asked out loud at the very start. What I had in my head was: why did the crowd walk out on Jesus, and why didn't he stop them?",
+ "answer": "They left because he told them to eat his flesh, and he didn't stop them because he meant it and wouldn't call it a symbol.",
+ "answer_anchor": "He wouldn't say it. He meant it.",
+ "whys": [
+  {"id": "S1", "why": "He told them the bread he would give them was his own flesh, and they couldn't see how a man could give them his flesh to eat.", "anchor": "How can this man give us his flesh to eat?"},
+  {"id": "S2", "why": "He said it harder. He told them they had no life in them unless they ate his flesh and drank his blood, and the word for eat switched to a rough word for chewing, four times.", "anchor": "his plain word \"eat\" turns into the rough word for chewing"},
+  {"id": "S3", "why": "He kept insisting they had to eat his flesh and drink his blood, and never said it was only a symbol. That was too much for them.", "anchor": "my blood is true drink.\" So many left for good."},
+  {"id": "S4", "why": "They took them as real. A bishop called their bread the flesh of the Saviour, and Justin said it was not ordinary bread.", "anchor": "Bishop Ignatius called their bread \"the flesh of our Saviour.\""}
+ ],
+ "five": [
+  {"i": 1, "a": "That the bread he would give them was his flesh.", "anchor": "The bread that I will give... is my flesh."},
+  {"i": 2, "a": "Harder. He said you have no life in you unless you eat his flesh and drink his blood, and the word became the rough one for chewing, four times.", "anchor": "He said it harder. \"Unless you eat the flesh"},
+  {"i": 3, "a": "Symbol.", "anchor": "kept that whole crowd from walking out: \"symbol.\""},
+  {"i": 4, "a": "The flesh of our Saviour. Another one said it was not common bread.", "anchor": "called their bread \"the flesh of our Saviour.\""},
+  {"i": 5, "a": "Because he meant what he said and wouldn't water it down to keep them.", "anchor": "He wouldn't say it. He meant it."}
+ ],
+ "compared": [
+  {"what": "Jesus was compared to any other teacher", "showed": "another teacher would have backed down and called it a symbol, but he didn't, so he must have meant it", "anchor": "Any teacher would've backed down and said"},
+  {"what": "The plain word for eat was compared to the rough word for chewing", "showed": "that he was getting more blunt, not softer", "anchor": "turns into the rough word for chewing"},
+  {"what": "The Christians' bread was compared to common bread", "showed": "that they thought it was something more than ordinary bread", "anchor": "they receive it \"not as common bread.\""}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the teacher who fed five thousand people, then told them the bread he would give was his flesh"},
+  {"name": "Son of Man", "is": "I took it to be Jesus talking about himself, but it was not explained"},
+  {"name": "John", "is": "the one who wrote this story down, in Greek"},
+  {"name": "the twelve", "is": "the ones who stayed when the others left"},
+  {"name": "Peter", "is": "the one who answered Jesus when he asked if they would leave too; I guess one of the twelve"},
+  {"name": "Ignatius", "is": "a bishop, eighty years later, who called their bread the flesh of the Saviour"},
+  {"name": "Justin", "is": "a Christian who by 155 wrote down what they did each Sunday"}
+ ],
+ "lost": [
+  {"line": "Here his plain word \"eat\" turns into the rough word for chewing.", "why": "I wasn't sure for a second whose word it was, John's or Jesus's, and \"Four times\" went by fast."},
+  {"line": "About a year later, at His last supper, He picked up a loaf.", "why": "It jumped a year, and I had to work out that this loaf was the bread he had promised earlier. Nobody said so."}
+ ],
+ "left": [
+  {"q": "How can bread be somebody's flesh? What does that actually mean?", "after": "This is my body."},
+  {"q": "What does \"no life in you\" mean, if they were alive?", "after": "you have no life in you"},
+  {"q": "Why did Peter stay if he didn't understand it either?", "after": "Lord, to whom shall we go?"}
+ ],
+ "unknown": ["Son of Man"],
+ "repeat": "One word would have kept that whole crowd from walking out, \"symbol\", and he wouldn't say it.",
+ "repeat_anchor": "One word would've kept that whole crowd from walking out",
+ "swipe": "By 155, a Christian named Justin wrote down what they did each Sunday."
+}

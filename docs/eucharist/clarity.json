@@ -1,0 +1,266 @@
+{
+ "video": "eucharist",
+ "kind": "argument",
+ "length": [
+  75,
+  100
+ ],
+ "message": "Jesus meant it: communion is truly His flesh, not a symbol.",
+ "message_ideas": [
+  [
+   "jesus",
+   "he"
+  ],
+  [
+   "meant",
+   "literal",
+   "literally",
+   "real",
+   "really",
+   "truly",
+   "true",
+   "actual"
+  ],
+  [
+   "symbol",
+   "flesh",
+   "body",
+   "communion",
+   "bread"
+  ]
+ ],
+ "question": "JESUS LET THEM LEAVE. WHY?",
+ "answer_ideas": [
+  [
+   "symbol",
+   "say it",
+   "wouldn't say"
+  ],
+  [
+   "meant"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "event": "the crowd argued with Jesus",
+   "ask": "Why did the crowd argue with Jesus?",
+   "event_ideas": [
+    [
+     "argued",
+     "argue"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "flesh",
+     "eat"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "event": "Jesus did not back down, he said it harder",
+   "ask": "What did Jesus do when they argued, and how do we know he did not soften it?",
+   "event_ideas": [
+    [
+     "harder"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "chew",
+     "chewing",
+     "harder",
+     "rough",
+     "unless",
+     "no life",
+     "true food",
+     "four"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "event": "many followers left for good and he did not call them back",
+   "ask": "Why did many of his followers leave?",
+   "event_ideas": [
+    [
+     "left"
+    ],
+    [
+     "back"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "flesh",
+     "eat",
+     "hard",
+     "harder",
+     "literal",
+     "meant",
+     "symbol",
+     "chew"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "event": "the first Christians took his words as real",
+   "ask": "How did the first Christians take his words, by this video?",
+   "event_ideas": [
+    [
+     "first christians",
+     "christians"
+    ]
+   ],
+   "why_ideas": [
+    [
+     "flesh",
+     "not as common",
+     "common bread",
+     "saviour",
+     "real"
+    ]
+   ]
+  }
+ ],
+ "names": {
+  "Peter": [
+   "twelve",
+   "stayed",
+   "said"
+  ],
+  "Ignatius": [
+   "bishop"
+  ],
+  "Justin": [
+   "christian"
+  ],
+  "John": [
+   "wrote"
+  ]
+ },
+ "known": [
+  "Jesus",
+  "He",
+  "Him",
+  "His",
+  "Lord",
+  "Son",
+  "Man",
+  "Greek",
+  "Christian",
+  "Christians",
+  "Sunday"
+ ],
+ "terms": {
+  "symbol": [
+   "meant"
+  ]
+ },
+ "needs": [
+  [
+   "flesh"
+  ],
+  [
+   "symbol"
+  ],
+  [
+   "chewing",
+   "chew"
+  ],
+  [
+   "left",
+   "walked out"
+  ],
+  [
+   "bread",
+   "loaf"
+  ]
+ ],
+ "comparisons": [],
+ "five_questions": [
+  {
+   "q": "What did Jesus say that made the crowd argue?",
+   "ideas": [
+    [
+     "flesh"
+    ],
+    [
+     "bread",
+     "eat"
+    ]
+   ]
+  },
+  {
+   "q": "When they argued, did he soften it or say it harder? What shows that?",
+   "ideas": [
+    [
+     "harder",
+     "didn't",
+     "did not",
+     "not soften"
+    ],
+    [
+     "chew",
+     "chewing",
+     "unless",
+     "no life",
+     "true food",
+     "four"
+    ]
+   ]
+  },
+  {
+   "q": "What one word would have kept the crowd, by this video?",
+   "ideas": [
+    [
+     "symbol"
+    ]
+   ]
+  },
+  {
+   "q": "What did the first Christians call the bread of communion?",
+   "ideas": [
+    [
+     "flesh",
+     "not as common",
+     "common bread"
+    ]
+   ]
+  },
+  {
+   "q": "Why did Jesus let them leave?",
+   "ideas": [
+    [
+     "meant",
+     "literal",
+     "literally",
+     "real",
+     "really",
+     "true",
+     "truly"
+    ],
+    [
+     "symbol",
+     "flesh",
+     "it",
+     "words",
+     "said"
+    ]
+   ]
+  }
+ ],
+ "signature_lines": [
+  "The crowd walked out on Jesus.",
+  "He said it harder.",
+  "He wouldn't say it.",
+  "He meant it."
+ ],
+ "hard_lines": [
+  "Here his plain word \"eat\" turns into the rough word for chewing.",
+  "Eighty years later, Bishop Ignatius called that bread \"the flesh of our Saviour.\""
+ ]
+}

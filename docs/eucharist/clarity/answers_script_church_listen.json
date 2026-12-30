@@ -1,0 +1,46 @@
+{
+ "message": "When Jesus said the bread is his flesh he really meant it, and he let people walk away rather than call it a symbol.",
+ "question": "Nobody asked it out loud at the start. What I had in my head was: why did the crowd walk out on Jesus, and why didn't he stop them? The only question the narrator really asks comes later: how did the first Christians take those words?",
+ "answer": "He could have kept them by saying it was only a symbol, but he wouldn't, because he meant it.",
+ "answer_anchor": "He wouldn't say it. He meant it.",
+ "whys": [
+  {"id": "S1", "why": "He told them the bread he would give is his flesh, and they couldn't see how a man could give them his flesh to eat.", "anchor": "How can this man give us his flesh to eat?"},
+  {"id": "S2", "why": "He said it harder: eat my flesh and drink my blood or you have no life in you. And John's Greek switches from the plain word for eat to a rough word for chewing, four times.", "anchor": "his plain word \"eat\" turns into the rough word for chewing"},
+  {"id": "S3", "why": "Because he wouldn't back down about eating his flesh and drinking his blood. He kept saying it was true food and true drink.", "anchor": "my blood is true drink.\" So many left for good"},
+  {"id": "S4", "why": "They took him at his word. A bishop, Ignatius, called the bread the flesh of our Saviour, and Justin said it isn't received as common bread.", "anchor": "Bishop Ignatius called their bread \"the flesh of our Saviour.\""}
+ ],
+ "five": [
+  {"i": 1, "a": "That the bread he will give is his flesh.", "anchor": "The bread that I will give... is my flesh."},
+  {"i": 2, "a": "Harder. He added drinking his blood and said you have no life without it, and the word for eat became a word for chewing.", "anchor": "He said it harder. \"Unless you eat the flesh"},
+  {"i": 3, "a": "Symbol.", "anchor": "One word would've kept that whole crowd from walking out: \"symbol.\""},
+  {"i": 4, "a": "The flesh of our Saviour. And not common bread.", "anchor": "called their bread \"the flesh of our Saviour.\""},
+  {"i": 5, "a": "Because he meant it. The only way to keep them was to call it a symbol, and he wouldn't.", "anchor": "He wouldn't say it. He meant it."}
+ ],
+ "compared": [
+  {"what": "Jesus was compared to any other teacher", "showed": "another teacher would have softened it to a symbol, he didn't", "anchor": "Any teacher would've backed down and said"},
+  {"what": "The plain word for eat was compared to the rough word for chewing", "showed": "that he was getting stronger, not softer", "anchor": "turns into the rough word for chewing"},
+  {"what": "The bread at their Sunday service was compared to common bread", "showed": "that the first Christians thought it was more than ordinary bread", "anchor": "they receive it \"not as common bread.\""}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who fed five thousand, said the bread is his flesh, and let the crowd go"},
+  {"name": "John", "is": "the one who wrote this down, in Greek"},
+  {"name": "Peter", "is": "one of the twelve who stayed; he said, Lord, to whom shall we go"},
+  {"name": "The twelve", "is": "the ones who stayed when the others left"},
+  {"name": "Ignatius", "is": "a bishop, eighty years later, who called the bread the flesh of our Saviour"},
+  {"name": "Justin", "is": "a Christian who by 155 wrote down what they did each Sunday"}
+ ],
+ "lost": [
+  {"line": "Four times.", "why": "I had to guess it meant the chewing word is used four times. It went by fast."},
+  {"line": "Eighty years later, Bishop Ignatius called their bread", "why": "Whose bread? I took it as the Christians' communion bread, but the video never says the word communion."}
+ ],
+ "left": [
+  {"q": "If Jesus spoke to them, did he use the chewing word himself, or is that just John's choice in Greek?", "after": "Here his plain word \"eat\" turns into the rough word for chewing."},
+  {"q": "How is it his flesh if it is still bread? What did he actually mean?", "after": "He meant it."},
+  {"q": "Did all the early Christians think this, or just these two men?", "after": "Justin wrote that they receive it \"not as common bread.\""},
+  {"q": "Did the whole crowd leave, or many of them? It says both.", "after": "One word would've kept that whole crowd from walking out"}
+ ],
+ "unknown": [],
+ "repeat": "One word would have kept that whole crowd from walking out, symbol, and Jesus wouldn't say it.",
+ "repeat_anchor": "One word would've kept that whole crowd from walking out",
+ "swipe": ""
+}

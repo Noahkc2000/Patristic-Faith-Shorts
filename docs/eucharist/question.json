@@ -1,0 +1,19 @@
+{
+ "video": "eucharist",
+ "ask": "JESUS LET THEM LEAVE. WHY?",
+ "hook": "The crowd walked out on Jesus. He didn't stop them.",
+ "door": "motive",
+ "form": "claim",
+ "guess": "They misunderstood Him. He only meant a symbol, and they were too stubborn to listen.",
+ "crack": "The verse card JOHN 6:51 (ESV) at about 8 s: \"The bread that I will give for the life of the world is my flesh.\" His own words on screen, and by 22 s the crowd waits for Him to say \"symbol\" and He does not.",
+ "steps": [
+  "What did He say that made them argue? (The bread He will give is His flesh, John 6:51-52: about 8 to 17 s.)",
+  "Did He soften it when they argued? (No. He said it harder: \"unless you eat\", then the rough word for chewing, four times, then \"true food\", John 6:53-58: about 17 to 45 s.)",
+  "Who stayed, and why? (The twelve. Peter does not say he understands; he says there is nowhere else to go, John 6:67-68: about 45 to 58 s.)",
+  "How did the first Christians take His words? (Ignatius, about AD 110: \"the flesh of our Saviour\". Justin, about 155: \"not as common bread\": about 65 to 87 s.)"
+ ],
+ "last": "He wouldn't say it. He meant it.",
+ "loop_tail": "\"He meant it.\" runs into line 1: \"The crowd walked out on Jesus. He didn't stop them.\"",
+ "length": "about 94 s (an estimate at 155 words a minute; no voice is recorded yet)",
+ "stake": "Almost every Christian takes this bread. If He meant a symbol, it is a reminder. If He meant it, it is the thing He said has life in it, and the crowd that left walked away from that."
+}

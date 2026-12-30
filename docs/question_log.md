@@ -12,3 +12,4 @@ One row per video, in upload order. Written by `python tools/qa_question.py <vid
 | 2026-12-26 | sin | clash | spoken | WHERE DID SIN COME FROM? |
 | 2026-12-28 | faith | really | claim | WHY ISN'T FAITH ALONE ENOUGH? |
 | 2026-12-29 | faith2 (replaces faith) | really | claim | WHY ISN'T FAITH ALONE ENOUGH? |
+| 2026-12-30 | eucharist | motive | claim | JESUS LET THEM LEAVE. WHY? |
