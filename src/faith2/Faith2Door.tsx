@@ -32,7 +32,7 @@ const PUSH = [0.6, 1.5, -6, 1, 0.6, -0.8, -0.9, -30];
 /** his open hand: it begs, comes up into the gap when the door moves, is pulled back at the second shove, and sinks to his chest. [second, x, y, roll] */
 const FAR_KEYS: number[][] = [[0, -150, -345, -150], [0.2, -150, -345, -150], [0.55, -132, -392, -150], [1.3, -126, -380, -150], [2.1, -56, -278, -150]];
 const farAt = (t: number, K: number[][] = FAR_KEYS): number[] => { let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], u = sm(a[0], b[0], t); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u)]; };
-const Opening: NewShot = ({t, open = 2}) => {
+const Opening: React.FC<{t: number; open?: 1 | 2 | 3; bare?: boolean}> = ({t, open = 2, bare = false}) => {
   const pop = 0.55 + 0.45 * c01((t * 30) / 5);
   if (open === 1) return <FaithOpenShots t={warp([[0, 0], [S.B01b - 1 / 30, OC[2] - 1 / 60]], t)} version={1} />;
   if (open === 3) { const T0 = atO('well', 55.9) + 0.5; return <AbsoluteFill><Shot20 t={warp([[0, T0], [OPEN_SHUT, DOOR_SHUT], [S.B01b, DOOR_SHUT + (S.B01b - OPEN_SHUT)]], t)} /><OpenHeadline pop={pop} /></AbsoluteFill>; }
@@ -40,10 +40,12 @@ const Opening: NewShot = ({t, open = 2}) => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{filter: 'brightness(1.22)'}}><Shot19 t={t + 40} o={{open: op, up: 1 - sm(1.3, 2.0, t), lit: 1 - 0.55 * sw, sad: 40 + 1.35, alarm: 40 + 0.2, mx: lerp(lerp(-0.12, -0.05, sm(0.3, 0.9, t)), 0.03, sm(1.2, 2.0, t)), cy: 890, far: farAt(t), push: [...PUSH.slice(0, 7), -6 - 12 * (Math.sin(Math.PI * sm(0.05, 0.4, t)) + Math.sin(Math.PI * sm(1.0, 1.45, t)) + sm(2.25, 2.5, t)), -46 * (Math.sin(Math.PI * sm(0.05, 0.4, t)) + Math.sin(Math.PI * sm(1.0, 1.45, t)) + sm(2.25, 2.5, t))], near: [72, -322, -4, -352]}} /></AbsoluteFill>
-      <OpenHeadline pop={pop} />
+      {!bare && <OpenHeadline pop={pop} />}
     </AbsoluteFill>
   );
 };
+/** the opening's picture for the thumbnail: `bare` leaves the video's own headline out */
+export {Opening as DoorOpening};
 
 /** B24e: nearer to the fed man. The picture is the first cut's own (the bread is in his hands); the camera goes to him and the light from above comes down */
 const FedMan: NewShot = ({t}) => {

@@ -74,6 +74,14 @@ The first cut's thumbnail still fits: `out/faith/thumb/faith_thumb.png` (words: 
 cross; the picture is the page with her thumb over one word, which is the second shot of this version).
 If no thumbnail is uploaded, tap a cover frame from the Bible page, about 0:03 to 0:04.
 
+Three more options drawn on 2026-12-29 (the owner asked for one that says "Faith alone?" or the like). Drawn fresh from the
+video's own scenes at 2160 x 3840 (`src/faith2/Faith2Thumb.tsx`, composition `Faith2Thumb`, frames 0 to 2), in `out/faith2/thumb/`:
+1. **IS FAITH ENOUGH?** the hungry man at the closing door (`faith2_thumb_b.png`). Check: no FAIL. Claude's pick: a big face, a
+   question anyone gets, and the video opens on this same man.
+2. **WHO ADDED ALONE?** Luther with the pen (`faith2_thumb_a.png`). Check: PASS, with a warning that the phone's menu dots sit on the last letters.
+3. **FAITH ALONE?** the same picture as 1 with the owner's own words (`faith2_thumb_c.png`). Check: FAIL K2, the words repeat the title.
+The owner picks. Nobody has measured which is tapped more; the swipe feed shows no thumbnail at all.
+
 ## Upload checklist (the owner ticks these himself; docs/channel/UPLOAD_CHECKLIST.md)
 - [ ] Audience: **No, it's not made for kids**
 - [ ] Altered or synthetic content: the music is written and played by a person (no AI score). The owner's own choice as on every video
