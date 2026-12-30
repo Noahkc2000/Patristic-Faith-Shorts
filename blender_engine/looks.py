@@ -175,36 +175,43 @@ LOOKS.update({
 
 # Six heads on purpose different (shape, nose, brows, eyes, hair): pass one as Human(look="studio_b", head2=HEADS2[...]).
 HEADS2 = {
-    # square, wide jaw, an older man: big nose, low thick brows, a grey moustache
+    # (2026-12-30, "one face six times": each person now has their OWN eyes (size, how far apart, how open they rest,
+    # the slant), their own nose (button, broad with wings, long and slim) and their own resting mouth.)
+    # square, wide jaw, an older man: a big nose, low thick brows, smaller calm eyes, a grey moustache
+    # (2026-12-30: drooped lids, down-slanted eyes and a flat mouth read "tired"; a hard square jaw read "a block".)
     "pilot": dict(skin="#DCA686", iris="#3F6C9E", brow="#5A4A3E", hair=("side_part", "#6E6660"), stache="#6E6660",
-                  shape=dict(a=0.099, face_n=3.0, jaw_n=3.1, c_low=0.118, nose_h=0.032, nose_sx=0.0155, brow_h=0.013,
-                             brow_z=0.031, brow_arch=0.9, Re=0.030, ex=0.036, mw=0.031, eye_tilt=0.0, ear=1.15, iris_deg=21.0, lid_arch=32.0,
+                  shape=dict(a=0.098, face_n=2.8, jaw_n=2.85, c_low=0.118, nose_h=0.032, nose_sx=0.0155, brow_h=0.013,
+                             brow_z=0.031, brow_arch=0.9, Re=0.0305, ex=0.0355, mw=0.031, eye_tilt=0.0, ear=1.15,
+                             iris_deg=21.0, lid_arch=32.0, lid_up=1.5, rest_smile=0.68, nose_wing=0.8, nose_sz_up=0.02,
                              chin=0.016)),
-    # round, short chin, a young man: small nose, strong brows
-    "engineer": dict(skin="#D9A07A", iris="#3E2A1A", brow="#1A1614", hair=("crop", "#1F1A17"), hardhat="#C98A00",
+    # round, short chin, a young man: a small nose, strong straight brows, wide-set open eyes
+    "engineer": dict(skin="#D9A07A", iris="#3E2A1A", brow="#1A1614", hair=("crop", "#1F1A17"), hardhat="#D9B400",
                      shape=dict(a=0.104, face_n=2.5, jaw_n=2.4, c_low=0.112, nose_h=0.024, nose_sx=0.0135, brow_h=0.0125,
-                                brow_arch=0.45, Re=0.031, ex=0.039, mw=0.027, eye_tilt=0.0, iris_deg=25.0)),
-    # heart: wide brow, narrow chin; high arched brows, eyes that tilt up
+                                brow_arch=0.45, Re=0.032, ex=0.040, mw=0.028, eye_tilt=0.0, iris_deg=25.0, lid_up=1.0,
+                                rest_smile=0.72)),
+    # heart: wide brow, soft narrow chin; high arched brows, almond eyes that tilt up, full lips
     "doctor": dict(skin="#8E5C3E", iris="#3A2416", brow="#17120F", hair=("topknot", "#1A1411"), female=True,
                    shape=dict(a=0.099, face_n=2.7, jaw_n=2.5, jaw_taper=0.13, c_low=0.119, nose_h=0.022, nose_sx=0.0145,
-                              lip_up=0.0042, lip_low=0.0055, lip_tint=0.6, brow_h=0.0085, brow_arch=1.5, brow_z=0.035,
-                              mw=0.030, eye_tilt=0.0, iris_deg=24.0, lid_arch=40.0)),
-    # small and round, the youngest: big eyes, tiny nose
+                              lip_up=0.0046, lip_low=0.006, lip_tint=0.62, brow_h=0.0085, brow_arch=1.5, brow_z=0.035,
+                              mw=0.030, eye_tilt=5.0, iris_deg=24.0, lid_arch=42.0, lid_up=-1.0, nose_wing=0.75,
+                              rest_smile=0.6)),
+    # small and round, the youngest: the biggest eyes, a tiny nose, a small smiling mouth
     "student": dict(skin="#E8BB9A", iris="#4A3020", brow="#1C1512", hair=("bob", "#1C1614"), female=True,
                     shape=dict(a=0.099, face_n=2.6, jaw_n=2.5, c_low=0.109, nose_h=0.018, nose_sx=0.010, brow_h=0.0075,
-                               mw=0.022, lip_tint=0.6, Re=0.031, ex=0.036, eye_tilt=0.0, iris_deg=26.0, lid_arch=40.0,
-                               brow_arch=1.3)),
-    # long: a tall face and a strong jaw; broad nose, thick brows
+                               mw=0.022, lip_tint=0.6, Re=0.0335, ex=0.0365, eye_tilt=2.0, iris_deg=26.0, lid_arch=40.0,
+                               brow_arch=1.3, rest_smile=0.8)),
+    # long: a tall face and a strong jaw; a broad nose with wings, thick brows, steady eyes
     "diver": dict(skin="#7A4B32", iris="#4A2E1C", brow="#120E0C", hair=("fade", "#15110F"), scale_k=1.12, divemask="#1E88E5",
-                  shape=dict(a=0.096, c_top=0.114, face_n=3.0, jaw_n=3.1, c_low=0.134, nose_h=0.030, nose_sx=0.0185,
-                             brow_h=0.014, brow_arch=0.6, iris_deg=22.0, lip_up=0.004, lip_low=0.005, lip_tint=0.4, Re=0.030,
-                             ex=0.036, mw=0.032, eye_tilt=0.0, ear=1.1, zm=-0.082, zn=-0.05)),
-    # narrow oval, a woman in her forties: a longer slim nose, round glasses
+                  shape=dict(a=0.096, c_top=0.114, face_n=2.75, jaw_n=2.9, c_low=0.134, nose_h=0.028, nose_sx=0.0165,
+                             brow_h=0.014, brow_arch=0.6, iris_deg=23.0, lip_up=0.004, lip_low=0.0052, lip_tint=0.4, Re=0.0315,
+                             ex=0.0375, mw=0.032, eye_tilt=0.0, ear=1.1, zm=-0.082, zn=-0.05, nose_wing=1.0, lid_arch=34.0,
+                             rest_smile=0.55, muzzle=0.0025, cheek=0.0045)),
+    # narrow oval, a woman in her forties: a longer slim nose, gentle eyes behind round glasses, freckles
     "teacher": dict(skin="#DFAA86", iris="#5C6B3A", brow="#6A4528", hair=("long", "#7A4A2A"), female=True,
                     glasses="#3A2A22",
                     shape=dict(a=0.091, face_n=2.7, jaw_n=2.5, jaw_taper=0.12, c_low=0.127, nose_h=0.028, nose_sx=0.011,
-                               brow_h=0.008, brow_arch=1.2, lip_tint=0.6, Re=0.029, ex=0.034, mw=0.024, eye_tilt=0.0, zm=-0.079, iris_deg=22.0,
-                               nose_sz_up=0.02)),
+                               brow_h=0.008, brow_arch=1.2, lip_tint=0.6, Re=0.029, ex=0.034, mw=0.024, eye_tilt=-3.0,
+                               zm=-0.079, iris_deg=22.0, nose_sz_up=0.02, freckles=0.85, rest_smile=0.66)),
 }
 
 

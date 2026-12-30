@@ -52,8 +52,16 @@ BODY_POSE = dict(Pilot="hands_hips", Engineer="idle_b", Doctor="hand_chest", Stu
 HIPS2 = {"upperarm": (0.66, -0.2, -0.7), "lowerarm": (-0.5, 0.2, -0.52), "hand": (-0.55, 0.55, -0.6), "curl": 0.3,
          "spread": 0.2}                                    # hands on the hips with the fingers in FRONT, in view
 STRAPS = {"upperarm": (0.2, 0.14, -1), "lowerarm": (-0.2, 0.62, 0.74), "hand": (-0.12, 0.3, 0.94), "curl": 0.95}
-BODY_POSE2 = dict(Pilot=("wave", 1.0), Engineer=("point_forward", -1.0), Doctor=(HIPS2, 0.0), Student=(STRAPS, 1.0),
-                  Diver=("easy", -1.0), Teacher=("think", 1.0))      # (pose, which leg carries the weight)
+_EASY_R = {"upperarm_r": (0.15, -0.02, -1), "lowerarm_r": (0.04, 0.34, -1), "hand_r": (0.0, 0.42, -1), "curl_r": 0.5}
+# a wave with the elbow bent, the hand beside the head (a straight raised arm read "long and thin")
+WAVE2 = {"upperarm": (0.15, -0.02, -1), "lowerarm": (0.04, 0.34, -1), "hand": (0.0, 0.42, -1), "curl": 0.5,
+         "upperarm_r": (0.93, 0.12, -0.3), "lowerarm_r": (0.3, 0.22, 1), "hand_r": (0.12, 0.1, 1), "curl_r": 0.05,
+         "spread_r": 0.8, "head": [("Y", -3)]}
+HIP1 = dict(HIPS2, **_EASY_R)                              # one hand on the hip, the other arm easy
+# (2026-12-30: pointing at the lens was "a lump" from the front, the hand at the chin was unclear. Every pose
+# now reads from the front as an outline.)
+BODY_POSE2 = dict(Pilot=(WAVE2, 1.0), Engineer=("present", -1.0), Doctor=(HIPS2, 0.0), Student=(STRAPS, 1.0),
+                  Diver=(HIP1, -1.0), Teacher=("hand_chest", 1.0))      # (pose, which leg carries the weight)
 
 
 def one(person, look, exprs, preset, out, az, body=False, res=(720, 900)):
@@ -70,6 +78,7 @@ def one(person, look, exprs, preset, out, az, body=False, res=(720, 900)):
             kw["head2"] = LK.HEADS2[person["name"].lower()]
             kw["skin"] = kw["head2"]["skin"]
             kw["muscle"] = min(kw["muscle"], 0.44)      # the big head wants a lighter torso under it
+            kw["height"] = min(kw["height"], 0.55)      # (a very tall body under it read "a giant")
     t0 = time.time()
     h = Human(**kw)
     for i, e in enumerate(exprs, start=1):
@@ -98,7 +107,9 @@ def one(person, look, exprs, preset, out, az, body=False, res=(720, 900)):
     rig.bake(1, len(exprs))
     bpy.context.scene.frame_set(1)
     bpy.context.view_layer.update()
-    h.look(1, tuple(rig.cam_ob.matrix_world.translation), frames=1)
+    cam = Vector(rig.cam_ob.matrix_world.translation)
+    for i, e in enumerate(exprs, start=1):               # eyes on the lens; thinking looks up and aside
+        h.look(i, tuple(cam + (Vector((0.3, 0.0, 0.17)) if e in ("think", "thinking") else Vector((0, 0, 0)))), frames=1)
     core.set_render(preset)
     if h.h2 is not None:                                    # light skin and pale clothes washed into the backdrop
         bpy.context.scene.view_settings.exposure -= 0.2

@@ -371,3 +371,79 @@ What every reviewer still says about all three, most serious first (the honest l
 
 Honest limit of the method: the reviewers are fresh but all of one kind, and their answers within a direction were
 close to each other. Read the result as "one careful stranger, asked several times", not as a survey.
+
+## 15. Round 6 (2026-12-30): the weak points from section 14, worked on
+
+The owner: "fix what you said was weakest point." Worked on direction B; the head code is shared, so A and C got
+every change too. `human.py` was not touched. `looks.CHANNEL_LOOK` stays `None`: the owner has not picked.
+
+### What changed
+
+| Fault (section 14) | Cause found | Change |
+|---|---|---|
+| Scared reads as worried | the upper lid opened only 2.5 degrees more than calm; the mouth was a flat lens | the IRIS shrinks to 0.8 inside a wide white eye (`eye_mat` node `iris_k`), brows high and pinched, the jaw drops, both rows of teeth show, and the chin goes down with the mouth (new key `chin_dn`) |
+| Smile is in the mouth only | no part of the face rose under the eye | new key `cheek_up`: the SKIN rises over the bottom of the eye in a gentle curve; a small low cheek swell in the smile key |
+| One face six times | one set of eye, nose and mouth numbers | each head in `looks.HEADS2` has its own eye size, spacing and slant, lid height, resting mouth (`rest_smile`), nose (`nose_wing`), and the teacher has freckles |
+| The diver: smudge round the mouth, box for a mask | deep skin had the same sheen as light skin; one flat window | deep skin is rougher with a softer highlight; the mask has two windows, a glint, a nose pocket and a snorkel |
+| The site worker's hat: a pale bowl | orange washes to peach under the top light (PBR Neutral) | a pure yellow `#D9B400`, worn pushed back 5 degrees, three moulded ribs, a peak |
+| Bodies: straps to nowhere, lump of a pointing hand | | a backpack on the straps; new poses (a bent-elbow wave, an open presenting hand, one hand on the hip) |
+| Shock, thinking, relief never drawn | | all three are in `FACES` and rendered (`out/htf_people/review/studio_b_part5.jpg`) |
+
+### Lessons (each cost a render or more)
+
+1. **Fear is in the iris, not the lid.** A wider lid alone reads "worried". A smaller iris with white all round reads
+   "scared" at phone size.
+2. **What covers the eye must be the skin itself.** A separate cheek shell never takes light like the skin: on deep
+   skin it showed as a disc. A shape key on the head mesh does not.
+3. **Cut shells along a plane, never by deleting vertices.** Deleted vertices leave a stair-step edge and white
+   slivers under the eye (`_sphere(cuts=...)`, `bmesh.ops.bisect_plane`).
+4. **A raised cheek needs a curve.** A straight line through the iris reads "sliced, sly". The arch sits 11 degrees
+   below the eye's centre and falls away to the sides (30 per metre squared).
+5. **A mouth cannot open further than the chin goes.** The jaw key moves the chin 40 % of the lip's way. A wide jaw
+   put the mouth "on the edge of the chin"; a full chin drop hung "like a pear". Jaw 0.62 with `chin_dn` 0.45, broad.
+6. **A shape key sized in millimetres breaks on a small mouth.** `oo` pulled every mouth in by 9 mm: a small mouth
+   shut to a V. It now pulls by a third of that mouth's own width.
+7. **Top-lit orange washes to peach** under PBR Neutral; a pure yellow hue survives.
+8. **A dive mask needs two windows and a snorkel** or it is a VR headset.
+9. **Drooped lids, down-slanted eyes and a flat mouth make "tired"** (the pilot, 1 of 5 "appealing"). Lids up 1.5
+   degrees, level eyes, a small resting smile: 4 of 5.
+10. **Test a face change on the people it will hurt most** (small mouths, short chins) before the full render.
+    The chin drop was tested on the pilot and the student only and failed on three others.
+
+### Blind checks of the day on round 6 (fresh reviewers each time, one direction each)
+
+| Check | Pictures | Whole set | Creepy | Would watch | What they named first |
+|---|---|---|---|---|---|
+| 6th, B (5) + A (3) + C (3) | first full round-6 render | B appealing 5 of 5; A 3 of 3; C 3 of 3 | 0 | maybe 11 of 11 | smiling eyes "sliced, sly" (the cheek line was flat); scared mouth "a flat lens, a sticker" |
+| 7th, B (5) + A (3) + C (3) | softer cheek curve, tall scared mouth | B appealing 5 of 5; A 3 of 3; C 3 of 3 | 0 | maybe 11 of 11 | scared mouth "at the bottom of the face, swallows the chin"; the pilot "tired" (1 of 5 appealing) |
+| 8th, B (5) | chin drop 0.9, the pilot's eyes opened | B appealing 5 of 5 | 0 | maybe 5 of 5 | the chin "hangs like a pear and swallows the neck" (all five) |
+| **9th, B (5): the frozen pictures** | chin drop 0.45, broad | **B appealing 5 of 5** | **0** | maybe 5 of 5 | one face six times; bodies weaker than faces |
+
+By person in the 9th check, "appealing": nurse 5, student 5, pilot 4, teacher 4, diver 3, site worker 2 (the rest
+"neutral"; in section 14 the diver and the site worker had 0). The scared face is read "scared, worried" by three,
+"worried, alarmed" by one, "shocked, worried" by one. Thinking is read "doubtful, suspicious" and is called the
+clearest face. Relief is read "hopeful but nervous": the raised inner brows fight the smile (not fixed).
+Shock is read "surprised (mild)".
+
+A and C were rendered with the frozen code; their last blind check was the 7th (before the chin change, which is in
+the shared head code). B passes the owner's gate. **Nothing was changed after the 9th check.**
+The owner's sheet was rebuilt from these pictures: `out/htf_people/OWNER_SHEET_people_2027.jpg` (the round-5 sheet
+is kept beside it as `OWNER_SHEET_people_2027_round5.jpg`, the round-5 pictures in `studio_*_round5/`).
+
+Still said by every reviewer, most serious first (not fixed):
+
+1. One face six times. The numbers differ now, the kind of face does not: the same eye, mouth and brow SHAPES.
+2. Bodies are plain and stiff beside the heads: tube legs, no folds, one stance, shoes like clogs.
+3. Hair reads as moulded plastic. The pilot's fringe has a flat lump (two tries did not move it); lumps at the
+   women's partings.
+4. The big smile's lower lid still reads as a flat cut to some.
+5. Hands: the site worker's open hand "points at nothing"; the diver's hand lies on the thigh, not the hip; the
+   student's fists do not clearly grip the straps, which read as an open vest from the front.
+6. The pilot's tie shows in the whole-body picture and not in the close-up (the collar opens); his moustache does
+   not move with the mouth.
+7. The diver wears ordinary shoes. The snorkel stands away from the head.
+8. Light: pale skin, the yellow vest and white shoes wash out; weak shadows under the feet.
+9. No reviewer says a plain "yes, I would watch": all say "maybe, the story would have to hold me".
+
+Checks on the final code: old people render as before (`look=None`, largest difference 1 of 255), 
+`python tools/x3d_people_check.py --self-test` PASS, all four changed files parse.

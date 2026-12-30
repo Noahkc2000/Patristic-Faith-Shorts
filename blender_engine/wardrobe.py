@@ -468,8 +468,9 @@ def dress(h):
             sx = 1.0 if surf.sh[s][0] > 0 else -1.0
             x = nk[0] + sx * 0.105
             # down the chest, then out to the side and under the arm, where a backpack strap really goes
-            pts = [np.array([x + sx * 0.13, nk[1] + 0.0, sh_z - 0.225]), np.array([x + sx * 0.075, nk[1] - 0.3, sh_z - 0.205]),
-                   np.array([x + sx * 0.02, nk[1] - 0.3, sh_z - 0.16]),
+            # (2026-12-30: the strap ended at the ribs, "straps with no bag". It now runs down to the waist.)
+            pts = [np.array([x + sx * 0.15, nk[1] + 0.02, sh_z - 0.33]), np.array([x + sx * 0.10, nk[1] - 0.3, sh_z - 0.31]),
+                   np.array([x + sx * 0.035, nk[1] - 0.3, sh_z - 0.24]), np.array([x + sx * 0.012, nk[1] - 0.3, sh_z - 0.16]),
                    np.array([x, nk[1] - 0.3, sh_z - 0.08]),
                    np.array([x, nk[1] - 0.12, sh_z + 0.02]),
                    np.array([x - sx * 0.004, nk[1] - 0.04, sh_z + 0.12]), np.array([x - sx * 0.004, nk[1] + 0.05, sh_z + 0.12]),
@@ -477,6 +478,28 @@ def dress(h):
                    np.array([x, nk[1] + 0.3, sh_z - 0.07]), np.array([x + sx * 0.01, nk[1] + 0.3, sh_z - 0.2])]
             made["straps"].append(strip(h, surf, f"Strap_{s}", pts, 0.036, sm, off=0.002, thick=0.006, mode="near",
                                         step=0.014, side_hint=(1, 0, 0)))
+    if "straps" in parts:                            # ... and there IS a bag: a soft pack on the back, seen past the
+        import bmesh                                 # shoulders and the waist from the front
+        from .human import _bone_parent
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co.x *= 0.37
+            v.co.y *= 0.17
+            v.co.z *= 0.40
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.06, segments=6, profile=0.5, affect="EDGES")
+        me = bpy.data.meshes.new(f"{h.name}_Pack")
+        bm.to_mesh(me)
+        bm.free()
+        me.shade_smooth()
+        pack = bpy.data.objects.new(f"{h.name}_Pack", me)
+        h.coll.objects.link(pack)
+        M.assign(pack, cloth("pack", "#33415C", rough=0.7))
+        back_y = float(surf.near(np.array([nk[0], nk[1] + 0.3, sh_z - 0.15]))[0][1])
+        pack.location = (float(nk[0]), back_y + 0.075, float(sh_z - 0.165))
+        pack["no_subdiv"] = 1
+        _bone_parent(pack, h.arm, "spine_03")
+        made["pack"] = pack
     if "suit_panels" in parts:
         # a wetsuit: coloured panels down the sides and along the arms, thick seams, in the neoprene itself
         paint_bands(shirt, [("Z", sh_z - 0.075, 0.034), ("Z", sh_z - 0.118, 0.012)], "#1E88E5")

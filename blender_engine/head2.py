@@ -25,6 +25,8 @@ DEFAULT = dict(
     zn=-0.046, nose_h=0.026, nose_sx=0.013, nose_sz_up=0.016, nose_sz_low=0.008,
     zm=-0.076, mw=0.027, lip_up=0.003, lip_low=0.004, lip_tint=0.45, lip_line=1.0,
     brow_h=0.011, brow_arch=1.0, brow_z=0.032, ear=1.0,
+    # a face of their own (2026-12-30): how open the eyes rest, how much they smile at rest, the nose's wings
+    lid_up=0.0, lid_low=0.0, rest_smile=0.62, nose_wing=0.0, freckles=0.0,
 )
 
 
@@ -48,8 +50,9 @@ def _inp(b, *names):
     raise KeyError(names)
 
 
-def skin_mat(name, tone_hex):
-    """Soft matt living skin: colour = tone x the painted 'tint' (blush, lips), short warm scatter, no gloss coat."""
+def skin_mat(name, tone_hex, freckles=0.0):
+    """Soft matt living skin: colour = tone x the painted 'tint' (blush, lips), short warm scatter, no gloss coat.
+    freckles > 0: small soft dots where the head's 'frk' paint says (cheeks and the bridge of the nose)."""
     m, nt, b = _mat(name)
     at = nt.nodes.new("ShaderNodeAttribute")
     at.attribute_name = "tint"
@@ -59,10 +62,50 @@ def skin_mat(name, tone_hex):
     mx.inputs[0].default_value = 1.0
     mx.inputs[6].default_value = hex_lin(tone_hex)
     nt.links.new(at.outputs["Color"], mx.inputs[7])
+    if freckles > 0:
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        vo = nt.nodes.new("ShaderNodeTexVoronoi")
+        vo.inputs["Scale"].default_value = 310.0
+        nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+        dot = nt.nodes.new("ShaderNodeMapRange")                  # a dot at the middle of a cell
+        dot.interpolation_type = "SMOOTHSTEP"
+        dot.inputs[1].default_value, dot.inputs[2].default_value = 0.16, 0.30
+        dot.inputs[3].default_value, dot.inputs[4].default_value = 1.0, 0.0
+        nt.links.new(vo.outputs["Distance"], dot.inputs[0])
+        sep = nt.nodes.new("ShaderNodeSeparateColor")             # only some cells have one, each its own strength
+        nt.links.new(vo.outputs["Color"], sep.inputs[0])
+        some = nt.nodes.new("ShaderNodeMapRange")
+        some.inputs[1].default_value, some.inputs[2].default_value = 0.35, 0.75
+        nt.links.new(sep.outputs[0], some.inputs[0])
+        fk = nt.nodes.new("ShaderNodeAttribute")
+        fk.attribute_name = "frk"
+        m1 = nt.nodes.new("ShaderNodeMath")
+        m1.operation = "MULTIPLY"
+        nt.links.new(dot.outputs[0], m1.inputs[0])
+        nt.links.new(some.outputs[0], m1.inputs[1])
+        m2 = nt.nodes.new("ShaderNodeMath")
+        m2.operation = "MULTIPLY"
+        nt.links.new(m1.outputs[0], m2.inputs[0])
+        nt.links.new(fk.outputs["Fac"], m2.inputs[1])
+        m3 = nt.nodes.new("ShaderNodeMath")
+        m3.operation = "MULTIPLY"
+        m3.inputs[1].default_value = float(freckles)
+        nt.links.new(m2.outputs[0], m3.inputs[0])
+        fx = nt.nodes.new("ShaderNodeMix")
+        fx.data_type = "RGBA"
+        fx.blend_type = "MULTIPLY"
+        fx.inputs[7].default_value = (0.62, 0.42, 0.34, 1.0)
+        nt.links.new(m3.outputs[0], fx.inputs[0])
+        nt.links.new(mx.outputs[2], fx.inputs[6])
+        mx = fx
     nt.links.new(mx.outputs[2], _inp(b, "Base Color"))
-    _inp(b, "Roughness").default_value = 0.66
+    # deep skin: a softer, broader highlight. With the same sheen as light skin every small swell of the face showed
+    # as a patch of light and dark ("smudgy shading round the nose and mouth": the diver, 2026-12-30).
+    hx = tone_hex.lstrip("#")
+    deep = min(1.0, max(0.0, (0.62 - sum(int(hx[i:i + 2], 16) for i in (0, 2, 4)) / 765) / 0.3))
+    _inp(b, "Roughness").default_value = 0.66 + 0.16 * deep
     if "Specular IOR Level" in b.inputs:
-        b.inputs["Specular IOR Level"].default_value = 0.3
+        b.inputs["Specular IOR Level"].default_value = 0.3 - 0.17 * deep
     _inp(b, "Subsurface Weight").default_value = 0.3
     _inp(b, "Subsurface Radius").default_value = (1.0, 0.35, 0.2)
     _inp(b, "Subsurface Scale").default_value = 0.006
@@ -98,6 +141,24 @@ def eye_mat(name, iris_hex, iris_deg, pupil_deg):
     mp = nt.nodes.new("ShaderNodeMapRange")
     mp.inputs[1].default_value, mp.inputs[2].default_value = -1.0, 1.0
     nt.links.new(dot.outputs["Value"], mp.inputs[0])
+    # the iris can SHRINK (fear: a small iris in a wide white eye). The value node "iris_k" is 1 at the designed
+    # size and 1 / s**2 for an iris s times as wide; at 1 the picture is exactly what it was.
+    kv = nt.nodes.new("ShaderNodeValue")
+    kv.name = kv.label = "iris_k"
+    kv.outputs[0].default_value = 1.0
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(mp.outputs[0], inv.inputs[1])
+    mk = nt.nodes.new("ShaderNodeMath")
+    mk.operation = "MULTIPLY"
+    nt.links.new(inv.outputs[0], mk.inputs[0])
+    nt.links.new(kv.outputs[0], mk.inputs[1])
+    mp = nt.nodes.new("ShaderNodeMath")
+    mp.operation = "SUBTRACT"
+    mp.use_clamp = True
+    mp.inputs[0].default_value = 1.0
+    nt.links.new(mk.outputs[0], mp.inputs[1])
     fi = (math.cos(math.radians(iris_deg)) + 1) / 2
     fp = (math.cos(math.radians(pupil_deg)) + 1) / 2
     ic = np.array(hex_lin(iris_hex)[:3])
@@ -218,9 +279,16 @@ def _fix_normals(ob):
     bm.free()
 
 
-def _sphere(name, r, coll, seg=40, rings=20, keep=None, scale=(1, 1, 1)):
+def _sphere(name, r, coll, seg=40, rings=20, keep=None, scale=(1, 1, 1), cuts=None):
+    """cuts = [((nx, ny, nz), k, side)]: cut exactly along the plane n . p + k = 0 and keep side +1 or -1 of it.
+    (Deleting whole vertices, `keep`, leaves a stair-step edge: white slivers showed past it under a smiling eye.)"""
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=r)
+    for n, k, side in (cuts or []):
+        n = Vector(n)
+        ln = n.length
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-7, plane_co=n * (-k / (ln * ln)),
+                               plane_no=n / ln, clear_inner=(side > 0), clear_outer=(side < 0))
     if keep is not None:
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if not keep(v.co)], context="VERTS")
     for v in bm.verts:
@@ -260,7 +328,7 @@ class Head2:
         self.root = bpy.data.objects.new(f"{name}_HeadRoot", None)
         coll.objects.link(self.root)
         self.keyed = {}                                   # shape-key name -> [objects that carry it]
-        self.skin = skin_mat(f"{name}_skin2", skin)
+        self.skin = skin_mat(f"{name}_skin2", skin, freckles=p.freckles)
         self._head()
         self._mouth_inside()
         self._eyes(iris)
@@ -414,6 +482,12 @@ class Head2:
         rot[:, 1] = rel[:, 1] * math.cos(beta) - rel[:, 2] * math.sin(beta)
         rot[:, 2] = rel[:, 1] * math.sin(beta) + rel[:, 2] * math.cos(beta)
         _key(ob, "jaw", V + wj[:, None] * (rot - rel))
+        # the chin goes down with a wide-open mouth. (The jaw key moves the chin only 40 % of the lip's way, so a
+        # scream "sat at the very bottom of the face and swallowed the chin": eleven reviewers, 2026-12-30.)
+        chn = np.zeros_like(V)
+        # broad and small: narrow and 11 mm deep it hung "like a pear and swallowed the neck" (five reviewers)
+        chn[:, 2] = -0.012 * _ss((p.zm - 0.006 - Zv) / 0.024) * F * np.clip(1 - (np.abs(u) / 4.5) ** 2, 0, 1)
+        _key(ob, "chin_dn", V + chn)
 
         au = np.abs(u)
         sgn = np.sign(Xv)
@@ -432,10 +506,13 @@ class Head2:
             D[:, 2] = dz * side * f
             return D
 
-        sm = field(dx=0.006, dy=0.004, dz=0.0065)                          # corners up, out and back round the face
+        sm = field(dx=0.0075, dy=0.0045, dz=0.0082)                        # corners up, out and back round the face
         for s in (-1, 1):
-            ck = np.exp(-0.5 * ((Xv - s * 0.05) / 0.024) ** 2 - 0.5 * ((Zv - (p.zm + 0.04)) / 0.022) ** 2) * F
-            sm += ck[:, None] * np.array([s * 0.002, -0.004, 0.005])
+            ck = np.exp(-0.5 * ((Xv - s * 0.052) / 0.021) ** 2 - 0.5 * ((Zv - (p.zm + 0.024)) / 0.0135) ** 2) * F
+            # the cheeks lift and round, but the skin round the EYE stays put: moved, it swallowed the eye from
+            # below and the smile had two slits for eyes (test of 2026-12-30). The eye's own cheek shell does that.
+            # (A fade cut into a big bulge left a hard line across the face: the bulge itself is small and low.)
+            sm += ck[:, None] * np.array([s * 0.003, -0.0055, 0.006])
         _key(ob, "smile", V + sm)
         up = np.zeros_like(V)
         up[:, 2] = 0.004 * inside * near(0.006) * (1 - B)
@@ -445,10 +522,31 @@ class Head2:
         _key(ob, "lip_dn", V + dn)
         _key(ob, "wide", V + field(dx=0.006, dy=0.003))
         _key(ob, "frown", V + field(dz=-0.006))
-        oo = field(dx=-0.009, dy=-0.002)
+        oo = field(dx=-0.33 * xc, dy=-0.002)                                # a third of THIS mouth (a fixed 9 mm shut a
+                                                                             # small mouth to a V)
         oo[:, 1] -= 0.004 * inside * near(0.01)
         _key(ob, "oo", V + oo)
-        self.keyed = {k: [ob] for k in ("jaw", "smile", "lip_up", "lip_dn", "wide", "frown", "oo")}
+        # "cheek_up" (2026-12-30): in a real smile the cheek and lower lid push UP over the bottom of the eye. Here the
+        # SKIN itself does it: under an arch it comes forward to lie just in front of the eyeball, flush with the
+        # face at the socket's edge. (A separate shell did this before; on deep skin it showed as a disc under the
+        # eye, because a second surface never takes the light exactly as the skin beside it.)
+        cu = np.zeros_like(V)
+        for s in (-1, 1):
+            cy = self.surf_y(s * p.ex, p.ez) + p.Re * p.eye_in
+            dx, dz = Xv - s * p.ex, Zv - p.ez
+            r2 = dx ** 2 + dz ** 2
+            yb = cy - np.sqrt(np.clip(p.Re ** 2 - r2, 0, None))            # the front of the eyeball
+            need = np.clip(Yv - (yb - 0.0012), 0, None) * (r2 < (p.Re * 0.999) ** 2) * F
+            arch = -p.Re * math.sin(math.radians(11.0)) - 30.0 * dx ** 2      # a gentle curve low on the iris (4 deg and 17: a
+            #                                                           flat line through the iris, "sliced, sly")
+            # Below the arch the cheek stays forward and melts into the face over 34 mm. (Skin that only hugged the
+            # eyeball curved back in at the socket's lower edge: a pouch with a shadow under it, "eye bags".)
+            ra2 = dx ** 2 + arch ** 2
+            d0 = np.clip(p.Re * p.eye_in - np.sqrt(np.clip(p.Re ** 2 - ra2, 0, None)), None, 0) * -1.0 * (ra2 < p.Re ** 2)
+            swell = (d0 + 0.0012 * (d0 > 0)) * (1 - _ss((arch - dz) / 0.034)) * _ss((p.Re * 1.25 - np.abs(dx)) / 0.012) * F
+            cu[:, 1] -= np.maximum(need, swell) * _ss((arch - dz) / 0.0035)
+        _key(ob, "cheek_up", V + cu)
+        self.keyed = {k: [ob] for k in ("jaw", "smile", "lip_up", "lip_dn", "wide", "frown", "oo", "cheek_up", "chin_dn")}
         # ---- paint: blush, warm nose, lips
         tint = np.ones((len(V), 3))
         hx = self.skin_hex.lstrip("#")
@@ -476,6 +574,11 @@ class Head2:
         tint *= 1 - (line * p.lip_line)[:, None] * np.array([0.6, 0.74, 0.74])
         ca = ob.data.color_attributes.new("tint", "FLOAT_COLOR", "POINT")
         ca.data.foreach_set("color", np.c_[tint, np.ones(len(V))].astype(np.float32).ravel())
+        if p.freckles > 0:                                                   # where freckles live: cheeks, nose bridge
+            fz = p.ez - 0.026
+            fr = np.exp(-0.5 * (Xv / 0.052) ** 2 - 0.5 * ((Zv - fz) / 0.0105) ** 2) * F
+            fa = ob.data.attributes.new("frk", "FLOAT", "POINT")
+            fa.data.foreach_set("value", np.clip(fr * 1.25, 0, 1).astype(np.float32))
         ob.data.materials.append(self.skin)
         ob.data.materials.append(flat_mat(f"{self.name}_mouth", (0.30, 0.07, 0.08), rough=0.6, emit=0.18))
         for pl in ob.data.polygons:
@@ -539,7 +642,7 @@ class Head2:
     def _eyes(self, iris_hex):
         p = self.p
         self.eyes, self.lids_up, self.lids_low, self.eye_c, self.lids_cheek = [], [], [], [], []
-        em = eye_mat(f"{self.name}_eye2", iris_hex, p.iris, p.pupil)
+        em = self.eye_m = eye_mat(f"{self.name}_eye2", iris_hex, p.iris, p.pupil)
         lash = tuple(np.array(hex_lin(self.brow_hex)[:3]) * 0.35)
         band = 0.0046 if self.female else 0.0036
         cap = p.Re * math.sqrt(max(0.05, 1 - p.eye_in ** 2))
@@ -552,11 +655,12 @@ class Head2:
         rim_l = (-math.sin(tl), math.cos(tl), -Rl * math.sin(tl))             # keep -y*s + z*c - Rl*s < 0
         lm_up = lid_mat(f"{self.name}_lidU", self.skin_hex, lash, band, True, half_w=cap * 1.8, rim=rim_u)
         lm_lo = lid_mat(f"{self.name}_lidL", self.skin_hex, lash, 0.0012, False, half_w=cap * 1.45, rim=rim_l)
-        tc = math.radians(57.0)                                               # a round arch, about the iris's own size
+        tc = math.radians(54.0)                                               # a round arch, a little wider than the iris
         rim_c = (math.sin(tc), math.cos(tc), math.sin(tc))                    # the cheek keeps the side BELOW this arch
         crease = tuple(np.array(hex_lin(self.skin_hex)[:3]) * 0.62)
         lm_ck = lid_mat(f"{self.name}_cheek", self.skin_hex, crease, 0.0009, False, half_w=cap * 1.45,
                         rim=(rim_c[0], rim_c[1], rim_c[2] * (Rl - 0.0001)))
+        xcut = [((1.0, 0.0, 0.0), cap * 1.04, 1), ((1.0, 0.0, 0.0), -cap * 1.04, -1)]      # no wider than the opening
         for s in (-1, 1):
             c = Vector((s * p.ex, self.surf_y(s * p.ex, p.ez) + p.Re * p.eye_in, p.ez))
             self.eye_c.append(c)
@@ -574,9 +678,8 @@ class Head2:
                 lid = _sphere(f"{self.name}_Lid{'U' if upper else 'D'}_{s}", Rl, self.coll, seg=48, rings=24,
                               # no wider than the eye opening: past it the shell came out through the skin at
                               # the outer corner as two specks (found with a green test render, 2026-12-30)
-                              keep=(lambda co: abs(co.x) < cap * 1.04 and co.y * rim_u[0] + co.z * rim_u[1] + rim_u[2] > -1e-5)
-                              if upper else
-                              (lambda co: abs(co.x) < cap * 1.04 and co.y * rim_l[0] + co.z * rim_l[1] + rim_l[2] < 1e-5))
+                              cuts=xcut + [((0.0, rim_u[0], rim_u[1]), rim_u[2], 1) if upper else
+                                           ((0.0, rim_l[0], rim_l[1]), rim_l[2], -1)])
                 so = lid.modifiers.new("Thick", "SOLIDIFY")
                 so.thickness = 0.0015
                 so.offset = -1.0
@@ -587,7 +690,7 @@ class Head2:
             # curves the bottom of the eye upward ("smiles that do not reach the eyes": five of five, 2026-12-30).
             Rc = Rl - 0.0001                                  # flush: a bigger shell stuck out under the eye as a pouch
             ck = _sphere(f"{self.name}_Cheek_{s}", Rc, self.coll, seg=48, rings=24,
-                         keep=lambda co: abs(co.x) < cap * 1.04 and co.y * rim_c[0] + co.z * rim_c[1] + rim_c[2] * Rc < 1e-5)
+                         cuts=xcut + [((0.0, rim_c[0], rim_c[1]), rim_c[2] * Rc, -1)])
             # it is lit like the flat cheek it stands for, not like a ball (a ball's underside went dark and the
             # raised cheek read as a pouch under the eye): its normals lean most of the way to straight ahead
             nn = []
@@ -724,6 +827,17 @@ class Head2:
         ca.data.foreach_set("color", col.astype(np.float32).ravel())
         tip.data.materials.append(self.skin)
         tip.parent = self.root
+        if p.nose_wing > 0:                                                  # a broader nose: two soft wings
+            for s in (-1, 1):
+                w = _sphere(f"{self.name}_NoseWing_{s}", 1.0, self.coll, seg=24, rings=12,
+                            scale=(0.0068 * p.nose_wing, 0.0075, 0.0058 * p.nose_wing))
+                x = s * 0.0088 * k
+                w.location = (x, self.surf_y(x, p.zn - 0.004) + 0.0035, p.zn - 0.0042)
+                cw = w.data.color_attributes.new("tint", "FLOAT_COLOR", "POINT")
+                cw.data.foreach_set("color", np.tile(np.array([warm[0] - sh * 0.5, warm[1] - sh * 0.5, warm[2] - sh * 0.5, 1.0],
+                                                              dtype=np.float32), len(w.data.vertices)))
+                w.data.materials.append(self.skin)
+                w.parent = self.root
 
     def _ears(self):
         p = self.p
@@ -748,8 +862,10 @@ class Head2:
         "crop": dict(pts=SCALP, whorl=(0.0, 0.62, 0.78), L=0.26, lock_w=0.024, lock_h=0.0042, vol=0.0022, edge=0.002),
         "quiff": dict(pts=SCALP, whorl=(0.22, -1.0, 0.36), L=0.22, lock_w=0.028, lock_h=0.006, vol=0.0045, front=0.016,
                       edge=0.003),
-        "side_part": dict(pts=SCALP, whorl=(0.62, -0.72, 0.62), L=0.22, lock_w=0.034, lock_h=0.0052, vol=0.004,
-                          front=0.006, edge=0.003),
+        # (2026-12-30: deep narrow locks stacked like scales on the short side, "cracks". Flatter, longer, and none
+        # right at the parting, where short ones made a knot.)
+        "side_part": dict(pts=SCALP, whorl=(0.62, -0.72, 0.62), L=0.30, lock_w=0.038, lock_h=0.0034, vol=0.0036,
+                          front=0.006, edge=0.003, whorl_gap=20.0),
         "curls": dict(pts=SCALP, whorl=(0.0, 0.2, 1.0), balls=0.0155, edge=0.0),
         # hair drawn back into a smooth round bun (a cluster of balls read as a blackberry)
         "topknot": dict(pts=SCALP, whorl=(0.0, -1.0, 0.42), L=0.22, lock_w=0.024, lock_h=0.0042, vol=0.0022, edge=0.002,
@@ -759,12 +875,12 @@ class Head2:
         # a side-parted bob to the chin (a fringe of short locks read as a helmet; locks from a crown as scales)
         "bob": dict(pts=[(0, 0.062), (24, 0.058), (42, 0.005), (54, -0.098), (180, -0.104)], whorl=(-0.32, -0.25, 1.0),
                     L=0.36, lock_w=0.026, lock_h=0.009, vol=0.007, edge=0.004, hang=-0.004, flare=-0.07, ears=False,
-                    sweep=-0.014, cap=0.008),
+                    sweep=-0.014, cap=0.008, whorl_gap=19.0),
         # very short coiled hair: one soft cap with a fine curl texture and a clean hairline, no separate locks
         "fade": dict(pts=SCALP, whorl=(0.0, 0.3, 1.0), locks=False, bumps=0.0026, curl=0.006, cap=0.0045),
         "long": dict(pts=[(0, 0.064), (22, 0.060), (40, 0.01), (52, -0.165), (180, -0.185)], whorl=(0.32, -0.25, 1.0),
                      L=0.42, lock_w=0.026, lock_h=0.009, vol=0.007, edge=0.008, hang=-0.004, flare=0.05, ears=False,
-                     sweep=0.016, cap=0.008),
+                     sweep=0.016, cap=0.008, whorl_gap=19.0),
     }
 
     def add_moustache(self, colour, size=1.0):
@@ -816,8 +932,10 @@ class Head2:
         """A site hard hat: a shell that follows THIS skull with a finger of air above it, a short brim all round
         and a longer peak in front. It covers the hairline, so no hair pokes through."""
         p = self.p
-        m = flat_mat(f"{self.name}_hat", colour, rough=0.5)
-        z0, gap = 0.043, 0.007
+        m = flat_mat(f"{self.name}_hat", colour, rough=0.45, coat=0.12)
+        # (2026-12-30: the rim sat at 0.043 and the peak dipped 15 mm: the brows went under it in a scared face.
+        # A smooth dome read "a plain bowl": a real hard hat has moulded ribs running front to back.)
+        z0, gap = 0.047, 0.007
         nlon, nth = 72, 18
         lons = -np.pi + 2 * np.pi * np.arange(nlon) / nlon
         th_rim = math.acos(z0 / p.c_top)
@@ -828,8 +946,12 @@ class Head2:
             S_ = np.stack([X[0], Y[0], Z[0]], axis=1)
             d = S_ / np.linalg.norm(S_, axis=1)[:, None]
             g = gap + 0.016 * math.cos(th[0] * 0.5 * math.pi / th_rim) ** 0.8    # a tall round crown
+            fade = math.sin(math.pi * min(1.0, k / nth * 1.08)) ** 0.5           # the ribs die away at the rim
             for i in range(nlon):
-                V.append(tuple(S_[i] + d[i] * g))
+                x = S_[i][0] + d[i][0] * g
+                rib = 0.0042 * math.exp(-(x / 0.0085) ** 2) + 0.0026 * (math.exp(-((x - 0.034) / 0.007) ** 2)
+                                                                       + math.exp(-((x + 0.034) / 0.007) ** 2))
+                V.append(tuple(S_[i] + d[i] * (g + rib * fade)))
         idx = lambda k, i: 1 + (k - 1) * nlon + i % nlon                        # noqa: E731
         for i in range(nlon):
             Fc.append((0, idx(1, i), idx(1, i + 1)))
@@ -846,7 +968,7 @@ class Head2:
             out = np.array([rim[i][0], rim[i][1], 0.0])
             out /= max(1e-6, np.linalg.norm(out))
             front = max(0.0, -out[1]) ** 4
-            V.append(tuple(rim[i] + out * (0.007 + 0.036 * front) + np.array([0, 0, -0.003 - 0.012 * front])))
+            V.append(tuple(rim[i] + out * (0.008 + 0.034 * front) + np.array([0, 0, -0.002 - 0.004 * front])))
         b0 = 1 + nth * nlon
         b1 = b0 + nlon
         for i in range(nlon):
@@ -863,68 +985,132 @@ class Head2:
             pl.use_smooth = True
         ob.data.materials.append(m)
         ob.parent = self.root
+        ob.rotation_euler = (math.radians(-5.0), 0, 0)      # worn pushed back a little: the brows stay in the open
         self.hat = ob
         return self
 
+    def _tube(self, name, pts, r, mat, segs=10, step=0.006, cap=True):
+        """A round tube along a smooth path through `pts` (head space)."""
+        P = np.array(pts, float)
+        for _ in range(3):                                                   # corner cutting: a smooth path
+            Q = [P[0]]
+            for i in range(len(P) - 1):
+                Q += [0.75 * P[i] + 0.25 * P[i + 1], 0.25 * P[i] + 0.75 * P[i + 1]]
+            Q.append(P[-1])
+            P = np.array(Q)
+        d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        t = np.linspace(0, d[-1], max(4, int(d[-1] / step)))
+        P = np.stack([np.interp(t, d, P[:, k]) for k in range(3)], axis=1)
+        T = np.gradient(P, axis=0)
+        T /= np.linalg.norm(T, axis=1)[:, None]
+        u = np.cross(T[0], [1.0, 0.0, 0.0])
+        u /= np.linalg.norm(u)
+        V, Fc = [], []
+        for i in range(len(P)):
+            u = u - T[i] * (u @ T[i])                                        # carried along the path: no twist
+            u /= np.linalg.norm(u)
+            w = np.cross(T[i], u)
+            for j in range(segs):
+                a_ = 2 * math.pi * j / segs
+                V.append(P[i] + r * (math.cos(a_) * u + math.sin(a_) * w))
+        for i in range(len(P) - 1):
+            for j in range(segs):
+                Fc.append((i * segs + j, i * segs + (j + 1) % segs, (i + 1) * segs + (j + 1) % segs, (i + 1) * segs + j))
+        if cap:
+            Fc.append(tuple(range(segs))[::-1])
+            Fc.append(tuple((len(P) - 1) * segs + j for j in range(segs)))
+        ob = _new_ob(name, V, Fc, self.coll)
+        _fix_normals(ob)
+        sb = ob.modifiers.new("Subdiv", "SUBSURF")
+        sb.levels = sb.render_levels = 1
+        ob.data.materials.append(mat)
+        ob.parent = self.root
+        return ob
+
     def add_divemask(self, colour="#1E88E5"):
-        """A dive mask pushed up on the forehead, its strap round the head: the diver's job in one look."""
+        """A dive mask pushed up on the forehead with its strap round the head, and a snorkel beside the ear: the
+        diver's job in one look. (2026-12-30: one wide dark pane in a box frame read as a VR headset. A dive mask
+        has TWO windows, a nose pocket between and below them, and a snorkel.)"""
         p = self.p
         rubber = flat_mat(f"{self.name}_mask", "#16181C", rough=0.5)
-        trim = flat_mat(f"{self.name}_masktrim", colour, rough=0.4, coat=0.3)
-        glass = flat_mat(f"{self.name}_maskglass", (0.006, 0.03, 0.07), rough=0.3)
-        zc = 0.066
+        trim = flat_mat(f"{self.name}_masktrim", colour, rough=0.35, coat=0.4)
+        glass = flat_mat(f"{self.name}_maskglass", (0.05, 0.16, 0.24), rough=0.12, coat=1.0)
+        glint = flat_mat(f"{self.name}_maskglint", (0.75, 0.9, 1.0), rough=0.3, emit=0.9)
+        zc = 0.068
         self._band(f"{self.name}_MaskStrap", zc - 0.004, 0.0075, 0.0085, rubber, thick=0.0025)
         ysurf = self.surf_y(0.0, zc)
         tilt = math.radians(-16.0)                                             # leaning back with the forehead
-        W, Hh, rc, tube = 0.056, 0.025, 0.015, 0.006
+        Wl, Hh, rc, tube, cx = 0.0245, 0.021, 0.0105, 0.0048, 0.0265             # one window; cx = its centre
 
-        def outline(wx, hz, r, n=10):
+        def outline(wx, hz, r, x0, n=10):
             pts = []
-            for cx, cz, a0 in ((wx - r, hz - r, 0.0), (-(wx - r), hz - r, 90.0), (-(wx - r), -(hz - r), 180.0),
+            for qx, qz, a0 in ((wx - r, hz - r, 0.0), (-(wx - r), hz - r, 90.0), (-(wx - r), -(hz - r), 180.0),
                                (wx - r, -(hz - r), 270.0)):
                 for k in range(n):
                     a = math.radians(a0 + 90.0 * k / (n - 1))
-                    pts.append((cx + r * math.cos(a), cz + r * math.sin(a)))
+                    x, z = qx + r * math.cos(a), qz + r * math.sin(a)
+                    z -= 0.0045 * max(0.0, -np.sign(x0) * x / wx)             # each window is deeper at the nose side
+                    pts.append((x0 + x, z))
             return pts
-        loop = outline(W, Hh, rc)
+        parts = []
         nmin = 8
-        V, Fc = [], []
-        for i, (x, z) in enumerate(loop):
-            ctr = np.array([x, 0.0, z])
-            o = np.array([x, 0.0, z])
-            o = o / max(1e-6, np.linalg.norm(o))
-            for j in range(nmin):
-                b = 2 * math.pi * j / nmin
-                V.append(tuple(ctr + o * tube * math.cos(b) + np.array([0, -1.0, 0]) * tube * 1.5 * math.sin(b)))
-        n = len(loop)
-        for i in range(n):
-            for j in range(nmin):
-                Fc.append((i * nmin + j, ((i + 1) % n) * nmin + j, ((i + 1) % n) * nmin + (j + 1) % nmin, i * nmin + (j + 1) % nmin))
-        frame = _new_ob(f"{self.name}_MaskFrame", V, Fc, self.coll)
-        _fix_normals(frame)
-        sb = frame.modifiers.new("Subdiv", "SUBSURF")
-        sb.levels = sb.render_levels = 1
-        for pl in frame.data.polygons:
-            pl.use_smooth = True
-        frame.data.materials.append(trim)
-        inner = outline(W - 0.002, Hh - 0.002, rc - 0.002)
-        lens = _new_ob(f"{self.name}_MaskLens", [(x, -0.004, z) for x, z in inner], [tuple(range(len(inner)))], self.coll)
-        lens.data.materials.append(glass)
-        skirt = _new_ob(f"{self.name}_MaskSkirt", [(x, 0.0, z) for x, z in inner] + [(x * 0.96, 0.012, z * 0.94) for x, z in inner],
-                        [(i, (i + 1) % len(inner), len(inner) + (i + 1) % len(inner), len(inner) + i) for i in range(len(inner))],
-                        self.coll)
-        _fix_normals(skirt)
-        skirt.data.materials.append(rubber)
-        nose = _sphere(f"{self.name}_MaskNose", 1.0, self.coll, seg=24, rings=12, scale=(0.011, 0.008, 0.012))
-        nose.data.materials.append(trim)
-        nose.location = (0.0, ysurf - 0.016, zc + 0.004)
-        nose.delta_location = (0.0, -0.003, -Hh + 0.002)
-        nose.rotation_euler = (tilt, 0, 0)
-        nose.parent = self.root
-        for ob in (frame, lens, skirt):
+        for sx in (-1, 1):
+            loop = outline(Wl, Hh, rc, sx * cx)
+            V, Fc = [], []
+            ctr0 = np.array([sx * cx, 0.0, 0.0])
+            for (x, z) in loop:
+                ctr = np.array([x, 0.0, z])
+                o = ctr - ctr0
+                o = o / max(1e-6, np.linalg.norm(o))
+                for j in range(nmin):
+                    b_ = 2 * math.pi * j / nmin
+                    V.append(tuple(ctr + o * tube * math.cos(b_) + np.array([0, -1.0, 0]) * tube * 1.5 * math.sin(b_)))
+            n = len(loop)
+            for i in range(n):
+                for j in range(nmin):
+                    Fc.append((i * nmin + j, ((i + 1) % n) * nmin + j, ((i + 1) % n) * nmin + (j + 1) % nmin, i * nmin + (j + 1) % nmin))
+            frame = _new_ob(f"{self.name}_MaskFrame_{sx}", V, Fc, self.coll)
+            _fix_normals(frame)
+            sb = frame.modifiers.new("Subdiv", "SUBSURF")
+            sb.levels = sb.render_levels = 1
+            for pl in frame.data.polygons:
+                pl.use_smooth = True
+            frame.data.materials.append(trim)
+            inner = outline(Wl - 0.002, Hh - 0.002, rc - 0.002, sx * cx)
+            lens = _new_ob(f"{self.name}_MaskLens_{sx}", [(x, -0.004, z) for x, z in inner], [tuple(range(len(inner)))], self.coll)
+            lens.data.materials.append(glass)
+            # one slanted streak of light on each window says "glass"
+            g0 = np.array([sx * cx - 0.010, -0.0046, 0.009])
+            gl = _new_ob(f"{self.name}_MaskGlint_{sx}", [tuple(g0), tuple(g0 + [0.004, 0, 0]), tuple(g0 + [-0.006, 0, -0.016]),
+                                                         tuple(g0 + [-0.010, 0, -0.016])], [(0, 1, 2, 3)], self.coll, smooth=False)
+            gl.data.materials.append(glint)
+            sk = _new_ob(f"{self.name}_MaskSkirt_{sx}", [(x, 0.0, z) for x, z in inner] + [(sx * cx + (x - sx * cx) * 0.96, 0.012, z * 0.94) for x, z in inner],
+                         [(i, (i + 1) % len(inner), len(inner) + (i + 1) % len(inner), len(inner) + i) for i in range(len(inner))],
+                         self.coll)
+            _fix_normals(sk)
+            sk.data.materials.append(rubber)
+            parts += [frame, lens, gl, sk]
+        # the nose pocket: soft rubber between and below the two windows
+        nose = _sphere(f"{self.name}_MaskNose", 1.0, self.coll, seg=24, rings=12, scale=(0.0105, 0.0085, 0.0135))
+        nose.data.materials.append(rubber)
+        nose.delta_location = (0.0, -0.002, -Hh + 0.001)
+        bridge = _sphere(f"{self.name}_MaskBridge", 1.0, self.coll, seg=16, rings=8, scale=(0.006, 0.006, 0.012))
+        bridge.data.materials.append(trim)
+        bridge.delta_location = (0.0, -0.001, 0.004)
+        for ob in parts + [nose, bridge]:
             ob.location = (0.0, ysurf - 0.016, zc + 0.004)
             ob.rotation_euler = (tilt, 0, 0)
             ob.parent = self.root
+        # the snorkel: up beside the person's left ear, held by the strap, its mouthpiece curling in near the jaw
+        z_e = p.ez - 0.014
+        d = np.abs(self.V[:, 2] - z_e) + np.abs(self.V[:, 1] - 0.012)
+        xs = float(np.abs(self.V[np.argsort(d)[:40], 0]).max()) + 0.022
+        path = [(xs - 0.030, -0.052, -0.074), (xs - 0.012, -0.040, -0.082), (xs, -0.016, -0.074), (xs, 0.004, -0.040),
+                (xs, 0.012, 0.02), (xs - 0.002, 0.016, 0.09), (xs - 0.006, 0.022, 0.150)]
+        self._tube(f"{self.name}_Snorkel", path, 0.0082, rubber)
+        self._tube(f"{self.name}_SnorkelTop", [(xs - 0.0045, 0.0200, 0.122), (xs - 0.0052, 0.021, 0.136), (xs - 0.006, 0.022, 0.152)],
+                   0.0096, trim)
+        self._tube(f"{self.name}_SnorkelClip", [(xs - 0.022, 0.008, zc - 0.004), (xs + 0.004, 0.010, zc - 0.004)], 0.004, trim)
         return self
 
     def add_glasses(self, colour="#3A2A22", r=0.023):
@@ -1001,7 +1187,7 @@ class Head2:
         M = 8
         ring = [(math.cos(2 * math.pi * j / M), math.sin(2 * math.pi * j / M)) for j in range(M)]
         balls = []
-        ang, ir = math.radians(7.0), 0
+        ang, ir = math.radians(st.get("whorl_gap", 7.0)), 0      # (short locks right at the whorl read as a knot)
         while ang < math.radians(172):
             n = max(5, int(round(2 * math.pi * math.sin(ang) * R / gap_w)))
             for j in range(n):
@@ -1225,15 +1411,27 @@ class Head2:
     FACES = {
         # keys, lids (upper, lower), brows per side (left = viewer's right is index 1)
         "neutral": dict(keys=dict(smile=0.62), lids=(28, -31), brow=dict(inner_up=0.06, up=0.18)),
-        # a smile: the upper lid stays OPEN and the lower lid cups up (happy eyes), never a dropped upper lid
-        "smile": dict(keys=dict(smile=1.0, jaw=0.3, lip_dn=0.55, lip_up=0.35, teeth=1.0), lids=(28, -38), cheek=-10.0,
-                      brow=dict(up=0.6, inner_up=0.1)),
-        # fear: a wide stretched open mouth, brows high and pinched, eyes wide with white all round
-        "fear": dict(keys=dict(jaw=0.55, wide=0.3, frown=1.5, lip_dn=0.35, lip_up=0.5, teeth=0.75), lids=(44, -40), eyes="wide",
-                     brow=dict(inner_up=1.0, up=0.9)),
-        "shock": dict(keys=dict(jaw=0.8, oo=0.5), lids=(42, -40), brow=dict(up=1.0)),
-        "think": dict(keys=dict(oo=0.35, frown=0.15), lids=(22, -30), brow=dict(down=0.5)),
-        "relief": dict(keys=dict(smile=0.7, jaw=0.2, lip_up=0.3), lids=(24, -38), cheek=-13.0, brow=dict(inner_up=0.45)),
+        # a smile: the upper lid stays OPEN, the cheek rises under the eye and curves its lower edge (happy eyes),
+        # the cheeks round, the brows lift a little. Never a dropped upper lid (sleepy, smug).
+        "smile": dict(keys=dict(smile=1.0, jaw=0.3, lip_dn=0.55, lip_up=0.35, teeth=1.0, cheek_up=1.0), lids=(31, -38),
+                      brow=dict(up=0.75, inner_up=0.1)),
+        # fear (2026-12-30, the reviewers' "worried, not frightened"): the IRIS shrinks inside a wide white eye, the
+        # brows go high and pinch, the mouth is pulled wide with its corners DOWN and both rows of teeth showing.
+        # (An open oval mouth read "oh dear"; upper teeth alone in a wide mouth read as a laugh; a WIDE mouth with the
+        # jaw only half down was a flat lens, "a sticker, a fish mouth": the jaw drops far and the mouth is tall.)
+        "fear": dict(keys=dict(jaw=0.62, wide=0.85, frown=1.3, lip_dn=0.9, lip_up=0.7, teeth=0.4, chin_dn=0.45), lids=(44, -40),
+                     eyes="wide",
+                     iris=0.8, brow=dict(inner_up=1.2, up=0.9)),
+        # shock: an open OVAL mouth with the upper lip arched and no teeth, brows straight up. (A dropped jaw alone
+        # made a triangle, a bird's open beak; with the lip lifted off the teeth it read as happy surprise.)
+        "shock": dict(keys=dict(jaw=0.7, oo=0.5, lip_dn=0.6, frown=1.2), lids=(44, -40), eyes="wide", iris=0.85,
+                      brow=dict(up=1.0, inner_up=0.25)),
+        # thinking: one brow up, one down, the mouth pushed a little to a pout (the eyes look aside in the shot)
+        "think": dict(keys=dict(oo=0.6, smile=0.25, lip_up=0.2), lids=(26, -30), brow=dict(down=0.8), brow_r=dict(up=1.0, inner_up=0.2)),
+        # relief: the brows still worried, the eyes open and soft, a small open smile (phew). Not half-shut eyes:
+        # those with a half smile read smug.
+        "relief": dict(keys=dict(smile=0.7, jaw=0.26, lip_dn=0.4, lip_up=0.2, teeth=0.7), lids=(27, -33),
+                       brow=dict(inner_up=1.0, up=0.45)),
     }
 
     def face(self, name, frame=None):
@@ -1242,17 +1440,29 @@ class Head2:
             for ob in obs:
                 kb = ob.data.shape_keys.key_blocks[k]
                 kb.value = f["keys"].get(k, 0.0)
+                if name == "neutral" and k == "smile":
+                    kb.value = self.p.rest_smile             # each person's own resting mouth
                 if frame is not None:
                     kb.keyframe_insert("value", frame=frame)
         up, lo = f["lids"]                                  # the calm upper lid just touches the top of THIS iris:
         if up < 35:                                         # lower reads sleepy, higher (white above) reads a stare
             up = self.p.iris + 3.0 + (up - 28.0)
-        if f.get("eyes") == "wide":                         # scared: a sliver of white above and below the iris, the
-            up, lo = self.p.iris + 5.5, -(self.p.iris + 7.0)   # lids still IN the picture (no lids = sticker eyes)
+        ik = float(f.get("iris", 1.0))                      # the iris shrinks in fear: white all round a small iris
+        if f.get("eyes") == "wide":                         # scared: white above AND below the iris, the lids still
+            if ik < 1.0:                                    # IN the picture (no lids at all = sticker eyes)
+                up, lo = min(31.5, self.p.iris * ik + 11.5), -32.0     # (a low lid far up showed as a pale bag)
+            else:
+                up, lo = self.p.iris + 5.5, -(self.p.iris + 7.0)
+        else:
+            up, lo = up + self.p.lid_up, lo + self.p.lid_low
+        kn = self.eye_m.node_tree.nodes["iris_k"].outputs[0]
+        kn.default_value = 1.0 / (ik * ik)
+        if frame is not None:
+            kn.keyframe_insert("default_value", frame=frame)
         self.lids(up, lo, f.get("cheek", -52.0))
         for i, b in enumerate(self.brows):
             for kb in b.data.shape_keys.key_blocks[1:]:
-                kb.value = f["brow"].get(kb.name, 0.0) * (1.0 if i else 0.92)      # a little asymmetry
+                kb.value = (f.get("brow_r", f["brow"]) if i else f["brow"]).get(kb.name, 0.0) * (1.0 if i else 0.92)
                 if frame is not None:
                     kb.keyframe_insert("value", frame=frame)
         if frame is not None:
