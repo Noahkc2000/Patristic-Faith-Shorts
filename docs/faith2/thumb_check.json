@@ -1,0 +1,68 @@
+{
+ "file": "docs/faith2/faith2_thumbnail.png",
+ "sha1": "7fc9e099415d7d375de0fd68275ba9884754e036",
+ "bytes": 4657998,
+ "size": [
+  2160,
+  3840
+ ],
+ "time": "2026-12-29T18:43:34",
+ "words": "IS FAITH ENOUGH?",
+ "keep": [],
+ "accepted": {},
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 3,
+ "rows": [
+  {
+   "level": "PASS",
+   "code": "K0",
+   "message": "2160 x 3840, 9:16, 4.4 MB"
+  },
+  {
+   "level": "PASS",
+   "code": "K1",
+   "message": "3 word(s): IS FAITH ENOUGH?"
+  },
+  {
+   "level": "PASS",
+   "code": "K2",
+   "message": "the words add to the title, give no answer and no ending away, no bait (title: \"The Bible Says \"Faith Alone\" Only Once\")"
+  },
+  {
+   "level": "WARN",
+   "code": "K4",
+   "message": "no face with two open eyes was found (shut eyes, a profile, a back view, or an object thumbnail): the standard asks for one big face with its eyes on the viewer; judge by eye"
+  },
+  {
+   "level": "PASS",
+   "code": "K6a",
+   "message": "face and words are inside YouTube's safe middle (on 1080 x 1920: x 0 to 1080, y 150 to 1770)"
+  },
+  {
+   "level": "WARN",
+   "code": "K8",
+   "message": "Computer, beside a long video and on a channel's Home tab: line 1 of 2 (the smallest) has capitals 0.32 degrees high (3.3 mm): readable, but not at a glance (0.33)"
+  },
+  {
+   "level": "PASS",
+   "code": "K6",
+   "message": "nothing is cut or covered on any surface"
+  },
+  {
+   "level": "PASS",
+   "code": "K9",
+   "message": "light: luma 64, range 210"
+  },
+  {
+   "level": "WARN",
+   "code": "K10",
+   "message": "busy: 31 % of the picture is edge at channel-grid size (over 26 %)"
+  },
+  {
+   "level": "PASS",
+   "code": "K12",
+   "message": "no three-bar cross found (one that is shaded, half covered or under about 60 px tall can be missed: look)"
+  }
+ ]
+}

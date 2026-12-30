@@ -70,6 +70,8 @@ The video does not judge that. It says what he did and what he said about it: th
 ```
 
 ## Thumbnail
+**The owner's pick (2026-12-29): `docs/faith2/faith2_thumbnail.png`, words IS FAITH ENOUGH?** The hungry man at the closing door, drawn fresh at 2160 x 3840 (option 1 below). Upload it in YouTube Studio: Content, Shorts, the pencil, Thumbnail, Upload file, Save.
+
 The first cut's thumbnail still fits: `out/faith/thumb/faith_thumb.png` (words: **ONE HIDDEN WORD**, three words, no
 cross; the picture is the page with her thumb over one word, which is the second shot of this version).
 If no thumbnail is uploaded, tap a cover frame from the Bible page, about 0:03 to 0:04.
