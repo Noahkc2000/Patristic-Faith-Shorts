@@ -1,0 +1,103 @@
+{
+ "file": "docs/eucharist/eucharist_thumbnail.png",
+ "sha1": "b445efcb0ff3a9c51abe9e1a41c828d56e3785ae",
+ "bytes": 5651041,
+ "size": [
+  2160,
+  3840
+ ],
+ "time": "2026-12-31T14:14:54",
+ "words": "JESUS SAID EAT MY FLESH?",
+ "keep": [
+  {
+   "what": "the bread",
+   "box": [
+    650.0,
+    1045.0,
+    200.0,
+    150.0
+   ]
+  }
+ ],
+ "accepted": {},
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 4,
+ "rows": [
+  {
+   "level": "PASS",
+   "code": "K0",
+   "message": "2160 x 3840, 9:16, 5.4 MB"
+  },
+  {
+   "level": "PASS",
+   "code": "K1",
+   "message": "5 word(s): JESUS SAID EAT MY FLESH? (the house rule is 3; --max-words 5 was given: the owner asked for a full question)"
+  },
+  {
+   "level": "PASS",
+   "code": "K2",
+   "message": "the words add to the title, give no answer and no ending away, no bait (title: \"Jesus Could Have Kept the Crowd With One Word\")"
+  },
+  {
+   "level": "WARN",
+   "code": "K2",
+   "message": "over 16 letters: two lines will be tight"
+  },
+  {
+   "level": "PASS",
+   "code": "K4",
+   "message": "the biggest face is 38 % of the picture's width (head centre 404, 1080)"
+  },
+  {
+   "level": "PASS",
+   "code": "K5",
+   "message": "the words are clear of the face, and 73 px above its hair or hat"
+  },
+  {
+   "level": "PASS",
+   "code": "K6a",
+   "message": "face and words are inside YouTube's safe middle (on 1080 x 1920: x 0 to 1080, y 150 to 1770)"
+  },
+  {
+   "level": "WARN",
+   "code": "K6",
+   "message": "Phone, search and Home shelf, two across: on a new upload the New badge sits on the words"
+  },
+  {
+   "level": "WARN",
+   "code": "K8",
+   "message": "Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC): line 1 of 3 (the smallest) has capitals 0.31 degrees high (1.8 mm): readable, but not at a glance (0.33)"
+  },
+  {
+   "level": "WARN",
+   "code": "K8",
+   "message": "Computer, beside a long video and on a channel's Home tab: line 1 of 3 (the smallest) has capitals 0.28 degrees high (2.9 mm): readable, but not at a glance (0.33)"
+  },
+  {
+   "level": "PASS",
+   "code": "K7",
+   "message": "the face reads at a glance on every surface"
+  },
+  {
+   "level": "PASS",
+   "code": "K9",
+   "message": "light: luma 58, range 210"
+  },
+  {
+   "level": "PASS",
+   "code": "K9",
+   "message": "the face stands 39 levels off its ground"
+  },
+  {
+   "level": "PASS",
+   "code": "K10",
+   "message": "clutter 25 % edge at channel-grid size"
+  },
+  {
+   "level": "PASS",
+   "code": "K12",
+   "message": "no three-bar cross found (one that is shaded, half covered or under about 60 px tall can be missed: look)"
+  }
+ ]
+}

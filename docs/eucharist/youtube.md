@@ -61,6 +61,11 @@ This channel is for every Christian. The video quotes John, Luke, Ignatius and J
 ```
 
 ## Thumbnail
+**The owner's pick (2026-12-31): `docs/eucharist/eucharist_thumbnail.png`, words JESUS SAID EAT MY FLESH?** A picture made
+for the tile (option 3 below): a hand offers the piece of bread in warm light, the man of the first second looks at it and
+does not take it. 2160 x 3840. Check on the saved file: PASS, 0 FAIL, 4 WARN (`docs/eucharist/thumb_check.json`).
+Upload it in YouTube Studio on a computer: Content, Shorts, the pencil, Thumbnail, Upload file, Save (or the Studio phone app).
+
 The owner asked (2026-12-31) for a thumbnail with a clearly understood question that says what the video is about and still
 leaves a mystery; his example: "Jesus said to eat his flesh?". Three finished options, drawn fresh at 2160 x 3840
 from the video's own man (the one who walks out and drops his piece in the first second), seen from the front with the piece
