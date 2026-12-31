@@ -41,3 +41,5 @@ Rotation rule: no series twice in a row; at least 4 different series in any 6 vi
 idea's entry in `idea_history.json` (field `series`).
 
 The full list of 120 numbered video leads for all 24 series: `docs/3d_channel/HARD_TO_FATHOM_VIDEO_IDEAS.md`.
+
+"Exactly how it works" and "how was it built" leads (owner 2026-12-30; a problem-and-fix chain, one worker, one colour world): `docs/3d_channel/HOW_IT_WORKS_IDEAS_2027.md`. Leads only: check, two sources and the rubric still apply.
