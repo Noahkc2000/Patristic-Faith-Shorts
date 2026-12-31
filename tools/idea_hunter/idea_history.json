@@ -1617,6 +1617,467 @@
       "id": 29,
       "round": 4,
       "date": "2026-12-30"
+    },
+    {
+      "title": "The Town They Built Inside the Ice",
+      "hook": "The Army built a town inside a glacier.",
+      "subject": "Camp Century, the US Army base dug into the Greenland ice sheet, 1959 to 1966",
+      "keywords": [
+        "Camp Century",
+        "Greenland",
+        "ice sheet",
+        "tunnels",
+        "portable reactor",
+        "1959"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "From 1959 the US Army cut trenches into the Greenland ice sheet, roofed them and built a camp inside: about two miles of tunnels with room for 200 people, powered by a portable nuclear reactor. The ice kept moving and squeezed the tunnels, and the camp was abandoned in the 1960s.",
+      "sources": [
+        {
+          "name": "Atomic Heritage Foundation (National Museum of Nuclear Science & History)",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/camp-century/"
+        },
+        {
+          "name": "National Geographic",
+          "url": "https://www.nationalgeographic.com/history/article/camp-century-nasa-greenland-us-military"
+        },
+        {
+          "name": "History.com",
+          "url": "https://www.history.com/.amp/news/project-iceworm-cold-war-nuclear-weapons-greenland"
+        }
+      ],
+      "watch_outs": "Dates differ: the reactor was shut down or removed in 1963 or 1964; the camp was left in 1966 or 1967. Tunnel length is two miles in one source, 9,800 feet in another. The secret missile plan behind it is true but is politics: one sober line at most. The famous ice core was not confirmed in this check.",
+      "visual": "Frame 0: a soldier walking down a white tunnel with huts along it, the roof visibly bowing in. Cutaway of the ice sheet with the camp inside like an ant nest; a gauge shows the walls closing a little every month.",
+      "architecture": "saboteur",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 9,
+        "chain": 9,
+        "longform": 9.5
+      },
+      "saturation": "Largest Short seen 30 thousand; long videos have 4.5 and 3.3 million",
+      "status": "pitched",
+      "total": 9.25,
+      "id": 30,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Tunnel Built to Be Forgotten",
+      "hook": "They're digging a tunnel nobody should ever open.",
+      "subject": "Onkalo, Finland: the first permanent underground store for used nuclear fuel",
+      "keywords": [
+        "Onkalo",
+        "Finland",
+        "Posiva",
+        "nuclear fuel",
+        "copper canister",
+        "bentonite",
+        "bedrock"
+      ],
+      "source_area": "engineering",
+      "series": "Step Inside",
+      "fact": "At Olkiluoto in Finland, used nuclear fuel is sealed in iron-and-copper canisters and lowered into holes about 430 metres down in rock 1.9 billion years old. Each canister is packed in clay that swells when water touches it. A trial run began in August 2024, and the tunnels are due to be sealed for good in the 2120s.",
+      "sources": [
+        {
+          "name": "World Nuclear News",
+          "url": "https://world-nuclear-news.org/articles/trial-run-at-finnish-repository-starts"
+        },
+        {
+          "name": "International Atomic Energy Agency",
+          "url": "https://www.iaea.org/newscenter/news/solving-the-back-end-finlands-key-to-the-final-disposal-of-spent-nuclear-fuel"
+        },
+        {
+          "name": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/science/this-1-9-billion-year-old-bedrock-will-soon-house-the-worlds-1st-permanent-nuclear-waste-site"
+        }
+      ],
+      "watch_outs": "The '100,000 years' figure was NOT in these sources (one says hundreds of thousands of years, one tens of thousands): take the number from Posiva's own safety case. Whether real fuel has gone down yet must be checked on the day of the script and dated. No opinion on nuclear power.",
+      "visual": "Frame 0: a copper cylinder as tall as a room sliding down into a hole in rock. One layer at a time: copper, clay, rock, then the long ramp up to the forest. A clock runs far past any calendar.",
+      "architecture": "countdown",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 9,
+        "chain": 9,
+        "longform": 9.5
+      },
+      "saturation": "Largest Short seen 40 thousand; long videos have 8.8 and 4.3 million",
+      "status": "pitched",
+      "total": 9.25,
+      "id": 31,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "They Docked With a Dead Space Station",
+      "hook": "The space station had gone silent. Two men flew up.",
+      "subject": "the rescue of the Soviet station Salyut 7 by Soyuz T-13, June 1985",
+      "keywords": [
+        "Salyut 7",
+        "Soyuz T-13",
+        "Dzhanibekov",
+        "Savinykh",
+        "1985",
+        "docking"
+      ],
+      "source_area": "history",
+      "series": "Rescue Engineering",
+      "fact": "In February 1985 the empty station Salyut 7 lost all power. In June, Vladimir Dzhanibekov and Viktor Savinykh flew up and docked by hand with a station that could not help them, the first docking of its kind. They tested the air, found the inside far below freezing, turned the solar panels to the Sun and brought the systems back one by one.",
+      "sources": [
+        {
+          "name": "Astronomy magazine",
+          "url": "https://www.astronomy.com/space-exploration/the-forgotten-rescue-of-the-salyut-7-space-station/"
+        },
+        {
+          "name": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/667529-first-non-cooperative-docking-between-two-spacecraft"
+        },
+        {
+          "name": "Supercluster",
+          "url": "https://supercluster.com/missions/soyuz-t-13"
+        }
+      ],
+      "watch_outs": "Frost on the walls, fur hats and frozen water are popular details that were not confirmed in this check. A 2017 feature film dramatised the story: take nothing from the film. The cause (a fault in the battery charging system) needs its source. How long the revival took differs by source (days or weeks).",
+      "visual": "Frame 0: a dark station turning slowly, a small capsule closing in, a hand on a control stick. Cutaway of the station: no lights, a thermometer below zero; then one panel catches the Sun and the lights come on room by room.",
+      "architecture": "saboteur",
+      "layout": "dark_blueprint",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 9,
+        "longform": 9.5
+      },
+      "saturation": "Largest Short seen 110 thousand; a long video has 1.9 million",
+      "status": "pitched",
+      "total": 9.12,
+      "id": 32,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Seven Miles Down Under a Tank of Petrol",
+      "hook": "It sank on purpose, under a tank of petrol.",
+      "subject": "the bathyscaphe Trieste and the first dive to the deepest point of the ocean, 23 January 1960",
+      "keywords": [
+        "Trieste",
+        "bathyscaphe",
+        "Piccard",
+        "Walsh",
+        "1960",
+        "Mariana Trench",
+        "gasoline float"
+      ],
+      "source_area": "history",
+      "series": "Record Breakers' Hidden Physics",
+      "fact": "On 23 January 1960 Jacques Piccard and Don Walsh reached the deepest point of the ocean, about 10,900 metres down. Their small crew ball hung under a huge float filled with gasoline, which is lighter than water and barely squashes. Tons of iron shot were held by electromagnets: cut the power and the shot falls, so the craft rises. They had 20 minutes on the bottom.",
+      "sources": [
+        {
+          "name": "US Naval History and Heritage Command",
+          "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html"
+        },
+        {
+          "name": "US Naval Institute, Naval History",
+          "url": "https://www.usni.org/magazines/naval-history/2020/february/triestes-deepest-dive"
+        },
+        {
+          "name": "Office of Naval Research",
+          "url": "https://www.onr.navy.mil/media-center/news-releases/lucky-day-navy-celebrates-60th-anniversary-deepest-ocean-dive"
+        }
+      ],
+      "watch_outs": "What cracked on the way down was not confirmed here (one source says only 'a loud cracking sound'): find Walsh's own account. The descent time is 5 or 9 hours by source. The fish they reported on the bottom is disputed: do not show it. Gasoline and ballast amounts differ by source.",
+      "visual": "Frame 0: a tiny ball under a fat striped tank dropping into black water, a depth gauge racing. Cutaway: petrol above, two men in the ball, iron pellets pouring from two funnels when a switch is opened.",
+      "architecture": "myth",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9.5
+      },
+      "saturation": "Largest Short seen 159 thousand (a first search showed only 2 thousand); long videos have 2.2 million, and 13.4 million for the trench itself",
+      "status": "pitched",
+      "total": 9.12,
+      "id": 33,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Gates Asleep Under the River",
+      "hook": "London's flood gates lie flat on the riverbed.",
+      "subject": "the Thames Barrier: gates that rest on the river bottom and rotate up against a storm tide",
+      "keywords": [
+        "Thames Barrier",
+        "London",
+        "flood",
+        "rising sector gate",
+        "Woolwich",
+        "storm surge"
+      ],
+      "source_area": "engineering",
+      "series": "Why It's Shaped Like That",
+      "fact": "Ten steel gates span 520 metres of the Thames at Woolwich. The six middle gates are hollow curved shells that rest in the riverbed so ships sail over them. When a dangerous tide is forecast, hydraulic arms turn them upright; closing the whole barrier takes about an hour and a half. It has worked since 1982 and has closed more than 200 times.",
+      "sources": [
+        {
+          "name": "GOV.UK: The Thames Barrier",
+          "url": "https://www.gov.uk/guidance/the-thames-barrier"
+        },
+        {
+          "name": "GOV.UK: closed for the 200th time",
+          "url": "https://www.gov.uk/government/news/thames-barrier-closed-for-200th-time"
+        },
+        {
+          "name": "Environment & Society Portal",
+          "url": "https://www.environmentandsociety.org/arcadia/thames-barrier-londons-moveable-flood-defense"
+        }
+      ],
+      "watch_outs": "Gate weights were not confirmed. The number of closures grows every winter: take it from GOV.UK on the day of the script. 'The gates fill with water' has one source.",
+      "visual": "Frame 0: a ship gliding over a sleeping steel gate while a storm tide rolls up the river behind it. Cutaway of one pier: the gate turning up out of its bed like a hand rising. A tide gauge at the side.",
+      "architecture": "cold_open",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9
+      },
+      "saturation": "Largest Short seen 132 thousand; a long video has 7.2 million",
+      "status": "pitched",
+      "total": 9.0,
+      "id": 34,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Hall Built to Be Flooded",
+      "hook": "This hall was built to be filled by a flood.",
+      "subject": "the Metropolitan Area Outer Underground Discharge Channel near Tokyo, and its 'underground temple' tank",
+      "keywords": [
+        "Tokyo",
+        "Kasukabe",
+        "flood tunnel",
+        "underground temple",
+        "discharge channel",
+        "G-Cans"
+      ],
+      "source_area": "engineering",
+      "series": "Step Inside",
+      "fact": "North of Tokyo, giant shafts swallow rivers that are about to overflow. A tunnel 6.3 km long and 50 metres down carries the water to a vast tank held by 59 pillars, each 18 metres tall and 500 tons, and pumps push it out into a bigger river. The tank slows the rushing water, and the pillars also help hold the tank down against groundwater.",
+      "sources": [
+        {
+          "name": "Edogawa River Office, Japan's Ministry of Land",
+          "url": "https://www.ktr.mlit.go.jp/edogawa/edogawa00728.html"
+        },
+        {
+          "name": "Nippon.com",
+          "url": "https://www.nippon.com/en/views/b06302/underground-temple-safeguards-greater-tokyo-from-floods.html"
+        },
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com/blog/plugged-in/this-massive-underground-complex-protects-tokyo-from-floods/"
+        }
+      ],
+      "watch_outs": "It is in Kasukabe, Saitama: say 'near Tokyo'. Shaft sizes and pump rates were not confirmed in this check. Check the pillars' second job (against buoyancy) on the River Office's own page before making it the twist.",
+      "visual": "Frame 0: a person the size of an ant between pillars as water bursts in at one end. Split picture: a street about to flood above, the hall filling below. Then the journey: river, shaft, tunnel, hall, pumps, river.",
+      "architecture": "split",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8.5,
+        "chain": 8.5,
+        "longform": 9
+      },
+      "saturation": "Largest Short seen 177 thousand; long videos have 4.8 and 4.2 million",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 35,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "They Folded a Car and Flew It to the Moon",
+      "hook": "They folded a car and flew it to the Moon.",
+      "subject": "the Apollo Lunar Roving Vehicle: folded into the lander's side, unfolded by pulling cables, on tyres of woven wire",
+      "keywords": [
+        "lunar rover",
+        "Lunar Roving Vehicle",
+        "Apollo 15",
+        "folded",
+        "wire mesh wheels",
+        "1971"
+      ],
+      "source_area": "engineering",
+      "series": "Why It's Shaped Like That",
+      "fact": "The Moon car was folded in half with its wheels tucked in and stored in a bay on the side of the lander. The astronauts pulled cables and tapes and it lowered and unfolded itself: back half, wheels, front half. Its tyres were not rubber but hand-woven steel wire with titanium treads.",
+      "sources": [
+        {
+          "name": "NASA APPEL: Unfolding a Car on the Moon",
+          "url": "https://appel.nasa.gov/2021/07/08/this-month-in-nasa-history-unfolding-a-car-on-the-moon"
+        },
+        {
+          "name": "NASA SP-4214",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4214/ch13-3.html"
+        },
+        {
+          "name": "Smithsonian Air and Space Museum: rover wheel",
+          "url": "https://www.airandspace.si.edu/es/collection-objects/wheel-lunar-rover/nasm_A19750830000"
+        }
+      ],
+      "watch_outs": "WHY the tyres were wire (weight, heat, no air) needs its own source before it is said. Take the rover's weight, speed and range from NASA only.",
+      "visual": "Frame 0: a flat metal bundle dropping out of the lander's side and snapping open into a car. Macro cutaway of one wheel: woven wire, the metal treads, the stop ring inside. A family car folded the same way beside it for a joke.",
+      "architecture": "cold_open",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8.5,
+        "chain": 8.5,
+        "longform": 9
+      },
+      "saturation": "Largest Short seen 50 thousand; long videos have 2.0 million, and 3.8 million for rover footage",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 36,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "One Metre Up, the Rockets Fire",
+      "hook": "One metre from the ground, the rockets fire.",
+      "subject": "how a Soyuz capsule lands on hard ground: parachute, then braking rockets at about one metre, then shock-absorbing seats",
+      "keywords": [
+        "Soyuz",
+        "landing",
+        "soft-landing engines",
+        "capsule",
+        "parachute",
+        "Kazakhstan"
+      ],
+      "source_area": "engineering",
+      "series": "Frozen Second",
+      "fact": "A Soyuz capsule comes down on land, not water. The main parachute slows it to about 7 metres a second. About one metre above the ground, solid-fuel rockets in its base fire and cut the speed to under 2 metres a second, and seats on shock absorbers take the rest.",
+      "sources": [
+        {
+          "name": "European Space Agency: Return home",
+          "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Volare/Return_home"
+        },
+        {
+          "name": "European Space Agency: The voyage home",
+          "url": "https://www.esa.int/articles/the-voyage-home-2"
+        },
+        {
+          "name": "RussianSpaceWeb",
+          "url": "https://russianspaceweb.com/soyuz-landing.html"
+        }
+      ],
+      "watch_outs": "The seat liners moulded to each person and the altimeter that triggers the rockets were not confirmed by a good source in this check. Speeds differ a little by source. Use an astronaut's description of the bump only with its named source.",
+      "visual": "Frame 0: a scorched capsule a hand's width above the grass, fire bursting from its base, dust flying. A height counter runs 10 km to 1 m. Cutaway: three people on their backs, the seats stroking down on their dampers.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9
+      },
+      "saturation": "Used a little: the largest Short seen has 537 thousand; long videos have 18.5 and 12.7 million",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 37,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Six Men on Nine Logs",
+      "hook": "Nine logs, some rope, and the whole Pacific.",
+      "subject": "the Kon-Tiki raft of 1947: how nine balsa logs tied with rope carried six men across the Pacific for 101 days",
+      "keywords": [
+        "Kon-Tiki",
+        "Heyerdahl",
+        "balsa raft",
+        "1947",
+        "Pacific",
+        "Raroia"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "In 1947 six men crossed the Pacific on nine balsa logs up to 14 metres long, tied with hemp rope, with a bamboo cabin roofed in banana leaves. People said the logs would soak and sink and the ropes would wear through. After 101 days the raft reached a reef in Polynesia, still tied together.",
+      "sources": [
+        {
+          "name": "The Kon-Tiki Museum",
+          "url": "https://www.kon-tiki.no/en/heyerdahls-expeditions/kon-tiki"
+        },
+        {
+          "name": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/Kon-Tiki_Expedition/"
+        },
+        {
+          "name": "History.com",
+          "url": "https://www.history.com/this-day-in-history/august-7/wood-raft-makes-4300-mile-voyage"
+        }
+      ],
+      "watch_outs": "The voyage did NOT prove Heyerdahl's idea about who settled Polynesia, and scholars reject that idea: the video is only about how the raft worked. WHY the ropes held (they sank into the soft wood) is from his book and was not confirmed here. The distance differs by source. Older viewers know the story from a 1950 documentary and a 2012 film.",
+      "visual": "Frame 0: a wave lifting a raft the size of a living room, a shark's fin beside it. Cutaway of the raft: water running away between the logs instead of filling it; the cabin with six bunks. A day counter to 101.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 8.5,
+        "longform": 9
+      },
+      "saturation": "Largest Short seen 10 thousand; long videos have 1.3 million and 429 thousand",
+      "status": "pitched",
+      "total": 8.75,
+      "id": 38,
+      "round": 5,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "How a Crane Makes Itself Taller",
+      "hook": "This crane is about to make itself taller.",
+      "subject": "how a tower crane climbs: a frame round the mast, a hydraulic ram, and a new section slid into the gap",
+      "keywords": [
+        "tower crane",
+        "climbing frame",
+        "hydraulic ram",
+        "mast section",
+        "construction"
+      ],
+      "source_area": "everyday",
+      "series": "Why It's Shaped Like That",
+      "fact": "A tower crane adds to its own height. A steel frame wraps the mast below the cab. The bolts under the top are taken out, a hydraulic ram lifts the whole top, the crane swings a new mast section into the gap through the frame's open side, and it is bolted in. Then it does it again.",
+      "sources": [
+        {
+          "name": "HowStuffWorks",
+          "url": "https://science.howstuffworks.com/transport/engines-equipment/tower-crane4.htm"
+        },
+        {
+          "name": "SafeWork NSW (state safety regulator)",
+          "url": "https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/Climbing-frames-fitted-to-tower-cranes"
+        },
+        {
+          "name": "The Construction Index",
+          "url": "https://www.theconstructionindex.co.uk/news/view/highclimber"
+        }
+      ],
+      "watch_outs": "Designs differ (some climb inside the building, some feed sections through the turning ring): say 'most'. How the top is balanced before the lift needs a maker's manual. Do not dramatise accidents.",
+      "visual": "Frame 0: the top of a crane, cab and all, floating free of its mast with daylight through the gap. Macro cutaway of the frame and ram; the new section sliding in like a drawer; a person on the platform for scale.",
+      "architecture": "myth",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8,
+        "chain": 9.5,
+        "longform": 8
+      },
+      "saturation": "Used a little: Shorts of 408 and 214 thousand (one a time-lapse); a long video has 7.7 million",
+      "status": "pitched",
+      "total": 8.75,
+      "id": 39,
+      "round": 5,
+      "date": "2026-12-30"
     }
   ],
   "updated": "2026-12-30"

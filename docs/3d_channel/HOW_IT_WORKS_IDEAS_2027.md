@@ -233,7 +233,46 @@ glass-footed stool 833 thousand · Cousteau's sea house 822 thousand · Tower Br
 Coober Pedy 523 thousand · Cheyenne Mountain 412 thousand · the bank time lock 392 thousand. The Hindenburg's
 smoking room was logged and then discarded: Hindenburg is on the idea hunter's own "saturated" list.
 
-## 9. Sources
+## 9. Ten more: wanted, with no good Short yet (owner, 2026-12-30)
+
+The aim he chose: topics where a long video has millions of views and the largest Short is small. That gap means people
+want it and nobody has made the Short well. 45 more topics were tested the same way as in section 8; each of these ten
+was searched with two different wordings and the larger number kept. Best gap first.
+
+| # | Title | Largest Short | Largest long video | Score |
+|---|---|---|---|---|
+| 1 | The Town They Built Inside the Ice (an army camp in a glacier) | 30 thousand | 4.5 million | 9.3 |
+| 2 | The Tunnel Built to Be Forgotten (Finland's nuclear fuel store) | 40 thousand | 8.8 million | 9.3 |
+| 3 | The Gates Asleep Under the River (the Thames Barrier) | 132 thousand | 7.2 million | 9.0 |
+| 4 | Six Men on Nine Logs (the Kon-Tiki raft) | 10 thousand | 1.3 million | 8.8 |
+| 5 | They Folded a Car and Flew It to the Moon | 50 thousand | 2.0 million | 8.9 |
+| 6 | The Hall Built to Be Flooded (near Tokyo) | 177 thousand | 4.8 million | 8.9 |
+| 7 | They Docked With a Dead Space Station (1985) | 110 thousand | 1.9 million | 9.1 |
+| 8 | Seven Miles Down Under a Tank of Petrol (1960) | 159 thousand | 2.2 million | 9.1 |
+| 9 | How a Crane Makes Itself Taller | 408 thousand | 7.7 million | 8.8 |
+| 10 | One Metre Up, the Rockets Fire (how a Soyuz lands) | 537 thousand | 18.5 million | 8.9 |
+
+**Honest notes.**
+- 9 and 10 already have a Short with about half a million views. They are here because the demand is very large.
+- One search is not enough. The deep-sea dive (8) showed a largest Short of 2 thousand on the first wording and
+  159 thousand on the second. Every number here is "at least", never "at most".
+- Not confirmed yet, and so kept out of any script: the "100,000 years" figure in 2; what cracked during the dive
+  in 8; why the Moon car's tyres were wire in 5; the frost and fur hats in 7; why the raft's ropes held in 4.
+  Each idea's `watch_outs` (ids 30 to 39 in `tools/idea_hunter/idea_history.json`) says what to check and where.
+- 4: the raft voyage did not prove its leader's theory about who settled the Pacific. The video is only about the raft.
+
+**Tested and left out.** Too used (largest Short seen): the paternoster lift 65 million · the ant nest cast in
+metal 60 million · underground bike parking 42 million · windcatchers 29 million · the rotary snow plough 29 million ·
+the weaver birds' nest 22 million · the Channel Tunnel 14 million · inside a wind turbine 7.6 million · the film
+projector booth 7.4 million · the pipe organ 6.2 million · the bridge caisson 6.2 million · escalators 5.3 million ·
+the bowling pinsetter 4.9 million · the desert ice house 4.1 million · the South Pole station 4.0 million · the seed
+vault 2.2 million · the sea forts 1.6 million · sea-floor tunnels 1.5 million · the Concorde gap 1.4 million.
+Little used but no proof of demand: the first lighthouse on the Eddystone rocks, the first tunnel under the Thames,
+the ice telescope at the South Pole, two weeks in a Gemini capsule, the submarine with wheels.
+Kept in reserve (checked, a smaller gap): alone in an Antarctic hut in 1934 (37 thousand / 736 thousand), the gas
+platform towed out to sea (111 thousand / 1.8 million), walking inside a ship's engine (286 thousand / 2.6 million).
+
+## 10. Sources
 
 - The channel: https://www.youtube.com/@ThatBritishGuy008/shorts
 - Lift: https://www.otis.com/en/uk/our-company/history · https://elevatorworld.com/?p=24060 ·
