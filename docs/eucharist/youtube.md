@@ -65,6 +65,9 @@ This channel is for every Christian. The video quotes John, Luke, Ignatius and J
 for the tile: the man of the first second holds his own piece of bread up beside his face in warm light and looks at it,
 unsure (his change after option 3 below: "the guy holding up his own piece of bread with uncertainty with the same
 title"; frame 3 of `EuchThumb`, `eucharist_thumb_d.png`). 2160 x 3840. Check on the saved file: PASS, 0 FAIL, 4 WARN (`docs/eucharist/thumb_check.json`).
+The picture with the OFFERED piece (option 3) was rendered again at his word with a better hold (the thumb presses the
+piece's front, the first finger comes over its top): `out/eucharist/thumb/eucharist_thumb_c.png`, check PASS. It is a
+second finished choice; the saved final stays his own piece until he says otherwise.
 Upload it in YouTube Studio on a computer: Content, Shorts, the pencil, Thumbnail, Upload file, Save (or the Studio phone app).
 
 The owner asked (2026-12-31) for a thumbnail with a clearly understood question that says what the video is about and still
