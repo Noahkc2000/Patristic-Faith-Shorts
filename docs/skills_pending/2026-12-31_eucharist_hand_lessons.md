@@ -1,4 +1,4 @@
-# Lessons from the Eucharist build (2026-12-31), waiting for the owner's yes
+# Lessons from the Eucharist build (2026-12-31). ADDED to the two skill files on 2026-12-31 (the owner's yes)
 
 For `.claude/skills/real-hands/SKILL.md` (Lessons) and `.claude/skills/apostolic-shorts/LESSONS.md`.
 
@@ -12,7 +12,7 @@ For `.claude/skills/real-hands/SKILL.md` (Lessons) and `.claude/skills/apostolic
    never a brown oval.
 5. Make the probe file BEFORE the last hand round, not after. A new probe changes which moments the hand gate cuts
    out, so the reviewed pictures no longer match one to one.
-6. After the first two hand rounds, send fresh reviewers only the pictures that changed. Ten full rounds cost about
-   five hours on this video.
+6. After the first two hand rounds, send fresh reviewers only the pictures that changed (ten full rounds cost about
+   five hours on this video). The file that is DELIVERED still gets the full two-reviewer pass: the faith2 rule stands.
 7. A whole-video blind review belongs BEFORE the long hand rounds: it found the bread, a 4-frame background glitch and
    a table that cut people off, which no hand round could find.

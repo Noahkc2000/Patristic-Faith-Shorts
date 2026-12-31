@@ -262,3 +262,18 @@ robe the soft toe of today stays, because a flat sole under a hem read as a bar)
 They are small at full-body size; check them on the close shots. Finished videos are not changed. This answers section 6b
 ("waiting for the owner's yes") and the two SEE ALSO notes in section 7. The joined shoulder is NOT drawn from behind, on a
 bare arm, on armour, on vestments, beside a mantle of another colour, or on an arm that lies over a beard.
+
+## 10. Lessons from the Eucharist build (2026-12-31, the owner's yes)
+- A HELD THING NEEDS A FINGER OR THE THUMB DRAWN OVER IT. Bread that only lay in front of an open hand was read by both
+  blind reviewers as "stuck on" in every round, until the thumb was laid over the crust. The same holds for a cup, a
+  scroll, a stone.
+- WHEN A HAND-DRAWN CLOSE HAND IS MADE BIGGER, EVERY PATCH ON IT GROWS WITH IT. A patch that joins the thumb or a
+  knuckle to the hand, left at its old size, puts the closed "sausage" outline back. Tie the patch to the hand's size
+  in the code, never to a fixed number.
+- WHAT IS WORN AT THE WRIST SITS ON THE JOIN. Where a forearm meets the hand model there are small steps in the
+  outline. A cuff, a band or an iron goes ON that join, not further up the arm.
+- THE DELIVERED FILE GETS THE FULL TWO-REVIEWER PASS. In the middle rounds fresh reviewers may be sent only the
+  pictures that changed. The last file is looked at whole, by two reviewers who have seen nothing (the faith2 rule
+  stands: reviews are never carried over to the file that is delivered).
+- MAKE THE PROBE FILE BEFORE THE LAST HAND ROUND, NOT AFTER. A new probe changes which moments the hand gate cuts
+  out, so the pictures no longer match the reviewed ones one to one.

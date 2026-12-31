@@ -2373,3 +2373,13 @@ What the sin build taught, each one cost a fix round:
   nothing changes; its self-test passes (9 of 9). (2) tools/qa_all.py ran the sound check without SCORE=1, so the people-made music failed the
   "sustained tones" row: docs/<video>/music.md now counts as a score, like score_prompt.txt. With it the sound check passes (-14.0 LUFS, true peak
   -1.9 dBTP, no digital silence).
+- THE EUCHARIST BUILD (2026-12-31, about sixteen hours against the aim of five to eight; the owner's yes to these lessons).
+  (1) A held thing needs a finger or the thumb drawn OVER it, or it reads as stuck on (skill real-hands, section 10).
+  (2) A bigger hand-drawn hand needs its patches made bigger with it. (3) A cuff, band or iron sits ON the wrist join.
+  (4) A dropped or carried thing must read as what it is at phone size: bread is a torn half loaf with a pale torn
+  face, never a brown oval. Five blind reviewers could not name the first version. (5) Make the probe file before the
+  last hand round. (6) Ten full hand rounds cost about five hours: after the first two rounds send fresh reviewers only
+  the pictures that changed, and keep the full two-reviewer pass for the file that is delivered. (7) The blind review of
+  the WHOLE video belongs before the long hand rounds: it found the bread, a 4-frame background glitch and a table that
+  cut people off, which no hand round could find. Also: after every full render, scan every frame for a dropped
+  background (out/eucharist/tools/flash.py is a model for the scan).

@@ -664,8 +664,8 @@
    "cy": 1167,
    "px": 51,
    "id": "h033",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h033.jpg",
    "sheet": "sheet_06.jpg"
   },
@@ -844,8 +844,8 @@
    "cy": 1246,
    "px": 48,
    "id": "h042",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h042.jpg",
    "sheet": "sheet_07.jpg"
   },
@@ -2424,8 +2424,8 @@
    "cy": 1096,
    "px": 87,
    "id": "h121",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h121.jpg",
    "sheet": "sheet_21.jpg"
   },
@@ -2484,8 +2484,8 @@
    "cy": 1190,
    "px": 68,
    "id": "h124",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h124.jpg",
    "sheet": "sheet_21.jpg"
   },
@@ -2524,8 +2524,8 @@
    "cy": 1214,
    "px": 61,
    "id": "h126",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h126.jpg",
    "sheet": "sheet_21.jpg"
   },
@@ -3344,8 +3344,8 @@
    "cy": 1298,
    "px": 48,
    "id": "h167",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h167.jpg",
    "sheet": "sheet_28.jpg"
   },
@@ -3404,8 +3404,8 @@
    "cy": 1321,
    "px": 44,
    "id": "h170",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h170.jpg",
    "sheet": "sheet_29.jpg"
   },
@@ -4764,7 +4764,7 @@
    "cy": 1190,
    "px": 52,
    "id": "h238",
-   "verdict": "HIDDEN",
+   "verdict": "OK",
    "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h238.jpg",
    "sheet": "sheet_40.jpg"
@@ -4824,8 +4824,8 @@
    "cy": 1172,
    "px": 42,
    "id": "h241",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h241.jpg",
    "sheet": "sheet_41.jpg"
   },
@@ -4884,8 +4884,8 @@
    "cy": 1179,
    "px": 59,
    "id": "h244",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h244.jpg",
    "sheet": "sheet_41.jpg"
   },
@@ -5004,8 +5004,8 @@
    "cy": 1162,
    "px": 43,
    "id": "h250",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h250.jpg",
    "sheet": "sheet_42.jpg"
   },
@@ -5104,8 +5104,8 @@
    "cy": 1117,
    "px": 46,
    "id": "h255",
-   "verdict": "OK",
-   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h255.jpg",
    "sheet": "sheet_43.jpg"
   },
@@ -5524,7 +5524,7 @@
    "cy": 1117,
    "px": 43,
    "id": "h276",
-   "verdict": "HIDDEN",
+   "verdict": "OK",
    "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h276.jpg",
    "sheet": "sheet_46.jpg"
@@ -5604,7 +5604,7 @@
    "cy": 1160,
    "px": 58,
    "id": "h280",
-   "verdict": "HIDDEN",
+   "verdict": "OK",
    "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h280.jpg",
    "sheet": "sheet_47.jpg"
@@ -5624,7 +5624,7 @@
    "cy": 1150,
    "px": 63,
    "id": "h281",
-   "verdict": "HIDDEN",
+   "verdict": "OK",
    "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h281.jpg",
    "sheet": "sheet_47.jpg"
@@ -5925,7 +5925,7 @@
    "px": 41,
    "id": "h296",
    "verdict": "OK",
-   "note": "",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h296.jpg",
    "sheet": "sheet_50.jpg"
   },
@@ -6204,8 +6204,8 @@
    "cy": 1220,
    "px": 53,
    "id": "h310",
-   "verdict": "OK",
-   "note": "",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h310.jpg",
    "sheet": "sheet_52.jpg"
   },
@@ -6224,8 +6224,8 @@
    "cy": 1220,
    "px": 59,
    "id": "h311",
-   "verdict": "OK",
-   "note": "",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h311.jpg",
    "sheet": "sheet_52.jpg"
   },
@@ -6405,7 +6405,7 @@
    "px": 41,
    "id": "h320",
    "verdict": "OK",
-   "note": "",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h320.jpg",
    "sheet": "sheet_54.jpg"
   },
@@ -6665,7 +6665,7 @@
    "px": 49,
    "id": "h333",
    "verdict": "OK",
-   "note": "",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h333.jpg",
    "sheet": "sheet_56.jpg"
   },
@@ -6684,8 +6684,8 @@
    "cy": 1230,
    "px": 49,
    "id": "h334",
-   "verdict": "OK",
-   "note": "",
+   "verdict": "HIDDEN",
+   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h334.jpg",
    "sheet": "sheet_56.jpg"
   },
@@ -8185,7 +8185,7 @@
    "px": 42,
    "id": "h409",
    "verdict": "OK",
-   "note": "",
+   "note": "The hero hold, redrawn in round 7 after both reviewers of round 6 read it as a thumb on a forearm with a stump below: the hand is now one piece that clamps the end of the loaf. A short hand comes from the cuff (the sleeve is brought down to the wrist), the thumb with its nail lies on the top, the first finger lies under the near rim, joined to the hand; nothing hangs below. Opened at full size, whole and broken.",
    "file": "out/hands/eucharist_v12/h409.jpg",
    "sheet": "sheet_69.jpg"
   },
@@ -8205,7 +8205,7 @@
    "px": 42,
    "id": "h410",
    "verdict": "OK",
-   "note": "",
+   "note": "The hero hold, redrawn in round 7 after both reviewers of round 6 read it as a thumb on a forearm with a stump below: the hand is now one piece that clamps the end of the loaf. A short hand comes from the cuff (the sleeve is brought down to the wrist), the thumb with its nail lies on the top, the first finger lies under the near rim, joined to the hand; nothing hangs below. Opened at full size, whole and broken.",
    "file": "out/hands/eucharist_v12/h410.jpg",
    "sheet": "sheet_69.jpg"
   },
@@ -8224,8 +8224,8 @@
    "cy": 1094,
    "px": 100,
    "id": "h411",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h411.jpg",
    "sheet": "sheet_69.jpg"
   },
@@ -8504,8 +8504,8 @@
    "cy": 1256,
    "px": 111,
    "id": "h425",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h425.jpg",
    "sheet": "sheet_71.jpg"
   },
@@ -8585,7 +8585,7 @@
    "px": 45,
    "id": "h429",
    "verdict": "OK",
-   "note": "",
+   "note": "Opened at full size. At the table: either the hand of a man sitting there, cut by the edge of the table in front of him, or His hand on the end of the loaf. His arms reach toward us, so the forearm is short in the picture and the hand is seen just below the sleeve; the hand is whole, the thumb on top. Told to the owner as a limit: His sleeves look short in the close supper shots.",
    "file": "out/hands/eucharist_v12/h429.jpg",
    "sheet": "sheet_72.jpg"
   },
@@ -8605,7 +8605,7 @@
    "px": 45,
    "id": "h430",
    "verdict": "OK",
-   "note": "",
+   "note": "Opened at full size. At the table: either the hand of a man sitting there, cut by the edge of the table in front of him, or His hand on the end of the loaf. His arms reach toward us, so the forearm is short in the picture and the hand is seen just below the sleeve; the hand is whole, the thumb on top. Told to the owner as a limit: His sleeves look short in the close supper shots.",
    "file": "out/hands/eucharist_v12/h430.jpg",
    "sheet": "sheet_72.jpg"
   },
@@ -8624,8 +8624,8 @@
    "cy": 1255,
    "px": 111,
    "id": "h431",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h431.jpg",
    "sheet": "sheet_72.jpg"
   },
@@ -8864,7 +8864,7 @@
    "cy": 1103,
    "px": 81,
    "id": "h443",
-   "verdict": "HIDDEN",
+   "verdict": "OK",
    "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h443.jpg",
    "sheet": "sheet_74.jpg"
@@ -8884,7 +8884,7 @@
    "cy": 1114,
    "px": 84,
    "id": "h444",
-   "verdict": "HIDDEN",
+   "verdict": "OK",
    "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h444.jpg",
    "sheet": "sheet_74.jpg"
@@ -9764,7 +9764,7 @@
    "cy": 1157,
    "px": 62,
    "id": "h488",
-   "verdict": "HIDDEN",
+   "verdict": "OK",
    "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h488.jpg",
    "sheet": "sheet_82.jpg"
@@ -10444,8 +10444,8 @@
    "cy": 1171,
    "px": 96,
    "id": "h522",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h522.jpg",
    "sheet": "sheet_87.jpg"
   },
@@ -10605,7 +10605,7 @@
    "px": 65,
    "id": "h530",
    "verdict": "OK",
-   "note": "",
+   "note": "Opened at full size: the crossed open palms the bread is laid in (the right hand on the left), and the hand that gives it. The piece lies on the upper palm toward the wrist and is not gripped, on purpose: it has just been laid there. Fingers of both hands are seen beyond it. The small step at the wrist of the giving hand is where the hand model meets the forearm (2 or 3 px in the video); the darker band above the sleeve is the shade side of the forearm.",
    "file": "out/hands/eucharist_v12/h530.jpg",
    "sheet": "sheet_89.jpg"
   },
@@ -10664,8 +10664,8 @@
    "cy": 1173,
    "px": 96,
    "id": "h533",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "Opened at full size: the crossed open palms the bread is laid in (the right hand on the left), and the hand that gives it. The piece lies on the upper palm toward the wrist and is not gripped, on purpose: it has just been laid there. Fingers of both hands are seen beyond it. The small step at the wrist of the giving hand is where the hand model meets the forearm (2 or 3 px in the video); the darker band above the sleeve is the shade side of the forearm.",
    "file": "out/hands/eucharist_v12/h533.jpg",
    "sheet": "sheet_89.jpg"
   },
@@ -10784,8 +10784,8 @@
    "cy": 1124,
    "px": 64,
    "id": "h539",
-   "verdict": "HIDDEN",
-   "note": "No hand at the middle of the crop (both reviewers): it is behind a body, the table or a thing, or outside the frame. Looked at on the sheets.",
+   "verdict": "OK",
+   "note": "One reviewer could not see this hand (small, or partly covered); the other saw it and named no fault. Looked at on the sheets.",
    "file": "out/hands/eucharist_v12/h539.jpg",
    "sheet": "sheet_90.jpg"
   },
@@ -11761,7 +11761,7 @@
    "box": 320.0,
    "added": true,
    "verdict": "OK",
-   "note": "Ignatius's flat hand on the letter (close-up, drawn by hand)",
+   "note": "A close pen hand. On the Greek page (30 to 38 s): the first finger is outlined whole where it crosses the pen, as the hand model draws a finger in front of a held thing; thumb with its nail under it. On the ship (69 to 72.5 s): both reviewers of round 10 named the thumb as a closed shape laid on the hand; the patch that joins the thumb to the hand had stayed small when the hand was drawn larger. Resized for round 11. Round 11's two fresh reviewers then named the first finger's closed knuckle and steps and a stray line at the wrist: for round 12 the knuckle was joined to the back of the hand and the iron cuff was moved onto the wrist, over the join. Of the two reviewers of the changed pictures one named no fault and one named small loose ends of the ink line (medium; grip and thumb side right). In the full pass on the delivered file one reviewer named nothing on it and the other a jagged line at the knuckle (medium) and a square-cut shade band beside the thumb of the flat hand (low). Opened at full size: it reads as a hand writing. Told to the owner as a small thing left.",
    "file": "out/hands/eucharist_v12/h588.jpg",
    "sheet": "sheet_98.jpg"
   },
@@ -11780,7 +11780,7 @@
    "box": 320.0,
    "added": true,
    "verdict": "OK",
-   "note": "A close pen hand. On the Greek page (30 to 38 s): the first finger is outlined whole where it crosses the pen, as the hand model draws a finger in front of a held thing; thumb with its nail under it. On the ship (69 to 72.5 s): both reviewers of round 10 named the thumb as a closed shape laid on the hand; the patch that joins the thumb to the hand had stayed small when the hand was drawn larger. Resized for round 11. Round 11's two fresh reviewers then named the first finger's closed knuckle and steps and a stray line at the wrist: for round 12 the knuckle was joined to the back of the hand and the iron cuff was moved onto the wrist, over the join. Of round 12's two fresh reviewers one named no fault; the other named small loose ends of the ink line (medium) and said the grip and the thumb side are right. Opened at full size: it reads as a hand writing. Told to the owner as a small thing left.",
+   "note": "A close pen hand. On the Greek page (30 to 38 s): the first finger is outlined whole where it crosses the pen, as the hand model draws a finger in front of a held thing; thumb with its nail under it. On the ship (69 to 72.5 s): both reviewers of round 10 named the thumb as a closed shape laid on the hand; the patch that joins the thumb to the hand had stayed small when the hand was drawn larger. Resized for round 11. Round 11's two fresh reviewers then named the first finger's closed knuckle and steps and a stray line at the wrist: for round 12 the knuckle was joined to the back of the hand and the iron cuff was moved onto the wrist, over the join. Of the two reviewers of the changed pictures one named no fault and one named small loose ends of the ink line (medium; grip and thumb side right). In the full pass on the delivered file one reviewer named nothing on it and the other a jagged line at the knuckle (medium) and a square-cut shade band beside the thumb of the flat hand (low). Opened at full size: it reads as a hand writing. Told to the owner as a small thing left.",
    "file": "out/hands/eucharist_v12/h589.jpg",
    "sheet": "sheet_99.jpg"
   },
@@ -11799,7 +11799,7 @@
    "box": 320.0,
    "added": true,
    "verdict": "OK",
-   "note": "Ignatius's flat hand, later",
+   "note": "A close pen hand. On the Greek page (30 to 38 s): the first finger is outlined whole where it crosses the pen, as the hand model draws a finger in front of a held thing; thumb with its nail under it. On the ship (69 to 72.5 s): both reviewers of round 10 named the thumb as a closed shape laid on the hand; the patch that joins the thumb to the hand had stayed small when the hand was drawn larger. Resized for round 11. Round 11's two fresh reviewers then named the first finger's closed knuckle and steps and a stray line at the wrist: for round 12 the knuckle was joined to the back of the hand and the iron cuff was moved onto the wrist, over the join. Of the two reviewers of the changed pictures one named no fault and one named small loose ends of the ink line (medium; grip and thumb side right). In the full pass on the delivered file one reviewer named nothing on it and the other a jagged line at the knuckle (medium) and a square-cut shade band beside the thumb of the flat hand (low). Opened at full size: it reads as a hand writing. Told to the owner as a small thing left.",
    "file": "out/hands/eucharist_v12/h590.jpg",
    "sheet": "sheet_99.jpg"
   },
@@ -11818,7 +11818,7 @@
    "box": 320.0,
    "added": true,
    "verdict": "OK",
-   "note": "A close pen hand. On the Greek page (30 to 38 s): the first finger is outlined whole where it crosses the pen, as the hand model draws a finger in front of a held thing; thumb with its nail under it. On the ship (69 to 72.5 s): both reviewers of round 10 named the thumb as a closed shape laid on the hand; the patch that joins the thumb to the hand had stayed small when the hand was drawn larger. Resized for round 11. Round 11's two fresh reviewers then named the first finger's closed knuckle and steps and a stray line at the wrist: for round 12 the knuckle was joined to the back of the hand and the iron cuff was moved onto the wrist, over the join. Of round 12's two fresh reviewers one named no fault; the other named small loose ends of the ink line (medium) and said the grip and the thumb side are right. Opened at full size: it reads as a hand writing. Told to the owner as a small thing left.",
+   "note": "A close pen hand. On the Greek page (30 to 38 s): the first finger is outlined whole where it crosses the pen, as the hand model draws a finger in front of a held thing; thumb with its nail under it. On the ship (69 to 72.5 s): both reviewers of round 10 named the thumb as a closed shape laid on the hand; the patch that joins the thumb to the hand had stayed small when the hand was drawn larger. Resized for round 11. Round 11's two fresh reviewers then named the first finger's closed knuckle and steps and a stray line at the wrist: for round 12 the knuckle was joined to the back of the hand and the iron cuff was moved onto the wrist, over the join. Of the two reviewers of the changed pictures one named no fault and one named small loose ends of the ink line (medium; grip and thumb side right). In the full pass on the delivered file one reviewer named nothing on it and the other a jagged line at the knuckle (medium) and a square-cut shade band beside the thumb of the flat hand (low). Opened at full size: it reads as a hand writing. Told to the owner as a small thing left.",
    "file": "out/hands/eucharist_v12/h591.jpg",
    "sheet": "sheet_99.jpg"
   },
@@ -11875,7 +11875,7 @@
    "box": 320.0,
    "added": true,
    "verdict": "OK",
-   "note": "the helper's hand that gives the piece",
+   "note": "Opened at full size: the crossed open palms the bread is laid in (the right hand on the left), and the hand that gives it. The piece lies on the upper palm toward the wrist and is not gripped, on purpose: it has just been laid there. Fingers of both hands are seen beyond it. The small step at the wrist of the giving hand is where the hand model meets the forearm (2 or 3 px in the video); the darker band above the sleeve is the shade side of the forearm.",
    "file": "out/hands/eucharist_v12/h594.jpg",
    "sheet": "sheet_99.jpg"
   },
@@ -11894,7 +11894,7 @@
    "box": 320.0,
    "added": true,
    "verdict": "OK",
-   "note": "the helper's hand that gives, at the boy",
+   "note": "Opened at full size: the crossed open palms the bread is laid in (the right hand on the left), and the hand that gives it. The piece lies on the upper palm toward the wrist and is not gripped, on purpose: it has just been laid there. Fingers of both hands are seen beyond it. The small step at the wrist of the giving hand is where the hand model meets the forearm (2 or 3 px in the video); the darker band above the sleeve is the shade side of the forearm.",
    "file": "out/hands/eucharist_v12/h595.jpg",
    "sheet": "sheet_100.jpg"
   }
