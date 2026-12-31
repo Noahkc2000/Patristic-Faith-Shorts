@@ -8,7 +8,7 @@ import {Lit} from '../engine/light/LightKit';
 import {lightPlan} from '../engine/light/LightPlan';
 import {GROUPS, S as TS} from './euchTimes';
 import {HELPER, IGNATIUS, Jesus, OLD_WOMAN, PRESIDER, READER, romePerson} from './EuchCast';
-import {type Carry, EuchShotsC, IN_HANDS, type InHands, LOAF, LOAF_GRIP, type LoafGrip, MORN, type OverHands, S17, bigCup, inHands, loafHands, overGifts} from './EuchShotsC';
+import {type Carry, EuchShotsC, IN_HANDS, type InHands, LOAF, LOAF_GRIP, type LoafGrip, MORN, type OverHands, S17, bigCup, inHands, loafHands, overGifts, sleeveEnd} from './EuchShotsC';
 import {BreadPiece, CloseHand, LinenFold, LoafHalf} from './EuchWorldC';
 /* The test compositions of group C of the eucharist video (docs/eucharist/build_brief.md). Included once from src/Root.tsx.
      EuchCTest   group C's two stretches one after the other (frames 1717 to 1923, then 2014 to 2614), with the voice. Not part of the video.
@@ -77,6 +77,33 @@ const BIG = {linen: 1.25, piece: 1.5};
 const INS: [string, InHands, number][] = [['1 platform, r in l (now)', {...IN_HANDS, ...BIG}, 1], ['2 cup, close, cloth across', {...IN_HANDS, ...BIG, l: [-16, 4], r: [16, 0], kind: 'cup', size: 1.3, on: 'r', dx: -16}, 1],
   ['3 platform side by side 1.5', {...IN_HANDS, ...BIG, l: [-26, 0], r: [26, 0], on: 'l', dx: 26}, 1], ['4 platform side by side 1.2', {...IN_HANDS, ...BIG, l: [-24, 0], r: [24, 0], on: 'l', dx: 24, size: 1.2}, 1],
   ['5 palmUp side by side', {...IN_HANDS, ...BIG, kind: 'palmUp', opts: {}, l: [-26, 0], r: [26, 0], on: 'l', dx: 26}, 1], ['6 cup side by side 1.5', {...IN_HANDS, ...BIG, kind: 'cup', l: [-24, 0], r: [24, 0], on: 'l', dx: 24}, 1]];
+const G = (o: object) => ({kind: 'grip', gripD: 11, ...o});
+const GB = {l: G({aim: 90, thumbTo: -90}), r: G({aim: 90, thumbTo: -90})};
+const READS: [string, {l: object; r: object} | null, number, number, {from?: number; to?: number; w?: number} | null][] = [
+  ['A the shot now: 1.3, no sleeve end', GB, 22, 1.3, null],
+  ['B 1.3 + to 30, w 21', GB, 22, 1.3, {from: 62, to: 30, w: 21}],
+  ['C 1.3 + to 26, w 21', GB, 22, 1.3, {from: 60, to: 26, w: 21}],
+  ['D 1.3 + to 34, w 22', GB, 22, 1.3, {from: 66, to: 34, w: 22}],
+  ['E 1.2 + to 28, w 20', GB, 22, 1.2, {from: 60, to: 28, w: 20}],
+  ['F 1.2 + to 24, w 19', GB, 22, 1.2, {from: 56, to: 24, w: 19}],
+];
+const cross = (y: number) => ({hands: {l: [26, y - 4] as Pt, r: [-26, y + 8] as Pt}, trueHand: {l: {kind: 'rest', palm: [90, -74], point: -52}, r: {kind: 'rest', palm: [90, -74], point: -128}}});
+const RECV2: [string, object, 'l' | 'r' | null][] = [
+  ['1 before: arms crossed on the chest', cross(-372), null],
+  ['2 out: r in l, cup 1.35', {hands: {l: [-10, -322] as Pt, r: [16, -330] as Pt}, trueHand: {l: {kind: 'platform', palm: [-90, 40], size: 1.35}, r: {kind: 'cup', palm: [-90, 40], size: 1.35}}}, 'r'],
+  ['3 out: side by side cups 1.35', {hands: {l: [-30, -326] as Pt, r: [30, -326] as Pt}, trueHand: {l: {kind: 'cup', palm: [-90, 40], size: 1.35}, r: {kind: 'cup', palm: [-90, 40], size: 1.35}}}, 'r'],
+  ['4 out: r hand only, palmUp 1.45, l on chest', {hands: {l: [24, -374] as Pt, r: [34, -322] as Pt}, trueHand: {l: {kind: 'rest', palm: [90, -74], point: -52}, r: {kind: 'palmUp', size: 1.45}}}, 'r'],
+  ['5 out: r hand only, cup 1.45, l on chest', {hands: {l: [24, -374] as Pt, r: [34, -322] as Pt}, trueHand: {l: {kind: 'rest', palm: [90, -74], point: -52}, r: {kind: 'cup', palm: [-90, 40], size: 1.45}}}, 'r'],
+  ['6 out: r in l, palmUp 1.35', {hands: {l: [-10, -320] as Pt, r: [16, -330] as Pt}, trueHand: {l: {kind: 'palmUp', size: 1.35}, r: {kind: 'palmUp', size: 1.35}}}, 'r'],
+];
+const INS2: [string, InHands, number, number][] = [
+  ['1 now: dy -14', {...IN_HANDS, ...BIG, kind: 'cup', opts: {palm: [-90, 40], point: 90}, l: [-26, 0], r: [26, 0], on: 'r', dx: -26, size: 1.5, dy: -14}, 1, 14],
+  ['2 cloth lower: dy -2', {...IN_HANDS, ...BIG, kind: 'cup', opts: {palm: [-90, 40], point: 90}, l: [-26, 0], r: [26, 0], on: 'r', dx: -26, size: 1.5, dy: -2}, 1, 14],
+  ['3 cloth lower: dy 8', {...IN_HANDS, ...BIG, kind: 'cup', opts: {palm: [-90, 40], point: 90}, l: [-26, 0], r: [26, 0], on: 'r', dx: -26, size: 1.5, dy: 8}, 1, 14],
+  ['4 dy 4, hands 1.75', {...IN_HANDS, ...BIG, kind: 'cup', opts: {palm: [-90, 40], point: 90}, l: [-26, 0], r: [26, 0], on: 'r', dx: -26, size: 1.75, dy: 4}, 1, 14],
+  ['5 dy 4, cloth 1.05, piece 1.5', {...IN_HANDS, linen: 1.05, piece: 1.5, kind: 'cup', opts: {palm: [-90, 40], point: 90}, l: [-26, 0], r: [26, 0], on: 'r', dx: -26, size: 1.6, dy: 4}, 1, 14],
+  ['6 dy 12, hands 1.75, cloth 1.1', {...IN_HANDS, linen: 1.1, piece: 1.5, kind: 'cup', opts: {palm: [-90, 40], point: 90}, l: [-26, 0], r: [26, 0], on: 'r', dx: -26, size: 1.75, dy: 12}, 1, 14],
+];
 const PINCH: [string, 'pinch' | 'tripod' | 'lateral', object, boolean][] = [['pinch roll 0', 'pinch', {}, false], ['pinch roll 55 (the shot)', 'pinch', {roll: 55}, false], ['pinch roll 90', 'pinch', {roll: 90}, false],
   ['tripod roll 55', 'tripod', {roll: 55}, false], ['lateral roll 30', 'lateral', {roll: 30}, false], ['pinch roll 55, piece over', 'pinch', {roll: 55}, true]];
 const OVERS: [string, OverHands][] = [['open p[90,-55] pt 80/100 (the shot)', {kind: 'open', palm: [90, -55], point: [80, 100]}], ['rest p[90,-55] pt 80/100', {kind: 'rest', palm: [90, -55], point: [80, 100]}],
@@ -170,6 +197,16 @@ const EuchCLab: React.FC = () => {
         <Cell key={i} i={i} label={label}><Jesus x={270} y={330 - yy * 1.2 * 1.0805} scale={1.2} t={t} seed={301} alive={false} {...(loafHands(yy, 0, grip, 1.7) as object)} hold={{
           l: <g transform={`translate(${br ? -8 : 0} 0) rotate(${br ? -9 : 0})`}><LoafHalf side={-1} d={LOAF.d} g={grip.g} gy={grip.gy} open={br ? 1 : 0} crack={1} uid={`pa${i}`} /></g>,
           r: <g transform={`translate(${br ? 8 : 0} 0) rotate(${br ? 9 : 0})`}><LoafHalf side={1} d={LOAF.d} g={grip.g} gy={grip.gy} open={br ? 1 : 0} crack={1} uid={`pb${i}`} /></g>}} /></Cell>))}</LampstandStyle></svg>}
+      {f === 23 && <svg width={1080} height={1920} viewBox="0 0 1080 1920"><LampstandStyle people="2027" close>{READS.map(([label, th, dy, size, se], i) => { const p = scrollOpen([0, -350], 112);
+        const q = {...p, hands: {l: [p.hands.l[0], p.hands.l[1] + dy] as Pt, r: [p.hands.r[0], p.hands.r[1] + dy] as Pt}, trueHand: {l: {...(th ? th.l : p.trueHand.l), size}, r: {...(th ? th.r : p.trueHand.r), size}}};
+        const bh = bothHands(q.hands, <OpenScroll c={[0, -350]} w={112} />, `lab23${i}`), LK = (READER as unknown as {look: {robe: string; robeShade?: string; sleeveColor?: string}}).look, RB = {robe: LK.sleeveColor ?? LK.robe, robeShade: LK.robeShade};
+        return <Cell key={i} i={i} label={label}><LampRig {...(READER as unknown as LampRigProps)} x={270} y={330 + 350 * 2.4 * 1.0805 * ((READER as {heightK?: number}).heightK ?? 1)} scale={2.4} t={t} seed={502} alive={false}
+          {...(rigProps(q as never) as RP)} hold={bh} {...(se ? {extra: (h: {l: Pt; r: Pt}) => <g>{sleeveEnd(h.l, q.hands.l, -1, RB.robe, RB.robeShade ?? '#B9AE96', se)}{sleeveEnd(h.r, q.hands.r, 1, RB.robe, RB.robeShade ?? '#B9AE96', se)}</g>} : {})} /></Cell>; })}</LampstandStyle></svg>}
+      {f === 24 && <svg width={1080} height={1920} viewBox="0 0 1080 1920"><LampstandStyle people="2027" close>{RECV2.map(([label, hp, on], i) => (
+        <Cell key={i} i={i} label={label}><LampRig {...(romePerson(0) as unknown as LampRigProps)} x={270} y={330 + 366 * 2.2 * 1.0805 * 0.91} scale={2.2} t={t} seed={542} alive={false} {...(hp as object)}
+          {...(on ? {hold: {[on]: <g transform="translate(-4 -6)"><BreadPiece s={1.6} /></g>}, holdOver: {[on]: true}} : {})} pitch={0.6} /></Cell>))}</LampstandStyle></svg>}
+      {f === 25 && <svg width={1080} height={1920} viewBox="0 0 1080 1920"><LampstandStyle people="2027" close>{INS2.map(([label, h, o, dy], i) => (
+        <Cell key={i} i={i} label={label}><LampRig {...old} x={270} y={330 + 372 * 1.9 * 1.0805 * hO} scale={1.9} t={t} seed={601} alive={false} {...(inHands(YO + dy, o, h) as object)} pitch={0.85} /></Cell>))}</LampstandStyle></svg>}
       {f === 9 && <S17 t={TS.S17 + 1.2} v={1} />}
       {f === 10 && <S17 t={TS.S17 + 1.2} v={2} />}
     </AbsoluteFill>
@@ -180,6 +217,6 @@ export const EuchCompsC: React.FC = () => (
   <>
     <Composition id="EuchCTest" component={EuchCTest} durationInFrames={LEN1 + LEN2} fps={30} width={1080} height={1920} />
     <Composition id="EuchCZoom" component={EuchCZoom} durationInFrames={ZOOM_LIST.length} fps={30} width={1080} height={1920} />
-    <Composition id="EuchCLab" component={EuchCLab} durationInFrames={23} fps={30} width={1080} height={1920} />
+    <Composition id="EuchCLab" component={EuchCLab} durationInFrames={26} fps={30} width={1080} height={1920} />
   </>
 );

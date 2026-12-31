@@ -614,18 +614,46 @@ export const StairWallFront: React.FC<{top: number}> = ({top}) => {
 
 /* ================================================================================================ the writing table of S21b (flat art) */
 /** a Roman scroll case (capsa): a round leather box with its lid off, rolls standing in it. Its base middle at 0,0; `s` px per cm. */
-export const ScrollCase: React.FC<{s: number}> = ({s}) => (
-  <g transform={`scale(${s})`}>
-    <ellipse cx={0} cy={0} rx={15} ry={5} fill="#00000030" />
-    <path d="M -13 -30 L -13 -2 Q 0 5 13 -2 L 13 -30 Z" fill="#7A4A2A" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
-    <path d="M -13 -22 Q 0 -16 13 -22 M -13 -9 Q 0 -3 13 -9" fill="none" stroke="#4E2E18" strokeWidth={1.4} />
-    <path d="M 6 -30 L 6 -3" stroke="#9A6A42" strokeWidth={1.6} opacity={0.7} />
-    {[[-7, -38, 0], [0, -42, 1], [7, -37, 2], [-2, -35, 3]].map(([x, y, i]) => <g key={i}><rect x={x - 3.2} y={y} width={6.4} height={12} fill="#E9D9AE" stroke={INK} strokeWidth={0.7} /><ellipse cx={x} cy={y} rx={3.2} ry={1.3} fill="#D8C594" stroke={INK} strokeWidth={0.7} /><circle cx={x} cy={y} r={0.8} fill="#8A6A44" /></g>)}
-    <ellipse cx={0} cy={-30} rx={13} ry={4.4} fill="none" stroke={INK} strokeWidth={0.9} />
-    <path d="M -13 -30 Q 0 -24 13 -30" fill="none" stroke="#4E2E18" strokeWidth={1.2} />
-    <path d="M -13 -26 Q -24 -34 -16 -44" fill="none" stroke="#5A3A22" strokeWidth={1.6} strokeLinecap="round" />
-  </g>
-);
+export const ScrollCase: React.FC<{s: number}> = ({s}) => {
+  /* a leather book-box (capsa): a round box with two bands and a sewn seam, its carrying strap fallen to the table, and five
+     rolls standing INSIDE it (the front wall is drawn over their lower ends). Each roll shows its wound end and its rod;
+     two carry a title tag. (The owner, 2026-12-31: the first one looked unfinished: flat tubes drawn in front of the rim.) */
+  const LE = '#8C5833', LD = '#5E3820', LL = '#AD7645', PA = '#EADBB2', PS = '#CBB684', W = 0.6;
+  const roll = (x: number, top: number, r: number, lean: number, tag: boolean, k: number) => (
+    <g key={k} transform={`rotate(${lean} ${x} -26)`}>
+      <path d={`M ${x - r} ${top} L ${x - r} -19 L ${x + r} -19 L ${x + r} ${top} Z`} fill={PA} stroke={INK} strokeWidth={W} strokeLinejoin="round" />
+      <path d={`M ${x + r * 0.3} ${top + r * 0.4} L ${x + r * 0.3} -19 L ${x + r - W / 2} -19 L ${x + r - W / 2} ${top + r * 0.2} Z`} fill={PS} opacity={0.75} />
+      <path d={`M ${x - r * 0.5} ${top + r * 0.5} L ${x - r * 0.5} -19`} stroke="#B49E6C" strokeWidth={0.34} />
+      {tag && <g><path d={`M ${x - r + 0.2} ${top + 2.6} l -2.9 0.9 l 0.2 4.4 l 2.7 -0.5 Z`} fill="#F1E6C6" stroke={INK} strokeWidth={0.42} strokeLinejoin="round" /><path d={`M ${x - r - 1.9} ${top + 4.6} l 1.3 -0.3 M ${x - r - 1.8} ${top + 5.9} l 1.2 -0.3`} stroke="#6A5236" strokeWidth={0.3} strokeLinecap="round" /></g>}
+      <ellipse cx={x} cy={top} rx={r} ry={r * 0.42} fill="#F4E9C8" stroke={INK} strokeWidth={W} />
+      <ellipse cx={x} cy={top} rx={r * 0.66} ry={r * 0.27} fill="none" stroke="#A58E5A" strokeWidth={0.32} />
+      <ellipse cx={x} cy={top} rx={r * 0.32} ry={r * 0.14} fill="#7A5A36" stroke="#4A321E" strokeWidth={0.3} />
+    </g>);
+  return (
+    <g transform={`scale(${s})`}>
+      <ellipse cx={1} cy={0.4} rx={18} ry={4.6} fill="#00000030" />
+      {/* the strap: from its ring it hangs straight down the box's side and trails on the table (a loop out to the side read as a mug's handle) */}
+      {([['#1C140E', 3, undefined], [LD, 1.9, undefined], [LL, 0.4, '1 1']] as [string, number, string | undefined][]).map(([c, w, dash], k) => <path key={k} d="M -14.5 -20.6 L -15 -3.4 Q -15.2 1 -19.4 1.4 L -29 2.2" fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} opacity={k === 2 ? 0.8 : 1} />)}
+      {/* the dark inside, seen over the rim */}
+      <ellipse cx={0} cy={-30} rx={14} ry={4.6} fill="#35200F" stroke={INK} strokeWidth={W} />
+      {roll(-6.6, -41, 3.4, -3, true, 0)}{roll(1.2, -46.5, 3.6, 1, false, 1)}{roll(8.2, -42.5, 3.3, 4, false, 2)}
+      {roll(-2.4, -38.5, 3.5, -1.5, false, 3)}{roll(5.2, -37, 3.2, 2.5, true, 4)}
+      {/* the box's front wall, over the rolls' lower ends */}
+      <path d="M -14 -30 Q 0 -20.8 14 -30 L 13 -3 Q 0 3.4 -13 -3 Z" fill={LE} stroke={INK} strokeWidth={W} strokeLinejoin="round" />
+      <path d="M -14 -30 Q -11.4 -28.2 -9.6 -27.2 L -9 -0.7 Q -11.6 -1.7 -13 -3 Z" fill={LD} opacity={0.5} />
+      <path d="M 6.2 -25.7 L 6.6 0.9 L 9 0.1 L 8.7 -26.9 Z" fill={LL} opacity={0.55} />
+      <path d="M 13.2 -29.4 L 12.4 -3.4 Q 11.6 -2.6 10.8 -2.2 L 11.4 -28.2 Z" fill={LD} opacity={0.3} />
+      {/* two bands and the foot */}
+      <path d="M -13.75 -22.8 Q 0 -13.6 13.75 -22.8 L 13.65 -19.8 Q 0 -10.6 -13.65 -19.8 Z" fill={LD} stroke={INK} strokeWidth={0.42} strokeLinejoin="round" />
+      <path d="M -13.3 -8.4 Q 0 0.8 13.3 -8.4 L 13.2 -5.6 Q 0 3.6 -13.2 -5.6 Z" fill={LD} stroke={INK} strokeWidth={0.42} strokeLinejoin="round" />
+      {/* the sewn seam down the front, and the lip of the rim */}
+      <path d="M -2.2 -24.3 L -2 1.4" stroke="#D8B988" strokeWidth={0.46} strokeDasharray="1.1 0.9" strokeLinecap="round" />
+      <path d="M -13.5 -28.5 Q 0 -19.4 13.5 -28.5" fill="none" stroke={LL} strokeWidth={0.55} opacity={0.9} />
+      {/* the strap's ring */}
+      <circle cx={-14.3} cy={-21.3} r={1.5} fill="#B5935B" stroke={INK} strokeWidth={0.42} /><circle cx={-14.3} cy={-21.3} r={0.55} fill="#5E3820" />
+    </g>
+  );
+};
 /** a round seal of red wax with a plain stamped ring, `r` px */
 export const WaxSeal: React.FC<{r: number}> = ({r}) => (
   <g><path d={`M ${-r} 0 Q ${-r * 1.1} ${-r * 0.8} ${-r * 0.3} ${-r} Q ${r * 0.7} ${-r * 1.15} ${r} ${-r * 0.2} Q ${r * 1.12} ${r * 0.8} ${r * 0.2} ${r} Q ${-r * 0.8} ${r * 1.1} ${-r} 0 Z`} fill="#9E2A22" stroke={INK} strokeWidth={Math.max(2, r * 0.09)} />

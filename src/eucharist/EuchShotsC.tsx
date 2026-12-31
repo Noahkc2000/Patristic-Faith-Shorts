@@ -230,17 +230,26 @@ const S20: React.FC<{t: number}> = ({t}) => {
 };
 /* the first finger's knuckle on the close pen hand: a patch of skin that joins the finger to the back of the hand [x, y, r] */
 const KN = [154, -56, 17];
+/* how far the drawn point of the reed pen is from where the wrist offset [180, 178] would put it, px (measured on two frames) */
+const PEN_TIP: Pt = [48, 74];
 /** his own view of the sheet: the line in English, the pen in his chained right hand */
 const S20b: React.FC<{t: number}> = ({t}) => {
   const u = cl((t - S.S20b) / (S.S21 - S.S20b)), z = 1 + 0.045 * settle(u);
-  const L1 = 'the flesh of', L2 = 'our Saviour', tw = at('the flesh', 69.5), wr = cl((t - (tw - 0.8)) / 2.1);
-  // he writes the first line, the hand comes back, he writes the second: the nib is always at the last letter
+  const L1 = 'the flesh of', L2 = 'our Saviour', tw = at('the flesh', 69.5), wr = cl((t - (tw - 0.65)) / 2.2), down = go(t, S.S20b + 0.08, 0.3);
+  // he writes the first line, the hand comes back, he writes the second. The pen's point is ON the line he is writing, at the
+  // edge of the newest ink: the words are uncovered by the point itself (a clip that ends at the nib), so they grow left to
+  // right exactly where the pen is. (The owner, 2026-12-31: the hand was a line too high and the words came by letter count.)
   const a = cl(wr / 0.42), ret = ease((wr - 0.42) / 0.14), b = cl((wr - 0.56) / 0.44);
-  const n1 = Math.round(L1.length * a), n2 = Math.round(L2.length * b), X0 = 300, Y1 = 918, Y2 = 990;
-  const p1: Pt = [X0 + 14 + 318 * a, Y1 - 12], p2: Pt = [X0 + 14 + 356 * b, Y2 - 12];
-  const nib: Pt = [mix(p1[0], p2[0], ret) + 1.6 * Math.sin(t * 15), mix(p1[1], p2[1], ret) - 26 * Math.sin(Math.PI * ret) + 2.4 * Math.sin(t * 21)];
+  const X0 = 300, Y1 = 918, Y2 = 990, W1 = 306, W2 = 338;
+  // each letter is a small down-and-up of the point; between the lines the point lifts and swings back to the margin
+  const stroke = (k: number, n: number) => (k > 0 && k < 1 ? 5 * Math.abs(Math.sin(Math.PI * k * n)) : 0);
+  const p1: Pt = [X0 + 5 + W1 * a, Y1 - 5 - stroke(a, L1.length)], p2: Pt = [X0 + 5 + W2 * b, Y2 - 5 - stroke(b, L2.length)];
+  const nib: Pt = [mix(p1[0], p2[0], ret), mix(p1[1], p2[1], ret) - 30 * Math.sin(Math.PI * ret) - 16 * (1 - down)];
+  const ink1 = X0 + W1 * a, ink2 = X0 + W2 * b;
   nib[1] += (540 - nib[0]) * 0.035;   // the sheet lies a little turned
-  const rw: Pt = [nib[0] + 180, nib[1] + 178], lw: Pt = [150, 1186];
+  // the wrist is set so that the DRAWN point of the pen is at `nib` (measured in the picture: the point is 48 px left of
+  // and 74 px above where the old offset put it). The left hand holds the sheet below the lines, clear of the words.
+  const rw: Pt = [nib[0] + 180 + PEN_TIP[0], nib[1] + 178 + PEN_TIP[1]], lw: Pt = [118, 1322];
   const skin = IGNATIUS.look.skin, sk2 = (IGNATIUS.look as {skinShade?: string}).skinShade ?? '#B08460', sleeve = {color: '#D9CFB8', shade: '#B7AC93', from: 0.5};
   const FONT = {fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: 'italic' as const, fontWeight: 700, fontSize: 52, fill: '#2E2016'};
   return (
@@ -259,8 +268,12 @@ const S20b: React.FC<{t: number}> = ({t}) => {
             {/* the sheet: lines already written above, then his two lines in English */}
             <g transform="translate(540 930)">
               <Sheet w={720} h={600} rot={-2} lines={[1, 1, 1]}>
-                <text x={X0 - 540} y={Y1 - 930} {...FONT}>{L1.slice(0, n1)}</text>
-                <text x={X0 - 540} y={Y2 - 930} {...FONT}>{L2.slice(0, n2)}</text>
+                <defs>
+                  <clipPath id="c20bInk1"><rect x={X0 - 540 - 12} y={Y1 - 930 - 62} width={Math.max(0, ink1 - X0 + 12)} height={84} /></clipPath>
+                  <clipPath id="c20bInk2"><rect x={X0 - 540 - 12} y={Y2 - 930 - 62} width={Math.max(0, ink2 - X0 + 12)} height={84} /></clipPath>
+                </defs>
+                <text x={X0 - 540} y={Y1 - 930} textLength={W1} clipPath="url(#c20bInk1)" {...FONT}>{L1}</text>
+                <text x={X0 - 540} y={Y2 - 930} textLength={W2} clipPath="url(#c20bInk2)" {...FONT}>{L2}</text>
               </Sheet>
             </g>
             <g transform="translate(900 668)"><path d="M -34 -30 Q -44 16 -28 24 L 28 24 Q 44 16 34 -30 Z" fill="#8A5A3C" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><ellipse cx={0} cy={-30} rx={34} ry={12} fill="#1E1611" stroke={INK} strokeWidth={5} /></g>
@@ -347,11 +360,27 @@ const S21b: React.FC<{t: number}> = ({t}) => {
     </RomeShot>
   );
 };
-const scroll = (() => { const p = scrollOpen([0, -350], 112); return {...p, hands: {l: p.hands.l, r: [p.hands.r[0], p.hands.r[1] - 13] as Pt}, trueHand: {l: p.trueHand.l, r: {...p.trueHand.r, curl: [0, 5, 9, 12] as [number, number, number, number]}}}; })();
+/** a sleeve end drawn over the wrist of a hand that holds something (figure units; `H` = where the hand is, `T` = its target, `side` -1 left, 1 right; drawn by the rig's `extra`, over the arms).
+    The hand model's bare wrist is wider than the sleeve it comes out of, and two reviewers read it as a stump laid on the sleeve. */
+export const sleeveEnd = (H: Pt, T: Pt, side: number, color: string, shade: string, o: {from?: number; to?: number; w?: number} = {}) => {
+  const {u} = armFor(T, side), from = o.from ?? 46, to = o.to ?? 19, w = o.w ?? 17;
+  const p = (d: number, k: number) => `${H[0] - u[0] * d - u[1] * k} ${H[1] - u[1] * d + u[0] * k}`;
+  return <g>
+    <path d={`M ${p(from, -w * 1.08)} L ${p(to, -w)} L ${p(to, w)} L ${p(from, w * 1.08)} Z`} fill={color} />
+    <path d={`M ${p(from, -w * 1.08)} L ${p(to, -w)} L ${p(to, w)} L ${p(from, w * 1.08)}`} fill="none" stroke={INK} strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round" />
+    <path d={`M ${p(to + 6, -w + 3)} L ${p(to + 6, w - 3)}`} stroke={shade} strokeWidth={2.4} strokeLinecap="round" />
+  </g>;
+};
+/* the reader's hands (the owner, 2026-12-31: "curled", not holding it easily): each hand is lower on its rod, where a scroll is held,
+   a third larger, and wrapped round the rod with the thumb laid up along it; the right hand a little higher than the left */
+const scroll = (() => { const p = scrollOpen([0, -350], 112), g = {kind: 'grip', gripD: 11, aim: 90, thumbTo: -90, size: 1.3} as const;
+  return {...p, hands: {l: [p.hands.l[0], p.hands.l[1] + 22] as Pt, r: [p.hands.r[0], p.hands.r[1] + 15] as Pt}, trueHand: {l: {...g}, r: {...g, curl: [0, 2, 4, 6] as [number, number, number, number]}}}; })();
+const SLEEVE_END = {from: 43, to: 26, w: 19};   // short: a longer one stuck out past the arm as a loose square flap (both hand reviewers, round 14)
+const READ_SLEEVE: [string, string] = (() => { const l = (READER as unknown as {look: {robe: string; robeShade?: string; sleeveColor?: string}}).look; return [l.sleeveColor ?? l.robe, l.robeShade ?? '#B9AE96'] as [string, string]; })();
 const S22: React.FC<{t: number}> = ({t}) => {
   const cam = aimCam([0.5, 1.45, READ_POS[2] + 4.12], [READ_POS[0], eyesOf(READER as Body), READ_POS[2]], 660, 40, 730);
   const people: P3[] = [
-    stand({id: 'read', b: READER as Body, pos: READ_POS, turned: 0, seed: 502, extra: {...(rigProps(scroll) as Partial<RP>), hold: bothHands(scroll.hands, <OpenScroll c={[0, -350]} w={112} />, 'c22scroll'), pitch: 1, expression: 'serene', ...({lookY: 0.8} as object)}}, t),
+    stand({id: 'read', b: READER as Body, pos: READ_POS, turned: 0, seed: 502, extra: {...(rigProps(scroll) as Partial<RP>), hold: bothHands(scroll.hands, <OpenScroll c={[0, -350]} w={112} />, 'c22scroll'), extra: (h: {l: Pt; r: Pt}) => <g>{sleeveEnd(h.l, scroll.hands.l, -1, READ_SLEEVE[0], READ_SLEEVE[1], SLEEVE_END)}{sleeveEnd(h.r, scroll.hands.r, 1, READ_SLEEVE[0], READ_SLEEVE[1], SLEEVE_END)}</g>, pitch: 1, expression: 'serene', ...({lookY: 0.8} as object)}}, t),
     stand({id: 'pres', b: PRESIDER as Body, pos: PRES_POS, turned: 30, seed: 501, extra: {expression: 'gentle', pitch: 0.3}}, t),
   ];
   return <RomeShot t={t} cam={cam} people={people} seed="euchC22" close><Label text="READINGS" at={S.S22 + 0.08} until={S.S22b} x={540} y={300} size={66} anchor="middle" t={t} /></RomeShot>;
@@ -388,6 +417,19 @@ const ROME_BACK = {...ROME_MORNING, keyDir: [0.62, 0.62, -0.42] as V3};
 const RECV: {k: number; x: number; turned: number; seed: number; hy: number; body: number}[] = [
   {k: 1, x: 0.85, turned: 8, seed: 541, hy: -366, body: 0.94}, {k: 0, x: 0, turned: 0, seed: 542, hy: -366, body: 0.91}, {k: 2, x: -0.85, turned: -8, seed: 543, hy: -372, body: 0.72}];
 const RECV_Z = -0.55;
+/* (the owner, 2026-12-31) They wait with their arms crossed on the chest. When the piece comes, the right hand goes OUT,
+   cupped, and the piece is laid in it; the left hand stays on the chest. Before, the piece lay on two crossed hands at the
+   chest and read as balanced on crossed arms. `k` 0 = waiting, 1 = the hand is out. The old man, who already has his, holds it
+   in his right hand resting in his left. */
+const OUT: Pt = [34, 44];
+const waitOrOut = (y: number, k: number) => ({
+  // the left hand slides back to its own side of the chest as the right goes out: left across the body, its sleeve was hidden
+  // behind the right arm and only its dark cuff showed, a black lump at the wrist (both hand reviewers)
+  hands: {l: [mix(26, -24, k), y - 4 - 2 * k] as Pt, r: [mix(-26, OUT[0], k), mix(y + 8, y + OUT[1], k)] as Pt},
+  trueHand: {l: {kind: 'rest', palm: [90, -74], point: mix(-52, -40, k)}, r: k < 0.45 ? {kind: 'rest', palm: [90, -74], point: -128} : {kind: 'cup', palm: [-90, 40], size: mix(1.15, 1.45, cl((k - 0.45) / 0.4))}}}) as unknown as Partial<RP>;
+/* the old man has his piece already: in his LEFT hand, held out and cupped, the right hand on his chest (the other two use the right) */
+const heldOut = (y: number) => ({hands: {l: [-OUT[0], y + OUT[1]] as Pt, r: [24, y - 6] as Pt},
+  trueHand: {l: {kind: 'cup', palm: [-90, 40], size: 1.45}, r: {kind: 'rest', palm: [90, -74], point: -140}}}) as unknown as Partial<RP>;
 /** the hand that gives: the piece between the thumb and the first fingers, seen from the side so that every finger shows */
 export const GIVE: {kind: 'pinch' | 'tripod' | 'lateral'; side: 1 | -1; opts: object; over: boolean} = {kind: 'pinch', side: -1, opts: {roll: 40}, over: false};
 const S22c: React.FC<{t: number}> = ({t}) => {
@@ -399,14 +441,15 @@ const S22c: React.FC<{t: number}> = ({t}) => {
   const back: P3[] = [{k: 13, x: 0.62, z: 0.8, s: 561}, {k: 6, x: -0.62, z: 0.85, s: 562}, {k: 15, x: 1.9, z: 0.7, s: 563}, {k: 3, x: -1.9, z: 0.8, s: 564}, {k: 5, x: 1.55, z: 2.1, s: 565}, {k: 8, x: -1.5, z: 2.2, s: 566}, {k: 11, x: 0, z: 2.3, s: 567}]
     .map((q) => stand({id: `b${q.k}`, b: romePerson(q.k) as Body, pos: [q.x, 0, q.z], seed: q.s, extra: {pitch: 0.35, expression: 'peaceful'}}, t));
   const recv: P3[] = RECV.map((r, i) => {
-    const has = t >= gives[i], b = romePerson(r.k) as Body, look = go(t, gives[i] - 0.3, 0.4);
-    return stand({id: `r${r.k}`, b, pos: [r.x, 0, RECV_Z], ...(r.turned ? {turned: r.turned} : {}), seed: r.seed, extra: {...recvHands(r.hy), pitch: mix(0.25, 0.85, look), ...({lookY: mix(0.2, 0.8, look)} as object), expression: i === 2 ? 'wonder' : 'gentle',
-      ...(has ? {hold: {r: <g transform="translate(-9 -5)"><BreadPiece s={1.6} /></g>}, holdOver: {r: true}} : {})}}, t);
+    const has = t >= gives[i], b = romePerson(r.k) as Body, look = go(t, gives[i] - 0.3, 0.4), outK = go(t, gives[i] - 0.52, 0.34);
+    const pose = i === 0 ? heldOut(r.hy - 6) : waitOrOut(r.hy - 6, outK);
+    return stand({id: `r${r.k}`, b, pos: [r.x, 0, RECV_Z], ...(r.turned ? {turned: r.turned} : {}), seed: r.seed, extra: {...pose, pitch: mix(0.25, 0.85, look), ...({lookY: mix(0.2, 0.8, look)} as object), expression: i === 2 ? 'wonder' : 'gentle',
+      ...(has ? (i === 0 ? {hold: {l: <g transform="translate(15 -11) scale(-1 1)"><BreadPiece s={1.6} /></g>}, holdOver: {l: true}} : {hold: {r: <g transform="translate(-15 -11)"><BreadPiece s={1.6} /></g>}, holdOver: {r: true}}) : {})}}, t);
   });
   // the helper's right arm comes in from the lower right corner: the sleeve at his upper arm, the elbow, the bare forearm, the wrist, the hand with the piece
   const hand = (() => {
     const i = t < gives[1] + 0.32 ? 1 : 2, tg = gives[i], r = RECV[i], q = place(cam, [r.x, 0, RECV_Z]), kk = q.scale * FIT * r.body;
-    const target: Pt = [q.x + 16 * kk, q.y + r.hy * kk - 6];
+    const target: Pt = [q.x + (OUT[0] - 15) * kk, q.y + (r.hy - 6 + OUT[1] - 11) * kk - 8];   // the hollow of the open hand, not its wrist
     const inn = go(t, tg - 0.42, 0.4), out = go(t, tg + 0.06, 0.3), k2 = inn * (1 - out);
     if (k2 <= 0.001) return null;
     const HL = 136, A = -108, ar = (A * Math.PI) / 180;
@@ -447,13 +490,17 @@ const LM = (el: React.ReactNode, X = 0) => <Lit plan={MORN} at={{X, Z: 3.4}} sha
 const CARRY_HAND = {kind: 'cup', palm: [-90, 40]};
 export type Carry = {l: Pt; r: Pt; trueHand: object; on: 'l' | 'r'; dx: number};
 export const CARRY: Carry = {l: [0, 4], r: [30, 0], trueHand: {l: CARRY_HAND, r: CARRY_HAND}, on: 'l', dx: 44};
+/* where the old woman's two cupped hands end, held out toward the one on the stair: past the hanging end of her veil and above the
+   top of the stair wall. At [-66, -338] one hand was behind the veil's end with its fingers out beside it (a hand reviewer:
+   "loose pieces of fingers"). */
+const S23_OUT: Pt = [-125, -356];
 const S23: React.FC<{t: number}> = ({t}) => {
   const t0 = S.S23;
   // two steps up: each a small rise that eases in and out
   const s1 = go(t, t0 + 0.05, 0.6), s2 = go(t, t0 + 0.72, 0.6), reach = go(t, t0 + 0.95, 0.6);
   const hx = 290 + 62 * s1 + 62 * s2, hy = 1420 - 44 * s1 - 44 * s2 - 7 * Math.sin(Math.PI * s1) - 7 * Math.sin(Math.PI * s2);
   const fwd = 70 + 78 * reach, hands = {l: [fwd + CARRY.l[0], -330 - 22 * reach + CARRY.l[1]] as Pt, r: [fwd + CARRY.r[0], -330 - 22 * reach + CARRY.r[1]] as Pt};
-  const out = go(t, t0 + 0.45, 0.7), cup = cuppedHands([mix(-10, -66, out), mix(-300, -338, out)]);
+  const out = go(t, t0 + 0.45, 0.7), cup = cuppedHands([mix(-10, S23_OUT[0], out), mix(-300, S23_OUT[1], out)]);
   return (
     <AbsoluteFill style={{background: '#E9DCBC'}}>
       <Wrap t={t} seed="euchC23" grade="neutral" particles={null}>
@@ -488,6 +535,7 @@ export const inHands = (y: number, open: number, h: InHands = IN_HANDS) => ({han
     (both blind hand reviewers of the third round). */
 const heldToChest = (y: number) => { const c = rigProps(handOnChest('r', [10, y])) as unknown as {hands: {r: Pt}; trueHand: {l?: object; r?: object}};
   return {...c, hands: {l: [-4, y + 40] as Pt, r: c.hands.r}, trueHand: {...c.trueHand, l: {kind: 'platform', size: 1.2, palm: [-90, 40]}}}; };
+/* (the owner, 2026-12-31: the cloth lay on two crossed hands at her chest and read as balanced on crossed arms. Her hands are now held OUT, lower, cupped under the cloth: the open palm is seen beneath it.) */
 /* (the final: four blind reviewers read the shut white bundle under her hand as a bandaged arm, and no bread was seen in the shot whose line is "not as common bread". The cloth now lies OPEN on her two open hands with the piece of bread in it.) */
 const S23B_OPEN = true;
 const S23b: React.FC<{t: number}> = ({t}) => {
@@ -499,7 +547,7 @@ const S23b: React.FC<{t: number}> = ({t}) => {
         <Over>
           <g transform="translate(540 800) scale(2.35) translate(-805 -640)"><StairWallBack t={t} /></g>
           <LampstandStyle people="2027" close>
-            {LM(<Rig b={OLD_WOMAN as Body} x={540} y={1752} scale={1.68} t={t} seed={601} {...(S23B_OPEN ? inHands(mix(-336, -344, open), 1, {...IN_HANDS, linen: 1.25, piece: 1.5, l: [-16, 4], r: [16, 0], kind: 'cup', size: 1.3, on: 'r', dx: -16}) : {...(heldToChest(mix(-342, -350, open)) as Partial<RP>), hold: {l: <g transform="translate(8 -22)"><LinenFold open={0} s={1.6} /></g>}})}
+            {LM(<Rig b={OLD_WOMAN as Body} x={540} y={1752} scale={1.68} t={t} seed={601} {...(S23B_OPEN ? inHands(mix(-322, -330, open), 1, {...IN_HANDS, linen: 1.08, piece: 1.45, kind: 'cup', opts: {palm: [-90, 40], point: 90}, l: [-26, 0], r: [26, 0], size: 1.75, on: 'r', dx: -26, dy: 31}) : {...(heldToChest(mix(-342, -350, open)) as Partial<RP>), hold: {l: <g transform="translate(8 -22)"><LinenFold open={0} s={1.6} /></g>}})}
               expression="gentle" pitch={0.85} {...({lookY: 0.8} as object)} alive="breath" />, 0.2)}
           </LampstandStyle>
           <g transform="translate(0 470)"><StairWallFront top={950} /></g>

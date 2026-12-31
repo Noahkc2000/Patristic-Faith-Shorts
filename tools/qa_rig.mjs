@@ -39,7 +39,7 @@ import {spawnSync} from 'child_process';
 const args = process.argv.slice(2);
 const SELF = args.includes('--self-test');
 const file = SELF ? null : args[0];
-if (!file && !SELF) { console.log('usage: node tools/qa_rig.mjs <probe.json> [--evidence N] [--json out.json]'); process.exit(2); }
+if (!file && !SELF) { console.log('usage: node tools/qa_rig.mjs <probe.json> [--evidence N] [--json out.json] [--meant "DET@from-to=reason"]'); process.exit(2); }
 const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
 const MINPX = Number(val('--min-px', '14'));
 const BY_ID = args.includes('--by-id');   // follow the rig id, as before 2026-12-24 (later): only to compare with the person key
@@ -593,6 +593,15 @@ const D = JSON.parse(fs.readFileSync(file, 'utf8'));
 const fps = D.fps, every = D.every, [VW, VH] = D.viewport ?? [D.width, D.height];
 const tc = (f) => tcAt(f, fps);
 const {findings, notes, cuts, framesSorted, figureCount} = analyse(D);
+// opt-in (2026-12-31): `--meant "DET@from-to=reason"` (seconds; may be given several times). A FAIL of that kind whose every
+// time lies inside the window was asked for (people who wait with their arms crossed on the chest): it is printed as a WARN
+// with the reason. Without the option nothing changes.
+const MEANT = args.map((a, i) => (a === '--meant' ? args[i + 1] : null)).filter(Boolean)
+  .map((q) => { const m = /^([A-Z-]+)@([\d.]+)-([\d.]+)=(.+)$/.exec(q); return m && {det: m[1], a: +m[2], b: +m[3], why: m[4]}; }).filter(Boolean);
+for (const x of findings) {
+  const m = x.lvl === 'FAIL' && MEANT.find((q) => q.det === x.det && x.times.every(([a, b]) => a / fps >= q.a - 1e-6 && (b + every) / fps <= q.b + 1e-6));
+  if (m) { x.lvl = 'WARN'; x.msg += ` [meant: ${m.why}]`; }
+}
 const nFail = findings.filter((x) => x.lvl === 'FAIL').length, nWarn = findings.length - nFail;
 console.log(`RIG AUDIT ${D.comp}: ${framesSorted.length} frames with people (every ${every}), ${figureCount} figure-frames`);
 const counts = {};

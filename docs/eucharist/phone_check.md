@@ -4,11 +4,10 @@ Made by `python tools/qa_phone.py`. The cover shapes are a model of the YouTube 
 
 ## Result
 
-PASSED: 0 to fix, 42 to look at.
+PASSED: 0 to fix, 41 to look at.
 
 ## To look at
 
-- **FILE**: colour labels are pc, bt470bg, unknown, unknown, not what YouTube asks for (tv, bt709, bt709, bt709), and eucharist_final_upload.mp4 beside it must NOT be uploaded: its picture at 69.3 s is not the picture of the final (near x 576, y 1072). Make it again: python tools/phone_view.py out/eucharist/eucharist_final.mp4 --upload
 - **COVER**: key "CHEW" at 36.7 s is only 0 px from the button column (keep 12 px clear)
 - **COVER**: key "CHEW ×4" at 38.8 s is only 5 px from the button column (keep 12 px clear)
 - **COVER**: key "CHEW ×4" at 38.8 s is only 14 px from the left edge of the screen (keep 20 px clear)
@@ -34,18 +33,18 @@ PASSED: 0 to fix, 42 to look at.
 - **FACE**: a face (head 144 px wide) is under the button column for 2.9 s from 39.4 s (up to 88 % of the face)
 - **FACE**: a face (head 172 px wide) is cut off by the right edge of the screen for 1.6 s from 42.3 s (up to 59 % of the face)
 - **FACE**: a face (head 120 px wide) is under the button column for 0.7 s from 42.3 s (up to 76 % of the face)
-- **FACE**: a face (head 138 px wide) is cut off by the left edge of the screen for 1.2 s from 47.2 s (up to 28 % of the face)
-- **FACE**: a face (head 179 px wide) is cut off by the right edge of the screen for 1.6 s from 57.4 s (up to 60 % of the face)
-- **FACE**: a face (head 181 px wide) is cut off by the left edge of the screen for 1.6 s from 57.4 s (up to 57 % of the face)
-- **FACE**: a face (head 324 px wide) is cut off by the right edge of the screen for 1.3 s from 62.1 s (up to 28 % of the face)
+- **FACE**: a face (head 138 px wide) is cut off by the left edge of the screen for 1.2 s from 47.3 s (up to 28 % of the face)
+- **FACE**: a face (head 181 px wide) is cut off by the left edge of the screen for 1.6 s from 57.3 s (up to 57 % of the face)
+- **FACE**: a face (head 178 px wide) is cut off by the right edge of the screen for 1.6 s from 57.3 s (up to 60 % of the face)
+- **FACE**: a face (head 324 px wide) is cut off by the right edge of the screen for 1.4 s from 62.1 s (up to 28 % of the face)
 - **FACE**: a face (head 330 px wide) is cut off by the left edge of the screen for 0.5 s from 82.7 s (up to 26 % of the face)
 - **DARK**: a face (head 112 px wide) from 12.5 s for 4.2 s: the ink of its eyes and mouth stands out from the skin only 1.0:1 beside a bright window (1.0:1 in a lit room, 1.0:1 in a dark room): the expression is lost in a bright place
 - **DARK**: a face (head 204 px wide) from 20.7 s for 1.0 s: the ink of its eyes and mouth stands out from the skin only 1.2:1 beside a bright window (1.4:1 in a lit room, 1.9:1 in a dark room): the expression is lost in a bright place
 - **DARK**: a face (head 120 px wide) from 40.2 s for 1.9 s: the ink of its eyes and mouth stands out from the skin only 1.3:1 beside a bright window (1.6:1 in a lit room, 2.0:1 in a dark room): the expression is lost in a bright place
-- **DARK**: a face (head 159 px wide) from 57.4 s for 1.6 s: the ink of its eyes and mouth stands out from the skin only 1.2:1 beside a bright window (1.4:1 in a lit room, 1.6:1 in a dark room): the expression is lost in a bright place
 - **DARK**: a face (head 158 px wide) from 57.3 s for 2.4 s: the ink of its eyes and mouth stands out from the skin only 1.2:1 beside a bright window (1.4:1 in a lit room, 1.7:1 in a dark room): the expression is lost in a bright place
 - **DARK**: a face (head 169 px wide) from 57.3 s for 2.4 s: the ink of its eyes and mouth stands out from the skin only 1.0:1 beside a bright window (1.1:1 in a lit room, 1.3:1 in a dark room): the expression is lost in a bright place
-- **DARK**: a face (head 181 px wide) from 57.3 s for 2.4 s: the ink of its eyes and mouth stands out from the skin only 1.2:1 beside a bright window (1.3:1 in a lit room, 1.5:1 in a dark room): the expression is lost in a bright place
+- **DARK**: a face (head 181 px wide) from 57.3 s for 1.6 s: the ink of its eyes and mouth stands out from the skin only 1.2:1 beside a bright window (1.3:1 in a lit room, 1.5:1 in a dark room): the expression is lost in a bright place
+- **DARK**: a face (head 178 px wide) from 57.3 s for 1.6 s: the ink of its eyes and mouth stands out from the skin only 1.0:1 beside a bright window (1.1:1 in a lit room, 1.4:1 in a dark room): the expression is lost in a bright place
 - **YOUTUBE**: a face at 58.5 s (head 158 px): only 46 % of the detail that carries it (about a twentieth of the head) is left in the 608 stream on a calm frame: look at it (python tools/phone_view.py <video> --youtube --at 58.5)
 - **YOUTUBE**: a face at 58.5 s (head 169 px): only 44 % of the detail that carries it (about a twentieth of the head) is left in the 608 stream on a calm frame: look at it (python tools/phone_view.py <video> --youtube --at 58.5)
 - **YOUTUBE**: a face at 58.5 s (head 178 px): only 44 % of the detail that carries it (about a twentieth of the head) is left in the 608 stream on a calm frame: look at it (python tools/phone_view.py <video> --youtube --at 58.5)
@@ -54,6 +53,7 @@ PASSED: 0 to fix, 42 to look at.
 ## The numbers
 
 ```
+FILE     colour labels are pc, bt470bg, unknown, unknown, not what YouTube asks for (tv, bt709, bt709, bt709); its upload file is ready and is the same video: upload eucharist_final_upload.mp4, never this file
 FILE     h264 High, 5.4 Mbit/s, yuvj420p (YouTube suggests 8 Mbit/s for 1080p at 30 frames a second; ours is set by quality, not by rate)
 READER   words from the probe file EuchVideoMix_probe.json (4840 text reports in 936 frames); it matches the picture: 6 of 6 sampled texts were read where it says
 COVER    286 texts checked. On the iPhones from 5.4 to 6.9 inch words must keep clear of: the sides by 76 px, the clock strip above y 170, the top right icons (x over 793 and y under 253), the buttons (x over 882 from y 973) and the title block (from y 1489)
@@ -67,7 +67,7 @@ SIZE     ref        9 texts; smallest capital 31 px = 2.0 mm on a 6.1 inch iPhon
 SIZE     note       1 texts; smallest capital 22 px = 1.5 mm on a 6.1 inch iPhone (17 arcmin at 30 cm, 14 at 36 cm) and 1.2 mm on an iPhone SE; floor 16 arcmin = 21 px, build to 26 px or more
 CONTRAST headline   6 texts measured against the picture behind them: typical 17.0:1, weakest 12.5:1 ("WHY?" at 94.1 s; outdoors 5.5:1 in shade, 2.3:1 in sun; APCA Lc 83)
 CONTRAST key        3 texts measured against the picture behind them: typical 12.7:1, weakest 12.6:1 ("CHEW ×4" at 38.9 s; outdoors 5.5:1 in shade, 2.3:1 in sun; APCA Lc 83)
-CONTRAST caption  146 texts measured against the picture behind them: typical 12.9:1, weakest 11.7:1 ("HIS" at 58.5 s; outdoors 5.4:1 in shade, 2.2:1 in sun; APCA Lc 82)
+CONTRAST caption  146 texts measured against the picture behind them: typical 13.0:1, weakest 11.7:1 ("HIS" at 58.5 s; outdoors 5.4:1 in shade, 2.2:1 in sun; APCA Lc 82)
 CONTRAST verse     79 texts measured against the picture behind them: typical 4.4:1, weakest 3.9:1 ("flesh." at 11.3 s; outdoors 3.0:1 in shade, 1.8:1 in sun; APCA Lc 56)
 CONTRAST label     42 texts measured against the picture behind them: typical 11.0:1, weakest 5.0:1 ("I UNDERSTAND." at 52.5 s; outdoors 3.1:1 in shade, 1.7:1 in sun; APCA Lc 54)
 CONTRAST ref        9 texts measured against the picture behind them: typical 3.4:1, weakest 3.0:1 ("JUSTIN, FIRST APOLOGY 66" at 86.6 s; outdoors 2.5:1 in shade, 1.7:1 in sun; APCA Lc 50)
@@ -145,10 +145,10 @@ YOUTUBE      face (head 158 px): fine detail kept 57 % / 34 %
 YOUTUBE      face (head 169 px): fine detail kept 60 % / 30 %
 YOUTUBE      face (head 181 px): fine detail kept flat / flat
 YOUTUBE      face (head 178 px): fine detail kept 47 % / 26 %
-YOUTUBE  92.7 s, the biggest face (head 552 px): whole picture alike 0.992 / 0.986 (720 / 608 stream; 1 = the same)
+YOUTUBE  92.7 s, the biggest face (head 552 px): whole picture alike 0.992 / 0.987 (720 / 608 stream; 1 = the same)
 YOUTUBE      caption "SAY" (73 px): fine detail kept 80 % / 71 %; machine reader: read in our file, read at 720, read at 608
 YOUTUBE      caption "IT" (73 px): fine detail kept 83 % / 75 %
-YOUTUBE      face (head 552 px): fine detail kept 96 % / 88 %
+YOUTUBE      face (head 552 px): fine detail kept 95 % / 88 %
 YOUTUBE  6.4 s, a small face (head 110 px): whole picture alike 0.837 / 0.778 (720 / 608 stream; 1 = the same)
 YOUTUBE      label "5,000 PEOPLE" (70 px): fine detail kept 78 % / 68 %; machine reader: not read even in our file
 YOUTUBE      face (head 99 px): fine detail kept 49 % / 38 %
