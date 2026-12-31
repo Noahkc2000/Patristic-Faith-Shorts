@@ -62,8 +62,9 @@ This channel is for every Christian. The video quotes John, Luke, Ignatius and J
 
 ## Thumbnail
 **The owner's pick (2026-12-31): `docs/eucharist/eucharist_thumbnail.png`, words JESUS SAID EAT MY FLESH?** A picture made
-for the tile (option 3 below): a hand offers the piece of bread in warm light, the man of the first second looks at it and
-does not take it. 2160 x 3840. Check on the saved file: PASS, 0 FAIL, 4 WARN (`docs/eucharist/thumb_check.json`).
+for the tile: the man of the first second holds his own piece of bread up beside his face in warm light and looks at it,
+unsure (his change after option 3 below: "the guy holding up his own piece of bread with uncertainty with the same
+title"; frame 3 of `EuchThumb`, `eucharist_thumb_d.png`). 2160 x 3840. Check on the saved file: PASS, 0 FAIL, 4 WARN (`docs/eucharist/thumb_check.json`).
 Upload it in YouTube Studio on a computer: Content, Shorts, the pencil, Thumbnail, Upload file, Save (or the Studio phone app).
 
 The owner asked (2026-12-31) for a thumbnail with a clearly understood question that says what the video is about and still

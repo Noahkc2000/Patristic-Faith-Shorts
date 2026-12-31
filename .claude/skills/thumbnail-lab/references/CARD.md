@@ -28,7 +28,10 @@ videos, three dots, Edit), slide to the second, Done. A drawn thumbnail, uploade
 - The tool does not write words. It never cuts them out of the narration.
 - They come from the plan (`hook_lab.json`, the Thumbnail section of `youtube.md`) or from you: `--try-words "A B|C D"`.
 - NO WORDS is better than weak words.
-- 3 words at most. A word the title lacks. Never the title again. No bait.
+- A clear question that says what the video is about (the owner, 2026-12-31). 3 words is the aim; a full question he asks
+  for goes in three lines and is checked with `--max-words 5`. A word the title lacks. Never the title again. No bait.
+- The picture is MADE for the tile: two things that pull against each other, a face that reacts, one bright spot, the
+  thing the question is about held large. Never one figure standing on an empty ground. SKILL.md section 5b.
 - Never the answer, also not in other words: tell the tool the other wordings, `--answer "his forehead; between his eyes"`. Never the outcome (WALKED OUT ALIVE, DAVID WINS). A question mark when the claim is only likely.
 - Never the words of a thumbnail this story already has on the channel: `--used "ONE SPOT"`, or a note in the pack.
 - The picture shows them (the tool cannot see that: you look).

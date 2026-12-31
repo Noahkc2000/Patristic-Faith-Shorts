@@ -6,9 +6,13 @@ description: Christian channel (and any channel whose Shorts are drawn in code) 
 # THUMBNAIL LAB
 
 Owner, 2026-12-24: "find a great thumbnail generator that reads and or watches my video to help with that."
-His standing rules: at most 3 words; plain words that ADD a question to the title; options compared side by side; one big
+His standing rules: a clear question that says what the video is about (3 words is the aim; a full question when he asks, section 5b);
+plain words that ADD a question to the title; options compared side by side; one big
 face with eyes on the viewer; no arrows, red circles or shock faces; never an Orthodox (three-bar) cross on a thumbnail;
 reverence for holy figures.
+
+**Read section 5b before choosing a picture or words (the owner, 2026-12-31).** The words are a clear question that says what
+the video is about. The picture may be MADE for the thumbnail. A portrait on an empty ground is not enough.
 
 ## 0. WHAT TO DO (ten lines)
 
@@ -19,7 +23,8 @@ reverence for holy figures.
 3. Open `out/thumb/<video>/contact.jpg` and `grid.png` at full size and do the BY-EYE tests of section 5 on each proposal.
    The tool proposes UP TO six. Fewer is normal: it does not fill the sheet with twins or weak pictures.
 4. Send the owner both sheets with one line per option: the second, who, the words (or "no words"), the reason.
-   Recommend one. CANDIDATES ONLY. No final picture is drawn until he has picked.
+   Recommend one. CANDIDATES ONLY. No final picture is drawn until he has picked. (Since 2026-12-31 the owner is shown
+   FINISHED options, two or three, built by section 5b: he judges a drawn picture, not a rough mock.)
 5. After his pick, BUILD it from scene code with `ThumbKit`. COPY the two lines of the builder's brief on the page: the
    `frameExact(...)` line and the `<ThumbText .../>` line. Do not tune them by eye (section 8).
 6. Render ONE still at double size (2160 x 3840), inside the render lock, with `--gl=angle`.
@@ -168,6 +173,73 @@ calm face" is our own choice (a second reader asked for it); it is not proven ei
 10. THE WORDS AND THE PICTURE: does THIS picture show THESE words? (The tool knows a moment where words are said. It
     cannot see that a gesture shows them.)
 
+## 5b. THE ENGAGING THUMBNAIL: A CLEAR QUESTION AND A MADE PICTURE (the owner, 2026-12-31)
+
+His words, on the Eucharist thumbnail, in the order he said them:
+- "it needs to be a clearly understood question. ones that make people understand exactly what the video is about but
+  possible leaving room for mystery with the question as well ... for example: Jesus said to eat his flesh?"
+- "if its less effective in your opinion or if you want to incorporate anything else into these thumbnails make sure to do
+  that as well. Your also free to incorporate images and whatever you like."
+- "can we do one that is better like Christ said to eat his flesh? do you understand how to do an engaging thumbnail? ... do
+  you always need to pick a scene from the video but you can create an image that is relevent to the video if it is curated
+  to be for an engaging thubnail and is very fitting."
+
+What happened, so it is not repeated. Round 1: JUST BREAD? over one man standing on an empty ground. He said the question was
+not clear. Round 2: EAT HIS FLESH? over the same man. Every check passed, and he asked for one that is better. Round 3: the
+full question over a picture made for it (a hand offers the bread, the man does not take it). He said yes at once. Round 4,
+his own change: "the guy holding up his own piece of bread with uncertainty with the same title". That is the final. The
+checks could not tell round 2 from rounds 3 and 4.
+
+**THE WORDS: a stranger knows the subject from the words alone.**
+1. Write the plainest question the video really asks. Use the story's own words where the text has them (John 6:52 is the
+   crowd's own question). A teaser that hides the subject (JUST BREAD?, ONE HIDDEN WORD) is not enough any more.
+2. Say WHO when it matters: JESUS SAID is what makes EAT MY FLESH? a question about the Bible and not a horror film.
+3. Leave the answer out. The question says the subject; the video says whether He meant it.
+4. Three words is still the aim and the tool's default. When the plain question needs more, use up to five or six, in THREE
+   lines: the lead line small and white (who said it), then His or the story's words in two large yellow lines.
+   `<Words3>` in `src/eucharist/EuchThumb.tsx` is the model: lead 130, the two key lines 188, top 250. The same five words in
+   TWO lines came out 1.8 mm high on the phone's small tile and failed.
+5. Check it with `--max-words 5` (section 9). The reading rows K7 and K8 still decide: a FAIL there means fewer words or
+   another line break, never smaller letters.
+6. The plainer name wins: JESUS, as the title has it, unless he asks for CHRIST.
+
+**THE PICTURE: made for the tile, not cut from the video.**
+A frame of the video was composed for a moving shot with captions. A thumbnail is one still that must work at 21 mm wide.
+So the picture is DESIGNED. It need not be a scene. Two limits: it uses the video's own people, things and look, and it
+promises only what the video pays.
+
+Four things every picture has (the two Eucharist pictures he took have all four; the two refused ones had one):
+1. A PERSON AND THE THING, PULLING AGAINST EACH OTHER. A man who holds his own piece UP beside his face and is not sure of
+   it (his final pick). An offer and a man who holds back. A door closing on a hungry man. A figure who only stands there,
+   with the thing small and low in his hand, has no pull, however well it is drawn.
+2. A FACE THAT REACTS to the other thing. Eyes on the thing or on the viewer. Troubled, wary, wondering: never a shock face.
+   Use a face with BOTH eyes open ('dismay' worked; 'doubtful' and 'skepticalSquint' half shut one eye, which read as a hurt
+   eye at tile size).
+3. ONE BRIGHT SPOT on the thing the question is about, on a dark, simple ground (a warm bloom behind the bread on dark blue).
+   Never a ring or a round glow behind a holy head.
+4. THE THING THE QUESTION IS ABOUT, large, in a hand that really holds it. A piece of bread the size of a thumbnail's
+   thumbnail is not seen: the piece was drawn 3.7 times its video size.
+
+How to build it:
+- Start from the question, not from the video's frames. Ask: what two things, side by side, make a stranger ask it?
+- `tools/thumb_lab.py` still watches the video first: it finds the people and the moments, and its page says what is weak.
+  Its mocks are a start. They are never the plan.
+- Take a hand that has already passed the hand reviewers (the giving hand of the video, `CloseHand`). For a hand held out
+  from the edge, make it larger as one drawing (`Offer`). For the person's OWN raised hand, draw it on the rig's wrist through
+  the rig's `extra`, with `noArm`, and shrink the rig's own hand (`Own` in `src/eucharist/EuchThumb.tsx`): the rig draws the
+  arm and sleeve, the close hand draws the fingers over the thing. What failed: a raised open hand with bread stuck in front
+  of it read as an oath; a hand at the mouth read as eating; the rig's own pinch read as a fist with bread behind it.
+- The held thing sits BESIDE the face at cheek height, clear of the hair, and inside x 90 to 990.
+- The head and the story thing sit between the words and y 1320 (the phone tile writes the title below that). The legs and
+  the floor go dark from y 1420 down.
+- A holy figure is still never under a big word and never cropped to a body part (section 10). So Christ was not drawn, and
+  the offering hand has a plain sleeve. Say so to the owner in one line: he may ask for Him, calm and whole.
+- A real photo or page may be used when it is the subject (his word). It needs clear rights and his yes to the download,
+  like every picture from outside.
+
+Then show two or three FINISHED options at 2160 x 3840, side by side, with the pick and one reason. Before sending, ask of
+your own pick: would I stop on this? If the honest answer is "it is correct", it is not done.
+
 ## 6. THE WORDS
 
 THE TOOL DOES NOT WRITE WORDS, and it does not cut them out of the narration. Scraps of narration made bad
@@ -186,7 +258,8 @@ Where the words on a mock come from, in this order:
 - SAID: clauses of the narration are listed on the page as raw material for a person. They are never drawn.
 
 The rules (the tool checks them on every source):
-- 3 words at most. No words at all is allowed and is often best.
+- 3 words at most is the aim. Up to five or six when the owner asks for the full question, in three lines (section 5b).
+  A thumbnail with no words is allowed, but he now wants the question on it.
 - At least one word the TITLE does not have. Words that only repeat the title fail.
 - No bait word.
 - NOT THE ANSWER: words that hold half or more of the answer's key words fail (ONLY THE ROPES? when the answer is
@@ -300,7 +373,7 @@ the upload pack. `--sheet out.png` draws the picture on every surface.
 | Row | What it tests | Level |
 |---|---|---|
 | K0 | size and shape (YouTube's rule) | FAIL; under 2160 x 3840 a WARN |
-| K1 | 3 words at most | FAIL |
+| K1 | 3 words at most (`--max-words N`, 3 to 6, when the owner asked for a full question) | FAIL |
 | K2 | the words against the title, the answer, the outcome, bait | FAIL |
 | K4 | the face: under 20 % of the width fails, under 30 % warns | FAIL or WARN |
 | K5 | words over the face (FAIL); words sitting on the top of the hair or hat, under 12 px apart (WARN) | FAIL or WARN |
@@ -348,7 +421,7 @@ PYTHONUTF8=1 python tools/thumb_lab.py <final.mp4> --name <video> --probe out/qa
         [--known <ids or "#robe colour">] [--timings <words.json>] [--title "..."] [--answer "..."] [--try-words "A B|C D"]
         [--used "A B|C D"] [--top 6] [--out <folder>] [--no-md]
 the same command with --cover        only the cover frame: cover.jpg and cover.json
-PYTHONUTF8=1 python tools/thumb_lab.py --check <png> --name <video> [--words "A B"] [--keep "name:x,y,w,h"]
+PYTHONUTF8=1 python tools/thumb_lab.py --check <png> --name <video> [--words "A B"] [--max-words 5] [--keep "name:x,y,w,h"]
         [--accept "K12=why"] [--no-write] [--sheet <out.png>]
 PYTHONUTF8=1 python tools/thumb_lab.py --fresh <video>
 PYTHONUTF8=1 python tools/thumb_lab.py --layout "WORDS" [--up 1.5] [--points "dx,dy|dx,dy"] [--from-tile] [--name <video>]

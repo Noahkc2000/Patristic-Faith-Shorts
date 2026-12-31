@@ -97,6 +97,33 @@ const Offered: React.FC = () => (
     <Shade />
   </>
 );
+/* ---------------------------------------------------------------------------------------------------- his own piece, held up
+   (the owner, after picking the offered piece: "can you change the thumbnail to the guy holding up his own piece of bread with
+   uncertainty with the same title?"). The man holds his piece up beside his face between thumb and fingers and looks at it. */
+export const TH_D = {x: 400, y: 2270, s: 2.0, hand: [196, -430] as Pt, elbow: [138, -282] as Pt, L: 92, ang: -75, piece: 3.4, glow: [800, 1200] as Pt, side: -1 as 1 | -1, rollH: 40};
+const Own: React.FC<{v?: Partial<typeof TH_D>}> = ({v = {}}) => {
+  const D = {...TH_D, ...v};
+  const look = (BREAD_MAN as Body).look as {skin: string; skinShade?: string};
+  return (
+    <>
+      <Wrap t={0} seed="euchThumbD" grade="neutral" particles={null}>
+        <Over>
+          <Ground id="etD" a="#4C5A72" b="#10151E" cy={56} />
+          <defs><radialGradient id="etGlowD" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFE2A0" stopOpacity={0.85} /><stop offset="0.4" stopColor="#F2B45A" stopOpacity={0.32} /><stop offset="1" stopColor="#F2B45A" stopOpacity={0} /></radialGradient></defs>
+          <circle cx={D.glow[0]} cy={D.glow[1]} r={380} fill="url(#etGlowD)" />
+          <LampstandStyle people="2027" close>
+            {lit(<Rig b={BREAD_MAN as Body} x={D.x} y={D.y} scale={D.s} t={0} seed={204} hands={{l: [-104, -218], r: D.hand}} elbows={{r: D.elbow}}
+              trueHand={{l: {kind: 'relaxed', roll: 30}, r: {kind: 'fist', size: 0.02}} as never}
+              extra={(h) => <CloseHand uid="thOwn" wrist={h.r as Pt} ang={D.ang} side={D.side} kind="pinch" L={D.L} noArm skin={look.skin} shade={look.skinShade ?? '#A2764E'} t={0} seed={9} opts={{roll: D.rollH}}
+                held={<g transform={`scale(${D.piece})`}><BreadPiece /></g>} heldOver={false} />}
+              {...({performance: [[-3, 'dismay']], lookX: 0.75, lookY: 0.1} as object)} turn={0.18} pitch={0.1} life={{blink: 0} as never} />, -0.3)}
+          </LampstandStyle>
+        </Over>
+      </Wrap>
+      <Shade />
+    </>
+  );
+};
 const T3: React.CSSProperties = {fontFamily: "'Montserrat', sans-serif", fontWeight: 800, textAlign: 'center', paintOrder: 'stroke fill', position: 'absolute', left: 24, right: 24, lineHeight: 0.98, whiteSpace: 'pre'};
 /** three lines: who said it (white), then His words (yellow, large) */
 const Words3: React.FC<{lead: string; a: string; b: string; top?: number; leadSize?: number; size?: number}> = ({lead, a, b, top = 250, leadSize = 130, size = 188}) => (
@@ -111,8 +138,8 @@ export const EuchThumb: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      {f === 2 ? <Offered /> : <Man />}
-      {f === 2 ? <Words3 lead="JESUS SAID" a="EAT MY" b="FLESH?" /> : f === 0 ? <ThumbText lead="EAT HIS" keyWord="FLESH?" leadSize={156} keySize={216} top={256} />
+      {f >= 3 ? <Own /> : f === 2 ? <Offered /> : <Man />}
+      {f >= 2 ? <Words3 lead="JESUS SAID" a="EAT MY" b="FLESH?" /> : f === 0 ? <ThumbText lead="EAT HIS" keyWord="FLESH?" leadSize={156} keySize={216} top={256} />
         : <ThumbText lead="JUST A" keyWord="SYMBOL?" leadSize={156} keySize={200} top={256} />}
     </AbsoluteFill>
   );

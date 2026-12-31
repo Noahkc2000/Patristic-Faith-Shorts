@@ -2397,3 +2397,10 @@ What the sin build taught, each one cost a fix round:
   (7) A hand added to the hand gate by hand gets a box as big as the HAND (a close hand is 400 px or more): a 100 px box
   showed two reviewers one thumbnail and nothing else. (8) A pose the owner asked for that the people check fails
   (arms crossed on the chest) is told to the check: `node tools/qa_rig.mjs <probe> --meant "FOREARM-CROSS@81.0-82.6=why"`.
+
+## 2026-12-31: the Eucharist thumbnail (the owner's three notes; his yes to add them)
+- A thumbnail that passes every check can still be dull. Two were refused (a man standing alone, JUST BREAD? and EAT HIS
+  FLESH?) and the third was taken at once: the full question JESUS SAID / EAT MY / FLESH? over a picture made for it (a hand
+  offers the bread, the man does not take it). He then asked for the man holding up his OWN piece, unsure, with the same
+  words: that is the final. The whole method is in skill thumbnail-lab, section 5b: read it before any
+  thumbnail.
