@@ -411,6 +411,35 @@
     "sd": 3.98
    },
    "result": null
+  },
+  {
+   "id": "eucharist",
+   "folder": "eucharist",
+   "title": "Jesus let them leave. Why?",
+   "predicted_on": "2026-12-30",
+   "lo": 55.0,
+   "hi": 68.0,
+   "mid": 61.5,
+   "method": "by hand",
+   "why": "An argument video of 94 s, longer than our measured ones (33 to 55 s): the plain guess, set a little lower for the length. The opening is an event with a question on screen (a walk-out); the script scored 93 for clarity with three strangers.",
+   "change": "The first video of the new direction: it defends a belief instead of telling a famous story, and it runs 94 s.",
+   "factors": {
+    "question": "on",
+    "length": "long",
+    "kind": "argument"
+   },
+   "idea_score": null,
+   "hook_score": 88.0,
+   "source": "",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
   }
  ]
 }

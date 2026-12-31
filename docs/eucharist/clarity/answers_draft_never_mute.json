@@ -1,0 +1,64 @@
+{
+ "message": "Jesus told people the bread he gives is his own flesh, and he let a crowd walk out over it because he really meant it and it was not just a symbol.",
+ "question": "Jesus let them leave. Why?",
+ "answer": "Because he meant it. He could have said it was a symbol and kept them, but he did not say it.",
+ "answer_anchor": "HE MEANT IT (93 s)",
+ "whys": [
+  {"id": "S1", "why": "Because he said the bread he would give is his flesh, and they could not see how a man could give them his flesh to eat.", "anchor": "How can this man give us his flesh to eat?"},
+  {"id": "S2", "why": "He did not take it back, he said it harder: eat my flesh and drink my blood or you have no life in you. The Greek page also shows the word going from plain 'eat' to a rough word, 'chew'.", "anchor": "Unless you eat the flesh of the Son of Man and drink his blood"},
+  {"id": "S3", "why": "Because of what he said about eating his flesh and drinking his blood. The card saying they turned back comes right after it. No separate reason is written, I put the two together.", "anchor": "Many of his disciples turned back."},
+  {"id": "S4", "why": "They took it as real. Ignatius called it the flesh of our Saviour and Justin said it was not common bread.", "anchor": "THE FLESH OF OUR SAVIOUR (71 s); \"not as common bread\" (86 s)"}
+ ],
+ "five": [
+  {"i": 1, "a": "That the bread he will give is his flesh.", "anchor": "The bread that I will give for the life of the world is my flesh."},
+  {"i": 2, "a": "Harder. He added drinking his blood and said without it you have no life in you. The word also changes from eat to chew.", "anchor": "HARDER (22 s); YOU HAVE NO LIFE IN YOU (27 s); CHEW, THE ROUGH WORD (37 s)"},
+  {"i": 3, "a": "Symbol.", "anchor": "SYMBOL. (91 s), after ONE WORD (87 s)"},
+  {"i": 4, "a": "The flesh of our Saviour. I never saw the word communion on screen, I guess it is the bread they share on Sunday.", "anchor": "THE FLESH OF OUR SAVIOUR, IGNATIUS (71 s)"},
+  {"i": 5, "a": "Because he meant what he said and would not call it a symbol to keep them.", "anchor": "HE MEANT IT (93 s)"}
+ ],
+ "compared": [
+  {"what": "The plain Greek word for eat was compared to a rougher word, chew", "showed": "that he made it stronger and more physical, not softer", "anchor": "EAT (34 s), CHEW, THE ROUGH WORD (37 s)"},
+  {"what": "What he could have said, 'I only meant a symbol', was compared to what he did say", "showed": "that he had an easy way out and did not take it", "anchor": "I ONLY MEANT A SYMBOL (19 s), HE DIDN'T (21 s)"},
+  {"what": "The Sunday bread was compared to common bread", "showed": "that they did not think it was ordinary bread", "anchor": "\"not as common bread\" (86 s)"}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the man in blue and red who fed 5,000 people and then said the bread is his flesh"},
+  {"name": "Son of Man", "is": "Jesus's name for himself"},
+  {"name": "The Twelve", "is": "the ones who stayed when the others left"},
+  {"name": "John", "is": "whoever the Gospel of John is named after, it was written in Greek; not told more"},
+  {"name": "Ignatius", "is": "a bishop, a church leader from Antioch about AD 110, writing in chains on a ship"},
+  {"name": "Justin", "is": "someone who wrote to the emperor about what Christians did each Sunday, about AD 155"},
+  {"name": "the man in yellow and blue", "is": "one of the Twelve who answers Jesus; I did not see his name"}
+ ],
+ "lost": [
+  {"line": "O ΤΡΩΓΩΝ ΜΟΥ, repeated on the JOHN 6 page (38 s)", "why": "the same Greek word is lit up several times and nothing written tells me why, I guess it means he kept saying chew"},
+  {"line": "BY 155 / NAMED (72 to 74 s)", "why": "a new year, a new place and a new person right after Ignatius; it took me a moment to see this was a second witness"}
+ ],
+ "left": [
+  {"q": "How can bread be his flesh? What does that actually mean?", "after": "This is my body."},
+  {"q": "Why was Ignatius in chains with soldiers?", "after": "A CHURCH LEADER FROM ANTIOCH ABOUT AD 110"},
+  {"q": "Who is the man in yellow who answers Jesus?", "after": "Lord, to whom shall we go?"}
+ ],
+ "unknown": ["Capernaum", "Smyrnaeans", "First Apology", "Gospel", "Antioch"],
+ "repeat": "Jesus could have kept the whole crowd by saying it was just a symbol, but he did not say it, because he meant it.",
+ "repeat_anchor": "ONE WORD (87 s), SYMBOL. (91 s), HE MEANT IT (93 s)",
+ "swipe": "Maybe at the Greek page, around THE GOSPEL OF JOHN, WRITTEN IN GREEK (31 s)",
+ "pictures": [
+  {"id": "0", "sees": "people walking away from Jesus, and one of them drops a torn piece of bread", "verdict": "shows it"},
+  {"id": "4", "sees": "a huge crowd sitting on a hill by a lake, the day before", "verdict": "shows it"},
+  {"id": "7", "sees": "a boy with a basket of five loaves and some fish; I took it that this is what fed the 5,000", "verdict": "shows it"},
+  {"id": "13", "sees": "two men in the crowd arguing about what he said, Jesus behind them", "verdict": "shows it"},
+  {"id": "19", "sees": "the words 'I only meant a symbol' over Jesus, not crossed out; for a second it looked like he was saying it, until HE DIDN'T came", "verdict": "opposite"},
+  {"id": "28", "sees": "a worried boy and a woman putting a hand on him, an old man standing up; I think they are upset by the words and about to go, not certain", "verdict": "shows it"},
+  {"id": "38", "sees": "a page of Greek with the same word lit up again and again; no English on this one, so I could only guess", "verdict": "something else"},
+  {"id": "45", "sees": "people walking out past Jesus with the bread left on the floor", "verdict": "shows it"},
+  {"id": "52", "sees": "the man in yellow with 'I understand' crossed out, so he did not claim to understand", "verdict": "shows it"},
+  {"id": "63", "sees": "Jesus breaking a loaf at his last supper", "verdict": "shows it"},
+  {"id": "65", "sees": "a map with a loaf travelling from Jerusalem to Antioch to Rome, the belief spreading with dates", "verdict": "shows it"},
+  {"id": "68", "sees": "an old bishop writing on a ship between two soldiers; the chains are not explained", "verdict": "shows it"},
+  {"id": "76", "sees": "a hand putting pages on a pile, Justin's letter to the emperor", "verdict": "shows it"},
+  {"id": "81", "sees": "people with crossed hands being given small pieces of bread", "verdict": "shows it"},
+  {"id": "84", "sees": "a man bringing something wrapped in white cloth to an old woman at her door; at first the cloth looked like a bandage on his hand", "verdict": "shows it"},
+  {"id": "91", "sees": "Jesus alone in the empty room with the word SYMBOL fading over him, the word he would not say", "verdict": "shows it"}
+ ]
+}

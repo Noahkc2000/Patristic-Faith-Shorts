@@ -1,0 +1,47 @@
+{
+ "message": "Jesus really meant it when he said the bread is his flesh, he let people walk away rather than call it a symbol, and the early Christians took him at his word.",
+ "question": "Jesus let them leave. Why?",
+ "answer": "Because he meant it. He would not say it was only a symbol just to keep them.",
+ "answer_anchor": "He wouldn't say it. He meant it.",
+ "whys": [
+  {"id": "S1", "why": "He told them the bread he would give is his flesh, and they could not see how a man could give them his flesh to eat.", "anchor": "How can this man give us his flesh to eat?"},
+  {"id": "S2", "why": "He said it harder. He told them that unless they eat his flesh and drink his blood they have no life in them, and the word for eat turns into a rough word for chewing, four times.", "anchor": "Here his plain word \"eat\" turns into the rough word for chewing"},
+  {"id": "S3", "why": "Because he kept insisting his flesh is true food and his blood is true drink, and never took it back. It was too much for them.", "anchor": "my flesh is true food, and my blood is true drink"},
+  {"id": "S4", "why": "They took them as real. Ignatius called the bread the flesh of our Saviour, and Justin said they do not receive it as common bread.", "anchor": "Bishop Ignatius called that bread \"the flesh of our Saviour.\""}
+ ],
+ "five": [
+  {"i": 1, "a": "That the bread he will give is his flesh.", "anchor": "The bread that I will give... is my flesh"},
+  {"i": 2, "a": "Harder. He said you have no life in you unless you eat his flesh and drink his blood, and then used the chewing word.", "anchor": "Unless you eat the flesh of the Son of Man and drink his blood"},
+  {"i": 3, "a": "Symbol.", "anchor": "One word would've kept that whole crowd from walking out: \"symbol.\""},
+  {"i": 4, "a": "The flesh of our Saviour. That was Ignatius. Justin said it was not common bread.", "anchor": "called that bread \"the flesh of our Saviour.\""},
+  {"i": 5, "a": "Because he meant what he said and would not water it down to keep them.", "anchor": "He wouldn't say it. He meant it."}
+ ],
+ "compared": [
+  {"what": "The plain word eat was compared to the rough word for chewing", "showed": "that he got more blunt, not softer", "anchor": "Here his plain word \"eat\" turns into the rough word for chewing"},
+  {"what": "Jesus was compared to any other teacher", "showed": "that another teacher would have backed down and he did not", "anchor": "Any teacher would've backed down and said, \"I only meant a symbol.\""},
+  {"what": "The bread they receive on Sunday was compared to common bread", "showed": "that the early Christians did not think it was ordinary bread", "anchor": "they receive it \"not as common bread.\""}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who fed five thousand and then said the bread is his flesh"},
+  {"name": "John", "is": "the one who wrote this down, in Greek"},
+  {"name": "Peter", "is": "one of the twelve who stayed, he said to whom shall we go"},
+  {"name": "Ignatius", "is": "a bishop from Antioch, about AD 110, writing in chains on a ship"},
+  {"name": "Justin", "is": "a Christian in Rome around 155 who told the emperor what they did each Sunday"}
+ ],
+ "lost": [
+  {"line": "Justin wrote that they receive it \"not as common bread.\"", "why": "The picture went to a man handing something wrapped in white to an old woman at a door. Nobody said who they are or why he is at her house."}
+ ],
+ "left": [
+  {"q": "Is chewing really what that Greek word means, and why did he switch to it?", "after": "turns into the rough word for chewing"},
+  {"q": "Did all the early Christians see it this way, or just these two?", "after": "they receive it \"not as common bread.\""},
+  {"q": "Why was Ignatius in chains?", "after": "Eighty years later, Bishop Ignatius called that bread"}
+ ],
+ "unknown": ["Smyrnaeans"],
+ "repeat": "One word would have kept that whole crowd from walking out, symbol, and he wouldn't say it.",
+ "repeat_anchor": "One word would've kept that whole crowd from walking out: \"symbol.\"",
+ "swipe": "",
+ "pictures": [
+  {"id": "83", "sees": "a man at the top of some steps holding a small white bundle out to an old woman in a doorway, while the voice talks about Justin writing", "verdict": "something else"},
+  {"id": "84", "sees": "the same man giving the white bundle to the old woman at her door, I guess it is the bread but nobody says so", "verdict": "something else"}
+ ]
+}

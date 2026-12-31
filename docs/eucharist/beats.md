@@ -25,7 +25,7 @@ so do the arguing man's and Peter's. Skin changes in brightness only. Every hand
 - script rule: human
 - video: eucharist
 - title: Why Did Jesus Let Them Leave?
-- length: 95.6
+- length: 94.2
 - message: Jesus meant it when He called the bread His flesh: He let a crowd leave before He would call it a symbol.
 - question: JESUS LET THEM LEAVE. WHY?
 - tension: misread
@@ -43,7 +43,7 @@ so do the arguing man's and Peter's. Skin changes in brightness only. Every hand
 ## THE BEATS
 
 ### B01 · THE HOOK
-[TIME / BEAT] 0.00-3.90
+[TIME / BEAT] 0.00-4.00
 - link: HOOK
 - plants: STAKE (people are leaving Him, and He lets them: what did they walk away from?), CLUE (the scrap of bread that falls)
 - opens: why would He let a whole crowd go?
@@ -67,7 +67,7 @@ He didn't stop them.
 - score: none under the hook
 
 ### B02 · FIVE LOAVES
-[TIME / BEAT] 3.90-7.70
+[TIME / BEAT] 4.00-8.00
 - link: BECAUSE (one day before, this same crowd loved Him)
 - plants: WANT (they came back for more bread: John 6:26), CLUE (the loaf)
 - pays: PROOF (the place in the book and the count on screen: JOHN 6, five loaves, five thousand)
@@ -89,7 +89,7 @@ A day earlier, He'd fed five thousand with five loaves.
 - silence: none
 
 ### B03 · MY FLESH
-[TIME / BEAT] 7.70-12.80
+[TIME / BEAT] 8.00-12.50
 - link: BUT (the next day He tells them what the bread is)
 - pays: STEP (what He said to them: John 6:51)
 - opens: His flesh? what does He mean?
@@ -110,7 +110,7 @@ But He told them, "The bread that I will give... is my flesh."
 - silence: none
 
 ### B04 · THEY ARGUED
-[TIME / BEAT] 12.80-17.40
+[TIME / BEAT] 12.50-16.67
 - link: THEREFORE (they hear it plainly, so they fight over it)
 - pays: STEP (they took Him at His word: John 6:52)
 - holds: was He speaking plainly, or in a symbol?
@@ -132,7 +132,7 @@ They argued.
 - silence: none
 
 ### B05 · THE WAY OUT
-[TIME / BEAT] 17.40-22.10
+[TIME / BEAT] 16.67-20.67
 - link: BUT (there was an easy way to end the fight)
 - pays: INSIGHT (what a teacher does when he is misunderstood: he explains)
 - opens: will He take the way out?
@@ -152,7 +152,7 @@ Any teacher would've backed down and said, "I only meant a symbol."
 - silence: none
 
 ### B06 · HARDER
-[TIME / BEAT] 22.10-24.40
+[TIME / BEAT] 20.67-22.67
 - link: BUT (He takes no way out)
 - pays: REVEAL (the grey words are wiped away and He has not moved)
 - opens: harder how?
@@ -173,7 +173,7 @@ He said it harder.
 - silence: none
 
 ### B07 · UNLESS
-[TIME / BEAT] 24.40-32.10
+[TIME / BEAT] 22.67-29.77
 - link: THEREFORE (pressed, He raises the claim)
 - pays: STEP (His answer in His own words: John 6:53)
 - holds: nobody speaks like this about a symbol
@@ -193,7 +193,7 @@ He said it harder.
 - silence: none
 
 ### B08 · IN GREEK
-[TIME / BEAT] 32.10-35.20
+[TIME / BEAT] 29.77-32.80
 - link: BUT (we read His words in another man's Greek, and the Greek is sharper still)
 - pays: INSIGHT (the scene reached us in Greek, the language John wrote in)
 - opens: what does the Greek show?
@@ -214,7 +214,7 @@ John, who wrote this down, wrote in Greek.
 - silence: none
 
 ### B09 · CHEW
-[TIME / BEAT] 35.20-39.90
+[TIME / BEAT] 32.80-37.50
 - link: THEREFORE (so the word on the page changes)
 - pays: INSIGHT (from verse 54 the Greek word is the one for chewing)
 - opens: once, by chance?
@@ -235,7 +235,7 @@ Here his plain word "eat" turns into the rough word for chewing.
 - silence: none
 
 ### B10 · FOUR TIMES
-[TIME / BEAT] 39.90-42.20
+[TIME / BEAT] 37.50-39.37
 - link: BUT (it is no slip of the pen: the word stays)
 - pays: PROOF (the four verses, marked: 54, 56, 57, 58)
 [VOICEOVER]
@@ -254,7 +254,7 @@ He uses that word four times.
 - silence: none
 
 ### B11 · TRUE FOOD
-[TIME / BEAT] 42.20-46.80
+[TIME / BEAT] 39.37-45.10
 - link: THEREFORE (He says outright that the food is real)
 - pays: STEP (John 6:55)
 - holds: then the crowd has one choice left
@@ -275,7 +275,7 @@ He uses that word four times.
 - silence: none
 
 ### B12 · THEY LEFT
-[TIME / BEAT] 46.80-48.80
+[TIME / BEAT] 45.10-47.17
 - link: THEREFORE (He would not soften it, so they go)
 - pays: REVEAL (the room empties: John 6:66)
 - opens: does anyone stay?
@@ -296,7 +296,7 @@ So many left for good.
 - silence: none
 
 ### B13 · THE TWELVE
-[TIME / BEAT] 48.80-54.20
+[TIME / BEAT] 47.17-51.07
 - link: BUT (twelve are still standing there)
 - pays: STEP (He asks them outright: John 6:67)
 - opens: what will they say?
@@ -316,7 +316,7 @@ He asked the twelve who stayed, "Do you want to go away as well?"
 - silence: none
 
 ### B14 · PETER
-[TIME / BEAT] 54.20-59.20
+[TIME / BEAT] 51.07-57.23
 - link: THEREFORE (asked, Peter answers with all he has)
 - pays: INSIGHT (he stays without understanding: John 6:68)
 - holds: so what did He mean?
@@ -337,7 +337,7 @@ He said, "Lord, to whom shall we go?"
 - silence: none
 
 ### B15 · THE SUPPER
-[TIME / BEAT] 59.20-64.30
+[TIME / BEAT] 57.23-61.13
 - link: THEREFORE (a year on, the saying comes back as a loaf)
 - pays: INSIGHT (the next Passover: the bread He promised is on the table)
 - opens: what will He call this loaf?
@@ -359,7 +359,7 @@ About a year later, at His last supper, He picked up a loaf.
 - silence: none
 
 ### B16 · THIS IS MY BODY
-[TIME / BEAT] 64.30-66.60
+[TIME / BEAT] 61.13-64.10
 - link: THEREFORE (He names it as He promised)
 - turn: yes
 - pays: REVEAL (the hard saying is a loaf in His hands)
@@ -380,7 +380,7 @@ He said, "This is my body."
 - silence: none
 
 ### B17 · THE FIRST CHRISTIANS
-[TIME / BEAT] 66.60-70.10
+[TIME / BEAT] 64.10-67.13
 - link: THEREFORE (the people closest to Him in time can tell us)
 - opens: how did the first Christians take those words?
 [VOICEOVER]
@@ -399,7 +399,7 @@ So how did the first Christians take those words?
 - silence: none
 
 ### B18 · IGNATIUS
-[TIME / BEAT] 70.10-75.10
+[TIME / BEAT] 67.13-72.40
 - link: THEREFORE (one of them wrote it down on his way to die)
 - pays: PROOF (Ignatius, To the Smyrnaeans 7: "the flesh of our Saviour")
 - opens: one man. And the rest?
@@ -420,7 +420,7 @@ Eighty years later, Bishop Ignatius called that bread "the flesh of our Saviour.
 - silence: none
 
 ### B19 · JUSTIN
-[TIME / BEAT] 75.10-80.50
+[TIME / BEAT] 72.40-78.00
 - link: BUT (Ignatius is not alone: a second witness tells the emperor what they all do)
 - pays: INSIGHT (their Sunday was written down for the emperor: Justin, First Apology 67)
 - opens: what did a Sunday look like?
@@ -441,7 +441,7 @@ By 155, a Christian named Justin told the emperor what they did each Sunday.
 - silence: none
 
 ### B20 · SUNDAY
-[TIME / BEAT] 80.50-84.80
+[TIME / BEAT] 78.00-83.33
 - link: THEREFORE (so we can see the first Christians at the table)
 - pays: REVEAL (the oldest full picture of a Sunday: readings, the prayer, the bread and the cup)
 - holds: and what did they think that bread was?
@@ -463,7 +463,7 @@ Then everyone receives.
 - silence: none
 
 ### B21 · NOT COMMON BREAD
-[TIME / BEAT] 84.80-88.60
+[TIME / BEAT] 83.33-87.13
 - link: THEREFORE (Justin says in plain words how they took it)
 - pays: PROOF (Justin, First Apology 66: "not as common bread")
 - holds: then why did the first crowd leave?
@@ -483,7 +483,7 @@ Justin wrote that they receive it "not as common bread."
 - silence: none
 
 ### B22 · ONE WORD
-[TIME / BEAT] 88.60-92.90
+[TIME / BEAT] 87.13-91.90
 - link: THEREFORE (set beside all that, the walk-out reads differently)
 - pays: INSIGHT (the crowd left over a word He could have said)
 - holds: would He say it?
@@ -505,7 +505,7 @@ One word would've kept that whole crowd from walking out: "symbol."
 - silence: none
 
 ### B23 · HE MEANT IT
-[TIME / BEAT] 92.90-95.60
+[TIME / BEAT] 91.90-94.20
 - link: BUT (He would not say that word)
 - pays: MAIN (He would not call it a symbol, because He meant it)
 [VOICEOVER]

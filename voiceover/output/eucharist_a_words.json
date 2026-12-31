@@ -1,0 +1,1242 @@
+[
+ {
+  "word": "The",
+  "start": 0.1,
+  "end": 0.18
+ },
+ {
+  "word": "crowd",
+  "start": 0.24,
+  "end": 0.58
+ },
+ {
+  "word": "walked",
+  "start": 0.74,
+  "end": 1.0
+ },
+ {
+  "word": "out",
+  "start": 1.08,
+  "end": 1.22
+ },
+ {
+  "word": "on",
+  "start": 1.26,
+  "end": 1.38
+ },
+ {
+  "word": "Jesus.",
+  "start": 1.44,
+  "end": 1.9
+ },
+ {
+  "word": "He",
+  "start": 2.52,
+  "end": 2.6
+ },
+ {
+  "word": "didn't",
+  "start": 2.62,
+  "end": 2.84
+ },
+ {
+  "word": "stop",
+  "start": 2.9,
+  "end": 3.16
+ },
+ {
+  "word": "them.",
+  "start": 3.2,
+  "end": 3.36
+ },
+ {
+  "word": "A",
+  "start": 4.04,
+  "end": 4.12
+ },
+ {
+  "word": "day",
+  "start": 4.18,
+  "end": 4.36
+ },
+ {
+  "word": "earlier,",
+  "start": 4.42,
+  "end": 4.78
+ },
+ {
+  "word": "he'd",
+  "start": 5.08,
+  "end": 5.24
+ },
+ {
+  "word": "fed",
+  "start": 5.3,
+  "end": 5.58
+ },
+ {
+  "word": "5,000",
+  "start": 5.66,
+  "end": 6.5
+ },
+ {
+  "word": "with",
+  "start": 6.54,
+  "end": 6.7
+ },
+ {
+  "word": "five",
+  "start": 6.8,
+  "end": 7.06
+ },
+ {
+  "word": "loaves,",
+  "start": 7.14,
+  "end": 7.52
+ },
+ {
+  "word": "but",
+  "start": 8.08,
+  "end": 8.16
+ },
+ {
+  "word": "he",
+  "start": 8.2,
+  "end": 8.28
+ },
+ {
+  "word": "told",
+  "start": 8.34,
+  "end": 8.52
+ },
+ {
+  "word": "them,",
+  "start": 8.56,
+  "end": 8.72
+ },
+ {
+  "word": "\"The",
+  "start": 8.74,
+  "end": 9.38
+ },
+ {
+  "word": "bread",
+  "start": 9.44,
+  "end": 9.68
+ },
+ {
+  "word": "that",
+  "start": 9.72,
+  "end": 9.88
+ },
+ {
+  "word": "I",
+  "start": 10.04,
+  "end": 10.1
+ },
+ {
+  "word": "will",
+  "start": 10.12,
+  "end": 10.26
+ },
+ {
+  "word": "give",
+  "start": 10.32,
+  "end": 10.62
+ },
+ {
+  "word": "is",
+  "start": 10.98,
+  "end": 11.06
+ },
+ {
+  "word": "my",
+  "start": 11.12,
+  "end": 11.3
+ },
+ {
+  "word": "flesh.\"",
+  "start": 11.38,
+  "end": 11.8
+ },
+ {
+  "word": "They",
+  "start": 12.52,
+  "end": 12.66
+ },
+ {
+  "word": "argued,",
+  "start": 12.74,
+  "end": 13.12
+ },
+ {
+  "word": "\"How",
+  "start": 13.6,
+  "end": 13.76
+ },
+ {
+  "word": "can",
+  "start": 13.8,
+  "end": 13.9
+ },
+ {
+  "word": "this",
+  "start": 13.94,
+  "end": 14.12
+ },
+ {
+  "word": "man",
+  "start": 14.24,
+  "end": 14.5
+ },
+ {
+  "word": "give",
+  "start": 14.56,
+  "end": 14.66
+ },
+ {
+  "word": "us",
+  "start": 14.7,
+  "end": 14.78
+ },
+ {
+  "word": "his",
+  "start": 14.82,
+  "end": 15.02
+ },
+ {
+  "word": "flesh",
+  "start": 15.12,
+  "end": 15.44
+ },
+ {
+  "word": "to",
+  "start": 15.5,
+  "end": 15.6
+ },
+ {
+  "word": "eat?\"",
+  "start": 15.7,
+  "end": 15.94
+ },
+ {
+  "word": "Any",
+  "start": 16.7,
+  "end": 16.9
+ },
+ {
+  "word": "teacher",
+  "start": 16.98,
+  "end": 17.3
+ },
+ {
+  "word": "would",
+  "start": 17.34,
+  "end": 17.42
+ },
+ {
+  "word": "have",
+  "start": 17.44,
+  "end": 17.6
+ },
+ {
+  "word": "backed",
+  "start": 17.66,
+  "end": 17.88
+ },
+ {
+  "word": "down",
+  "start": 17.94,
+  "end": 18.2
+ },
+ {
+  "word": "and",
+  "start": 18.22,
+  "end": 18.32
+ },
+ {
+  "word": "said,",
+  "start": 18.4,
+  "end": 18.6
+ },
+ {
+  "word": "\"I",
+  "start": 18.94,
+  "end": 19.06
+ },
+ {
+  "word": "only",
+  "start": 19.12,
+  "end": 19.3
+ },
+ {
+  "word": "meant",
+  "start": 19.34,
+  "end": 19.48
+ },
+ {
+  "word": "a",
+  "start": 19.54,
+  "end": 19.6
+ },
+ {
+  "word": "symbol.\"",
+  "start": 19.7,
+  "end": 20.06
+ },
+ {
+  "word": "He",
+  "start": 20.7,
+  "end": 20.8
+ },
+ {
+  "word": "didn't.",
+  "start": 20.86,
+  "end": 21.2
+ },
+ {
+  "word": "He",
+  "start": 21.72,
+  "end": 21.82
+ },
+ {
+  "word": "said",
+  "start": 21.9,
+  "end": 22.04
+ },
+ {
+  "word": "it",
+  "start": 22.08,
+  "end": 22.2
+ },
+ {
+  "word": "harder.",
+  "start": 22.3,
+  "end": 22.66
+ },
+ {
+  "word": "\"Unless",
+  "start": 22.68,
+  "end": 23.72
+ },
+ {
+  "word": "you",
+  "start": 23.76,
+  "end": 23.96
+ },
+ {
+  "word": "eat",
+  "start": 24.04,
+  "end": 24.2
+ },
+ {
+  "word": "the",
+  "start": 24.26,
+  "end": 24.4
+ },
+ {
+  "word": "flesh",
+  "start": 24.5,
+  "end": 24.82
+ },
+ {
+  "word": "of",
+  "start": 24.86,
+  "end": 24.92
+ },
+ {
+  "word": "the",
+  "start": 24.96,
+  "end": 25.06
+ },
+ {
+  "word": "Son",
+  "start": 25.16,
+  "end": 25.3
+ },
+ {
+  "word": "of",
+  "start": 25.34,
+  "end": 25.44
+ },
+ {
+  "word": "Man",
+  "start": 25.5,
+  "end": 25.92
+ },
+ {
+  "word": "and",
+  "start": 25.98,
+  "end": 26.14
+ },
+ {
+  "word": "drink",
+  "start": 26.22,
+  "end": 26.5
+ },
+ {
+  "word": "his",
+  "start": 26.54,
+  "end": 26.74
+ },
+ {
+  "word": "blood,",
+  "start": 26.8,
+  "end": 27.12
+ },
+ {
+  "word": "you",
+  "start": 27.5,
+  "end": 27.58
+ },
+ {
+  "word": "have",
+  "start": 27.64,
+  "end": 27.84
+ },
+ {
+  "word": "no",
+  "start": 28.04,
+  "end": 28.24
+ },
+ {
+  "word": "life",
+  "start": 28.32,
+  "end": 28.56
+ },
+ {
+  "word": "in",
+  "start": 28.6,
+  "end": 28.7
+ },
+ {
+  "word": "you.\"",
+  "start": 28.76,
+  "end": 28.92
+ },
+ {
+  "word": "John,",
+  "start": 29.8,
+  "end": 30.14
+ },
+ {
+  "word": "who",
+  "start": 30.26,
+  "end": 30.36
+ },
+ {
+  "word": "wrote",
+  "start": 30.4,
+  "end": 30.58
+ },
+ {
+  "word": "this",
+  "start": 30.6,
+  "end": 30.76
+ },
+ {
+  "word": "down,",
+  "start": 30.84,
+  "end": 31.12
+ },
+ {
+  "word": "wrote",
+  "start": 31.42,
+  "end": 31.6
+ },
+ {
+  "word": "in",
+  "start": 31.64,
+  "end": 31.76
+ },
+ {
+  "word": "Greek.",
+  "start": 31.82,
+  "end": 32.159
+ },
+ {
+  "word": "Here,",
+  "start": 32.82,
+  "end": 33.08
+ },
+ {
+  "word": "his",
+  "start": 33.22,
+  "end": 33.42
+ },
+ {
+  "word": "plain",
+  "start": 33.5,
+  "end": 33.8
+ },
+ {
+  "word": "word",
+  "start": 33.86,
+  "end": 34.26
+ },
+ {
+  "word": "eat",
+  "start": 34.38,
+  "end": 34.9
+ },
+ {
+  "word": "turns",
+  "start": 34.98,
+  "end": 35.2
+ },
+ {
+  "word": "into",
+  "start": 35.24,
+  "end": 35.4
+ },
+ {
+  "word": "the",
+  "start": 35.46,
+  "end": 35.6
+ },
+ {
+  "word": "rough",
+  "start": 35.7,
+  "end": 35.92
+ },
+ {
+  "word": "word",
+  "start": 35.98,
+  "end": 36.22
+ },
+ {
+  "word": "for",
+  "start": 36.26,
+  "end": 36.42
+ },
+ {
+  "word": "chewing.",
+  "start": 36.56,
+  "end": 36.96
+ },
+ {
+  "word": "He",
+  "start": 37.52,
+  "end": 37.62
+ },
+ {
+  "word": "uses",
+  "start": 37.7,
+  "end": 37.94
+ },
+ {
+  "word": "that",
+  "start": 38.0,
+  "end": 38.16
+ },
+ {
+  "word": "word",
+  "start": 38.22,
+  "end": 38.54
+ },
+ {
+  "word": "four",
+  "start": 38.64,
+  "end": 38.88
+ },
+ {
+  "word": "times.",
+  "start": 38.96,
+  "end": 39.4
+ },
+ {
+  "word": "\"For",
+  "start": 39.4,
+  "end": 40.1
+ },
+ {
+  "word": "my",
+  "start": 40.14,
+  "end": 40.34
+ },
+ {
+  "word": "flesh",
+  "start": 40.46,
+  "end": 40.86
+ },
+ {
+  "word": "is",
+  "start": 40.94,
+  "end": 41.12
+ },
+ {
+  "word": "true",
+  "start": 41.24,
+  "end": 41.54
+ },
+ {
+  "word": "food,",
+  "start": 41.62,
+  "end": 41.92
+ },
+ {
+  "word": "and",
+  "start": 42.26,
+  "end": 42.34
+ },
+ {
+  "word": "my",
+  "start": 42.4,
+  "end": 42.6
+ },
+ {
+  "word": "blood",
+  "start": 42.68,
+  "end": 43.18
+ },
+ {
+  "word": "is",
+  "start": 43.26,
+  "end": 43.44
+ },
+ {
+  "word": "true",
+  "start": 43.54,
+  "end": 43.84
+ },
+ {
+  "word": "drink.\"",
+  "start": 43.92,
+  "end": 44.26
+ },
+ {
+  "word": "So",
+  "start": 45.14,
+  "end": 45.34
+ },
+ {
+  "word": "many",
+  "start": 45.4,
+  "end": 45.68
+ },
+ {
+  "word": "left",
+  "start": 45.78,
+  "end": 46.0
+ },
+ {
+  "word": "for",
+  "start": 46.04,
+  "end": 46.18
+ },
+ {
+  "word": "good.",
+  "start": 46.24,
+  "end": 46.5
+ },
+ {
+  "word": "He",
+  "start": 47.2,
+  "end": 47.28
+ },
+ {
+  "word": "asked",
+  "start": 47.36,
+  "end": 47.52
+ },
+ {
+  "word": "the",
+  "start": 47.56,
+  "end": 47.64
+ },
+ {
+  "word": "12",
+  "start": 47.68,
+  "end": 47.96
+ },
+ {
+  "word": "who",
+  "start": 47.98,
+  "end": 48.1
+ },
+ {
+  "word": "stayed,",
+  "start": 48.18,
+  "end": 48.5
+ },
+ {
+  "word": "\"Do",
+  "start": 49.0,
+  "end": 49.1
+ },
+ {
+  "word": "you",
+  "start": 49.16,
+  "end": 49.22
+ },
+ {
+  "word": "want",
+  "start": 49.28,
+  "end": 49.36
+ },
+ {
+  "word": "to",
+  "start": 49.38,
+  "end": 49.44
+ },
+ {
+  "word": "go",
+  "start": 49.5,
+  "end": 49.6
+ },
+ {
+  "word": "away",
+  "start": 49.68,
+  "end": 49.86
+ },
+ {
+  "word": "as",
+  "start": 49.92,
+  "end": 50.02
+ },
+ {
+  "word": "well?\"",
+  "start": 50.08,
+  "end": 50.3
+ },
+ {
+  "word": "Peter",
+  "start": 51.1,
+  "end": 51.36
+ },
+ {
+  "word": "didn't",
+  "start": 51.4,
+  "end": 51.64
+ },
+ {
+  "word": "say,",
+  "start": 51.72,
+  "end": 51.96
+ },
+ {
+  "word": "\"I",
+  "start": 52.16,
+  "end": 52.26
+ },
+ {
+  "word": "understand.\"",
+  "start": 52.32,
+  "end": 52.94
+ },
+ {
+  "word": "He",
+  "start": 53.44,
+  "end": 53.52
+ },
+ {
+  "word": "said,",
+  "start": 53.58,
+  "end": 53.78
+ },
+ {
+  "word": "\"Lord,",
+  "start": 54.3,
+  "end": 54.68
+ },
+ {
+  "word": "to",
+  "start": 55.18,
+  "end": 55.3
+ },
+ {
+  "word": "whom",
+  "start": 55.4,
+  "end": 55.64
+ },
+ {
+  "word": "shall",
+  "start": 55.7,
+  "end": 55.84
+ },
+ {
+  "word": "we",
+  "start": 55.9,
+  "end": 56.0
+ },
+ {
+  "word": "go?\"",
+  "start": 56.06,
+  "end": 56.36
+ },
+ {
+  "word": "About",
+  "start": 57.26,
+  "end": 57.44
+ },
+ {
+  "word": "a",
+  "start": 57.5,
+  "end": 57.56
+ },
+ {
+  "word": "year",
+  "start": 57.64,
+  "end": 57.82
+ },
+ {
+  "word": "later,",
+  "start": 57.88,
+  "end": 58.18
+ },
+ {
+  "word": "at",
+  "start": 58.4,
+  "end": 58.46
+ },
+ {
+  "word": "his",
+  "start": 58.5,
+  "end": 58.6
+ },
+ {
+  "word": "last",
+  "start": 58.68,
+  "end": 58.92
+ },
+ {
+  "word": "supper,",
+  "start": 58.98,
+  "end": 59.26
+ },
+ {
+  "word": "he",
+  "start": 59.68,
+  "end": 59.78
+ },
+ {
+  "word": "picked",
+  "start": 59.84,
+  "end": 60.02
+ },
+ {
+  "word": "up",
+  "start": 60.08,
+  "end": 60.16
+ },
+ {
+  "word": "a",
+  "start": 60.2,
+  "end": 60.24
+ },
+ {
+  "word": "loaf.",
+  "start": 60.32,
+  "end": 60.64
+ },
+ {
+  "word": "He",
+  "start": 61.18,
+  "end": 61.26
+ },
+ {
+  "word": "said,",
+  "start": 61.32,
+  "end": 61.54
+ },
+ {
+  "word": "\"This",
+  "start": 62.08,
+  "end": 62.48
+ },
+ {
+  "word": "is",
+  "start": 62.56,
+  "end": 62.64
+ },
+ {
+  "word": "my",
+  "start": 62.7,
+  "end": 62.86
+ },
+ {
+  "word": "body.\"",
+  "start": 62.92,
+  "end": 63.26
+ },
+ {
+  "word": "So",
+  "start": 64.12,
+  "end": 64.22
+ },
+ {
+  "word": "how",
+  "start": 64.28,
+  "end": 64.379
+ },
+ {
+  "word": "did",
+  "start": 64.42,
+  "end": 64.5
+ },
+ {
+  "word": "the",
+  "start": 64.54,
+  "end": 64.64
+ },
+ {
+  "word": "first",
+  "start": 64.72,
+  "end": 64.94
+ },
+ {
+  "word": "Christians",
+  "start": 65.0,
+  "end": 65.48
+ },
+ {
+  "word": "take",
+  "start": 65.56,
+  "end": 65.74
+ },
+ {
+  "word": "those",
+  "start": 65.78,
+  "end": 65.96
+ },
+ {
+  "word": "words?",
+  "start": 66.02,
+  "end": 66.36
+ },
+ {
+  "word": "80",
+  "start": 67.18,
+  "end": 67.42
+ },
+ {
+  "word": "years",
+  "start": 67.48,
+  "end": 67.72
+ },
+ {
+  "word": "later,",
+  "start": 67.8,
+  "end": 68.06
+ },
+ {
+  "word": "Bishop",
+  "start": 68.42,
+  "end": 68.68
+ },
+ {
+  "word": "Ignatius",
+  "start": 68.74,
+  "end": 69.28
+ },
+ {
+  "word": "called",
+  "start": 69.36,
+  "end": 69.56
+ },
+ {
+  "word": "that",
+  "start": 69.62,
+  "end": 69.8
+ },
+ {
+  "word": "bread",
+  "start": 69.84,
+  "end": 70.34
+ },
+ {
+  "word": "the",
+  "start": 70.4,
+  "end": 70.56
+ },
+ {
+  "word": "flesh",
+  "start": 70.66,
+  "end": 71.0
+ },
+ {
+  "word": "of",
+  "start": 71.06,
+  "end": 71.14
+ },
+ {
+  "word": "our",
+  "start": 71.18,
+  "end": 71.32
+ },
+ {
+  "word": "savior.",
+  "start": 71.4,
+  "end": 71.8
+ },
+ {
+  "word": "By",
+  "start": 72.44,
+  "end": 72.56
+ },
+ {
+  "word": "155,",
+  "start": 72.76,
+  "end": 73.66
+ },
+ {
+  "word": "a",
+  "start": 73.98,
+  "end": 74.02
+ },
+ {
+  "word": "Christian",
+  "start": 74.06,
+  "end": 74.42
+ },
+ {
+  "word": "named",
+  "start": 74.48,
+  "end": 74.72
+ },
+ {
+  "word": "Justin",
+  "start": 74.8,
+  "end": 75.26
+ },
+ {
+  "word": "told",
+  "start": 75.34,
+  "end": 75.54
+ },
+ {
+  "word": "the",
+  "start": 75.58,
+  "end": 75.68
+ },
+ {
+  "word": "emperor",
+  "start": 75.74,
+  "end": 76.08
+ },
+ {
+  "word": "what",
+  "start": 76.14,
+  "end": 76.24
+ },
+ {
+  "word": "they",
+  "start": 76.28,
+  "end": 76.42
+ },
+ {
+  "word": "did",
+  "start": 76.48,
+  "end": 76.72
+ },
+ {
+  "word": "each",
+  "start": 76.78,
+  "end": 76.94
+ },
+ {
+  "word": "Sunday.",
+  "start": 77.0,
+  "end": 77.38
+ },
+ {
+  "word": "Readings,",
+  "start": 78.04,
+  "end": 78.46
+ },
+ {
+  "word": "a",
+  "start": 79.0,
+  "end": 79.06
+ },
+ {
+  "word": "prayer",
+  "start": 79.14,
+  "end": 79.48
+ },
+ {
+  "word": "over",
+  "start": 79.54,
+  "end": 79.76
+ },
+ {
+  "word": "bread",
+  "start": 79.82,
+  "end": 80.18
+ },
+ {
+  "word": "and",
+  "start": 80.22,
+  "end": 80.3
+ },
+ {
+  "word": "a",
+  "start": 80.34,
+  "end": 80.4
+ },
+ {
+  "word": "cup,",
+  "start": 80.48,
+  "end": 80.72
+ },
+ {
+  "word": "then",
+  "start": 81.24,
+  "end": 81.62
+ },
+ {
+  "word": "everyone",
+  "start": 81.72,
+  "end": 82.08
+ },
+ {
+  "word": "receives.",
+  "start": 82.12,
+  "end": 82.64
+ },
+ {
+  "word": "Justin",
+  "start": 83.36,
+  "end": 83.66
+ },
+ {
+  "word": "wrote",
+  "start": 83.7,
+  "end": 83.92
+ },
+ {
+  "word": "that",
+  "start": 83.94,
+  "end": 84.04
+ },
+ {
+  "word": "they",
+  "start": 84.08,
+  "end": 84.18
+ },
+ {
+  "word": "receive",
+  "start": 84.22,
+  "end": 84.54
+ },
+ {
+  "word": "it",
+  "start": 84.58,
+  "end": 84.7
+ },
+ {
+  "word": "not",
+  "start": 85.06,
+  "end": 85.24
+ },
+ {
+  "word": "as",
+  "start": 85.3,
+  "end": 85.44
+ },
+ {
+  "word": "common",
+  "start": 85.52,
+  "end": 85.86
+ },
+ {
+  "word": "bread.",
+  "start": 85.92,
+  "end": 86.26
+ },
+ {
+  "word": "One",
+  "start": 87.18,
+  "end": 87.4
+ },
+ {
+  "word": "word",
+  "start": 87.48,
+  "end": 87.76
+ },
+ {
+  "word": "would",
+  "start": 87.8,
+  "end": 87.9
+ },
+ {
+  "word": "have",
+  "start": 87.92,
+  "end": 88.02
+ },
+ {
+  "word": "kept",
+  "start": 88.08,
+  "end": 88.26
+ },
+ {
+  "word": "that",
+  "start": 88.3,
+  "end": 88.48
+ },
+ {
+  "word": "whole",
+  "start": 88.6,
+  "end": 88.88
+ },
+ {
+  "word": "crowd",
+  "start": 88.96,
+  "end": 89.26
+ },
+ {
+  "word": "from",
+  "start": 89.32,
+  "end": 89.44
+ },
+ {
+  "word": "walking",
+  "start": 89.5,
+  "end": 89.8
+ },
+ {
+  "word": "out,",
+  "start": 89.9,
+  "end": 90.08
+ },
+ {
+  "word": "symbol.",
+  "start": 90.84,
+  "end": 91.26
+ },
+ {
+  "word": "He",
+  "start": 91.92,
+  "end": 92.02
+ },
+ {
+  "word": "wouldn't",
+  "start": 92.06,
+  "end": 92.28
+ },
+ {
+  "word": "say",
+  "start": 92.36,
+  "end": 92.52
+ },
+ {
+  "word": "it.",
+  "start": 92.58,
+  "end": 92.7
+ },
+ {
+  "word": "He",
+  "start": 93.22,
+  "end": 93.32
+ },
+ {
+  "word": "meant",
+  "start": 93.5,
+  "end": 93.7
+ },
+ {
+  "word": "it.",
+  "start": 93.76,
+  "end": 93.92
+ }
+]

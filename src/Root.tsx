@@ -99,6 +99,10 @@ import {FaithCompsA} from './faith/FaithRootA';
 import {FaithVideo} from './faith/FaithVideo';
 import {Faith2Video} from './faith2/Faith2Video';
 import {Faith2Thumb} from './faith2/Faith2Thumb';
+import {EuchCompsA} from './eucharist/EuchRootA';
+import {EuchCompsB} from './eucharist/EuchRootB';
+import {EuchCompsC} from './eucharist/EuchRootC';
+import {EuchCompsD} from './eucharist/EuchRootD';
 import {CanaVideo, canaDuration} from './cana/CanaVideo';
 import {GoliathThumbV3} from './goliath/v3/GoliathThumbV3';
 import {GoliathVideoV4, goliathV4Duration, GoliathHookLab, GoliathV4Zones} from './goliath/v3/GoliathHookV4';
@@ -356,6 +360,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Faith" component={FaithVideo} durationInFrames={2772} fps={FPS} width={W} height={H} />
     <Composition id="Faith2" component={Faith2Video} durationInFrames={3555} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true, open: 2 as const}} />
     <Composition id="Faith2Thumb" component={Faith2Thumb} durationInFrames={3} fps={FPS} width={W} height={H} />
+    <EuchCompsA />
+    <EuchCompsB />
+    <EuchCompsC />
+    <EuchCompsD />
     <Composition id="Faith2Open1" component={Faith2Video} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true, open: 1 as const}} />
     <Composition id="Faith2Open3" component={Faith2Video} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true, open: 3 as const}} />
     <Composition id="FurnaceOpenAlt" component={FurnaceOpenAlt} durationInFrames={75} fps={FPS} width={W} height={H} defaultProps={{v: 'rope' as const}} />

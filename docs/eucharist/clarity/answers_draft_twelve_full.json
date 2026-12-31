@@ -1,0 +1,51 @@
+{
+ "message": "Jesus really meant it when he said the bread is his body, not just a symbol, and he let people walk out instead of changing it.",
+ "question": "Jesus let them leave. Why?",
+ "answer": "Because he meant what he said. He wouldn't say it was only a symbol, even to make them stay.",
+ "answer_anchor": "He wouldn't say it. He meant it.",
+ "whys": [
+  {"id": "S1", "why": "Because he said the bread he would give is his flesh, and they didn't get how he could give them his flesh to eat.", "anchor": "How can this man give us his flesh to eat?"},
+  {"id": "S2", "why": "He didn't back down, he said it harder. He said you have to eat his flesh and drink his blood or you have no life in you. Then the word even changes from eat to chewing.", "anchor": "He didn't. He said it harder."},
+  {"id": "S3", "why": "Because he kept saying his flesh is real food and his blood is real drink, and he wouldn't say it was just a symbol.", "anchor": "One word would've kept that whole crowd from walking out"},
+  {"id": "S4", "why": "They took it like he meant it. One called the bread the flesh of our Saviour, and another one said it's not like normal bread.", "anchor": "Bishop Ignatius called that bread \"the flesh of our Saviour.\""}
+ ],
+ "five": [
+  {"i": 1, "a": "That the bread he will give is his flesh.", "anchor": "The bread that I will give... is my flesh."},
+  {"i": 2, "a": "Harder. He said if you don't eat his flesh and drink his blood you have no life in you, and he used a rough word for chewing four times.", "anchor": "turns into the rough word for chewing"},
+  {"i": 3, "a": "Symbol.", "anchor": "from walking out: \"symbol.\""},
+  {"i": 4, "a": "The flesh of our Saviour. And they said it was not common bread.", "anchor": "called that bread \"the flesh of our Saviour.\""},
+  {"i": 5, "a": "Because he meant it, and he wasn't going to say it was a symbol just so they'd stay.", "anchor": "He wouldn't say it. He meant it."}
+ ],
+ "compared": [
+  {"what": "Jesus was compared to any other teacher", "showed": "a normal teacher would take it back when people got upset, but he didn't", "anchor": "Any teacher would've backed down and said"},
+  {"what": "the plain word eat was compared to the rough word for chewing", "showed": "that he was saying it stronger, like really eating", "anchor": "his plain word \"eat\" turns into the rough word"},
+  {"what": "the Sunday bread was compared to common bread", "showed": "that they thought it was special and not just normal bread", "anchor": "they receive it \"not as common bread.\""}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the man who fed five thousand people and said the bread is his flesh"},
+  {"name": "Son of Man", "is": "a name Jesus uses for himself, it said so on the card"},
+  {"name": "John", "is": "the one who wrote this story down, in Greek"},
+  {"name": "the twelve", "is": "the ones who stayed with Jesus when the others left"},
+  {"name": "Peter", "is": "one of the twelve, the one in yellow who answered Jesus"},
+  {"name": "Ignatius", "is": "a bishop, a church leader from Antioch about 80 years later. He was in chains on a ship with soldiers"},
+  {"name": "Justin", "is": "a Christian who wrote to the emperor about what they did on Sundays"}
+ ],
+ "lost": [
+  {"line": "Here his plain word \"eat\" turns into the rough word for chewing.", "why": "The page was in Greek letters I can't read, and I wasn't sure if it was Jesus or John who picked the rough word."},
+  {"line": "By 155, a Christian named Justin told the emperor what they did each Sunday.", "why": "New name, new year and an emperor right after Ignatius, it went fast. I didn't know why he was telling the emperor."}
+ ],
+ "left": [
+  {"q": "How can bread be his body? It never says how.", "after": "This is my body."},
+  {"q": "Why was Ignatius in chains?", "after": "Eighty years later, Bishop Ignatius called that bread"},
+  {"q": "Did Peter understand it or did he just stay anyway?", "after": "Lord, to whom shall we go?"}
+ ],
+ "unknown": ["bishop", "Saviour", "disciples", "Capernaum", "Smyrnaeans", "Apology"],
+ "repeat": "Jesus could have kept the whole crowd by saying one word, symbol, and he wouldn't say it.",
+ "repeat_anchor": "One word would've kept that whole crowd from walking out",
+ "swipe": "By 155, a Christian named Justin told the emperor what they did each Sunday.",
+ "pictures": [
+  {"id": "28", "sees": "a boy and a woman holding his shoulder, looking worried. Jesus is talking but he isn't there, only the words on top say it", "verdict": "something else"},
+  {"id": "65", "sees": "a map with a loaf moving between cities, while the voice asks how the first Christians took his words", "verdict": "something else"},
+  {"id": "83", "sees": "a man bringing something wrapped up to an old lady at her door. The voice is only talking about what Justin wrote", "verdict": "something else"}
+ ]
+}

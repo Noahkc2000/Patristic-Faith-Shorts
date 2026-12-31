@@ -1,0 +1,299 @@
+{
+ "video": "eucharist",
+ "stage": "draft",
+ "score": 85,
+ "passed": true,
+ "strangers": true,
+ "gates": [],
+ "criteria": [
+  {
+   "n": 1,
+   "name": "One message",
+   "counted": 5.0,
+   "counted_max": 5.0,
+   "strangers": 5.0,
+   "strangers_max": 5,
+   "why": []
+  },
+  {
+   "n": 2,
+   "name": "Question and answer",
+   "counted": 4.0,
+   "counted_max": 4.0,
+   "strangers": 3.0,
+   "strangers_max": 4,
+   "why": []
+  },
+  {
+   "n": 3,
+   "name": "The chain: every WHY, no gap",
+   "counted": 5.21,
+   "counted_max": 6.0,
+   "strangers": 4.67,
+   "strangers_max": 6,
+   "why": [
+    "few joining words (but, so, because): 1.2 in 100 words",
+    "1 line(s) where two or more strangers were lost"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Plain, exact words",
+   "counted": 10.0,
+   "counted_max": 10.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": []
+  },
+  {
+   "n": 5,
+   "name": "Load and pace",
+   "counted": 7.0,
+   "counted_max": 8.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "no quiet after a hard line",
+    "no quiet after a hard line"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Comparisons and examples",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "no comparison is used: nothing to mislead, nothing to help (not scored)"
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The picture shows the meaning",
+   "counted": 6.82,
+   "counted_max": 7.0,
+   "strangers": 2.0,
+   "strangers_max": 5,
+   "why": [
+    "2 % of the things the lines name are not in their picture"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Who, where, when",
+   "counted": 4.0,
+   "counted_max": 4.0,
+   "strangers": 1.62,
+   "strangers_max": 2,
+   "why": []
+  },
+  {
+   "n": 9,
+   "name": "Words on screen help the voice",
+   "counted": 2.87,
+   "counted_max": 6.0,
+   "strangers": 0.0,
+   "strangers_max": 0.0,
+   "why": [
+    "6 label(s) use other words than the voice",
+    "5 shot(s) with too many texts"
+   ]
+  },
+  {
+   "n": 10,
+   "name": "Mute, and sound only",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 6.33,
+   "strangers_max": 8,
+   "why": []
+  },
+  {
+   "n": 11,
+   "name": "The whole video, once",
+   "counted": 0.0,
+   "counted_max": 0.0,
+   "strangers": 7.5,
+   "strangers_max": 8,
+   "why": []
+  }
+ ],
+ "flags": [
+  {
+   "kind": 10,
+   "code": "NO-GAP-AFTER",
+   "text": "only 0.14 s of quiet after the hard line",
+   "si": 11,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "NO-GAP-AFTER",
+   "text": "only 0.08 s of quiet after the hard line",
+   "si": 21,
+   "row": null,
+   "t": null
+  },
+  {
+   "kind": 7,
+   "code": "SAID-NOT-SHOWN",
+   "text": "the line says \"called\" and the picture does not show it",
+   "si": null,
+   "row": 18,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "4 texts besides the caption in one shot (2 at most)",
+   "si": null,
+   "row": 1,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "3 texts besides the caption in one shot (2 at most)",
+   "si": null,
+   "row": 2,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "5 texts besides the caption in one shot (2 at most)",
+   "si": null,
+   "row": 16,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "3 texts besides the caption in one shot (2 at most)",
+   "si": null,
+   "row": 17,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "TOO-MANY-TEXTS",
+   "text": "3 texts besides the caption in one shot (2 at most)",
+   "si": null,
+   "row": 20,
+   "t": null
+  },
+  {
+   "kind": 15,
+   "code": "LABEL-OTHER-WORDS",
+   "text": "the label \"5,000 PEOPLE\" uses words the voice does not say here",
+   "si": null,
+   "row": 1,
+   "t": null
+  },
+  {
+   "kind": 15,
+   "code": "LABEL-OTHER-WORDS",
+   "text": "the label \"AD 30\" uses words the voice does not say here",
+   "si": null,
+   "row": 16,
+   "t": null
+  },
+  {
+   "kind": 15,
+   "code": "LABEL-OTHER-WORDS",
+   "text": "the label \"AD 110\" uses words the voice does not say here",
+   "si": null,
+   "row": 16,
+   "t": null
+  },
+  {
+   "kind": 15,
+   "code": "LABEL-OTHER-WORDS",
+   "text": "the label \"A CHURCH LEADER\" uses words the voice does not say here",
+   "si": null,
+   "row": 17,
+   "t": null
+  },
+  {
+   "kind": 15,
+   "code": "LABEL-OTHER-WORDS",
+   "text": "the label \"ANTIOCH · ABOUT AD 110\" uses words the voice does not say here",
+   "si": null,
+   "row": 17,
+   "t": null
+  },
+  {
+   "kind": 15,
+   "code": "LABEL-OTHER-WORDS",
+   "text": "the label \"ROME · ABOUT AD 155\" uses words the voice does not say here",
+   "si": null,
+   "row": 19,
+   "t": null
+  },
+  {
+   "kind": 10,
+   "code": "LABEL-TOO-SHORT",
+   "text": "the label \"\"not as common bread\" Justin, First Apology 66\" needs 2.6 s and the shot is 2.1 s",
+   "si": null,
+   "row": 25,
+   "t": null
+  }
+ ],
+ "guard": [
+  {
+   "name": "length inside its kind",
+   "ok": true,
+   "note": "93.3 s (the kind allows 75 to 100 s)"
+  },
+  {
+   "name": "kept: \"The crowd walked out on Jesus.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"He said it harder.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"He wouldn't say it.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "kept: \"He meant it.\"",
+   "ok": true,
+   "note": "still in the script"
+  },
+  {
+   "name": "the answer is the last line",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "script rule",
+   "ok": true,
+   "note": "RESULT: PASS"
+  },
+  {
+   "name": "story check",
+   "ok": true,
+   "note": "STORY SCORE: 88/100   (0 FAIL, 3 WARN)   PASS   (pass = 85 or more and no FAIL)"
+  },
+  {
+   "name": "claim ledger",
+   "ok": true,
+   "note": "SCORE 97/100 — PASS"
+  },
+  {
+   "name": "instant question",
+   "ok": true,
+   "note": "SCORE 100/100  PASS (0 FAIL, 0 WARN)"
+  }
+ ],
+ "weakest": "words on screen help the voice (6 label(s) use other words than the voice)",
+ "date": "2026-12-30",
+ "verdict": "PASS"
+}

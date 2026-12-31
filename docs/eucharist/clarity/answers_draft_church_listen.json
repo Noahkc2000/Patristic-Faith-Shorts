@@ -1,0 +1,44 @@
+{
+ "message": "When Jesus said the bread was his flesh he really meant it, he let the crowd walk away over it, and the first Christians took it that way too.",
+ "question": "I never heard it asked out loud at the start. What I had in my head was: why did Jesus let the crowd walk out and not stop them?",
+ "answer": "Because he meant what he said. He could have kept them by saying it was only a symbol, and he wouldn't.",
+ "answer_anchor": "He wouldn't say it. He meant it.",
+ "whys": [
+  {"id": "S1", "why": "He told them the bread he would give is his flesh, and they couldn't see how a man could give them his flesh to eat.", "anchor": "How can this man give us his flesh to eat?"},
+  {"id": "S2", "why": "He didn't back down, he said it harder: unless you eat the flesh and drink the blood you have no life in you. And the word for eat turns into a rough word for chewing, four times.", "anchor": "his plain word \"eat\" turns into the rough word for chewing"},
+  {"id": "S3", "why": "Because he kept insisting his flesh was true food and his blood true drink, and wouldn't call it a symbol.", "anchor": "my blood is true drink.\" So many left for good."},
+  {"id": "S4", "why": "They took them as real. Ignatius called the bread the flesh of our Saviour, and Justin said they don't receive it as common bread.", "anchor": "Bishop Ignatius called that bread \"the flesh of our Saviour.\""}
+ ],
+ "five": [
+  {"i": 1, "a": "That the bread he would give them is his flesh.", "anchor": "The bread that I will give... is my flesh."},
+  {"i": 2, "a": "Harder. He told them unless you eat his flesh and drink his blood you have no life in you, and the word turns to chewing.", "anchor": "He said it harder. \"Unless you eat the flesh"},
+  {"i": 3, "a": "Symbol.", "anchor": "One word would've kept that whole crowd from walking out: \"symbol.\""},
+  {"i": 4, "a": "The flesh of our Saviour. And not common bread.", "anchor": "called that bread \"the flesh of our Saviour.\""},
+  {"i": 5, "a": "Because he meant it, and he wouldn't say it was a symbol just to keep them.", "anchor": "He wouldn't say it. He meant it."}
+ ],
+ "compared": [
+  {"what": "Jesus was compared to any other teacher", "showed": "a normal teacher would have backed down and called it a symbol, he didn't, so he must have meant it", "anchor": "Any teacher would've backed down and said, \"I only meant a symbol.\""},
+  {"what": "The plain word for eat was compared to the rough word for chewing", "showed": "that he was making it stronger, not softer", "anchor": "his plain word \"eat\" turns into the rough word for chewing"},
+  {"what": "The bread Christians receive was compared to common bread", "showed": "that they did not think it was just ordinary bread", "anchor": "they receive it \"not as common bread.\""}
+ ],
+ "who": [
+  {"name": "Jesus", "is": "the one who fed five thousand, said the bread is his flesh, and let the crowd leave"},
+  {"name": "John", "is": "the one who wrote this down, in Greek"},
+  {"name": "the twelve", "is": "the ones who stayed when many left"},
+  {"name": "Peter", "is": "the one who answered, Lord, to whom shall we go"},
+  {"name": "Ignatius", "is": "a bishop, eighty years later, who called the bread the flesh of our Saviour"},
+  {"name": "Justin", "is": "a Christian who told the emperor, by 155, what they did each Sunday"}
+ ],
+ "lost": [
+  {"line": "Here his plain word \"eat\" turns into the rough word for chewing.", "why": "I wasn't sure for a second whose word it was, John's or Jesus's, or which line it happens in, because the line I had just heard still said eat."}
+ ],
+ "left": [
+  {"q": "If it isn't a symbol, how is the bread his flesh? Nobody explains it.", "after": "He wouldn't say it. He meant it."},
+  {"q": "Which emperor, and why was Justin telling him about Sunday?", "after": "a Christian named Justin told the emperor what they did each Sunday"},
+  {"q": "Did Justin say what it is, or only that it's not common bread?", "after": "they receive it \"not as common bread.\""}
+ ],
+ "unknown": [],
+ "repeat": "One word would have kept that whole crowd from walking out, symbol, and he wouldn't say it.",
+ "repeat_anchor": "One word would've kept that whole crowd from walking out: \"symbol.\"",
+ "swipe": ""
+}

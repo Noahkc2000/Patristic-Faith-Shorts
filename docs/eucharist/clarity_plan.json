@@ -1,0 +1,951 @@
+[
+ {
+  "id": "B01",
+  "t0": 0.0,
+  "t1": 4.0,
+  "line": "The crowd walked out on Jesus. He didn't stop them.",
+  "picture": "Inside a grey stone synagogue, low and level. Jesus stands still in the middle and faces us. Two men with their backs to us turn and walk away past Him, left and right; more of the crowd go to the door behind. The right man opens his hand and a torn piece of bread falls, hits the floor and throws crumbs. Jesus opens His hands at His sides and does not stop them. The question stands at the top from the first frame.",
+  "labels": [
+   "JESUS LET THEM LEAVE. WHY?"
+  ],
+  "says": [
+   [
+    "crowd"
+   ],
+   [
+    "walked out",
+    "walk"
+   ],
+   [
+    "jesus"
+   ]
+  ],
+  "shows": [
+   "the crowd walking out with their backs to us",
+   "Jesus standing still, His hands open: He does not stop them",
+   "a torn piece of bread dropped on the floor",
+   "the question JESUS LET THEM LEAVE. WHY?"
+  ],
+  "new": [
+   "the crowd walking out on Jesus"
+  ],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B02",
+  "t0": 4.0,
+  "t1": 8.0,
+  "line": "A day earlier, He'd fed five thousand with five loaves.",
+  "picture": "A green hillside by the lake in warm light. A basket with five small loaves in front; rows of people sit on the grass as far as the eye goes and are fed: bread is passed along the rows from hand to hand. The camera moves in.",
+  "labels": [
+   "THE DAY BEFORE",
+   "5 LOAVES",
+   "5,000 PEOPLE",
+   "JOHN 6"
+  ],
+  "says": [
+   [
+    "day earlier",
+    "day before"
+   ],
+   [
+    "fed"
+   ],
+   [
+    "five loaves",
+    "loaves"
+   ]
+  ],
+  "shows": [
+   "a hillside the day before",
+   "five loaves in a basket",
+   "thousands of seated people being fed with bread"
+  ],
+  "new": [
+   "the hillside where the five thousand are fed"
+  ],
+  "people": [],
+  "place": "a hillside by the Sea of Galilee",
+  "when": "the day before",
+  "device": "the label THE DAY BEFORE, and the colour turns from grey stone to warm green",
+  "hold": false
+ },
+ {
+  "id": "B03",
+  "t0": 8.0,
+  "t1": 12.5,
+  "line": "But He told them, \"The bread that I will give... is my flesh.\"",
+  "picture": "Back in the grey synagogue, held still. Jesus in the middle faces the people, one open hand held out low; men and a child stand behind Him. A verse card comes up and lights word by word; the words my flesh light last.",
+  "labels": [
+   "EARLIER THAT MORNING",
+   "CAPERNAUM",
+   "John 6:51: The bread that I will give for the life of the world is my flesh."
+  ],
+  "says": [
+   [
+    "bread"
+   ],
+   [
+    "give"
+   ],
+   [
+    "flesh"
+   ]
+  ],
+  "shows": [
+   "Jesus telling them, an open hand held out",
+   "the verse card: The bread that I will give for the life of the world is my flesh"
+  ],
+  "new": [
+   "the verse card John 6:51"
+  ],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "the label EARLIER THAT MORNING, CAPERNAUM",
+  "hold": true
+ },
+ {
+  "id": "B04",
+  "t0": 12.5,
+  "t1": 16.67,
+  "line": "They argued. \"How can this man give us his flesh to eat?\"",
+  "picture": "Two men in the front row turn on each other and argue. One throws a hand out, palm up, brows pulled together; the other shakes his head. Their line stands on a card.",
+  "labels": [
+   "John 6:52: How can this man give us his flesh to eat?"
+  ],
+  "says": [
+   [
+    "argued",
+    "argue"
+   ],
+   [
+    "flesh"
+   ],
+   [
+    "eat"
+   ]
+  ],
+  "shows": [
+   "two men who argue",
+   "an open questioning hand",
+   "the card: How can this man give us his flesh to eat?"
+  ],
+  "new": [
+   "the two men who argue"
+  ],
+  "people": [],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B05",
+  "t0": 16.67,
+  "t1": 20.67,
+  "line": "Any teacher would've backed down and said, \"I only meant a symbol.\"",
+  "picture": "Jesus and the two men in one picture, held. The men lean in and wait for Him to take it back. Thin grey words come up beside Him: the easy way out that a teacher could say.",
+  "labels": [
+   "I ONLY MEANT A SYMBOL."
+  ],
+  "says": [
+   [
+    "symbol"
+   ],
+   [
+    "meant"
+   ]
+  ],
+  "shows": [
+   "Jesus the teacher, with two men waiting",
+   "the thin grey words I ONLY MEANT A SYMBOL"
+  ],
+  "new": [
+   "the grey words"
+  ],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B06",
+  "t0": 20.67,
+  "t1": 22.63,
+  "line": "He didn't. He said it harder.",
+  "picture": "The grey words are gone in one frame: He did not say them. Jesus has not moved. Then the faces of the crowd as they hear it said harder: a jaw sets, a woman lays a hand on her chest, an old man frowns.",
+  "labels": [],
+  "says": [
+   [
+    "didn't",
+    "did not"
+   ],
+   [
+    "harder",
+    "hard"
+   ]
+  ],
+  "shows": [
+   "the grey words gone: He did not say them",
+   "hard faces in the crowd as He says it harder"
+  ],
+  "new": [],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B07",
+  "t0": 22.63,
+  "t1": 29.77,
+  "line": "\"Unless you eat the flesh of the Son of Man and drink his blood, you have no life in you.\"",
+  "picture": "Jesus, level, lit from behind, lifts one open hand as He speaks; the camera moves slowly nearer. The verse card lights word by word with a small note under it. On the last words, shown bigger, a mother pulls her boy to her by the shoulder and a man gets up from the bench.",
+  "labels": [
+   "John 6:53: Unless you eat the flesh of the Son of Man and drink his blood, YOU HAVE NO LIFE IN YOU.",
+   "Son of Man = His name for Himself"
+  ],
+  "says": [
+   [
+    "eat",
+    "flesh"
+   ],
+   [
+    "drink",
+    "blood"
+   ],
+   [
+    "no life"
+   ]
+  ],
+  "shows": [
+   "Jesus speaking",
+   "the verse card: eat the flesh of the Son of Man and drink his blood",
+   "the big words YOU HAVE NO LIFE IN YOU",
+   "a mother pulling her boy close"
+  ],
+  "new": [
+   "the verse card John 6:53"
+  ],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": false
+ },
+ {
+  "id": "B08",
+  "t0": 29.77,
+  "t1": 32.8,
+  "line": "John, who wrote this down, wrote in Greek.",
+  "picture": "Lamplight. An old man, John, bends over a sheet of papyrus and wrote with a reed pen; lines of small Greek letters run down the sheet. The camera moves slowly nearer.",
+  "labels": [
+   "THE GOSPEL OF JOHN",
+   "WRITTEN IN GREEK"
+  ],
+  "says": [
+   [
+    "john"
+   ],
+   [
+    "wrote"
+   ],
+   [
+    "greek"
+   ]
+  ],
+  "shows": [
+   "John, an old man who wrote with a reed pen",
+   "a papyrus sheet with lines of Greek"
+  ],
+  "new": [
+   "John writing in Greek"
+  ],
+  "people": [
+   "John"
+  ],
+  "place": "a writing desk by lamplight",
+  "when": "years later, when John wrote it down",
+  "device": "the label THE GOSPEL OF JOHN, WRITTEN IN GREEK, and the cut from grey daylight to lamplight",
+  "hold": false
+ },
+ {
+  "id": "B09",
+  "t0": 32.8,
+  "t1": 37.5,
+  "line": "Here his plain word \"eat\" turns into the rough word for chewing.",
+  "picture": "The papyrus from above, held. One Greek word is lit with its plain English beside it: THE ORDINARY WORD = EAT. In the next line another Greek word lights and its English is big and yellow: THE ROUGH WORD = CHEW.",
+  "labels": [
+   "THE ORDINARY WORD = EAT",
+   "THE ROUGH WORD = CHEW"
+  ],
+  "says": [
+   [
+    "plain word",
+    "ordinary",
+    "eat"
+   ],
+   [
+    "rough word",
+    "rough"
+   ],
+   [
+    "chewing",
+    "chew"
+   ]
+  ],
+  "shows": [
+   "the plain word EAT beside its Greek word",
+   "the rough word CHEW beside its Greek word"
+  ],
+  "new": [
+   "the two words EAT and CHEW"
+  ],
+  "people": [],
+  "place": "a writing desk by lamplight",
+  "when": "years later, when John wrote it down",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B10",
+  "t0": 37.5,
+  "t1": 39.37,
+  "line": "He uses that word four times.",
+  "picture": "The same sheet, held. Four marks light up down the column, one after another, and a count stands beside them.",
+  "labels": [
+   "CHEW ×4"
+  ],
+  "says": [
+   [
+    "word"
+   ],
+   [
+    "four times",
+    "four",
+    "4"
+   ]
+  ],
+  "shows": [
+   "the word CHEW marked four times on the sheet",
+   "the count ×4"
+  ],
+  "new": [],
+  "people": [],
+  "place": "a writing desk by lamplight",
+  "when": "years later, when John wrote it down",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B11",
+  "t0": 39.37,
+  "t1": 45.1,
+  "line": "\"For my flesh is true food, and my blood is true drink.\"",
+  "picture": "The grey synagogue again, held, from the side. Jesus lays His hand on His own chest as He says my flesh. The verse card lights. Then, from the front, people behind Him turn their backs and start for the bright door.",
+  "labels": [
+   "John 6:55: For my flesh is true food, and my blood is true drink."
+  ],
+  "says": [
+   [
+    "flesh",
+    "true food"
+   ],
+   [
+    "blood",
+    "true drink"
+   ]
+  ],
+  "shows": [
+   "Jesus with His hand on His chest: my flesh",
+   "the verse card: my flesh is true food, and my blood is true drink",
+   "people behind Him turning to go"
+  ],
+  "new": [
+   "the verse card John 6:55"
+  ],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "the same grey room and the same people as before, and His words go on with the next verse card",
+  "hold": true
+ },
+ {
+  "id": "B12",
+  "t0": 45.1,
+  "t1": 47.17,
+  "line": "So many left for good.",
+  "picture": "Wide, from the back wall. Many people left: the room empties toward the bright door in twos and threes and nobody looks back. Jesus stays where He is. A card gives the verse.",
+  "labels": [
+   "John 6:66: Many of his disciples turned back."
+  ],
+  "says": [
+   [
+    "many"
+   ],
+   [
+    "left",
+    "turned back"
+   ]
+  ],
+  "shows": [
+   "many people who left through the door",
+   "Jesus staying",
+   "the card: Many of his disciples turned back"
+  ],
+  "new": [],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": false
+ },
+ {
+  "id": "B13",
+  "t0": 47.17,
+  "t1": 51.07,
+  "line": "He asked the twelve who stayed, \"Do you want to go away as well?\"",
+  "picture": "The room is nearly empty. The twelve who stayed are left: some sit on the floor, some stand, and they look at the door and at one another. Jesus turns to them and opens His hands as He asked.",
+  "labels": [
+   "THE TWELVE",
+   "John 6:67: Do you want to go away as well?"
+  ],
+  "says": [
+   [
+    "twelve"
+   ],
+   [
+    "stayed"
+   ],
+   [
+    "go away"
+   ]
+  ],
+  "shows": [
+   "the twelve who stayed, in the empty room",
+   "Jesus who asked, with open hands",
+   "the card: Do you want to go away as well?",
+   "the dropped bread on the floor"
+  ],
+  "new": [
+   "the twelve"
+  ],
+  "people": [
+   "Jesus",
+   "the twelve"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B14",
+  "t0": 51.07,
+  "t1": 57.23,
+  "line": "Peter didn't say, \"I understand.\" He said, \"Lord, to whom shall we go?\"",
+  "picture": "Close on Peter, held. He looks at the door, then back; he shakes his head once and steps nearer to Jesus, one open hand toward Him. Jesus listens. The card gives Peter's words.",
+  "labels": [
+   "John 6:68: Lord, to whom shall we go?"
+  ],
+  "says": [
+   [
+    "peter"
+   ],
+   [
+    "to whom shall we go",
+    "whom"
+   ]
+  ],
+  "shows": [
+   "Peter, close",
+   "the card: Lord, to whom shall we go?",
+   "Peter stepping nearer to Jesus instead of to the door"
+  ],
+  "new": [
+   "Peter"
+  ],
+  "people": [
+   "Peter",
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B15",
+  "t0": 57.23,
+  "t1": 61.13,
+  "line": "About a year later, at His last supper, He picked up a loaf.",
+  "picture": "Night, warm lamplight, an upper room. A low table with bowls, cups and small oil lamps: His last supper. Jesus sits in the middle with the twelve around Him and has picked up a round loaf in both hands.",
+  "labels": [
+   "ABOUT A YEAR LATER",
+   "JERUSALEM"
+  ],
+  "says": [
+   [
+    "year later"
+   ],
+   [
+    "last supper",
+    "supper"
+   ],
+   [
+    "loaf"
+   ]
+  ],
+  "shows": [
+   "the last supper: a table by lamplight with the twelve",
+   "a round loaf picked up in His two hands",
+   "the label ABOUT A YEAR LATER"
+  ],
+  "new": [
+   "the last supper"
+  ],
+  "people": [
+   "Jesus",
+   "the twelve"
+  ],
+  "place": "an upper room in Jerusalem",
+  "when": "about a year later, at night",
+  "device": "the label ABOUT A YEAR LATER, JERUSALEM, and the colour turns from grey stone to warm lamplight",
+  "hold": false
+ },
+ {
+  "id": "B16",
+  "t0": 61.13,
+  "t1": 64.1,
+  "line": "He said, \"This is my body.\"",
+  "picture": "Close and level on the loaf in His two hands, held. Silence, then He breaks it down the middle: the two halves come apart, pale inside, and crumbs fall on the table. His face is calm above it. The card gives the words He said.",
+  "labels": [
+   "\"This is my body.\" Luke 22:19"
+  ],
+  "says": [
+   [
+    "said"
+   ],
+   [
+    "this is my body",
+    "body"
+   ]
+  ],
+  "shows": [
+   "the loaf broken in His two hands",
+   "the card with what He said: This is my body"
+  ],
+  "new": [],
+  "people": [
+   "Jesus"
+  ],
+  "place": "an upper room in Jerusalem",
+  "when": "about a year later, at night",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B17",
+  "t0": 64.1,
+  "t1": 67.13,
+  "line": "So how did the first Christians take those words?",
+  "picture": "A ribbon of years runs across the screen from AD 30 to AD 110, with marks for Jerusalem, Antioch and Rome: the time of the first Christians after those words.",
+  "labels": [
+   "AD 30",
+   "AD 110",
+   "JERUSALEM",
+   "ANTIOCH",
+   "ROME"
+  ],
+  "says": [
+   [
+    "first christians",
+    "first"
+   ],
+   [
+    "words"
+   ]
+  ],
+  "shows": [
+   "a ribbon of years for the first Christians, AD 30 to AD 110",
+   "three cities: Jerusalem, Antioch, Rome"
+  ],
+  "new": [
+   "the ribbon of years"
+  ],
+  "people": [],
+  "place": "a ribbon of years and cities",
+  "when": "AD 30 to AD 110",
+  "device": "the ribbon of years itself carries us from the supper to the next lifetime",
+  "hold": false
+ },
+ {
+  "id": "B18",
+  "t0": 67.13,
+  "t1": 69.33,
+  "line": "Eighty years later, Bishop Ignatius",
+  "picture": "Daylight at sea. A grey-bearded bishop in chains, Ignatius, writes at a ship's rail with a reed pen; a soldier with a spear stands behind him. Labels give his name, his place and the year.",
+  "labels": [
+   "IGNATIUS",
+   "A CHURCH LEADER",
+   "ANTIOCH · ABOUT AD 110"
+  ],
+  "says": [
+   [
+    "eighty years later",
+    "ad 110",
+    "110"
+   ],
+   [
+    "bishop",
+    "church leader"
+   ],
+   [
+    "ignatius"
+   ]
+  ],
+  "shows": [
+   "Ignatius, a bishop (a church leader) in chains, writing",
+   "the year ABOUT AD 110",
+   "a soldier and a ship's rail"
+  ],
+  "new": [
+   "Ignatius"
+  ],
+  "people": [
+   "Ignatius"
+  ],
+  "place": "a ship on the way to Rome",
+  "when": "about AD 110",
+  "device": "the labels with his name, the place and the year",
+  "hold": true
+ },
+ {
+  "id": "B19",
+  "t0": 69.33,
+  "t1": 72.4,
+  "line": "called that bread \"the flesh of our Saviour.\"",
+  "picture": "His letter close, held: his hand with the pen on the sheet, the line in plain English and the key words lit big.",
+  "labels": [
+   "\"THE FLESH OF OUR SAVIOUR\"",
+   "TO THE SMYRNAEANS 7"
+  ],
+  "says": [
+   [
+    "called"
+   ],
+   [
+    "flesh of our saviour",
+    "flesh"
+   ]
+  ],
+  "shows": [
+   "his letter with the words THE FLESH OF OUR SAVIOUR lit",
+   "his hand with the pen"
+  ],
+  "new": [],
+  "people": [
+   "Ignatius"
+  ],
+  "place": "a ship on the way to Rome",
+  "when": "about AD 110",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B20",
+  "t0": 72.4,
+  "t1": 75.3,
+  "line": "By 155, a Christian named Justin",
+  "picture": "Morning light in a plain house in Rome; the camera pulls back. Men, women and children stand close together. A label gives the place and the year, 155.",
+  "labels": [
+   "ROME · ABOUT AD 155"
+  ],
+  "says": [
+   [
+    "155"
+   ],
+   [
+    "christian"
+   ]
+  ],
+  "shows": [
+   "a house in Rome full of Christian men, women and children",
+   "the label ROME, ABOUT AD 155"
+  ],
+  "new": [
+   "the house in Rome"
+  ],
+  "people": [],
+  "place": "a house in Rome",
+  "when": "about AD 155, a Sunday morning",
+  "device": "the label ROME, ABOUT AD 155",
+  "hold": false
+ },
+ {
+  "id": "B21",
+  "t0": 75.3,
+  "t1": 78.0,
+  "line": "told the emperor what they did each Sunday.",
+  "picture": "A man in a plain cloak, Justin, lays his hand on written pages, held. Labels name him and say whom he writes to and which day.",
+  "labels": [
+   "JUSTIN",
+   "WRITING TO THE EMPEROR",
+   "A SUNDAY"
+  ],
+  "says": [
+   [
+    "justin"
+   ],
+   [
+    "emperor"
+   ],
+   [
+    "sunday"
+   ]
+  ],
+  "shows": [
+   "Justin with his written pages",
+   "the labels JUSTIN, WRITING TO THE EMPEROR, A SUNDAY"
+  ],
+  "new": [
+   "Justin"
+  ],
+  "people": [
+   "Justin"
+  ],
+  "place": "a house in Rome",
+  "when": "about AD 155, a Sunday morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B22",
+  "t0": 78.0,
+  "t1": 78.97,
+  "line": "Readings.",
+  "picture": "In the same house a reader holds an open scroll by its two rods and reads to the people, held.",
+  "labels": [
+   "READINGS"
+  ],
+  "says": [
+   [
+    "readings",
+    "reader",
+    "reads"
+   ]
+  ],
+  "shows": [
+   "a reader who reads from an open scroll",
+   "the label READINGS"
+  ],
+  "new": [],
+  "people": [],
+  "place": "a house in Rome",
+  "when": "about AD 155, a Sunday morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B23",
+  "t0": 78.97,
+  "t1": 81.2,
+  "line": "A prayer over bread and a cup.",
+  "picture": "The one who leads stands at a plain table with a loaf of bread and a cup, and lifts his open hands in prayer, held.",
+  "labels": [
+   "A PRAYER"
+  ],
+  "says": [
+   [
+    "prayer"
+   ],
+   [
+    "bread"
+   ],
+   [
+    "cup"
+   ]
+  ],
+  "shows": [
+   "hands lifted in prayer",
+   "bread and a cup on a plain table",
+   "the label A PRAYER"
+  ],
+  "new": [
+   "the table with the bread and the cup"
+  ],
+  "people": [],
+  "place": "a house in Rome",
+  "when": "about AD 155, a Sunday morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B24",
+  "t0": 81.2,
+  "t1": 83.33,
+  "line": "Then everyone receives.",
+  "picture": "A hand lays a small piece of the bread into a pair of open hands, crossed one in the other; the camera goes along the row to the next pair. Everyone receives.",
+  "labels": [
+   "EVERYONE RECEIVES"
+  ],
+  "says": [
+   [
+    "everyone"
+   ],
+   [
+    "receives",
+    "receive"
+   ]
+  ],
+  "shows": [
+   "a piece of bread laid into open hands",
+   "the next person in the row receives too",
+   "the label EVERYONE RECEIVES"
+  ],
+  "new": [],
+  "people": [],
+  "place": "a house in Rome",
+  "when": "about AD 155, a Sunday morning",
+  "device": "",
+  "hold": false
+ },
+ {
+  "id": "B25",
+  "t0": 83.33,
+  "t1": 85.03,
+  "line": "Justin wrote that they receive it",
+  "picture": "A helper carries a small folded white linen in both hands out of the door and up a stair; an old woman who could not come waits at her door with open hands to receive it. A label says what this is.",
+  "labels": [
+   "CARRIED TO THOSE",
+   "WHO COULD NOT COME"
+  ],
+  "says": [
+   [
+    "receive"
+   ]
+  ],
+  "shows": [
+   "a helper carrying the bread in a folded linen",
+   "an old woman at her door, her hands open to receive it",
+   "the label CARRIED TO THOSE WHO COULD NOT COME"
+  ],
+  "new": [
+   "the helper who carries it to the old woman"
+  ],
+  "people": [],
+  "place": "a stair to a neighbour's door in Rome",
+  "when": "about AD 155, a Sunday morning",
+  "device": "the label CARRIED TO THOSE WHO COULD NOT COME, and the helper walks out with the linen",
+  "hold": true
+ },
+ {
+  "id": "B26",
+  "t0": 85.03,
+  "t1": 87.13,
+  "line": "\"not as common bread.\"",
+  "picture": "Close on the old woman, held. She holds the folded linen against her chest with one hand laid over it, her eyes down. The card gives the words Justin wrote.",
+  "labels": [
+   "\"not as common bread\" Justin, First Apology 66"
+  ],
+  "says": [
+   [
+    "not as common bread",
+    "common bread"
+   ]
+  ],
+  "shows": [
+   "the old woman holding it to her chest",
+   "the card with what Justin wrote: not as common bread"
+  ],
+  "new": [],
+  "people": [],
+  "place": "a stair to a neighbour's door in Rome",
+  "when": "about AD 155, a Sunday morning",
+  "device": "",
+  "hold": true
+ },
+ {
+  "id": "B27",
+  "t0": 87.13,
+  "t1": 91.9,
+  "line": "One word would've kept that whole crowd from walking out: \"symbol.\"",
+  "picture": "The grey synagogue again, the same wide low picture as the start, the camera moving slowly in: the crowd is gone, the benches are empty, the torn bread lies on the floor, Jesus stands alone in the middle. One thin grey word comes up over the empty benches.",
+  "labels": [
+   "SYMBOL"
+  ],
+  "says": [
+   [
+    "one word"
+   ],
+   [
+    "symbol"
+   ]
+  ],
+  "shows": [
+   "the one grey word SYMBOL",
+   "the empty benches the crowd left",
+   "the bread on the floor",
+   "Jesus alone"
+  ],
+  "new": [],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "the same picture as the first frame, now empty, with the dropped bread still on the floor",
+  "hold": false
+ },
+ {
+  "id": "B28",
+  "t0": 91.9,
+  "t1": 94.2,
+  "line": "He wouldn't say it. He meant it.",
+  "picture": "The grey word is gone in one frame: He would not say it. Jesus has not moved. Then the first picture again: the backs of the crowd at the bright door, the bread in the man's hand, and He lets them go, because He meant it.",
+  "labels": [],
+  "says": [
+   [
+    "wouldn't say",
+    "say"
+   ],
+   [
+    "meant"
+   ]
+  ],
+  "shows": [
+   "the grey word gone: He would not say it",
+   "Jesus unmoved: He meant it",
+   "the crowd's backs again, as in the first frame"
+  ],
+  "new": [],
+  "people": [
+   "Jesus"
+  ],
+  "place": "the synagogue at Capernaum",
+  "when": "that morning",
+  "device": "",
+  "hold": true
+ }
+]
