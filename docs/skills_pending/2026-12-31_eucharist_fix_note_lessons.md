@@ -1,6 +1,6 @@
-# Waiting for the owner's yes: lessons from his fix note on the Eucharist video (2026-12-31)
+# ADDED 2026-12-31 (the owner's yes: "Yes, add them"): lessons from his fix note on the Eucharist video
 
-The app did not let me write into `.claude/` without his word. These two texts are ready.
+Both texts below are now in their skill files, word for word. This page is kept as the record.
 The same lessons are already in `docs/rules/CORRECTIONS_LOG.md` (four lines dated 2026-12-31).
 
 The sentence to send: **"Yes. Add the Eucharist fix-note lessons to .claude/skills/apostolic-shorts/LESSONS.md and .claude/skills/real-hands/SKILL.md."**
@@ -34,7 +34,8 @@ The sentence to send: **"Yes. Add the Eucharist fix-note lessons to .claude/skil
   then one cupped hand goes out and the thing lies in its hollow (hold at about `translate(-15 -11)` for a cupped
   right hand), the giver's hand aimed at that hollow. Never a thing laid on crossed arms or sitting up on the wrists:
   a cloth with bread lies IN the hollow of the two cupped hands (the hold's origin is the WRIST: with the fingers
-  toward us the thing goes about 44 units down from it), the heels of the hands above it and the fingers below.
+  toward us the thing goes about 30 units down from it: at 44 it hid the fingers), the heels of the hands above it and
+  the fingers, with their lines, below.
 - THE PEN'S POINT IS MEASURED, NOT AIMED (the owner, 2026-12-31). The drawn point of a hand-drawn pen hand was 74 px
   above and 48 px beside the place the code aimed at. Measure it on two frames, then set the wrist from the point.
 ```

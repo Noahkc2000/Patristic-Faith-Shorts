@@ -277,3 +277,14 @@ bare arm, on armour, on vestments, beside a mantle of another colour, or on an a
   stands: reviews are never carried over to the file that is delivered).
 - MAKE THE PROBE FILE BEFORE THE LAST HAND ROUND, NOT AFTER. A new probe changes which moments the hand gate cuts
   out, so the pictures no longer match the reviewed ones one to one.
+- A HAND LARGER THAN ITS SLEEVE READS AS A STUMP (2026-12-31, two blind reviewers at high sureness on the reader's
+  fists). When `size` is above about 1.15 on a hand that grips, draw the end of the sleeve OVER the wrist: the rig's
+  `extra` is drawn after the arms and gets the solved hand points (`sleeveEnd` in `src/eucharist/EuchShotsC.tsx`).
+- A GIVEN THING IS TAKEN IN A HAND HELD OUT (the owner, 2026-12-31). Arms stay crossed until the giving hand arrives;
+  then one cupped hand goes out and the thing lies in its hollow (hold at about `translate(-15 -11)` for a cupped
+  right hand), the giver's hand aimed at that hollow. Never a thing laid on crossed arms or sitting up on the wrists:
+  a cloth with bread lies IN the hollow of the two cupped hands (the hold's origin is the WRIST: with the fingers
+  toward us the thing goes about 30 units down from it: at 44 it hid the fingers), the heels of the hands above it and
+  the fingers, with their lines, below.
+- THE PEN'S POINT IS MEASURED, NOT AIMED (the owner, 2026-12-31). The drawn point of a hand-drawn pen hand was 74 px
+  above and 48 px beside the place the code aimed at. Measure it on two frames, then set the wrist from the point.
