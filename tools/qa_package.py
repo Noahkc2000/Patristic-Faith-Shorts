@@ -54,7 +54,7 @@ def thumb_row(path, ksec, add):
     if st['verdict'] != 'PASS':
         add('FAIL', 'K2', f"the thumbnail on disk FAILED its check ({st['fails']} FAIL, {st['file']}): python tools/thumb_lab.py --check {st['file']} --name {video}"); return
     key = lambda t: re.sub(r'[^A-Z0-9]', '', (t or '').upper())
-    named = [key(x) for x in ST.pack_thumb_ideas(root, video)]
+    named = [key(x) for x in ST.pack_thumb_ideas(root, video)] + [key(ST.pack_thumb_words(root, video))]   # the pick itself: a full question of five words is cut in two by the ideas reader
     if st['words'] and named and key(st['words']) not in named:
         add('WARN', 'K2', f"the checked thumbnail says \"{st['words']}\" but this pack's Thumbnail section does not name those words: which is right?")
 
