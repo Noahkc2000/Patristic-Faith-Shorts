@@ -687,7 +687,13 @@
       "total": 8.5,
       "id": 9,
       "round": 3,
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "feedback": [
+        {
+          "date": "2026-12-30",
+          "text": "Owner 2026-12-30: 'these are good'. No number locked yet. He asked for 17 more that are little used."
+        }
+      ]
     },
     {
       "title": "Why Astronauts Sleep Next to a Fan",
@@ -739,7 +745,13 @@
       "total": 8.75,
       "id": 10,
       "round": 3,
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "feedback": [
+        {
+          "date": "2026-12-30",
+          "text": "Owner 2026-12-30: 'these are good'. No number locked yet. He asked for 17 more that are little used."
+        }
+      ]
     },
     {
       "title": "Twenty-Eight Days in a Steel Tube",
@@ -790,6 +802,820 @@
       "total": 9.0,
       "id": 11,
       "round": 3,
+      "date": "2026-12-30",
+      "feedback": [
+        {
+          "date": "2026-12-30",
+          "text": "Owner 2026-12-30: 'these are good'. No number locked yet. He asked for 17 more that are little used."
+        }
+      ]
+    },
+    {
+      "title": "The Hole in the Floor of the Sea House",
+      "hook": "There's a hole in the floor. The sea stays out.",
+      "subject": "Aquarius Reef Base, the undersea lab off Florida, and its open moon pool",
+      "keywords": [
+        "Aquarius",
+        "reef base",
+        "moon pool",
+        "underwater lab",
+        "wet porch",
+        "FIU"
+      ],
+      "source_area": "engineering",
+      "series": "Step Inside",
+      "fact": "Aquarius sits in about 60 feet of water off the Florida Keys. Its entry is an open hole in the floor: the air inside is kept at the same pressure as the water, so the sea cannot rise in. People live there for days.",
+      "sources": [
+        {
+          "name": "NOAA: Meet Aquarius",
+          "url": "https://sanctuaries.noaa.gov/missions/2010aquarius/meet_aquarius.html"
+        },
+        {
+          "name": "FIU: Aquarius facilities",
+          "url": "https://environment.fiu.edu/aquarius/working-with-aquarius/facilities-vessels/"
+        }
+      ],
+      "watch_outs": "Depth is 60, 62 or 66 feet by source. Mission length and the decompression time were not confirmed in this check: confirm with FIU before the script.",
+      "visual": "Frame 0: a diver's head rising through a flat square of water inside a dry room. One camera journey from the surface down to the lab and up through the hole; a glass turned upside down in a sink as the everyday twin.",
+      "architecture": "myth",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 9,
+        "chain": 8.5,
+        "longform": 9
+      },
+      "saturation": "LOW in Shorts (largest seen 12 thousand views); a long tour has 27 million, so people want it",
+      "status": "pitched",
+      "total": 9.0,
+      "id": 12,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Four-Tonne Lens You Turn With One Finger",
+      "hook": "It weighs tonnes. One finger turns it.",
+      "subject": "a rock lighthouse from the door to the lamp, and the great lens that floats in a bath of mercury",
+      "keywords": [
+        "lighthouse",
+        "Fresnel lens",
+        "mercury",
+        "keepers",
+        "rock lighthouse",
+        "lens rotation"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "From 1890 the heaviest lighthouse lenses were floated in a ring-shaped trough of mercury, almost without friction, so a small clockwork could spin them. Keepers had to clean the mercury and breathed its vapour.",
+      "sources": [
+        {
+          "name": "US Lighthouse Society: lens rotation",
+          "url": "https://uslhs.org/resources/lighthouse-technology/lens-rotation"
+        },
+        {
+          "name": "Minnesota Historical Society: Split Rock technology",
+          "url": "https://mnhs.org/splitrock/learn/technology"
+        }
+      ],
+      "watch_outs": "The keepers' curved bunks were NOT confirmed in this check: find a Trinity House or museum source before drawing them. Say keepers were exposed to mercury vapour; do not say it drove them mad. Mercury amounts differ (250 or 500 pounds).",
+      "visual": "Frame 0: a storm wave climbing the tower while a finger pushes a glass giant round. The camera climbs through the stacked round rooms to the lamp, then cuts the trough open: the lens riding on silver liquid.",
+      "architecture": "saboteur",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 9,
+        "chain": 8.5,
+        "longform": 8.5
+      },
+      "saturation": "LOW in Shorts (15 thousand); films of life on rock lighthouses have 2.7 and 9.2 million",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 13,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Built on a Rock That Drowns Twice a Day",
+      "hook": "The rock is under water twice a day. They built on it.",
+      "subject": "the building of the Bell Rock Lighthouse, 1807 to 1810, on a reef covered at high tide",
+      "keywords": [
+        "Bell Rock",
+        "lighthouse",
+        "Stevenson",
+        "reef",
+        "tide",
+        "1810",
+        "Arbroath"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "The Bell Rock reef, about 12 miles off Scotland, lies under roughly 14 feet of water at high tide. The lighthouse was built there between 1807 and 1810, working only in the hours the rock was dry, and was first lit on 1 February 1811.",
+      "sources": [
+        {
+          "name": "National Records of Scotland",
+          "url": "https://nrscotland.gov.uk/learning-and-events/for-the-safety-of-all-scotlands-lighthouses/the-bell-rock-lighthouse/"
+        },
+        {
+          "name": "National Library of Scotland",
+          "url": "https://www.nls.uk/collections/stories/science-technology-and-engineering/building-the-bell-rock-lighthouse/"
+        },
+        {
+          "name": "Stevenson's own Account (Project Gutenberg)",
+          "url": "https://gutenberg.org/files/48414/48414-h/48414-h.htm"
+        }
+      ],
+      "watch_outs": "Who designed it (Stevenson or Rennie) is disputed: say 'Robert Stevenson built it'. The workers' house on stilts and the interlocking stones are in Stevenson's Account but were not confirmed by a second source in this check.",
+      "visual": "Frame 0: men with picks on a bare rock, the sea already at their knees, a tide gauge rising. Cutaway of the tower's base locking into the reef; the hut on legs beside it with men asleep above the waves.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9.5
+      },
+      "saturation": "LOW in Shorts (51 thousand); a long video has 1.7 million",
+      "status": "pitched",
+      "total": 9.0,
+      "id": 14,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Twenty-Two Men Under Two Boats",
+      "hook": "Their house was two boats, upside down.",
+      "subject": "the hut on Elephant Island, 1916: two upturned lifeboats on stone walls where 22 men lived for four and a half months",
+      "keywords": [
+        "Elephant Island",
+        "Shackleton",
+        "Frank Wild",
+        "upturned boats",
+        "hut",
+        "1916",
+        "Endurance"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "After the Endurance sank, 22 men waited on Elephant Island for four and a half months under two lifeboats turned upside down on low stone walls and covered with canvas. They burned seal and penguin fat for light and heat. All were rescued on 30 August 1916.",
+      "sources": [
+        {
+          "name": "Australian National Maritime Museum",
+          "url": "https://www.sea.museum/2015/03/30/shackleton/stranded-on-elephant-island"
+        },
+        {
+          "name": "State Library of New South Wales (Hurley's diary)",
+          "url": "https://www.sl.nsw.gov.au/node/60866"
+        },
+        {
+          "name": "Shackleton, South (Project Gutenberg)",
+          "url": "https://gutenberg.org/files/5199/5199-h/5199-h.htm"
+        }
+      ],
+      "watch_outs": "The Endurance story is famous and has films; our subject is only the hut and how it worked. A blubber stove was not confirmed (lamps from sardine tins were). Some sources count 21 men plus Wild.",
+      "visual": "Frame 0: a blizzard, two hulls with a thread of smoke, the camera pushing in under the gunwale. Cutaway of the hut: men on two levels, the top row lying on the boat seats, one lamp.",
+      "architecture": "countdown",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 8,
+        "longform": 9.5
+      },
+      "saturation": "LOW in Shorts (2 thousand); long videos have 659 and 465 thousand",
+      "status": "pitched",
+      "total": 8.75,
+      "id": 15,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Building That Wears Skis",
+      "hook": "This building is on skis. It has to be.",
+      "subject": "Halley VI, the British Antarctic station on hydraulic legs and skis, towed 23 km in 2017",
+      "keywords": [
+        "Halley VI",
+        "Antarctica",
+        "skis",
+        "hydraulic legs",
+        "ice shelf",
+        "British Antarctic Survey"
+      ],
+      "source_area": "engineering",
+      "series": "Step Inside",
+      "fact": "About 1.5 metres of snow builds up each year, and the ice shelf moves and cracks; five earlier Halley stations were lost or abandoned. Halley VI stands on hydraulic legs with skis, so it can step up above the snow and be towed. In 2017 its eight modules were moved 23 km away from a growing crack.",
+      "sources": [
+        {
+          "name": "Institution of Civil Engineers",
+          "url": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/halley-vi-antarctic-research-station"
+        },
+        {
+          "name": "SCAR, 14 February 2017",
+          "url": "https://scar.org/?p=3414"
+        },
+        {
+          "name": "Live Science",
+          "url": "https://www.livescience.com/57440-antarctica-research-lab-relocated.html"
+        }
+      ],
+      "watch_outs": "Say 'lost or abandoned' for the earlier stations, not 'crushed'. The crack is part of an older chasm.",
+      "visual": "Frame 0: a red module on skis sliding behind a tractor, a black crack opening behind it. Cutaway through the snow: old stations buried below, the new one lifting each leg in turn; then inside, a warm lounge and the white dark outside.",
+      "architecture": "saboteur",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9
+      },
+      "saturation": "LOW in Shorts (17 thousand); long videos have 568 and 415 thousand",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 16,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The First Men in the Stratosphere",
+      "hook": "They were first above the weather, in a metal ball.",
+      "subject": "Auguste Piccard and Paul Kipfer's balloon flight of 27 May 1931 in a sealed metal cabin to 15,781 m",
+      "keywords": [
+        "Piccard",
+        "Kipfer",
+        "stratosphere",
+        "balloon",
+        "1931",
+        "pressurised cabin",
+        "FNRS"
+      ],
+      "source_area": "history",
+      "series": "Record Breakers' Hidden Physics",
+      "fact": "On 27 May 1931 Auguste Piccard and Paul Kipfer rose from Augsburg in an airtight metal ball under a hydrogen balloon and reached about 15,781 metres, the first people in the stratosphere. They came down in an emergency landing on a glacier.",
+      "sources": [
+        {
+          "name": "FAI",
+          "url": "https://fai.org/node/189584"
+        },
+        {
+          "name": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/670770-first-person-to-reach-the-stratosphere"
+        },
+        {
+          "name": "History.com",
+          "url": "https://www.history.com/articles/auguste-piccard-balloon-stratosphere"
+        }
+      ],
+      "watch_outs": "The leak, how it was sealed and the stuck valve rope were NOT confirmed in this check: they need Piccard's own account before they can be shown. Without them the chain is thinner. The height differs by a few metres between sources.",
+      "visual": "Frame 0: two men in a small silver ball, frost on the wall, the sky outside going black. A height gauge on screen; cutaway of the ball: the sealed hatch, the air supply, one side painted black and one white to turn toward the sun.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 8.5,
+        "longform": 9
+      },
+      "saturation": "LOW in Shorts (16 thousand); a long video has 412 thousand",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 17,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "They Walked the Boat Through the Hill",
+      "hook": "No engine. No horse. They walked it through.",
+      "subject": "legging a canal boat through Standedge Tunnel, Britain's longest, deepest and highest canal tunnel (1811)",
+      "keywords": [
+        "Standedge",
+        "canal tunnel",
+        "legging",
+        "leggers",
+        "narrowboat",
+        "1811"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "Standedge Tunnel opened in 1811 with no towpath, to save money. The horses walked over the hill, and men lay on their backs on the boat and pushed with their feet against the tunnel walls and roof for hours in the dark.",
+      "sources": [
+        {
+          "name": "National Transport Trust",
+          "url": "https://www.nationaltransporttrust.org.uk/heritage-sites/heritage-detail/standedge-tunnel"
+        },
+        {
+          "name": "Pennine Waterways",
+          "url": "https://penninewaterways.co.uk/huddersfield/hnc40.htm"
+        },
+        {
+          "name": "Canal & River Trust",
+          "url": "https://canalrivertrust.org.uk/notice/2123/standedge-tunnel-"
+        }
+      ],
+      "watch_outs": "Passage times differ: 1 hour 20 for an empty boat, 3 or 4 hours loaded. Give the length only from the Trust's own page.",
+      "visual": "Frame 0: two men on their backs on a plank, boots walking along a wet brick roof, one candle. A cutaway of the whole hill with the tiny boat inside and the horse walking over the top.",
+      "architecture": "countdown",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 8,
+        "longform": 8
+      },
+      "saturation": "LOW in Shorts (25 thousand); a long video has 2.7 million",
+      "status": "pitched",
+      "total": 8.5,
+      "id": 18,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "They Slept in Hammocks on the Moon",
+      "hook": "On the Moon, they slept in hammocks.",
+      "subject": "how Apollo crews slept inside the lunar module: the floor on Apollo 11, hammocks from Apollo 12",
+      "keywords": [
+        "Apollo",
+        "lunar module",
+        "hammock",
+        "sleep",
+        "Moon",
+        "Apollo 12"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "The Apollo 11 crew rested on the lunar module's floor and were too cold to sleep well. From Apollo 12 the crews hung hammocks of fireproof cloth across the tiny cabin. Even then Conrad and Bean got about three hours of poor sleep.",
+      "sources": [
+        {
+          "name": "NASA Apollo Lunar Surface Journal: sleep",
+          "url": "https://www.nasa.gov/history/alsj/WOTM/WOTM-Sleep.html"
+        },
+        {
+          "name": "Smithsonian Air and Space Museum: the hammock",
+          "url": "https://airandspace.si.edu/collection-objects/hammock-lunar-module/nasm_A19760745000"
+        }
+      ],
+      "watch_outs": "Where exactly the Apollo 11 crew lay (floor, engine cover) and whether suits stayed on come from weaker sources: use the Lunar Surface Journal's wording only.",
+      "visual": "Frame 0: a hammock strung across a cabin the size of a wardrobe, grey Moon in the window. Split picture: one crew cold on the floor, the next in two hammocks crossed one above the other; a cutaway of the whole lander for scale.",
+      "architecture": "split",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 8,
+        "longform": 8.5
+      },
+      "saturation": "LOW in Shorts (3 thousand); a long video has 1.1 million",
+      "status": "pitched",
+      "total": 8.62,
+      "id": 19,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Three People in a Two-Metre Ball",
+      "hook": "Three people. One ball. Four miles down.",
+      "subject": "the crew sphere of the research submarine Alvin, and the day it sank with the lunch inside (1968)",
+      "keywords": [
+        "Alvin",
+        "submersible",
+        "WHOI",
+        "titanium sphere",
+        "deep sea",
+        "1968"
+      ],
+      "source_area": "engineering",
+      "series": "Under the Sea Floor",
+      "fact": "Alvin carries a pilot and two scientists in a ball about two metres across, now rated to 6,500 metres. In 1968 its cables snapped and it sank empty with the hatch open; when it was raised ten months later the lunches on board were soggy but not rotten.",
+      "sources": [
+        {
+          "name": "Woods Hole Oceanographic Institution: history of Alvin",
+          "url": "https://whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/history-of-alvin/"
+        },
+        {
+          "name": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/history-of-alvin-submersible"
+        },
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2014/11/04/361241632/alvin-the-little-submarine-that-could"
+        }
+      ],
+      "watch_outs": "The first sphere was steel; titanium came later and the dates differ by source. Say the crew got out safely in 1968.",
+      "visual": "Frame 0: three people folded into a ball, knees touching, black water at the window, a depth gauge spinning. Cutaway of the sub showing how small the ball is inside it; then the 1968 lunch box on the seabed.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8,
+        "chain": 8.5,
+        "longform": 9.5
+      },
+      "saturation": "LOW in Shorts (6 thousand); long videos have 365 and 260 thousand",
+      "status": "pitched",
+      "total": 8.75,
+      "id": 20,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "They Lifted the Hotel With the Guests Inside",
+      "hook": "They lifted the hotel. The guests stayed in.",
+      "subject": "the raising of Chicago in the 1850s and 1860s: buildings jacked up on thousands of screws to make room for sewers",
+      "keywords": [
+        "Chicago",
+        "raising",
+        "jackscrews",
+        "Tremont House",
+        "1861",
+        "sewers"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "Chicago was too low and flat to drain, so the city raised its streets and then its buildings, on jackscrews turned a little at a time. A whole block was lifted in days with shops open, and in 1861 the Tremont House hotel was raised with guests inside.",
+      "sources": [
+        {
+          "name": "WBEZ Chicago",
+          "url": "https://wbez.org/stories/raising-chicago/aae67013-459b-424d-850e-8d9cb6dcadbf"
+        },
+        {
+          "name": "Enjoy Illinois (state tourism)",
+          "url": "https://www.enjoyillinois.com/illinois-200/raising-chicago/"
+        }
+      ],
+      "watch_outs": "Numbers differ widely (500 or 600 men, 5,000 or 6,000 screws, how high). Pullman's part is overstated in popular tellings. No primary source was found in this check: find the Chicago History Museum or the Encyclopedia of Chicago before the script.",
+      "visual": "Frame 0: a man eating soup in a hotel dining room; the camera drops through the floor to hundreds of men turning screws in the mud. Cutaway of the block rising a hair at each whistle; the new sewer sliding in under it.",
+      "architecture": "cold_open",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 8.5,
+        "longform": 9
+      },
+      "saturation": "LOW in Shorts (11 thousand); no long video with an audience was seen, so demand is not proven",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 21,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Ship Built to Be Squeezed",
+      "hook": "They built it to be trapped in the ice.",
+      "subject": "the polar ship Fram (1893): a rounded hull the ice lifts instead of crushing",
+      "keywords": [
+        "Fram",
+        "Nansen",
+        "Colin Archer",
+        "ice",
+        "hull",
+        "1893",
+        "polar ship"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "Ice crushed ordinary ships. The Fram's hull was rounded with almost no keel, so squeezing ice slid under it and lifted it; the rudder and propeller could be pulled up inside. In 1893 Nansen froze it in on purpose and drifted with the ice for three years.",
+      "sources": [
+        {
+          "name": "Fram Museum",
+          "url": "https://frammuseum.no/polar-history/vessels/"
+        },
+        {
+          "name": "National Geographic",
+          "url": "https://www.nationalgeographic.com/magazine/article/nansen"
+        }
+      ],
+      "watch_outs": "The windmill for electric light has one source only. In January 1895 the crew did get ready to abandon ship: do not say it was never in danger.",
+      "visual": "Frame 0: ice closing on a wooden hull like a fist, and the ship popping up like a squeezed pip. Split cutaway: a sharp hull cracking, the round hull rising; then the warm saloon inside with men at a table.",
+      "architecture": "myth",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9
+      },
+      "saturation": "LOW in Shorts (35 thousand); long videos are small too (39 thousand), so demand is not proven",
+      "status": "pitched",
+      "total": 9.0,
+      "id": 22,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Half a Mile Down on One Cable",
+      "hook": "Two men, a steel ball, one cable.",
+      "subject": "the Bathysphere dive of 15 August 1934 off Bermuda to 3,028 feet",
+      "keywords": [
+        "Bathysphere",
+        "Beebe",
+        "Barton",
+        "1934",
+        "Bermuda",
+        "deep dive"
+      ],
+      "source_area": "history",
+      "series": "Record Breakers' Hidden Physics",
+      "fact": "On 15 August 1934 William Beebe and Otis Barton were lowered off Bermuda in a hollow steel ball about 57 inches wide to 3,028 feet, a record that stood until 1949. They stopped because the cable was running out.",
+      "sources": [
+        {
+          "name": "American Physical Society: This Month in Physics History",
+          "url": "https://www.aps.org/apsnews/2018/08/dive-bathysphere-barton-beebe"
+        },
+        {
+          "name": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/science-nature/inside-the-first-deep-sea-dive-in-history-180982128/"
+        },
+        {
+          "name": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/103457-first-deep-ocean-dive"
+        }
+      ],
+      "watch_outs": "The window material and the ball's size have one source each: confirm in Beebe's own book 'Half Mile Down' before showing them.",
+      "visual": "Frame 0: a ball the size of a wardrobe swinging off a ship's side with two faces at the window. A depth gauge; the cable paying out to its last turns on the drum; the light outside going from blue to black.",
+      "architecture": "countdown",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 8.5,
+        "longform": 9
+      },
+      "saturation": "LOW in Shorts (4 thousand); long videos are small (45 thousand), so demand is not proven",
+      "status": "pitched",
+      "total": 8.75,
+      "id": 23,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "They Turned the Building With 600 People Inside",
+      "hook": "The building turned. Nobody stopped working.",
+      "subject": "the Indiana Bell building, Indianapolis, 1930: moved and turned 90 degrees while the telephone exchange kept running",
+      "keywords": [
+        "Indiana Bell",
+        "1930",
+        "building moved",
+        "rotated",
+        "telephone exchange",
+        "Indianapolis"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "In 1930 the 11,000-ton Indiana Bell building was shifted and turned 90 degrees on jacks and rollers, about 15 inches an hour, over roughly a month. About 600 people kept working inside, and the phones, gas, water and power never stopped.",
+      "sources": [
+        {
+          "name": "Indiana Historical Society",
+          "url": "https://indianahistory.org/blog/instead-of-moving-mountains-they-moved-a-building/"
+        },
+        {
+          "name": "ArchDaily",
+          "url": "https://www.archdaily.com/973183/the-building-that-moved-how-did-they-move-an-11000-ton-telephone-exchange-without-suspending-its-operations"
+        },
+        {
+          "name": "Logically Facts",
+          "url": "https://logicallyfacts.com/en/fact-check/true-in-1930-the-indiana-bell-building-was-rotated-90-and-over-a-month-the-structure-was-moved-15-inch-hr-all-while-600-employees-still-worked-there"
+        }
+      ],
+      "watch_outs": "31, 33 or 34 days by source. Which Vonnegut was the architect is unresolved: do not name him.",
+      "visual": "Frame 0: an operator at a switchboard, the street outside her window sliding slowly sideways. Cutaway under the building: jacks, rollers, the bending pipes and cables, the wooden walkway that moved with the door.",
+      "architecture": "cold_open",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 8.5,
+        "longform": 8
+      },
+      "saturation": "LOW in Shorts (71 thousand); long videos are small (50 thousand)",
+      "status": "pitched",
+      "total": 8.62,
+      "id": 24,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Smoking Room on the Hydrogen Airship",
+      "hook": "It was full of hydrogen. It had a smoking room.",
+      "subject": "the Hindenburg's smoking room: kept at higher pressure behind a double-door airlock, with one electric lighter",
+      "keywords": [
+        "Hindenburg",
+        "smoking room",
+        "airship",
+        "hydrogen",
+        "airlock",
+        "zeppelin"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "The Hindenburg had a smoking room. It was kept at a higher pressure than the rest of the ship so leaking hydrogen could not get in, it was reached through a double-door airlock, and it had the ship's only lighter, an electric one.",
+      "sources": [
+        {
+          "name": "Airships.net: Hindenburg interiors",
+          "url": "https://www.airships.net/hindenburg/interiors/"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/the-hindenburg-had-a-smoking-room-yes-that-hindenburg-1464592346"
+        }
+      ],
+      "watch_outs": "Only one strong source so far: find a museum source (Zeppelin Museum or Smithsonian) before the script. Never suggest smoking caused the fire of 1937. 'The lighter was chained' is not confirmed.",
+      "visual": "Frame 0: a man lighting a cigar, the camera pulling back through the wall to show the room hanging under an ocean of gas. Cutaway: the airlock, air pressing outward through every gap, the steward at the door.",
+      "architecture": "myth",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 8,
+        "longform": 8.5
+      },
+      "saturation": "LOW in Shorts (10 thousand); no long video with an audience was seen, so demand is not proven",
+      "status": "discarded",
+      "total": 8.62,
+      "id": 25,
+      "round": 4,
+      "date": "2026-12-30",
+      "feedback": [
+        {
+          "date": "2026-12-30",
+          "text": "The idea hunter's own cliche list marks Hindenburg as saturated; only one strong source. Dropped 2026-12-30."
+        }
+      ]
+    },
+    {
+      "title": "The Window in the North Face",
+      "hook": "There's a window in the cliff. A train is behind it.",
+      "subject": "the Jungfrau Railway's tunnel through the Eiger (built 1896 to 1912) and the Eigerwand station windows in the north face",
+      "keywords": [
+        "Eiger",
+        "Jungfrau Railway",
+        "Eigerwand",
+        "tunnel",
+        "Jungfraujoch",
+        "rack railway"
+      ],
+      "source_area": "engineering",
+      "series": "Step Inside",
+      "fact": "A railway climbs inside the Eiger. Building began in 1896 and the line opened fully in 1912, with a tunnel about 7.3 km long. At Eigerwand station, opened in 1903, passengers looked out through openings cut in the north face.",
+      "sources": [
+        {
+          "name": "Jungfrau Railways",
+          "url": "https://jungfrau.ch/en-gb/corporate/jungfrau-railways/jungfraubahn-holding-ag/jungfraubahn-ag"
+        },
+        {
+          "name": "Amusing Planet",
+          "url": "https://www.amusingplanet.com/2022/06/eigerwand-railway-station-carved-into.html"
+        }
+      ],
+      "watch_outs": "Trains stopped calling at Eigerwand in 2016: say 'was'. The glass windows date from 1972. Confirm heights from the railway's own page.",
+      "visual": "Frame 0: a climber on a dark wall, and a lit window beside him with tourists behind the glass. One camera journey along the train from the meadow into the rock; the mountain cut open to show the line spiralling up inside.",
+      "architecture": "cold_open",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 8,
+        "longform": 8.5
+      },
+      "saturation": "MED: Shorts are travel clips (largest 125 thousand); long videos have 3.9 and 2.2 million",
+      "status": "pitched",
+      "total": 8.5,
+      "id": 26,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Space Station You Could Run Laps In",
+      "hook": "In this space station, they ran laps on the wall.",
+      "subject": "Skylab (1973): a workshop 22 feet across where astronauts ran around the ring of lockers",
+      "keywords": [
+        "Skylab",
+        "1973",
+        "space station",
+        "lockers",
+        "running",
+        "workshop"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "Skylab's workshop was 22 feet across, made from a rocket's fuel tank. Storage lockers ringed the wall, and astronauts ran and tumbled round that ring, held to it by their own speed.",
+      "sources": [
+        {
+          "name": "NASA SP-400: Skylab, Our First Space Station",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-400/ch5.htm"
+        },
+        {
+          "name": "Smithsonian Air & Space: Orbiting in a Fuel Tank",
+          "url": "https://www.smithsonianmag.com/air-space-magazine/orbiting-in-a-fuel-tank-180947752/"
+        }
+      ],
+      "watch_outs": "The shower was not confirmed in this check. The chain is the weakest of the list: it needs a second problem and fix (the lost sunshade of 1973 is one, with its own sources).",
+      "visual": "Frame 0: an astronaut sprinting sideways round a wall, the camera spinning with him. Scale journey from the rocket to the tank to the room inside; a person-sized Space Station sleep booth beside it for scale.",
+      "architecture": "split",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 7.5,
+        "longform": 8.5
+      },
+      "saturation": "LOW in Shorts (35 thousand); long videos have 198 thousand",
+      "status": "pitched",
+      "total": 8.38,
+      "id": 27,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Secret Railway Under London's Streets",
+      "hook": "Under London, small trains ran with no drivers.",
+      "subject": "the Post Office Railway (Mail Rail), 1927 to 2003: driverless trains carrying post under London",
+      "keywords": [
+        "Mail Rail",
+        "Post Office Railway",
+        "London",
+        "driverless",
+        "1927",
+        "post"
+      ],
+      "source_area": "history",
+      "series": "Step Inside",
+      "fact": "From 1927 to 2003 small electric trains with no drivers carried post under London between Paddington and Whitechapel, on rails two feet apart. Part of it can now be ridden at the Postal Museum.",
+      "sources": [
+        {
+          "name": "The Postal Museum",
+          "url": "https://www.postalmuseum.org/?p=78383"
+        },
+        {
+          "name": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/people/ap27393/post-office-london-railway"
+        },
+        {
+          "name": "Network Rail",
+          "url": "https://www.networkrail.co.uk/stories/a-brief-history-of-rail-mail/"
+        }
+      ],
+      "watch_outs": "The length and depth were not confirmed (6.5 miles was the plan of 1911): take both from the Postal Museum. Why it was built (fog and traffic delaying the post) needs its source.",
+      "visual": "Frame 0: a letter dropping down a chute onto a tiny train that shoots into a tunnel. Ride-along: the camera sits on the mail bag; the street cut open above to show buses and the Tube, with the little line threading between.",
+      "architecture": "saboteur",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8,
+        "chain": 8,
+        "longform": 8.5
+      },
+      "saturation": "MED: Shorts up to 100 thousand; long videos have 903 and 457 thousand",
+      "status": "pitched",
+      "total": 8.38,
+      "id": 28,
+      "round": 4,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "The Temple They Cut Up and Moved",
+      "hook": "The lake was rising. So they cut the temple up.",
+      "subject": "the moving of the Abu Simbel temples, 1964 to 1968, and the hollow concrete dome that now holds the cliff up behind them",
+      "keywords": [
+        "Abu Simbel",
+        "temple moved",
+        "UNESCO",
+        "1964",
+        "1968",
+        "blocks",
+        "concrete dome",
+        "Aswan"
+      ],
+      "source_area": "history",
+      "series": "Rescue Engineering",
+      "fact": "As the lake behind the Aswan High Dam rose, the Abu Simbel temples were sawn into more than a thousand blocks of about 20 to 30 tons, lifted about 64 metres higher and 180 metres inland, and put back together between 1964 and 1968. The 'cliff' behind each temple is now a hollow concrete dome covered with rock.",
+      "sources": [
+        {
+          "name": "UNESCO World Heritage Centre",
+          "url": "https://whc.unesco.org/en/story-abu-simbel"
+        },
+        {
+          "name": "JSTOR Daily",
+          "url": "https://daily.jstor.org/an-epic-face-lift-moving-abu-simbel-out-of-the-nile"
+        },
+        {
+          "name": "Voice of America",
+          "url": "https://www.voanews.com/a/egypt-s-ancient-temples-rescued-from-the-nile-50-years-ago/4579666.html"
+        }
+      ],
+      "watch_outs": "Block counts differ (more than a thousand, 1,035, 1,042; one source says 7,000 others). Heights are 64 or 65 m, 180 or 200 m. Use UNESCO's figures.",
+      "visual": "Frame 0: a saw line running across a giant stone face while water laps at its feet, a water-level gauge climbing. The blocks lifted like a jigsaw; then the camera goes behind the rebuilt temple into the huge empty dome that holds the hill.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9
+      },
+      "saturation": "LOW in Shorts (largest seen 75 thousand); long videos have 1.7 million and 292 thousand",
+      "status": "pitched",
+      "total": 9.0,
+      "id": 29,
+      "round": 4,
       "date": "2026-12-30"
     }
   ],

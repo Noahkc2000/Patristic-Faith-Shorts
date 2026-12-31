@@ -186,7 +186,54 @@ machine · a parcel through the warehouse.
 How the round 2 ideas fit: the lift fits well if it is told as a ride down the shaft. Pisa and the dam are builds,
 not places to be, and stay in the other half.
 
-## 8. Sources
+## 8. The twenty (owner, 2026-12-30: "17 more ... not very used or used at all")
+
+How "used" was measured: a YouTube search for each topic on 2026-12-30, not signed in, reading the views of the largest
+Short and the largest long video among the results. 45 topics were tested. Small Shorts (a few thousand views) exist
+for nearly every topic, so "never used" does not exist; LOW here means no Short above 100 thousand views was seen.
+A big long video with no big Short is the best sign: people want it and nobody has made the Short well.
+
+| # | Title | Largest Short | Largest long video | Score |
+|---|---|---|---|---|
+| 1 | The Hole in the Floor of the Sea House (an undersea lab) | 12 thousand | 27 million | 9.0 |
+| 2 | The Four-Tonne Lens You Turn With One Finger (inside a rock lighthouse) | 15 thousand | 9.2 million | 8.9 |
+| 3 | Built on a Rock That Drowns Twice a Day (Bell Rock) | 51 thousand | 1.7 million | 9.0 |
+| 4 | Twenty-Two Men Under Two Boats (Elephant Island, 1916) | 2 thousand | 659 thousand | 8.8 |
+| 5 | The Building That Wears Skis (an Antarctic station) | 17 thousand | 568 thousand | 8.9 |
+| 6 | They Walked the Boat Through the Hill (a canal tunnel) | 25 thousand | 2.7 million | 8.5 |
+| 7 | They Slept in Hammocks on the Moon | 3 thousand | 1.1 million | 8.6 |
+| 8 | The Temple They Cut Up and Moved (Abu Simbel) | 75 thousand | 1.7 million | 9.0 |
+| 9 | The First Men in the Stratosphere (1931) | 16 thousand | 412 thousand | 8.9 |
+| 10 | Why Astronauts Sleep Next to a Fan (round 3) | 7 thousand | 28 thousand | 8.8 |
+| 11 | Three People in a Two-Metre Ball (the sub Alvin) | 6 thousand | 365 thousand | 8.8 |
+| 12 | They Lifted the Hotel With the Guests Inside (Chicago) | 11 thousand | none seen | 8.9 |
+| 13 | The Ship Built to Be Squeezed (the Fram) | 35 thousand | 39 thousand | 9.0 |
+| 14 | Half a Mile Down on One Cable (1934) | 4 thousand | 45 thousand | 8.8 |
+| 15 | They Turned the Building With 600 People Inside (1930) | 71 thousand | 50 thousand | 8.6 |
+| 16 | The Window in the North Face (a train inside the Eiger) | 125 thousand | 3.9 million | 8.5 |
+| 17 | The Space Station You Could Run Laps In (Skylab) | 35 thousand | 198 thousand | 8.4 |
+| 18 | The Secret Railway Under London's Streets | 100 thousand | 903 thousand | 8.4 |
+| 19 | Twenty-Eight Days in a Steel Tube (round 3) | 6.2 million | 2.3 million | 9.0 |
+| 20 | Why It's Warm Inside a House of Snow (round 3) | 5.7 million | 22.7 million | 8.5 |
+
+**Honest notes.**
+- 19 and 20 were pitched before the measure. They are already well used (a Short with about 6 million views each).
+  They stay because he asked for them; they need a clearly better telling to stand out.
+- 12, 13 and 14 are little used, but no large video proves people want them.
+- 16 and 18 are used a little (Shorts of 100 to 125 thousand views).
+- The core fact of each was checked against two sources or more. Details that have one source, or none yet, are
+  written in each idea's `watch_outs` in `tools/idea_hunter/idea_history.json` (ids 9 to 29) with all the links.
+  The weakest sourcing: 12 (no primary source yet), and the leak story in 9.
+
+**Tested and left out as too used** (largest Short seen): penguins huddling 64 million · the pirate safe room on a
+ship 29 million · hospital air tubes 19 million · the tent on a cliff 6.6 million · the Falkirk Wheel 5.9 million ·
+the Antarctic Snow Cruiser 4.7 million · the diving bell spider 3.4 million · airport baggage 3.4 million · the
+Gateway Arch pods 2.8 million · Biosphere 2 1.1 million · the Roman heated floor 992 thousand · the fire lookout's
+glass-footed stool 833 thousand · Cousteau's sea house 822 thousand · Tower Bridge's chambers 693 thousand ·
+Coober Pedy 523 thousand · Cheyenne Mountain 412 thousand · the bank time lock 392 thousand. The Hindenburg's
+smoking room was logged and then discarded: Hindenburg is on the idea hunter's own "saturated" list.
+
+## 9. Sources
 
 - The channel: https://www.youtube.com/@ThatBritishGuy008/shorts
 - Lift: https://www.otis.com/en/uk/our-company/history · https://elevatorworld.com/?p=24060 ·
