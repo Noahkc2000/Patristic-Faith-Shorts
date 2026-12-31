@@ -525,7 +525,13 @@
       "total": 8.88,
       "id": 6,
       "round": 2,
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "feedback": [
+        {
+          "date": "2026-12-30",
+          "text": "Owner 2026-12-30: no pick yet. He said what pulls him in is a small adventure or tour, a cozy or unique place and a cool situation, like the pilots' beds inside the plane. Push that angle."
+        }
+      ]
     },
     {
       "title": "They Saved the Tower by Digging Under It",
@@ -576,7 +582,13 @@
       "total": 9.0,
       "id": 7,
       "round": 2,
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "feedback": [
+        {
+          "date": "2026-12-30",
+          "text": "Owner 2026-12-30: no pick yet. He said what pulls him in is a small adventure or tour, a cozy or unique place and a cool situation, like the pilots' beds inside the plane. Push that angle."
+        }
+      ]
     },
     {
       "title": "The Dam That Would Still Be Warm",
@@ -623,6 +635,161 @@
       "total": 8.88,
       "id": 8,
       "round": 2,
+      "date": "2026-12-30",
+      "feedback": [
+        {
+          "date": "2026-12-30",
+          "text": "Owner 2026-12-30: no pick yet. He said what pulls him in is a small adventure or tour, a cozy or unique place and a cool situation, like the pilots' beds inside the plane. Push that angle."
+        }
+      ]
+    },
+    {
+      "title": "Why It's Warm Inside a House of Snow",
+      "hook": "It's built of snow. Inside, you take your coat off.",
+      "subject": "how an igloo keeps people warm: snow as trapped air, the sunken entrance as a cold trap, the raised sleeping platform",
+      "keywords": [
+        "igloo",
+        "snow house",
+        "cold trap",
+        "sleeping platform",
+        "insulation",
+        "Inuit"
+      ],
+      "source_area": "everyday",
+      "series": "Step Inside",
+      "fact": "Snow is mostly trapped air, so the walls hold heat. The entrance tunnel sits lower than the floor, so cold air sinks into it, and people sleep on a raised platform where the warm air gathers. Body heat and a small lamp do the rest.",
+      "sources": [
+        {
+          "name": "Mental Floss: how igloos stay warm",
+          "url": "https://www.mentalfloss.com/science/physics/how-igloos-stay-warm"
+        },
+        {
+          "name": "Science ABC",
+          "url": "https://www.scienceabc.com/nature/how-does-an-igloo-keep-you-warm.html"
+        },
+        {
+          "name": "Christian Science Monitor, 1994",
+          "url": "https://csmonitor.com/1994/0518/18142.html"
+        }
+      ],
+      "watch_outs": "No measured inside-versus-outside temperature was found: one source says about 20 F, another up to 16 C. Give no number until a measured one is found. Find a primary source (Canadian Encyclopedia or an Inuit cultural source) before the script. 'Take your coat off' must be supported or softened.",
+      "visual": "Frame 0: a blizzard, a small glowing dome, the camera diving down the entrance tunnel. Cutaway of the dome: blue cold air pooled in the tunnel, warm air under the roof, a family on the raised platform, one lamp.",
+      "architecture": "myth",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 8,
+        "chain": 8.5,
+        "longform": 8
+      },
+      "saturation": "MED: explainer articles exist; the cutaway tour is our angle",
+      "status": "pitched",
+      "total": 8.5,
+      "id": 9,
+      "round": 3,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Why Astronauts Sleep Next to a Fan",
+      "hook": "In space, your own breath can pile up around you.",
+      "subject": "sleeping on the Space Station: the phone-booth sleep station, and the air vent that stops exhaled carbon dioxide gathering round the head",
+      "keywords": [
+        "ISS",
+        "astronaut",
+        "sleep",
+        "crew quarters",
+        "carbon dioxide",
+        "bubble",
+        "ventilation",
+        "microgravity"
+      ],
+      "source_area": "medical",
+      "series": "Step Inside",
+      "fact": "With no gravity, warm breath does not rise and drift away, so exhaled carbon dioxide can gather around a sleeper's head. Astronauts sleep in compartments the size of a phone booth, in a bag tied to the wall, next to an air vent.",
+      "sources": [
+        {
+          "name": "Canadian Space Agency: sleeping in space",
+          "url": "https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/sleeping-in-space.asp"
+        },
+        {
+          "name": "NASA technical report: sleep station air analysis",
+          "url": "https://ntrs.nasa.gov/api/citations/20150020425/downloads/20150020425.pdf"
+        },
+        {
+          "name": "NASA OCHMO brief on carbon dioxide",
+          "url": "https://www.nasa.gov/ochmo-tb-004-carbon-dioxide-2/"
+        },
+        {
+          "name": "Aerospace Medicine and Human Performance, 2025 commentary",
+          "url": "https://asma.kglmeridian.com/view/journals/amhp/96/11/article-p1024.xml"
+        }
+      ],
+      "watch_outs": "Say 'can gather' and 'headaches', never 'suffocate': no source says a crew member was in danger of dying. Ventilation details in the older papers may not match the Station today.",
+      "visual": "Frame 0: an astronaut asleep upright in a tiny padded booth, a red cloud growing round the head. One camera journey from the whole Station into the booth; the fan switches on and the cloud streams away.",
+      "architecture": "saboteur",
+      "layout": "scale_journey",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 8.5,
+        "longform": 8.5
+      },
+      "saturation": "LOW to MED: agency pages and papers; few mechanism videos found by search",
+      "status": "pitched",
+      "total": 8.75,
+      "id": 10,
+      "round": 3,
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Twenty-Eight Days in a Steel Tube",
+      "hook": "They can see the deck. Leaving takes five days.",
+      "subject": "saturation divers living in a pressurised chamber on a ship for up to 28 days, riding a bell to work, and the days-long decompression",
+      "keywords": [
+        "saturation diving",
+        "pressure chamber",
+        "diving bell",
+        "helium",
+        "decompression",
+        "28 days",
+        "DMAC"
+      ],
+      "source_area": "medical",
+      "series": "Human Limits Lab",
+      "fact": "Deep-sea divers live for up to 28 days in a pressurised chamber on a ship, breathing helium and oxygen, and ride a sealed bell down to work. Their bodies are full of gas at that pressure, so coming out from 120 metres takes about five days.",
+      "sources": [
+        {
+          "name": "Review paper on saturation diving (PMC11065503)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065503"
+        },
+        {
+          "name": "Second paper on saturation divers (PMC9767825)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9767825"
+        },
+        {
+          "name": "Norwegian Ocean Industry Authority report, 2022",
+          "url": "https://www.havtil.no/contentassets/04882bf9c4054c0989f0fd70fc8c05e6/2022_1121-prosjektrapport-compression-and-excursion-parameters-for-saturation-diving.pdf"
+        },
+        {
+          "name": "Divers Alert Network",
+          "url": "https://dan.org/?p=14863"
+        }
+      ],
+      "watch_outs": "How food is passed in (a small supply lock) was not confirmed by these sources: confirm before showing it. The 28-day limit is DMAC guidance and differs by country. Five days is for 120 m; say the depth with it.",
+      "visual": "Frame 0: a porthole, a man's face inside, sunlight and the ship's deck one metre away, a pressure gauge far in the red. Cutaway of the chamber on the ship: bunks, a table, the bell locking on, the slow gauge counting down five days.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 9,
+        "chain": 9,
+        "longform": 9
+      },
+      "saturation": "MED: news features exist; the gauge and the cutaway of the living tube are our angle",
+      "status": "pitched",
+      "total": 9.0,
+      "id": 11,
+      "round": 3,
       "date": "2026-12-30"
     }
   ],

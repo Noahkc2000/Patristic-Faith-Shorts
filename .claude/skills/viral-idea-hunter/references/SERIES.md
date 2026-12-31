@@ -36,6 +36,7 @@ O-ring, Chernobyl, Tacoma Narrows, Thai cave).
 | 22 | **Hidden in Your Pocket** (added 2026-12-16) | what's really inside everyday devices | MEMS accelerometer; vibration motor; capacitive touch; rolling-code key fobs; the 32,768 Hz quartz crystal |
 | 23 | **Sound You Can See** (added 2026-12-16) | sound and pressure made visible | Krakatoa's pressure wave (1883); sonic booms; bone conduction and your recorded voice; resonance shattering glass |
 | 24 | **Fire Science** (added 2026-12-16) | how fire really behaves | water on a grease fire; backdraft; flashover; Washburn A Mill flour-dust explosion (1878); candle flames in space |
+| 25 | **Step Inside** (added 2026-12-30, the owner's note) | a tour of a small, sheltered place inside something known, where people live or work while the outside is huge or hostile; the camera walks in like a visitor, and the room must still hold a real problem and fix | a lighthouse on a rock; an astronaut's sleep booth; the crew street under a cruise ship; a saturation divers' chamber (verify each) |
 
 Rotation rule: no series twice in a row; at least 4 different series in any 6 videos. Log the series name in each
 idea's entry in `idea_history.json` (field `series`).

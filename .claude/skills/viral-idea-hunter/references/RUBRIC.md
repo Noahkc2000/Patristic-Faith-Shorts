@@ -38,6 +38,8 @@ Score each point 0–10. **PASS = average ≥ 8.0 AND no point below 7.** Anythi
 ## 3b. Tie-breakers between passing ideas
 Prefer: a close call / survival over a death toll · an object the viewer touches daily · a number that can move on a gauge ·
 a reveal that flips the opening frame (great for the loop) · a source area not used in the last two rounds.
+Also (owner 2026-12-30): a place the viewer would want to stand in for a minute (a small adventure, a tour, a cozy or
+unique place in a cool situation). About half of the ideas, never all: `docs/3d_channel/HOW_IT_WORKS_IDEAS_2027.md` section 7.
 
 ## 4. Idea JSON (what `hunter.py add` takes; a list of these for a round)
 ```json

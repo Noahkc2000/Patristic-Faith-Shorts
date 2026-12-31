@@ -141,7 +141,52 @@ bearings are made round · how a machine knows a fake coin · how a ship is laun
 Left out on purpose: termite-mound cooling and the woodpecker's skull (the popular claims are disputed), anything
 with a film or a famous documentary, and all eight of his subjects.
 
-## 7. Sources
+## 7. The step-inside lens (owner, 2026-12-30)
+
+His words: a video pulls him in when it is "somewhat adventurous, takes you on a small adventure, journey, tour, is
+somewhat cozy", or is "in a unique or cool place in a really cool situation or atmosphere", like the pilots' beds
+inside the plane. The reference channel's numbers agree: the one tour of a hidden room has 31 million views, about
+nine times its next best.
+
+**What the feeling is made of** (our reading, to be tested):
+1. A place the viewer cannot go, inside something they know.
+2. It is small and sheltered, and the outside is huge or hostile (12 km of air, a storm, the deep sea, space).
+3. A person does an ordinary thing there: sleeps, eats, makes tea.
+4. The camera walks in the way a visitor would: door, stairs, room. The walk is the story's path.
+
+**The test for an idea:** would the viewer want to stand there for a minute? And is there still a real problem and
+fix in the room? A pretty room with no mechanism is a tour with no reason to stay.
+
+**How much:** about half of the ideas. The rest stay as they are (builds, hidden parts, close calls), so the channel
+does not become one kind of video. It is now series 25, "Step Inside", and a tie-breaker in the rubric.
+
+**Round 3, pitched (each checked against two sources or more):**
+
+| # | Title | Hook | Shape | Score |
+|---|---|---|---|---|
+| 1 | Why It's Warm Inside a House of Snow | "It's built of snow. Inside, you take your coat off." | Myth-Shatter, macro cutaway | 8.5 |
+| 2 | Why Astronauts Sleep Next to a Fan | "In space, your own breath can pile up around you." | Silent Saboteur, scale journey | 8.8 |
+| 3 | Twenty-Eight Days in a Steel Tube | "They can see the deck. Leaving takes five days." | Countdown, telemetry | 9.0 |
+
+Watch-outs are in `tools/idea_hunter/idea_history.json` (no temperature number for the igloo yet; never "suffocate"
+for the astronauts; the divers' food lock is not confirmed).
+
+**Step-inside leads (not fact-checked):** the keepers' round rooms in a lighthouse on a rock · the crew's hidden
+street under a cruise ship · the pods that ride up inside the Gateway Arch · bunks among the torpedoes on a
+submarine · the Antarctic station that stands on skis · the tent that hangs on a cliff face · three people in a
+two-metre ball at the bottom of the sea · the dry room inside a beaver lodge · a beehive in winter · the heated floor
+of a Roman bath · the wine cellars inside the Brooklyn Bridge · the cab at the top of a tower crane · the room at the
+top of a wind turbine · the room behind Big Ben's clock face · the seed vault in a frozen mountain · three men in
+the Apollo capsule · a snow cave · the sleeper train · life on a cargo ship · under a manhole.
+
+**Ride-along leads (follow one thing on its journey):** a suitcase under the airport · a letter through the sorting
+centre · a drop of water from the reservoir to the tap · a message under the ocean · a coin through a vending
+machine · a parcel through the warehouse.
+
+How the round 2 ideas fit: the lift fits well if it is told as a ride down the shaft. Pisa and the dam are builds,
+not places to be, and stay in the other half.
+
+## 8. Sources
 
 - The channel: https://www.youtube.com/@ThatBritishGuy008/shorts
 - Lift: https://www.otis.com/en/uk/our-company/history · https://elevatorworld.com/?p=24060 ·
@@ -152,3 +197,7 @@ with a film or a famous documentary, and all eight of his subjects.
   https://www.pbs.org/wgbh/nova/pisa/interventions2.html · https://imperial.ac.uk/news/98928/prof-helped-save-leaning-tower-pisa
 - Hoover Dam: https://www.usbr.gov/lc/hooverdam/History/essays/concrete.html ·
   https://www.nrmca.org/america250/hoover-dam/ · https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/hoover-dam
+- Igloo: https://www.mentalfloss.com/science/physics/how-igloos-stay-warm · https://www.scienceabc.com/nature/how-does-an-igloo-keep-you-warm.html
+- Sleeping in space: https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/sleeping-in-space.asp ·
+  https://ntrs.nasa.gov/api/citations/20150020425/downloads/20150020425.pdf · https://www.nasa.gov/ochmo-tb-004-carbon-dioxide-2/
+- Saturation diving: https://pmc.ncbi.nlm.nih.gov/articles/PMC11065503 · https://dan.org/?p=14863
