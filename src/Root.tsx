@@ -99,6 +99,7 @@ import {FaithCompsA} from './faith/FaithRootA';
 import {FaithVideo} from './faith/FaithVideo';
 import {Faith2Video} from './faith2/Faith2Video';
 import {Faith2Thumb} from './faith2/Faith2Thumb';
+import {EuchThumb} from './eucharist/EuchThumb';
 import {EuchCompsA} from './eucharist/EuchRootA';
 import {EuchCompsB} from './eucharist/EuchRootB';
 import {EuchCompsC} from './eucharist/EuchRootC';
@@ -360,6 +361,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Faith" component={FaithVideo} durationInFrames={2772} fps={FPS} width={W} height={H} />
     <Composition id="Faith2" component={Faith2Video} durationInFrames={3555} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true, open: 2 as const}} />
     <Composition id="Faith2Thumb" component={Faith2Thumb} durationInFrames={3} fps={FPS} width={W} height={H} />
+    <Composition id="EuchThumb" component={EuchThumb} durationInFrames={2} fps={FPS} width={W} height={H} />
     <EuchCompsA />
     <EuchCompsB />
     <EuchCompsC />
