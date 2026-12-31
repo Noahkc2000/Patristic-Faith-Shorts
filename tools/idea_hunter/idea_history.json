@@ -683,7 +683,7 @@
         "longform": 8
       },
       "saturation": "MED: explainer articles exist; the cutaway tour is our angle",
-      "status": "pitched",
+      "status": "approved",
       "total": 8.5,
       "id": 9,
       "round": 3,
@@ -692,8 +692,13 @@
         {
           "date": "2026-12-30",
           "text": "Owner 2026-12-30: 'these are good'. No number locked yet. He asked for 17 more that are little used."
+        },
+        {
+          "date": "2026-12-31",
+          "text": "Owner 2026-12-31: 'lets make the script for why its warm inside a house of snow'."
         }
-      ]
+      ],
+      "approved_on": "2026-12-31"
     },
     {
       "title": "Why Astronauts Sleep Next to a Fan",
@@ -2080,5 +2085,5 @@
       "date": "2026-12-30"
     }
   ],
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
 }
