@@ -370,14 +370,14 @@ class Story:
         key = answer_key(self.answer); dur = max(1e-6, self.duration)
         return next((w['start'] for w in self.words if key and w['start'] >= 0.6 * dur and set(content(w['word'])) & set(key)), None) if len(key) <= 2 else None
 
-    def check_words(self, text, src=None):
+    def check_words(self, text, src=None, max_words=3):
         """the standing rules on a thumbnail's words -> (faults, notes). src = where the words come from (GIVEN, PLAN,
         SCREEN, SAID): the outcome rule is harder on words no person wrote for the thumbnail."""
         faults, notes = [], []
         ws = tokens(text)
         tw = set(content(self.title))
         if not ws: return ['no words'], notes
-        if len(ws) > 3: faults.append(f'{len(ws)} words (3 at most)')
+        if len(ws) > max_words: faults.append(f'{len(ws)} words ({max_words} at most)')
         cw = content(text)
         in_title = set(norm(w) for w in tokens(self.title))
         if self.title and ((cw and not [w for w in cw if w not in tw]) or all(norm(w) in in_title for w in ws)): faults.append('adds no word the title does not already have')

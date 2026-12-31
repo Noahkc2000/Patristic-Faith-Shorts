@@ -62,14 +62,20 @@ This channel is for every Christian. The video quotes John, Luke, Ignatius and J
 
 ## Thumbnail
 The owner asked (2026-12-31) for a thumbnail with a clearly understood question that says what the video is about and still
-leaves a mystery; his example: "Jesus said to eat his flesh?". Two finished options, one picture, drawn fresh at 2160 x 3840
+leaves a mystery; his example: "Jesus said to eat his flesh?". Three finished options, drawn fresh at 2160 x 3840
 from the video's own man (the one who walks out and drops his piece in the first second), seen from the front with the piece
 in his hand (`src/eucharist/EuchThumb.tsx`, composition `EuchThumb`, frames 0 and 1), in `out/eucharist/thumb/`:
 1. **EAT HIS FLESH?** (`eucharist_thumb_a.png`). Check: PASS, 0 FAIL, 0 WARN. Claude's pick: his own example in three words,
    and the crowd's own question in John 6:52.
 2. **JUST A SYMBOL?** (`eucharist_thumb_b.png`). Check: PASS, 0 FAIL, 0 WARN. It names the debate, but it shows the "one word"
    the title holds back.
-His full sentence (five words) was laid out and failed the reading test on the phone's small tile: the letters come out 1.8 mm
+3. **JESUS SAID / EAT MY / FLESH?** (`eucharist_thumb_c.png`, frame 2). The owner asked again for the full question ("can we do
+   one that is better like Christ said to eat his flesh?") and said a picture may be MADE for the thumbnail and need not be a
+   scene. A made picture: a hand holds the piece out from the right in warm light, the man looks at it and does not take it.
+   The words in three lines so the letters stay large. Check with `--max-words 5` (a new opt-in of the tool; the house rule of
+   3 words is its default): PASS, 0 FAIL, 4 WARN (the first line reads, but not at a glance, on the two smallest tiles; the
+   phone's menu dots touch the end of the first line; a New badge would sit on the words). Claude's pick now.
+In two lines the full sentence (five words) failed the reading test on the phone's small tile: the letters come out 1.8 mm
 high. Christ is not on the picture: a holy figure never stands under a big word. No cross mark on it.
 The owner picks. After his pick: copy it to `docs/eucharist/eucharist_thumbnail.png` and run the check with `--name eucharist`.
 Nobody has measured which is tapped more; the swipe feed shows no thumbnail at all.

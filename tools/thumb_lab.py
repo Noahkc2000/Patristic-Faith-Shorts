@@ -906,7 +906,7 @@ def parse_keep(text):
 ACCEPTABLE = ('K12',)      # the only rows a person may accept with a written reason (a finder that reads shapes can be wrong)
 
 
-def check_image(path, story, words=None, sheet=None, quiet=False, keep=(), accept=None):
+def check_image(path, story, words=None, sheet=None, quiet=False, keep=(), accept=None, max_words=3):
     """-> (rows [(level, code, message)], facts). Levels: PASS, WARN, FAIL.
     keep = [(name, x, y, w, h)] the things that carry the story (--keep); accept = {'K12': 'the reason'} (--accept)."""
     import cv2
@@ -933,11 +933,11 @@ def check_image(path, story, words=None, sheet=None, quiet=False, keep=(), accep
             add('WARN', 'K1', f'the words given have {letters_decl} letters but {sm["letters"]} outlined letters were found in the picture ({sm["words"]} words): is --words right, or is there other lettering in the picture?')
         n_words = max(n_decl, sm['words'])
     if not declared and not lines: add('PASS', 'K1', 'no words found (allowed: then the picture must carry it alone)')
-    elif n_words > 3: add('FAIL', 'K1', f'{n_words} words (3 at most)')
-    else: add('PASS', 'K1', f'{n_words} word(s)' + (f': {declared.upper()}' if declared else ' (counted from the picture; give --words to check them against the title)'))
+    elif n_words > max_words: add('FAIL', 'K1', f'{n_words} words ({max_words} at most)')
+    else: add('PASS', 'K1', f'{n_words} word(s)' + (f': {declared.upper()}' if declared else ' (counted from the picture; give --words to check them against the title)') + (f' (the house rule is 3; --max-words {max_words} was given: the owner asked for a full question)' if n_words > 3 else ''))
     # K2 the words against the title
     if declared:
-        faults, notes = story.check_words(declared, 'PLAN')
+        faults, notes = story.check_words(declared, 'PLAN', max_words=max_words)
         if faults: add('FAIL', 'K2', 'the words: ' + '; '.join(faults) + (f' (title: "{story.title}")' if story.title else ''))
         else: add('PASS', 'K2', 'the words add to the title, give no answer and no ending away, no bait' + (f' (title: "{story.title}")' if story.title else ' (NO TITLE FOUND: give --title)'))
         for nt in notes: add('WARN', 'K2', nt)
@@ -1227,6 +1227,7 @@ def main():
     g.add_argument('--sheet', metavar='PNG', help='also draw it on every YouTube surface')
     g.add_argument('--no-write', action='store_true', help='do not write docs/<name>/thumb_check.json')
     g.add_argument('--keep', metavar='BOXES', help='what carries the story and must be seen on every tile: "the gift:300,1180,160,200|..." (name:x,y,w,h in px of a 1080 x 1920 picture)')
+    g.add_argument('--max-words', type=int, default=3, metavar='N', help='with --check: allow up to N words (3 to 6) when the owner asks for a full question; the reading rows K7 and K8 still decide. Default 3, the house rule')
     g.add_argument('--accept', metavar='K12=WHY', help='accept a K12 row (a three-bar cross found) with a written reason; it is kept in the evidence')
     g.add_argument('--fresh', metavar='VIDEO', help='is docs/<video>/thumb_check.json still for the picture on disk? exit 0 = yes and it passed')
     g = ap.add_argument_group('layout only')
@@ -1293,7 +1294,7 @@ def main():
             if code.strip() not in ACCEPTABLE or len(why.strip()) < 8: return usage('--accept "K12=the reason in a sentence" (only K12 can be accepted)')
             accept[code.strip()] = why.strip()
         old = EV.state(ROOT, a.name) if a.name else None
-        rows, _ = check_image(a.check, story, words, a.sheet, keep=keep, accept=accept)
+        rows, _ = check_image(a.check, story, words, a.sheet, keep=keep, accept=accept, max_words=max(3, min(6, a.max_words or 3)))
         bad = print_check(a.check, rows, story)
         if old and old['state'] in ('STALE', 'NOFILE'): print(f"  note: the last evidence was for another picture ({old['why']})")
         if not a.no_write:

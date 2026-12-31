@@ -4,9 +4,9 @@ import {LampRig, LampstandStyle, type LampRigProps} from '../engine/Lampstand';
 import {Lit} from '../engine/light/LightKit';
 import {Over, Wrap} from '../joseph/JosephScenes';
 import {ThumbText} from '../components/ThumbKit';
-import {BREAD_MAN} from './EuchCast';
+import {BREAD_MAN, HELPER} from './EuchCast';
 import {MORN} from './EuchShotsC';
-import {BreadPiece} from './EuchWorldC';
+import {BreadPiece, CloseHand, INK} from './EuchWorldC';
 
 /* The thumbnails of "eucharist" (the owner, 2026-12-31: "what thumbnail would you provide that draws people in like the last
    video? should we say or ask a question"). Title: "Jesus Could Have Kept the Crowd With One Word". Two word options on one picture,
@@ -55,12 +55,64 @@ const Man: React.FC<{face?: object}> = ({face = {performance: [[-3, 'dismay']]}}
     <Shade />
   </>
 );
+/* ---------------------------------------------------------------------------------------------------- the offered piece
+   (the owner, 2026-12-31: "can we do one that is better like Christ said to eat his flesh? ... you can create an image that is
+   relevant to the video if it is curated to be for an engaging thumbnail"). Not a scene of the video: a picture made for the
+   tile. A hand holds the piece out from the right; the man looks at it and does not take it. Two things that pull against each
+   other, the full question above them in three lines. The giving hand is the video's own (the one that gives at 1:21), larger. */
+export const TH_C = {x: 360, y: 2270, s: 2.0, tip: [818, 1120] as Pt, k: 2.0};
+const Offer: React.FC = () => {
+  // drawn at the video's own size with the piece at 0,0, then made larger as one drawing
+  const HL = 136, A = -108, ar = (A * Math.PI) / 180;
+  const w: Pt = [-Math.cos(ar) * HL * 0.86, -Math.sin(ar) * HL * 0.86], el: Pt = [w[0] + 80, w[1] + 214], sh: Pt = [el[0] + 560, el[1] + 290];
+  const seg = (a: Pt, b: Pt, wa: number, wb: number) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+    return `M ${a[0] + (nx * wa) / 2} ${a[1] + (ny * wa) / 2} L ${b[0] + (nx * wb) / 2} ${b[1] + (ny * wb) / 2} L ${b[0] - (nx * wb) / 2} ${b[1] - (ny * wb) / 2} L ${a[0] - (nx * wa) / 2} ${a[1] - (ny * wa) / 2} Z`; };
+  const on = (a: Pt, b: Pt, k: number): Pt => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  const skin = HELPER.look.skin, sk2 = (HELPER.look as {skinShade?: string}).skinShade ?? '#A2764E', SL = '#D8D0BC', SS = '#B6AD98', upS = seg(el, on(el, sh, 1.6), 108, 210);
+  return (
+    <g transform={`translate(${TH_C.tip[0]} ${TH_C.tip[1]}) scale(${TH_C.k})`}>
+      <CloseHand uid="thOffer" wrist={w} ang={(Math.atan2(w[1] - el[1], w[0] - el[0]) * 180) / Math.PI} side={-1} kind="pinch" L={HL} arm={Math.hypot(w[0] - el[0], w[1] - el[1]) / HL} sleeve={{color: SL, shade: SS, from: 0.32}} skin={skin} shade={sk2} t={0} seed={9} opts={{roll: 40}}
+        held={<g transform="scale(3.7)"><BreadPiece /></g>} heldOver={false} />
+      <path d={upS} fill={INK} stroke={INK} strokeWidth={11} strokeLinejoin="round" /><circle cx={el[0]} cy={el[1]} r={55} fill={INK} />
+      <path d={upS} fill={SL} /><circle cx={el[0]} cy={el[1]} r={49.5} fill={SL} />
+      <path d={`M ${el[0] - 34} ${el[1] - 22} Q ${el[0] - 8} ${el[1] - 4} ${el[0] - 6} ${el[1] + 30}`} fill="none" stroke={SS} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  );
+};
+const Offered: React.FC = () => (
+  <>
+    <Wrap t={0} seed="euchThumbC" grade="neutral" particles={null}>
+      <Over>
+        <Ground id="etC" a="#4C5A72" b="#10151E" cy={56} />
+        {/* warm light behind the piece: a soft bloom, on the bread and not on anyone's head */}
+        <defs><radialGradient id="etGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFE2A0" stopOpacity={0.85} /><stop offset="0.4" stopColor="#F2B45A" stopOpacity={0.32} /><stop offset="1" stopColor="#F2B45A" stopOpacity={0} /></radialGradient></defs>
+        <circle cx={TH_C.tip[0] - 40} cy={TH_C.tip[1] + 10} r={380} fill="url(#etGlow)" />
+        <LampstandStyle people="2027" close>
+          {lit(<Rig b={BREAD_MAN as Body} x={TH_C.x} y={TH_C.y} scale={TH_C.s} t={0} seed={204} hands={{l: [-104, -218], r: [104, -218]}} trueHand={{l: {kind: 'relaxed', roll: 30}, r: {kind: 'relaxed', roll: 30}} as never}
+            {...({performance: [[-3, 'dismay']], lookX: 0.75, lookY: 0.25} as object)} turn={0.18} pitch={0.1} life={{blink: 0} as never} />, -0.3)}
+        </LampstandStyle>
+        <Offer />
+      </Over>
+    </Wrap>
+    <Shade />
+  </>
+);
+const T3: React.CSSProperties = {fontFamily: "'Montserrat', sans-serif", fontWeight: 800, textAlign: 'center', paintOrder: 'stroke fill', position: 'absolute', left: 24, right: 24, lineHeight: 0.98, whiteSpace: 'pre'};
+/** three lines: who said it (white), then His words (yellow, large) */
+const Words3: React.FC<{lead: string; a: string; b: string; top?: number; leadSize?: number; size?: number}> = ({lead, a, b, top = 250, leadSize = 130, size = 188}) => (
+  <>
+    <div style={{...T3, top, fontSize: leadSize, color: '#FFFFFF', WebkitTextStroke: '15px #000'}}>{lead}</div>
+    <div style={{...T3, top: top + leadSize + 8, fontSize: size, color: '#FFD93B', WebkitTextStroke: '22px #000', letterSpacing: -3}}>{a}</div>
+    <div style={{...T3, top: top + leadSize + 8 + size * 0.96, fontSize: size, color: '#FFD93B', WebkitTextStroke: '22px #000', letterSpacing: -3}}>{b}</div>
+  </>
+);
+
 export const EuchThumb: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <Man />
-      {f === 0 ? <ThumbText lead="EAT HIS" keyWord="FLESH?" leadSize={156} keySize={216} top={256} />
+      {f === 2 ? <Offered /> : <Man />}
+      {f === 2 ? <Words3 lead="JESUS SAID" a="EAT MY" b="FLESH?" /> : f === 0 ? <ThumbText lead="EAT HIS" keyWord="FLESH?" leadSize={156} keySize={216} top={256} />
         : <ThumbText lead="JUST A" keyWord="SYMBOL?" leadSize={156} keySize={200} top={256} />}
     </AbsoluteFill>
   );
