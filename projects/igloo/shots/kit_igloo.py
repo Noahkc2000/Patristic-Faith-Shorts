@@ -528,7 +528,7 @@ FAMILY = {
                              shape=dict(a=0.103, face_n=2.65, jaw_n=2.65, c_low=0.116, nose_h=0.026, nose_sx=0.0150,
                                         brow_h=0.012, brow_arch=0.7, Re=0.0305, ex=0.0378, mw=0.030, eye_tilt=2.5,
                                         iris_deg=23.0, lid_arch=34.0, rest_smile=1.0, nose_wing=0.6))),
-    "mother": dict(gender=0.0, age=0.58, height=0.45, weight=0.55, muscle=0.5, parka="#E9DCC2", trim="#6E4526",
+    "mother": dict(gender=0.0, age=0.58, height=0.45, weight=0.55, muscle=0.5, parka="#E9DCC2", trim="#F0E2C8",
                    head=dict(skin="#D09A74", iris="#3A2415", brow="#1A1411", hair=("long", "#181311"), female=True,
                              shape=dict(a=0.101, face_n=2.6, jaw_n=2.45, c_low=0.113, nose_h=0.020, nose_sx=0.012,
                                         brow_h=0.0082, brow_arch=1.2, Re=0.0320, ex=0.0368, mw=0.026, lip_tint=0.6,
@@ -676,8 +676,9 @@ def head_at(h, frame=1):
     return h.arm.matrix_world @ pb.tail
 
 
-def parka_skirt(h, who, front=0.055):
-    """The long hem of a parka for somebody who stands or hops: without it the cloth follows the legs like a leotard."""
+def parka_skirt(h, who, front=0.055, fit=False):
+    """The long hem of a parka for somebody who stands or hops: without it the cloth follows the legs like a leotard.
+    fit=True: the top of the skirt is measured at its own height and tucked inside the coat (no gap at a narrow waist)."""
     c = FAMILY[who]
     pv = Vector(h.joints["joint-pelvis"]) if "joint-pelvis" in h.joints else (Vector(h.joints["joint-l-upper-leg"]) + Vector(h.joints["joint-r-upper-leg"])) / 2
     hw = abs(Vector(h.joints["joint-l-upper-leg"]).x - pv.x)
@@ -687,8 +688,16 @@ def parka_skirt(h, who, front=0.055):
     cx, cy = (band[:, 0].max() + band[:, 0].min()) / 2, (band[:, 1].max() + band[:, 1].min()) / 2
     rx, ry = (band[:, 0].max() - band[:, 0].min()) / 2, (band[:, 1].max() - band[:, 1].min()) / 2
     rx0, rx = rx, max(rx, hw + 0.105 * k)                                     # wider than the thighs, so no trousers show through
+    def waist(dz):
+        b = co[(np.abs(co[:, 2] - (pv.z + dz * k)) < 0.015 * k) & (np.abs(co[:, 0] - pv.x) < 0.24 * k)]
+        return (b[:, 0].max() - b[:, 0].min()) / 2, (b[:, 1].max() - b[:, 1].min()) / 2
     V, F, na, rows = [], [], 48, [(0.145, 0.985), (0.10, 1.03), (0.03, 1.09), (-0.04, 1.16), (-0.11, 1.20), (-0.18, 1.25), (-0.18, 1.20), (-0.10, 1.14)]
     for dz, s in rows:
+        if fit and dz >= 0.10:
+            wx, wy = waist(dz)
+            s_ = 0.93 if dz > 0.12 else 1.02
+            V += [(cx + wx * s_ * math.cos(2 * math.pi * i / na), cy + wy * s_ * math.sin(2 * math.pi * i / na), pv.z + dz * k) for i in range(na)]
+            continue
         for i in range(na):
             a = 2 * math.pi * i / na
             V.append((cx + (rx0 + (rx - rx0) * min(1, max(0, (0.135 - dz) / 0.20))) * s * math.cos(a), cy + (ry * s + (front if math.sin(a) < 0 else 0.02) * k * max(0, 0.07 - dz) / 0.25) * math.sin(a), pv.z + dz * k))

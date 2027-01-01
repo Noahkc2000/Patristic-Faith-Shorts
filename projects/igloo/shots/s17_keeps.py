@@ -18,7 +18,7 @@ def build(ctx):
     K.furs()
     K.family(frames=n, face="neutral")
     K.air_sheet(n, cold=[(1, 0.85), (n, 0.85)], level=[(1, 0.12), (n, 0.12)], warm=[(1, 0.5), (n, 0.9)], warm_from=0.95, ys=(0.012, 0.16, 0.31, 0.50, 0.72, 0.96, 1.22), spread=0.2)
-    for i, a in enumerate((152, 126, 100)):
+    for i, a in enumerate((158, 136, 115)):
         r_, s_ = math.radians(a), math.radians(a - 15)
         p = lambda t, k: (R * k * math.cos(t), -0.03, H * k * math.sin(t))
         K.flow(f"FlowK{i}", [p(r_, 0.66 + 0.06 * i), p(r_, 0.84), p((r_ * 0.7 + s_ * 0.3), 0.95), p((r_ * 0.3 + s_ * 0.7), 0.95), p(s_, 0.82), p(s_, 0.66 + 0.06 * i)], ORANGE,

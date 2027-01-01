@@ -16,8 +16,8 @@ def build(ctx):
     K.full_house(n, n_snow=1500)
     g = K.person("girl", hood=True)
     K.hood_up(g, "girl")
-    K.parka_skirt(g, "girl")
-    hug = dict(K.REST, upperarm=(0.22, 0.42, -0.85), lowerarm=(-0.62, 0.62, 0.30), hand=(-0.75, 0.35, 0.35), curl=0.25, clavicle_lift=6, thigh=(0.01, 0.02, -1), calf=(0.0, -0.02, -1), head=[("X", 3)])
+    K.parka_skirt(g, "girl", fit=True)
+    hug = dict(K.REST, upperarm=(0.22, 0.42, -0.85), lowerarm_r=(-0.52, 0.70, 0.34), hand_r=(-0.72, 0.30, 0.30), lowerarm_l=(-0.40, 0.66, 0.16), hand_l=(-0.78, 0.25, 0.12), curl=0.35, clavicle_lift=6, thigh=(0.01, 0.02, -1), calf=(0.0, -0.02, -1), head=[("X", 3)])
     g.pose(1, hug, frames=1, stagger=False).face(1, "neutral", frames=1)
     x, y = 1.05, -4.1
     K.put(g, x, y, float(K.ground_z(x, y)) - 0.03, 10)

@@ -108,3 +108,13 @@
 - "Built from X" is an EVENT: let the blocks fly in (`kit_igloo.build_up`). A standing dome is only a place.
 - A short parka follows the legs like a leotard when a leg lifts: add `parka_skirt`.
 - `peek` preset + `EVERY=6 bash projects/<v>/run_all.sh`: the whole video's movement at thumbnail size in about 20 minutes.
+
+## Igloo, 2027-01-01: what the finished drawing showed
+- **Look at every shot at PHONE size (about 210 px wide) before the long drawing.** A dark fur collar under a woman's chin
+  read as a beard there; at full size it was plainly a collar. Trim next to a face is LIGHTER than the skin.
+- Arrows in front of a curved wall: end them well in front of it, or the heads sink in. Fan several arrows apart and give
+  them ends at different places, or the heads merge into one lump.
+- Before a push-in is drawn, check its LAST frame: nobody's face may be cut in half at the edge.
+- `parka_skirt(..., fit=True)` measures the waist, so a standing person has no gap between coat and skirt.
+- Time: 1,370 frames at `quick` took 7 h 50 min on this PC (about 21 s a frame). When one thing changes, move aside and
+  redraw only the frames that show it.
