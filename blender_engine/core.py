@@ -193,6 +193,12 @@ PRESETS = {
     "still":    dict(pct=100, samples=256, thresh=0.01, bounces=10, engine="CYCLES"),
     # opt-in (2026-12-17, Bolts): full size, fewer samples + denoiser — for clean stylised scenes on the 4 GB GPU
     "fast":     dict(pct=100, samples=28, thresh=0.05, bounces=4, engine="CYCLES"),
+    # opt-in (2026-12-31, igloo): "fast" with the denoiser's own clean-up pass set to FAST. That pass ran on the processor
+    # and took 13 s of every frame while the graphics card waited. Measured on one family frame: 40.6 s -> about 17 s,
+    # no difference seen at full size.
+    "quick":    dict(pct=100, samples=20, thresh=0.07, bounces=3, engine="CYCLES", prefilter="FAST"),
+    # opt-in: small, rough pictures to check MOVEMENT before hours of drawing (never for judging the look)
+    "peek":     dict(pct=30, samples=6, thresh=0.2, bounces=2, engine="CYCLES", prefilter="FAST"),
     "eevee_final": dict(pct=100, samples=64, thresh=0.0, bounces=0, engine="BLENDER_EEVEE"),
 }
 
@@ -243,7 +249,7 @@ def set_render(preset: str = "preview", transparent: bool = False, motion_blur: 
         cy.denoiser = "OPENIMAGEDENOISE"
         try:
             cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-            cy.denoising_prefilter = "ACCURATE"
+            cy.denoising_prefilter = p.get("prefilter", "ACCURATE")
         except Exception:
             pass
         b = p["bounces"]

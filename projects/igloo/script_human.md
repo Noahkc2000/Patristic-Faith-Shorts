@@ -45,7 +45,7 @@ AUDIO: So the way in is a tunnel below the floor.
 [SFX: a slow downward slide tone]
 AUDIO: Cold air is heavy.
 
-[VISUAL: The blue pools in the tunnel and stops at the lip of the floor. A dog asleep there lifts one eyelid.]
+[VISUAL: The blue runs down into the tunnel, fills it like water and stops at the lip of the floor.]
 [SFX: a soft settling thump]
 AUDIO: It sinks and stays.
 

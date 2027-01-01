@@ -86,3 +86,25 @@
 - A light shirt lit by full sun from outside a window burns into a shapeless white blob (worse with bloom). For people seen against the sky: mid/dark clothes in that shot and `bloom=False`.
 - Labels whose points are close collide: use the opt-in callout `"rise"` (px, + up / − down) to separate them.
 - Speed on the PC (GTX 1050 Ti, `fast` preset): objects ≈ 15–25 s/frame, one person outdoors ≈ 30 s, two people in a closed cockpit ≈ 80–150 s/frame (light bouncing in a box). Plan long renders by counting these.
+
+## Igloo, 2026-12-31: why a frame was slow, and the `quick` preset
+- **Measure before you wait.** A family frame at `fast` took 40.6 s. The graphics card was busy for only about 16 s of it. The
+  denoiser's clean-up pass (`denoising_prefilter = ACCURATE`) runs on the processor and cost about 13 s of every frame.
+  New opt-in preset `quick` (`core.PRESETS`): full size, 20 samples, 3 bounces, that pass on FAST: about 20 s, no
+  difference seen side by side at full size. `fast` and every finished video are unchanged.
+- Turning off the skin's subsurface light saved nothing. Turning still people into plain meshes (`kit_igloo.freeze`) saved
+  nothing measurable either; what is left is real drawing.
+- **One set for the whole video.** One sliced house, 18 cameras: the kit took longer than any shot, then each shot was
+  10 to 30 lines.
+- A person sitting on an edge needs `foot` pointing down a little; tall boots hide the gap at the ankle. Anyone not on the
+  edge must have folded legs in EVERY pose, or the boots come through the shelf.
+- Coloured air: several thin see-through sheets read as air; two thick ones read as steps. Keep warm air ABOVE the heads,
+  or it paints the faces.
+- Emission above 1.0 washes orange to pink in PBR Neutral: arrows are a flat light at strength 1.0.
+- A small square moustache on a small head reads as an open mouth, or as something far worse. Leave it off, or make it wide.
+- **Show a blind critic the stills before the long drawing** (one small agent, the spoken lines, no plan). On the igloo it
+  found a dog that read as a hedgehog, a fur sample that read as a brush and a hook with no event. All three cost minutes
+  to fix; after seven hours of drawing they would have cost a day.
+- "Built from X" is an EVENT: let the blocks fly in (`kit_igloo.build_up`). A standing dome is only a place.
+- A short parka follows the legs like a leotard when a leg lifts: add `parka_skirt`.
+- `peek` preset + `EVERY=6 bash projects/<v>/run_all.sh`: the whole video's movement at thumbnail size in about 20 minutes.

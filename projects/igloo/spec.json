@@ -1,0 +1,218 @@
+{
+ "note": "Why It's Warm Inside a House of Snow (Hard to Fathom)",
+ "fps": 30,
+ "accent": "#FFE600",
+ "voice": "audio/voice.mp3",
+ "words": "words.json",
+ "bed": "tension_bed_m26",
+ "loop": "whip",
+ "shots": [
+  {
+   "shot": "s01_hook",
+   "preset": "quick",
+   "enter": "none",
+   "sfx": [
+    {
+     "kit": "bolts_wind_roar",
+     "at": 0,
+     "db": -15
+    }
+   ]
+  },
+  {
+   "shot": "s02_inside",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "Inside"
+  },
+  {
+   "shot": "s03_lamp",
+   "preset": "quick",
+   "enter": "whip",
+   "cut_on": "Outside",
+   "callouts": [
+    {
+     "point": "LAMP",
+     "text": "SEAL OIL",
+     "at": 2.7,
+     "dur": 1.0,
+     "side": "right"
+    }
+   ],
+   "sfx": [
+    {
+     "kit": "bolts_wind_roar",
+     "at": 0,
+     "db": -17
+    }
+   ]
+  },
+  {
+   "shot": "s04_touch",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "But snow"
+  },
+  {
+   "shot": "s05_blue",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "Shouldn't"
+  },
+  {
+   "shot": "s06_pockets",
+   "preset": "quick",
+   "enter": "whip",
+   "cut_on": "You see",
+   "callouts": [
+    {
+     "point": "AIR",
+     "text": "TRAPPED AIR",
+     "at": 1.2,
+     "dur": 1.6,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "shot": "s07_coat",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "Like a",
+   "callouts": [
+    {
+     "point": "COAT",
+     "text": "FUR TRAPS AIR TOO",
+     "at": 0.25,
+     "dur": 1.1,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "shot": "s08_door",
+   "preset": "quick",
+   "enter": "whip",
+   "cut_on": "But a door",
+   "callouts": [
+    {
+     "point": "DOOR",
+     "text": "WRONG WAY IN",
+     "at": 0.4,
+     "dur": 1.3,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "shot": "s09_tunnel",
+   "preset": "quick",
+   "enter": "whip",
+   "cut_on": "So the"
+  },
+  {
+   "shot": "s10_heavy",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "Cold air"
+  },
+  {
+   "shot": "s11_pool",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "It sinks",
+   "callouts": [
+    {
+     "point": "COLD",
+     "text": "COLD AIR",
+     "at": 0.35,
+     "dur": 1.1,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "shot": "s12_foot",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "But down"
+  },
+  {
+   "shot": "s13_shelf",
+   "preset": "quick",
+   "enter": "whip",
+   "cut_on": "So they"
+  },
+  {
+   "shot": "s14_wide",
+   "preset": "quick",
+   "enter": "whip",
+   "cut_on": "And the heat",
+   "callouts": [
+    {
+     "point": "TOP",
+     "text": "WARM",
+     "at": 0.15,
+     "dur": 1.2,
+     "side": "right"
+    },
+    {
+     "point": "LOW",
+     "text": "COLD",
+     "at": 0.35,
+     "dur": 1.0,
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "shot": "s15_wall",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "Not the snow",
+   "callouts": [
+    {
+     "point": "WALL",
+     "text": "NO HEAT",
+     "at": 0.25,
+     "dur": 1.0,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "shot": "s16_heat",
+   "preset": "quick",
+   "enter": "flash",
+   "cut_on": "It's their",
+   "callouts": [
+    {
+     "point": "BODY",
+     "text": "98.6 °F",
+     "at": 0.5,
+     "dur": 1.2,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "shot": "s17_keeps",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "The snow just"
+  },
+  {
+   "shot": "s18_loop",
+   "preset": "quick",
+   "enter": "cut",
+   "cut_on": "Which is",
+   "sfx": [
+    {
+     "kit": "bolts_wind_roar",
+     "at": 0.3,
+     "db": -18
+    }
+   ]
+  }
+ ]
+}

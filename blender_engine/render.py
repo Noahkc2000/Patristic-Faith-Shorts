@@ -11,7 +11,7 @@ splitting the frames across machines, skipping frames that already exist, and a 
     blender -b -P blender_engine/render.py -- SHOT.py --preset final                        # from the Blender app
 
 Output: projects/<video>/renders/<shot>/<preset>/f_0001.png … + shot.json (fps, size, frames, preset, tracks).
-Presets (core.PRESETS): draft (50 %, 16 spp) · preview (48 spp) · final (128 spp, adaptive 0.02) · still (256 spp).
+Presets (core.PRESETS): quick (full size, fast denoise, 2026-12-31) · draft (50 %, 16 spp) · preview (48 spp) · final (128 spp, adaptive 0.02) · still (256 spp).
 
 Shot script contract (ctx is a SimpleNamespace):
     ctx.frames  total frame count you asked for (set it with SHOT = dict(frames=…, fps=…) at the top of the file)

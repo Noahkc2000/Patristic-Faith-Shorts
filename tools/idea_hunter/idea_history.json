@@ -683,7 +683,7 @@
         "longform": 8
       },
       "saturation": "MED: explainer articles exist; the cutaway tour is our angle",
-      "status": "approved",
+      "status": "produced",
       "total": 8.5,
       "id": 9,
       "round": 3,
@@ -698,7 +698,8 @@
           "text": "Owner 2026-12-31: 'lets make the script for why its warm inside a house of snow'."
         }
       ],
-      "approved_on": "2026-12-31"
+      "approved_on": "2026-12-31",
+      "video": "igloo"
     },
     {
       "title": "Why Astronauts Sleep Next to a Fan",
