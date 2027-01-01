@@ -28,8 +28,9 @@ export const SoundLayer: React.FC<{b: Build}> = ({b}) => {
           volume={(f) => (1 - 0.4 * (env[f] ?? 0)) * Math.min(1, (D - f) / 6)} />
       )}
       {b.cues.map((c, i) => (
-        <Sequence key={i} from={c.at} name={c.why} layout="none">
-          <Audio src={staticFile(c.src)} volume={dbToGain(c.db)} />
+        <Sequence key={i} from={c.at} durationInFrames={c.dur ?? Infinity} name={c.why} layout="none">
+          <Audio src={staticFile(c.src)}
+            volume={c.dur ? (f) => dbToGain(c.db) * Math.max(0, Math.min(1, (c.dur! - f) / 5)) : dbToGain(c.db)} />
         </Sequence>
       ))}
     </>

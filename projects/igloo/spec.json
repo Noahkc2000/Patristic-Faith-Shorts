@@ -13,9 +13,55 @@
    "enter": "none",
    "sfx": [
     {
-     "kit": "bolts_wind_roar",
-     "at": 0,
-     "db": -15
+     "kit": "igloo_wind",
+     "db": -15,
+     "frame": 1,
+     "to_cut": true
+    },
+    {
+     "kit": "igloo_block_1",
+     "db": -14.0,
+     "frame": 3
+    },
+    {
+     "kit": "igloo_block_2",
+     "db": -15.5,
+     "frame": 8
+    },
+    {
+     "kit": "igloo_block_3",
+     "db": -17.0,
+     "frame": 13
+    },
+    {
+     "kit": "igloo_block_4",
+     "db": -14.0,
+     "frame": 17
+    },
+    {
+     "kit": "igloo_block_1",
+     "db": -15.5,
+     "frame": 22
+    },
+    {
+     "kit": "igloo_block_2",
+     "db": -17.0,
+     "frame": 27
+    },
+    {
+     "kit": "igloo_block_3",
+     "db": -14.0,
+     "frame": 32
+    },
+    {
+     "kit": "igloo_block_4",
+     "db": -15.5,
+     "frame": 37
+    },
+    {
+     "kit": "igloo_block_1",
+     "db": -17.0,
+     "frame": 42
     }
    ]
   },
@@ -23,7 +69,21 @@
    "shot": "s02_inside",
    "preset": "quick",
    "enter": "cut",
-   "cut_on": "Inside"
+   "cut_on": "Inside",
+   "sfx": [
+    {
+     "kit": "igloo_wind_far",
+     "db": -26,
+     "frame": 1,
+     "to_cut": true
+    },
+    {
+     "kit": "igloo_flame",
+     "db": -21,
+     "frame": 1,
+     "to_cut": true
+    }
+   ]
   },
   {
    "shot": "s03_lamp",
@@ -41,9 +101,16 @@
    ],
    "sfx": [
     {
-     "kit": "bolts_wind_roar",
-     "at": 0,
-     "db": -17
+     "kit": "igloo_wind",
+     "db": -16,
+     "frame": 1,
+     "to_frame": 70
+    },
+    {
+     "kit": "igloo_flame",
+     "db": -17,
+     "frame": 64,
+     "to_cut": true
     }
    ]
   },
@@ -51,13 +118,33 @@
    "shot": "s04_touch",
    "preset": "quick",
    "enter": "cut",
-   "cut_on": "But snow"
+   "cut_on": "But snow",
+   "sfx": [
+    {
+     "kit": "igloo_palm",
+     "db": -16,
+     "frame": 4
+    },
+    {
+     "kit": "igloo_coat",
+     "db": -20,
+     "frame": 32
+    }
+   ]
   },
   {
    "shot": "s05_blue",
    "preset": "quick",
    "enter": "cut",
-   "cut_on": "Shouldn't"
+   "cut_on": "Shouldn't",
+   "sfx": [
+    {
+     "kit": "sch_frost",
+     "db": -20,
+     "frame": 8,
+     "to_cut": true
+    }
+   ]
   },
   {
    "shot": "s06_pockets",
@@ -87,6 +174,19 @@
      "dur": 1.1,
      "side": "right"
     }
+   ],
+   "sfx": [
+    {
+     "kit": "igloo_wind",
+     "db": -20,
+     "frame": 1,
+     "to_cut": true
+    },
+    {
+     "kit": "igloo_coat",
+     "db": -18,
+     "frame": 3
+    }
    ]
   },
   {
@@ -102,6 +202,18 @@
      "dur": 1.3,
      "side": "right"
     }
+   ],
+   "sfx": [
+    {
+     "kit": "igloo_door",
+     "db": -16,
+     "frame": 4
+    },
+    {
+     "kit": "igloo_cold_in",
+     "db": -15,
+     "frame": 10
+    }
    ]
   },
   {
@@ -114,7 +226,14 @@
    "shot": "s10_heavy",
    "preset": "quick",
    "enter": "cut",
-   "cut_on": "Cold air"
+   "cut_on": "Cold air",
+   "sfx": [
+    {
+     "kit": "igloo_cold_sink",
+     "db": -16,
+     "frame": 4
+    }
+   ]
   },
   {
    "shot": "s11_pool",
@@ -129,19 +248,61 @@
      "dur": 1.1,
      "side": "right"
     }
+   ],
+   "sfx": [
+    {
+     "kit": "igloo_cold_sink",
+     "db": -15,
+     "frame": 1
+    }
    ]
   },
   {
    "shot": "s12_foot",
    "preset": "quick",
    "enter": "cut",
-   "cut_on": "But down"
+   "cut_on": "But down",
+   "sfx": [
+    {
+     "kit": "igloo_palm",
+     "db": -19,
+     "frame": 8
+    },
+    {
+     "kit": "igloo_hop_1",
+     "db": -15,
+     "frame": 32
+    },
+    {
+     "kit": "igloo_hop_2",
+     "db": -15,
+     "frame": 52
+    },
+    {
+     "kit": "igloo_hop_3",
+     "db": -15,
+     "frame": 72
+    }
+   ]
   },
   {
    "shot": "s13_shelf",
    "preset": "quick",
    "enter": "whip",
-   "cut_on": "So they"
+   "cut_on": "So they",
+   "sfx": [
+    {
+     "kit": "igloo_warm_rise",
+     "db": -17,
+     "frame": 26
+    },
+    {
+     "kit": "igloo_flame",
+     "db": -24,
+     "frame": 1,
+     "to_cut": true
+    }
+   ]
   },
   {
    "shot": "s14_wide",
@@ -193,13 +354,28 @@
      "dur": 1.2,
      "side": "right"
     }
+   ],
+   "sfx": [
+    {
+     "kit": "igloo_flame",
+     "db": -19,
+     "frame": 68,
+     "to_cut": true
+    }
    ]
   },
   {
    "shot": "s17_keeps",
    "preset": "quick",
    "enter": "cut",
-   "cut_on": "The snow just"
+   "cut_on": "The snow just",
+   "sfx": [
+    {
+     "kit": "igloo_warm_rise",
+     "db": -18,
+     "frame": 8
+    }
+   ]
   },
   {
    "shot": "s18_loop",
@@ -208,9 +384,9 @@
    "cut_on": "Which is",
    "sfx": [
     {
-     "kit": "bolts_wind_roar",
-     "at": 0.3,
-     "db": -18
+     "kit": "igloo_wind",
+     "db": -16,
+     "frame": 4
     }
    ]
   }

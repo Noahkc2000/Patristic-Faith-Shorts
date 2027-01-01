@@ -69,3 +69,8 @@ Remotion rounds `<Audio>` volume to 1/97 steps — that is why the bed's level i
 `X3dRoot.tsx` (registration) · `X3dVideo.tsx` (composition + calculateMetadata) · `ShotStack.tsx` (frames, layouts,
 transitions, loop, shake, HUD placement) · `Hud.tsx` (Callout, Gauge, Countdown, Readouts) · `Captions3D.tsx` ·
 `SoundLayer.tsx` · `motion.ts` (easings, keyed values, shake) · `fonts.ts` · `types.ts` (build.json shape).
+
+## Sounds that follow the picture (opt-in, 2027-01-01)
+In a shot's `"sfx"`: `"frame": 42` puts the sound on that RENDER frame, so it stays on the picture when the voice changes the
+shot's speed. `"to_cut": true` or `"to_frame": 66` ends the sound there with a short fade (a storm that stops dead when we go
+inside). Without them nothing changes. Example and source list: `projects/igloo/spec.json`, `projects/igloo/make_sounds.py`.

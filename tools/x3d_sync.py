@@ -32,6 +32,8 @@ spec.json (authored by hand / by the skill; see .claude/skills/zack-style-3d/ref
      "gauges": [{"label": "PRESSURE", "unit": "PSI", "keys": [[0, 14], [2.4, 300]], "max": 320, "red": 250}],
      "countdown": {"from": 5, "at": 0.2, "every": 0.5},
      "sfx": [{"kit": "glass_tap", "at": 0.4, "db": -16}],          # extra hand-placed sounds (s into shot)
+                                       # opt-in: "frame": 42 = on that RENDER frame (follows the shot's speed);
+                                       # "to_cut": true or "to_frame": 66 = the sound stops there with a short fade
      "shake": [0.8]}                                               # post camera shake (s into shot)
   ],
   "sfx": [{"kit": "riser", "end": 12.4, "db": -16}]   # hand cues on the whole timeline (at = start s, end = end s)
@@ -227,14 +229,15 @@ def main(argv):
     # ---------------------------------------------------------------- sound cues
     cues = []
 
-    def cue(kit, at_frame, db=None, name=None):
+    def cue(kit, at_frame, db=None, name=None, until=None):
         kp = KIT / f"{kit}.wav"
         if not kp.exists():
             warn.append(f"sound kit file missing: {kit} (run python3 tools/x3d_sfx_kit.py)")
             return
         fam = re.sub(r"_\d+$", "", kit)
         cues.append({"at": max(0, int(at_frame)), "src": f"x3d/_kit/{kit}.wav",
-                     "db": DB.get(fam, -18) if db is None else db, "why": name or fam})
+                     "db": DB.get(fam, -18) if db is None else db, "why": name or fam,
+                     **({"dur": max(6, int(until) - max(0, int(at_frame)))} if until is not None else {})})
 
     n_whoosh = 0
     for i, s in enumerate(shots):
@@ -265,8 +268,10 @@ def main(argv):
                 cue("sub_drop_1" if len([c for c in cues if 'sub' in c['src']]) % 2 == 0 else "sub_drop_2", tf, None, f"impact ({s['shot']})")
             elif name.startswith("reveal"):
                 cue("riser", tf - round(1.5 * fps), None, f"riser into reveal ({s['shot']})")
+        on_frame = lambda f, s=s: s["start"] + round((f - s["f_in"]) / s["speed"])   # a RENDER frame → timeline frame
         for x in s.get("sfx", []):
-            cue(x["kit"], local(x.get("at", 0)), x.get("db"), "hand cue")
+            until = on_frame(x["to_frame"]) if "to_frame" in x else s["end"] + 3 if x.get("to_cut") else None
+            cue(x["kit"], on_frame(x["frame"]) if "frame" in x else local(x.get("at", 0)), x.get("db"), "hand cue", until)
     for x in spec.get("sfx", []):
         at = x["at"] if "at" in x else x["end"] - media_len(KIT / f"{x['kit']}.wav")
         cue(x["kit"], round(at * fps), x.get("db"), "hand cue")

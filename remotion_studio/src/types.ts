@@ -39,7 +39,7 @@ export type Shot = {
   track: Track | null;
 };
 
-export type Cue = {at: number; src: string; db: number; why: string};
+export type Cue = {at: number; src: string; db: number; why: string; dur?: number};
 
 export type Build = {
   video: string; fps: number; width: number; height: number; duration: number;
