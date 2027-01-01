@@ -61,17 +61,16 @@ This channel is for every Christian. The video quotes John, Luke, Ignatius and J
 ```
 
 ## Thumbnail
-**The owner's pick (2026-12-31): `docs/eucharist/eucharist_thumbnail.png`, words JESUS SAID EAT MY FLESH?** A picture made
-for the tile: the man of the first second holds his own piece of bread up beside his face in warm light and looks at it,
-unsure (his change after option 3 below: "the guy holding up his own piece of bread with uncertainty with the same
-title"; frame 3 of `EuchThumb`, `eucharist_thumb_d.png`). 2160 x 3840. Check on the saved file: PASS, 0 FAIL, 4 WARN (`docs/eucharist/thumb_check.json`).
-**The hands were redrawn on 2026-12-31** after his word "their hand groups around a thing on both sides so it doesnt fall" and
-"keep necessary creases but take away ones that arent too natural": in both pictures the hand now CLOSES round the bread
-(fingers over its top, thumb across its front, the piece seated in the hand), the hand continues the forearm out of the
-sleeve, the finger grows out of the hand, and the nail dot, the palm lines and a crease that read as a nail are gone. In his own picture the hand is now a true LEFT hand (it was drawn as a right hand on his left arm). The saved
-final above is the redrawn picture. The picture with the OFFERED piece (option 3) has the same new hand:
-`out/eucharist/thumb/eucharist_thumb_c.png`, check PASS. It is a second finished choice; the saved final stays his own
-piece until he says otherwise.
+**The owner's pick (2026-12-31, his last word: "The offered bread"): `docs/eucharist/eucharist_thumbnail.png`, words JESUS SAID EAT MY FLESH?** A picture
+made for the tile: a hand in a plain sleeve offers the man of the first second a piece of bread in warm light, and he looks
+at it, unsure (frame 2 of `EuchThumb`, `out/eucharist/thumb/eucharist_thumb_c.png`). 2160 x 3840. Check on the saved file:
+PASS, 0 FAIL, 4 WARN (`docs/eucharist/thumb_check.json`).
+The order of his picks that day: the offered piece ("Yes, use it"), then the man holding his own piece, then the hands
+redrawn in both after his word "their hand groups around a thing on both sides so it doesnt fall" and "keep necessary
+creases but take away ones that arent too natural", then the offered piece again as the final. In both pictures the hand
+CLOSES round the bread (fingers over its top, thumb across its front, the piece seated in the hand), continues the forearm
+out of the sleeve, and carries no nail dot or palm lines. The picture with his OWN piece (frame 3,
+`out/eucharist/thumb/eucharist_thumb_d.png`, a true left hand) stays on file as the second finished choice; check PASS.
 Upload it in YouTube Studio on a computer: Content, Shorts, the pencil, Thumbnail, Upload file, Save (or the Studio phone app).
 
 The owner asked (2026-12-31) for a thumbnail with a clearly understood question that says what the video is about and still

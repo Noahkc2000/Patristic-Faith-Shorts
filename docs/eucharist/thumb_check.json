@@ -1,20 +1,20 @@
 {
  "file": "docs/eucharist/eucharist_thumbnail.png",
- "sha1": "efd90d197a1f8ca1f078c394543b60ea93aea7d6",
- "bytes": 5523165,
+ "sha1": "cb6afba5501fd8e4657948f0317511b8fd0a2d4e",
+ "bytes": 5649322,
  "size": [
   2160,
   3840
  ],
- "time": "2026-12-31T16:26:59",
+ "time": "2026-12-31T19:47:05",
  "words": "JESUS SAID EAT MY FLESH?",
  "keep": [
   {
    "what": "the bread",
    "box": [
-    770.0,
-    1090.0,
-    220.0,
+    650.0,
+    1040.0,
+    210.0,
     150.0
    ]
   }
@@ -27,7 +27,7 @@
   {
    "level": "PASS",
    "code": "K0",
-   "message": "2160 x 3840, 9:16, 5.3 MB"
+   "message": "2160 x 3840, 9:16, 5.4 MB"
   },
   {
    "level": "PASS",
@@ -47,12 +47,12 @@
   {
    "level": "PASS",
    "code": "K4",
-   "message": "the biggest face is 38 % of the picture's width (head centre 445, 1074)"
+   "message": "the biggest face is 38 % of the picture's width (head centre 404, 1080)"
   },
   {
    "level": "PASS",
    "code": "K5",
-   "message": "the words are clear of the face, and 68 px above its hair or hat"
+   "message": "the words are clear of the face, and 73 px above its hair or hat"
   },
   {
    "level": "PASS",
@@ -82,7 +82,7 @@
   {
    "level": "PASS",
    "code": "K9",
-   "message": "light: luma 57, range 210"
+   "message": "light: luma 59, range 210"
   },
   {
    "level": "PASS",
