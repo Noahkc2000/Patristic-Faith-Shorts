@@ -493,6 +493,13 @@ export type TrueHandStyle = {skin: string; shade: string; ink: string; inkW?: nu
   /** Ultra T10: how much to draw. 'full' (default) everything · 'mid' no nails, creases or knuckle lights · 'far' also bundles
    *  the middle, ring and little fingers into one stepped mass (the index and the thumb stay their own shapes) */
   detail?: 'full' | 'mid' | 'far';
+  /** opt-in 2026-12-31 (owner: "keep necessary creases but take away ones that aren't too natural to hands"): leave single
+   *  kinds of inner mark out of a hand seen close. Nothing is left out by default. */
+  omit?: {nails?: boolean; palm?: boolean; joints?: boolean; dimples?: boolean; lights?: boolean};
+  /** opt-in 2026-12-31: a HELD hand's fingers lie in the front layer and the palm in the back one, so each finger's root kept its
+   *  full outline over the palm and read as "a sausage laid on the hand" (six blind reviewers). With `join` the outline of a
+   *  finger's first bone is left out where it lies over the palm, so the finger grows out of the hand. Off by default. */
+  join?: boolean;
   /** Ultra T10: a HELD hand keeps the ball of the thumb with the palm (behind the object) instead of in the front layer,
    *  where the wrist clip cut it into a hard-edged notch */
   seam?: boolean;
@@ -550,7 +557,7 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
     }
   }
   const maskId = `${st.uid}${key}pm`;
-  const det = st.detail ?? 'full';
+  const det = st.detail ?? 'full', om = st.omit ?? {};
   if (st.seam && zObj !== Infinity) {
     // the ball of the thumb belongs to the palm: in a grip the object lies ON it, only the thumb's two phalanges close over
     for (let i = groups.length - 1; i >= 0; i--) {
@@ -575,11 +582,17 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
       groups.splice(i, 1); i--;
     }
   }
+  // `join`: a finger that bends round a held thing is drawn in two layers (its root behind the thing, its tip in front). The
+  // front part then closed with a full round outline at the bend and read as a second fingertip. Where the front part lies
+  // over the SAME finger's back part, its outline is left out, so the finger bends in one piece.
+  const backOf = (fi: number) => groups.filter((gr) => gr.finger === fi && !(gr.z > zObj)).flatMap((gr) => gr.segs.filter((s) => s.finger === fi));
+  const joinMask = (s: Seg, z: number) => (st.join && zObj !== Infinity && s.finger < 4 && s.j > 0 && z > zObj && backOf(s.finger).length
+    ? `url(#${maskId}j${s.finger})` : undefined);
   const drawGroup = (gr: Grp, k: string) => (
     <g key={k}>
       {gr.segs.map((s, i) => (
         <path key={`i${i}`} d={capsule(P(s.a), P(s.b), s.ra * L + ii, s.rb * L + ii)} fill={lineCol}
-          mask={s.j === 0 && !gr.behindPalm ? `url(#${maskId})` : undefined} />
+          mask={s.j === 0 && !gr.behindPalm ? `url(#${maskId})` : joinMask(s, gr.z)} />
       ))}
       {Array.from(new Set(gr.segs.map((s) => s.finger))).map((fi) => {
         // a curled finger closes on itself: fill the hollow between its phalanges so it reads as solid flesh, not a hook
@@ -594,7 +607,7 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
         const lit = (q: Pt, r: number): Pt => [q[0] - fl.down[0] * r * 0.2, q[1] - fl.down[1] * r * 0.2];
         return <path key={`l${i}`} d={capsule(lit(P(s.a), s.ra * L), lit(P(s.b), s.rb * L), s.ra * L * 0.8, s.rb * L * 0.8)} fill={st.skin} />;
       })}
-      {fl && det === 'full' && gr.segs.map((s, i) => {
+      {fl && det === 'full' && !om.joints && gr.segs.map((s, i) => {
         // creases across the joints: two soft ticks on the back of a knuckle, one on the palm side; never ink
         if (s.finger > 3 || s.j === 0 || Math.abs(s.dorsal[2]) < 0.3) return null;
         const a = P(s.a), b = P(s.b);
@@ -607,7 +620,7 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
       })}
       {gr.segs.map((s, i) => {
         // nails on the fingertips whose backs face the camera
-        if (det !== 'full' || s.j !== 2 || s.dorsal[2] < 0.3) return null;
+        if (det !== 'full' || om.nails || s.j !== 2 || s.dorsal[2] < 0.3) return null;
         const a = P(s.a), b = P(s.b);
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         if (len < s.rb * L * 0.8 || s.rb * L < 2.2) return null;
@@ -639,14 +652,14 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
       {fl && det !== 'far' && <g clipPath={`url(#${palmClip})`}><path d={palmD} fill={st.skin} transform={`translate(${-fl.down[0] * L * 0.05} ${-fl.down[1] * L * 0.05})`} /></g>}
       {wr && <path d={wr.skin} fill={st.skin} />}
       {/* back of the hand: a soft dimple line at each knuckle (flesh look) */}
-      {fl && det === 'full' && nz > 0.3 && [0, 1, 2, 3].map((i) => {
+      {fl && det === 'full' && !om.dimples && nz > 0.3 && [0, 1, 2, 3].map((i) => {
         const k0 = P(g.segs[i * 3].a), k1 = P(g.segs[i * 3].b);
         const dl = Math.hypot(k1[0] - k0[0], k1[1] - k0[1]) || 1, ux = (k1[0] - k0[0]) / dl, uy = (k1[1] - k0[1]) / dl, r = D.frad[i][0] * L * 0.7;
         const c: Pt = [k0[0] - ux * r * 0.5, k0[1] - uy * r * 0.5];
         return <path key={`kn${i}`} d={`M ${c[0] - uy * r} ${c[1] + ux * r} Q ${c[0] - ux * r * 0.7} ${c[1] - uy * r * 0.7} ${c[0] + uy * r} ${c[1] - ux * r}`} fill="none" stroke={lineCol} strokeWidth={Math.max(0.9, L * 0.014)} strokeLinecap="round" opacity={0.3 * nz} />;
       })}
       {/* palm side toward the camera: two soft creases (thenar + distal), never ink */}
-      {det === 'full' && nz < -0.35 && (() => {
+      {det === 'full' && !om.palm && nz < -0.35 && (() => {
         const a = P(g.palmBot[11]), b = P(g.palmBot[3]);
         const c1 = P(add(g.palmBot[2], mul(add(g.palmBot[9], mul(g.palmBot[2], -1)), 0.45)));
         const t0 = P(g.palmBot[12]), t1 = P(g.palmBot[8]), tc = P(add(mul(add(g.palmBot[1], g.palmBot[8]), 0.5), [0.02, 0, 0]));
@@ -656,7 +669,7 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
         </g>;
       })()}
       {/* back of the hand toward the camera: soft knuckle highlights when the fingers bend */}
-      {det === 'full' && nz > 0.35 && p.f.map((fp, i) => {
+      {det === 'full' && !om.lights && nz > 0.35 && p.f.map((fp, i) => {
         if (fp.mcp < 35) return null;
         const k = P(g.segs[i * 3].a);
         return <circle key={i} cx={k[0]} cy={k[1]} r={D.frad[i][0] * L * 0.55} fill={mix(st.skin, '#FFFFFF', 0.18)} opacity={0.7 * nz} />;
@@ -679,7 +692,8 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
   const silhouette = (front: boolean) => (
     <g key="sil" fill={st.ink}>
       {groups.filter((gr) => isFront(gr.z) === front).flatMap((gr) => gr.segs).map((s, i) => (
-        <path key={i} d={capsule(P(s.a), P(s.b), s.ra * L + iw, s.rb * L + iw)} />
+        <path key={i} d={capsule(P(s.a), P(s.b), s.ra * L + iw, s.rb * L + iw)}
+          mask={st.join && front && !palmFront && s.j === 0 && s.finger < 4 ? `url(#${maskId})` : joinMask(s, front ? Infinity : -Infinity)} />
       ))}
       {palmFront === front && <path d={palmD} stroke={st.ink} strokeWidth={iw * 2} strokeLinejoin="round" />}
       {palmFront === front && wr && <path d={wr.ink} />}
@@ -697,6 +711,15 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
       <path d={palmD} fill="#000" />
     </mask>
   );
+  const joinDefs = st.join && zObj !== Infinity ? [0, 1, 2, 3].map((fi) => {
+    const bs = backOf(fi);
+    return bs.length ? (
+      <mask key={`jm${fi}`} id={`${maskId}j${fi}`} maskUnits="userSpaceOnUse" x={-4 * L} y={-4 * L} width={8 * L} height={8 * L}>
+        <rect x={-4 * L} y={-4 * L} width={8 * L} height={8 * L} fill="#fff" />
+        {bs.map((b, i) => <path key={i} d={capsule(P(b.a), P(b.b), b.ra * L, b.rb * L)} fill="#000" />)}
+      </mask>
+    ) : null;
+  }) : null;
   const clipDef = fl ? <clipPath id={palmClip}><path d={palmD} /></clipPath> : null;
   // Ultra T10: which digits can be SEEN, and where (for the finger counter on rendered frames). A sample point counts when
   // nothing of this hand that is painted later lies over it.
@@ -745,7 +768,7 @@ export function drawTrueHand(p: HandPose3, st: TrueHandStyle, held: boolean, key
     });
     if (pts.length) digits.push({finger: fi, pts: pts.slice(0, 2), front});
   }
-  return {back: <g>{mask}{clipDef}{layer(false)}</g>, front: <g>{layer(true)}</g>, anchor: [g.anchor[0] * L, g.anchor[1] * L] as Pt, geo: g, digits, detail: det};
+  return {back: <g>{mask}{joinDefs}{clipDef}{layer(false)}</g>, front: <g>{layer(true)}</g>, anchor: [g.anchor[0] * L, g.anchor[1] * L] as Pt, geo: g, digits, detail: det};
 }
 
 /** Ultra T10: the direction (degrees, in the hand's own 2D frame: 0 = along the forearm) of a shaft held in this grip */

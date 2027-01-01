@@ -61,9 +61,10 @@ const Man: React.FC<{face?: object}> = ({face = {performance: [[-3, 'dismay']]}}
    tile. A hand holds the piece out from the right; the man looks at it and does not take it. Two things that pull against each
    other, the full question above them in three lines. The giving hand is the video's own (the one that gives at 1:21), larger. */
 export const TH_C = {x: 360, y: 2270, s: 2.0, tip: [818, 1120] as Pt, k: 2.0};
-/* roll 62 (the owner: "make the hand ... holding the bread a bit better"): at 40 only four fingertips lay on the piece's corner;
-   at 62 the thumb presses its front and the first finger comes over its top, so the piece is plainly pinched between them. */
-export const OFFER = {A: -108, roll: 62, kind: 'pinch' as string, over: false, piece: 3.7, at: [-6, 0] as Pt, fore: 228, curl: undefined as undefined | [number, number, number, number], gripD: undefined as undefined | number};
+/* THE HOLD (the owner, twice: "holding the bread a bit better", then "their hand groups around a thing on both sides so it
+   doesn't fall"). A pinch by one end was wrong both times. Now a closed grip: the piece sits in the palm, the fingers come over
+   its top, the thumb lies across its front. `grip` with gripD = the piece's thickness, roll about 110 (palm half toward us). */
+export const OFFER = {A: -108, roll: 125, from: -0.14, kind: 'grip' as string, over: false, piece: 3.7, at: [-6, 2] as Pt, fore: 228, curl: undefined as undefined | [number, number, number, number], gripD: 70 as undefined | number};
 const Offer: React.FC<{v?: Partial<typeof OFFER>}> = ({v = {}}) => {
   const O = {...OFFER, ...v};
   // drawn at the video's own size with the piece at 0,0, then made larger as one drawing
@@ -75,8 +76,8 @@ const Offer: React.FC<{v?: Partial<typeof OFFER>}> = ({v = {}}) => {
   const skin = HELPER.look.skin, sk2 = (HELPER.look as {skinShade?: string}).skinShade ?? '#A2764E', SL = '#D8D0BC', SS = '#B6AD98', upS = seg(el, on(el, sh, 1.6), 108, 210);
   return (
     <g transform={`translate(${TH_C.tip[0]} ${TH_C.tip[1]}) scale(${TH_C.k})`}>
-      <CloseHand uid="thOffer" wrist={w} ang={(Math.atan2(w[1] - el[1], w[0] - el[0]) * 180) / Math.PI} side={-1} kind={O.kind as never} L={HL} arm={Math.hypot(w[0] - el[0], w[1] - el[1]) / HL} sleeve={{color: SL, shade: SS, from: 0.32}} skin={skin} shade={sk2} t={0} seed={9} opts={{roll: O.roll, curl: O.curl, gripD: O.gripD}}
-        held={<g transform={`translate(${O.at[0]} ${O.at[1]}) scale(${O.piece})`}><BreadPiece /></g>} heldOver={O.over} />
+      <CloseHand uid="thOffer" wrist={w} ang={(Math.atan2(w[1] - el[1], w[0] - el[0]) * 180) / Math.PI} side={-1} kind={O.kind as never} L={HL} arm={Math.hypot(w[0] - el[0], w[1] - el[1]) / HL} sleeve={{color: SL, shade: SS, from: O.from}} skin={skin} shade={sk2} t={0} seed={9} opts={{roll: O.roll, curl: O.curl, gripD: O.gripD}} omit={{nails: true, palm: true, joints: true}}
+        held={<g transform={`translate(${O.at[0]} ${O.at[1]}) scale(${O.piece})`}><BreadPiece /></g>} heldOver={O.over} join />
       <path d={upS} fill={INK} stroke={INK} strokeWidth={11} strokeLinejoin="round" /><circle cx={el[0]} cy={el[1]} r={55} fill={INK} />
       <path d={upS} fill={SL} /><circle cx={el[0]} cy={el[1]} r={49.5} fill={SL} />
       <path d={`M ${el[0] - 34} ${el[1] - 22} Q ${el[0] - 8} ${el[1] - 4} ${el[0] - 6} ${el[1] + 30}`} fill="none" stroke={SS} strokeWidth={5} strokeLinecap="round" />
@@ -104,10 +105,21 @@ const Offered: React.FC<{v?: Partial<typeof OFFER>}> = ({v}) => (
 /* ---------------------------------------------------------------------------------------------------- his own piece, held up
    (the owner, after picking the offered piece: "can you change the thumbnail to the guy holding up his own piece of bread with
    uncertainty with the same title?"). The man holds his piece up beside his face between thumb and fingers and looks at it. */
-export const TH_D = {x: 400, y: 2270, s: 2.0, hand: [196, -430] as Pt, elbow: [138, -282] as Pt, L: 92, ang: -75, piece: 3.4, glow: [800, 1200] as Pt, side: -1 as 1 | -1, rollH: 40};
+/* CAL draws three dots at the rig's hand point instead of the hand: the rig's grown body (people 2027) draws 2.274 px a rig unit
+   at scale 2, not 2, so the hand's place in the picture is MEASURED (python: the dots' centres), never worked out by hand. */
+const CAL = false;
+/* The hand continues the forearm (no bent wrist: two blind reviewers called a hand standing upright on a slanted sleeve WRONG) and is
+   small enough that the whole wrist is inside the sleeve's end. `map` = where the rig really draws a hand point, MEASURED with CAL
+   (px = map[0] + map[2] * x, map[1] + map[2] * y for this figure at x 400, y 2270, scale 2). */
+/* WHICH HAND (a blind reviewer, 2026-12-31): it is HIS LEFT hand (the arm on the picture's right), so `side` is 1. With the thumb
+   toward the camera a left hand's palm faces OUTWARD and its fingers curl away from his head. `side: -1` drew a right hand on his
+   left arm (the thumb on the wrong side). The offering hand in `Offer` is a right hand of someone who faces him: -1 is right there. */
+export const TH_D = {x: 400, y: 2270, s: 2.0, hand: [166, -476] as Pt, elbow: [150, -300] as Pt, L: 90, piece: 2.55, glow: [780, 1110] as Pt, side: 1 as 1 | -1, rollH: 125, gripD: 46,
+  cuff: [-60, 12, 23] as [number, number, number], at: [-3, 1] as Pt, map: [437.3, 2331.4, 2.274] as [number, number, number]};
 const Own: React.FC<{v?: Partial<typeof TH_D>}> = ({v = {}}) => {
   const D = {...TH_D, ...v};
   const look = (BREAD_MAN as Body).look as {skin: string; skinShade?: string};
+  const fore = (Math.atan2(D.hand[1] - D.elbow[1], D.hand[0] - D.elbow[0]) * 180) / Math.PI;   // the way the forearm points: the hand points the same way
   return (
     <>
       <Wrap t={0} seed="euchThumbD" grade="neutral" particles={null}>
@@ -118,9 +130,16 @@ const Own: React.FC<{v?: Partial<typeof TH_D>}> = ({v = {}}) => {
           <LampstandStyle people="2027" close>
             {lit(<Rig b={BREAD_MAN as Body} x={D.x} y={D.y} scale={D.s} t={0} seed={204} hands={{l: [-104, -218], r: D.hand}} elbows={{r: D.elbow}}
               trueHand={{l: {kind: 'relaxed', roll: 30}, r: {kind: 'fist', size: 0.02}} as never}
-              extra={(h) => <CloseHand uid="thOwn" wrist={h.r as Pt} ang={D.ang} side={D.side} kind="pinch" L={D.L} noArm skin={look.skin} shade={look.skinShade ?? '#A2764E'} t={0} seed={9} opts={{roll: D.rollH}}
-                held={<g transform={`scale(${D.piece})`}><BreadPiece /></g>} heldOver={false} />}
+              extra={CAL ? ((h) => <g><circle cx={h.r[0]} cy={h.r[1]} r={5} fill="#FF00FF" /><circle cx={h.r[0] + 50} cy={h.r[1]} r={5} fill="#00FF00" /><circle cx={h.r[0]} cy={h.r[1] + 50} r={5} fill="#0000FF" /></g>) : undefined}
               {...({performance: [[-3, 'dismay']], lookX: 0.75, lookY: 0.1} as object)} turn={0.18} pitch={0.1} life={{blink: 0} as never} />, -0.3)}
+            {/* his hand, on the rig's wrist, drawn after the figure in its own light group: inside the figure the rig's contact
+                shade fell on the bread as a smudge */}
+            {!CAL && lit(<g transform={`translate(${D.map[0] + D.map[2] * D.hand[0]} ${D.map[1] + D.map[2] * D.hand[1]}) scale(${D.map[2]})`}>
+              <CloseHand uid="thOwn" join wrist={[0, 0]} ang={fore} side={D.side} kind="grip" L={D.L} noArm skin={look.skin} shade={look.skinShade ?? '#A2764E'} t={0} seed={9} opts={{roll: D.rollH, gripD: D.gripD}} omit={{nails: true, palm: true, joints: true}}
+                held={<g transform={`translate(${D.at[0]} ${D.at[1]}) scale(${D.piece})`}><BreadPiece /></g>} heldOver={false}
+                /* his sleeve's end comes over the wrist and the root of the thumb: the hand grows out of the sleeve, it does not sit on it */
+                over={<g><path d={`M ${D.cuff[0]} ${-D.cuff[2]} L ${D.cuff[1]} ${-D.cuff[2]} Q ${D.cuff[1] + 5} 0 ${D.cuff[1]} ${D.cuff[2]} L ${D.cuff[0]} ${D.cuff[2]}`} fill={(BREAD_MAN as Body).look.robe as string} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" /><path d={`M ${D.cuff[1] - 8} ${-D.cuff[2] + 4} Q ${D.cuff[1] - 4} 0 ${D.cuff[1] - 8} ${D.cuff[2] - 4}`} fill="none" stroke="#B9AE92" strokeWidth={2.4} strokeLinecap="round" /></g>} />
+            </g>, -0.3)}
           </LampstandStyle>
         </Over>
       </Wrap>
@@ -142,7 +161,7 @@ export const EuchThumb: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      {f === 3 ? <Own /> : f >= 2 ? <Offered /> : <Man />}
+      {f === 3 ? <Own /> : f === 2 ? <Offered /> : <Man />}
       {f >= 2 ? <Words3 lead="JESUS SAID" a="EAT MY" b="FLESH?" /> : f === 0 ? <ThumbText lead="EAT HIS" keyWord="FLESH?" leadSize={156} keySize={216} top={256} />
         : <ThumbText lead="JUST A" keyWord="SYMBOL?" leadSize={156} keySize={200} top={256} />}
     </AbsoluteFill>

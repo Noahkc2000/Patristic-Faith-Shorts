@@ -432,10 +432,12 @@ export const Sheet: React.FC<{w: number; h: number; rot?: number; lines?: number
 const downIn = (angDeg: number, side: number): Pt => { const a = (angDeg * Math.PI) / 180; return [0.6 * Math.cos(a) + 0.8 * Math.sin(a), (-0.6 * Math.sin(a) + 0.8 * Math.cos(a)) * side]; };
 export const CloseHand: React.FC<{wrist: Pt; ang: number; side?: 1 | -1; kind: AnyHandKind; L: number; skin: string; shade: string; opts?: HandOpts; t?: number; seed?: number; uid: string;
   /** the sleeve: its colour, where it ends behind the wrist (in hand lengths) */ sleeve?: {color: string; shade: string; from?: number}; arm?: number; /** the shot draws the forearm itself, up to the wrist */ noArm?: boolean; iron?: boolean; /** where the wrist iron starts and how wide it is, in hand lengths (default: up the forearm) */ ironAt?: number; ironW?: number;
+  /** opt-in: inner marks to leave out (the thumbnail picture; the video passes nothing) */ omit?: {nails?: boolean; palm?: boolean; joints?: boolean; dimples?: boolean; lights?: boolean};
+  /** opt-in: a held hand's finger grows out of the hand, no outline round its root (the thumbnail picture) */ join?: boolean;
   /** a held thing, drawn at the grip, upright on the screen (not turned with the hand) */ held?: React.ReactNode; /** the held thing is drawn over the whole hand */ heldOver?: boolean; /** drawn last, in the hand's own space (the wrist at 0,0, the fingers along +x) */ over?: React.ReactNode}> =
-({wrist, ang, side = 1, kind, L, skin, shade, opts = {}, t = 0, seed = 1, uid, sleeve, arm = 1.7, noArm, iron, ironAt = -0.3, ironW = 0.2, held, heldOver, over}) => {
+({wrist, ang, side = 1, kind, L, skin, shade, opts = {}, t = 0, seed = 1, uid, sleeve, arm = 1.7, noArm, iron, ironAt = -0.3, ironW = 0.2, held, heldOver, over, omit, join}) => {
   const pose = poseAt(kind, t, seed, held !== undefined, false, opts, opts.gripD ? opts.gripD / L : undefined, 1.3);
-  const w = L * 0.18, d = drawTrueHand(pose, {skin, shade, ink: INK, inkW: Math.max(3, L * 0.026), innerW: Math.max(1.4, L * 0.011), L, uid, flesh: {down: downIn(ang, side), wrist: {back: 0, w, ink: Math.max(3, L * 0.026), at: [0, 0]}}}, held !== undefined, uid);
+  const w = L * 0.18, d = drawTrueHand(pose, {skin, shade, ink: INK, inkW: Math.max(3, L * 0.026), innerW: Math.max(1.4, L * 0.011), L, uid, omit, join, flesh: {down: downIn(ang, side), wrist: {back: 0, w, ink: Math.max(3, L * 0.026), at: [0, 0]}}}, held !== undefined, uid);
   const A = L * arm, sf = (sleeve?.from ?? 0.32) * L, iw = Math.max(3, L * 0.026);
   return (
     <g transform={`translate(${wrist[0]} ${wrist[1]}) rotate(${ang}) scale(1 ${side})`}>

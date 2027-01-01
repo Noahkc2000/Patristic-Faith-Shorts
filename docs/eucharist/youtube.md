@@ -65,9 +65,13 @@ This channel is for every Christian. The video quotes John, Luke, Ignatius and J
 for the tile: the man of the first second holds his own piece of bread up beside his face in warm light and looks at it,
 unsure (his change after option 3 below: "the guy holding up his own piece of bread with uncertainty with the same
 title"; frame 3 of `EuchThumb`, `eucharist_thumb_d.png`). 2160 x 3840. Check on the saved file: PASS, 0 FAIL, 4 WARN (`docs/eucharist/thumb_check.json`).
-The picture with the OFFERED piece (option 3) was rendered again at his word with a better hold (the thumb presses the
-piece's front, the first finger comes over its top): `out/eucharist/thumb/eucharist_thumb_c.png`, check PASS. It is a
-second finished choice; the saved final stays his own piece until he says otherwise.
+**The hands were redrawn on 2026-12-31** after his word "their hand groups around a thing on both sides so it doesnt fall" and
+"keep necessary creases but take away ones that arent too natural": in both pictures the hand now CLOSES round the bread
+(fingers over its top, thumb across its front, the piece seated in the hand), the hand continues the forearm out of the
+sleeve, the finger grows out of the hand, and the nail dot, the palm lines and a crease that read as a nail are gone. In his own picture the hand is now a true LEFT hand (it was drawn as a right hand on his left arm). The saved
+final above is the redrawn picture. The picture with the OFFERED piece (option 3) has the same new hand:
+`out/eucharist/thumb/eucharist_thumb_c.png`, check PASS. It is a second finished choice; the saved final stays his own
+piece until he says otherwise.
 Upload it in YouTube Studio on a computer: Content, Shorts, the pencil, Thumbnail, Upload file, Save (or the Studio phone app).
 
 The owner asked (2026-12-31) for a thumbnail with a clearly understood question that says what the video is about and still

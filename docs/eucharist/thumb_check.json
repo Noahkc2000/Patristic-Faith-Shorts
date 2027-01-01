@@ -1,21 +1,21 @@
 {
  "file": "docs/eucharist/eucharist_thumbnail.png",
- "sha1": "6483f7023f0341c9344d6158cb5c8441f103e46d",
- "bytes": 5537492,
+ "sha1": "efd90d197a1f8ca1f078c394543b60ea93aea7d6",
+ "bytes": 5523165,
  "size": [
   2160,
   3840
  ],
- "time": "2026-12-31T14:27:08",
+ "time": "2026-12-31T16:26:59",
  "words": "JESUS SAID EAT MY FLESH?",
  "keep": [
   {
    "what": "the bread",
    "box": [
-    690.0,
-    1120.0,
-    230.0,
-    170.0
+    770.0,
+    1090.0,
+    220.0,
+    150.0
    ]
   }
  ],
@@ -82,12 +82,12 @@
   {
    "level": "PASS",
    "code": "K9",
-   "message": "light: luma 56, range 210"
+   "message": "light: luma 57, range 210"
   },
   {
    "level": "PASS",
    "code": "K9",
-   "message": "the face stands 41 levels off its ground"
+   "message": "the face stands 37 levels off its ground"
   },
   {
    "level": "PASS",
