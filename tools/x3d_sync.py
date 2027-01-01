@@ -92,6 +92,74 @@ def media_len(p: Path):
     return float(r.stdout.strip() or 0)
 
 
+def smooth_plan(s):
+    """[(first render frame, out frames, speed)] for a smoothed shot. Calm parts are stretched or squeezed; the "real" windows
+    of the spec ([[from, to], ...] in render frames, for a fast arm or camera) play at speed 1 with untouched frames."""
+    n, a0, a1 = s["end"] - s["start"], s["f_in"], s["f_out"] + 1
+    wins = sorted((max(a0, a), min(a1, b)) for a, b in s.get("real", []))
+    real = sum(b - a for a, b in wins)
+    calm = [(x, y) for x, y in zip([a0] + [b for _, b in wins], [a for a, _ in wins] + [a1]) if y > x]
+    room, total, out, used, seen = n - real, sum(y - x for x, y in calm), [], 0, 0
+    if room < len(calm) * 3:
+        raise SystemExit(f"smooth '{s['shot']}': the \"real\" windows leave no room in a slot of {n} frames")
+    for x, y in calm:
+        seen += y - x
+        k = round(room * seen / total) - used
+        used += k
+        out.append((x, k, (y - x) / k))
+    return sorted(out + [(a, b - a, 1.0) for a, b in wins])
+
+
+def smooth_frames(s, fps: int, dst: Path):
+    """Opt-in (spec "smooth": true): a shot that plays faster or slower than it was rendered gets one real in-between picture
+    per timeline frame (ffmpeg motion interpolation), instead of skipped or doubled frames, which the eye sees as small jerks."""
+    src = sorted(s["dir"].glob("f_*.png"))
+    key = f"{s['plan']} {max(p.stat().st_mtime for p in src):.0f}"
+    mark = dst / "done.txt"
+    if mark.exists() and mark.read_text() == key:
+        return 0
+    dst.mkdir(parents=True, exist_ok=True)
+    for p in dst.glob("f_*.jpg"):
+        p.unlink()
+    pad, at = 4, 1                                         # still frames at both ends: the filter eats a few of them
+    for first, n, sp in s["plan"]:
+        vf = (f"tpad=start={pad}:start_mode=clone:stop={pad + 4}:stop_mode=clone,settb=1/90000,setpts=(PTS-{pad / fps}/TB)/{sp}+1/TB,"
+              f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,"
+              f"select='gte(t,{1 - 0.4 / fps})',setpts=N/{fps}/TB") if sp != 1.0 else "null"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-start_number", str(first),
+                        "-i", str(s["dir"] / "f_%04d.png"), "-vf", vf, "-frames:v", str(n), "-pix_fmt", "yuvj444p",
+                        "-q:v", "2", "-start_number", str(at), str(dst / "f_%04d.jpg")], check=True)
+        at += n
+    got = len(list(dst.glob("f_*.jpg")))
+    if got != at - 1:
+        raise SystemExit(f"smooth '{s['shot']}': {got} frames made, {at - 1} wanted")
+    mark.write_text(key)
+    return got
+
+
+def smooth_track(t, s):
+    """the HUD points of a smoothed shot, one per timeline frame (a straight line between two render frames)"""
+    if not t:
+        return t
+    out = {}
+    for name, arr in t["points"].items():
+        row = []
+        for p in s["pos"]:
+            x = min(max(p - t["start"], 0), len(arr) - 1)
+            a, b = arr[int(x)], arr[min(int(x) + 1, len(arr) - 1)]
+            f = x - int(x)
+            row.append([a[j] + (b[j] - a[j]) * f for j in range(2)] + list(a[2:]) if a and b else a)
+        out[name] = row
+    return {"start": 1, "points": out}
+
+
+def timeline_frame(s, f):
+    """a RENDER frame → the timeline frame that shows it"""
+    if s.get("pos"):
+        return s["start"] + next((k for k, p in enumerate(s["pos"]) if p >= f - 0.01), len(s["pos"]))
+    return s["start"] + round((f - s["f_in"]) / s["speed"])
+
+
 def copy_frames(src_dir: Path, dst_dir: Path, f_in: int, f_out: int, check: bool):
     from PIL import Image
     dst_dir.mkdir(parents=True, exist_ok=True)
@@ -199,7 +267,13 @@ def main(argv):
                 speed = max(speed, 0.5)
             if speed > 1.6:
                 warn.append(f"shot {i} '{s['shot']}': plays at {speed:.2f}x (looks sped up; trim 'in'/'out')")
+        if spec.get("smooth") and 1.0 < speed < 1.06:
+            speed = 1.0                                  # almost right: drop the last frames, show every frame once
         s["speed"] = round(speed, 4)
+        s["smooth"] = bool(spec.get("smooth")) and s["speed"] != 1.0
+        if s["smooth"]:
+            s["plan"] = smooth_plan(s)
+            s["pos"] = [a + k * sp for a, n, sp in s["plan"] for k in range(n)]
         changes = len(s.get("callouts", [])) + len(s.get("gauges", [])) + (1 if s.get("countdown") else 0)
         if slot / fps > 4.0 or (slot / fps > 3.5 and not changes):
             warn.append(f"shot {i} '{s['shot']}': on screen {slot / fps:.1f}s with {changes} on-screen changes "
@@ -207,7 +281,13 @@ def main(argv):
 
     # ---------------------------------------------------------------- frames → public
     copied = 0
+    if not check and any(s["smooth"] for s in shots):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(3) as ex:
+            copied += sum(ex.map(lambda s: smooth_frames(s, fps, pub / s["shot"] / "smooth"), [s for s in shots if s["smooth"]]))
     for s in shots:
+        if s["smooth"]:
+            continue
         copied += copy_frames(s["dir"], pub / s["shot"] / s.get("preset", DEF_PRESET), s["f_in"], s["f_out"], check)
         sec = s.get("second")
         if sec:
@@ -263,12 +343,12 @@ def main(argv):
         for name, f in (s["man"].get("events") or {}).items():
             if not (s["f_in"] <= f <= s["f_out"]):
                 continue
-            tf = s["start"] + round((f - s["f_in"]) / s["speed"])
+            tf = timeline_frame(s, f)
             if name.startswith("impact") or name.startswith("hit"):
-                cue("sub_drop_1" if len([c for c in cues if 'sub' in c['src']]) % 2 == 0 else "sub_drop_2", tf, None, f"impact ({s['shot']})")
+                cue("sub_drop_1" if len([c for c in cues if 'sub' in c['src']]) % 2 == 0 else "sub_drop_2", tf, s.get("impact_db"), f"impact ({s['shot']})")
             elif name.startswith("reveal"):
                 cue("riser", tf - round(1.5 * fps), None, f"riser into reveal ({s['shot']})")
-        on_frame = lambda f, s=s: s["start"] + round((f - s["f_in"]) / s["speed"])   # a RENDER frame → timeline frame
+        on_frame = lambda f, s=s: timeline_frame(s, f)
         for x in s.get("sfx", []):
             until = on_frame(x["to_frame"]) if "to_frame" in x else s["end"] + 3 if x.get("to_cut") else None
             cue(x["kit"], on_frame(x["frame"]) if "frame" in x else local(x.get("at", 0)), x.get("db"), "hand cue", until)
@@ -283,17 +363,18 @@ def main(argv):
     build = {
         "video": video, "fps": fps, "width": 1080, "height": 1920, "duration": duration,
         "accent": spec.get("accent", "#FFE600"), "loop": spec.get("loop", "whip"),
-        "voice": voice_rel, "words": words,
+        "voice": voice_rel, "words": words, **({"captions": spec["captions"]} if spec.get("captions") else {}),
         "bed": f"x3d/_kit/{spec['bed']}.wav" if spec.get("bed", "tension_bed_m26") else None,
         "shots": [{
-            "shot": s["shot"], "dir": f"x3d/{video}/{s['shot']}/{s.get('preset', DEF_PRESET)}",
-            "start": s["start"], "end": s["end"], "in": s["f_in"], "out": s["f_out"], "speed": s["speed"],
+            "shot": s["shot"], "dir": f"x3d/{video}/{s['shot']}/{'smooth' if s['smooth'] else s.get('preset', DEF_PRESET)}",
+            "start": s["start"], "end": s["end"], "in": 1 if s["smooth"] else s["f_in"],
+            "out": s["end"] - s["start"] if s["smooth"] else s["f_out"], "speed": 1.0 if s["smooth"] else s["speed"],
             "enter": s["enter"], "layout": s.get("layout", "full"),
             "second": ({"dir": f"x3d/{video}/{s['second']['shot']}/{s['second'].get('preset', DEF_PRESET)}",
                         "frames": s["second"]["frames"], "label": s["second"].get("label")} if s.get("second") else None),
             "callouts": s.get("callouts", []), "gauges": s.get("gauges", []), "countdown": s.get("countdown"),
             "readouts": s.get("readouts", []), "shake": s.get("shake", []),
-            "track": load_track(s),
+            "track": smooth_track(load_track(s), s) if s["smooth"] else load_track(s),
         } for s in shots],
         "cues": cues,
     }

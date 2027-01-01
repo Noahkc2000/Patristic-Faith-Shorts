@@ -8,5 +8,6 @@ IN="$1"; OUT="$2"; VIDEO="${3:-}"
 [ -f "$IN" ] || { echo "usage: bash tools/x3d_master.sh render.mp4 final.mp4 [video]"; exit 2; }
 bash "$(dirname "$0")/master_polish.sh" "$IN" "$OUT" x3d
 if [ -n "$VIDEO" ]; then
-  python3 "$(dirname "$0")/x3d_qa.py" "$OUT" --video "$VIDEO" || true
+  PY=python3; python3 -c "" >/dev/null 2>&1 || PY=python     # on the owner's PC python3 is a dead stub
+  PYTHONUTF8=1 "$PY" "$(dirname "$0")/x3d_qa.py" "$OUT" --video "$VIDEO" || true
 fi

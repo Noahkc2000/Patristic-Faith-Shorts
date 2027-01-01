@@ -1,0 +1,587 @@
+[
+ {
+  "word": "They",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "built",
+  "start": 0.24,
+  "end": 0.48
+ },
+ {
+  "word": "this",
+  "start": 0.56,
+  "end": 0.64
+ },
+ {
+  "word": "house",
+  "start": 0.72,
+  "end": 1.04
+ },
+ {
+  "word": "from",
+  "start": 1.12,
+  "end": 1.28
+ },
+ {
+  "word": "snow.",
+  "start": 1.44,
+  "end": 2.0
+ },
+ {
+  "word": "Inside,",
+  "start": 2.24,
+  "end": 2.96
+ },
+ {
+  "word": "it's",
+  "start": 3.0,
+  "end": 3.2
+ },
+ {
+  "word": "warm.",
+  "start": 3.4,
+  "end": 3.68
+ },
+ {
+  "word": "Outside,",
+  "start": 3.92,
+  "end": 4.64
+ },
+ {
+  "word": "a",
+  "start": 4.72,
+  "end": 4.8
+ },
+ {
+  "word": "storm",
+  "start": 4.88,
+  "end": 5.28
+ },
+ {
+  "word": "howls,",
+  "start": 5.44,
+  "end": 6.32
+ },
+ {
+  "word": "and",
+  "start": 6.36,
+  "end": 6.4
+ },
+ {
+  "word": "they've",
+  "start": 6.44,
+  "end": 6.56
+ },
+ {
+  "word": "got",
+  "start": 6.64,
+  "end": 6.8
+ },
+ {
+  "word": "one",
+  "start": 6.88,
+  "end": 7.12
+ },
+ {
+  "word": "small",
+  "start": 7.28,
+  "end": 7.6
+ },
+ {
+  "word": "lamp.",
+  "start": 7.68,
+  "end": 8.36
+ },
+ {
+  "word": "But",
+  "start": 8.6,
+  "end": 8.76
+ },
+ {
+  "word": "snow",
+  "start": 9.0,
+  "end": 9.32
+ },
+ {
+  "word": "is",
+  "start": 9.4,
+  "end": 9.48
+ },
+ {
+  "word": "water,",
+  "start": 9.56,
+  "end": 10.2
+ },
+ {
+  "word": "frozen",
+  "start": 10.24,
+  "end": 10.6
+ },
+ {
+  "word": "hard.",
+  "start": 10.68,
+  "end": 11.16
+ },
+ {
+  "word": "Shouldn't",
+  "start": 11.4,
+  "end": 11.64
+ },
+ {
+  "word": "the",
+  "start": 11.68,
+  "end": 11.72
+ },
+ {
+  "word": "walls",
+  "start": 11.88,
+  "end": 12.2
+ },
+ {
+  "word": "freeze",
+  "start": 12.28,
+  "end": 12.52
+ },
+ {
+  "word": "them?",
+  "start": 12.6,
+  "end": 12.84
+ },
+ {
+  "word": "You",
+  "start": 13.08,
+  "end": 13.16
+ },
+ {
+  "word": "see,",
+  "start": 13.24,
+  "end": 13.64
+ },
+ {
+  "word": "packed",
+  "start": 13.72,
+  "end": 14.04
+ },
+ {
+  "word": "snow",
+  "start": 14.12,
+  "end": 14.44
+ },
+ {
+  "word": "is",
+  "start": 14.52,
+  "end": 14.68
+ },
+ {
+  "word": "mostly",
+  "start": 14.76,
+  "end": 15.16
+ },
+ {
+  "word": "air,",
+  "start": 15.32,
+  "end": 15.88
+ },
+ {
+  "word": "and",
+  "start": 15.96,
+  "end": 16.04
+ },
+ {
+  "word": "still",
+  "start": 16.12,
+  "end": 16.44
+ },
+ {
+  "word": "air",
+  "start": 16.52,
+  "end": 16.76
+ },
+ {
+  "word": "holds",
+  "start": 16.92,
+  "end": 17.24
+ },
+ {
+  "word": "heat.",
+  "start": 17.32,
+  "end": 17.72
+ },
+ {
+  "word": "Like",
+  "start": 17.96,
+  "end": 18.12
+ },
+ {
+  "word": "a",
+  "start": 18.16,
+  "end": 18.2
+ },
+ {
+  "word": "thick",
+  "start": 18.28,
+  "end": 18.52
+ },
+ {
+  "word": "coat.",
+  "start": 18.6,
+  "end": 19.0
+ },
+ {
+  "word": "But",
+  "start": 19.24,
+  "end": 19.32
+ },
+ {
+  "word": "a",
+  "start": 19.36,
+  "end": 19.4
+ },
+ {
+  "word": "door",
+  "start": 19.56,
+  "end": 19.88
+ },
+ {
+  "word": "invites",
+  "start": 19.96,
+  "end": 20.36
+ },
+ {
+  "word": "the",
+  "start": 20.44,
+  "end": 20.52
+ },
+ {
+  "word": "cold",
+  "start": 20.6,
+  "end": 20.92
+ },
+ {
+  "word": "in.",
+  "start": 21.0,
+  "end": 21.32
+ },
+ {
+  "word": "So",
+  "start": 21.56,
+  "end": 21.64
+ },
+ {
+  "word": "the",
+  "start": 21.68,
+  "end": 21.72
+ },
+ {
+  "word": "way",
+  "start": 21.8,
+  "end": 21.96
+ },
+ {
+  "word": "in",
+  "start": 22.12,
+  "end": 22.36
+ },
+ {
+  "word": "is",
+  "start": 22.44,
+  "end": 22.52
+ },
+ {
+  "word": "a",
+  "start": 22.6,
+  "end": 22.68
+ },
+ {
+  "word": "tunnel",
+  "start": 22.76,
+  "end": 23.08
+ },
+ {
+  "word": "below",
+  "start": 23.16,
+  "end": 23.4
+ },
+ {
+  "word": "the",
+  "start": 23.44,
+  "end": 23.48
+ },
+ {
+  "word": "floor.",
+  "start": 23.64,
+  "end": 24.04
+ },
+ {
+  "word": "Cold",
+  "start": 24.28,
+  "end": 24.52
+ },
+ {
+  "word": "air",
+  "start": 24.6,
+  "end": 24.84
+ },
+ {
+  "word": "is",
+  "start": 24.92,
+  "end": 25.0
+ },
+ {
+  "word": "heavy.",
+  "start": 25.16,
+  "end": 25.56
+ },
+ {
+  "word": "It",
+  "start": 25.8,
+  "end": 25.88
+ },
+ {
+  "word": "sinks",
+  "start": 26.04,
+  "end": 26.44
+ },
+ {
+  "word": "and",
+  "start": 26.52,
+  "end": 26.6
+ },
+ {
+  "word": "stays.",
+  "start": 26.76,
+  "end": 27.4
+ },
+ {
+  "word": "But",
+  "start": 27.64,
+  "end": 27.72
+ },
+ {
+  "word": "down",
+  "start": 27.8,
+  "end": 27.96
+ },
+ {
+  "word": "on",
+  "start": 28.0,
+  "end": 28.04
+ },
+ {
+  "word": "the",
+  "start": 28.08,
+  "end": 28.12
+ },
+ {
+  "word": "floor,",
+  "start": 28.28,
+  "end": 28.76
+ },
+ {
+  "word": "it's",
+  "start": 28.84,
+  "end": 28.96
+ },
+ {
+  "word": "still",
+  "start": 29.0,
+  "end": 29.16
+ },
+ {
+  "word": "cold.",
+  "start": 29.32,
+  "end": 29.8
+ },
+ {
+  "word": "So",
+  "start": 30.04,
+  "end": 30.12
+ },
+ {
+  "word": "they",
+  "start": 30.2,
+  "end": 30.28
+ },
+ {
+  "word": "sleep",
+  "start": 30.36,
+  "end": 30.68
+ },
+ {
+  "word": "on",
+  "start": 30.72,
+  "end": 30.76
+ },
+ {
+  "word": "a",
+  "start": 30.84,
+  "end": 30.92
+ },
+ {
+  "word": "raised",
+  "start": 31.0,
+  "end": 31.4
+ },
+ {
+  "word": "shelf,",
+  "start": 31.48,
+  "end": 32.04
+ },
+ {
+  "word": "where",
+  "start": 32.12,
+  "end": 32.2
+ },
+ {
+  "word": "warm",
+  "start": 32.28,
+  "end": 32.6
+ },
+ {
+  "word": "air",
+  "start": 32.68,
+  "end": 32.76
+ },
+ {
+  "word": "gathers.",
+  "start": 32.84,
+  "end": 33.4
+ },
+ {
+  "word": "And",
+  "start": 33.64,
+  "end": 33.72
+ },
+ {
+  "word": "the",
+  "start": 33.76,
+  "end": 33.8
+ },
+ {
+  "word": "heat",
+  "start": 33.88,
+  "end": 33.96
+ },
+ {
+  "word": "itself?",
+  "start": 34.04,
+  "end": 34.84
+ },
+ {
+  "word": "Not",
+  "start": 35.08,
+  "end": 35.16
+ },
+ {
+  "word": "the",
+  "start": 35.24,
+  "end": 35.32
+ },
+ {
+  "word": "snow.",
+  "start": 35.4,
+  "end": 35.88
+ },
+ {
+  "word": "It's",
+  "start": 36.12,
+  "end": 36.28
+ },
+ {
+  "word": "their",
+  "start": 36.36,
+  "end": 36.44
+ },
+ {
+  "word": "own",
+  "start": 36.52,
+  "end": 36.6
+ },
+ {
+  "word": "bodies,",
+  "start": 36.68,
+  "end": 37.32
+ },
+ {
+  "word": "and",
+  "start": 37.36,
+  "end": 37.4
+ },
+ {
+  "word": "that",
+  "start": 37.48,
+  "end": 37.64
+ },
+ {
+  "word": "one",
+  "start": 37.72,
+  "end": 37.96
+ },
+ {
+  "word": "small",
+  "start": 38.04,
+  "end": 38.36
+ },
+ {
+  "word": "lamp.",
+  "start": 38.44,
+  "end": 38.84
+ },
+ {
+  "word": "The",
+  "start": 39.08,
+  "end": 39.16
+ },
+ {
+  "word": "snow",
+  "start": 39.24,
+  "end": 39.56
+ },
+ {
+  "word": "just",
+  "start": 39.64,
+  "end": 39.8
+ },
+ {
+  "word": "keeps",
+  "start": 39.88,
+  "end": 40.12
+ },
+ {
+  "word": "it.",
+  "start": 40.2,
+  "end": 40.44
+ },
+ {
+  "word": "Which",
+  "start": 40.68,
+  "end": 40.76
+ },
+ {
+  "word": "is",
+  "start": 40.84,
+  "end": 40.92
+ },
+ {
+  "word": "why,",
+  "start": 41.0,
+  "end": 41.56
+ },
+ {
+  "word": "on",
+  "start": 41.6,
+  "end": 41.64
+ },
+ {
+  "word": "the",
+  "start": 41.72,
+  "end": 41.8
+ },
+ {
+  "word": "ice,",
+  "start": 41.88,
+  "end": 42.44
+ }
+]

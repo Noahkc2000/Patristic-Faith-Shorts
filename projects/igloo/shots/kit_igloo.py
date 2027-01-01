@@ -1283,7 +1283,36 @@ def bounce(name, start, turn_at, end, f0, f1, **kw):
                        e.lerp(Vector((t.x, t.y, e.z)), 0.6), e], ORANGE, f0, f1, **kw)
 
 
-def heat_view(people, hot_extra=(), frames=60, lamp_parts=()):
+def glow_copy(m, strength=1.0):
+    """The same colours as a flat light: what the surface colour was, it now shines. Clear parts (cornea) stay as they are."""
+    if m.name.endswith("_glow"):
+        return m
+    done = bpy.data.materials.get(m.name + "_glow")
+    if done:
+        return done
+    b = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.node_tree else None
+    print("EYE", m.name, [x.type for x in m.node_tree.nodes] if m.node_tree else None)
+    if b is None or b.inputs["Transmission Weight"].default_value > 0.3 or b.inputs["Alpha"].default_value < 0.95:
+        return m
+    g = m.copy()
+    g.name = m.name + "_glow"
+    nt = g.node_tree
+    b = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED")
+    em = nt.nodes.new("ShaderNodeEmission")
+    col = b.inputs["Base Color"]
+    em.inputs[0].default_value = col.default_value
+    if col.links:
+        nt.links.new(col.links[0].from_socket, em.inputs[0])
+    em.inputs[1].default_value = strength
+    out = next(x for x in nt.nodes if x.type == "OUTPUT_MATERIAL" and x.is_active_output)
+    nt.links.new(em.outputs[0], out.inputs[0])
+    return g
+
+
+EYE_PARTS = ("iris", "eye", "lid", "cornea", "pupil", "lash", "glint", "sclera", "catch")
+
+
+def heat_view(people, hot_extra=(), frames=60, lamp_parts=(), keep_eyes=False):
     """The heat camera: the room goes deep blue, living bodies glow (bright in the middle, red at the edge)."""
     def th(name, mid, edge, s):
         m = bpy.data.materials.new(name)
@@ -1320,7 +1349,15 @@ def heat_view(people, hot_extra=(), frames=60, lamp_parts=()):
             continue
         if ob in body:
             nm = ob.name.lower()
-            if "stache" in nm:
+            if keep_eyes and any(k in nm for k in EYE_PARTS):
+                if "lid" in nm:
+                    m = face                   # open lids: plain skin
+                else:                          # the family's own friendly eyes, glowing by themselves (no grain, no lamp)
+                    for s in ob.material_slots:
+                        if s.material:
+                            s.material = glow_copy(s.material)
+                    continue
+            elif "stache" in nm:
                 m = face
             elif "lid" in nm:
                 m = lidm                       # shut eyes: skin with a soft warm edge, never dark holes

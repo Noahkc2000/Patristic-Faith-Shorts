@@ -74,3 +74,12 @@ transitions, loop, shake, HUD placement) · `Hud.tsx` (Callout, Gauge, Countdown
 In a shot's `"sfx"`: `"frame": 42` puts the sound on that RENDER frame, so it stays on the picture when the voice changes the
 shot's speed. `"to_cut": true` or `"to_frame": 66` ends the sound there with a short fade (a storm that stops dead when we go
 inside). Without them nothing changes. Example and source list: `projects/igloo/spec.json`, `projects/igloo/make_sounds.py`.
+
+## Smooth speed, word gaps, impact level (opt-in, 2027-01-01)
+- `"smooth": true` (top of the spec): a shot whose speed is not 1 gets one in-between picture per timeline frame (ffmpeg, kept in
+  `public/x3d/<video>/<shot>/smooth/`, remade only when the plan changes; about 4 pictures a second). A speed between 1 and 1.06
+  becomes 1 and the last frames fall away. In a shot, `"real": [[from, to]]` (render frames) keeps fast moments untouched at speed 1;
+  the calm parts take up the difference. Sounds and labels follow by themselves.
+- `"captions": {"wordGap": 0.42}`: wider gaps between words and only one lit word at a time.
+- In a shot, `"impact_db": -23`: the level of the automatic impact sound.
+Without these keys every video plays as before.

@@ -29,7 +29,7 @@ const CaptionTrack: React.FC<{b: Build}> = ({b}) => {
   const frame = useCurrentFrame();
   const cur = b.shots.find((s) => frame >= s.start && frame < s.end);
   const y = cur?.layout === 'telemetry' ? 0.555 : 0.72;
-  return <Captions3D words={b.words} opts={{accent: b.accent, y}} />;
+  return <Captions3D words={b.words} opts={{accent: b.accent, y, ...b.captions}} />;
 };
 
 export const X3dVideo: React.FC<X3dProps> = ({video, build, captions = true, accent}) => {

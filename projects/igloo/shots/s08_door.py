@@ -37,5 +37,5 @@ def build(ctx):
     rig = CamRig(target=(-0.75, 0.3, 0.55), dist=5.6, az=16, el=8, lens=28, fstop=5)
     rig.move(1, n, "inOutSine", target=(-0.05, 0.3, 0.66), dist=5.2, az=8)
     rig.bake(1, n)
-    cutaway.track_points({"DOOR": (-1.95, 0.0, 0.8), "COLD": (-0.8, 0, 0.3)}, ctx.out / "track.json", 1, n)
+    cutaway.track_points({"DOOR": (-1.95, 0.0, 0.8), "COLD": (-0.8, 0, 0.3), "PLANK": (-1.48, 0.0, 0.595)}, ctx.out / "track.json", 1, n)
     return {"hud": "track.json"}

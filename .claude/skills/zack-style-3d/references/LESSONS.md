@@ -118,3 +118,23 @@
 - `parka_skirt(..., fit=True)` measures the waist, so a standing person has no gap between coat and skirt.
 - Time: 1,370 frames at `quick` took 7 h 50 min on this PC (about 21 s a frame). When one thing changes, move aside and
   redraw only the frames that show it.
+
+## Igloo, 2027-01-01: putting it together
+- **Movement looked jerky after the voice set the shot speeds**: frames were skipped (1.4x) or doubled (0.8x). Put `"smooth": true`
+  in `spec.json`: each timeline frame gets a true in-between picture. Fast arms and fast camera moves ghost in such pictures:
+  name those render frames, `"real": [[32, 45]]`, and they play untouched. REMOTION.md, "Smooth speed".
+- A shot with an idle start or end: set `"in"` / `"out"` so that it plays at speed 1. Better than any trick.
+- `qa_motion.py` calls camera pops and jitter where snow, flying blocks or a person fill the picture. Check the camera itself:
+  the points in `track.json` must never change direction from one frame to the next.
+- Word gaps: `"captions": {"wordGap": 0.42}` in the spec (the default runs words together when one pops).
+- **Measure voice against music + sounds word by word, from the separate files**, not only the average: the last block's thump
+  stood on the word "snow" of the hook. Shot option `"impact_db"` lowers it.
+- Render from a small public folder (only `x3d/_kit` and `x3d/<video>`, hard links, `--public-dir`): 2 to 4 minutes a draft.
+- Only the sound changed? Render `--codec=wav` and put it under the finished picture.
+- Never cut a long tool with `timeout`: it left a shot half made, and the next render died on a missing picture.
+- Take comparison: a word that the speech check hears wrong in one take ("lab" for "lamp") is swapped in from another take, cut
+  where both are silent (below -65 dB), levels matched.
+- **A heat view needs the family's own open eyes** (`kit_igloo.heat_view(..., keep_eyes=True)`): with one flat colour and shut lids the
+  faces read as masks. A fresh viewer saw it at once; I had passed it twice. Name the thing the words name in the MIDDLE of
+  the picture (the lamp), with its own arrow.
+- A label's ring sits ON the thing it names: look at the label at its middle moment, in the finished picture, on every shot.

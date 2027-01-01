@@ -112,3 +112,4 @@ assets/mocap/
 
 # machine-specific sound index (absolute paths, private library names) — rebuild with tools/sfx_index.py
 docs/SFX_INDEX.json
+projects/igloo/audio/

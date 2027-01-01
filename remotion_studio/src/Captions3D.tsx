@@ -13,6 +13,7 @@ export type CaptionOpts = {
   maxWords?: number;   // 3
   maxChars?: number;   // 16
   gap?: number;        // a pause longer than this (s) starts a new group
+  wordGap?: number;    // opt-in: space between words in em (default 0.28); set, the line also shrinks to fit and only ONE word is lit
 };
 
 type Group = {words: Word[]; start: number; end: number};
@@ -55,16 +56,18 @@ export const Captions3D: React.FC<{words: Word[]; opts?: CaptionOpts; hide?: (t:
   const accent = opts.accent ?? '#FFE600';
   const base = opts.size ?? 96;
   const text = g.words.map((w) => clean(w.word)).join(' ');
-  const size = Math.min(base, (900 / Math.max(1, text.length * 0.66)) * 1.0);   // Montserrat Black ≈ 0.66 em per cap
+  const ems = text.length * 0.66 + (opts.wordGap ? (g.words.length - 1) * opts.wordGap : 0);
+  const size = Math.min(base, (900 / Math.max(1, ems)) * 1.0);   // Montserrat Black ≈ 0.66 em per cap
   const enterF = frame - Math.round((g.start - 2 / fps) * fps);
   const groupPop = 0.9 + 0.1 * backOut(clamp01(enterF / 3), 1.4);
   return (
     <div style={{position: 'absolute', left: 0, width, top: height * (opts.y ?? 0.72), transform: `translateY(-50%) scale(${groupPop})`,
-      display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: `0 ${size * 0.28}px`, padding: '0 90px', boxSizing: 'border-box',
+      display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: `0 ${size * (opts.wordGap ?? 0.28)}px`, padding: '0 90px', boxSizing: 'border-box',
       fontFamily: CAPTION_FONT, fontWeight: 900, fontSize: size, lineHeight: 1.08, letterSpacing: '0.01em', textAlign: 'center'}}>
       {g.words.map((w, i) => {
         const nextStart = g.words[i + 1]?.start ?? Infinity;
-        const active = t >= w.start - 1 / fps && t < Math.max(w.end, Math.min(nextStart, w.end + 0.25));
+        const active = t >= w.start - 1 / fps && t < Math.max(w.end, Math.min(nextStart, w.end + 0.25))
+          && !(opts.wordGap && t >= nextStart - 1 / fps);
         const k = frame - Math.round((w.start - 1 / fps) * fps);
         const pop = active ? 1 + 0.08 * backOut(clamp01(k / 3), 2.2) : 1;
         return (

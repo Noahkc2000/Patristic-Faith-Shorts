@@ -46,4 +46,5 @@ export type Build = {
   accent: string; loop: 'whip' | 'none';
   voice: string | null; words: Word[]; bed: string | null;
   shots: Shot[]; cues: Cue[];
+  captions?: {wordGap?: number; size?: number};   // opt-in, from spec.json "captions"
 };
