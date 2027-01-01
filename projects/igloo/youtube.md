@@ -23,3 +23,6 @@ Others kept (same folder): B "HOW IS IT WARM?", C "SNOW HEATER?", D "SNOW KEEPS 
 
 ## Settings
 Made for kids: No. Category: Education. The voice is an AI voice (ElevenLabs, Lachlan); the AI box is the owner's call.
+
+## Files
+projects/igloo/out/igloo_final.mp4 (upload this one), igloo_final_phone.mp4 (small copy to watch)

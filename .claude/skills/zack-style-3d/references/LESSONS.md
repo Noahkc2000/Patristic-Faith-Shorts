@@ -137,4 +137,4 @@
 - **A heat view needs the family's own open eyes** (`kit_igloo.heat_view(..., keep_eyes=True)`): with one flat colour and shut lids the
   faces read as masks. A fresh viewer saw it at once; I had passed it twice. Name the thing the words name in the MIDDLE of
   the picture (the lamp), with its own arrow.
-- A label's ring sits ON the thing it names: look at the label at its middle moment, in the finished picture, on every shot.
+- A label sits ON the thing it names and never on a face: look at it at its middle moment, in the finished picture, on every shot.
